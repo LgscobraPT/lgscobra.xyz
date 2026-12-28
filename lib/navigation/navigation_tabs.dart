@@ -6,7 +6,7 @@ import '../i18n/strings.g.dart';
 import '../utils/platform_detector.dart';
 
 /// Navigation tab identifiers
-enum NavigationTabId { discover, explore, libraries, liveTv, watchlist, search, downloads, settings }
+enum NavigationTabId { discover, explore, libraries, liveTv, watchlist, requests, search, downloads, settings }
 
 /// Represents a navigation tab with its configuration
 class NavigationTab {
@@ -86,6 +86,7 @@ const startupSectionTabs = [
   NavigationTabId.liveTv,
   NavigationTabId.explore,
   NavigationTabId.watchlist,
+  NavigationTabId.requests,
   NavigationTabId.search,
 ];
 
@@ -95,6 +96,7 @@ String _getExploreLabel() => t.navigation.explore;
 String _getLibrariesLabel() => t.navigation.libraries;
 String _getLiveTvLabel() => t.navigation.liveTv;
 String _getWatchlistLabel() => t.watchlist.title;
+String _getRequestsLabel() => t.requests.title;
 String _getSearchLabel() => t.common.search;
 String _getDownloadsLabel() => t.navigation.downloads;
 String _getSettingsLabel() => t.common.settings;
@@ -120,6 +122,12 @@ const allNavigationTabs = [
     onlineOnly: true,
     icon: Symbols.bookmark_rounded,
     getLabel: _getWatchlistLabel,
+  ),
+  NavigationTab(
+    id: NavigationTabId.requests,
+    onlineOnly: true,
+    icon: Symbols.add_to_queue_rounded,
+    getLabel: _getRequestsLabel,
   ),
   NavigationTab(id: NavigationTabId.search, onlineOnly: true, icon: Symbols.search_rounded, getLabel: _getSearchLabel),
   NavigationTab(

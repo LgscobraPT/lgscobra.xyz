@@ -78,6 +78,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$navigation$pt_PT navigation = _Translations$navigation$pt_PT._(_root);
 	@override late final _Translations$explore$pt_PT explore = _Translations$explore$pt_PT._(_root);
 	@override late final _Translations$watchlist$pt_PT watchlist = _Translations$watchlist$pt_PT._(_root);
+	@override late final _Translations$requests$pt_PT requests = _Translations$requests$pt_PT._(_root);
 	@override late final _Translations$liveTv$pt_PT liveTv = _Translations$liveTv$pt_PT._(_root);
 	@override late final _Translations$collections$pt_PT collections = _Translations$collections$pt_PT._(_root);
 	@override late final _Translations$playlists$pt_PT playlists = _Translations$playlists$pt_PT._(_root);
@@ -1728,6 +1729,30 @@ class _Translations$watchlist$pt_PT extends Translations$watchlist$en {
 	@override String get nothingNew => 'Tudo isto já está na tua lista';
 	@override String get full => 'A tua lista está cheia';
 	@override String notRecognised({required Object names}) => 'Não reconhecidos: ${names}. Confirma como estão escritos, ou procura-os em Adicionar títulos.';
+}
+
+// Path: requests
+class _Translations$requests$pt_PT extends Translations$requests$en {
+	_Translations$requests$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pedidos';
+	@override String get mine => 'Os meus pedidos';
+	@override String get empty => 'Ainda não pediste nada';
+	@override String get emptyMessage => 'Procura um filme, série ou anime e carrega em Pedir. Aqui vês como está a correr.';
+	@override String get loadFailed => 'Não foi possível carregar. Tenta outra vez.';
+	@override String seasons({required Object list}) => 'Temporadas: ${list}';
+	@override String get waiting => 'À espera de aprovação';
+	@override String get onItsWay => 'A caminho';
+	@override String get partlyOnServer => 'Em parte no servidor';
+	@override String get declined => 'Recusado';
+	@override String get failed => 'Não resultou';
+	@override String get cancel => 'Cancelar pedido';
+	@override String cancelMessage({required Object title}) => '${title} deixa de estar pedido. Podes voltar a pedir quando quiseres.';
+	@override String get cancelled => 'Pedido cancelado';
+	@override String get cancelFailed => 'Não foi possível cancelar o pedido. Pode já ter sido aprovado.';
 }
 
 // Path: liveTv
@@ -5228,6 +5253,21 @@ extension on TranslationsPtPt {
 			'watchlist.nothingNew' => 'Tudo isto já está na tua lista',
 			'watchlist.full' => 'A tua lista está cheia',
 			'watchlist.notRecognised' => ({required Object names}) => 'Não reconhecidos: ${names}. Confirma como estão escritos, ou procura-os em Adicionar títulos.',
+			'requests.title' => 'Pedidos',
+			'requests.mine' => 'Os meus pedidos',
+			'requests.empty' => 'Ainda não pediste nada',
+			'requests.emptyMessage' => 'Procura um filme, série ou anime e carrega em Pedir. Aqui vês como está a correr.',
+			'requests.loadFailed' => 'Não foi possível carregar. Tenta outra vez.',
+			'requests.seasons' => ({required Object list}) => 'Temporadas: ${list}',
+			'requests.waiting' => 'À espera de aprovação',
+			'requests.onItsWay' => 'A caminho',
+			'requests.partlyOnServer' => 'Em parte no servidor',
+			'requests.declined' => 'Recusado',
+			'requests.failed' => 'Não resultou',
+			'requests.cancel' => 'Cancelar pedido',
+			'requests.cancelMessage' => ({required Object title}) => '${title} deixa de estar pedido. Podes voltar a pedir quando quiseres.',
+			'requests.cancelled' => 'Pedido cancelado',
+			'requests.cancelFailed' => 'Não foi possível cancelar o pedido. Pode já ter sido aprovado.',
 			'liveTv.title' => 'TV em direto',
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
@@ -5708,6 +5748,8 @@ extension on TranslationsPtPt {
 			'downloads.unknownSeason' => 'Temporada desconhecida',
 			'downloads.unknownAlbum' => 'Álbum desconhecido',
 			'downloads.completedOfTotal' => ({required Object completed, required Object total}) => '${completed}/${total} concluídas',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.errorFileNotFound' => 'Ficheiro não encontrado (404)',
 			'downloads.errorDownloadNotAllowed' => 'Transferência não permitida pelo servidor (403)',
 			'downloads.errorDownloadFailed' => 'Falha na transferência',
@@ -5723,8 +5765,6 @@ extension on TranslationsPtPt {
 			'shaders.title' => 'Shaders',
 			'shaders.noShaderDescription' => 'Sem melhoramento de vídeo',
 			'shaders.nvscalerDescription' => 'Dimensionamento de imagem da NVIDIA para vídeos mais nítidos',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.artcnnVariantNeutral' => 'Neutro',
 			'shaders.artcnnVariantDenoise' => 'Redução de ruído',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Redução de ruído + nitidez',

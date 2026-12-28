@@ -1755,6 +1755,23 @@
     "full": "",
     "notRecognised": ""
   },
+  "requests": {
+    "title": "",
+    "mine": "",
+    "empty": "",
+    "emptyMessage": "",
+    "loadFailed": "",
+    "seasons": "",
+    "waiting": "",
+    "onItsWay": "",
+    "partlyOnServer": "",
+    "declined": "",
+    "failed": "",
+    "cancel": "",
+    "cancelMessage": "",
+    "cancelled": "",
+    "cancelFailed": ""
+  },
   "liveTv": {
     "title": "ТВ в прямом эфире",
     "guide": "Программа",

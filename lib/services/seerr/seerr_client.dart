@@ -139,13 +139,13 @@ class SeerrClient {
   /// titles *originally made* in that language (#1763). The display language
   /// here comes from the instance/user locale, which already wins over the
   /// query value, so omitting it costs nothing.
-  Future<SeerrPage<SeerrMedia>> getPopularMovies({int page = 1}) =>
-      _mediaPage('/discover/movies', page, 'movie', localized: false);
+  Future<SeerrPage<SeerrMedia>> getPopularMovies({int page = 1, int? keyword}) =>
+      _mediaPage('/discover/movies', page, 'movie', localized: false, keyword: keyword);
 
   /// `/discover/tv` — popular series. Unlocalized for the same reason as
   /// [getPopularMovies].
-  Future<SeerrPage<SeerrMedia>> getPopularTv({int page = 1}) =>
-      _mediaPage('/discover/tv', page, 'tv', localized: false);
+  Future<SeerrPage<SeerrMedia>> getPopularTv({int page = 1, int? keyword}) =>
+      _mediaPage('/discover/tv', page, 'tv', localized: false, keyword: keyword);
 
   Future<SeerrPage<SeerrMedia>> getUpcomingMovies({int page = 1}) =>
       _mediaPage('/discover/movies/upcoming', page, 'movie');
@@ -179,8 +179,13 @@ class SeerrClient {
     int page,
     String? coerceMediaType, {
     bool localized = true,
+    int? keyword,
   }) async {
-    final data = await _request('GET', path, query: {'page': page, if (localized) 'language': _language});
+    final data = await _request(
+      'GET',
+      path,
+      query: {'page': page, if (localized) 'language': _language, if (keyword != null) 'keywords': '$keyword'},
+    );
     return _parseMediaPage(data, coerceMediaType);
   }
 
@@ -209,6 +214,22 @@ class SeerrClient {
     final data = await _request('POST', '/request', body: payload.toJson());
     return SeerrRequest.fromJson(data as Map<String, dynamic>);
   }
+
+  /// What the signed-in user asked for, newest first. Named explicitly: an
+  /// account that manages requests would get everyone's.
+  Future<SeerrPage<SeerrRequest>> getOwnRequests({int page = 1}) async {
+    const take = 20;
+    final data = await _request(
+      'GET',
+      '/request',
+      query: {'take': take, 'skip': (page - 1) * take, 'sort': 'added', 'requestedBy': _session.userId},
+    );
+    return SeerrPage<SeerrRequest>.fromJson(data as Map<String, dynamic>, SeerrRequest.fromJson);
+  }
+
+  /// Takes a request back. Without the right to manage requests this works
+  /// while it still waits for approval.
+  Future<void> deleteRequest(int id) => _request('DELETE', '/request/$id');
 
   // ---------- Sonarr / Radarr options (request sheet advanced pickers) ----------
 

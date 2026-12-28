@@ -1,5 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../services/seerr/seerr_constants.dart';
 import '../../utils/json_utils.dart';
 
 import 'seerr_request.dart';
@@ -71,6 +72,7 @@ class SeerrMedia {
   final String? originalName;
   final bool? adult;
   final List<String>? originCountry;
+  final List<int>? genreIds;
 
   const SeerrMedia({
     required this.id,
@@ -91,7 +93,12 @@ class SeerrMedia {
     this.originalName,
     this.adult,
     this.originCountry,
+    this.genreIds,
   });
+
+  /// Animated and made in Japan. The lists carry no keywords, which is where
+  /// TMDB says it outright.
+  bool get isAnime => originalLanguage == 'ja' && (genreIds?.contains(SeerrConstants.animationGenreId) ?? false);
 
   bool get isMovie => mediaType == 'movie';
 
@@ -119,6 +126,7 @@ class SeerrMedia {
 @JsonSerializable(createToJson: false)
 class SeerrMediaInfo {
   final int? id;
+  final String? mediaType;
   final int? tmdbId;
   final int? tvdbId;
 
@@ -139,6 +147,7 @@ class SeerrMediaInfo {
 
   const SeerrMediaInfo({
     this.id,
+    this.mediaType,
     this.tmdbId,
     this.tvdbId,
     this.statusCode,

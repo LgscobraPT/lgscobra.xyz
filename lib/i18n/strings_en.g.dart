@@ -78,6 +78,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$navigation$en navigation = Translations$navigation$en.internal(_root);
 	late final Translations$explore$en explore = Translations$explore$en.internal(_root);
 	late final Translations$watchlist$en watchlist = Translations$watchlist$en.internal(_root);
+	late final Translations$requests$en requests = Translations$requests$en.internal(_root);
 	late final Translations$liveTv$en liveTv = Translations$liveTv$en.internal(_root);
 	late final Translations$collections$en collections = Translations$collections$en.internal(_root);
 	late final Translations$playlists$en playlists = Translations$playlists$en.internal(_root);
@@ -4200,6 +4201,60 @@ class Translations$watchlist$en {
 
 	/// en: 'Not recognised: ${names}. Check how they are written, or look for them under Add titles.'
 	String notRecognised({required Object names}) => 'Not recognised: ${names}. Check how they are written, or look for them under Add titles.';
+}
+
+// Path: requests
+class Translations$requests$en {
+	Translations$requests$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Requests'
+	String get title => 'Requests';
+
+	/// en: 'My requests'
+	String get mine => 'My requests';
+
+	/// en: 'You have not asked for anything yet'
+	String get empty => 'You have not asked for anything yet';
+
+	/// en: 'Find a film, series or anime and press Request. Here you can see how it is going.'
+	String get emptyMessage => 'Find a film, series or anime and press Request. Here you can see how it is going.';
+
+	/// en: 'This could not be loaded. Try again.'
+	String get loadFailed => 'This could not be loaded. Try again.';
+
+	/// en: 'Seasons: ${list}'
+	String seasons({required Object list}) => 'Seasons: ${list}';
+
+	/// en: 'Waiting for approval'
+	String get waiting => 'Waiting for approval';
+
+	/// en: 'On its way'
+	String get onItsWay => 'On its way';
+
+	/// en: 'Partly on the server'
+	String get partlyOnServer => 'Partly on the server';
+
+	/// en: 'Declined'
+	String get declined => 'Declined';
+
+	/// en: 'Did not work'
+	String get failed => 'Did not work';
+
+	/// en: 'Cancel request'
+	String get cancel => 'Cancel request';
+
+	/// en: '${title} will no longer be asked for. You can ask again at any time.'
+	String cancelMessage({required Object title}) => '${title} will no longer be asked for. You can ask again at any time.';
+
+	/// en: 'Request cancelled'
+	String get cancelled => 'Request cancelled';
+
+	/// en: 'The request could not be cancelled. It may have been approved already.'
+	String get cancelFailed => 'The request could not be cancelled. It may have been approved already.';
 }
 
 // Path: liveTv
@@ -10257,6 +10312,21 @@ extension on Translations {
 			'watchlist.nothingNew' => 'Everything here is already on your list',
 			'watchlist.full' => 'Your watchlist is full',
 			'watchlist.notRecognised' => ({required Object names}) => 'Not recognised: ${names}. Check how they are written, or look for them under Add titles.',
+			'requests.title' => 'Requests',
+			'requests.mine' => 'My requests',
+			'requests.empty' => 'You have not asked for anything yet',
+			'requests.emptyMessage' => 'Find a film, series or anime and press Request. Here you can see how it is going.',
+			'requests.loadFailed' => 'This could not be loaded. Try again.',
+			'requests.seasons' => ({required Object list}) => 'Seasons: ${list}',
+			'requests.waiting' => 'Waiting for approval',
+			'requests.onItsWay' => 'On its way',
+			'requests.partlyOnServer' => 'Partly on the server',
+			'requests.declined' => 'Declined',
+			'requests.failed' => 'Did not work',
+			'requests.cancel' => 'Cancel request',
+			'requests.cancelMessage' => ({required Object title}) => '${title} will no longer be asked for. You can ask again at any time.',
+			'requests.cancelled' => 'Request cancelled',
+			'requests.cancelFailed' => 'The request could not be cancelled. It may have been approved already.',
 			'liveTv.title' => 'Live TV',
 			'liveTv.guide' => 'Guide',
 			'liveTv.noChannels' => 'No channels available',
@@ -10736,6 +10806,8 @@ extension on Translations {
 			'downloads.unknownShow' => 'Unknown Show',
 			'downloads.unknownSeason' => 'Unknown Season',
 			'downloads.unknownAlbum' => 'Unknown Album',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.completedOfTotal' => ({required Object completed, required Object total}) => '${completed}/${total} completed',
 			'downloads.errorFileNotFound' => 'File not found (404)',
 			'downloads.errorDownloadNotAllowed' => 'Download not allowed by the server (403)',
@@ -10751,8 +10823,6 @@ extension on Translations {
 			'downloads.notificationPaused' => 'Download paused',
 			'shaders.title' => 'Shaders',
 			'shaders.noShaderDescription' => 'No video enhancement',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.nvscalerDescription' => 'NVIDIA image scaling for sharper video',
 			'shaders.artcnnVariantNeutral' => 'Neutral',
 			'shaders.artcnnVariantDenoise' => 'Denoise',

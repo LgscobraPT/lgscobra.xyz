@@ -1729,6 +1729,23 @@
     "full": "Your watchlist is full",
     "notRecognised": "Not recognised: ${names}. Check how they are written, or look for them under Add titles."
   },
+  "requests": {
+    "title": "Requests",
+    "mine": "My requests",
+    "empty": "You have not asked for anything yet",
+    "emptyMessage": "Find a film, series or anime and press Request. Here you can see how it is going.",
+    "loadFailed": "This could not be loaded. Try again.",
+    "seasons": "Seasons: ${list}",
+    "waiting": "Waiting for approval",
+    "onItsWay": "On its way",
+    "partlyOnServer": "Partly on the server",
+    "declined": "Declined",
+    "failed": "Did not work",
+    "cancel": "Cancel request",
+    "cancelMessage": "${title} will no longer be asked for. You can ask again at any time.",
+    "cancelled": "Request cancelled",
+    "cancelFailed": "The request could not be cancelled. It may have been approved already."
+  },
   "liveTv": {
     "title": "Live TV",
     "guide": "Guide",

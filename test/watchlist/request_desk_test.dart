@@ -64,6 +64,17 @@ void main() {
     headers: const {'content-type': 'application/json', 'set-cookie': 'connect.sid=abc; Path=/; HttpOnly'},
   );
 
+  Map<String, Object?> asked(int id, {required int status, required int media, List<int>? seasons}) => {
+    'id': id,
+    'status': status,
+    'type': seasons == null ? 'movie' : 'tv',
+    'is4k': false,
+    'media': {'id': id, 'tmdbId': 100 + id, 'status': media, 'status4k': 1},
+    'seasons': [
+      for (final season in seasons ?? const <int>[]) {'id': season, 'seasonNumber': season, 'status': 2},
+    ],
+  };
+
   Future<http.Response> answer(http.Request request) async {
     requests.add(request);
     return switch (request.url.path) {
@@ -92,6 +103,35 @@ void main() {
           },
         ],
       }),
+      '/api/v1/discover/tv' => jsonResponse({
+        'page': 1,
+        'totalPages': 3,
+        'results': [
+          {'id': 1, 'name': 'Frieren', 'firstAirDate': '2023-09-29'},
+          {'id': 2, 'name': 'Bleach', 'firstAirDate': '2004-10-05'},
+        ],
+      }),
+      '/api/v1/discover/movies' => jsonResponse({
+        'page': 1,
+        'totalPages': 1,
+        'results': [
+          {'id': 1, 'title': 'Akira', 'releaseDate': '1988-07-16'},
+        ],
+      }),
+      '/api/v1/request' => jsonResponse({
+        'pageInfo': {'page': 1, 'pages': 2, 'results': 21},
+        'results': [
+          asked(1, status: 1, media: 2),
+          asked(2, status: 2, media: 3),
+          asked(3, status: 2, media: 4, seasons: [2, 1]),
+          asked(4, status: 2, media: 5),
+          asked(5, status: 5, media: 4),
+          asked(6, status: 3, media: 1),
+          asked(7, status: 4, media: 3),
+          {'id': 8, 'status': 1, 'type': 'movie', 'media': null},
+        ],
+      }),
+      '/api/v1/request/1' when request.method == 'DELETE' => http.Response('', 204),
       _ => jsonResponse({'message': 'Not found'}, status: 404),
     };
   }
@@ -159,5 +199,48 @@ void main() {
     expect(await desk.lookUp(const WatchlistEntry(kind: MediaKind.movie, title: 'Dune', year: 1984)), isNull);
     expect(await desk.lookUp(const WatchlistEntry(kind: MediaKind.show, title: 'Dune')), isNull);
     expect((await desk.lookUp(const WatchlistEntry(kind: MediaKind.movie, title: 'dune')))?.ids.tmdb, 438631);
+  });
+
+  test('anime are series and films by turns, marked as anime', () async {
+    final (desk, _) = await open();
+    await desk.connect();
+    final found = await desk.browse(BrowseKind.anime, page: 2);
+    expect(found.items.map((item) => item.title), ['Frieren', 'Akira', 'Bleach']);
+    expect(found.more, isTrue);
+    expect(found.items.map(WatchlistEntry.fromCatalogItem).every((entry) => entry.anime), isTrue);
+    final asked = requests.where((request) => request.url.path.contains('/discover/'));
+    expect(asked, hasLength(2));
+    for (final request in asked) {
+      expect(request.url.queryParameters, {'page': '2', 'keywords': '210024'});
+    }
+  });
+
+  test('lists what this account asked for and how far it is', () async {
+    final (desk, _) = await open();
+    await desk.connect();
+    final found = await desk.ownRequests(page: 2);
+    expect(found.more, isTrue);
+    expect(requests.last.url.queryParameters, containsPair('requestedBy', '3'));
+    expect(requests.last.url.queryParameters, containsPair('skip', '20'));
+    expect(found.items.map((request) => request.progress), [
+      RequestProgress.waiting,
+      RequestProgress.onItsWay,
+      RequestProgress.partlyOnServer,
+      RequestProgress.onServer,
+      RequestProgress.onServer,
+      RequestProgress.declined,
+      RequestProgress.failed,
+    ]);
+    expect(found.items[2].seasons, [1, 2]);
+    expect(found.items[2].entry.kind, MediaKind.show);
+    expect(found.items[0].entry.ids.tmdb, 101);
+  });
+
+  test('takes a request back', () async {
+    final (desk, _) = await open();
+    await desk.connect();
+    final request = (await desk.ownRequests()).items.first;
+    await desk.cancel(request);
+    expect(requests.where((request) => request.method == 'DELETE').single.url.path, '/api/v1/request/1');
   });
 }
