@@ -204,6 +204,9 @@ void main() {
   testWidgets('Plex sign-out keeps downloads by default and they return when the same account signs back in', (
     tester,
   ) async {
+    // Sign-out ends on the login page, whose poster wall never settles.
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     final events = <String>[];
     final harness = await _pumpHarness(tester, events: events, channel: channel);
     addTearDown(harness.dispose);
@@ -237,9 +240,6 @@ void main() {
   });
 
   testWidgets('Plex sign-out asks about downloads a borrower holds from the account servers only', (tester) async {
-    // Sign-out ends on the login page, whose poster wall never settles.
-    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
-    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     final events = <String>[];
     final harness = await _pumpHarness(tester, events: events, channel: channel);
     addTearDown(harness.dispose);
