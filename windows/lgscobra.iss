@@ -1,4 +1,4 @@
-; Per-user installer: no administrator prompt. Built by .github/workflows/windows.yml.
+; Per-user installer: no administrator prompt. Built by .github/workflows/release.yml.
 [Setup]
 AppId={{5E0B6B0C-6E0F-4B53-9B0E-1C6A2A7D9F41}
 AppName=lgscobra.xyz
