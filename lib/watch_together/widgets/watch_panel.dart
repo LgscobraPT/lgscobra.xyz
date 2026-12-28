@@ -50,10 +50,13 @@ class WatchPanel extends StatelessWidget {
 
 /// Who may pause and skip for the room: the host alone, or everyone.
 class ControlChoice extends StatelessWidget {
-  const ControlChoice({super.key, required this.everyone, required this.onChanged});
+  const ControlChoice({super.key, required this.everyone, required this.onChanged, this.expand = false});
 
   final bool everyone;
   final ValueChanged<bool>? onChanged;
+
+  /// Shares the whole width between the two.
+  final bool expand;
 
   @override
   Widget build(BuildContext context) {
@@ -70,10 +73,11 @@ class ControlChoice extends StatelessWidget {
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(color: tk.text.withValues(alpha: 0.07), borderRadius: BorderRadius.circular(24)),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
             children: [
               for (final (value, label) in [(false, t.watchTogether.onlyMe), (true, t.watchTogether.everyone)])
                 Flexible(
+                  fit: expand ? FlexFit.tight : FlexFit.loose,
                   child: _Choice(
                     label: label,
                     selected: everyone == value,

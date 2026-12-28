@@ -134,7 +134,7 @@ class _AuroraButtonState extends State<AuroraButton> {
               duration: t.normal,
               height: widget.height,
               width: widget.expand ? double.infinity : null,
-              padding: const EdgeInsets.symmetric(horizontal: 26),
+              padding: EdgeInsets.symmetric(horizontal: widget.expand ? 8 : 26),
               decoration: BoxDecoration(
                 gradient: enabled
                     ? t.aurora
@@ -181,6 +181,7 @@ class GlassButton extends StatefulWidget {
     this.size = 48,
     this.tooltip,
     this.round = false,
+    this.expand = false,
   });
 
   final VoidCallback? onPressed;
@@ -188,6 +189,9 @@ class GlassButton extends StatefulWidget {
   final double size;
   final String? tooltip;
   final bool round;
+
+  /// Fills the width it is given.
+  final bool expand;
 
   @override
   State<GlassButton> createState() => _GlassButtonState();
@@ -214,8 +218,12 @@ class _GlassButtonState extends State<GlassButton> {
           child: AnimatedContainer(
             duration: t.fast,
             height: widget.size,
-            width: widget.round ? widget.size : null,
-            padding: widget.round ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 22),
+            width: widget.round
+                ? widget.size
+                : widget.expand
+                ? double.infinity
+                : null,
+            padding: widget.round ? EdgeInsets.zero : EdgeInsets.symmetric(horizontal: widget.expand ? 8 : 22),
             decoration: BoxDecoration(
               color: t.text.withValues(alpha: lit ? 0.24 : 0.13),
               borderRadius: BorderRadius.circular(widget.size / 2),

@@ -1,32 +1,37 @@
 import 'dart:async';
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:openwatchparty/openwatchparty.dart' as owp;
 import 'package:provider/provider.dart';
 
-import '../../focus/focusable_button.dart';
 import '../../focus/focusable_text_field.dart';
 import '../../focus/focusable_wrapper.dart';
 import '../../focus/key_event_utils.dart';
 import '../../i18n/strings.g.dart';
+import '../../media/ids.dart';
 import '../../media/media_item.dart';
 import '../../media/media_item_types.dart';
 import '../../mixins/mounted_set_state_mixin.dart';
 import '../../providers/discover_provider.dart';
+import '../../services/device_performance.dart';
 import '../../theme/aurora.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/dialogs.dart';
 import '../../utils/formatters.dart';
+import '../../utils/media_image_helper.dart';
 import '../../utils/media_navigation_helper.dart';
 import '../../utils/platform_detector.dart';
+import '../../utils/provider_extensions.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/app_menu.dart';
 import '../../widgets/dialog_action_button.dart';
 import '../../widgets/focusable_list_tile.dart';
 import '../../widgets/home_stage.dart' show MediaFacts;
 import '../../widgets/loading_indicator_box.dart';
+import '../../widgets/optimized_media_image.dart';
 import '../../widgets/overlay_sheet.dart';
 import '../../widgets/poster_wall.dart';
 import '../providers/watch_together_provider.dart';
@@ -38,6 +43,7 @@ import '../widgets/cinema_screen.dart';
 import '../widgets/cinema_seats.dart';
 import '../widgets/room_code_field.dart';
 import '../widgets/room_remote.dart';
+import '../widgets/stage_actions.dart';
 import '../widgets/vote_ballot.dart';
 import '../widgets/watch_labels.dart';
 import '../widgets/watch_panel.dart';
@@ -153,7 +159,11 @@ class _WatchTogetherScreenState extends State<WatchTogetherScreen> with MountedS
         ? PlatformDetector.desktopPageGutter
         : MediaQuery.sizeOf(context).width < 600
         ? 16.0
+        : MediaQuery.sizeOf(context).width < 900
+        ? 20.0
         : 32.0;
+    // A rotated phone has no height to give away.
+    final short = MediaQuery.sizeOf(context).height < 480;
     return OverlaySheetHost(
       canPop: true,
       child: PopScope(
@@ -166,7 +176,10 @@ class _WatchTogetherScreenState extends State<WatchTogetherScreen> with MountedS
               fit: StackFit.expand,
               children: [
                 const AuroraGlow(),
-                if (view != _View.room) ...[
+                if (view == _View.room) ...[
+                  // A blur over the whole page is not for weak devices.
+                  if (!DevicePerformance.isReduced) const _RoomAmbience(),
+                ] else ...[
                   const Opacity(opacity: 0.42, child: PosterWall()),
                   DecoratedBox(
                     decoration: BoxDecoration(
@@ -182,15 +195,15 @@ class _WatchTogetherScreenState extends State<WatchTogetherScreen> with MountedS
                 SafeArea(
                   bottom: false,
                   child: SingleChildScrollView(
-                    padding: EdgeInsets.fromLTRB(edge, 20, edge, 40),
+                    padding: EdgeInsets.fromLTRB(edge, short ? 10 : 16, edge, short ? 20 : 36),
                     child: Center(
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 1240),
+                        constraints: const BoxConstraints(maxWidth: 1680),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            const _PageHeader(),
-                            const SizedBox(height: 22),
+                            _PageHeader(inRoom: view == _View.room),
+                            SizedBox(height: short ? 10 : 18),
                             _Arrival(key: ValueKey(view), child: body),
                           ],
                         ),
@@ -208,7 +221,9 @@ class _WatchTogetherScreenState extends State<WatchTogetherScreen> with MountedS
 }
 
 class _PageHeader extends StatelessWidget {
-  const _PageHeader();
+  const _PageHeader({required this.inRoom});
+
+  final bool inRoom;
 
   @override
   Widget build(BuildContext context) {
@@ -225,16 +240,97 @@ class _PageHeader extends StatelessWidget {
             child: const AppIcon(Symbols.arrow_back_rounded, fill: 1),
           ),
         ),
-        const SizedBox(width: 16),
+        SizedBox(width: compact ? 12 : 16),
         Expanded(
           child: Text(
             t.watchTogether.title,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: compact ? 20 : 22, fontWeight: FontWeight.w700, letterSpacing: -0.3),
+            style: TextStyle(fontSize: compact ? 17 : 22, fontWeight: FontWeight.w700, letterSpacing: -0.3),
           ),
         ),
+        // Where the panel with the code is further down the page.
+        if (inRoom && !_sideBySide(context)) ...[const SizedBox(width: 8), const _CodeChip()],
       ],
+    );
+  }
+}
+
+/// The room code, always in reach; pressing it copies it.
+class _CodeChip extends StatelessWidget {
+  const _CodeChip();
+
+  @override
+  Widget build(BuildContext context) {
+    final code = context.select<WatchTogetherProvider, String?>((provider) => provider.formattedRoomCode);
+    if (code == null) return const SizedBox.shrink();
+    // The panel's own button does the same for keys.
+    return ExcludeFocus(
+      child: GlassButton(
+        size: 40,
+        tooltip: t.watchTogether.copyCode,
+        onPressed: () => unawaited(copyRoomCode(context, code)),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(code, style: const TextStyle(fontWeight: FontWeight.w700, letterSpacing: 0.6)),
+            const SizedBox(width: 8),
+            const AppIcon(Symbols.content_copy_rounded, size: 16),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The light of the film on the walls: its artwork, enlarged until only its
+/// colours are left.
+class _RoomAmbience extends StatelessWidget {
+  const _RoomAmbience();
+
+  @override
+  Widget build(BuildContext context) {
+    final item = context.select<WatchTogetherProvider, MediaItem?>(
+      (provider) => provider.hasMedia ? provider.roomCopy?.ref.item : provider.plannedTitle,
+    );
+    final tk = tokens(context);
+    return IgnorePointer(
+      child: RepaintBoundary(
+        child: AnimatedSwitcher(
+          duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 700),
+          layoutBuilder: (current, previous) => Stack(fit: StackFit.expand, children: [...previous, ?current]),
+          child: item == null
+              ? const SizedBox.shrink()
+              : Stack(
+                  key: ValueKey(item.globalKey),
+                  fit: StackFit.expand,
+                  children: [
+                    ImageFiltered(
+                      imageFilter: ImageFilter.blur(sigmaX: 60, sigmaY: 60, tileMode: TileMode.clamp),
+                      child: OptimizedMediaImage(
+                        client: context.tryGetMediaClientForServer(serverIdOrNull(item.serverId)),
+                        imagePath: tonightArt(item),
+                        // Small: nothing of its detail survives.
+                        width: 320,
+                        height: 180,
+                        imageType: ImageType.art,
+                        errorWidget: (_, _, _) => const SizedBox.shrink(),
+                      ),
+                    ),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [tk.bg.withValues(alpha: 0.60), tk.bg.withValues(alpha: 0.80), tk.bg],
+                          stops: const [0, 0.5, 1],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+        ),
+      ),
     );
   }
 }
@@ -261,6 +357,14 @@ class _Arrival extends StatelessWidget {
   }
 }
 
+/// Whether the page is wide enough, for its height, to show the screen and
+/// the options next to each other: every window and a rotated phone, but not
+/// an upright phone or tablet.
+bool _sideBySide(BuildContext context) {
+  final size = MediaQuery.sizeOf(context);
+  return size.width >= 1100 || (size.width >= 660 && size.width > size.height);
+}
+
 /// Side by side where there is room, one above the other otherwise.
 class _TwoColumns extends StatelessWidget {
   const _TwoColumns({required this.main, required this.side});
@@ -269,76 +373,25 @@ class _TwoColumns extends StatelessWidget {
   final Widget side;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      if (constraints.maxWidth < 860) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [main, const SizedBox(height: 20), side],
-        );
-      }
-      return Row(
+  Widget build(BuildContext context) {
+    if (!_sideBySide(context)) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [main, const SizedBox(height: 20), side]);
+    }
+    return LayoutBuilder(
+      builder: (context, constraints) => Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(child: main),
-          const SizedBox(width: 28),
-          SizedBox(width: (constraints.maxWidth * 0.32).clamp(320.0, 400.0), child: side),
+          SizedBox(width: constraints.maxWidth < 900 ? 16 : 28),
+          SizedBox(width: (constraints.maxWidth * 0.30).clamp(270.0, 420.0), child: side),
         ],
-      );
-    },
-  );
-}
-
-/// A pill button with an icon, for keys as well as the mouse.
-class _PageButton extends StatelessWidget {
-  const _PageButton({
-    required this.label,
-    required this.onPressed,
-    this.icon,
-    this.main = false,
-    this.busy = false,
-    this.autofocus = false,
-    this.height = 46,
-  });
-
-  final String label;
-  final IconData? icon;
-  final VoidCallback? onPressed;
-
-  /// The one thing to do here.
-  final bool main;
-  final bool busy;
-  final bool autofocus;
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    final content = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (busy) ...[
-          const LoadingIndicatorBox(size: 18),
-          const SizedBox(width: 10),
-        ] else if (icon case final icon?) ...[
-          AppIcon(icon, fill: 1, size: main ? 22 : 19),
-          const SizedBox(width: 8),
-        ],
-        Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis)),
-      ],
-    );
-    return FocusableButton(
-      useBackgroundFocus: true,
-      autofocus: autofocus,
-      onPressed: onPressed,
-      child: main
-          ? AuroraButton(height: height, onPressed: onPressed, child: content)
-          : GlassButton(size: height, onPressed: onPressed, child: content),
+      ),
     );
   }
 }
 
 /// Choosing what to watch, by hand or by luck.
-List<Widget> _choosingActions(BuildContext context, {bool main = false}) {
+List<StageButton> _choosingActions(BuildContext context) {
   final provider = context.read<WatchTogetherProvider>();
   final planned = provider.plannedTitle;
   final shelves = tonightShelves(context.read<DiscoverProvider?>());
@@ -351,14 +404,13 @@ List<Widget> _choosingActions(BuildContext context, {bool main = false}) {
   }
 
   return [
-    _PageButton(
+    StageButton(
       label: planned == null ? t.watchTogether.chooseTitle : t.watchTogether.changeTitle,
       icon: planned == null ? Symbols.movie_rounded : Symbols.swap_horiz_rounded,
-      main: main && planned == null,
       onPressed: () => unawaited(choose()),
     ),
     if (surpriseFrom(shelves) != null)
-      _PageButton(
+      StageButton(
         label: t.watchTogether.surprise,
         icon: Symbols.casino_rounded,
         onPressed: () => provider.planTitle(surpriseFrom(shelves, current: provider.plannedTitle)),
@@ -407,53 +459,79 @@ class _LobbyView extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<WatchTogetherProvider>();
     final tk = tokens(context);
-    final compact = MediaQuery.sizeOf(context).width < 600;
+    final window = MediaQuery.sizeOf(context);
+    final headline = window.width < 600
+        ? 26.0
+        : window.width < 1000 || window.height < 700
+        ? 32.0
+        : 46.0;
     final attempt = this.attempt;
     final busy = attempt != null;
     final relay = provider.customRelayBaseUrl;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          t.watchTogether.lobbyTitle,
-          style: TextStyle(
-            color: tk.text,
-            fontSize: compact ? 30 : 46,
-            height: 1.08,
-            fontWeight: FontWeight.w800,
-            letterSpacing: compact ? -0.8 : -1.5,
+        // A rotated phone goes straight to the screen.
+        if (window.height >= 480) ...[
+          Text(
+            t.watchTogether.lobbyTitle,
+            style: TextStyle(
+              color: tk.text,
+              fontSize: headline,
+              height: 1.08,
+              fontWeight: FontWeight.w800,
+              letterSpacing: -headline * 0.03,
+            ),
           ),
-        ),
-        const SizedBox(height: 10),
-        Text(
-          t.watchTogether.description,
-          style: TextStyle(color: tk.textMuted, fontSize: compact ? 15 : 17, height: 1.45),
-        ),
+          const SizedBox(height: 6),
+          Text(
+            t.watchTogether.description,
+            style: TextStyle(color: tk.textMuted, fontSize: headline < 40 ? 15 : 17, height: 1.4),
+          ),
+        ],
         if (error case final error?) ...[const SizedBox(height: 18), _ErrorNote(error)],
-        SizedBox(height: compact ? 22 : 30),
+        if (window.height >= 480 || error != null) SizedBox(height: headline < 40 ? 16 : 24),
         _TwoColumns(
           main: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const _TonightScreen(),
               const SizedBox(height: 18),
-              Wrap(
-                spacing: 28,
-                runSpacing: 18,
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.end,
-                children: [
-                  ControlChoice(everyone: everyoneControls, onChanged: busy ? null : onControlChanged),
-                  _PageButton(
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final narrow = constraints.maxWidth < 400;
+                  final control = ControlChoice(
+                    everyone: everyoneControls,
+                    onChanged: busy ? null : onControlChanged,
+                    expand: narrow,
+                  );
+                  final create = StageButton(
                     label: attempt is _Creating ? t.watchTogether.creatingRoom : t.watchTogether.createRoom,
                     icon: Symbols.theaters_rounded,
                     main: true,
                     autofocus: true,
-                    height: 50,
+                    height: 52,
                     busy: attempt is _Creating,
+                    expand: narrow,
                     onPressed: busy ? null : onCreate,
-                  ),
-                ],
+                  );
+                  if (narrow) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [control, const SizedBox(height: 14), create],
+                    );
+                  }
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: Align(alignment: Alignment.centerLeft, child: control),
+                      ),
+                      const SizedBox(width: 16),
+                      create,
+                    ],
+                  );
+                },
               ),
             ],
           ),
@@ -538,7 +616,7 @@ class _TonightScreen extends StatelessWidget {
       details: planned == null
           ? Text(t.watchTogether.tonightHint, style: TextStyle(fontSize: 15, color: tokens(context).textMuted))
           : _factsOf(context, planned),
-      actions: _choosingActions(context),
+      console: StageActions(others: _choosingActions(context)),
     );
   }
 }
@@ -771,7 +849,7 @@ class _ConnectingView extends StatelessWidget {
             style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 26),
-          _PageButton(label: t.common.cancel, autofocus: true, onPressed: context.read<WatchTogetherProvider>().leave),
+          StageButton(label: t.common.cancel, autofocus: true, onPressed: context.read<WatchTogetherProvider>().leave),
         ],
       ),
     );
@@ -804,14 +882,16 @@ class _RoomView extends StatelessWidget {
             children: [
               if (provider.hasMedia)
                 const _PlayingScreen()
-              else if (provider.movieNight.isOpen || provider.movieNight.isDecided) ...[
-                const _VoteScreen(),
-                const SizedBox(height: 20),
-                const VoteBallot(),
-                const SizedBox(height: 14),
-              ] else
+              else if (provider.movieNight.isOpen || provider.movieNight.isDecided)
+                const _VoteScreen()
+              else
                 const _WaitingScreen(),
               const CinemaSeats(),
+              // How it was decided; the posters stand in the vote itself before.
+              if (!provider.hasMedia && provider.movieNight.isDecided) ...[
+                const SizedBox(height: 24),
+                const VoteBallot(),
+              ],
               if (showsMatch) ...[const SizedBox(height: 22), const WatchPanel(child: WatchMatchSection())],
             ],
           ),
@@ -846,7 +926,7 @@ class _WaitingScreen extends StatelessWidget {
         posters: posters,
         title: t.watchTogether.tonight,
         details: Text(t.watchTogether.nothingPlayingHost, style: muted),
-        actions: [..._choosingActions(context, main: true), ..._voteAction(provider)],
+        console: StageActions(others: [..._choosingActions(context), ..._voteAction(provider)]),
       );
     }
     return CinemaScreen(
@@ -854,17 +934,20 @@ class _WaitingScreen extends StatelessWidget {
       label: t.watchTogether.upNext,
       title: _titleOf(planned),
       details: _factsOf(context, planned),
-      actions: [_StartButton(planned), ..._choosingActions(context), ..._voteAction(provider)],
+      console: StageActions(
+        main: _startButton(context, planned),
+        others: [..._choosingActions(context), ..._voteAction(provider)],
+      ),
     );
   }
 }
 
 /// Lets the room decide instead, where a vote can run.
-List<Widget> _voteAction(WatchTogetherProvider provider, {bool again = false}) {
+List<StageButton> _voteAction(WatchTogetherProvider provider, {bool again = false}) {
   final vote = provider.movieNight;
   return [
     if (vote.canStart || vote.isStarting)
-      _PageButton(
+      StageButton(
         label: again ? t.watchTogether.vote.again : t.watchTogether.vote.start,
         icon: Symbols.how_to_vote_rounded,
         busy: vote.isStarting,
@@ -874,21 +957,14 @@ List<Widget> _voteAction(WatchTogetherProvider provider, {bool again = false}) {
 }
 
 /// Starts [item] for the room.
-class _StartButton extends StatelessWidget {
-  const _StartButton(this.item);
-
-  final MediaItem item;
-
-  @override
-  Widget build(BuildContext context) => _PageButton(
-    // A series opens its page, where the episode is chosen.
-    label: item.isShow ? t.watchTogether.chooseEpisode : t.watchTogether.startForEveryone,
-    icon: item.isShow ? Symbols.playlist_play_rounded : Symbols.play_arrow_rounded,
-    main: true,
-    autofocus: true,
-    onPressed: () => unawaited(navigateToMediaItem(context, item, playDirectly: !item.isShow)),
-  );
-}
+StageButton _startButton(BuildContext context, MediaItem item) => StageButton(
+  // A series opens its page, where the episode is chosen.
+  label: item.isShow ? t.watchTogether.chooseEpisode : t.watchTogether.startForEveryone,
+  icon: item.isShow ? Symbols.playlist_play_rounded : Symbols.play_arrow_rounded,
+  main: true,
+  autofocus: true,
+  onPressed: () => unawaited(navigateToMediaItem(context, item, playDirectly: !item.isShow)),
+);
 
 /// The vote on what to watch, and then what won it.
 class _VoteScreen extends StatelessWidget {
@@ -929,13 +1005,15 @@ class _VoteScreen extends StatelessWidget {
             ],
           ],
         ),
-        actions: [
-          if (provider.isHost) ...[
-            if (item != null) _StartButton(item),
-            ..._voteAction(provider, again: true),
-            _PageButton(label: t.common.close, icon: Symbols.close_rounded, onPressed: vote.cancel),
-          ],
-        ],
+        console: !provider.isHost
+            ? null
+            : StageActions(
+                main: item == null ? null : _startButton(context, item),
+                others: [
+                  ..._voteAction(provider, again: true),
+                  StageButton(label: t.common.close, icon: Symbols.close_rounded, onPressed: vote.cancel),
+                ],
+              ),
       );
     }
 
@@ -943,44 +1021,47 @@ class _VoteScreen extends StatelessWidget {
     // Someone whose app closed stays in the room for a while.
     final expected = provider.participants.where((person) => person.connected || voted.contains(person.peerId)).length;
     final left = vote.suggestionsLeft;
-    final shelves = tonightShelves(context.watch<DiscoverProvider?>());
-    return CinemaScreen(
-      low: ballot.isNotEmpty,
-      posters: ballot.isNotEmpty
-          ? [for (final title in ballot) ?title.item]
-          : shelves.isEmpty
-          ? const []
-          : shelves.first.items,
-      label: t.watchTogether.vote.label,
-      labelIcon: icon,
-      title: t.watchTogether.vote.title,
-      details: Text(
-        ballot.isEmpty
-            ? t.watchTogether.vote.emptyHint(count: VoteSlip.maxSuggestions)
-            : [
-                t.watchTogether.vote.progress(count: voted.length, total: expected),
-                if (left <= 0) t.watchTogether.vote.noSuggestionsLeft,
-              ].join('\n'),
-        style: muted,
-      ),
-      actions: [
-        _PageButton(
-          label: t.watchTogether.vote.suggest,
-          icon: Symbols.add_rounded,
-          main: leaders.isEmpty || !provider.isHost,
-          autofocus: true,
-          onPressed: left <= 0 ? null : () => unawaited(_suggest(context, vote)),
-        ),
+    // Counting is the main thing once there is something to count.
+    final counts = provider.isHost && leaders.isNotEmpty;
+    final suggest = StageButton(
+      label: t.watchTogether.vote.suggest,
+      icon: Symbols.add_rounded,
+      main: !counts,
+      autofocus: true,
+      onPressed: left <= 0 ? null : () => unawaited(_suggest(context, vote)),
+    );
+    final decide = StageButton(
+      label: t.watchTogether.vote.decide,
+      icon: Symbols.trophy_rounded,
+      main: counts,
+      onPressed: leaders.isEmpty ? null : provider.decideVote,
+    );
+    final actions = StageActions(
+      main: counts ? decide : suggest,
+      others: [
+        if (counts) suggest,
         if (provider.isHost) ...[
-          _PageButton(
-            label: t.watchTogether.vote.decide,
-            icon: Symbols.trophy_rounded,
-            main: leaders.isNotEmpty,
-            onPressed: leaders.isEmpty ? null : provider.decideVote,
-          ),
-          _PageButton(label: t.watchTogether.vote.cancel, icon: Symbols.close_rounded, onPressed: vote.cancel),
+          if (!counts) decide,
+          StageButton(label: t.watchTogether.vote.cancel, icon: Symbols.close_rounded, onPressed: vote.cancel),
         ],
       ],
+    );
+    if (ballot.isEmpty) {
+      final shelves = tonightShelves(context.watch<DiscoverProvider?>());
+      return CinemaScreen(
+        posters: shelves.isEmpty ? const [] : shelves.first.items,
+        label: t.watchTogether.vote.label,
+        labelIcon: icon,
+        title: t.watchTogether.vote.title,
+        details: Text(t.watchTogether.vote.emptyHint(count: VoteSlip.maxSuggestions), style: muted),
+        console: actions,
+      );
+    }
+    return VoteBoard(
+      progress: t.watchTogether.vote.progress(count: voted.length, total: expected),
+      share: expected == 0 ? 0 : voted.length / expected,
+      note: left <= 0 ? t.watchTogether.vote.noSuggestionsLeft : null,
+      actions: actions,
     );
   }
 }
@@ -1010,26 +1091,31 @@ class _PlayingScreen extends StatelessWidget {
               style: TextStyle(fontSize: 14, height: 1.4, color: tokens(context).textMuted),
             )
           : null,
-      actions: [
-        if (provider.canJoinPlayback)
-          _PageButton(
-            label: t.watchTogether.joinCurrentPlayback,
-            icon: Symbols.play_arrow_rounded,
-            main: true,
-            autofocus: true,
-            onPressed: () => unawaited(provider.openRoomCopy()),
-          ),
-        if (provider.isHost)
-          _PageButton(label: t.watchTogether.stopMedia, icon: Symbols.stop_rounded, onPressed: provider.stopMedia),
-      ],
-      controls: const RoomRemote(),
+      console: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (provider.canJoinPlayback) ...[
+            StageActions(
+              main: StageButton(
+                label: t.watchTogether.joinCurrentPlayback,
+                icon: Symbols.play_arrow_rounded,
+                main: true,
+                autofocus: true,
+                onPressed: () => unawaited(provider.openRoomCopy()),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+          const RoomRemote(),
+        ],
+      ),
     );
   }
 }
 
 /// The code to come in by, and who runs the room.
-class _InvitePanel extends StatelessWidget {
-  const _InvitePanel();
+class _InviteSection extends StatelessWidget {
+  const _InviteSection();
 
   @override
   Widget build(BuildContext context) {
@@ -1037,117 +1123,197 @@ class _InvitePanel extends StatelessWidget {
     final tk = tokens(context);
     final code = provider.formattedRoomCode ?? '';
     final host = provider.host?.name;
-    return WatchPanel(
-      title: t.watchTogether.roomCode,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Semantics(
-            label: code,
-            child: RoomCodeBoxes(symbols: code.replaceAll('-', '')),
-          ),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: [
-              _PageButton(
-                label: t.watchTogether.shareInvite,
-                icon: Symbols.person_add_rounded,
-                height: 44,
-                main: true,
-                autofocus: true,
-                onPressed: () => unawaited(shareRoomInvite(context, code)),
-              ),
-              _PageButton(
-                label: t.watchTogether.copyCode,
-                icon: Symbols.content_copy_rounded,
-                height: 44,
-                onPressed: () => unawaited(copyRoomCode(context, code)),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Text(
-            toBulletedString([
-              if (provider.isHost)
-                t.watchTogether.youAreHost
-              else if (host != null)
-                t.watchTogether.hostedBy(name: host),
-              provider.control == owp.Control.everyone
-                  ? t.watchTogether.anyoneCanControl
-                  : t.watchTogether.hostControlsPlayback,
-              if (provider.isLocked) t.watchTogether.roomLocked,
-            ]),
-            style: TextStyle(fontSize: 13, height: 1.4, color: tk.textMuted),
-          ),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SectionTitle(t.watchTogether.roomCode),
+        Semantics(
+          label: code,
+          child: RoomCodeBoxes(symbols: code.replaceAll('-', '')),
+        ),
+        const SizedBox(height: 14),
+        StageButtonRow(
+          children: [
+            StageButton(
+              label: t.watchTogether.shareInvite,
+              icon: Symbols.person_add_rounded,
+              main: true,
+              autofocus: true,
+              onPressed: () => unawaited(shareRoomInvite(context, code)),
+            ),
+            StageButton(
+              label: t.watchTogether.copyCode,
+              icon: Symbols.content_copy_rounded,
+              onPressed: () => unawaited(copyRoomCode(context, code)),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Text(
+          toBulletedString([
+            if (provider.isHost) t.watchTogether.youAreHost else if (host != null) t.watchTogether.hostedBy(name: host),
+            provider.control == owp.Control.everyone
+                ? t.watchTogether.anyoneCanControl
+                : t.watchTogether.hostControlsPlayback,
+            if (provider.isLocked) t.watchTogether.roomLocked,
+          ]),
+          style: TextStyle(fontSize: 13, height: 1.4, color: tk.textMuted),
+        ),
+      ],
     );
   }
 }
 
-/// The code to come in by, the host's choices, and the way out.
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 14),
+    child: Text(
+      text,
+      style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, letterSpacing: -0.2, color: tokens(context).text),
+    ),
+  );
+}
+
+/// What the host decides for the room.
+class _HostSection extends StatelessWidget {
+  const _HostSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final provider = context.watch<WatchTogetherProvider>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SectionTitle(t.watchTogether.roomSettings),
+        ControlChoice(
+          everyone: provider.control == owp.Control.everyone,
+          expand: true,
+          onChanged: (value) => provider.setControl(value ? owp.Control.everyone : owp.Control.host),
+        ),
+        const SizedBox(height: 6),
+        FocusableSwitchListTile(
+          title: Text(t.watchTogether.lockRoom),
+          subtitle: Text(t.watchTogether.lockRoomDescription),
+          contentPadding: EdgeInsets.zero,
+          value: provider.isLocked,
+          onChanged: provider.setLocked,
+        ),
+      ],
+    );
+  }
+}
+
+/// The sync offset, folded away until someone's film runs early or late.
+class _OffsetSection extends StatefulWidget {
+  const _OffsetSection();
+
+  @override
+  State<_OffsetSection> createState() => _OffsetSectionState();
+}
+
+class _OffsetSectionState extends State<_OffsetSection> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = tokens(context);
+    final offset = context.select<WatchTogetherProvider, int>((provider) => provider.state.offsetMs);
+    void toggle() => setState(() => _open = !_open);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FocusableListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(t.watchTogether.syncOffset),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(watchOffsetText(offset), style: TextStyle(fontSize: 14, color: tk.textMuted)),
+              const SizedBox(width: 6),
+              AnimatedRotation(
+                turns: _open ? 0.5 : 0,
+                duration: tk.normal,
+                child: const AppIcon(Symbols.expand_more_rounded),
+              ),
+            ],
+          ),
+          onTap: toggle,
+        ),
+        AnimatedSize(
+          duration: tk.normal,
+          curve: Curves.easeOut,
+          alignment: Alignment.topCenter,
+          child: _open
+              ? const Padding(padding: EdgeInsets.only(bottom: 8), child: WatchOffsetSection(showTitle: false))
+              : const SizedBox(width: double.infinity),
+        ),
+      ],
+    );
+  }
+}
+
+/// The code to come in by, the host's choices, and the way out, in one card:
+/// a column beside the screen, two columns under it on an upright tablet.
 class _RoomOptions extends StatelessWidget {
   const _RoomOptions();
 
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<WatchTogetherProvider>();
-    final everyone = provider.control == owp.Control.everyone;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final line = Divider(height: 29, thickness: 1, color: tokens(context).outline);
+    final leave = StageButtonRow(
       children: [
-        const _InvitePanel(),
-        if (provider.isHost) ...[
-          const SizedBox(height: 16),
-          WatchPanel(
-            title: t.watchTogether.roomSettings,
-            padding: const EdgeInsets.only(top: 20, bottom: 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: ControlChoice(
-                    everyone: everyone,
-                    onChanged: (value) => provider.setControl(value ? owp.Control.everyone : owp.Control.host),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                FocusableSwitchListTile(
-                  title: Text(t.watchTogether.lockRoom),
-                  subtitle: Text(t.watchTogether.lockRoomDescription),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-                  value: provider.isLocked,
-                  onChanged: provider.setLocked,
-                ),
-              ],
-            ),
-          ),
-        ],
-        if (provider.hasMedia) ...[const SizedBox(height: 16), const WatchPanel(child: WatchOffsetSection())],
-        const SizedBox(height: 18),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: [
-            _PageButton(
-              label: t.watchTogether.leaveRoom,
-              icon: Symbols.logout_rounded,
-              height: 44,
-              onPressed: () => unawaited(confirmLeaveRoom(context)),
-            ),
-            if (provider.isHost)
-              _PageButton(
-                label: t.watchTogether.endRoom,
-                icon: Symbols.cancel_rounded,
-                height: 44,
-                onPressed: () => unawaited(confirmEndRoom(context)),
-              ),
-          ],
+        StageButton(
+          label: t.watchTogether.leaveRoom,
+          icon: Symbols.logout_rounded,
+          onPressed: () => unawaited(confirmLeaveRoom(context)),
         ),
+        if (provider.isHost)
+          StageButton(
+            label: t.watchTogether.endRoom,
+            icon: Symbols.cancel_rounded,
+            onPressed: () => unawaited(confirmEndRoom(context)),
+          ),
       ],
+    );
+    final settings = [if (provider.isHost) const _HostSection(), if (provider.hasMedia) const _OffsetSection()];
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final narrow = constraints.maxWidth < 330;
+        return WatchPanel(
+          padding: EdgeInsets.all(narrow ? 16 : 20),
+          child: constraints.maxWidth >= 600 && settings.isNotEmpty
+              ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [const _InviteSection(), const SizedBox(height: 18), leave],
+                      ),
+                    ),
+                    const SizedBox(width: 36),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: settings),
+                    ),
+                  ],
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const _InviteSection(),
+                    for (final section in settings) ...[line, section],
+                    line,
+                    leave,
+                  ],
+                ),
+        );
+      },
     );
   }
 }

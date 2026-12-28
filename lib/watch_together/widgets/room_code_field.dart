@@ -182,46 +182,57 @@ class _RoomCodeFieldState extends State<RoomCodeField> with SingleTickerProvider
                 ),
         ),
         const SizedBox(height: 16),
-        // In a long language, or in large text, one button goes under the other.
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
+        // A long language shrinks to its half of the line.
+        Row(
           children: [
-            FocusableButton(
-              focusNode: _joinFocus,
-              useBackgroundFocus: true,
-              onPressed: widget.enabled ? _join : null,
-              onNavigateUp: _fieldFocus.requestFocus,
-              onNavigateRight: _pasteFocus.requestFocus,
-              child: AuroraButton(
-                height: 44,
+            Expanded(
+              child: FocusableButton(
+                focusNode: _joinFocus,
+                useBackgroundFocus: true,
                 onPressed: widget.enabled ? _join : null,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (widget.joining) ...[const LoadingIndicatorBox(size: 18), const SizedBox(width: 10)],
-                    Text(widget.joining ? t.watchTogether.joiningRoom : t.watchTogether.joinRoom),
-                  ],
+                onNavigateUp: _fieldFocus.requestFocus,
+                onNavigateRight: _pasteFocus.requestFocus,
+                child: AuroraButton(
+                  height: 44,
+                  expand: true,
+                  onPressed: widget.enabled ? _join : null,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (widget.joining) ...[const LoadingIndicatorBox(size: 18), const SizedBox(width: 10)],
+                        Text(widget.joining ? t.watchTogether.joiningRoom : t.watchTogether.joinRoom),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
+            const SizedBox(width: 8),
             // While a join is under way, the way out of it.
-            FocusableButton(
-              focusNode: _pasteFocus,
-              useBackgroundFocus: true,
-              onPressed: second,
-              onNavigateUp: _fieldFocus.requestFocus,
-              onNavigateLeft: _joinFocus.requestFocus,
-              child: GlassButton(
-                size: 44,
+            Expanded(
+              child: FocusableButton(
+                focusNode: _pasteFocus,
+                useBackgroundFocus: true,
                 onPressed: second,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AppIcon(widget.joining ? Symbols.close_rounded : Symbols.content_paste_rounded, size: 18),
-                    const SizedBox(width: 8),
-                    Text(widget.joining ? t.common.cancel : t.watchTogether.paste),
-                  ],
+                onNavigateUp: _fieldFocus.requestFocus,
+                onNavigateLeft: _joinFocus.requestFocus,
+                child: GlassButton(
+                  size: 44,
+                  expand: true,
+                  onPressed: second,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AppIcon(widget.joining ? Symbols.close_rounded : Symbols.content_paste_rounded, size: 18),
+                        const SizedBox(width: 8),
+                        Text(widget.joining ? t.common.cancel : t.watchTogether.paste),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -236,9 +247,6 @@ class _RoomCodeFieldState extends State<RoomCodeField> with SingleTickerProvider
 class RoomCodeBoxes extends StatelessWidget {
   const RoomCodeBoxes({super.key, required this.symbols, this.focused = false, this.failed = false});
 
-  static const _gap = 8.0;
-  static const _middle = 22.0;
-
   final String symbols;
   final bool focused;
   final bool failed;
@@ -250,7 +258,10 @@ class RoomCodeBoxes extends StatelessWidget {
     return ExcludeSemantics(
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final width = ((constraints.maxWidth - _gap * 4 - _middle) / 6).clamp(30.0, 58.0);
+          final narrow = constraints.maxWidth < 260;
+          final gap = narrow ? 5.0 : 8.0;
+          final middle = narrow ? 16.0 : 22.0;
+          final width = ((constraints.maxWidth - gap * 4 - middle) / 6).clamp(24.0, 58.0);
           Widget box(int index) {
             final next = focused && index == math.min(symbols.length, 5);
             return AnimatedContainer(
@@ -282,11 +293,11 @@ class RoomCodeBoxes extends StatelessWidget {
               for (var i = 0; i < 6; i++) ...[
                 if (i == 3)
                   SizedBox(
-                    width: _middle,
+                    width: middle,
                     child: Center(child: Container(width: 9, height: 2, color: tk.text.withValues(alpha: 0.35))),
                   )
                 else if (i > 0)
-                  const SizedBox(width: _gap),
+                  SizedBox(width: gap),
                 box(i),
               ],
             ],

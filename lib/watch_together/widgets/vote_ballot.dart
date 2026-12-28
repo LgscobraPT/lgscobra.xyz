@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:openwatchparty/openwatchparty.dart' as owp;
@@ -17,6 +19,94 @@ import '../../widgets/optimized_media_image.dart';
 import '../providers/watch_together_provider.dart';
 import '../services/movie_night.dart';
 import '../services/tonight_titles.dart';
+import 'cinema_screen.dart';
+
+/// The vote while it runs: how far it is, what can be done, and the ballot.
+class VoteBoard extends StatelessWidget {
+  const VoteBoard({super.key, required this.progress, required this.share, required this.actions, this.note});
+
+  final String progress;
+
+  /// Of the room, how many have voted, from 0 to 1.
+  final double share;
+  final String? note;
+  final Widget actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = tokens(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final inset = stageInset(width);
+        final radius = BorderRadius.circular(width < 560 ? 20 : 26);
+        return Container(
+          padding: EdgeInsets.all(inset),
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            border: Border.all(color: tk.text.withValues(alpha: 0.12)),
+            gradient: LinearGradient(
+              begin: Alignment.topRight,
+              end: Alignment.bottomLeft,
+              colors: [Color.lerp(tk.auroraColors[0], tk.surface, 0.25)!, tk.surface],
+              stops: const [0, 0.6],
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Flexible(
+                    child: StageLabel(
+                      text: t.watchTogether.vote.label,
+                      icon: const AppIcon(Symbols.how_to_vote_rounded, fill: 1, size: 16),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                    progress,
+                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: tk.textMuted),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(t.watchTogether.vote.title, style: stageTitleStyle(tk, width * 0.8)),
+              const SizedBox(height: 14),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(3),
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(end: share.clamp(0.0, 1.0)),
+                  duration: tk.slow,
+                  curve: Curves.easeOut,
+                  builder: (context, value, _) => SizedBox(
+                    height: 5,
+                    child: ColoredBox(
+                      color: tk.text.withValues(alpha: 0.10),
+                      child: FractionallySizedBox(
+                        alignment: Alignment.centerLeft,
+                        widthFactor: value,
+                        child: DecoratedBox(decoration: BoxDecoration(gradient: tk.auroraLine)),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 18),
+              if (note case final note?) ...[
+                Text(note, style: TextStyle(fontSize: 13.5, height: 1.4, color: tk.textMuted)),
+                const SizedBox(height: 12),
+              ],
+              actions,
+              const SizedBox(height: 20),
+              const VoteBallot(),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
 
 /// The titles the room votes on, as posters. Pressing one gives or takes back
 /// this user's vote; the faces on it are the people who voted for it.
@@ -35,8 +125,12 @@ class VoteBallot extends StatelessWidget {
       builder: (context, constraints) {
         final compact = constraints.maxWidth < 560;
         final spacing = compact ? 12.0 : 16.0;
-        final perRow = (constraints.maxWidth / (compact ? 118 : 158)).floor().clamp(2, 7);
-        final width = (constraints.maxWidth - spacing * (perRow - 1)) / perRow;
+        final fits = ((constraints.maxWidth + spacing) / (compact ? 100 : 132)).floor().clamp(2, 8);
+        // A row of posters leaves the window room for what is around it.
+        final widest = (MediaQuery.sizeOf(context).height * 0.26).clamp(96.0, 260.0);
+        final fewest = ((constraints.maxWidth + spacing) / (widest + spacing)).ceil();
+        final perRow = math.max(fewest, math.min(fits, ballot.length));
+        final width = math.min(widest, (constraints.maxWidth - spacing * (perRow - 1)) / perRow);
         return Wrap(
           spacing: spacing,
           runSpacing: spacing,
@@ -50,6 +144,7 @@ class VoteBallot extends StatelessWidget {
                   people: provider.participants,
                   mine: vote.votedFor(title),
                   leads: winner == null ? leaders.contains(title.itemId) : winner == title.itemId,
+                  narrow: width < 115,
                   dimmed: winner != null && winner != title.itemId,
                   onVote: vote.isOpen ? () => vote.toggleVote(title) : null,
                   onWithdraw: vote.isOpen && vote.suggested(title) ? () => vote.withdraw(title) : null,
@@ -69,6 +164,7 @@ class _Candidate extends StatefulWidget {
     required this.mine,
     required this.leads,
     required this.dimmed,
+    required this.narrow,
     required this.onVote,
     required this.onWithdraw,
   });
@@ -80,6 +176,9 @@ class _Candidate extends StatefulWidget {
   final bool mine;
   final bool leads;
   final bool dimmed;
+
+  /// Too narrow for more than the name of who suggested it.
+  final bool narrow;
   final VoidCallback? onVote;
   final VoidCallback? onWithdraw;
 
@@ -140,7 +239,11 @@ class _CandidateState extends State<_Candidate> {
                   style: TextStyle(fontSize: 13.5, height: 1.3, fontWeight: FontWeight.w700, color: tk.text),
                 ),
                 Text(
-                  suggestedBy == null ? votes : t.watchTogether.vote.suggestedBy(name: suggestedBy),
+                  suggestedBy == null
+                      ? votes
+                      : widget.narrow
+                      ? suggestedBy
+                      : t.watchTogether.vote.suggestedBy(name: suggestedBy),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 12, height: 1.35, color: tk.textMuted),
