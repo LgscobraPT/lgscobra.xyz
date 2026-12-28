@@ -96,6 +96,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$services$pt_PT services = _Translations$services$pt_PT._(_root);
 	@override late final _Translations$addServer$pt_PT addServer = _Translations$addServer$pt_PT._(_root);
 	@override late final _Translations$deepLinks$pt_PT deepLinks = _Translations$deepLinks$pt_PT._(_root);
+	@override late final _Translations$yearReview$pt_PT yearReview = _Translations$yearReview$pt_PT._(_root);
 }
 
 // Path: cinema
@@ -2579,6 +2580,53 @@ class _Translations$deepLinks$pt_PT extends Translations$deepLinks$en {
 	@override String openAsProfile({required Object name}) => 'Abrir como ${name}';
 	@override String get copy => 'Copiar';
 	@override String get copied => 'Link copiado';
+}
+
+// Path: yearReview
+class _Translations$yearReview$pt_PT extends Translations$yearReview$pt {
+	_Translations$yearReview$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'O teu ano';
+	@override String yours({required Object year}) => 'O teu ${year}';
+	@override String get everything => 'Tudo até agora';
+	@override String get allTime => 'Desde sempre';
+	@override String get hoursWatched => 'horas vistas';
+	@override String get minutesWatched => 'minutos vistos';
+	@override String hours({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} hora',
+		other: '${n} horas',
+	);
+	@override String films({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} filme',
+		other: '${n} filmes',
+	);
+	@override String episodes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} episódio',
+		other: '${n} episódios',
+	);
+	@override String fullDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'É ${n} dia e noite inteiro.',
+		other: 'São ${n} dias e noites inteiros.',
+	);
+	@override String busiestMonth({required Object month}) => 'O teu maior mês foi ${month}';
+	@override String inMonth({required Object time}) => '${time} em frente ao ecrã';
+	@override String get topFilms => 'Os teus filmes';
+	@override String get topSeries => 'As tuas séries';
+	@override String topGenre({required Object genre}) => 'Sobretudo ${genre}';
+	@override String summary({required Object name, required Object year}) => '${name}, ${year}';
+	@override String summaryAll({required Object name}) => '${name}, até agora';
+	@override String get howCounted => 'Contado a partir da última vez que cada título foi visto. Os títulos que já não estão no servidor ficam de fora.';
+	@override String get empty => 'Ainda não há nada aqui';
+	@override String get emptyHint => 'Os filmes e episódios aparecem aqui depois de os veres.';
+	@override String get failed => 'Não foi possível carregar o teu histórico.';
+	@override String ready({required Object year}) => 'O teu ${year} está pronto';
+	@override String get readyHint => 'As horas, os filmes e as séries que fizeram o teu ano.';
+	@override String get open => 'Ver';
+	@override String get next => 'Seguinte';
+	@override String get previous => 'Anterior';
 }
 
 // Path: appIcon.names
@@ -5934,6 +5982,32 @@ extension on TranslationsPtPt {
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Abrir como ${name}',
 			'deepLinks.copy' => 'Copiar',
 			'deepLinks.copied' => 'Link copiado',
+			'yearReview.title' => 'O teu ano',
+			'yearReview.yours' => ({required Object year}) => 'O teu ${year}',
+			'yearReview.everything' => 'Tudo até agora',
+			'yearReview.allTime' => 'Desde sempre',
+			'yearReview.hoursWatched' => 'horas vistas',
+			'yearReview.minutesWatched' => 'minutos vistos',
+			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} hora', other: '${n} horas', ), 
+			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} filme', other: '${n} filmes', ), 
+			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio', other: '${n} episódios', ), 
+			'yearReview.fullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'É ${n} dia e noite inteiro.', other: 'São ${n} dias e noites inteiros.', ), 
+			'yearReview.busiestMonth' => ({required Object month}) => 'O teu maior mês foi ${month}',
+			'yearReview.inMonth' => ({required Object time}) => '${time} em frente ao ecrã',
+			'yearReview.topFilms' => 'Os teus filmes',
+			'yearReview.topSeries' => 'As tuas séries',
+			'yearReview.topGenre' => ({required Object genre}) => 'Sobretudo ${genre}',
+			'yearReview.summary' => ({required Object name, required Object year}) => '${name}, ${year}',
+			'yearReview.summaryAll' => ({required Object name}) => '${name}, até agora',
+			'yearReview.howCounted' => 'Contado a partir da última vez que cada título foi visto. Os títulos que já não estão no servidor ficam de fora.',
+			'yearReview.empty' => 'Ainda não há nada aqui',
+			'yearReview.emptyHint' => 'Os filmes e episódios aparecem aqui depois de os veres.',
+			'yearReview.failed' => 'Não foi possível carregar o teu histórico.',
+			'yearReview.ready' => ({required Object year}) => 'O teu ${year} está pronto',
+			'yearReview.readyHint' => 'As horas, os filmes e as séries que fizeram o teu ano.',
+			'yearReview.open' => 'Ver',
+			'yearReview.next' => 'Seguinte',
+			'yearReview.previous' => 'Anterior',
 			_ => null,
 		};
 	}

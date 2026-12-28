@@ -51,6 +51,7 @@ import '../models/transcode_quality_preset.dart';
 import '../media/media_source_info.dart';
 import '../media/media_sort.dart';
 import '../media/media_version.dart';
+import '../media/year_review.dart';
 import '../utils/app_logger.dart';
 import '../utils/app_version.dart';
 import '../utils/device_identity.dart';
@@ -95,6 +96,7 @@ import '../utils/codec_utils.dart';
 
 part 'jellyfin_client/parts/viewer_profiles.dart';
 part 'jellyfin_client/parts/shelves.dart';
+part 'jellyfin_client/parts/year_review.dart';
 part 'jellyfin_client/parts/account_preferences.dart';
 part 'jellyfin_client/parts/browse.dart';
 part 'jellyfin_client/parts/music.dart';
@@ -281,6 +283,7 @@ class JellyfinClient
         _JellyfinClientInternals,
         _JellyfinViewerMethods,
         _JellyfinShelfMethods,
+        _JellyfinYearReviewMethods,
         _JellyfinAccountPreferencesMethods,
         _JellyfinBrowseMethods,
         _JellyfinMusicMethods,

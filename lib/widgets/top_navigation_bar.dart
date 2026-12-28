@@ -22,6 +22,7 @@ import '../providers/libraries_provider.dart';
 import '../screens/companion_remote/mobile_remote_screen.dart';
 import '../screens/profile/profile_switch_screen.dart';
 import '../screens/profile/profile_teardown.dart';
+import '../screens/year_review/year_review_screen.dart';
 import '../services/fullscreen_state_manager.dart';
 import '../theme/aurora.dart';
 import '../theme/mono_tokens.dart';
@@ -161,6 +162,8 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
             rootNavigator: true,
           ).push(MaterialPageRoute<void>(builder: (_) => const ProfileSwitchScreen())),
         );
+      case 'year_review':
+        unawaited(openYearReview(context));
       case 'settings':
         widget.onDestinationSelected(NavigationTabId.settings);
       case 'refresh':
@@ -207,6 +210,8 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
         ),
       if (others.isNotEmpty) const AppMenuDivider(),
       AppMenuItem<String>(value: 'manage_profiles', icon: Symbols.group_rounded, label: t.profiles.sectionTitle),
+      if (!widget.isOffline)
+        AppMenuItem<String>(value: 'year_review', icon: Symbols.auto_awesome_rounded, label: t.yearReview.title),
       AppMenuItem<String>(value: 'settings', icon: Symbols.settings_rounded, label: t.common.settings),
       AppMenuItem<String>(value: 'remote', icon: Symbols.phone_android_rounded, label: t.companionRemote.title),
       AppMenuItem<String>(value: 'refresh', icon: Symbols.refresh_rounded, label: t.common.refresh),
