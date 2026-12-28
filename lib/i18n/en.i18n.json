@@ -2674,5 +2674,45 @@
     "openAsProfile": "Open as ${name}",
     "copy": "Copy",
     "copied": "Link copied"
+  },
+  "yearReview": {
+    "title": "Year in review",
+    "yours": "Your ${year}",
+    "everything": "Everything so far",
+    "allTime": "All time",
+    "hoursWatched": "hours watched",
+    "minutesWatched": "minutes watched",
+    "hours": {
+      "one": "${n} hour",
+      "other": "${n} hours"
+    },
+    "films": {
+      "one": "${n} film",
+      "other": "${n} films"
+    },
+    "episodes": {
+      "one": "${n} episode",
+      "other": "${n} episodes"
+    },
+    "fullDays": {
+      "one": "That is ${n} full day and night.",
+      "other": "That is ${n} full days and nights."
+    },
+    "busiestMonth": "${month} was your biggest month",
+    "inMonth": "${time} in front of the screen",
+    "topFilms": "Your films",
+    "topSeries": "Your series",
+    "topGenre": "Mostly ${genre}",
+    "summary": "${name}, ${year}",
+    "summaryAll": "${name}, so far",
+    "howCounted": "Counted from the last time each title was watched. Titles no longer on the server are left out.",
+    "empty": "Nothing here yet",
+    "emptyHint": "Films and episodes show up here once you have watched them.",
+    "failed": "Your history could not be loaded.",
+    "ready": "Your ${year} is ready",
+    "readyHint": "The hours, films and series that made your year.",
+    "open": "See it",
+    "next": "Next",
+    "previous": "Previous"
   }
 }

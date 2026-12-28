@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:collection';
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,7 +18,14 @@ abstract interface class ViewerStore {
 /// Where one title stands for one viewer.
 @immutable
 class WatchEntry {
-  const WatchEntry({required this.positionMs, required this.played, required this.at, this.seriesId, this.seasonId});
+  const WatchEntry({
+    required this.positionMs,
+    required this.played,
+    required this.at,
+    this.seriesId,
+    this.seasonId,
+    int? plays,
+  }) : plays = plays ?? (played ? 1 : 0);
 
   final int positionMs;
   final bool played;
@@ -27,7 +35,10 @@ class WatchEntry {
   final String? seriesId;
   final String? seasonId;
 
-  List<Object?> toJson() => [positionMs, played ? 1 : 0, at, seriesId, seasonId];
+  /// How often it was watched to the end.
+  final int plays;
+
+  List<Object?> toJson() => [positionMs, played ? 1 : 0, at, seriesId, seasonId, if (plays > 1) plays];
 
   static WatchEntry? fromJson(Object? json) {
     if (json is! List || json.length < 3) return null;
@@ -39,6 +50,7 @@ class WatchEntry {
       at: at.toInt(),
       seriesId: json.length > 3 ? json[3] as String? : null,
       seasonId: json.length > 4 ? json[4] as String? : null,
+      plays: json.length > 5 ? (json[5] as num?)?.toInt() : null,
     );
   }
 }
@@ -125,6 +137,9 @@ class ViewerHistory {
 
   WatchEntry? operator [](String itemId) => _entries[itemId];
 
+  /// Every title with a place in the history, by item id.
+  late final Map<String, WatchEntry> entries = UnmodifiableMapView(_entries);
+
   /// Titles stopped part-way, latest first.
   List<String> get resumable => _latestFirst((entry) => entry.positionMs > 0).map((e) => e.key).toList();
 
@@ -159,6 +174,8 @@ class ViewerHistory {
       itemId,
       positionMs: finished || !started ? 0 : position.inMilliseconds,
       played: finished || (previous?.played ?? false),
+      // Reports go on through the credits; only the first past the line counts.
+      finishedAgain: finished && (previous?.played ?? false) && previous!.positionMs > 0,
       pushIn: _pushWhilePlaying,
     );
   }
@@ -168,7 +185,13 @@ class ViewerHistory {
     _put(itemId, positionMs: 0, played: played, pushIn: _pushAfterMark);
   }
 
-  void _put(String itemId, {required int positionMs, required bool played, required Duration pushIn}) {
+  void _put(
+    String itemId, {
+    required int positionMs,
+    required bool played,
+    required Duration pushIn,
+    bool finishedAgain = false,
+  }) {
     final previous = _entries[itemId];
     final lineage = _lineage[itemId];
     _entries[itemId] = WatchEntry(
@@ -177,6 +200,7 @@ class ViewerHistory {
       at: DateTime.now().millisecondsSinceEpoch,
       seriesId: lineage?.seriesId ?? previous?.seriesId,
       seasonId: lineage?.seasonId ?? previous?.seasonId,
+      plays: played ? math.max(previous?.plays ?? 0, 1) + (finishedAgain ? 1 : 0) : 0,
     );
     unawaited(_saveOnDevice());
     _pushSoon(pushIn);

@@ -61,6 +61,7 @@ import 'keyboard_shortcuts_screen.dart';
 import 'logs_screen.dart';
 import 'playback_settings_screen.dart';
 import '../profile/profile_switch_screen.dart';
+import '../year_review/year_review_screen.dart';
 import 'services_settings_screen.dart';
 import 'settings_utils.dart';
 import 'supporter_settings_tile.dart';
@@ -371,6 +372,12 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
           },
         ),
         _buildProfilesTile(context),
+        SettingNavigationTile(
+          icon: Symbols.auto_awesome_rounded,
+          title: t.yearReview.title,
+          subtitle: t.yearReview.readyHint,
+          onTap: () => unawaited(openYearReview(context)),
+        ),
         if (context.select<AccountPreferencesController, bool>((c) => c.accounts.isNotEmpty))
           _buildAccountPreferencesTile(context),
       ],

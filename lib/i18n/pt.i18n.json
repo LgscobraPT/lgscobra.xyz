@@ -2674,5 +2674,45 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "yearReview": {
+    "title": "Seu ano",
+    "yours": "Seu ${year}",
+    "everything": "Tudo até agora",
+    "allTime": "Desde sempre",
+    "hoursWatched": "horas assistidas",
+    "minutesWatched": "minutos assistidos",
+    "hours": {
+      "one": "${n} hora",
+      "other": "${n} horas"
+    },
+    "films": {
+      "one": "${n} filme",
+      "other": "${n} filmes"
+    },
+    "episodes": {
+      "one": "${n} episódio",
+      "other": "${n} episódios"
+    },
+    "fullDays": {
+      "one": "É ${n} dia e noite inteiro.",
+      "other": "São ${n} dias e noites inteiros."
+    },
+    "busiestMonth": "Seu maior mês foi ${month}",
+    "inMonth": "${time} na frente da tela",
+    "topFilms": "Seus filmes",
+    "topSeries": "Suas séries",
+    "topGenre": "Sobretudo ${genre}",
+    "summary": "${name}, ${year}",
+    "summaryAll": "${name}, até agora",
+    "howCounted": "Contado a partir da última vez que cada título foi assistido. Títulos que não estão mais no servidor ficam de fora.",
+    "empty": "Ainda não há nada aqui",
+    "emptyHint": "Os filmes e episódios aparecem aqui depois que você assiste.",
+    "failed": "Não foi possível carregar seu histórico.",
+    "ready": "Seu ${year} está pronto",
+    "readyHint": "As horas, os filmes e as séries que fizeram seu ano.",
+    "open": "Ver",
+    "next": "Próximo",
+    "previous": "Anterior"
   }
 }

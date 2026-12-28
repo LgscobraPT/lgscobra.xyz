@@ -94,6 +94,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$seerr$pt seerr = Translations$seerr$pt.internal(_root);
 	@override late final Translations$services$pt services = Translations$services$pt.internal(_root);
 	@override late final Translations$addServer$pt addServer = Translations$addServer$pt.internal(_root);
+	@override late final Translations$yearReview$pt yearReview = Translations$yearReview$pt.internal(_root);
 }
 
 // Path: cinema
@@ -2544,6 +2545,53 @@ class Translations$addServer$pt extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'O servidor redirecionou para outro host. Insira diretamente a URL final do ${product}.';
 	@override String get redirectInsecure => 'O servidor redirecionou de HTTPS para uma URL insegura';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'O servidor redirecionou para uma URL não compatível. Insira diretamente a URL final do ${product}.';
+}
+
+// Path: yearReview
+class Translations$yearReview$pt extends Translations$yearReview$en {
+	Translations$yearReview$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Seu ano';
+	@override String yours({required Object year}) => 'Seu ${year}';
+	@override String get everything => 'Tudo até agora';
+	@override String get allTime => 'Desde sempre';
+	@override String get hoursWatched => 'horas assistidas';
+	@override String get minutesWatched => 'minutos assistidos';
+	@override String hours({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} hora',
+		other: '${n} horas',
+	);
+	@override String films({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} filme',
+		other: '${n} filmes',
+	);
+	@override String episodes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} episódio',
+		other: '${n} episódios',
+	);
+	@override String fullDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'É ${n} dia e noite inteiro.',
+		other: 'São ${n} dias e noites inteiros.',
+	);
+	@override String busiestMonth({required Object month}) => 'Seu maior mês foi ${month}';
+	@override String inMonth({required Object time}) => '${time} na frente da tela';
+	@override String get topFilms => 'Seus filmes';
+	@override String get topSeries => 'Suas séries';
+	@override String topGenre({required Object genre}) => 'Sobretudo ${genre}';
+	@override String summary({required Object name, required Object year}) => '${name}, ${year}';
+	@override String summaryAll({required Object name}) => '${name}, até agora';
+	@override String get howCounted => 'Contado a partir da última vez que cada título foi assistido. Títulos que não estão mais no servidor ficam de fora.';
+	@override String get empty => 'Ainda não há nada aqui';
+	@override String get emptyHint => 'Os filmes e episódios aparecem aqui depois que você assiste.';
+	@override String get failed => 'Não foi possível carregar seu histórico.';
+	@override String ready({required Object year}) => 'Seu ${year} está pronto';
+	@override String get readyHint => 'As horas, os filmes e as séries que fizeram seu ano.';
+	@override String get open => 'Ver';
+	@override String get next => 'Próximo';
+	@override String get previous => 'Anterior';
 }
 
 // Path: appIcon.names
@@ -5928,6 +5976,32 @@ extension on TranslationsPt {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'O servidor redirecionou para outro host. Insira diretamente a URL final do ${product}.',
 			'addServer.redirectInsecure' => 'O servidor redirecionou de HTTPS para uma URL insegura',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'O servidor redirecionou para uma URL não compatível. Insira diretamente a URL final do ${product}.',
+			'yearReview.title' => 'Seu ano',
+			'yearReview.yours' => ({required Object year}) => 'Seu ${year}',
+			'yearReview.everything' => 'Tudo até agora',
+			'yearReview.allTime' => 'Desde sempre',
+			'yearReview.hoursWatched' => 'horas assistidas',
+			'yearReview.minutesWatched' => 'minutos assistidos',
+			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} hora', other: '${n} horas', ), 
+			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} filme', other: '${n} filmes', ), 
+			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio', other: '${n} episódios', ), 
+			'yearReview.fullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'É ${n} dia e noite inteiro.', other: 'São ${n} dias e noites inteiros.', ), 
+			'yearReview.busiestMonth' => ({required Object month}) => 'Seu maior mês foi ${month}',
+			'yearReview.inMonth' => ({required Object time}) => '${time} na frente da tela',
+			'yearReview.topFilms' => 'Seus filmes',
+			'yearReview.topSeries' => 'Suas séries',
+			'yearReview.topGenre' => ({required Object genre}) => 'Sobretudo ${genre}',
+			'yearReview.summary' => ({required Object name, required Object year}) => '${name}, ${year}',
+			'yearReview.summaryAll' => ({required Object name}) => '${name}, até agora',
+			'yearReview.howCounted' => 'Contado a partir da última vez que cada título foi assistido. Títulos que não estão mais no servidor ficam de fora.',
+			'yearReview.empty' => 'Ainda não há nada aqui',
+			'yearReview.emptyHint' => 'Os filmes e episódios aparecem aqui depois que você assiste.',
+			'yearReview.failed' => 'Não foi possível carregar seu histórico.',
+			'yearReview.ready' => ({required Object year}) => 'Seu ${year} está pronto',
+			'yearReview.readyHint' => 'As horas, os filmes e as séries que fizeram seu ano.',
+			'yearReview.open' => 'Ver',
+			'yearReview.next' => 'Próximo',
+			'yearReview.previous' => 'Anterior',
 			_ => null,
 		};
 	}

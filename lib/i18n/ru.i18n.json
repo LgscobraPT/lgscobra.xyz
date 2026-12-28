@@ -2698,5 +2698,53 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "yearReview": {
+    "title": "",
+    "yours": "",
+    "everything": "",
+    "allTime": "",
+    "hoursWatched": "",
+    "minutesWatched": "",
+    "hours": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "films": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "fullDays": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "busiestMonth": "",
+    "inMonth": "",
+    "topFilms": "",
+    "topSeries": "",
+    "topGenre": "",
+    "summary": "",
+    "summaryAll": "",
+    "howCounted": "",
+    "empty": "",
+    "emptyHint": "",
+    "failed": "",
+    "ready": "",
+    "readyHint": "",
+    "open": "",
+    "next": "",
+    "previous": ""
   }
 }
