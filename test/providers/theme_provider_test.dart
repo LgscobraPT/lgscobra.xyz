@@ -52,7 +52,7 @@ void main() {
     test('exposes a non-null themeMode immediately and flips after init', () async {
       final p = _provider();
       // The constructor synchronously sets _themeMode to system.
-      expect(p.themeMode, settings.ThemeMode.system);
+      expect(p.themeMode, settings.ThemeMode.cobra);
 
       // After init the value reflects what's persisted (default).
       // First-run default is computed by the EnumPref; it is one of the four
@@ -298,10 +298,9 @@ void main() {
         final p = _provider(supporter);
         await Future.delayed(Duration.zero);
 
-        expect(p.themeMode, settings.ThemeMode.system);
-        expect(p.materialThemeMode, material.ThemeMode.system);
-        expect(identical(p.lightTheme, monoTheme(MonoPalette.light)), isTrue);
-        expect(identical(p.darkTheme, monoTheme(MonoPalette.dark)), isTrue);
+        expect(p.themeMode, settings.ThemeMode.cobra);
+        expect(p.materialThemeMode, material.ThemeMode.dark);
+        expect(identical(p.darkTheme, monoTheme(MonoPalette.cobra)), isTrue);
         expect(svc.read(settings.SettingsService.themeMode), mode);
         expect(svc.read(settings.SettingsService.customThemePalette), _custom);
         expect(p.lockedStoredThemeMode, mode);
@@ -322,7 +321,7 @@ void main() {
       });
     }
 
-    test('losing the entitlement falls back to System without touching the stored choice', () async {
+    test('losing the entitlement falls back to the default without touching the stored choice', () async {
       final svc = await _store(settings.ThemeMode.glacier);
       await svc.write(settings.SettingsService.supporterEntitlementCached, true);
       final platform = FakeInAppPurchasePlatform();
@@ -340,7 +339,7 @@ void main() {
       await supporter.init();
 
       expect(supporter.isUnlocked, isFalse);
-      expect(p.themeMode, settings.ThemeMode.system);
+      expect(p.themeMode, settings.ThemeMode.cobra);
       expect(svc.read(settings.SettingsService.themeMode), settings.ThemeMode.glacier);
     });
 
@@ -356,13 +355,13 @@ void main() {
       expect(p.lockedStoredThemeMode, settings.ThemeMode.glacier);
       notified = 0;
 
-      // Another locked perk paints the same System, but the saved choice moved.
+      // Another locked perk paints the same default, but the saved choice moved.
       await svc.write(settings.SettingsService.themeMode, settings.ThemeMode.forest);
       expect(notified, 1);
-      expect(p.themeMode, settings.ThemeMode.system);
+      expect(p.themeMode, settings.ThemeMode.cobra);
       expect(p.lockedStoredThemeMode, settings.ThemeMode.forest);
 
-      // Custom with nothing saved would paint System even if unlocked.
+      // Custom with nothing saved would paint the default even if unlocked.
       await svc.write(settings.SettingsService.themeMode, settings.ThemeMode.custom);
       expect(p.lockedStoredThemeMode, isNull);
     });
@@ -379,7 +378,7 @@ void main() {
       final svc = await _store(settings.ThemeMode.forest);
       final p = _provider(_supporter(SupporterAvailability.hidden));
       await Future.delayed(Duration.zero);
-      expect(p.themeMode, settings.ThemeMode.system);
+      expect(p.themeMode, settings.ThemeMode.cobra);
       expect(svc.read(settings.SettingsService.themeMode), settings.ThemeMode.forest);
 
       await p.setThemeMode(settings.ThemeMode.oled);
@@ -391,7 +390,7 @@ void main() {
       await _store(settings.ThemeMode.custom);
       final p = _provider();
       await Future.delayed(Duration.zero);
-      expect(p.themeMode, settings.ThemeMode.system);
+      expect(p.themeMode, settings.ThemeMode.cobra);
       expect(p.customPalette, isNull);
     });
 
@@ -448,38 +447,38 @@ void main() {
       expect(SupporterService.startupUnlocked(svc), live.isUnlocked);
     });
 
-    group('on TV, where a fresh install starts on OLED', () {
+    group('on TV, where a fresh install starts on the default', () {
       setUp(() => TvDetectionService.debugSetAppleTVOverride(true));
       tearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
 
-      test('a locked perk paints OLED and keeps the stored choice', () async {
+      test('a locked perk paints the default and keeps the stored choice', () async {
         final svc = await _store(settings.ThemeMode.glacier);
         final p = _provider(_supporter(SupporterAvailability.purchasable));
         await Future.delayed(Duration.zero);
 
-        expect(p.themeMode, settings.ThemeMode.oled);
+        expect(p.themeMode, settings.ThemeMode.cobra);
         expect(p.materialThemeMode, material.ThemeMode.dark);
-        expect(p.darkTheme.scaffoldBackgroundColor, MonoPalette.oled.bg);
+        expect(p.darkTheme.scaffoldBackgroundColor, MonoPalette.cobra.bg);
         expect(p.lockedStoredThemeMode, settings.ThemeMode.glacier);
         expect(svc.read(settings.SettingsService.themeMode), settings.ThemeMode.glacier);
       });
 
-      test('Custom with no saved palette paints OLED', () async {
+      test('Custom with no saved palette paints the default', () async {
         await _store(settings.ThemeMode.custom);
         final p = _provider();
         await Future.delayed(Duration.zero);
 
-        expect(p.themeMode, settings.ThemeMode.oled);
+        expect(p.themeMode, settings.ThemeMode.cobra);
         expect(p.lockedStoredThemeMode, isNull);
       });
 
-      test('the startup resolution lands on the same OLED fallback', () async {
+      test('the startup resolution lands on the same the default fallback', () async {
         final svc = await _store(settings.ThemeMode.ember);
         final p = _provider(_supporter(SupporterAvailability.purchasable));
         await Future.delayed(Duration.zero);
 
         final startup = ThemeProvider.resolveStored(svc, unlocked: false);
-        expect(startup.mode, settings.ThemeMode.oled);
+        expect(startup.mode, settings.ThemeMode.cobra);
         expect(startup.mode, p.themeMode);
         expect(ThemeProvider.materialThemeModeFor(startup.palette), p.materialThemeMode);
         expect(identical(ThemeProvider.darkThemeFor(startup.palette), p.darkTheme), isTrue);

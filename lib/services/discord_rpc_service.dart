@@ -101,7 +101,11 @@ class DiscordRPCService {
 
   final DiscordRPC Function() _rpcFactory;
 
+  /// Off: the Discord application and poster upload belong to Plezy.
+  static const bool _hasOwnDiscordApplication = false;
+
   static bool get isAvailable {
+    if (!_hasOwnDiscordApplication) return false;
     if (!PlatformDetector.isDesktopOS()) {
       return false;
     }

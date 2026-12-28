@@ -87,6 +87,16 @@ class MonoPalette {
     accent: Color(0xFFEDEDED),
   );
 
+  /// The default: deep navy with an electric-blue accent, from the logo.
+  static const cobra = MonoPalette(
+    bg: Color(0xFF080D1A),
+    surface: Color(0xFF111A30),
+    outline: Color(0x26A9CBFF),
+    text: Color(0xFFE8F1FF),
+    textMuted: Color(0xA8CFE0FF),
+    accent: Color(0xFF5CC3FF),
+  );
+
   // Presets keep bg/surface low-chroma so artwork stays the loudest thing on
   // screen; the character is in the tint and the accent. Every accent clears
   // 4.5:1 against bg and surface, because primary is also used as text.

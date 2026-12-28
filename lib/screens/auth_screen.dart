@@ -1,37 +1,15 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import '../connection/connection.dart';
-import '../connection/connection_registry.dart';
-import '../connection/plex_account_setup.dart';
 import '../database/app_database.dart';
-import '../mixins/controller_disposer_mixin.dart';
-import '../profiles/active_profile_binder.dart';
-import '../profiles/active_profile_provider.dart';
 import '../profiles/plex_home_service.dart';
 import '../profiles/profile.dart';
-import '../profiles/profile_connection_registry.dart';
-import '../profiles/profile_selection_policy.dart';
-import '../services/plex_auth_service.dart';
-import '../services/settings_service.dart';
-import '../services/storage_service.dart';
-import '../providers/account_preferences_controller.dart';
 import '../i18n/strings.g.dart';
-import '../utils/app_logger.dart';
-import '../utils/dialogs.dart';
-import '../utils/platform_detector.dart';
-import '../focus/focusable_button.dart';
-import '../focus/focusable_text_field.dart';
 import '../focus/key_event_utils.dart';
-import '../media/media_backend.dart';
-import '../media/media_browser_dialect.dart';
 import '../navigation/profile_session_screen.dart';
 import '../utils/navigation_transitions.dart';
-import '../widgets/backend_badge.dart';
-import '../widgets/dialog_action_button.dart';
-import 'auth/plex_pin_auth_flow.dart';
-import 'profile/profile_switch_screen.dart';
 import 'settings/add_jellyfin_screen.dart';
 
 class AuthScreen extends StatefulWidget {
@@ -50,11 +28,7 @@ class AuthScreen extends StatefulWidget {
 }
 
 class _AuthScreenState extends State<AuthScreen> {
-  bool _isAuthenticating = false;
   String? _errorMessage;
-  // Reuse a one-shot service for the debug-token verify path; the Plex
-  // PIN/QR flow inside [PlexPinAuthFlow] owns its own service instance.
-  PlexAuthService? _verifyOnlyService;
   Future<void>? _recoveryAcknowledgement;
   bool _recoveryAcknowledged = false;
 
@@ -62,45 +36,6 @@ class _AuthScreenState extends State<AuthScreen> {
   void initState() {
     super.initState();
     _errorMessage = widget.initialErrorMessage;
-    // Debug-token verification only — release builds must not hold an idle
-    // auth service (and its HTTP client) for a dialog that can't open.
-    if (kDebugMode && widget.initializeServices) unawaited(_initVerifyService());
-  }
-
-  Future<void> _initVerifyService() async {
-    final svc = await PlexAuthService.create();
-    if (!mounted) {
-      svc.dispose();
-      return;
-    }
-    setState(() => _verifyOnlyService = svc);
-  }
-
-  @override
-  void dispose() {
-    _verifyOnlyService?.dispose();
-    super.dispose();
-  }
-
-  /// Auto-select the active profile after sign-in *only* when there's a
-  /// single, unprotected Plex Home user — there's no choice for the user to
-  /// make. With multiple Home users (the "real" Home case) we leave the active
-  /// id unset so [MainScreen] forces the picker before the binder runs,
-  /// avoiding a surprise PIN prompt on whichever user we'd otherwise
-  /// pre-select. A PIN-protected single user also goes through the picker —
-  /// see [initialPlexHomeProfileFromCache].
-  Future<void> _selectInitialProfile(
-    PlexHomeService plexHome,
-    ActiveProfileProvider activeProfiles,
-    PlexAccountConnection accountConn,
-  ) async {
-    await activeProfiles.initialize();
-    final profile = initialPlexHomeProfileFromCache(plexHome, accountConn);
-    if (profile == null) {
-      await activeProfiles.clearActiveProfile();
-      return;
-    }
-    await activeProfiles.activate(profile);
   }
 
   Future<bool> _prepareDatabaseRecoveryForSignIn() async {
@@ -120,353 +55,64 @@ class _AuthScreenState extends State<AuthScreen> {
     }
   }
 
-  Future<void> _startPlexAfterRecovery(VoidCallback start) async {
-    if (await _prepareDatabaseRecoveryForSignIn()) start();
-  }
-
-  /// Persist the new Plex account into the connection pipeline, resolve the
-  /// initial active profile when possible, and navigate to the main screen.
-  /// The top-level [ActiveProfileBinder] picks up the active profile id and
-  /// connects servers via [MultiServerManager.refreshTokensForProfile].
-  Future<void> _connectToAllServersAndNavigate(String plexToken) async {
-    if (!await _prepareDatabaseRecoveryForSignIn()) return;
+  /// The connection persisted and the manager registered the client;
+  /// [MainScreen] reads the active client from the server provider.
+  void _openSession() {
     if (!mounted) return;
-
-    setState(() {
-      _isAuthenticating = true;
-      _errorMessage = null;
-    });
-
-    final connectionRegistry = context.read<ConnectionRegistry>();
-    final profileConnections = context.read<ProfileConnectionRegistry>();
-    final plexHome = context.read<PlexHomeService>();
-
-    try {
-      final storage = await StorageService.getInstance();
-      final registration = await registerPlexAccountFromToken(
-        token: plexToken,
-        connections: connectionRegistry,
-        profileConnections: profileConnections,
-        storage: storage,
-        plexHome: plexHome,
-      );
-      final accountConnection = registration.connection;
-
-      if (accountConnection.servers.isEmpty) {
-        // Nothing to roll back — the registered account row is exactly what
-        // a retry will upsert over; wiping global credentials here would
-        // also nuke the device identity and every server-endpoint cache.
-        if (!mounted) return;
-        setState(() {
-          _isAuthenticating = false;
-          _errorMessage = t.serverSelection.noServersFoundForAccount(
-            username: registration.username,
-            email: registration.email,
-          );
-        });
-        return;
-      }
-
-      if (!registration.homeUsersFetched && plexHome.current[accountConnection.id] == null) {
-        // A failed home-user fetch is NOT "multiple users, let them pick":
-        // with no home users and no locals there is no profile to select,
-        // and navigating lands in a dead session. Surface a retry instead.
-        if (!mounted) return;
-        setState(() {
-          _isAuthenticating = false;
-          _errorMessage = t.profiles.failedToLoadHomeUsers;
-        });
-        return;
-      }
-
-      if (!mounted) return;
-      final activeProfiles = context.read<ActiveProfileProvider>();
-      await _selectInitialProfile(plexHome, activeProfiles, accountConnection);
-
-      if (!mounted) return;
-
-      // Start the binder before the picker/MainScreen, mirroring the
-      // cold-start SetupScreen ordering. On a fresh install SetupScreen
-      // routes here without ever starting it, so without this the profile
-      // activated above is bound only by MainScreen's post-frame start() —
-      // Discover renders a "No servers available" flash in the gap, and the
-      // picker's awaitBindingSettle resolves before anything is bound.
-      context.read<ActiveProfileBinder>().start();
-
-      final settings = await SettingsService.getInstance();
-      if (!mounted) return;
-
-      final promptHandled = shouldPromptForInitialProfileSelection(
-        activeProfile: activeProfiles.active,
-        hasProfiles: activeProfiles.profiles.isNotEmpty,
-        accountHasHomeUsers: plexHome.current[accountConnection.id]?.isNotEmpty == true,
-        requireProfileSelectionOnOpen: activeProfiles.requiresSelectionOnOpen(settings),
-      );
-      if (promptHandled) {
-        final selected = await Navigator.of(
-          context,
-        ).push<bool>(MaterialPageRoute(builder: (_) => const ProfileSwitchScreen(requireSelection: true)));
-        if (!mounted) return;
-        if (selected != true || activeProfiles.active == null) {
-          setState(() => _isAuthenticating = false);
-          return;
-        }
-      }
-
-      await context.read<AccountPreferencesController>().ensureActiveLoaded();
-
-      if (!mounted) return;
-      unawaited(
-        Navigator.pushReplacement(context, fadeRoute(ProfileSessionScreen(initialPromptHandled: promptHandled))),
-      );
-    } catch (e) {
-      appLogger.e('Failed to connect to servers', error: e);
-      if (!mounted) return;
-      setState(() {
-        _isAuthenticating = false;
-        _errorMessage = t.serverSelection.failedToLoadServers(error: e);
-      });
-    }
-  }
-
-  void _handleDebugTap() {
-    if (!kDebugMode) return;
-    _showDebugTokenDialog();
-  }
-
-  Future<void> _connectToMediaBrowser(MediaBrowserDialect dialect) async {
-    if (!await _prepareDatabaseRecoveryForSignIn()) return;
-    if (!mounted) return;
-    final added = await Navigator.push<bool>(
-      context,
-      MaterialPageRoute(builder: (_) => AddJellyfinScreen(dialect: dialect)),
-    );
-    if (!mounted || added != true) return;
-    // The connection persisted and the manager registered the client; move
-    // straight to the main screen. [MainScreen] reads the active client
-    // from the server provider, so no client argument is needed here.
     unawaited(Navigator.pushReplacement(context, fadeRoute(const ProfileSessionScreen())));
-  }
-
-  void _showDebugTokenDialog() {
-    unawaited(
-      showScopedDialog<void>(
-        context: context,
-        builder: (BuildContext context) {
-          return _DebugTokenDialog(verifyService: _verifyOnlyService, onTokenAccepted: _connectToAllServersAndNavigate);
-        },
-      ),
-    );
   }
 
   @override
   Widget build(BuildContext context) {
-    // Use two-column layout on desktop, single column on mobile
-    final isDesktop = MediaQuery.sizeOf(context).width > 700;
+    final size = MediaQuery.sizeOf(context);
+    final wide = size.width > 700;
+    final compact = size.height < 640;
+    final form = ConstrainedBox(constraints: const BoxConstraints(maxWidth: 400), child: _buildAuthBody());
 
     return Focus(
       canRequestFocus: false,
       onKeyEvent: (_, event) => handleBackKeyNavigation(context, event),
       child: Scaffold(
-        body: Center(
-          child: Container(
-            constraints: BoxConstraints(maxWidth: isDesktop ? 800 : 400),
-            padding: .fromLTRB(24, 24, 24, 24 + MediaQuery.paddingOf(context).bottom),
-            child: isDesktop
-                ? Row(
-                    crossAxisAlignment: .center,
-                    children: [
-                      Expanded(
-                        child: Column(
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            const _CobraBackdrop(),
+            SafeArea(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(24),
+                  child: wide
+                      ? Row(
                           mainAxisAlignment: .center,
-                          crossAxisAlignment: .center,
                           children: [
-                            Image.asset('assets/plezy.png', width: 120, height: 120),
-                            const SizedBox(height: 24),
-                            Text(
-                              t.app.title,
-                              style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: .bold),
-                              textAlign: TextAlign.center,
-                            ),
+                            Flexible(child: _Brand(markHeight: compact ? 160 : 260)),
+                            const SizedBox(width: 72),
+                            Flexible(child: form),
+                          ],
+                        )
+                      : Column(
+                          mainAxisSize: .min,
+                          children: [
+                            _Brand(markHeight: compact ? 90 : 150),
+                            SizedBox(height: compact ? 24 : 40),
+                            form,
                           ],
                         ),
-                      ),
-                      const SizedBox(width: 48),
-                      Expanded(
-                        child: Center(
-                          child: SingleChildScrollView(
-                            child: Column(
-                              mainAxisSize: .min,
-                              crossAxisAlignment: .stretch,
-                              children: [_buildAuthBody()],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  )
-                : SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: .min,
-                      crossAxisAlignment: .stretch,
-                      children: [
-                        Image.asset('assets/plezy.png', width: 120, height: 120),
-                        const SizedBox(height: 24),
-                        Text(
-                          t.app.title,
-                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: .bold),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 48),
-                        _buildAuthBody(),
-                      ],
-                    ),
-                  ),
-          ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 
   Widget _buildAuthBody() {
-    if (_isAuthenticating) {
-      return Column(
-        mainAxisSize: .min,
-        children: [
-          const Center(child: CircularProgressIndicator()),
-          const SizedBox(height: 16),
-          Text(
-            t.auth.waitingForAuth,
-            textAlign: TextAlign.center,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7)),
-          ),
-        ],
-      );
-    }
-    return PlexPinAuthFlow(
-      onTokenReceived: _connectToAllServersAndNavigate,
-      autoStartQrOnTV: false,
-      initializeService: widget.initializeServices,
-      initialButtonsBuilder: _buildInitialButtons,
-    );
-  }
-
-  Widget _buildInitialButtons(BuildContext context, VoidCallback startBrowser, VoidCallback startQr, bool busy) {
-    final isTV = PlatformDetector.isTV();
-    final isAppleTV = PlatformDetector.isAppleTV();
-    void startBrowserAfterRecovery() => unawaited(_startPlexAfterRecovery(startBrowser));
-    void startQrAfterRecovery() => unawaited(_startPlexAfterRecovery(startQr));
-    const jellyfinDialect = MediaBrowserDialect.jellyfin;
-    const embyDialect = MediaBrowserDialect.emby;
-    void connectToJellyfin() => unawaited(_connectToMediaBrowser(jellyfinDialect));
-    void connectToEmby() => unawaited(_connectToMediaBrowser(embyDialect));
     return Column(
       mainAxisSize: .min,
       crossAxisAlignment: .stretch,
       children: [
-        if (isTV) ...[
-          FocusableButton(
-            autofocus: true,
-            onPressed: busy ? null : startQrAfterRecovery,
-            useBackgroundFocus: true,
-            child: ElevatedButton(
-              onPressed: busy ? null : startQrAfterRecovery,
-              style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-              child: Row(
-                mainAxisAlignment: .center,
-                mainAxisSize: .min,
-                children: [
-                  const BackendBadge(backend: MediaBackend.plex, size: 18),
-                  const SizedBox(width: 8),
-                  Text(t.auth.signInWithPlex),
-                ],
-              ),
-            ),
-          ),
-          if (!isAppleTV) ...[
-            const SizedBox(height: 12),
-            FocusableButton(
-              onPressed: busy ? null : startBrowserAfterRecovery,
-              child: OutlinedButton(
-                onPressed: busy ? null : startBrowserAfterRecovery,
-                style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-                child: Text(t.auth.useBrowser),
-              ),
-            ),
-          ],
-        ] else ...[
-          FocusableButton(
-            onPressed: busy ? null : startBrowserAfterRecovery,
-            useBackgroundFocus: true,
-            child: ElevatedButton.icon(
-              onPressed: busy ? null : startBrowserAfterRecovery,
-              style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-              icon: const BackendBadge(backend: MediaBackend.plex, size: 18),
-              label: Text(t.auth.signInWithPlex),
-            ),
-          ),
-          const SizedBox(height: 12),
-          FocusableButton(
-            onPressed: busy ? null : startQrAfterRecovery,
-            child: OutlinedButton(
-              onPressed: busy ? null : startQrAfterRecovery,
-              style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-              child: Text(t.auth.showQRCode),
-            ),
-          ),
-        ],
-        const SizedBox(height: 24),
-        Row(
-          children: [
-            Expanded(child: Divider(color: Theme.of(context).colorScheme.outlineVariant)),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Text(
-                t.auth.or,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6)),
-              ),
-            ),
-            Expanded(child: Divider(color: Theme.of(context).colorScheme.outlineVariant)),
-          ],
-        ),
-        const SizedBox(height: 12),
-        FocusableButton(
-          onPressed: connectToJellyfin,
-          child: OutlinedButton.icon(
-            onPressed: connectToJellyfin,
-            style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-            icon: const BackendBadge(backend: MediaBackend.jellyfin, size: 18),
-            label: Text(t.auth.connectToMediaBrowser(product: jellyfinDialect.productName)),
-          ),
-        ),
-        const SizedBox(height: 12),
-        FocusableButton(
-          onPressed: connectToEmby,
-          child: OutlinedButton.icon(
-            onPressed: connectToEmby,
-            style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-            icon: const BackendBadge(backend: MediaBackend.emby, size: 18),
-            label: Text(t.auth.connectToMediaBrowser(product: embyDialect.productName)),
-          ),
-        ),
-        if (kDebugMode) ...[
-          const SizedBox(height: 12),
-          FocusableButton(
-            onPressed: _handleDebugTap,
-            child: OutlinedButton(
-              onPressed: _handleDebugTap,
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                side: BorderSide(color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.5)),
-              ),
-              child: const Text('Debug: Enter Plex Token', style: TextStyle(fontSize: 12)),
-            ),
-          ),
-        ],
+        AddJellyfinScreen(embedded: true, beforeSignIn: _prepareDatabaseRecoveryForSignIn, onSignedIn: _openSession),
         if (_errorMessage != null) ...[
           const SizedBox(height: 16),
           Text(
@@ -476,6 +122,78 @@ class _AuthScreenState extends State<AuthScreen> {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// The logo, lit from behind, over the app name.
+class _Brand extends StatelessWidget {
+  final double markHeight;
+
+  const _Brand({required this.markHeight});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: .min,
+      children: [
+        SvgPicture.asset('assets/lgscobra.svg', height: markHeight, excludeFromSemantics: true),
+        const SizedBox(height: 20),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            t.app.title,
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: .w800, letterSpacing: -0.5),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Theme background with two accent glows and the logo struck across it,
+/// oversized and faint. Built from theme colours so every theme suits it.
+class _CobraBackdrop extends StatelessWidget {
+  const _CobraBackdrop();
+
+  @override
+  Widget build(BuildContext context) {
+    // Turned a little towards violet: the raw accent over navy reads as teal.
+    final base = HSLColor.fromColor(Theme.of(context).colorScheme.primary);
+    final accent = base.withHue((base.hue + 22) % 360).toColor();
+    final clear = accent.withValues(alpha: 0);
+    final height = MediaQuery.sizeOf(context).height;
+    return ExcludeSemantics(
+      child: ClipRect(
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: const Alignment(-0.7, -0.8),
+                  radius: 1.3,
+                  colors: [accent.withValues(alpha: 0.20), clear],
+                ),
+              ),
+            ),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: const Alignment(1, 1.1),
+                  radius: 1.1,
+                  colors: [accent.withValues(alpha: 0.12), clear],
+                ),
+              ),
+            ),
+            Positioned(
+              right: -height * 0.18,
+              top: -height * 0.2,
+              child: Opacity(opacity: 0.06, child: SvgPicture.asset('assets/lgscobra.svg', height: height * 1.4)),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -500,89 +218,4 @@ bool shouldPromptForInitialProfileSelection({
   required bool requireProfileSelectionOnOpen,
 }) {
   return requireProfileSelectionOnOpen || (activeProfile == null && (hasProfiles || accountHasHomeUsers));
-}
-
-/// Stateful so the [TextEditingController] is disposed when the dialog
-/// closes — the previous inline `showDialog` builder created the
-/// controller in a closure and leaked it on every dismissal.
-class _DebugTokenDialog extends StatefulWidget {
-  final PlexAuthService? verifyService;
-  final Future<void> Function(String token) onTokenAccepted;
-
-  const _DebugTokenDialog({required this.verifyService, required this.onTokenAccepted});
-
-  @override
-  State<_DebugTokenDialog> createState() => _DebugTokenDialogState();
-}
-
-class _DebugTokenDialogState extends State<_DebugTokenDialog> with ControllerDisposerMixin {
-  late final TextEditingController _tokenController = createTextEditingController();
-  String? _errorMessage;
-  bool _busy = false;
-
-  Future<void> _submit() async {
-    final token = _tokenController.text.trim();
-    if (token.isEmpty) {
-      setState(() => _errorMessage = t.errors.pleaseEnterToken);
-      return;
-    }
-    final svc = widget.verifyService;
-    if (svc == null) {
-      setState(() => _errorMessage = 'Auth service not ready');
-      return;
-    }
-    final navigator = Navigator.of(context);
-    setState(() {
-      _errorMessage = null;
-      _busy = true;
-    });
-    try {
-      final isValid = await svc.verifyToken(token);
-      if (!mounted) return;
-      if (!isValid) {
-        setState(() {
-          _errorMessage = t.errors.invalidToken;
-          _busy = false;
-        });
-        return;
-      }
-      navigator.pop();
-      await widget.onTokenAccepted(token);
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _errorMessage = t.errors.failedToVerifyToken(error: e);
-        _busy = false;
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      title: const Text('Debug: Enter Plex Token'),
-      content: Column(
-        mainAxisSize: .min,
-        children: [
-          FocusableTextFormField(
-            controller: _tokenController,
-            decoration: InputDecoration(
-              labelText: 'Plex Auth Token',
-              hintText: 'Enter your Plex.tv token',
-              errorText: _errorMessage,
-              border: const OutlineInputBorder(),
-            ),
-            obscureText: true,
-            maxLines: 1,
-            textInputAction: TextInputAction.done,
-            onFieldSubmitted: (_) => _busy ? null : _submit(),
-          ),
-        ],
-      ),
-      actions: [
-        DialogActionButton(onPressed: _busy ? null : () => Navigator.of(context).pop(), label: t.common.cancel),
-        DialogActionButton(onPressed: _busy ? null : _submit, label: t.auth.authenticate, isPrimary: true),
-      ],
-    );
-  }
 }

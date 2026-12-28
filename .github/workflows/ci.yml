@@ -1,22 +1,7 @@
 name: CI - Sanity Checks
 
 on:
-  push:
-    branches:
-      - main
-  # Keep untrusted code on the read-only pull_request event. Never use pull_request_target here.
-  pull_request:
-    branches:
-      - main
   workflow_dispatch:
-    inputs:
-      build_linux_packages:
-        description: >
-          Smoke-build the Linux deb/rpm/pacman packages. Off by default: it needs
-          a release build plus fpm, and build.yml only packages from main, so this
-          is the only way to exercise linux/packaging from a branch.
-        default: false
-        type: boolean
 
 env:
   # Only place this workflow names the SDK; .github/actions/setup-flutter-git pins the same release.

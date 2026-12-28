@@ -162,6 +162,8 @@ flutter:
   assets:
     - assets/licenses/SpatialAudioBridge.txt
     - assets/plezy.png
+    - assets/lgscobra.png
+    - assets/lgscobra.svg
     - assets/plezy_adaptive_foreground.svg
     - assets/plex_chevron.svg
     - assets/jellyfin_icon.svg

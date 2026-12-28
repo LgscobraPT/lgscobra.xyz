@@ -19,7 +19,7 @@ typedef ThemeChoice = ({settings.ThemeMode mode, MonoPalette? palette});
 class ThemeProvider extends ChangeNotifier with DisposableChangeNotifierMixin, WidgetsBindingObserver {
   final SupporterService _supporter;
   late final SettingsBindingOwner _settingsBinding;
-  settings.ThemeMode _storedMode = settings.ThemeMode.system;
+  settings.ThemeMode _storedMode = settings.ThemeMode.cobra;
   MonoPalette? _customPalette;
   late ThemeChoice _choice;
   late Brightness _systemBrightness;
@@ -132,6 +132,7 @@ class ThemeProvider extends ChangeNotifier with DisposableChangeNotifierMixin, W
   /// The palette [mode] paints with: [customPalette] for Custom, null for
   /// System, which follows the platform between Light and Dark.
   static MonoPalette? paletteFor(settings.ThemeMode mode, {MonoPalette? customPalette}) => switch (mode) {
+    settings.ThemeMode.cobra => MonoPalette.cobra,
     settings.ThemeMode.system => null,
     settings.ThemeMode.light => MonoPalette.light,
     settings.ThemeMode.dark => MonoPalette.dark,
@@ -254,6 +255,7 @@ class ThemeProvider extends ChangeNotifier with DisposableChangeNotifierMixin, W
     settings.ThemeMode.dark => Symbols.dark_mode_rounded,
     settings.ThemeMode.oled => Symbols.contrast_rounded,
     settings.ThemeMode.system => Symbols.brightness_auto_rounded,
+    settings.ThemeMode.cobra ||
     settings.ThemeMode.ember ||
     settings.ThemeMode.glacier ||
     settings.ThemeMode.forest ||

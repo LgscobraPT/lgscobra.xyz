@@ -289,6 +289,7 @@ class _RouteHarness {
               Navigator.of(context).push<bool>(
                 MaterialPageRoute(
                   builder: (_) => AddJellyfinScreen(
+                    serverUrl: null,
                     authServiceFactory: () => _successfulAuthService(quickConnect: quickConnect),
                     localDiscoveryFactory: _noLocalServers,
                   ),
@@ -322,7 +323,7 @@ void main() {
   });
 
   testWidgets('autofocuses the server URL field', (tester) async {
-    await tester.pumpWidget(_testApp(AddJellyfinScreen(localDiscoveryFactory: _noLocalServers)));
+    await tester.pumpWidget(_testApp(AddJellyfinScreen(serverUrl: null, localDiscoveryFactory: _noLocalServers)));
     await tester.pump();
 
     final field = tester.widget<TextField>(find.byType(TextField));
@@ -334,7 +335,7 @@ void main() {
     TvDetectionService.debugSetAppleTVOverride(true);
 
     await tester.pumpWidget(
-      InputModeTracker(child: _testApp(AddJellyfinScreen(localDiscoveryFactory: _noLocalServers))),
+      InputModeTracker(child: _testApp(AddJellyfinScreen(serverUrl: null, localDiscoveryFactory: _noLocalServers))),
     );
     await tester.pumpAndSettle();
 
@@ -349,7 +350,7 @@ void main() {
     TvDetectionService.setForceTVSync(true);
 
     await tester.pumpWidget(
-      InputModeTracker(child: _testApp(AddJellyfinScreen(localDiscoveryFactory: _noLocalServers))),
+      InputModeTracker(child: _testApp(AddJellyfinScreen(serverUrl: null, localDiscoveryFactory: _noLocalServers))),
     );
     await tester.pumpAndSettle();
 
@@ -379,6 +380,7 @@ void main() {
       InputModeTracker(
         child: _testApp(
           AddJellyfinScreen(
+            serverUrl: null,
             localDiscoveryFactory: () async => [
               DiscoveredJellyfinServer(
                 address: 'http://192.168.1.20:8096',
@@ -426,7 +428,11 @@ void main() {
     await tester.pumpWidget(
       InputModeTracker(
         child: _testApp(
-          AddJellyfinScreen(authServiceFactory: () => _jellyfinAuthService(), localDiscoveryFactory: _noLocalServers),
+          AddJellyfinScreen(
+            serverUrl: null,
+            authServiceFactory: () => _jellyfinAuthService(),
+            localDiscoveryFactory: _noLocalServers,
+          ),
         ),
       ),
     );
@@ -510,7 +516,11 @@ void main() {
   testWidgets('D-pad moves from URL through Change to credentials after server is found', (tester) async {
     await tester.pumpWidget(
       _testApp(
-        AddJellyfinScreen(authServiceFactory: () => _jellyfinAuthService(), localDiscoveryFactory: _noLocalServers),
+        AddJellyfinScreen(
+          serverUrl: null,
+          authServiceFactory: () => _jellyfinAuthService(),
+          localDiscoveryFactory: _noLocalServers,
+        ),
       ),
     );
     await tester.pump();
@@ -551,6 +561,7 @@ void main() {
     await tester.pumpWidget(
       _testApp(
         AddJellyfinScreen(
+          serverUrl: null,
           authServiceFactory: () => _jellyfinAuthServiceForBareHost(),
           localDiscoveryFactory: _noLocalServers,
         ),
@@ -575,6 +586,7 @@ void main() {
     await tester.pumpWidget(
       _testApp(
         AddJellyfinScreen(
+          serverUrl: null,
           dialect: MediaBrowserDialect.emby,
           authServiceFactory: () => _jellyfinAuthService(quickConnectEnabled: true),
           localDiscoveryFactory: _noLocalServers,
@@ -602,6 +614,7 @@ void main() {
     await tester.pumpWidget(
       _testApp(
         AddJellyfinScreen(
+          serverUrl: null,
           authServiceFactory: () => _jellyfinAuthService(quickConnectEnabled: true),
           localDiscoveryFactory: _noLocalServers,
         ),
@@ -622,6 +635,7 @@ void main() {
     await tester.pumpWidget(
       _testApp(
         AddJellyfinScreen(
+          serverUrl: null,
           authServiceFactory: () => _jellyfinAuthService(quickConnectEnabled: true),
           localDiscoveryFactory: _noLocalServers,
         ),
@@ -668,6 +682,7 @@ void main() {
       InputModeTracker(
         child: _testApp(
           AddJellyfinScreen(
+            serverUrl: null,
             // Hold /QuickConnect/Initiate open so the frames between probe
             // success and the panel swap are observable — that window is
             // where the focus fallback used to auto-open the keyboard.
@@ -728,6 +743,7 @@ void main() {
     await tester.pumpWidget(
       _testApp(
         AddJellyfinScreen(
+          serverUrl: null,
           authServiceFactory: () => _jellyfinAuthService(),
           localDiscoveryFactory: () async => [
             DiscoveredJellyfinServer(
@@ -757,6 +773,7 @@ void main() {
       InputModeTracker(
         child: _testApp(
           AddJellyfinScreen(
+            serverUrl: null,
             localDiscoveryFactory: () async => [
               DiscoveredJellyfinServer(
                 address: 'http://192.168.1.20:8096',

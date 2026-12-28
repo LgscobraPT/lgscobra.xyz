@@ -1,6 +1,6 @@
 {
   "fill" : {
-    "solid" : "gray:0.94630,1.00000"
+    "solid" : "srgb:0.03922,0.07059,0.14902,1.00000"
   },
   "groups" : [
     {
@@ -27,7 +27,7 @@
           "image-name" : "plezy-cropped.svg",
           "name" : "plezy-cropped",
           "position" : {
-            "scale" : 2,
+            "scale" : 3.4,
             "translation-in-points" : [
               0,
               0

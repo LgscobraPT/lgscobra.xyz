@@ -6,6 +6,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../app_config.dart';
 import '../../connection/connection.dart';
 import '../../connection/connection_registry.dart';
 import '../../exceptions/media_server_exceptions.dart';
@@ -71,6 +72,18 @@ class AddJellyfinScreen extends StatefulWidget {
   /// profile (typical for the global Connections screen entry point).
   final Profile? targetProfile;
   final MediaBrowserDialect dialect;
+
+  /// Server to sign in to. When set, the address field and LAN discovery are
+  /// gone and the screen asks only for credentials.
+  final String? serverUrl;
+
+  /// Render only the form, for hosting inside another screen. [onSignedIn]
+  /// then replaces popping the route.
+  final bool embedded;
+  final VoidCallback? onSignedIn;
+
+  /// Runs before each sign-in attempt; returning false cancels it.
+  final Future<bool> Function()? beforeSignIn;
   final FutureOr<JellyfinConnectionAuthService> Function()? _authServiceFactory;
   final FutureOr<List<DiscoveredJellyfinServer>> Function()? _localDiscoveryFactory;
 
@@ -78,6 +91,10 @@ class AddJellyfinScreen extends StatefulWidget {
     super.key,
     this.targetProfile,
     this.dialect = MediaBrowserDialect.jellyfin,
+    this.serverUrl = fixedServerUrl,
+    this.embedded = false,
+    this.onSignedIn,
+    this.beforeSignIn,
     @visibleForTesting this._authServiceFactory,
     @visibleForTesting this._localDiscoveryFactory,
   });
@@ -88,7 +105,7 @@ class AddJellyfinScreen extends StatefulWidget {
 
 class _AddJellyfinScreenState extends State<AddJellyfinScreen>
     with AsyncFormStateMixin, QuickConnectFlowMixin, ControllerDisposerMixin {
-  late final _urlController = createTextEditingController();
+  late final _urlController = createTextEditingController(text: widget.serverUrl);
   late final _usernameController = createTextEditingController();
   late final _passwordController = createTextEditingController();
   final _urlFocus = FocusNode(debugLabel: 'AddJellyfin:Url');
@@ -110,13 +127,23 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
   List<DiscoveredJellyfinServer> _localServers = const [];
   bool _isDiscoveringLocalServers = true;
   bool _quickConnectEnabled = false;
+  Future<void>? _initialResolve;
   int _localDiscoveryAttemptId = 0;
 
   @override
   void initState() {
     super.initState();
-    unawaited(_discoverLocalServers());
+    if (_hasFixedServer) {
+      _isDiscoveringLocalServers = false;
+      // Reach the server up front so Quick Connect can be offered. A failure
+      // here stays quiet: signing in retries and reports it.
+      _initialResolve = _resolveInBackground();
+    } else {
+      unawaited(_discoverLocalServers());
+    }
   }
+
+  bool get _hasFixedServer => widget.serverUrl != null;
 
   @override
   void dispose() {
@@ -207,38 +234,59 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
     await _probe();
   }
 
+  /// Resolves the fixed server without marking the form busy, so credentials
+  /// can be typed meanwhile.
+  Future<void> _resolveInBackground() async {
+    var autoStartQuickConnect = false;
+    try {
+      autoStartQuickConnect = await _resolveServer(_serverCandidates());
+    } catch (e, st) {
+      appLogger.w('Initial server check failed', error: e, stackTrace: st);
+    }
+    if (autoStartQuickConnect && mounted && !busy && _usernameController.text.isEmpty) {
+      unawaited(_startQuickConnect());
+    }
+  }
+
+  JellyfinEndpointUserInputCandidates _serverCandidates() =>
+      JellyfinEndpointDiscovery.buildUserInputCandidates(_enteredUrls(), dialect: widget.dialect);
+
+  /// Finds the server among [input] and stores it. Returns whether Quick
+  /// Connect should start by itself.
+  Future<bool> _resolveServer(JellyfinEndpointUserInputCandidates input) async {
+    final auth = await _buildAuthService();
+    final endpoint = await auth.raceEndpoints(
+      input.probeBaseUrls,
+      baseUrlsToPersist: input.explicitBaseUrls,
+      baseUrlValidationGroups: input.validationBaseUrlGroups,
+    );
+    final serverDialect = endpoint.serverInfo.dialect ?? widget.dialect;
+    final qcEnabled = widget.dialect.supportsQuickConnect && serverDialect.supportsQuickConnect
+        ? await auth.isQuickConnectEnabled(endpoint.activeBaseUrl)
+        : false;
+    if (!mounted) return false;
+    setState(() {
+      _serverEndpoint = endpoint;
+      _serverInfo = endpoint.serverInfo;
+      _quickConnectEnabled = qcEnabled;
+      _urlController.text = endpoint.baseUrls.join('\n');
+    });
+    // On TV, typing a username/password with a remote is misery — auto-jump
+    // to Quick Connect when the server supports it. Mirrors the
+    // PlatformDetector.isTV() default in add_plex_account_screen.dart.
+    final autoStart = qcEnabled && PlatformDetector.isTV();
+    if (!autoStart && !_hasFixedServer) requestFocusAfterFrame(_usernameFocus);
+    return autoStart;
+  }
+
   Future<void> _probe() async {
-    final input = JellyfinEndpointDiscovery.buildUserInputCandidates(_enteredUrls(), dialect: widget.dialect);
+    final input = _serverCandidates();
     if (input.probeBaseUrls.isEmpty) {
       setErrorText(t.addServer.enterMediaBrowserUrlError(product: widget.dialect.productName));
       return;
     }
     final autoStartQuickConnect = await runAsync<bool>(
-      () async {
-        final auth = await _buildAuthService();
-        final endpoint = await auth.raceEndpoints(
-          input.probeBaseUrls,
-          baseUrlsToPersist: input.explicitBaseUrls,
-          baseUrlValidationGroups: input.validationBaseUrlGroups,
-        );
-        final serverDialect = endpoint.serverInfo.dialect ?? widget.dialect;
-        final qcEnabled = widget.dialect.supportsQuickConnect && serverDialect.supportsQuickConnect
-            ? await auth.isQuickConnectEnabled(endpoint.activeBaseUrl)
-            : false;
-        if (!mounted) return false;
-        setState(() {
-          _serverEndpoint = endpoint;
-          _serverInfo = endpoint.serverInfo;
-          _quickConnectEnabled = qcEnabled;
-          _urlController.text = endpoint.baseUrls.join('\n');
-        });
-        // On TV, typing a username/password with a remote is misery — auto-jump
-        // to Quick Connect when the server supports it. Mirrors the
-        // PlatformDetector.isTV() default in add_plex_account_screen.dart.
-        final autoStart = qcEnabled && PlatformDetector.isTV();
-        if (!autoStart) requestFocusAfterFrame(_usernameFocus);
-        return autoStart;
-      },
+      () => _resolveServer(input),
       errorMapper: (e) =>
           e is MediaServerUrlException ? e.display ?? e.message : t.addServer.couldNotReachServer(error: e.toString()),
     );
@@ -252,12 +300,17 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
 
   Future<void> _signIn() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
+    await _initialResolve;
+    if (!mounted || busy) return;
+    if (_serverInfo == null || _serverEndpoint == null) {
+      await _probe();
+      // With an address field the user confirms the found server first.
+      if (!_hasFixedServer || !mounted || quickConnectCode != null) return;
+    }
     final info = _serverInfo;
     final endpoint = _serverEndpoint;
-    if (info == null || endpoint == null) {
-      await _probe();
-      return;
-    }
+    if (info == null || endpoint == null) return;
+    if (!await _mayStartSignIn()) return;
     await runAsync<void>(
       () async {
         final auth = await _buildAuthService();
@@ -288,6 +341,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
     final info = _serverInfo;
     final endpoint = _serverEndpoint;
     if (info == null || endpoint == null) return;
+    if (!await _mayStartSignIn()) return;
     if (!widget.dialect.supportsQuickConnect || !(info.dialect ?? widget.dialect).supportsQuickConnect) return;
     final attemptId = beginQuickConnectAttempt();
     await runAsync<void>(
@@ -334,6 +388,11 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
     if (isCurrentQuickConnectAttempt(attemptId) && errorText != null && quickConnectCode != null) {
       hideQuickConnectCode();
     }
+  }
+
+  Future<bool> _mayStartSignIn() async {
+    final allowed = await (widget.beforeSignIn?.call() ?? Future.value(true));
+    return allowed && mounted;
   }
 
   void _focusFirstDiscoveredServerOrFind() {
@@ -423,7 +482,12 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
     }
 
     if (!mounted) return;
-    Navigator.of(context).pop(true);
+    final onSignedIn = widget.onSignedIn;
+    if (onSignedIn != null) {
+      onSignedIn();
+    } else {
+      Navigator.of(context).pop(true);
+    }
   }
 
   Future<JellyfinConnectionAuthService> _buildAuthService() async {
@@ -442,8 +506,24 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    if (widget.embedded) {
+      if (widget.dialect.supportsQuickConnect && quickConnectCode != null) {
+        return QuickConnectCodePanel(
+          code: quickConnectCode!,
+          cancelFocusNode: _cancelQuickConnectFocus,
+          onCancel: cancelQuickConnect,
+          errorText: errorText,
+        );
+      }
+      return Form(
+        key: _formKey,
+        child: Column(mainAxisSize: .min, crossAxisAlignment: .stretch, children: _buildBodyChildren(theme)),
+      );
+    }
     return FocusedScrollScaffold(
-      title: Text(t.addServer.addMediaBrowserTitle(product: widget.dialect.productName)),
+      title: Text(
+        _hasFixedServer ? t.addServer.signIn : t.addServer.addMediaBrowserTitle(product: widget.dialect.productName),
+      ),
       slivers: [
         if (widget.dialect.supportsQuickConnect && quickConnectCode != null)
           SliverFillRemaining(
@@ -475,6 +555,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
   }
 
   List<Widget> _buildBodyChildren(ThemeData theme) {
+    if (_hasFixedServer) return [..._buildCredentialFields(), ...buildInlineError(theme)];
     return [
       FocusableTextFormField(
         controller: _urlController,
@@ -529,62 +610,69 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
         const SizedBox(height: 16),
         _buildServerCard(theme),
         const SizedBox(height: 16),
-        FocusableTextFormField(
-          controller: _usernameController,
-          focusNode: _usernameFocus,
-          autocorrect: false,
-          enableSuggestions: false,
-          enabled: !busy,
-          onNavigateUp: () => _changeServerFocus.requestFocus(),
-          textInputAction: TextInputAction.next,
-          onFieldSubmitted: busy ? null : (_) => _passwordFocus.requestFocus(),
-          decoration: InputDecoration(
-            labelText: t.addServer.username,
-            prefixIcon: const AppIcon(Symbols.person_rounded, fill: 1),
-          ),
-          validator: (v) => v == null || v.trim().isEmpty ? t.addServer.required : null,
-        ),
-        const SizedBox(height: 12),
-        FocusableTextFormField(
-          controller: _passwordController,
-          focusNode: _passwordFocus,
-          obscureText: true,
-          enabled: !busy,
-          textInputAction: TextInputAction.done,
-          onFieldSubmitted: busy ? null : (_) => _signIn(),
-          decoration: InputDecoration(
-            labelText: t.addServer.password,
-            prefixIcon: const AppIcon(Symbols.lock_rounded, fill: 1),
-          ),
-          // Empty passwords are valid on some MediaBrowser servers, so don't
-          // require a value.
-        ),
-        const SizedBox(height: 16),
-        FocusableButton(
-          focusNode: _signInFocus,
-          useBackgroundFocus: true,
-          onPressed: busy ? null : _signIn,
-          child: FilledButton.icon(
-            onPressed: busy ? null : _signIn,
-            icon: busy ? const LoadingIndicatorBox() : const AppIcon(Symbols.login_rounded, fill: 1),
-            label: Text(t.addServer.signIn),
-          ),
-        ),
-        if (widget.dialect.supportsQuickConnect && _quickConnectEnabled) ...[
-          const SizedBox(height: 12),
-          FocusableButton(
-            focusNode: _quickConnectFocus,
-            useBackgroundFocus: true,
-            onPressed: busy ? null : _startQuickConnect,
-            child: OutlinedButton.icon(
-              onPressed: busy ? null : _startQuickConnect,
-              icon: const AppIcon(Symbols.tap_and_play_rounded, fill: 1),
-              label: Text(t.auth.useQuickConnect),
-            ),
-          ),
-        ],
+        ..._buildCredentialFields(),
       ],
       ...buildInlineError(theme),
+    ];
+  }
+
+  List<Widget> _buildCredentialFields() {
+    return [
+      FocusableTextFormField(
+        controller: _usernameController,
+        focusNode: _usernameFocus,
+        autofocus: _hasFixedServer && !PlatformDetector.isTV(),
+        autocorrect: false,
+        enableSuggestions: false,
+        enabled: !busy,
+        onNavigateUp: _hasFixedServer ? null : () => _changeServerFocus.requestFocus(),
+        textInputAction: TextInputAction.next,
+        onFieldSubmitted: busy ? null : (_) => _passwordFocus.requestFocus(),
+        decoration: InputDecoration(
+          labelText: t.addServer.username,
+          prefixIcon: const AppIcon(Symbols.person_rounded, fill: 1),
+        ),
+        validator: (v) => v == null || v.trim().isEmpty ? t.addServer.required : null,
+      ),
+      const SizedBox(height: 12),
+      FocusableTextFormField(
+        controller: _passwordController,
+        focusNode: _passwordFocus,
+        obscureText: true,
+        enabled: !busy,
+        textInputAction: TextInputAction.done,
+        onFieldSubmitted: busy ? null : (_) => _signIn(),
+        decoration: InputDecoration(
+          labelText: t.addServer.password,
+          prefixIcon: const AppIcon(Symbols.lock_rounded, fill: 1),
+        ),
+        // Empty passwords are valid on some MediaBrowser servers, so don't
+        // require a value.
+      ),
+      const SizedBox(height: 16),
+      FocusableButton(
+        focusNode: _signInFocus,
+        useBackgroundFocus: true,
+        onPressed: busy ? null : _signIn,
+        child: FilledButton.icon(
+          onPressed: busy ? null : _signIn,
+          icon: busy ? const LoadingIndicatorBox() : const AppIcon(Symbols.login_rounded, fill: 1),
+          label: Text(t.addServer.signIn),
+        ),
+      ),
+      if (widget.dialect.supportsQuickConnect && _quickConnectEnabled) ...[
+        const SizedBox(height: 12),
+        FocusableButton(
+          focusNode: _quickConnectFocus,
+          useBackgroundFocus: true,
+          onPressed: busy ? null : _startQuickConnect,
+          child: OutlinedButton.icon(
+            onPressed: busy ? null : _startQuickConnect,
+            icon: const AppIcon(Symbols.tap_and_play_rounded, fill: 1),
+            label: Text(t.auth.useQuickConnect),
+          ),
+        ),
+      ],
     ];
   }
 

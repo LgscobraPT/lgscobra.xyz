@@ -48,7 +48,7 @@ void main() {
     expect(prefs.getString('current_user_uuid'), 'legacy-user');
   });
 
-  testWidgets('AuthScreen visibly renders recovery notice with Plex and Jellyfin actions', (tester) async {
+  testWidgets('AuthScreen visibly renders recovery notice above the credentials form', (tester) async {
     await tester.pumpWidget(
       TranslationProvider(
         child: MaterialApp(
@@ -63,9 +63,11 @@ void main() {
     await tester.pump();
 
     expect(find.text(t.auth.localDataRecoveryRequired), findsOneWidget);
-    expect(find.text(t.auth.signInWithPlex), findsOneWidget);
-    expect(find.text(t.auth.connectToMediaBrowser(product: 'Jellyfin')), findsOneWidget);
-    expect(find.text(t.auth.connectToMediaBrowser(product: 'Emby')), findsOneWidget);
+    expect(find.text(t.addServer.username), findsOneWidget);
+    expect(find.text(t.addServer.password), findsOneWidget);
+    expect(find.text(t.addServer.signIn), findsOneWidget);
+    expect(find.text(t.addServer.serverUrls), findsNothing);
+    expect(find.text(t.auth.signInWithPlex), findsNothing);
   });
 
   testWidgets('fresh AuthScreen has normal actions without recovery notice', (tester) async {
@@ -73,8 +75,10 @@ void main() {
     await tester.pump();
 
     expect(find.text(t.auth.localDataRecoveryRequired), findsNothing);
-    expect(find.text(t.auth.signInWithPlex), findsOneWidget);
-    expect(find.text(t.auth.connectToMediaBrowser(product: 'Jellyfin')), findsOneWidget);
-    expect(find.text(t.auth.connectToMediaBrowser(product: 'Emby')), findsOneWidget);
+    expect(find.text(t.addServer.username), findsOneWidget);
+    expect(find.text(t.addServer.password), findsOneWidget);
+    expect(find.text(t.addServer.signIn), findsOneWidget);
+    expect(find.text(t.addServer.serverUrls), findsNothing);
+    expect(find.text(t.auth.signInWithPlex), findsNothing);
   });
 }

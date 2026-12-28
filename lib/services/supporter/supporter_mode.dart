@@ -2,7 +2,7 @@
 /// alternate app icons.
 ///
 /// Chosen per build with `--dart-define=SUPPORTER_MODE=<name>`. Leaving it unset
-/// compiles the perks out.
+/// makes them free.
 enum SupporterMode {
   /// Perks compiled out: the GitHub iOS IPA and Android APK, and local builds.
   off,
@@ -29,7 +29,10 @@ const SupporterMode supporterBuildMode = _supporterModeDefine == 'iap'
     ? SupporterMode.unlocked
     : _supporterModeDefine == 'msstore'
     ? SupporterMode.msstore
-    : SupporterMode.off;
+    : _supporterModeDefine == 'off'
+    ? SupporterMode.off
+    // This fork sells nothing: every theme is free unless a build says otherwise.
+    : SupporterMode.unlocked;
 
 /// Whether this install shows the perks and how they unlock.
 enum SupporterAvailability {

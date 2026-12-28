@@ -487,7 +487,6 @@ class _ConnectionsListState extends State<_ConnectionsList> {
                             },
                             itemBuilder: (_) => [
                               if (!pc.isDefault) AppMenuItem(value: 'default', label: t.profiles.makeDefault),
-                              if (conn is JellyfinConnection) AppMenuItem(value: 'edit', label: t.common.edit),
                               AppMenuItem(value: 'remove', label: t.profiles.removeConnection),
                             ],
                           ),
