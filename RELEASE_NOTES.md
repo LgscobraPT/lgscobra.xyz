@@ -2,6 +2,10 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.31.1
+
+- Minimize, maximize and close hold still under the mouse while a film plays, and the first click counts.
+
 ## 2.31.0
 
 - Import a watchlist from a Notepad file: write one name on each line, choose the file under Import, and the app finds each anime, series or film. Names it does not know are listed, so nothing goes missing quietly.

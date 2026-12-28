@@ -33,6 +33,12 @@ class WindowFrame extends StatefulWidget {
   /// hidden, wants no window buttons on top of it.
   static final ValueNotifier<bool> controlsVisible = ValueNotifier(true);
 
+  /// Whether the mouse is on a window button or on the resize grip. Those lie
+  /// over the page, so the page sees the mouse leave although it is still in
+  /// the window.
+  static ValueListenable<bool> get pointerOnFrame => _pointerOnFrame;
+  static final ValueNotifier<bool> _pointerOnFrame = ValueNotifier(false);
+
   @override
   State<WindowFrame> createState() => _WindowFrameState();
 }
@@ -136,7 +142,7 @@ class _WindowFrameState extends State<WindowFrame> with WindowListener {
                   left: 0,
                   right: WindowFrame.controlsWidth,
                   height: 4,
-                  child: MouseRegion(
+                  child: _FrameRegion(
                     cursor: SystemMouseCursors.resizeUpDown,
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
@@ -158,7 +164,9 @@ class _WindowFrameState extends State<WindowFrame> with WindowListener {
                       child: child,
                     ),
                   ),
-                  child: _WindowControls(maximized: _maximized, onToggleMaximized: _toggleMaximized),
+                  child: _FrameRegion(
+                    child: _WindowControls(maximized: _maximized, onToggleMaximized: _toggleMaximized),
+                  ),
                 ),
               ),
             ],
@@ -167,6 +175,45 @@ class _WindowFrameState extends State<WindowFrame> with WindowListener {
       },
     );
   }
+}
+
+/// A part of the bar that takes the mouse away from the page, kept in
+/// [WindowFrame.pointerOnFrame].
+class _FrameRegion extends StatefulWidget {
+  const _FrameRegion({this.cursor = MouseCursor.defer, required this.child});
+
+  final MouseCursor cursor;
+  final Widget child;
+
+  @override
+  State<_FrameRegion> createState() => _FrameRegionState();
+}
+
+class _FrameRegionState extends State<_FrameRegion> {
+  bool _inside = false;
+
+  void _setInside(bool inside) {
+    _inside = inside;
+    WindowFrame._pointerOnFrame.value = inside;
+  }
+
+  @override
+  void dispose() {
+    // A region that goes away under the mouse, as in fullscreen, gets no exit.
+    // After the frame: listeners must not rebuild while this tree is torn down.
+    if (_inside) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => WindowFrame._pointerOnFrame.value = false);
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => MouseRegion(
+    cursor: widget.cursor,
+    onEnter: (_) => _setInside(true),
+    onExit: (_) => _setInside(false),
+    child: widget.child,
+  );
 }
 
 /// Drags the window by the empty part of its bar. A press on something the page
@@ -236,8 +283,9 @@ class _WindowControlState extends State<_WindowControl> {
         onExit: (_) => setState(() => _hovered = false),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          // Claims drags too, so a slip on a button never moves the window.
-          onPanStart: (_) {},
+          // No drag here, not even an empty one: a mouse drag starts after 2 px
+          // and would swallow every click that slips. The bar below never sees
+          // a press on a button, so it cannot move the window either.
           onTap: () => unawaited(widget.onPressed()),
           child: AnimatedContainer(
             duration: t.fast,
