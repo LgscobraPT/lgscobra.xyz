@@ -1,6 +1,7 @@
 import 'dart:async';
 import '../media/ids.dart';
 
+import '../media/library_shelves.dart';
 import '../media/media_hub.dart';
 import '../media/media_item.dart';
 import '../media/media_item_merge.dart';
@@ -674,6 +675,17 @@ class DataAggregationService {
           // A fallback backend cannot run a hub leg without the libraries its
           // prefetch failed to discover.
           if (useGlobalHubs && prefetchDegraded) return const <MediaHub>[];
+          final shelvesFuture = client is ShelfSource && serverLibraries != null
+              ? (client as ShelfSource).fetchShelves(
+                  [
+                    for (final library in serverLibraries)
+                      if (library.kind == MediaKind.movie || library.kind == MediaKind.show)
+                        if (!library.hidden && !(hiddenLibraryKeys?.contains(library.globalKey) ?? false)) library.id,
+                  ],
+                  maxGenres: _homeGenres,
+                  limit: hubItemLimit,
+                )
+              : Future.value(const <MediaHub>[]);
           final libraryHubs = await _fetchLibraryHubsForClient(
             client,
             limit: hubItemLimit,
@@ -686,7 +698,12 @@ class DataAggregationService {
           }
           if (libraryHubs.failed) legFailedServerIds.add(serverId);
           if (libraryHubs.cancelled) legCancelledServerIds.add(serverId);
-          hubs = libraryHubs.hubs;
+          final shelves = await shelvesFuture;
+          hubs = [
+            ...shelves.where((hub) => hub.isPopularHub),
+            ...libraryHubs.hubs,
+            ...shelves.where((hub) => !hub.isPopularHub),
+          ];
         }
         final processed = _postProcessHubs(hubs, serverId: ServerId(serverId), hiddenLibraryKeys: hiddenLibraryKeys);
         final scope = client.cacheServerId;
@@ -714,6 +731,9 @@ class DataAggregationService {
       failedServerIds: {...fetched.failedServerIds, ...legFailedServerIds},
     );
   }
+
+  /// Genre rows on home, over all libraries; each library's own page has more.
+  static const _homeGenres = 8;
 
   /// Per-library hub fetch for a single client. Filters to visible libraries
   /// of [kinds] (movie/show/clip/artist by default — clip covers Jellyfin

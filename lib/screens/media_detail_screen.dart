@@ -77,6 +77,7 @@ import '../utils/snackbar_helper.dart';
 import '../utils/video_player_navigation.dart';
 import '../widgets/app_bar_back_button.dart';
 import '../utils/desktop_window_padding.dart';
+import '../widgets/home_stage.dart' show kBackdropFocus;
 import '../widgets/horizontal_scroll_with_arrows.dart';
 import '../widgets/media_context_menu.dart';
 import '../widgets/watchlist_source_chooser.dart';
@@ -4733,6 +4734,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                         allowNetwork: !widget.isOffline,
                         width: size.width,
                         height: artHeight,
+                        alignment: kBackdropFocus,
                         fallbackColor: Theme.of(context).colorScheme.surfaceContainerHighest,
                       ),
                     );

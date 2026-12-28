@@ -230,11 +230,7 @@ class _Translations$update$pl extends Translations$update$en {
 	final TranslationsPl _root; // ignore: unused_field
 
 	// Translations
-	@override String get available => 'Dostępna aktualizacja';
-	@override String versionAvailable({required Object version}) => 'Dostępna wersja ${version}';
 	@override String currentVersion({required Object version}) => 'Bieżąca: ${version}';
-	@override String get skipVersion => 'Pomiń tę wersję';
-	@override String get viewRelease => 'Zobacz wydanie';
 	@override String get latestVersion => 'Masz najnowszą wersję';
 	@override String get checkFailed => 'Nie udało się sprawdzić aktualizacji';
 }
@@ -429,7 +425,6 @@ class _Translations$settings$pl extends Translations$settings$en {
 	@override String get about => 'O aplikacji';
 	@override String get aboutDescription => 'Informacje o aplikacji i licencje';
 	@override String get updates => 'Aktualizacje';
-	@override String get updateAvailable => 'Dostępna aktualizacja';
 	@override String get checkForUpdates => 'Sprawdź aktualizacje';
 	@override String get autoCheckUpdatesOnStartup => 'Automatycznie sprawdzaj aktualizacje przy uruchomieniu';
 	@override String get autoCheckUpdatesOnStartupDescription => 'Powiadamiaj o dostępnej aktualizacji przy uruchomieniu';
@@ -1214,8 +1209,6 @@ class _Translations$profiles$pl extends Translations$profiles$en {
 	@override String get pinManagedByPlex => 'PIN zarządzany przez Plex. Edytuj na plex.tv.';
 	@override String get noPinSetEditOnPlex => 'Nie ustawiono PIN-u. Aby go wymagać, edytuj użytkownika Home na plex.tv.';
 	@override String get setPin => 'Ustaw PIN';
-	@override String get setPinTitle => 'Ustaw PIN';
-	@override String get confirmPinTitle => 'Potwierdź PIN';
 	@override String get pinSet => 'PIN ustawiony';
 	@override String get changePin => 'Zmień';
 	@override String get removePin => 'Usuń';
@@ -1240,14 +1233,12 @@ class _Translations$profiles$pl extends Translations$profiles$en {
 	@override String borrowFromProfile({required Object displayName}) => 'Z profilu ${displayName}';
 	@override String get borrowConnectionBorrowed => 'Dodano połączenie z innego profilu.';
 	@override String get borrowFailed => 'Nie udało się dodać połączenia z innego profilu.';
-	@override String get incorrectPin => 'Nieprawidłowy PIN.';
 	@override String get incorrectPinTryAgain => 'Nieprawidłowy PIN. Spróbuj ponownie.';
 	@override String get sourceProfileMissingParentAccount => 'Profil źródłowy nie ma konta nadrzędnego.';
 	@override String get failedToLoadHomeUsers => 'Nie udało się wczytać użytkowników Plex Home. Sprawdź połączenie i spróbuj ponownie.';
 	@override String get failedToVerifyPin => 'Nie udało się zweryfikować PIN-u.';
 	@override String get newProfile => 'Nowy profil';
 	@override String get profileNameHint => 'np. Goście, Dzieci, Salon';
-	@override String get pinProtectionOptional => 'Ochrona PIN-em (opcjonalnie)';
 	@override String get pinExplain => 'Do przełączania profili wymagany jest 4-cyfrowy PIN.';
 	@override String get continueButton => 'Kontynuuj';
 	@override String get pinsDontMatch => 'PIN-y nie pasują';
@@ -3551,11 +3542,7 @@ extension on TranslationsPl {
 			'screens.subtitleStyling' => 'Styl napisów',
 			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Logi',
-			'update.available' => 'Dostępna aktualizacja',
-			'update.versionAvailable' => ({required Object version}) => 'Dostępna wersja ${version}',
 			'update.currentVersion' => ({required Object version}) => 'Bieżąca: ${version}',
-			'update.skipVersion' => 'Pomiń tę wersję',
-			'update.viewRelease' => 'Zobacz wydanie',
 			'update.latestVersion' => 'Masz najnowszą wersję',
 			'update.checkFailed' => 'Nie udało się sprawdzić aktualizacji',
 			'supporter.title' => 'Pakiet motywów i ikon',
@@ -3737,7 +3724,6 @@ extension on TranslationsPl {
 			'settings.about' => 'O aplikacji',
 			'settings.aboutDescription' => 'Informacje o aplikacji i licencje',
 			'settings.updates' => 'Aktualizacje',
-			'settings.updateAvailable' => 'Dostępna aktualizacja',
 			'settings.checkForUpdates' => 'Sprawdź aktualizacje',
 			'settings.autoCheckUpdatesOnStartup' => 'Automatycznie sprawdzaj aktualizacje przy uruchomieniu',
 			'settings.autoCheckUpdatesOnStartupDescription' => 'Powiadamiaj o dostępnej aktualizacji przy uruchomieniu',
@@ -3935,13 +3921,13 @@ extension on TranslationsPl {
 			'themeEditor.slots.surface' => 'Powierzchnia',
 			'themeEditor.slots.outline' => 'Kontur',
 			'themeEditor.slots.text' => 'Tekst',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.textMuted' => 'Tekst drugorzędny',
 			'themeEditor.slots.accent' => 'Akcent',
 			'themeEditor.opacity' => 'Krycie',
 			'themeEditor.hexHint' => '#RRGGBB lub #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Z innych motywów',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} motywu ${theme}',
 			'themeEditor.contrast.textOnBg' => 'Tekst na tle',
 			'themeEditor.contrast.textOnSurface' => 'Tekst na powierzchni',
@@ -4411,8 +4397,6 @@ extension on TranslationsPl {
 			'profiles.pinManagedByPlex' => 'PIN zarządzany przez Plex. Edytuj na plex.tv.',
 			'profiles.noPinSetEditOnPlex' => 'Nie ustawiono PIN-u. Aby go wymagać, edytuj użytkownika Home na plex.tv.',
 			'profiles.setPin' => 'Ustaw PIN',
-			'profiles.setPinTitle' => 'Ustaw PIN',
-			'profiles.confirmPinTitle' => 'Potwierdź PIN',
 			'profiles.pinSet' => 'PIN ustawiony',
 			'profiles.changePin' => 'Zmień',
 			'profiles.removePin' => 'Usuń',
@@ -4437,20 +4421,16 @@ extension on TranslationsPl {
 			'profiles.borrowFromProfile' => ({required Object displayName}) => 'Z profilu ${displayName}',
 			'profiles.borrowConnectionBorrowed' => 'Dodano połączenie z innego profilu.',
 			'profiles.borrowFailed' => 'Nie udało się dodać połączenia z innego profilu.',
-			'profiles.incorrectPin' => 'Nieprawidłowy PIN.',
 			'profiles.incorrectPinTryAgain' => 'Nieprawidłowy PIN. Spróbuj ponownie.',
 			'profiles.sourceProfileMissingParentAccount' => 'Profil źródłowy nie ma konta nadrzędnego.',
 			'profiles.failedToLoadHomeUsers' => 'Nie udało się wczytać użytkowników Plex Home. Sprawdź połączenie i spróbuj ponownie.',
 			'profiles.failedToVerifyPin' => 'Nie udało się zweryfikować PIN-u.',
 			'profiles.newProfile' => 'Nowy profil',
 			'profiles.profileNameHint' => 'np. Goście, Dzieci, Salon',
-			'profiles.pinProtectionOptional' => 'Ochrona PIN-em (opcjonalnie)',
 			'profiles.pinExplain' => 'Do przełączania profili wymagany jest 4-cyfrowy PIN.',
 			'profiles.continueButton' => 'Kontynuuj',
 			'profiles.pinsDontMatch' => 'PIN-y nie pasują',
 			'profiles.tokenIdentityMismatch' => 'Token profilu Plex został powiązany z nieoczekiwanym serwerem',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Połączenia',
 			'connections.addConnection' => 'Dodaj połączenie',
 			'connections.addConnectionSubtitleNoProfile' => 'Zaloguj się przez Plex lub połącz serwer Jellyfin albo Emby',
@@ -4460,6 +4440,8 @@ extension on TranslationsPl {
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} odmówił dostępu temu kontu',
 			'connections.accessDeniedMany' => ({required Object count}) => 'Odmowa dostępu dla tego konta na ${count} serwerach',
 			'connections.signInAgain' => 'Zaloguj się ponownie',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Edytuj połączenie z ${product}',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => 'Dodaj lub usuń adresy URL dla ${serverName}. lgscobra.xyz będzie używać osiągalnego adresu URL o najniższym opóźnieniu.',
 			'accountPreferences.sectionTitle' => 'Preferencje konta',
@@ -4963,8 +4945,6 @@ extension on TranslationsPl {
 			'liveTv.recordSettings.anyChannel' => 'Nagrywaj na dowolnym kanale',
 			'liveTv.recordSettings.anyTime' => 'Nagrywaj o dowolnej porze',
 			'liveTv.recordSettings.skipInLibrary' => 'Pomijaj odcinki już obecne w bibliotece',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpTo' => 'Odcinki do zachowania',
 			'liveTv.recordSettings.keepUpToHint' => '0 zachowuje wszystkie odcinki',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Rozpocznie się za ${minutes} min',
@@ -4974,6 +4954,8 @@ extension on TranslationsPl {
 			'liveTv.failedToBuildStreamUrl' => 'Nie udało się utworzyć adresu URL strumienia',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Nie udało się uruchomić kanału: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Nie udało się przełączyć kanału: ${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'collections.title' => 'Kolekcje',
 			'collections.collection' => 'Kolekcja',
 			'collections.empty' => 'Kolekcja jest pusta',
@@ -5477,8 +5459,6 @@ extension on TranslationsPl {
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm (sprzętowy)',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek (sprzętowy)',
 			'performanceOverlay.decoderExynosHw' => 'Exynos (sprzętowy)',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderSoftware' => 'Programowy',
 			'performanceOverlay.decoderHardware' => 'Sprzętowy',
 			'performanceOverlay.tunnelingActive' => 'Aktywne',
@@ -5488,6 +5468,8 @@ extension on TranslationsPl {
 			'externalPlayer.useExternalPlayerDescription' => 'Otwieraj wideo w innej aplikacji',
 			'externalPlayer.selectPlayer' => 'Wybierz odtwarzacz',
 			'externalPlayer.customPlayers' => 'Niestandardowe odtwarzacze',
+			_ => null,
+		} ?? switch (path) {
 			'externalPlayer.systemDefault' => 'Domyślny systemowy',
 			'externalPlayer.addCustomPlayer' => 'Dodaj niestandardowy odtwarzacz',
 			'externalPlayer.playerName' => 'Nazwa odtwarzacza',

@@ -20,7 +20,7 @@ import '../../theme/aurora.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/navigation_transitions.dart';
 import '../../widgets/app_icon.dart';
-import 'pin_entry_dialog.dart';
+import 'pin_screen.dart';
 import 'profile_editor_screen.dart';
 import 'viewer_accounts.dart';
 
@@ -76,27 +76,7 @@ class _ProfileSwitchScreenState extends State<ProfileSwitchScreen> with MountedS
   Future<Profile?> _unlockForEditing(Profile profile) async {
     if (!profile.isLocal || !profile.isPinProtected) return profile;
     if (!widget.requireSelection && profile.id == context.read<ActiveProfileProvider>().activeId) return profile;
-    String? errorMessage;
-    while (mounted) {
-      var forgot = false;
-      final pin = await showPinEntryDialog(
-        context,
-        profile.displayName,
-        errorMessage: errorMessage,
-        onForgot: () => forgot = true,
-      );
-      if (!mounted) return null;
-      if (forgot) {
-        final unlocked = await resetForgottenPin(context, profile);
-        if (unlocked != null) return unlocked;
-        errorMessage = null;
-        continue;
-      }
-      if (pin == null) return null;
-      if (verifyProfilePin(profile, pin)) return profile;
-      errorMessage = t.profiles.incorrectPinTryAgain;
-    }
-    return null;
+    return (await unlockProfile(context, profile))?.profile;
   }
 
   Future<void> _edit(Profile profile) async {

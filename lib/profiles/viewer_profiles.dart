@@ -59,8 +59,33 @@ class _RosterEntry {
 
 typedef _Roster = Map<String, _RosterEntry>;
 
+/// The email attached to an account. Jellyfin has no field for one.
+@immutable
+class _AccountEmail {
+  const _AccountEmail(this.email, this.at);
+
+  final String email;
+
+  /// Epoch milliseconds of the edit; the newer one wins a merge.
+  final int at;
+
+  String encode() => jsonEncode({'email': email, 'at': at});
+
+  static _AccountEmail? decode(String? encoded) {
+    if (encoded == null || encoded.isEmpty) return null;
+    try {
+      return switch (jsonDecode(encoded)) {
+        {'email': final String email, 'at': final int at} => _AccountEmail(email, at),
+        _ => null,
+      };
+    } on FormatException {
+      return null;
+    }
+  }
+}
+
 /// The people who share one server account: who they are, their pictures and
-/// PINs.
+/// PINs, and the email the PINs hang on.
 ///
 /// Profiles are ordinary local rows. What makes them follow the account is a
 /// roster kept on the server ([ViewerStore]) and mirrored on the device, so
@@ -74,6 +99,7 @@ class ViewerProfiles {
 
   static const _rowId = 'viewer-profiles';
   static const _prefsPrefix = 'viewer_roster_';
+  static const _emailPrefix = 'viewer_email_';
 
   /// The profile made at sign-in. Its row id differs between devices.
   static const _mainId = 'main';
@@ -104,6 +130,12 @@ class ViewerProfiles {
     await registry.upsert(profile);
     await _record(connection, profile);
   }
+
+  /// The email attached to the account, as far as this device knows.
+  String? emailOf(JellyfinConnection connection) => _readEmail(connection)?.email;
+
+  Future<void> setEmail(JellyfinConnection connection, String email) =>
+      _writeEmail(connection, _AccountEmail(email, DateTime.now().millisecondsSinceEpoch));
 
   /// Notes that [profile] is gone, for the account's other devices.
   Future<void> recordRemoval(Profile profile, {required JellyfinConnection connection}) =>
@@ -140,16 +172,23 @@ class ViewerProfiles {
   /// device; removing them here takes their downloads along, which is the
   /// caller's to do.
   Future<List<Profile>> sync(ViewerStore store, JellyfinConnection connection) async {
-    final remote = _decode((await store.readViewerRow(_rowId))['profiles']);
+    final row = await store.readViewerRow(_rowId);
+    final remote = _decode(row['profiles']);
+    final remoteEmail = _AccountEmail.decode(row['email']);
     // Read after the request, so an edit made meanwhile is not lost.
     final merged = {...remote};
     for (final MapEntry(:key, :value) in _readDevice(connection).entries) {
       if (value.at > (merged[key]?.at ?? -1)) merged[key] = value;
     }
     await _writeDevice(connection, merged);
+    var email = _readEmail(connection);
+    if (remoteEmail != null && remoteEmail.at >= (email?.at ?? -1)) {
+      email = remoteEmail;
+      await _writeEmail(connection, remoteEmail);
+    }
     final removed = await _apply(merged, connection);
-    if (merged.entries.any((e) => e.value.at != remote[e.key]?.at)) {
-      await store.writeViewerRow(_rowId, {'profiles': _encode(merged)});
+    if (email?.at != remoteEmail?.at || merged.entries.any((e) => e.value.at != remote[e.key]?.at)) {
+      await store.writeViewerRow(_rowId, {'profiles': _encode(merged), 'email': ?email?.encode()});
     }
     return removed;
   }
@@ -185,9 +224,10 @@ class ViewerProfiles {
     return removed;
   }
 
-  /// Drops the rosters kept on this device, as on signing out.
+  /// Drops what is kept of the accounts on this device, as on signing out.
   static Future<void> forgetAll(SharedPreferencesWithCache prefs) async {
-    for (final key in prefs.keys.where((key) => key.startsWith(_prefsPrefix)).toList()) {
+    for (final key
+        in prefs.keys.where((key) => key.startsWith(_prefsPrefix) || key.startsWith(_emailPrefix)).toList()) {
       await prefs.remove(key);
     }
   }
@@ -196,6 +236,12 @@ class ViewerProfiles {
 
   Future<void> _writeDevice(JellyfinConnection connection, _Roster roster) =>
       prefs.setString('$_prefsPrefix${connection.id}', _encode(roster));
+
+  _AccountEmail? _readEmail(JellyfinConnection connection) =>
+      _AccountEmail.decode(prefs.getString('$_emailPrefix${connection.id}'));
+
+  Future<void> _writeEmail(JellyfinConnection connection, _AccountEmail email) =>
+      prefs.setString('$_emailPrefix${connection.id}', email.encode());
 
   static String _encode(_Roster roster) => jsonEncode({for (final e in roster.entries) e.key: e.value.toJson()});
 

@@ -18,7 +18,7 @@ import 'profile_connection_registry.dart';
 
 /// Callback invoked when a Plex Home user PIN is required mid-activation.
 /// Returns the entered PIN, or `null` to abort. The implementation
-/// (typically in `main_screen.dart`) should call `showPinEntryDialog`.
+/// (typically in `main_screen.dart`) should call `askForPin`.
 typedef PlexHomePinPrompt = Future<String?> Function(Profile profile, {String? errorMessage});
 
 typedef ShouldDeferInitialBind = FutureOr<bool> Function(Profile profile);

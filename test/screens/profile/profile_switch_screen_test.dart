@@ -16,7 +16,7 @@ import 'package:plezy/profiles/profile_avatar.dart';
 import 'package:plezy/profiles/profile_connection.dart';
 import 'package:plezy/profiles/profile_connection_registry.dart';
 import 'package:plezy/profiles/profile_registry.dart';
-import 'package:plezy/screens/profile/pin_entry_dialog.dart';
+import 'package:plezy/screens/profile/pin_screen.dart';
 import 'package:plezy/screens/profile/profile_editor_screen.dart';
 import 'package:plezy/screens/profile/profile_switch_screen.dart';
 import 'package:plezy/services/storage_service.dart';
@@ -223,7 +223,7 @@ void main() {
     await tester.tap(find.text('Owner'));
     await _pumpBounded(tester);
 
-    expect(find.byType(PinEntryDialog), findsNothing);
+    expect(find.byType(PinScreen), findsNothing);
     expect(find.text(t.profiles.editProfile), findsOneWidget);
     await _close(tester);
   });
@@ -261,18 +261,17 @@ void main() {
     await tester.tap(find.text(t.profiles.manageProfiles));
     await tester.pumpAndSettle();
 
-    // Bounded pumps from here: the dialog's cursor blink never settles.
     await tester.tap(find.text('Kids'));
     await _pumpBounded(tester);
-    expect(find.byType(PinEntryDialog), findsOneWidget);
+    expect(find.byType(PinScreen), findsOneWidget);
     expect(find.text(t.profiles.forgotPin), findsOneWidget);
 
-    await tester.enterText(find.byType(TextField), '9999');
+    await tester.typePin('9999');
     await _pumpBounded(tester);
     expect(find.text(t.profiles.incorrectPinTryAgain), findsOneWidget);
     expect(find.byType(ProfileEditorScreen), findsNothing);
 
-    await tester.enterText(find.byType(TextField), '1234');
+    await tester.typePin('1234');
     await _pumpBounded(tester);
     expect(find.byType(ProfileEditorScreen), findsOneWidget);
     await _close(tester);
@@ -286,11 +285,20 @@ void main() {
       await tester.tap(find.text('Kids'));
       await _pumpBounded(tester);
 
-      expect(find.byType(PinEntryDialog), requireSelection ? findsOneWidget : findsNothing);
+      expect(find.byType(PinScreen), requireSelection ? findsOneWidget : findsNothing);
       expect(find.byType(ProfileEditorScreen), requireSelection ? findsNothing : findsOneWidget);
       await _close(tester);
     }
   });
+}
+
+extension on WidgetTester {
+  Future<void> typePin(String pin) async {
+    for (final digit in pin.split('')) {
+      await tap(find.text(digit));
+      await pump();
+    }
+  }
 }
 
 /// Three bounded pumps covering a dialog/route transition without requiring

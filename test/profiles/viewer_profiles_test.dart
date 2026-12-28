@@ -119,6 +119,27 @@ void main() {
     expect((await pc.byName()).keys, isNot(contains('Gone')));
   });
 
+  test('the email of the account reaches its other devices, and the later one stands', () async {
+    final server = MemoryViewerStore();
+    final phone = await _Device.signIn('phone');
+    final pc = await _Device.signIn('pc');
+    expect(phone.viewers.emailOf(phone.account), isNull);
+
+    await phone.viewers.setEmail(phone.account, 'ana@example.com');
+    await phone.sync(server);
+    await pc.sync(server);
+    expect(pc.viewers.emailOf(pc.account), 'ana@example.com');
+
+    await Future<void>.delayed(const Duration(milliseconds: 2));
+    await pc.viewers.setEmail(pc.account, 'ana@example.org');
+    await pc.sync(server);
+    await phone.sync(server);
+    expect(phone.viewers.emailOf(phone.account), 'ana@example.org');
+
+    await ViewerProfiles.forgetAll(phone.viewers.prefs);
+    expect(phone.viewers.emailOf(phone.account), isNull);
+  });
+
   test('writes to the server only when something changed', () async {
     final server = MemoryViewerStore();
     final phone = await _Device.signIn('phone');

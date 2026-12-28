@@ -105,6 +105,8 @@ class _Translations$cinema$pt_PT extends Translations$cinema$pt {
 	final TranslationsPtPt _root; // ignore: unused_field
 
 	// Translations
+	@override String get popularNow => 'Em alta em todo o mundo';
+	@override String get highlights => 'Destaques';
 	@override String get moreInfo => 'Mais informações';
 	@override String get welcomeTitle => 'O que vamos ver hoje?';
 	@override String get welcomeSubtitle => 'Inicia sessão e continua de onde ficaste.';
@@ -252,11 +254,16 @@ class _Translations$update$pt_PT extends Translations$update$pt {
 	final TranslationsPtPt _root; // ignore: unused_field
 
 	// Translations
-	@override String get available => 'Atualização disponível';
-	@override String versionAvailable({required Object version}) => 'A versão ${version} está disponível';
-	@override String currentVersion({required Object version}) => 'Atual: ${version}';
-	@override String get skipVersion => 'Saltar esta versão';
-	@override String get viewRelease => 'Ver versão';
+	@override String askTitle({required Object version}) => 'Atualizar para a versão ${version}?';
+	@override String currentVersion({required Object version}) => 'Tens a versão ${version}.';
+	@override String get explain => 'A app fecha, atualiza e volta a abrir sozinha.';
+	@override String get explainAndroid => 'O Android vai pedir para confirmares a instalação.';
+	@override String get now => 'Atualizar agora';
+	@override String get notes => 'Novidades';
+	@override String downloading({required Object percent}) => 'A transferir… ${percent}%';
+	@override String get installing => 'A instalar…';
+	@override String get failed => 'Não foi possível instalar a atualização. Também a podes obter no GitHub.';
+	@override String get openPage => 'Abrir o GitHub';
 	@override String get latestVersion => 'Tem a versão mais recente';
 	@override String get checkFailed => 'Falha ao verificar atualizações';
 }
@@ -451,7 +458,6 @@ class _Translations$settings$pt_PT extends Translations$settings$pt {
 	@override String get about => 'Sobre';
 	@override String get aboutDescription => 'Informações da aplicação e licenças';
 	@override String get updates => 'Atualizações';
-	@override String get updateAvailable => 'Atualização disponível';
 	@override String get checkForUpdates => 'Verificar atualizações';
 	@override String get autoCheckUpdatesOnStartup => 'Verificar atualizações automaticamente ao iniciar';
 	@override String get autoCheckUpdatesOnStartupDescription => 'Notificar ao iniciar quando houver uma atualização disponível';
@@ -1231,8 +1237,6 @@ class _Translations$profiles$pt_PT extends Translations$profiles$pt {
 	@override String get pinManagedByPlex => 'PIN gerido pelo Plex. Edite em plex.tv.';
 	@override String get noPinSetEditOnPlex => 'Nenhum PIN definido. Para exigir um, edite o utilizador do Plex Home em plex.tv.';
 	@override String get setPin => 'Definir PIN';
-	@override String get setPinTitle => 'Definir PIN';
-	@override String get confirmPinTitle => 'Confirmar PIN';
 	@override String get pinSet => 'PIN definido';
 	@override String get changePin => 'Alterar';
 	@override String get removePin => 'Remover';
@@ -1257,14 +1261,12 @@ class _Translations$profiles$pt_PT extends Translations$profiles$pt {
 	@override String borrowFromProfile({required Object displayName}) => 'De ${displayName}';
 	@override String get borrowConnectionBorrowed => 'Ligação adicionada ao perfil.';
 	@override String get borrowFailed => 'Não foi possível adicionar a ligação.';
-	@override String get incorrectPin => 'PIN incorreto.';
 	@override String get incorrectPinTryAgain => 'PIN incorreto. Tente novamente.';
 	@override String get sourceProfileMissingParentAccount => 'O perfil de origem não tem a conta principal.';
 	@override String get failedToLoadHomeUsers => 'Não foi possível carregar os utilizadores do Plex Home. Verifique a sua ligação e tente novamente.';
 	@override String get failedToVerifyPin => 'Não foi possível verificar o PIN.';
 	@override String get newProfile => 'Novo perfil';
 	@override String get profileNameHint => 'Ex.: Visitas, Crianças, Sala';
-	@override String get pinProtectionOptional => 'Proteção por PIN (opcional)';
 	@override String get pinExplain => '4 dígitos, pedidos sempre que alguém abre este perfil.';
 	@override String get continueButton => 'Continuar';
 	@override String get pinsDontMatch => 'Os PINs não correspondem';
@@ -1290,10 +1292,20 @@ class _Translations$profiles$pt_PT extends Translations$profiles$pt {
 	@override String get forgotPin => 'Esqueceste-te do PIN?';
 	@override String forgotPinMessage({required Object user}) => 'Escreve a palavra-passe da conta “${user}” para remover o PIN.';
 	@override String get accountPassword => 'Palavra-passe da conta';
+	@override String get changePinAction => 'Alterar PIN';
 	@override String get removePinAction => 'Remover PIN';
 	@override String get pinRemoved => 'PIN removido.';
 	@override String get wrongPassword => 'Essa palavra-passe não está certa.';
 	@override String get passwordCheckFailed => 'Não foi possível confirmar a palavra-passe. Tenta outra vez.';
+	@override String get enterPin => 'Escreve o teu PIN';
+	@override String get choosePin => 'Escolhe 4 dígitos';
+	@override String get repeatPin => 'Mais uma vez, para confirmar';
+	@override String get pinNeedsEmail => 'Para usar um PIN, a conta precisa de um email associado.';
+	@override String get addEmail => 'Adicionar email';
+	@override String get accountEmail => 'Email da conta';
+	@override String accountEmailExplain({required Object user}) => 'Fica associado à conta “${user}” no servidor e permite usar PIN a todos os que a usam. Não é enviado nenhum email.';
+	@override String get emailHint => 'nome@exemplo.com';
+	@override String get emailInvalid => 'Isso não parece um endereço de email.';
 }
 
 // Path: connections
@@ -3481,6 +3493,8 @@ class _Translations$services$libraryFilter$pt_PT extends Translations$services$l
 extension on TranslationsPtPt {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'cinema.popularNow' => 'Em alta em todo o mundo',
+			'cinema.highlights' => 'Destaques',
 			'cinema.moreInfo' => 'Mais informações',
 			'cinema.welcomeTitle' => 'O que vamos ver hoje?',
 			'cinema.welcomeSubtitle' => 'Inicia sessão e continua de onde ficaste.',
@@ -3619,11 +3633,16 @@ extension on TranslationsPtPt {
 			'screens.subtitleStyling' => 'Estilo das legendas',
 			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Registos',
-			'update.available' => 'Atualização disponível',
-			'update.versionAvailable' => ({required Object version}) => 'A versão ${version} está disponível',
-			'update.currentVersion' => ({required Object version}) => 'Atual: ${version}',
-			'update.skipVersion' => 'Saltar esta versão',
-			'update.viewRelease' => 'Ver versão',
+			'update.askTitle' => ({required Object version}) => 'Atualizar para a versão ${version}?',
+			'update.currentVersion' => ({required Object version}) => 'Tens a versão ${version}.',
+			'update.explain' => 'A app fecha, atualiza e volta a abrir sozinha.',
+			'update.explainAndroid' => 'O Android vai pedir para confirmares a instalação.',
+			'update.now' => 'Atualizar agora',
+			'update.notes' => 'Novidades',
+			'update.downloading' => ({required Object percent}) => 'A transferir… ${percent}%',
+			'update.installing' => 'A instalar…',
+			'update.failed' => 'Não foi possível instalar a atualização. Também a podes obter no GitHub.',
+			'update.openPage' => 'Abrir o GitHub',
 			'update.latestVersion' => 'Tem a versão mais recente',
 			'update.checkFailed' => 'Falha ao verificar atualizações',
 			'supporter.title' => 'Pacote de temas e ícones',
@@ -3805,7 +3824,6 @@ extension on TranslationsPtPt {
 			'settings.about' => 'Sobre',
 			'settings.aboutDescription' => 'Informações da aplicação e licenças',
 			'settings.updates' => 'Atualizações',
-			'settings.updateAvailable' => 'Atualização disponível',
 			'settings.checkForUpdates' => 'Verificar atualizações',
 			'settings.autoCheckUpdatesOnStartup' => 'Verificar atualizações automaticamente ao iniciar',
 			'settings.autoCheckUpdatesOnStartupDescription' => 'Notificar ao iniciar quando houver uma atualização disponível',
@@ -3987,14 +4005,14 @@ extension on TranslationsPtPt {
 			'settings.playerScopeTitle' => 'Por série ou filme',
 			'settings.exportDialogTitle' => 'Exportar definições do lgscobra.xyz',
 			'themeEditor.builtIn' => 'Integrados',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.presets' => 'Predefinidos',
 			'themeEditor.custom' => 'Personalizado',
 			'themeEditor.customEmpty' => 'Ainda não criado',
 			'themeEditor.editCustom' => 'Editar tema personalizado',
 			'themeEditor.editCustomDescription' => 'Escolha cada cor à sua maneira',
 			'themeEditor.locked' => 'Desbloqueie com o Pacote de temas e ícones',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.savedLocked' => 'Guardado — desbloqueia com o Pacote de temas e ícones',
 			'themeEditor.title' => 'Tema personalizado',
 			'themeEditor.startFrom' => 'Começar a partir de',
@@ -4482,8 +4500,6 @@ extension on TranslationsPtPt {
 			'profiles.pinManagedByPlex' => 'PIN gerido pelo Plex. Edite em plex.tv.',
 			'profiles.noPinSetEditOnPlex' => 'Nenhum PIN definido. Para exigir um, edite o utilizador do Plex Home em plex.tv.',
 			'profiles.setPin' => 'Definir PIN',
-			'profiles.setPinTitle' => 'Definir PIN',
-			'profiles.confirmPinTitle' => 'Confirmar PIN',
 			'profiles.pinSet' => 'PIN definido',
 			'profiles.changePin' => 'Alterar',
 			'profiles.removePin' => 'Remover',
@@ -4503,21 +4519,19 @@ extension on TranslationsPtPt {
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Adicionar a ${displayName}',
 			'profiles.borrowExplain' => 'Use a ligação de outro perfil. Os perfis protegidos por PIN exigem o PIN.',
 			'profiles.borrowEmpty' => 'Nenhuma ligação disponível ainda.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowEmptySubtitle' => 'Primeiro, ligue o Plex, o Jellyfin ou o Emby a outro perfil.',
 			'profiles.borrowLoadFailed' => 'Não foi possível carregar as ligações disponíveis. Tente novamente.',
 			'profiles.borrowFromProfile' => ({required Object displayName}) => 'De ${displayName}',
 			'profiles.borrowConnectionBorrowed' => 'Ligação adicionada ao perfil.',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.borrowFailed' => 'Não foi possível adicionar a ligação.',
-			'profiles.incorrectPin' => 'PIN incorreto.',
 			'profiles.incorrectPinTryAgain' => 'PIN incorreto. Tente novamente.',
 			'profiles.sourceProfileMissingParentAccount' => 'O perfil de origem não tem a conta principal.',
 			'profiles.failedToLoadHomeUsers' => 'Não foi possível carregar os utilizadores do Plex Home. Verifique a sua ligação e tente novamente.',
 			'profiles.failedToVerifyPin' => 'Não foi possível verificar o PIN.',
 			'profiles.newProfile' => 'Novo perfil',
 			'profiles.profileNameHint' => 'Ex.: Visitas, Crianças, Sala',
-			'profiles.pinProtectionOptional' => 'Proteção por PIN (opcional)',
 			'profiles.pinExplain' => '4 dígitos, pedidos sempre que alguém abre este perfil.',
 			'profiles.continueButton' => 'Continuar',
 			'profiles.pinsDontMatch' => 'Os PINs não correspondem',
@@ -4543,10 +4557,20 @@ extension on TranslationsPtPt {
 			'profiles.forgotPin' => 'Esqueceste-te do PIN?',
 			'profiles.forgotPinMessage' => ({required Object user}) => 'Escreve a palavra-passe da conta “${user}” para remover o PIN.',
 			'profiles.accountPassword' => 'Palavra-passe da conta',
+			'profiles.changePinAction' => 'Alterar PIN',
 			'profiles.removePinAction' => 'Remover PIN',
 			'profiles.pinRemoved' => 'PIN removido.',
 			'profiles.wrongPassword' => 'Essa palavra-passe não está certa.',
 			'profiles.passwordCheckFailed' => 'Não foi possível confirmar a palavra-passe. Tenta outra vez.',
+			'profiles.enterPin' => 'Escreve o teu PIN',
+			'profiles.choosePin' => 'Escolhe 4 dígitos',
+			'profiles.repeatPin' => 'Mais uma vez, para confirmar',
+			'profiles.pinNeedsEmail' => 'Para usar um PIN, a conta precisa de um email associado.',
+			'profiles.addEmail' => 'Adicionar email',
+			'profiles.accountEmail' => 'Email da conta',
+			'profiles.accountEmailExplain' => ({required Object user}) => 'Fica associado à conta “${user}” no servidor e permite usar PIN a todos os que a usam. Não é enviado nenhum email.',
+			'profiles.emailHint' => 'nome@exemplo.com',
+			'profiles.emailInvalid' => 'Isso não parece um endereço de email.',
 			'connections.sectionTitle' => 'Ligações',
 			'connections.addConnection' => 'Adicionar ligação',
 			'connections.addConnectionSubtitleNoProfile' => 'Inicie sessão no Plex ou ligue um servidor Jellyfin ou Emby',
@@ -5009,6 +5033,8 @@ extension on TranslationsPtPt {
 			'liveTv.morning' => 'Manhã',
 			'liveTv.daytime' => 'Dia',
 			'liveTv.evening' => 'Noite',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.lateNight' => 'Madrugada',
 			'liveTv.whatsOn' => 'O que está a passar',
 			'liveTv.watchChannel' => 'Ver o canal',
@@ -5021,8 +5047,6 @@ extension on TranslationsPtPt {
 			'liveTv.favoritesUpdateFailed' => 'Não foi possível atualizar os favoritos. Verifique a sua ligação e tente novamente.',
 			'liveTv.joinSession' => 'Entrar na sessão em curso',
 			'liveTv.watchFromStart' => ({required Object minutes}) => 'Ver do início (há ${minutes} min)',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.watchLive' => 'Ver em direto',
 			'liveTv.goToLive' => 'Ir para o ponto em direto',
 			'liveTv.record' => 'Gravar',
@@ -5523,6 +5547,8 @@ extension on TranslationsPtPt {
 			'videoSettings.audioOutput' => 'Saída de áudio',
 			'videoSettings.performanceOverlay' => 'Painel de desempenho',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Surround',
 			'videoSettings.audioOutputSpatial' => 'Áudio espacial',
@@ -5535,8 +5561,6 @@ extension on TranslationsPtPt {
 			'performanceOverlay.app' => 'Aplicação',
 			'performanceOverlay.decoder' => 'Descodificador',
 			'performanceOverlay.rawDecoder' => 'Descodificador bruto',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.tunneling' => 'Túnel',
 			'performanceOverlay.passthrough' => 'Passagem direta',
 			'performanceOverlay.aspect' => 'Aspeto',

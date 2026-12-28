@@ -31,3 +31,11 @@ Name: "{autodesktop}\lgscobra.xyz"; Filename: "{app}\lgscobra.exe"; Tasks: deskt
 
 [Run]
 Filename: "{app}\lgscobra.exe"; Description: "{cm:LaunchProgram,lgscobra.xyz}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\lgscobra.exe"; Flags: nowait skipifnotsilent; Check: Relaunch
+
+[Code]
+// The app passes /relaunch=yes when it updates itself, and closes meanwhile.
+function Relaunch: Boolean;
+begin
+  Result := ExpandConstant('{param:relaunch|no}') = 'yes';
+end;

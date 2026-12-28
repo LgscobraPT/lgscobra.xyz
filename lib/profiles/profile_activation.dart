@@ -6,8 +6,7 @@ import '../connection/connection_registry.dart';
 import '../database/app_database.dart';
 import '../database/download_operations.dart';
 import '../i18n/strings.g.dart';
-import '../screens/profile/pin_entry_dialog.dart';
-import '../screens/profile/viewer_accounts.dart';
+import '../screens/profile/pin_screen.dart';
 import '../utils/snackbar_helper.dart';
 import '../utils/app_logger.dart';
 import '../services/system_shelf_service.dart';
@@ -30,11 +29,8 @@ class _ProfileActivationResult {
 }
 
 /// Activate [profile] from a UI surface, prompting for the PIN when the
-/// profile is protected. Loops on wrong-PIN entries until the user submits
-/// the right PIN or backs out.
-///
-/// The retry loop uses the same shake-on-error pattern as Plex Home users
-/// — see [showPinEntryDialog].
+/// profile is protected, until the PIN is right or the user backs out — see
+/// [unlockProfile].
 ///
 /// For [ProfileKind.plexHome] profiles whose `plexProtected` flag is set,
 /// the PIN is validated up front via `/home/users/{uuid}/switch` so a
@@ -63,37 +59,11 @@ Future<_ProfileActivationResult> _activateProfileWithPin(BuildContext context, P
     return _activateVerifiedProfile(context, profile);
   }
 
-  String? errorMessage;
-  while (true) {
-    if (!context.mounted) {
-      return const _ProfileActivationResult(ProfileActivationOutcome.cancelled);
-    }
-    var forgot = false;
-    final pin = await showPinEntryDialog(
-      context,
-      profile.displayName,
-      errorMessage: errorMessage,
-      onForgot: () => forgot = true,
-    );
-    if (!context.mounted) {
-      return const _ProfileActivationResult(ProfileActivationOutcome.cancelled);
-    }
-    if (forgot) {
-      final unlocked = await resetForgottenPin(context, profile);
-      if (!context.mounted) return const _ProfileActivationResult(ProfileActivationOutcome.cancelled);
-      if (unlocked != null) return _activateVerifiedProfile(context, unlocked);
-      errorMessage = null;
-      continue;
-    }
-    if (pin == null) {
-      return const _ProfileActivationResult(ProfileActivationOutcome.cancelled);
-    }
-    final hash = profile.pinHash;
-    if (hash != null && verifyPin(pin, hash)) {
-      return _activateVerifiedProfile(context, profile, pin: pin);
-    }
-    errorMessage = t.profiles.incorrectPinTryAgain;
+  final unlocked = await unlockProfile(context, profile);
+  if (unlocked == null || !context.mounted) {
+    return const _ProfileActivationResult(ProfileActivationOutcome.cancelled);
   }
+  return _activateVerifiedProfile(context, unlocked.profile, pin: unlocked.pin);
 }
 
 Future<_ProfileActivationResult> _activateVerifiedProfile(BuildContext context, Profile profile, {String? pin}) async {

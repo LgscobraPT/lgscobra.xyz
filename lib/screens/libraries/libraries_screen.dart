@@ -1062,12 +1062,19 @@ class _LibrariesScreenState extends State<LibrariesScreen>
         // doesn't bleed into adjacent tabs during swipe transitions — except
         // the TV Recommended backdrop, which draws full-bleed. Toggling the
         // clip rather than the wrapper keeps the page's widget type stable.
-        return ClipRect(clipBehavior: useTvRecommendedBackdrop ? Clip.none : Clip.hardEdge, child: tabContent);
+        // Under the top navigation the clip is open upwards, for the picture
+        // that reaches behind the bar.
+        return ClipRect(
+          clipBehavior: useTvRecommendedBackdrop ? Clip.none : Clip.hardEdge,
+          clipper: topNavigation ? const _OpenTopClipper() : null,
+          child: tabContent,
+        );
       }
 
       final tabs = TabBarView(
         key: ValueKey(_selectedLibraryGlobalKey),
         controller: tabController,
+        clipBehavior: topNavigation ? Clip.none : Clip.hardEdge,
         // Disable swipe on desktop/TV - trackpad and d-pad scroll actions can trigger accidental tab switches.
         // See: https://github.com/flutter/flutter/issues/11132
         physics: useSideNavigation ? const NeverScrollableScrollPhysics() : null,
@@ -1152,4 +1159,15 @@ class _LibrariesScreenState extends State<LibrariesScreen>
 
     return Scaffold(backgroundColor: topNavigation ? Colors.transparent : null, body: scrollBody);
   }
+}
+
+/// Clips the sides and the bottom of a page and leaves the top open.
+class _OpenTopClipper extends CustomClipper<Rect> {
+  const _OpenTopClipper();
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(0, -size.height, size.width, size.height);
+
+  @override
+  bool shouldReclip(_OpenTopClipper oldClipper) => false;
 }

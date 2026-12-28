@@ -1,5 +1,8 @@
 import 'media_item.dart';
 
+/// Last part of the id of the row of titles to feature (see [MediaHub.isPopularHub]).
+const kPopularShelf = 'popular';
+
 /// A named, ordered list of items grouped on the home screen (Plex `Hub`,
 /// or a synthesized Jellyfin "Latest"/"Resume"/"NextUp" row).
 class MediaHub {
@@ -58,6 +61,9 @@ class MediaHub {
     final hubIdentifier = identifier;
     return hubIdentifier != null && matches(hubIdentifier);
   }
+
+  /// The row of titles much watched around the world, which leads a page.
+  bool get isPopularHub => id.endsWith('.$kPopularShelf');
 
   MediaHub copyWith({List<MediaItem>? items, int? size}) {
     return MediaHub(

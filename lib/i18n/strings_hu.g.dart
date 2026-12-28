@@ -230,11 +230,7 @@ class _Translations$update$hu extends Translations$update$en {
 	final TranslationsHu _root; // ignore: unused_field
 
 	// Translations
-	@override String get available => 'Frissítés érhető el';
-	@override String versionAvailable({required Object version}) => 'A(z) ${version} verzió elérhető';
 	@override String currentVersion({required Object version}) => 'Jelenlegi: ${version}';
-	@override String get skipVersion => 'Verzió kihagyása';
-	@override String get viewRelease => 'Kiadási megjegyzések';
 	@override String get latestVersion => 'A legújabb verziót használod';
 	@override String get checkFailed => 'Nem sikerült az újabb frissítések ellenőrzése';
 }
@@ -429,7 +425,6 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get about => 'Névjegy';
 	@override String get aboutDescription => 'Alkalmazásadatok és licencek';
 	@override String get updates => 'Frissítések';
-	@override String get updateAvailable => 'Frissítés érhető el';
 	@override String get checkForUpdates => 'Frissítések keresése';
 	@override String get autoCheckUpdatesOnStartup => 'Frissítések automatikus keresése indításkor';
 	@override String get autoCheckUpdatesOnStartupDescription => 'Értesítés küldése indításkor, ha új frissítés érhető el';
@@ -1206,8 +1201,6 @@ class _Translations$profiles$hu extends Translations$profiles$en {
 	@override String get pinManagedByPlex => 'A PIN-kódot a Plex kezeli. Szerkesztés a plex.tv oldalon.';
 	@override String get noPinSetEditOnPlex => 'Nincs PIN beállítva. PIN kéréséhez szerkeszd az otthoni felhasználót a plex.tv-n.';
 	@override String get setPin => 'PIN beállítása';
-	@override String get setPinTitle => 'PIN beállítása';
-	@override String get confirmPinTitle => 'PIN megerősítése';
 	@override String get pinSet => 'PIN beállítva';
 	@override String get changePin => 'Módosítás';
 	@override String get removePin => 'Eltávolítás';
@@ -1232,14 +1225,12 @@ class _Translations$profiles$hu extends Translations$profiles$en {
 	@override String borrowFromProfile({required Object displayName}) => 'Innen: ${displayName}';
 	@override String get borrowConnectionBorrowed => 'Kapcsolat átvéve.';
 	@override String get borrowFailed => 'Nem sikerült átvenni a kapcsolatot.';
-	@override String get incorrectPin => 'Helytelen PIN-kód.';
 	@override String get incorrectPinTryAgain => 'Helytelen PIN-kód. Próbáld újra.';
 	@override String get sourceProfileMissingParentAccount => 'A forrásprofilból hiányzik a szülőfiók.';
 	@override String get failedToLoadHomeUsers => 'Nem sikerült betölteni a Plex Home-felhasználókat. Ellenőrizd a kapcsolatot, majd próbáld újra.';
 	@override String get failedToVerifyPin => 'Nem sikerült a PIN-kód ellenőrzése.';
 	@override String get newProfile => 'Új profil';
 	@override String get profileNameHint => 'pl. Vendégek, Gyerekek, Nappali';
-	@override String get pinProtectionOptional => 'PIN-védelem (opcionális)';
 	@override String get pinExplain => '4 jegyű PIN-kód szükséges a profilváltáshoz.';
 	@override String get continueButton => 'Folytatás';
 	@override String get pinsDontMatch => 'A PIN-kódok nem egyeznek';
@@ -3527,11 +3518,7 @@ extension on TranslationsHu {
 			'screens.subtitleStyling' => 'Feliratok stílusa',
 			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Naplók',
-			'update.available' => 'Frissítés érhető el',
-			'update.versionAvailable' => ({required Object version}) => 'A(z) ${version} verzió elérhető',
 			'update.currentVersion' => ({required Object version}) => 'Jelenlegi: ${version}',
-			'update.skipVersion' => 'Verzió kihagyása',
-			'update.viewRelease' => 'Kiadási megjegyzések',
 			'update.latestVersion' => 'A legújabb verziót használod',
 			'update.checkFailed' => 'Nem sikerült az újabb frissítések ellenőrzése',
 			'supporter.title' => 'Téma- és ikoncsomag',
@@ -3713,7 +3700,6 @@ extension on TranslationsHu {
 			'settings.about' => 'Névjegy',
 			'settings.aboutDescription' => 'Alkalmazásadatok és licencek',
 			'settings.updates' => 'Frissítések',
-			'settings.updateAvailable' => 'Frissítés érhető el',
 			'settings.checkForUpdates' => 'Frissítések keresése',
 			'settings.autoCheckUpdatesOnStartup' => 'Frissítések automatikus keresése indításkor',
 			'settings.autoCheckUpdatesOnStartupDescription' => 'Értesítés küldése indításkor, ha új frissítés érhető el',
@@ -3911,13 +3897,13 @@ extension on TranslationsHu {
 			'themeEditor.slots.surface' => 'Felület',
 			'themeEditor.slots.outline' => 'Körvonal',
 			'themeEditor.slots.text' => 'Szöveg',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.textMuted' => 'Másodlagos szöveg',
 			'themeEditor.slots.accent' => 'Kiemelőszín',
 			'themeEditor.opacity' => 'Átlátszatlanság',
 			'themeEditor.hexHint' => '#RRGGBB vagy #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Más témákból',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} – ${color}',
 			'themeEditor.contrast.textOnBg' => 'Szöveg a háttéren',
 			'themeEditor.contrast.textOnSurface' => 'Szöveg a felületen',
@@ -4387,8 +4373,6 @@ extension on TranslationsHu {
 			'profiles.pinManagedByPlex' => 'A PIN-kódot a Plex kezeli. Szerkesztés a plex.tv oldalon.',
 			'profiles.noPinSetEditOnPlex' => 'Nincs PIN beállítva. PIN kéréséhez szerkeszd az otthoni felhasználót a plex.tv-n.',
 			'profiles.setPin' => 'PIN beállítása',
-			'profiles.setPinTitle' => 'PIN beállítása',
-			'profiles.confirmPinTitle' => 'PIN megerősítése',
 			'profiles.pinSet' => 'PIN beállítva',
 			'profiles.changePin' => 'Módosítás',
 			'profiles.removePin' => 'Eltávolítás',
@@ -4413,20 +4397,16 @@ extension on TranslationsHu {
 			'profiles.borrowFromProfile' => ({required Object displayName}) => 'Innen: ${displayName}',
 			'profiles.borrowConnectionBorrowed' => 'Kapcsolat átvéve.',
 			'profiles.borrowFailed' => 'Nem sikerült átvenni a kapcsolatot.',
-			'profiles.incorrectPin' => 'Helytelen PIN-kód.',
 			'profiles.incorrectPinTryAgain' => 'Helytelen PIN-kód. Próbáld újra.',
 			'profiles.sourceProfileMissingParentAccount' => 'A forrásprofilból hiányzik a szülőfiók.',
 			'profiles.failedToLoadHomeUsers' => 'Nem sikerült betölteni a Plex Home-felhasználókat. Ellenőrizd a kapcsolatot, majd próbáld újra.',
 			'profiles.failedToVerifyPin' => 'Nem sikerült a PIN-kód ellenőrzése.',
 			'profiles.newProfile' => 'Új profil',
 			'profiles.profileNameHint' => 'pl. Vendégek, Gyerekek, Nappali',
-			'profiles.pinProtectionOptional' => 'PIN-védelem (opcionális)',
 			'profiles.pinExplain' => '4 jegyű PIN-kód szükséges a profilváltáshoz.',
 			'profiles.continueButton' => 'Folytatás',
 			'profiles.pinsDontMatch' => 'A PIN-kódok nem egyeznek',
 			'profiles.tokenIdentityMismatch' => 'A Plex-profil tokenje nem a várt szerverhez tartozik',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Kapcsolatok',
 			'connections.addConnection' => 'Kapcsolat hozzáadása',
 			'connections.addConnectionSubtitleNoProfile' => 'Jelentkezz be Plexszel, vagy csatlakoztass egy Jellyfin- vagy Emby-szervert',
@@ -4436,6 +4416,8 @@ extension on TranslationsHu {
 			'connections.accessDeniedOne' => ({required Object name}) => 'A(z) ${name} megtagadta a hozzáférést ettől a fióktól',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} szerver megtagadta a hozzáférést ettől a fióktól',
 			'connections.signInAgain' => 'Bejelentkezés újra',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'A(z) ${product} kapcsolat szerkesztése',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => 'Adjon hozzá vagy távolítson el URL-eket a(z) ${serverName} esetén. A lgscobra.xyz a legkisebb késleltetésű, elérhető URL-t fogja használni.',
 			'accountPreferences.sectionTitle' => 'Fiókbeállítások',
@@ -4939,8 +4921,6 @@ extension on TranslationsHu {
 			'liveTv.recordSettings.anyChannel' => 'Felvétel bármelyik csatornáról',
 			'liveTv.recordSettings.anyTime' => 'Felvétel bármikor',
 			'liveTv.recordSettings.skipInLibrary' => 'A könyvtárban már meglévő epizódok kihagyása',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpTo' => 'Megtartandó epizódok',
 			'liveTv.recordSettings.keepUpToHint' => 'A 0 minden epizódot megtart',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} perc múlva kezdődik',
@@ -4950,6 +4930,8 @@ extension on TranslationsHu {
 			'liveTv.failedToBuildStreamUrl' => 'Nem sikerült összeállítani a stream URL-címét',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Nem sikerült elindítani a csatornát: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Nem sikerült csatornát váltani: ${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'collections.title' => 'Gyűjtemények',
 			'collections.collection' => 'Gyűjtemény',
 			'collections.empty' => 'A gyűjtemény üres',
@@ -5453,8 +5435,6 @@ extension on TranslationsHu {
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm HW',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderSoftware' => 'Szoftveres',
 			'performanceOverlay.decoderHardware' => 'Hardveres',
 			'performanceOverlay.tunnelingActive' => 'Aktív',
@@ -5464,6 +5444,8 @@ extension on TranslationsHu {
 			'externalPlayer.useExternalPlayerDescription' => 'Videók megnyitása egy másik alkalmazásban',
 			'externalPlayer.selectPlayer' => 'Lejátszó kiválasztása',
 			'externalPlayer.customPlayers' => 'Egyéni lejátszók',
+			_ => null,
+		} ?? switch (path) {
 			'externalPlayer.systemDefault' => 'Rendszer alapértelmezése',
 			'externalPlayer.addCustomPlayer' => 'Egyéni lejátszó hozzáadása',
 			'externalPlayer.playerName' => 'Lejátszó neve',

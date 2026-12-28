@@ -230,11 +230,7 @@ class _Translations$update$ko extends Translations$update$en {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get available => '업데이트 있음';
-	@override String versionAvailable({required Object version}) => '${version} 버전을 사용할 수 있습니다';
 	@override String currentVersion({required Object version}) => '현재 버전: ${version}';
-	@override String get skipVersion => '이 버전 건너뛰기';
-	@override String get viewRelease => '릴리스 정보 보기';
 	@override String get latestVersion => '최신 버전을 사용 중입니다';
 	@override String get checkFailed => '업데이트 확인 실패';
 }
@@ -429,7 +425,6 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get about => '정보';
 	@override String get aboutDescription => '앱 정보 및 라이선스';
 	@override String get updates => '업데이트';
-	@override String get updateAvailable => '사용 가능한 업데이트 있음';
 	@override String get checkForUpdates => '업데이트 확인';
 	@override String get autoCheckUpdatesOnStartup => '시작 시 자동으로 업데이트 확인';
 	@override String get autoCheckUpdatesOnStartupDescription => '실행 시 업데이트가 있으면 알림';
@@ -1202,8 +1197,6 @@ class _Translations$profiles$ko extends Translations$profiles$en {
 	@override String get pinManagedByPlex => 'PIN은 Plex에서 관리됩니다. plex.tv에서 편집하세요.';
 	@override String get noPinSetEditOnPlex => '설정된 PIN이 없습니다. 요구하려면 plex.tv에서 Home 사용자를 편집하세요.';
 	@override String get setPin => 'PIN 설정';
-	@override String get setPinTitle => 'PIN 설정';
-	@override String get confirmPinTitle => 'PIN 확인';
 	@override String get pinSet => 'PIN 설정됨';
 	@override String get changePin => '변경';
 	@override String get removePin => '제거';
@@ -1228,14 +1221,12 @@ class _Translations$profiles$ko extends Translations$profiles$en {
 	@override String borrowFromProfile({required Object displayName}) => '${displayName}에서';
 	@override String get borrowConnectionBorrowed => '연결을 빌렸습니다.';
 	@override String get borrowFailed => '연결을 빌리지 못했습니다.';
-	@override String get incorrectPin => 'PIN이 올바르지 않습니다.';
 	@override String get incorrectPinTryAgain => 'PIN이 올바르지 않습니다. 다시 시도하세요.';
 	@override String get sourceProfileMissingParentAccount => '원본 프로필에 상위 계정이 없습니다.';
 	@override String get failedToLoadHomeUsers => 'Plex Home 사용자를 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.';
 	@override String get failedToVerifyPin => 'PIN을 확인하지 못했습니다.';
 	@override String get newProfile => '새 프로필';
 	@override String get profileNameHint => '예: 손님, 어린이, 가족실';
-	@override String get pinProtectionOptional => 'PIN 보호 (선택 사항)';
 	@override String get pinExplain => '프로필 전환에는 4자리 PIN이 필요합니다.';
 	@override String get continueButton => '계속';
 	@override String get pinsDontMatch => 'PIN이 일치하지 않습니다';
@@ -3515,11 +3506,7 @@ extension on TranslationsKo {
 			'screens.subtitleStyling' => '자막 스타일 설정',
 			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => '로그',
-			'update.available' => '업데이트 있음',
-			'update.versionAvailable' => ({required Object version}) => '${version} 버전을 사용할 수 있습니다',
 			'update.currentVersion' => ({required Object version}) => '현재 버전: ${version}',
-			'update.skipVersion' => '이 버전 건너뛰기',
-			'update.viewRelease' => '릴리스 정보 보기',
 			'update.latestVersion' => '최신 버전을 사용 중입니다',
 			'update.checkFailed' => '업데이트 확인 실패',
 			'supporter.title' => '테마 & 아이콘 팩',
@@ -3701,7 +3688,6 @@ extension on TranslationsKo {
 			'settings.about' => '정보',
 			'settings.aboutDescription' => '앱 정보 및 라이선스',
 			'settings.updates' => '업데이트',
-			'settings.updateAvailable' => '사용 가능한 업데이트 있음',
 			'settings.checkForUpdates' => '업데이트 확인',
 			'settings.autoCheckUpdatesOnStartup' => '시작 시 자동으로 업데이트 확인',
 			'settings.autoCheckUpdatesOnStartupDescription' => '실행 시 업데이트가 있으면 알림',
@@ -3899,13 +3885,13 @@ extension on TranslationsKo {
 			'themeEditor.slots.surface' => '표면',
 			'themeEditor.slots.outline' => '윤곽선',
 			'themeEditor.slots.text' => '텍스트',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.textMuted' => '보조 텍스트',
 			'themeEditor.slots.accent' => '강조색',
 			'themeEditor.opacity' => '불투명도',
 			'themeEditor.hexHint' => '#RRGGBB 또는 #AARRGGBB',
 			'themeEditor.fromOtherThemes' => '다른 테마에서',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} ${color}',
 			'themeEditor.contrast.textOnBg' => '배경 위 텍스트',
 			'themeEditor.contrast.textOnSurface' => '표면 위 텍스트',
@@ -4375,8 +4361,6 @@ extension on TranslationsKo {
 			'profiles.pinManagedByPlex' => 'PIN은 Plex에서 관리됩니다. plex.tv에서 편집하세요.',
 			'profiles.noPinSetEditOnPlex' => '설정된 PIN이 없습니다. 요구하려면 plex.tv에서 Home 사용자를 편집하세요.',
 			'profiles.setPin' => 'PIN 설정',
-			'profiles.setPinTitle' => 'PIN 설정',
-			'profiles.confirmPinTitle' => 'PIN 확인',
 			'profiles.pinSet' => 'PIN 설정됨',
 			'profiles.changePin' => '변경',
 			'profiles.removePin' => '제거',
@@ -4401,20 +4385,16 @@ extension on TranslationsKo {
 			'profiles.borrowFromProfile' => ({required Object displayName}) => '${displayName}에서',
 			'profiles.borrowConnectionBorrowed' => '연결을 빌렸습니다.',
 			'profiles.borrowFailed' => '연결을 빌리지 못했습니다.',
-			'profiles.incorrectPin' => 'PIN이 올바르지 않습니다.',
 			'profiles.incorrectPinTryAgain' => 'PIN이 올바르지 않습니다. 다시 시도하세요.',
 			'profiles.sourceProfileMissingParentAccount' => '원본 프로필에 상위 계정이 없습니다.',
 			'profiles.failedToLoadHomeUsers' => 'Plex Home 사용자를 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.',
 			'profiles.failedToVerifyPin' => 'PIN을 확인하지 못했습니다.',
 			'profiles.newProfile' => '새 프로필',
 			'profiles.profileNameHint' => '예: 손님, 어린이, 가족실',
-			'profiles.pinProtectionOptional' => 'PIN 보호 (선택 사항)',
 			'profiles.pinExplain' => '프로필 전환에는 4자리 PIN이 필요합니다.',
 			'profiles.continueButton' => '계속',
 			'profiles.pinsDontMatch' => 'PIN이 일치하지 않습니다',
 			'profiles.tokenIdentityMismatch' => 'Plex 프로필 토큰이 예상과 다른 서버로 확인되었습니다',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => '연결',
 			'connections.addConnection' => '연결 추가',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex로 로그인하거나 Jellyfin 또는 Emby 서버에 연결',
@@ -4424,6 +4404,8 @@ extension on TranslationsKo {
 			'connections.accessDeniedOne' => ({required Object name}) => '${name}에서 이 계정의 접근을 거부했습니다',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count}개 서버에서 이 계정의 접근을 거부했습니다',
 			'connections.signInAgain' => '다시 로그인',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} 연결 편집',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => '${serverName}의 URL을 추가하거나 제거하세요. lgscobra.xyz는 연결 가능한 URL 중 지연 시간이 가장 낮은 URL을 사용합니다.',
 			'accountPreferences.sectionTitle' => '계정 기본 설정',
@@ -4927,8 +4909,6 @@ extension on TranslationsKo {
 			'liveTv.recordSettings.anyChannel' => '모든 채널에서 녹화',
 			'liveTv.recordSettings.anyTime' => '모든 시간대에 녹화',
 			'liveTv.recordSettings.skipInLibrary' => '라이브러리에 이미 있는 에피소드 건너뛰기',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpTo' => '보관할 에피소드 수',
 			'liveTv.recordSettings.keepUpToHint' => '0이면 모든 에피소드 보관',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes}분 후 시작',
@@ -4938,6 +4918,8 @@ extension on TranslationsKo {
 			'liveTv.failedToBuildStreamUrl' => '스트림 URL을 생성할 수 없습니다',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => '채널을 시작하지 못했습니다: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => '채널을 전환하지 못했습니다: ${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'collections.title' => '컬렉션',
 			'collections.collection' => '컬렉션',
 			'collections.empty' => '컬렉션이 비어 있습니다',
@@ -5441,8 +5423,6 @@ extension on TranslationsKo {
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm HW',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderSoftware' => '소프트웨어',
 			'performanceOverlay.decoderHardware' => '하드웨어',
 			'performanceOverlay.tunnelingActive' => '활성',
@@ -5452,6 +5432,8 @@ extension on TranslationsKo {
 			'externalPlayer.useExternalPlayerDescription' => '동영상을 다른 앱에서 열기',
 			'externalPlayer.selectPlayer' => '플레이어 선택',
 			'externalPlayer.customPlayers' => '사용자 정의 플레이어',
+			_ => null,
+		} ?? switch (path) {
 			'externalPlayer.systemDefault' => '시스템 기본값',
 			'externalPlayer.addCustomPlayer' => '사용자 정의 플레이어 추가',
 			'externalPlayer.playerName' => '플레이어 이름',

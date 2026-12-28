@@ -230,11 +230,7 @@ class Translations$update$zh extends Translations$update$en {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String get available => '有可用更新';
-	@override String versionAvailable({required Object version}) => '版本 ${version} 已发布';
 	@override String currentVersion({required Object version}) => '当前版本：${version}';
-	@override String get skipVersion => '跳过此版本';
-	@override String get viewRelease => '查看发布详情';
 	@override String get latestVersion => '当前已是最新版本';
 	@override String get checkFailed => '无法检查更新';
 }
@@ -429,7 +425,6 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get about => '关于';
 	@override String get aboutDescription => '应用程序信息和许可证';
 	@override String get updates => '更新';
-	@override String get updateAvailable => '有可用更新';
 	@override String get checkForUpdates => '检查更新';
 	@override String get autoCheckUpdatesOnStartup => '启动时自动检查更新';
 	@override String get autoCheckUpdatesOnStartupDescription => '启动时有可用更新则通知';
@@ -1202,8 +1197,6 @@ class Translations$profiles$zh extends Translations$profiles$en {
 	@override String get pinManagedByPlex => 'PIN 由 Plex 管理。在 plex.tv 上编辑。';
 	@override String get noPinSetEditOnPlex => '未设置 PIN。如需设置，请在 plex.tv 上编辑 Plex Home 用户。';
 	@override String get setPin => '设置 PIN';
-	@override String get setPinTitle => '设置 PIN';
-	@override String get confirmPinTitle => '确认 PIN';
 	@override String get pinSet => '已设置 PIN';
 	@override String get changePin => '更改';
 	@override String get removePin => '移除';
@@ -1228,14 +1221,12 @@ class Translations$profiles$zh extends Translations$profiles$en {
 	@override String borrowFromProfile({required Object displayName}) => '来自 ${displayName}';
 	@override String get borrowConnectionBorrowed => '连接已添加。';
 	@override String get borrowFailed => '无法添加连接。';
-	@override String get incorrectPin => 'PIN 不正确。';
 	@override String get incorrectPinTryAgain => 'PIN 不正确。请重试。';
 	@override String get sourceProfileMissingParentAccount => '源用户资料缺少关联的主账户。';
 	@override String get failedToLoadHomeUsers => '无法加载您的 Plex Home 用户。请检查网络连接后重试。';
 	@override String get failedToVerifyPin => '无法验证 PIN。';
 	@override String get newProfile => '新建用户资料';
 	@override String get profileNameHint => '例如：访客、儿童、客厅';
-	@override String get pinProtectionOptional => 'PIN 保护（可选）';
 	@override String get pinExplain => '切换用户资料时需要输入 4 位 PIN。';
 	@override String get continueButton => '继续';
 	@override String get pinsDontMatch => 'PIN 不匹配';
@@ -3515,11 +3506,7 @@ extension on TranslationsZh {
 			'screens.subtitleStyling' => '字幕样式',
 			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => '日志',
-			'update.available' => '有可用更新',
-			'update.versionAvailable' => ({required Object version}) => '版本 ${version} 已发布',
 			'update.currentVersion' => ({required Object version}) => '当前版本：${version}',
-			'update.skipVersion' => '跳过此版本',
-			'update.viewRelease' => '查看发布详情',
 			'update.latestVersion' => '当前已是最新版本',
 			'update.checkFailed' => '无法检查更新',
 			'supporter.title' => '主题与图标包',
@@ -3701,7 +3688,6 @@ extension on TranslationsZh {
 			'settings.about' => '关于',
 			'settings.aboutDescription' => '应用程序信息和许可证',
 			'settings.updates' => '更新',
-			'settings.updateAvailable' => '有可用更新',
 			'settings.checkForUpdates' => '检查更新',
 			'settings.autoCheckUpdatesOnStartup' => '启动时自动检查更新',
 			'settings.autoCheckUpdatesOnStartupDescription' => '启动时有可用更新则通知',
@@ -3899,13 +3885,13 @@ extension on TranslationsZh {
 			'themeEditor.slots.surface' => '表面',
 			'themeEditor.slots.outline' => '描边',
 			'themeEditor.slots.text' => '文字',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.textMuted' => '次要文字',
 			'themeEditor.slots.accent' => '强调色',
 			'themeEditor.opacity' => '不透明度',
 			'themeEditor.hexHint' => '#RRGGBB 或 #AARRGGBB',
 			'themeEditor.fromOtherThemes' => '来自其他主题',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} · ${color}',
 			'themeEditor.contrast.textOnBg' => '背景上的文字',
 			'themeEditor.contrast.textOnSurface' => '表面上的文字',
@@ -4375,8 +4361,6 @@ extension on TranslationsZh {
 			'profiles.pinManagedByPlex' => 'PIN 由 Plex 管理。在 plex.tv 上编辑。',
 			'profiles.noPinSetEditOnPlex' => '未设置 PIN。如需设置，请在 plex.tv 上编辑 Plex Home 用户。',
 			'profiles.setPin' => '设置 PIN',
-			'profiles.setPinTitle' => '设置 PIN',
-			'profiles.confirmPinTitle' => '确认 PIN',
 			'profiles.pinSet' => '已设置 PIN',
 			'profiles.changePin' => '更改',
 			'profiles.removePin' => '移除',
@@ -4401,20 +4385,16 @@ extension on TranslationsZh {
 			'profiles.borrowFromProfile' => ({required Object displayName}) => '来自 ${displayName}',
 			'profiles.borrowConnectionBorrowed' => '连接已添加。',
 			'profiles.borrowFailed' => '无法添加连接。',
-			'profiles.incorrectPin' => 'PIN 不正确。',
 			'profiles.incorrectPinTryAgain' => 'PIN 不正确。请重试。',
 			'profiles.sourceProfileMissingParentAccount' => '源用户资料缺少关联的主账户。',
 			'profiles.failedToLoadHomeUsers' => '无法加载您的 Plex Home 用户。请检查网络连接后重试。',
 			'profiles.failedToVerifyPin' => '无法验证 PIN。',
 			'profiles.newProfile' => '新建用户资料',
 			'profiles.profileNameHint' => '例如：访客、儿童、客厅',
-			'profiles.pinProtectionOptional' => 'PIN 保护（可选）',
 			'profiles.pinExplain' => '切换用户资料时需要输入 4 位 PIN。',
 			'profiles.continueButton' => '继续',
 			'profiles.pinsDontMatch' => 'PIN 不匹配',
 			'profiles.tokenIdentityMismatch' => 'Plex 用户资料令牌解析到了非预期服务器',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => '连接',
 			'connections.addConnection' => '添加连接',
 			'connections.addConnectionSubtitleNoProfile' => '使用 Plex 登录，或连接 Jellyfin 或 Emby 服务器',
@@ -4424,6 +4404,8 @@ extension on TranslationsZh {
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} 拒绝此账户访问',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} 台服务器拒绝此账户访问',
 			'connections.signInAgain' => '重新登录',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '编辑 ${product} 连接',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => '为 ${serverName} 添加或移除 URL。lgscobra.xyz 会使用延迟最低且可访问的 URL。',
 			'accountPreferences.sectionTitle' => '账户偏好',
@@ -4927,8 +4909,6 @@ extension on TranslationsZh {
 			'liveTv.recordSettings.anyChannel' => '在任意频道录制',
 			'liveTv.recordSettings.anyTime' => '在任意时间录制',
 			'liveTv.recordSettings.skipInLibrary' => '跳过媒体库中已有的剧集',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpTo' => '保留的剧集数',
 			'liveTv.recordSettings.keepUpToHint' => '0 表示保留全部剧集',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} 分钟后开始',
@@ -4938,6 +4918,8 @@ extension on TranslationsZh {
 			'liveTv.failedToBuildStreamUrl' => '无法生成视频流 URL',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => '无法启动该频道：${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => '无法切换频道：${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'collections.title' => '合集',
 			'collections.collection' => '合集',
 			'collections.empty' => '合集为空',
@@ -5441,8 +5423,6 @@ extension on TranslationsZh {
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm 硬件',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek 硬件',
 			'performanceOverlay.decoderExynosHw' => 'Exynos 硬件',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderSoftware' => '软件',
 			'performanceOverlay.decoderHardware' => '硬件',
 			'performanceOverlay.tunnelingActive' => '已启用',
@@ -5452,6 +5432,8 @@ extension on TranslationsZh {
 			'externalPlayer.useExternalPlayerDescription' => '在其他应用中打开视频',
 			'externalPlayer.selectPlayer' => '选择播放器',
 			'externalPlayer.customPlayers' => '自定义播放器',
+			_ => null,
+		} ?? switch (path) {
 			'externalPlayer.systemDefault' => '系统默认',
 			'externalPlayer.addCustomPlayer' => '添加自定义播放器',
 			'externalPlayer.playerName' => '播放器名称',

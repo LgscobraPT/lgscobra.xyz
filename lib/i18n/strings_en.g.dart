@@ -106,6 +106,12 @@ class Translations$cinema$en {
 
 	// Translations
 
+	/// en: 'Popular around the world'
+	String get popularNow => 'Popular around the world';
+
+	/// en: 'Highlights'
+	String get highlights => 'Highlights';
+
 	/// en: 'More info'
 	String get moreInfo => 'More info';
 
@@ -436,20 +442,35 @@ class Translations$update$en {
 
 	// Translations
 
-	/// en: 'Update Available'
-	String get available => 'Update Available';
+	/// en: 'Update to version ${version}?'
+	String askTitle({required Object version}) => 'Update to version ${version}?';
 
-	/// en: 'Version ${version} is available'
-	String versionAvailable({required Object version}) => 'Version ${version} is available';
+	/// en: 'You have version ${version}.'
+	String currentVersion({required Object version}) => 'You have version ${version}.';
 
-	/// en: 'Current: ${version}'
-	String currentVersion({required Object version}) => 'Current: ${version}';
+	/// en: 'The app closes, updates and opens again by itself.'
+	String get explain => 'The app closes, updates and opens again by itself.';
 
-	/// en: 'Skip This Version'
-	String get skipVersion => 'Skip This Version';
+	/// en: 'Android will ask you to confirm the installation.'
+	String get explainAndroid => 'Android will ask you to confirm the installation.';
 
-	/// en: 'View Release'
-	String get viewRelease => 'View Release';
+	/// en: 'Update now'
+	String get now => 'Update now';
+
+	/// en: 'What's new'
+	String get notes => 'What\'s new';
+
+	/// en: 'Downloading… ${percent}%'
+	String downloading({required Object percent}) => 'Downloading… ${percent}%';
+
+	/// en: 'Installing…'
+	String get installing => 'Installing…';
+
+	/// en: 'The update could not be installed. You can also get it from GitHub.'
+	String get failed => 'The update could not be installed. You can also get it from GitHub.';
+
+	/// en: 'Open GitHub'
+	String get openPage => 'Open GitHub';
 
 	/// en: 'You are on the latest version'
 	String get latestVersion => 'You are on the latest version';
@@ -995,9 +1016,6 @@ class Translations$settings$en {
 
 	/// en: 'Updates'
 	String get updates => 'Updates';
-
-	/// en: 'Update Available'
-	String get updateAvailable => 'Update Available';
 
 	/// en: 'Check for Updates'
 	String get checkForUpdates => 'Check for Updates';
@@ -3041,12 +3059,6 @@ class Translations$profiles$en {
 	/// en: 'Set PIN'
 	String get setPin => 'Set PIN';
 
-	/// en: 'Set PIN'
-	String get setPinTitle => 'Set PIN';
-
-	/// en: 'Confirm PIN'
-	String get confirmPinTitle => 'Confirm PIN';
-
 	/// en: 'PIN set'
 	String get pinSet => 'PIN set';
 
@@ -3119,9 +3131,6 @@ class Translations$profiles$en {
 	/// en: 'Failed to borrow connection.'
 	String get borrowFailed => 'Failed to borrow connection.';
 
-	/// en: 'Incorrect PIN.'
-	String get incorrectPin => 'Incorrect PIN.';
-
 	/// en: 'Incorrect PIN. Please try again.'
 	String get incorrectPinTryAgain => 'Incorrect PIN. Please try again.';
 
@@ -3139,9 +3148,6 @@ class Translations$profiles$en {
 
 	/// en: 'e.g. Guests, Kids, Family Room'
 	String get profileNameHint => 'e.g. Guests, Kids, Family Room';
-
-	/// en: 'PIN protection (optional)'
-	String get pinProtectionOptional => 'PIN protection (optional)';
 
 	/// en: '4 digits, asked for every time this profile is opened.'
 	String get pinExplain => '4 digits, asked for every time this profile is opened.';
@@ -3218,6 +3224,9 @@ class Translations$profiles$en {
 	/// en: 'Account password'
 	String get accountPassword => 'Account password';
 
+	/// en: 'Change PIN'
+	String get changePinAction => 'Change PIN';
+
 	/// en: 'Remove PIN'
 	String get removePinAction => 'Remove PIN';
 
@@ -3229,6 +3238,33 @@ class Translations$profiles$en {
 
 	/// en: 'The password could not be checked. Try again.'
 	String get passwordCheckFailed => 'The password could not be checked. Try again.';
+
+	/// en: 'Enter your PIN'
+	String get enterPin => 'Enter your PIN';
+
+	/// en: 'Choose 4 digits'
+	String get choosePin => 'Choose 4 digits';
+
+	/// en: 'Once more, to be sure'
+	String get repeatPin => 'Once more, to be sure';
+
+	/// en: 'A PIN needs an email attached to this account.'
+	String get pinNeedsEmail => 'A PIN needs an email attached to this account.';
+
+	/// en: 'Add email'
+	String get addEmail => 'Add email';
+
+	/// en: 'Account email'
+	String get accountEmail => 'Account email';
+
+	/// en: 'It is attached to the account “${user}” on the server and unlocks PINs for everyone who uses it. No emails are sent to it.'
+	String accountEmailExplain({required Object user}) => 'It is attached to the account “${user}” on the server and unlocks PINs for everyone who uses it. No emails are sent to it.';
+
+	/// en: 'name@example.com'
+	String get emailHint => 'name@example.com';
+
+	/// en: 'That does not look like an email address.'
+	String get emailInvalid => 'That does not look like an email address.';
 }
 
 // Path: connections
@@ -8240,6 +8276,8 @@ class Translations$services$libraryFilter$en {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'cinema.popularNow' => 'Popular around the world',
+			'cinema.highlights' => 'Highlights',
 			'cinema.moreInfo' => 'More info',
 			'cinema.welcomeTitle' => 'What are we watching tonight?',
 			'cinema.welcomeSubtitle' => 'Sign in and pick up right where you left off.',
@@ -8378,11 +8416,16 @@ extension on Translations {
 			'screens.subtitleStyling' => 'Subtitle Styling',
 			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Logs',
-			'update.available' => 'Update Available',
-			'update.versionAvailable' => ({required Object version}) => 'Version ${version} is available',
-			'update.currentVersion' => ({required Object version}) => 'Current: ${version}',
-			'update.skipVersion' => 'Skip This Version',
-			'update.viewRelease' => 'View Release',
+			'update.askTitle' => ({required Object version}) => 'Update to version ${version}?',
+			'update.currentVersion' => ({required Object version}) => 'You have version ${version}.',
+			'update.explain' => 'The app closes, updates and opens again by itself.',
+			'update.explainAndroid' => 'Android will ask you to confirm the installation.',
+			'update.now' => 'Update now',
+			'update.notes' => 'What\'s new',
+			'update.downloading' => ({required Object percent}) => 'Downloading… ${percent}%',
+			'update.installing' => 'Installing…',
+			'update.failed' => 'The update could not be installed. You can also get it from GitHub.',
+			'update.openPage' => 'Open GitHub',
 			'update.latestVersion' => 'You are on the latest version',
 			'update.checkFailed' => 'Failed to check for updates',
 			'supporter.title' => 'Theme & Icon Pack',
@@ -8564,7 +8607,6 @@ extension on Translations {
 			'settings.about' => 'About',
 			'settings.aboutDescription' => 'App information and licenses',
 			'settings.updates' => 'Updates',
-			'settings.updateAvailable' => 'Update Available',
 			'settings.checkForUpdates' => 'Check for Updates',
 			'settings.autoCheckUpdatesOnStartup' => 'Automatically check for updates on startup',
 			'settings.autoCheckUpdatesOnStartupDescription' => 'Notify when an update is available at launch',
@@ -8746,14 +8788,14 @@ extension on Translations {
 			'settings.playerScopeTitle' => 'Per show or movie',
 			'settings.exportDialogTitle' => 'Export lgscobra.xyz settings',
 			'themeEditor.builtIn' => 'Built-in',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.presets' => 'Presets',
 			'themeEditor.custom' => 'Custom',
 			'themeEditor.customEmpty' => 'Not created yet',
 			'themeEditor.editCustom' => 'Edit custom theme',
 			'themeEditor.editCustomDescription' => 'Choose every color yourself',
 			'themeEditor.locked' => 'Unlock with the Theme & Icon Pack',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.savedLocked' => 'Saved — unlocks with the Theme & Icon Pack',
 			'themeEditor.title' => 'Custom Theme',
 			'themeEditor.startFrom' => 'Start from',
@@ -9242,8 +9284,6 @@ extension on Translations {
 			'profiles.pinManagedByPlex' => 'PIN managed by Plex. Edit on plex.tv.',
 			'profiles.noPinSetEditOnPlex' => 'No PIN set. To require one, edit the home user on plex.tv.',
 			'profiles.setPin' => 'Set PIN',
-			'profiles.setPinTitle' => 'Set PIN',
-			'profiles.confirmPinTitle' => 'Confirm PIN',
 			'profiles.pinSet' => 'PIN set',
 			'profiles.changePin' => 'Change',
 			'profiles.removePin' => 'Remove',
@@ -9262,22 +9302,20 @@ extension on Translations {
 			'profiles.profileRenamed' => 'Profile renamed.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Add to ${displayName}',
 			'profiles.borrowExplain' => 'Borrow another profile\'s connection. PIN-protected profiles require a PIN.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowEmpty' => 'Nothing to borrow yet.',
 			'profiles.borrowEmptySubtitle' => 'Connect Plex, Jellyfin, or Emby to another profile first.',
 			'profiles.borrowLoadFailed' => 'Available connections could not be loaded. Try again.',
 			'profiles.borrowFromProfile' => ({required Object displayName}) => 'From ${displayName}',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.borrowConnectionBorrowed' => 'Connection borrowed.',
 			'profiles.borrowFailed' => 'Failed to borrow connection.',
-			'profiles.incorrectPin' => 'Incorrect PIN.',
 			'profiles.incorrectPinTryAgain' => 'Incorrect PIN. Please try again.',
 			'profiles.sourceProfileMissingParentAccount' => 'Source profile is missing its parent account.',
 			'profiles.failedToLoadHomeUsers' => 'Could not load your Plex Home users. Check your connection and try again.',
 			'profiles.failedToVerifyPin' => 'Failed to verify PIN.',
 			'profiles.newProfile' => 'New profile',
 			'profiles.profileNameHint' => 'e.g. Guests, Kids, Family Room',
-			'profiles.pinProtectionOptional' => 'PIN protection (optional)',
 			'profiles.pinExplain' => '4 digits, asked for every time this profile is opened.',
 			'profiles.continueButton' => 'Continue',
 			'profiles.pinsDontMatch' => 'PINs don\'t match',
@@ -9303,10 +9341,20 @@ extension on Translations {
 			'profiles.forgotPin' => 'Forgot PIN?',
 			'profiles.forgotPinMessage' => ({required Object user}) => 'Enter the password of the account “${user}” to remove the PIN.',
 			'profiles.accountPassword' => 'Account password',
+			'profiles.changePinAction' => 'Change PIN',
 			'profiles.removePinAction' => 'Remove PIN',
 			'profiles.pinRemoved' => 'PIN removed.',
 			'profiles.wrongPassword' => 'That password is not right.',
 			'profiles.passwordCheckFailed' => 'The password could not be checked. Try again.',
+			'profiles.enterPin' => 'Enter your PIN',
+			'profiles.choosePin' => 'Choose 4 digits',
+			'profiles.repeatPin' => 'Once more, to be sure',
+			'profiles.pinNeedsEmail' => 'A PIN needs an email attached to this account.',
+			'profiles.addEmail' => 'Add email',
+			'profiles.accountEmail' => 'Account email',
+			'profiles.accountEmailExplain' => ({required Object user}) => 'It is attached to the account “${user}” on the server and unlocks PINs for everyone who uses it. No emails are sent to it.',
+			'profiles.emailHint' => 'name@example.com',
+			'profiles.emailInvalid' => 'That does not look like an email address.',
 			'connections.sectionTitle' => 'Connections',
 			'connections.addConnection' => 'Add connection',
 			'connections.addConnectionSubtitleNoProfile' => 'Sign in with Plex or connect a Jellyfin or Emby server',
@@ -9768,6 +9816,8 @@ extension on Translations {
 			'liveTv.overnight' => 'Overnight',
 			'liveTv.morning' => 'Morning',
 			'liveTv.daytime' => 'Daytime',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.evening' => 'Evening',
 			'liveTv.lateNight' => 'Late Night',
 			'liveTv.whatsOn' => 'What\'s On',
@@ -9780,8 +9830,6 @@ extension on Translations {
 			'liveTv.favoritesLoadFailed' => 'Could not load favorites. Check your connection and try again.',
 			'liveTv.favoritesUpdateFailed' => 'Could not update favorites. Check your connection and try again.',
 			'liveTv.joinSession' => 'Join Session in Progress',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.watchFromStart' => ({required Object minutes}) => 'Watch from start (${minutes} min ago)',
 			'liveTv.watchLive' => 'Watch Live',
 			'liveTv.goToLive' => 'Go to Live',
@@ -10282,6 +10330,8 @@ extension on Translations {
 			'videoSettings.hdrToneMappingFailed' => 'Couldn\'t change HDR tone mapping — the previous mode is still active.',
 			'videoSettings.audioOutput' => 'Audio Output',
 			'videoSettings.performanceOverlay' => 'Performance Overlay',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Surround',
@@ -10294,8 +10344,6 @@ extension on Translations {
 			'performanceOverlay.buffer' => 'Buffer',
 			'performanceOverlay.app' => 'App',
 			'performanceOverlay.decoder' => 'Decoder',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rawDecoder' => 'Raw Decoder',
 			'performanceOverlay.tunneling' => 'Tunneling',
 			'performanceOverlay.passthrough' => 'Passthrough',

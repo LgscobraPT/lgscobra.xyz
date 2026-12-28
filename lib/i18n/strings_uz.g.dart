@@ -230,11 +230,7 @@ class _Translations$update$uz extends Translations$update$en {
 	final TranslationsUz _root; // ignore: unused_field
 
 	// Translations
-	@override String get available => 'Yangilanish mavjud';
-	@override String versionAvailable({required Object version}) => '${version} versiyasi mavjud';
 	@override String currentVersion({required Object version}) => 'Joriy: ${version}';
-	@override String get skipVersion => 'Ushbu versiyani oʻtkazib yuborish';
-	@override String get viewRelease => 'Tafsilotlarni koʻrish';
 	@override String get latestVersion => 'Sizda eng soʻnggi versiya oʻrnatilgan';
 	@override String get checkFailed => 'Yangilanishlarni tekshirish imkoni boʻlmadi';
 }
@@ -429,7 +425,6 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get about => 'Dastur haqida';
 	@override String get aboutDescription => 'Ilova haqida maʼlumot va litsenziyalar';
 	@override String get updates => 'Yangilanishlar';
-	@override String get updateAvailable => 'Yangilanish mavjud';
 	@override String get checkForUpdates => 'Yangilanishlarni tekshirish';
 	@override String get autoCheckUpdatesOnStartup => 'Ishga tushganda avtomatik tekshirish';
 	@override String get autoCheckUpdatesOnStartupDescription => 'Ishga tushganda yangilanish boʻlsa xabar berish';
@@ -1206,8 +1201,6 @@ class _Translations$profiles$uz extends Translations$profiles$en {
 	@override String get pinManagedByPlex => 'PIN kodni Plex boshqaradi. plex.tv saytida tahrirlang.';
 	@override String get noPinSetEditOnPlex => 'PIN kod oʻrnatilmagan. Talab qilish uchun plex.tv saytida Home foydalanuvchisini tahrirlang.';
 	@override String get setPin => 'PIN oʻrnatish';
-	@override String get setPinTitle => 'PIN oʻrnatish';
-	@override String get confirmPinTitle => 'PIN kodni tasdiqlash';
 	@override String get pinSet => 'PIN oʻrnatildi';
 	@override String get changePin => 'Oʻzgartirish';
 	@override String get removePin => 'Oʻchirish';
@@ -1232,14 +1225,12 @@ class _Translations$profiles$uz extends Translations$profiles$en {
 	@override String borrowFromProfile({required Object displayName}) => '${displayName} profilidan';
 	@override String get borrowConnectionBorrowed => 'Ulanishdan foydalanildi.';
 	@override String get borrowFailed => 'Ulanishdan foydalanib boʻlmadi.';
-	@override String get incorrectPin => 'Notoʻgʻri PIN kod.';
 	@override String get incorrectPinTryAgain => 'Notoʻgʻri PIN kod. Qaytadan urinib koʻring.';
 	@override String get sourceProfileMissingParentAccount => 'Manba profilda asosiy hisob yoʻq.';
 	@override String get failedToLoadHomeUsers => 'Plex Home foydalanuvchilarini yuklab boʻlmadi.';
 	@override String get failedToVerifyPin => 'PIN kodni tekshirib boʻlmadi.';
 	@override String get newProfile => 'Yangi profil';
 	@override String get profileNameHint => 'masalan, Mehmonlar, Bolalar';
-	@override String get pinProtectionOptional => 'PIN himoyasi (ixtiyoriy)';
 	@override String get pinExplain => 'Profillar orasida oʻtish uchun 4 xonali PIN kod talab qilinadi.';
 	@override String get continueButton => 'Davom ettirish';
 	@override String get pinsDontMatch => 'PIN kodlar mos kelmadi';
@@ -3527,11 +3518,7 @@ extension on TranslationsUz {
 			'screens.subtitleStyling' => 'Subtitr sozlamalari',
 			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Jurnallar',
-			'update.available' => 'Yangilanish mavjud',
-			'update.versionAvailable' => ({required Object version}) => '${version} versiyasi mavjud',
 			'update.currentVersion' => ({required Object version}) => 'Joriy: ${version}',
-			'update.skipVersion' => 'Ushbu versiyani oʻtkazib yuborish',
-			'update.viewRelease' => 'Tafsilotlarni koʻrish',
 			'update.latestVersion' => 'Sizda eng soʻnggi versiya oʻrnatilgan',
 			'update.checkFailed' => 'Yangilanishlarni tekshirish imkoni boʻlmadi',
 			'supporter.title' => 'Mavzu va belgilar toʻplami',
@@ -3713,7 +3700,6 @@ extension on TranslationsUz {
 			'settings.about' => 'Dastur haqida',
 			'settings.aboutDescription' => 'Ilova haqida maʼlumot va litsenziyalar',
 			'settings.updates' => 'Yangilanishlar',
-			'settings.updateAvailable' => 'Yangilanish mavjud',
 			'settings.checkForUpdates' => 'Yangilanishlarni tekshirish',
 			'settings.autoCheckUpdatesOnStartup' => 'Ishga tushganda avtomatik tekshirish',
 			'settings.autoCheckUpdatesOnStartupDescription' => 'Ishga tushganda yangilanish boʻlsa xabar berish',
@@ -3911,13 +3897,13 @@ extension on TranslationsUz {
 			'themeEditor.slots.surface' => 'Sirt',
 			'themeEditor.slots.outline' => 'Kontur',
 			'themeEditor.slots.text' => 'Matn',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.textMuted' => 'Ikkilamchi matn',
 			'themeEditor.slots.accent' => 'Urgʻu rangi',
 			'themeEditor.opacity' => 'Noshaffoflik',
 			'themeEditor.hexHint' => '#RRGGBB yoki #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Boshqa mavzulardan',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} — ${color}',
 			'themeEditor.contrast.textOnBg' => 'Fondagi matn',
 			'themeEditor.contrast.textOnSurface' => 'Sirtdagi matn',
@@ -4387,8 +4373,6 @@ extension on TranslationsUz {
 			'profiles.pinManagedByPlex' => 'PIN kodni Plex boshqaradi. plex.tv saytida tahrirlang.',
 			'profiles.noPinSetEditOnPlex' => 'PIN kod oʻrnatilmagan. Talab qilish uchun plex.tv saytida Home foydalanuvchisini tahrirlang.',
 			'profiles.setPin' => 'PIN oʻrnatish',
-			'profiles.setPinTitle' => 'PIN oʻrnatish',
-			'profiles.confirmPinTitle' => 'PIN kodni tasdiqlash',
 			'profiles.pinSet' => 'PIN oʻrnatildi',
 			'profiles.changePin' => 'Oʻzgartirish',
 			'profiles.removePin' => 'Oʻchirish',
@@ -4413,20 +4397,16 @@ extension on TranslationsUz {
 			'profiles.borrowFromProfile' => ({required Object displayName}) => '${displayName} profilidan',
 			'profiles.borrowConnectionBorrowed' => 'Ulanishdan foydalanildi.',
 			'profiles.borrowFailed' => 'Ulanishdan foydalanib boʻlmadi.',
-			'profiles.incorrectPin' => 'Notoʻgʻri PIN kod.',
 			'profiles.incorrectPinTryAgain' => 'Notoʻgʻri PIN kod. Qaytadan urinib koʻring.',
 			'profiles.sourceProfileMissingParentAccount' => 'Manba profilda asosiy hisob yoʻq.',
 			'profiles.failedToLoadHomeUsers' => 'Plex Home foydalanuvchilarini yuklab boʻlmadi.',
 			'profiles.failedToVerifyPin' => 'PIN kodni tekshirib boʻlmadi.',
 			'profiles.newProfile' => 'Yangi profil',
 			'profiles.profileNameHint' => 'masalan, Mehmonlar, Bolalar',
-			'profiles.pinProtectionOptional' => 'PIN himoyasi (ixtiyoriy)',
 			'profiles.pinExplain' => 'Profillar orasida oʻtish uchun 4 xonali PIN kod talab qilinadi.',
 			'profiles.continueButton' => 'Davom ettirish',
 			'profiles.pinsDontMatch' => 'PIN kodlar mos kelmadi',
 			'profiles.tokenIdentityMismatch' => 'Plex profil tokeni kutilmagan serverga tegishli boʻlib chiqdi',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Ulanishlar',
 			'connections.addConnection' => 'Ulanish qoʻshish',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex orqali kiring yoki Jellyfin yoki Emby serveriga ulaning',
@@ -4436,6 +4416,8 @@ extension on TranslationsUz {
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} ushbu hisobga kirishni rad etdi',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} ta server ushbu hisobga kirishni rad etdi',
 			'connections.signInAgain' => 'Qaytadan kirish',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} ulanishini tahrirlash',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => '${serverName} uchun URL-larni qoʻshing yoki olib tashlang. lgscobra.xyz eng kam kechikishga ega boʻlgan mavjud URL-dan foydalanadi.',
 			'accountPreferences.sectionTitle' => 'Hisob sozlamalari',
@@ -4939,8 +4921,6 @@ extension on TranslationsUz {
 			'liveTv.recordSettings.anyChannel' => 'Istalgan kanaldan yozib olish',
 			'liveTv.recordSettings.anyTime' => 'Istalgan vaqtda yozib olish',
 			'liveTv.recordSettings.skipInLibrary' => 'Kutubxonada mavjud epizodlarni oʻtkazib yuborish',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpTo' => 'Saqlanadigan epizodlar',
 			'liveTv.recordSettings.keepUpToHint' => '0 barcha epizodlarni saqlaydi',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} daqiqadan keyin boshlanadi',
@@ -4950,6 +4930,8 @@ extension on TranslationsUz {
 			'liveTv.failedToBuildStreamUrl' => 'Oqim URL-ini tuzib boʻlmadi',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Kanalni ishga tushirib boʻlmadi: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Kanalni almashtirib boʻlmadi: ${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'collections.title' => 'Toʻplamlar',
 			'collections.collection' => 'Toʻplam',
 			'collections.empty' => 'Toʻplam boʻsh',
@@ -5453,8 +5435,6 @@ extension on TranslationsUz {
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm HW',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderSoftware' => 'Dasturiy',
 			'performanceOverlay.decoderHardware' => 'Apparat',
 			'performanceOverlay.tunnelingActive' => 'Faol',
@@ -5464,6 +5444,8 @@ extension on TranslationsUz {
 			'externalPlayer.useExternalPlayerDescription' => 'Videolarni boshqa ilovada ochish',
 			'externalPlayer.selectPlayer' => 'Pleyerni tanlash',
 			'externalPlayer.customPlayers' => 'Maxsus pleyerlar',
+			_ => null,
+		} ?? switch (path) {
 			'externalPlayer.systemDefault' => 'Tizim standarti',
 			'externalPlayer.addCustomPlayer' => 'Maxsus pleyer qoʻshish',
 			'externalPlayer.playerName' => 'Pleyer nomi',

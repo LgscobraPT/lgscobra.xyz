@@ -32,7 +32,7 @@ import 'mixins/mounted_set_state_mixin.dart';
 import 'theme/mono_theme.dart';
 import 'profiles/plex_home_service.dart';
 import 'screens/auth_screen.dart';
-import 'screens/profile/pin_entry_dialog.dart';
+import 'screens/profile/pin_screen.dart';
 import 'screens/profile/profile_switch_screen.dart';
 import 'services/storage_service.dart';
 import 'services/assistive_technology_service.dart';
@@ -1300,7 +1300,7 @@ Future<bool> awaitStartupBindSettle(Future<bool> settle, {required bool hasNetwo
 Future<String?> _rootPinPrompt(Profile profile, {String? errorMessage}) {
   final ctx = rootNavigatorKey.currentContext;
   if (ctx == null) return Future.value(null);
-  return showPinEntryDialog(ctx, profile.displayName, errorMessage: errorMessage);
+  return askForPin(ctx, name: profile.displayName, profile: profile, errorMessage: errorMessage);
 }
 
 /// Applies the profile a deep link names once the app is running, from the

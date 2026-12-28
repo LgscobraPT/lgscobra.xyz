@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import '../../../media/ids.dart';
 
 import 'package:flutter/material.dart';
@@ -7,8 +8,11 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../../../focus/hub_vertical_navigation.dart';
 import '../../../focus/locked_hub_controller.dart';
 import '../../../i18n/strings.g.dart';
+import '../../../media/library_shelves.dart';
 import '../../../media/media_hub.dart';
 import '../../../media/media_item.dart';
+import '../../../media/media_item_types.dart';
+import '../../../media/media_kind.dart';
 import '../../../media/media_server_client.dart';
 import '../../../mixins/deletion_aware.dart';
 import '../../../mixins/item_updatable.dart';
@@ -20,6 +24,7 @@ import '../../../utils/media_event_keys.dart';
 import '../../../utils/platform_detector.dart';
 import '../../../utils/provider_extensions.dart';
 import '../../../utils/watch_state_notifier.dart';
+import '../../../widgets/home_stage.dart';
 import '../../../widgets/hub_section.dart';
 import '../../../widgets/nested_tab_scrollbar.dart';
 import '../../../widgets/settings_builder.dart';
@@ -54,6 +59,8 @@ class _LibraryRecommendedTabState extends BaseLibraryTabState<MediaHub, LibraryR
   final _tvBrowseRailKey = GlobalKey<TvBrowseRailState>();
   final TvSpotlightController _spotlight = TvSpotlightController();
   HubFocusMemory _hubFocusMemory = HubFocusMemory();
+  final StageRotation _stage = StageRotation();
+  static const _maxStageTitles = 6;
 
   void _setSpotlightItem(MediaItem item) => _spotlight.select(item);
 
@@ -69,6 +76,7 @@ class _LibraryRecommendedTabState extends BaseLibraryTabState<MediaHub, LibraryR
   @override
   void dispose() {
     _spotlight.dispose();
+    _stage.dispose();
     super.dispose();
   }
 
@@ -191,17 +199,27 @@ class _LibraryRecommendedTabState extends BaseLibraryTabState<MediaHub, LibraryR
     // Backend-aware fetch: Plex hits /hubs/sections, Jellyfin synthesises
     // Continue Watching + Next Up + Recently Added.
     final client = context.tryGetMediaClientForServer(serverIdOrNull(widget.library.serverId));
-    final hubs = client == null
-        ? <MediaHub>[]
-        : List.of(
-            await client.fetchLibraryHubs(
-              widget.library.id,
-              libraryName: widget.library.title,
-              limit: defaultHubPreviewLimit,
-              libraryKind: widget.library.kind,
-            ),
-          );
-    hubs.removeWhere((hub) => hub.items.isEmpty);
+    if (client == null) return [];
+    final hasShelves = widget.library.kind == MediaKind.movie || widget.library.kind == MediaKind.show;
+    final (libraryHubs, shelves) = await (
+      client.fetchLibraryHubs(
+        widget.library.id,
+        libraryName: widget.library.title,
+        limit: defaultHubPreviewLimit,
+        libraryKind: widget.library.kind,
+      ),
+      hasShelves && client is ShelfSource
+          ? (client as ShelfSource).fetchShelves([widget.library.id])
+          : Future.value(const <MediaHub>[]),
+    ).wait;
+    // Under way, then what the world is watching, then new, then by genre.
+    final leading = libraryHubs.where((hub) => hub.usesContinueWatchingAction).toList();
+    final hubs = [
+      ...leading,
+      ...shelves.where((hub) => hub.isPopularHub),
+      ...libraryHubs.where((hub) => !leading.contains(hub)),
+      ...shelves.where((hub) => !hub.isPopularHub),
+    ]..removeWhere((hub) => hub.items.isEmpty);
 
     // Move Continue Watching hub to the front if present
     final cwIndex = hubs.indexWhere(_isContinueWatchingHub);
@@ -272,6 +290,52 @@ class _LibraryRecommendedTabState extends BaseLibraryTabState<MediaHub, LibraryR
   // Extra top padding for focus decoration (scale + border extends beyond item bounds)
   static const double _focusDecorationPadding = 8.0;
 
+  /// What the top of the page features: the popular row, or the newest titles
+  /// of a library without one.
+  List<MediaItem> _stageTitles(List<MediaHub> hubs) {
+    final source =
+        hubs.where((hub) => hub.isPopularHub).firstOrNull ??
+        hubs.where((hub) => !hub.usesContinueWatchingAction).firstOrNull;
+    return [
+      for (final item in source?.items ?? const <MediaItem>[])
+        if ((item.isMovie || item.isShow) && item.heroBackdropPaths.isNotEmpty) item,
+    ].take(_maxStageTitles).toList();
+  }
+
+  /// The stage, reaching up behind the page's bar on desktop, where the bar
+  /// is clear until the page scrolls.
+  Widget _buildStage(List<MediaItem> titles) {
+    final height = stageHeight(MediaQuery.sizeOf(context));
+    final reach = PlatformDetector.usesTopNavigation(context)
+        ? MediaQuery.paddingOf(context).top + kToolbarHeight + _focusDecorationPadding
+        : 0.0;
+    return SizedBox(
+      height: height - reach,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned(
+            top: -reach,
+            left: 0,
+            right: 0,
+            child: TitleStage(
+              items: titles,
+              index: _stage.index,
+              progress: _stage.progress,
+              height: height,
+              artworkTop: math.max(0, reach - 48),
+              active: widget.isActive,
+              clientFor: (item) => context.tryGetMediaClientForServer(serverIdOrNull(widget.library.serverId)),
+              hidesSummaryOf: (item) =>
+                  SettingsService.instance.read(SettingsService.hideSpoilers) && item.shouldHideSpoiler,
+              onSelected: _stage.show,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget buildContent(List<MediaHub> items) {
     final hubKeys = _keysForHubs(items);
@@ -283,6 +347,14 @@ class _LibraryRecommendedTabState extends BaseLibraryTabState<MediaHub, LibraryR
       );
     }
 
+    final stageTitles = SettingsService.instance.read(SettingsService.showHeroSection)
+        ? _stageTitles(items)
+        : const <MediaItem>[];
+    _stage.update(
+      count: stageTitles.length,
+      running: widget.isActive && TickerMode.valuesOf(context).enabled && !MediaQuery.disableAnimationsOf(context),
+    );
+
     return NestedTabScrollbar(
       child: CustomScrollView(
         // Allow focus decoration to render outside scroll bounds
@@ -290,7 +362,11 @@ class _LibraryRecommendedTabState extends BaseLibraryTabState<MediaHub, LibraryR
         slivers: [
           SliverOverlapInjector(handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context)),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(0, _focusDecorationPadding, 0, 8),
+            padding: const EdgeInsets.only(top: _focusDecorationPadding),
+            sliver: SliverToBoxAdapter(child: stageTitles.isEmpty ? null : _buildStage(stageTitles)),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.only(bottom: 8),
             sliver: SliverList.builder(
               itemCount: items.length,
               findChildIndexCallback: (key) {

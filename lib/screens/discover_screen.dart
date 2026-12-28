@@ -184,7 +184,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   List<MediaItem> _heroItemsMemo = const [];
   (List<MediaItem>, List<MediaHub>)? _heroItemsKey;
 
-  /// What the stage features: the title to resume first, then a pick from
+  /// What the stage features: what the world is watching, then a pick from
   /// each row that has artwork to fill the screen. Rows take turns, so one
   /// long row cannot claim every place.
   List<MediaItem> get _heroItems {
@@ -196,14 +196,12 @@ class _DiscoverScreenState extends State<DiscoverScreen>
       if (picked.length < _maxHeroItems) picked.putIfAbsent(item.seriesGlobalKey ?? item.globalKey, () => item);
     }
 
-    _onDeck.take(1).forEach(add);
-    final rows = [
-      for (final hub in _hubs)
-        [
-          for (final item in hub.items)
-            if ((item.isMovie || item.isShow || item.isEpisode) && item.heroBackdropPaths.isNotEmpty) item,
-        ],
+    List<MediaItem> featurable(MediaHub hub) => [
+      for (final item in hub.items)
+        if ((item.isMovie || item.isShow || item.isEpisode) && item.heroBackdropPaths.isNotEmpty) item,
     ];
+    _hubs.where((hub) => hub.isPopularHub).expand(featurable).forEach(add);
+    final rows = _hubs.map(featurable).toList();
     for (var i = 0; i < 4; i++) {
       for (final row in rows) {
         if (i < row.length) add(row[i]);
@@ -1262,51 +1260,16 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   /// Desktop hero: the artwork fills the window behind the navigation bar,
   /// with the title at the lower left and the other picks at the lower right.
   Widget _buildStage() {
-    final size = MediaQuery.sizeOf(context);
-    final height = (size.height * 0.80).clamp(520.0, 980.0);
-    final tk = tokens(context);
     final hideSpoilers = SettingsService.instance.read(SettingsService.hideSpoilers);
     return SliverToBoxAdapter(
       child: Focus(
         focusNode: _heroFocusNode,
         onKeyEvent: _handleHeroKeyEvent,
-        child: SizedBox(
-          height: height,
-          child: Stack(
-            clipBehavior: Clip.none,
-            fit: StackFit.expand,
-            children: [
-              // Fades out at the bottom rather than into a flat colour, so the
-              // page's own light carries on behind the rows.
-              ShaderMask(
-                blendMode: BlendMode.dstIn,
-                shaderCallback: (bounds) => const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Colors.black, Colors.black, Colors.transparent],
-                  stops: [0, 0.55, 1],
-                ).createShader(bounds),
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    _buildHeroBackdrop(height, scrim: false),
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            tk.bg.withValues(alpha: 0.92),
-                            tk.bg.withValues(alpha: 0.55),
-                            tk.bg.withValues(alpha: 0),
-                          ],
-                          stops: const [0, 0.32, 0.68],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              // Drives the backdrop crossfade; the text swaps on its own.
-              IgnorePointer(
+        child: Stack(
+          children: [
+            // Keeps the rotation, which narrower windows swipe through.
+            Positioned.fill(
+              child: IgnorePointer(
                 child: PageView.builder(
                   controller: _heroController,
                   itemCount: _heroItems.length,
@@ -1318,48 +1281,19 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                   itemBuilder: (_, _) => const SizedBox.expand(),
                 ),
               ),
-              Positioned(
-                left: kHomeGutter,
-                right: kHomeGutter,
-                bottom: 56,
-                child: ValueListenableBuilder<int>(
-                  valueListenable: _heroIndex,
-                  builder: (context, index, _) {
-                    final item = _heroItems[index.clamp(0, _heroItems.length - 1)];
-                    return Row(
-                      crossAxisAlignment: .end,
-                      children: [
-                        Expanded(
-                          child: Align(
-                            alignment: Alignment.bottomLeft,
-                            child: StageDetails(
-                              item: item,
-                              client: _getMediaClientForItem(item),
-                              hideSummary: hideSpoilers && item.shouldHideSpoiler,
-                            ),
-                          ),
-                        ),
-                        if (_heroItems.length > 1 && size.width > 1080)
-                          StageDeck(
-                            items: _heroItems,
-                            index: index,
-                            progress: _indicatorProgress,
-                            clientFor: _getMediaClientForItem,
-                            onSelected: (i) => unawaited(
-                              _heroController.animateToPage(
-                                i,
-                                duration: const Duration(milliseconds: 600),
-                                curve: Easing.emphasizedDecelerate,
-                              ),
-                            ),
-                          ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
+            ),
+            TitleStage(
+              items: _heroItems,
+              index: _heroIndex,
+              progress: _indicatorProgress,
+              height: stageHeight(MediaQuery.sizeOf(context)),
+              active: _isTabVisible,
+              clientFor: _getMediaClientForItem,
+              blurArtwork: blurArtwork,
+              hidesSummaryOf: (item) => hideSpoilers && item.shouldHideSpoiler,
+              onSelected: (index) => _heroController.jumpToPage(index),
+            ),
+          ],
         ),
       ),
     );
@@ -1513,7 +1447,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   /// Artwork and scrim behind the hero pages. One shared layer instead of
   /// per-page artwork, so a swipe crossfades between backdrops rather than
   /// sliding two images past each other with a hard seam (#2660).
-  Widget _buildHeroBackdrop(double heroHeight, {bool scrim = true}) {
+  Widget _buildHeroBackdrop(double heroHeight) {
     final isTv = PlatformDetector.isTV();
     return IgnorePointer(
       child: Stack(
@@ -1555,29 +1489,28 @@ class _DiscoverScreenState extends State<DiscoverScreen>
           // Impeller's GLES gradient shader over the artwork pushed raster
           // frames past 30ms while scrolling a full-size Linux window; the
           // strip texture keeps the hero at flat-quad cost (~2ms).
-          if (scrim)
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: -4, // Extend past stack bounds to ensure coverage
-              child: Builder(
-                builder: (context) {
-                  final bgColor = Theme.of(context).scaffoldBackgroundColor;
-                  return RasterizedGradient(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      // Reach full bg before the bottom edge so the hero
-                      // blends seamlessly into the content below and the
-                      // page dots sit on a solid band.
-                      colors: [bgColor.withValues(alpha: 0), bgColor.withValues(alpha: 0.9), bgColor, bgColor],
-                      stops: isTv ? const [0.25, 0.78, 0.94, 1.0] : const [0.5, 0.85, 0.94, 1.0],
-                    ),
-                  );
-                },
-              ),
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: -4, // Extend past stack bounds to ensure coverage
+            child: Builder(
+              builder: (context) {
+                final bgColor = Theme.of(context).scaffoldBackgroundColor;
+                return RasterizedGradient(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    // Reach full bg before the bottom edge so the hero
+                    // blends seamlessly into the content below and the
+                    // page dots sit on a solid band.
+                    colors: [bgColor.withValues(alpha: 0), bgColor.withValues(alpha: 0.9), bgColor, bgColor],
+                    stops: isTv ? const [0.25, 0.78, 0.94, 1.0] : const [0.5, 0.85, 0.94, 1.0],
+                  ),
+                );
+              },
             ),
+          ),
         ],
       ),
     );
@@ -1601,6 +1534,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
         active: active && _isTabVisible,
         width: artSize.width,
         height: artSize.height,
+        alignment: kBackdropFocus,
         fallbackColor: fallbackColor,
       ),
     );
@@ -1722,7 +1656,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                                   showName,
                                   style: heroTitleStyle,
                                   textAlign: alignLeft ? TextAlign.left : TextAlign.center,
-                                  alignment: alignLeft ? Alignment.centerLeft : Alignment.center,
+                                  alignment: alignLeft ? Alignment.bottomLeft : Alignment.bottomCenter,
                                 ),
                               ),
                             ),
@@ -1731,7 +1665,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                             if (heroItem.year != null || heroItem.contentRating != null || heroItem.rating != null) ...[
                               const SizedBox(height: 16),
                               if (!isTv)
-                                MediaFacts(item: heroItem)
+                                MediaFacts(item: heroItem, centered: !alignLeft)
                               else
                                 Text(
                                   [

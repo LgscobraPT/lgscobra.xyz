@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../connection/connection.dart';
+import '../../exceptions/media_server_exceptions.dart';
 import '../../focus/focusable_button.dart';
 import '../../focus/focusable_text_field.dart';
 import '../../i18n/strings.g.dart';
@@ -15,6 +16,7 @@ import '../../profiles/viewer_profiles.dart';
 import '../../providers/multi_server_provider.dart';
 import '../../services/jellyfin_auth_service.dart';
 import '../../services/jellyfin_client.dart';
+import '../../services/multi_server_manager.dart';
 import '../../services/sign_in_posters.dart';
 import '../../services/storage_service.dart';
 import '../../utils/app_logger.dart';
@@ -43,8 +45,10 @@ ViewerProfiles viewerProfilesOf(BuildContext context) => ViewerProfiles(
 );
 
 /// The client for [account], connecting it first if no profile is open yet.
-Future<JellyfinClient?> clientFor(BuildContext context, JellyfinConnection account) async {
-  final servers = context.read<MultiServerProvider>().serverManager;
+Future<JellyfinClient?> clientFor(BuildContext context, JellyfinConnection account) =>
+    _connect(context.read<MultiServerProvider>().serverManager, account);
+
+Future<JellyfinClient?> _connect(MultiServerManager servers, JellyfinConnection account) async {
   final live = servers.getJellyfinClientByCompoundId(account.id);
   if (live != null) return live;
   await servers.addJellyfinConnection(account);
@@ -59,10 +63,26 @@ Future<void> syncViewerProfiles(BuildContext context) async {
   if (account == null) return;
   final viewers = viewerProfilesOf(context);
   try {
-    final client = await clientFor(context, account);
-    if (client == null) return;
-    unawaited(SignInPosters.refresh(client));
-    for (final profile in await viewers.sync(client, account)) {
+    // Read now: the page that asked may be gone before the answer is here.
+    final servers = context.read<MultiServerProvider>().serverManager;
+    Future<List<Profile>> exchange() async {
+      final client = await _connect(servers, account);
+      if (client == null) return const [];
+      unawaited(SignInPosters.refresh(client));
+      return viewers.sync(client, account);
+    }
+
+    List<Profile> removed;
+    try {
+      removed = await exchange();
+    } on MediaServerHttpException catch (error) {
+      if (error.type != MediaServerHttpErrorType.cancelled) rethrow;
+      // Before a profile is open, an edit to one makes the servers reconnect
+      // and closes the client under the request that was sending it.
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      removed = await exchange();
+    }
+    for (final profile in removed) {
       // Someone is watching with it here; it goes the next time.
       if (profile.id == profiles.activeId) continue;
       if (!context.mounted) return;

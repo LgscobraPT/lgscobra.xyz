@@ -16,6 +16,10 @@ the Plezy project. Main changes:
 - New name, icon, sign-in screen and default theme. All themes are free.
 - Plezy's own services are disconnected: crash reports, log uploads, Discord,
   and sign-in for Trakt, MyAnimeList, AniList, Simkl and MDBList.
+- Updates come from the [releases](../../releases) of this repository. The app
+  asks at launch before it installs one.
+- "Popular around the world" is worked out on the device from the most read
+  Wikipedia articles. Nothing about the library is sent.
 
 Like Plezy, it is licensed under [GPL-3.0](LICENSE). Anyone who receives the app
 may have this source code.
@@ -33,3 +37,11 @@ flutter build windows --release               # Windows, on a Windows PC
 On Windows, run `windows\tool\install-patched-engine.ps1` first. The "Windows
 app" workflow does this and makes the installer. Icons are regenerated with
 `python3 scripts/codegen/generate_brand_assets.py`.
+
+## Release
+
+Raise the version in `pubspec.yaml`, describe it in `RELEASE_NOTES.md` and push
+to `main`. The "Windows app" workflow publishes the release with the installer.
+Then add `lgscobra-android.apk` (arm64) and `lgscobra-android-older-phones.apk`
+(arm), signed with the same key as before. Each device is offered a release once
+its own file is in it.

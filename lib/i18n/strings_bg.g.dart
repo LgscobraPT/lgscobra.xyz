@@ -230,11 +230,7 @@ class _Translations$update$bg extends Translations$update$en {
 	final TranslationsBg _root; // ignore: unused_field
 
 	// Translations
-	@override String get available => 'Налична е актуализация';
-	@override String versionAvailable({required Object version}) => 'Налична е версия ${version}';
 	@override String currentVersion({required Object version}) => 'Текуща: ${version}';
-	@override String get skipVersion => 'Пропусни тази версия';
-	@override String get viewRelease => 'Виж версията';
 	@override String get latestVersion => 'Използвате най-новата версия';
 	@override String get checkFailed => 'Неуспешна проверка за актуализации';
 }
@@ -429,7 +425,6 @@ class _Translations$settings$bg extends Translations$settings$en {
 	@override String get about => 'Относно';
 	@override String get aboutDescription => 'Информация за приложението и лицензи';
 	@override String get updates => 'Актуализации';
-	@override String get updateAvailable => 'Налична е актуализация';
 	@override String get checkForUpdates => 'Провери за актуализации';
 	@override String get autoCheckUpdatesOnStartup => 'Автоматично проверявай за актуализации при стартиране';
 	@override String get autoCheckUpdatesOnStartupDescription => 'Уведомявай, когато има актуализация при стартиране';
@@ -1206,8 +1201,6 @@ class _Translations$profiles$bg extends Translations$profiles$en {
 	@override String get pinManagedByPlex => 'PIN-ът се управлява от Plex. Редактирайте го в plex.tv.';
 	@override String get noPinSetEditOnPlex => 'Няма зададен PIN. За да изисквате PIN, редактирайте домашния потребител в plex.tv.';
 	@override String get setPin => 'Задай PIN';
-	@override String get setPinTitle => 'Задай PIN';
-	@override String get confirmPinTitle => 'Потвърди PIN';
 	@override String get pinSet => 'PIN-ът е зададен';
 	@override String get changePin => 'Промени';
 	@override String get removePin => 'Премахни';
@@ -1232,14 +1225,12 @@ class _Translations$profiles$bg extends Translations$profiles$en {
 	@override String borrowFromProfile({required Object displayName}) => 'От ${displayName}';
 	@override String get borrowConnectionBorrowed => 'Връзката е използвана.';
 	@override String get borrowFailed => 'Неуспешно използване на връзка.';
-	@override String get incorrectPin => 'Неправилен PIN.';
 	@override String get incorrectPinTryAgain => 'Неправилен PIN. Опитайте отново.';
 	@override String get sourceProfileMissingParentAccount => 'Изходният профил няма родителски акаунт.';
 	@override String get failedToLoadHomeUsers => 'Потребителите на Plex Home не можаха да бъдат заредени. Проверете връзката си и опитайте отново.';
 	@override String get failedToVerifyPin => 'Неуспешна проверка на PIN.';
 	@override String get newProfile => 'Нов профил';
 	@override String get profileNameHint => 'напр. Гости, Деца, Семейна стая';
-	@override String get pinProtectionOptional => 'PIN защита (по желание)';
 	@override String get pinExplain => 'Изисква се 4-цифрен PIN за смяна на профили.';
 	@override String get continueButton => 'Продължи';
 	@override String get pinsDontMatch => 'PIN кодовете не съвпадат';
@@ -3527,11 +3518,7 @@ extension on TranslationsBg {
 			'screens.subtitleStyling' => 'Стил на субтитрите',
 			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Логове',
-			'update.available' => 'Налична е актуализация',
-			'update.versionAvailable' => ({required Object version}) => 'Налична е версия ${version}',
 			'update.currentVersion' => ({required Object version}) => 'Текуща: ${version}',
-			'update.skipVersion' => 'Пропусни тази версия',
-			'update.viewRelease' => 'Виж версията',
 			'update.latestVersion' => 'Използвате най-новата версия',
 			'update.checkFailed' => 'Неуспешна проверка за актуализации',
 			'supporter.title' => 'Пакет с теми и икони',
@@ -3713,7 +3700,6 @@ extension on TranslationsBg {
 			'settings.about' => 'Относно',
 			'settings.aboutDescription' => 'Информация за приложението и лицензи',
 			'settings.updates' => 'Актуализации',
-			'settings.updateAvailable' => 'Налична е актуализация',
 			'settings.checkForUpdates' => 'Провери за актуализации',
 			'settings.autoCheckUpdatesOnStartup' => 'Автоматично проверявай за актуализации при стартиране',
 			'settings.autoCheckUpdatesOnStartupDescription' => 'Уведомявай, когато има актуализация при стартиране',
@@ -3911,13 +3897,13 @@ extension on TranslationsBg {
 			'themeEditor.slots.surface' => 'Повърхност',
 			'themeEditor.slots.outline' => 'Контур',
 			'themeEditor.slots.text' => 'Текст',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.textMuted' => 'Вторичен текст',
 			'themeEditor.slots.accent' => 'Акцент',
 			'themeEditor.opacity' => 'Непрозрачност',
 			'themeEditor.hexHint' => '#RRGGBB или #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'От други теми',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} (${theme})',
 			'themeEditor.contrast.textOnBg' => 'Текст върху фона',
 			'themeEditor.contrast.textOnSurface' => 'Текст върху повърхността',
@@ -4387,8 +4373,6 @@ extension on TranslationsBg {
 			'profiles.pinManagedByPlex' => 'PIN-ът се управлява от Plex. Редактирайте го в plex.tv.',
 			'profiles.noPinSetEditOnPlex' => 'Няма зададен PIN. За да изисквате PIN, редактирайте домашния потребител в plex.tv.',
 			'profiles.setPin' => 'Задай PIN',
-			'profiles.setPinTitle' => 'Задай PIN',
-			'profiles.confirmPinTitle' => 'Потвърди PIN',
 			'profiles.pinSet' => 'PIN-ът е зададен',
 			'profiles.changePin' => 'Промени',
 			'profiles.removePin' => 'Премахни',
@@ -4413,20 +4397,16 @@ extension on TranslationsBg {
 			'profiles.borrowFromProfile' => ({required Object displayName}) => 'От ${displayName}',
 			'profiles.borrowConnectionBorrowed' => 'Връзката е използвана.',
 			'profiles.borrowFailed' => 'Неуспешно използване на връзка.',
-			'profiles.incorrectPin' => 'Неправилен PIN.',
 			'profiles.incorrectPinTryAgain' => 'Неправилен PIN. Опитайте отново.',
 			'profiles.sourceProfileMissingParentAccount' => 'Изходният профил няма родителски акаунт.',
 			'profiles.failedToLoadHomeUsers' => 'Потребителите на Plex Home не можаха да бъдат заредени. Проверете връзката си и опитайте отново.',
 			'profiles.failedToVerifyPin' => 'Неуспешна проверка на PIN.',
 			'profiles.newProfile' => 'Нов профил',
 			'profiles.profileNameHint' => 'напр. Гости, Деца, Семейна стая',
-			'profiles.pinProtectionOptional' => 'PIN защита (по желание)',
 			'profiles.pinExplain' => 'Изисква се 4-цифрен PIN за смяна на профили.',
 			'profiles.continueButton' => 'Продължи',
 			'profiles.pinsDontMatch' => 'PIN кодовете не съвпадат',
 			'profiles.tokenIdentityMismatch' => 'Токенът на профила в Plex съответства на неочакван сървър',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Връзки',
 			'connections.addConnection' => 'Добави връзка',
 			'connections.addConnectionSubtitleNoProfile' => 'Влезте с Plex или свържете Jellyfin или Emby сървър',
@@ -4436,6 +4416,8 @@ extension on TranslationsBg {
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} отказа достъп за този профил',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} сървъра отказаха достъп за този профил',
 			'connections.signInAgain' => 'Влез отново',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Редактирай връзката с ${product}',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => 'Добавете или премахнете URL адреси за ${serverName}. lgscobra.xyz ще използва достъпния URL адрес с най-ниска латентност.',
 			'accountPreferences.sectionTitle' => 'Предпочитания на акаунта',
@@ -4939,8 +4921,6 @@ extension on TranslationsBg {
 			'liveTv.recordSettings.anyChannel' => 'Записване от всеки канал',
 			'liveTv.recordSettings.anyTime' => 'Записване по всяко време',
 			'liveTv.recordSettings.skipInLibrary' => 'Пропускане на епизоди, които вече са в библиотеката',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpTo' => 'Епизоди за запазване',
 			'liveTv.recordSettings.keepUpToHint' => '0 запазва всички епизоди',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Започва след ${minutes} мин',
@@ -4950,6 +4930,8 @@ extension on TranslationsBg {
 			'liveTv.failedToBuildStreamUrl' => 'URL за потока не можа да бъде създаден',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Каналът не можа да бъде стартиран: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Каналът не можа да бъде сменен: ${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'collections.title' => 'Колекции',
 			'collections.collection' => 'Колекция',
 			'collections.empty' => 'Колекцията е празна',
@@ -5453,8 +5435,6 @@ extension on TranslationsBg {
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm HW',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderSoftware' => 'Софтуерен',
 			'performanceOverlay.decoderHardware' => 'Хардуерен',
 			'performanceOverlay.tunnelingActive' => 'Активно',
@@ -5464,6 +5444,8 @@ extension on TranslationsBg {
 			'externalPlayer.useExternalPlayerDescription' => 'Отваряй видеата в друго приложение',
 			'externalPlayer.selectPlayer' => 'Избери плейър',
 			'externalPlayer.customPlayers' => 'Потребителски плейъри',
+			_ => null,
+		} ?? switch (path) {
 			'externalPlayer.systemDefault' => 'Системен по подразбиране',
 			'externalPlayer.addCustomPlayer' => 'Добави потребителски плейър',
 			'externalPlayer.playerName' => 'Име на плейъра',

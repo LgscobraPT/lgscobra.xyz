@@ -230,11 +230,7 @@ class _Translations$update$nl extends Translations$update$en {
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
-	@override String get available => 'Update beschikbaar';
-	@override String versionAvailable({required Object version}) => 'Versie ${version} is beschikbaar';
 	@override String currentVersion({required Object version}) => 'Huidig: ${version}';
-	@override String get skipVersion => 'Deze versie overslaan';
-	@override String get viewRelease => 'Bekijk release';
 	@override String get latestVersion => 'Je hebt de nieuwste versie';
 	@override String get checkFailed => 'Kon niet controleren op updates';
 }
@@ -429,7 +425,6 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get about => 'Over';
 	@override String get aboutDescription => 'App-informatie en licenties';
 	@override String get updates => 'Updates';
-	@override String get updateAvailable => 'Update beschikbaar';
 	@override String get checkForUpdates => 'Controleer op updates';
 	@override String get autoCheckUpdatesOnStartup => 'Automatisch controleren op updates bij opstarten';
 	@override String get autoCheckUpdatesOnStartupDescription => 'Melden wanneer er bij start een update beschikbaar is';
@@ -1206,8 +1201,6 @@ class _Translations$profiles$nl extends Translations$profiles$en {
 	@override String get pinManagedByPlex => 'De pincode wordt beheerd door Plex. Pas deze aan op plex.tv.';
 	@override String get noPinSetEditOnPlex => 'Geen pincode ingesteld. Bewerk de Plex Home-gebruiker op plex.tv om er een te vereisen.';
 	@override String get setPin => 'Pincode instellen';
-	@override String get setPinTitle => 'Pincode instellen';
-	@override String get confirmPinTitle => 'Pincode bevestigen';
 	@override String get pinSet => 'Pincode ingesteld';
 	@override String get changePin => 'Wijzigen';
 	@override String get removePin => 'Verwijderen';
@@ -1232,14 +1225,12 @@ class _Translations$profiles$nl extends Translations$profiles$en {
 	@override String borrowFromProfile({required Object displayName}) => 'Van ${displayName}';
 	@override String get borrowConnectionBorrowed => 'Verbinding geleend.';
 	@override String get borrowFailed => 'Kan verbinding niet lenen.';
-	@override String get incorrectPin => 'Onjuiste pincode.';
 	@override String get incorrectPinTryAgain => 'Onjuiste pincode. Probeer het opnieuw.';
 	@override String get sourceProfileMissingParentAccount => 'Het bovenliggende account van het bronprofiel ontbreekt.';
 	@override String get failedToLoadHomeUsers => 'Je Plex Home-gebruikers konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.';
 	@override String get failedToVerifyPin => 'De pincode kon niet worden geverifieerd.';
 	@override String get newProfile => 'Nieuw profiel';
 	@override String get profileNameHint => 'bijv. Gasten, Kinderen, Woonkamer';
-	@override String get pinProtectionOptional => 'Pincodebeveiliging (optioneel)';
 	@override String get pinExplain => 'Een viercijferige pincode is vereist om van profiel te wisselen.';
 	@override String get continueButton => 'Doorgaan';
 	@override String get pinsDontMatch => 'De pincodes komen niet overeen';
@@ -3527,11 +3518,7 @@ extension on TranslationsNl {
 			'screens.subtitleStyling' => 'Ondertitelopmaak',
 			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Logbestanden',
-			'update.available' => 'Update beschikbaar',
-			'update.versionAvailable' => ({required Object version}) => 'Versie ${version} is beschikbaar',
 			'update.currentVersion' => ({required Object version}) => 'Huidig: ${version}',
-			'update.skipVersion' => 'Deze versie overslaan',
-			'update.viewRelease' => 'Bekijk release',
 			'update.latestVersion' => 'Je hebt de nieuwste versie',
 			'update.checkFailed' => 'Kon niet controleren op updates',
 			'supporter.title' => 'Thema- en iconenpakket',
@@ -3713,7 +3700,6 @@ extension on TranslationsNl {
 			'settings.about' => 'Over',
 			'settings.aboutDescription' => 'App-informatie en licenties',
 			'settings.updates' => 'Updates',
-			'settings.updateAvailable' => 'Update beschikbaar',
 			'settings.checkForUpdates' => 'Controleer op updates',
 			'settings.autoCheckUpdatesOnStartup' => 'Automatisch controleren op updates bij opstarten',
 			'settings.autoCheckUpdatesOnStartupDescription' => 'Melden wanneer er bij start een update beschikbaar is',
@@ -3911,13 +3897,13 @@ extension on TranslationsNl {
 			'themeEditor.slots.surface' => 'Oppervlak',
 			'themeEditor.slots.outline' => 'Rand',
 			'themeEditor.slots.text' => 'Tekst',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.textMuted' => 'Secundaire tekst',
 			'themeEditor.slots.accent' => 'Accent',
 			'themeEditor.opacity' => 'Dekking',
 			'themeEditor.hexHint' => '#RRGGBB of #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Uit andere thema\'s',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} van ${theme}',
 			'themeEditor.contrast.textOnBg' => 'Tekst op achtergrond',
 			'themeEditor.contrast.textOnSurface' => 'Tekst op oppervlak',
@@ -4387,8 +4373,6 @@ extension on TranslationsNl {
 			'profiles.pinManagedByPlex' => 'De pincode wordt beheerd door Plex. Pas deze aan op plex.tv.',
 			'profiles.noPinSetEditOnPlex' => 'Geen pincode ingesteld. Bewerk de Plex Home-gebruiker op plex.tv om er een te vereisen.',
 			'profiles.setPin' => 'Pincode instellen',
-			'profiles.setPinTitle' => 'Pincode instellen',
-			'profiles.confirmPinTitle' => 'Pincode bevestigen',
 			'profiles.pinSet' => 'Pincode ingesteld',
 			'profiles.changePin' => 'Wijzigen',
 			'profiles.removePin' => 'Verwijderen',
@@ -4413,20 +4397,16 @@ extension on TranslationsNl {
 			'profiles.borrowFromProfile' => ({required Object displayName}) => 'Van ${displayName}',
 			'profiles.borrowConnectionBorrowed' => 'Verbinding geleend.',
 			'profiles.borrowFailed' => 'Kan verbinding niet lenen.',
-			'profiles.incorrectPin' => 'Onjuiste pincode.',
 			'profiles.incorrectPinTryAgain' => 'Onjuiste pincode. Probeer het opnieuw.',
 			'profiles.sourceProfileMissingParentAccount' => 'Het bovenliggende account van het bronprofiel ontbreekt.',
 			'profiles.failedToLoadHomeUsers' => 'Je Plex Home-gebruikers konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.',
 			'profiles.failedToVerifyPin' => 'De pincode kon niet worden geverifieerd.',
 			'profiles.newProfile' => 'Nieuw profiel',
 			'profiles.profileNameHint' => 'bijv. Gasten, Kinderen, Woonkamer',
-			'profiles.pinProtectionOptional' => 'Pincodebeveiliging (optioneel)',
 			'profiles.pinExplain' => 'Een viercijferige pincode is vereist om van profiel te wisselen.',
 			'profiles.continueButton' => 'Doorgaan',
 			'profiles.pinsDontMatch' => 'De pincodes komen niet overeen',
 			'profiles.tokenIdentityMismatch' => 'Het token van het Plex-profiel bleek bij een onverwachte server te horen',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Verbindingen',
 			'connections.addConnection' => 'Verbinding toevoegen',
 			'connections.addConnectionSubtitleNoProfile' => 'Meld je aan met Plex of verbind een Jellyfin- of Emby-server',
@@ -4436,6 +4416,8 @@ extension on TranslationsNl {
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} weigerde toegang voor dit account',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servers weigerden toegang voor dit account',
 			'connections.signInAgain' => 'Opnieuw aanmelden',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product}-verbinding bewerken',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => 'Voeg URL\'s toe aan ${serverName} of verwijder ze. lgscobra.xyz gebruikt de bereikbare URL met de laagste latentie.',
 			'accountPreferences.sectionTitle' => 'Accountvoorkeuren',
@@ -4939,8 +4921,6 @@ extension on TranslationsNl {
 			'liveTv.recordSettings.anyChannel' => 'Op elke zender opnemen',
 			'liveTv.recordSettings.anyTime' => 'Op elk tijdstip opnemen',
 			'liveTv.recordSettings.skipInLibrary' => 'Afleveringen overslaan die al in de bibliotheek staan',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpTo' => 'Te bewaren afleveringen',
 			'liveTv.recordSettings.keepUpToHint' => '0 bewaart alle afleveringen',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Begint over ${minutes} min',
@@ -4950,6 +4930,8 @@ extension on TranslationsNl {
 			'liveTv.failedToBuildStreamUrl' => 'Kon de stream-URL niet samenstellen',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Kon het kanaal niet starten: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Kon niet van kanaal wisselen: ${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'collections.title' => 'Collecties',
 			'collections.collection' => 'Collectie',
 			'collections.empty' => 'Collectie is leeg',
@@ -5453,8 +5435,6 @@ extension on TranslationsNl {
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm HW',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderSoftware' => 'Software',
 			'performanceOverlay.decoderHardware' => 'Hardware',
 			'performanceOverlay.tunnelingActive' => 'Actief',
@@ -5464,6 +5444,8 @@ extension on TranslationsNl {
 			'externalPlayer.useExternalPlayerDescription' => 'Open video\'s in een andere app',
 			'externalPlayer.selectPlayer' => 'Speler selecteren',
 			'externalPlayer.customPlayers' => 'Aangepaste spelers',
+			_ => null,
+		} ?? switch (path) {
 			'externalPlayer.systemDefault' => 'Systeemstandaard',
 			'externalPlayer.addCustomPlayer' => 'Aangepaste speler toevoegen',
 			'externalPlayer.playerName' => 'Spelernaam',

@@ -230,11 +230,7 @@ class _Translations$update$kk extends Translations$update$en {
 	final TranslationsKk _root; // ignore: unused_field
 
 	// Translations
-	@override String get available => 'Жаңарту қолжетімді';
-	@override String versionAvailable({required Object version}) => '${version} нұсқасы қолжетімді';
 	@override String currentVersion({required Object version}) => 'Ағымдағы: ${version}';
-	@override String get skipVersion => 'Бұл нұсқаны өткізіп жіберу';
-	@override String get viewRelease => 'Релизді көру';
 	@override String get latestVersion => 'Сізде ең соңғы нұсқа орнатылған';
 	@override String get checkFailed => 'Жаңартуларды тексеру мүмкін болмады';
 }
@@ -429,7 +425,6 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get about => 'Қолданба туралы';
 	@override String get aboutDescription => 'Қолданба туралы ақпарат пен лицензиялар';
 	@override String get updates => 'Жаңартулар';
-	@override String get updateAvailable => 'Жаңарту бар';
 	@override String get checkForUpdates => 'Жаңартуларды тексеру';
 	@override String get autoCheckUpdatesOnStartup => 'Іске қосылғанда жаңартуларды автоматты тексеру';
 	@override String get autoCheckUpdatesOnStartupDescription => 'Іске қосылғанда жаңарту бар болса хабарлау';
@@ -1206,8 +1201,6 @@ class _Translations$profiles$kk extends Translations$profiles$en {
 	@override String get pinManagedByPlex => 'PIN кодын Plex басқарады. plex.tv сайтында өңдеңіз.';
 	@override String get noPinSetEditOnPlex => 'PIN код орнатылмаған. Талап ету үшін plex.tv сайтында Home пайдаланушысын өңдеңіз.';
 	@override String get setPin => 'PIN орнату';
-	@override String get setPinTitle => 'PIN орнату';
-	@override String get confirmPinTitle => 'PIN кодын растау';
 	@override String get pinSet => 'PIN орнатылды';
 	@override String get changePin => 'Өзгерту';
 	@override String get removePin => 'Өшіру';
@@ -1232,14 +1225,12 @@ class _Translations$profiles$kk extends Translations$profiles$en {
 	@override String borrowFromProfile({required Object displayName}) => '${displayName} профилінен';
 	@override String get borrowConnectionBorrowed => 'Қосылым пайдаланылды.';
 	@override String get borrowFailed => 'Қосылымды пайдалану мүмкін болмады.';
-	@override String get incorrectPin => 'Қате PIN код.';
 	@override String get incorrectPinTryAgain => 'Қате PIN код. Қайтадан байқап көріңіз.';
 	@override String get sourceProfileMissingParentAccount => 'Бастапқы профильде негізгі тіркелгі жоқ.';
 	@override String get failedToLoadHomeUsers => 'Plex Home пайдаланушыларын жүктеу мүмкін болмады.';
 	@override String get failedToVerifyPin => 'PIN кодын тексеру мүмкін болмады.';
 	@override String get newProfile => 'Жаңа профиль';
 	@override String get profileNameHint => 'мысалы, Қонақтар, Балалар';
-	@override String get pinProtectionOptional => 'PIN қорғанысы (қосымша)';
 	@override String get pinExplain => 'Профильдер арасында ауысу үшін 4 таңбалы PIN код қажет.';
 	@override String get continueButton => 'Жалғастыру';
 	@override String get pinsDontMatch => 'PIN кодтар сәйкес келмейді';
@@ -3527,11 +3518,7 @@ extension on TranslationsKk {
 			'screens.subtitleStyling' => 'Субтитр баптаулары',
 			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Журналдар',
-			'update.available' => 'Жаңарту қолжетімді',
-			'update.versionAvailable' => ({required Object version}) => '${version} нұсқасы қолжетімді',
 			'update.currentVersion' => ({required Object version}) => 'Ағымдағы: ${version}',
-			'update.skipVersion' => 'Бұл нұсқаны өткізіп жіберу',
-			'update.viewRelease' => 'Релизді көру',
 			'update.latestVersion' => 'Сізде ең соңғы нұсқа орнатылған',
 			'update.checkFailed' => 'Жаңартуларды тексеру мүмкін болмады',
 			'supporter.title' => 'Тақырыптар мен белгішелер жинағы',
@@ -3713,7 +3700,6 @@ extension on TranslationsKk {
 			'settings.about' => 'Қолданба туралы',
 			'settings.aboutDescription' => 'Қолданба туралы ақпарат пен лицензиялар',
 			'settings.updates' => 'Жаңартулар',
-			'settings.updateAvailable' => 'Жаңарту бар',
 			'settings.checkForUpdates' => 'Жаңартуларды тексеру',
 			'settings.autoCheckUpdatesOnStartup' => 'Іске қосылғанда жаңартуларды автоматты тексеру',
 			'settings.autoCheckUpdatesOnStartupDescription' => 'Іске қосылғанда жаңарту бар болса хабарлау',
@@ -3911,13 +3897,13 @@ extension on TranslationsKk {
 			'themeEditor.slots.surface' => 'Беткі қабат',
 			'themeEditor.slots.outline' => 'Контур',
 			'themeEditor.slots.text' => 'Мәтін',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.textMuted' => 'Қосалқы мәтін',
 			'themeEditor.slots.accent' => 'Акцент',
 			'themeEditor.opacity' => 'Мөлдірлік',
 			'themeEditor.hexHint' => '#RRGGBB немесе #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Басқа тақырыптардан',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme}: ${color}',
 			'themeEditor.contrast.textOnBg' => 'Фондағы мәтін',
 			'themeEditor.contrast.textOnSurface' => 'Беткі қабаттағы мәтін',
@@ -4387,8 +4373,6 @@ extension on TranslationsKk {
 			'profiles.pinManagedByPlex' => 'PIN кодын Plex басқарады. plex.tv сайтында өңдеңіз.',
 			'profiles.noPinSetEditOnPlex' => 'PIN код орнатылмаған. Талап ету үшін plex.tv сайтында Home пайдаланушысын өңдеңіз.',
 			'profiles.setPin' => 'PIN орнату',
-			'profiles.setPinTitle' => 'PIN орнату',
-			'profiles.confirmPinTitle' => 'PIN кодын растау',
 			'profiles.pinSet' => 'PIN орнатылды',
 			'profiles.changePin' => 'Өзгерту',
 			'profiles.removePin' => 'Өшіру',
@@ -4413,20 +4397,16 @@ extension on TranslationsKk {
 			'profiles.borrowFromProfile' => ({required Object displayName}) => '${displayName} профилінен',
 			'profiles.borrowConnectionBorrowed' => 'Қосылым пайдаланылды.',
 			'profiles.borrowFailed' => 'Қосылымды пайдалану мүмкін болмады.',
-			'profiles.incorrectPin' => 'Қате PIN код.',
 			'profiles.incorrectPinTryAgain' => 'Қате PIN код. Қайтадан байқап көріңіз.',
 			'profiles.sourceProfileMissingParentAccount' => 'Бастапқы профильде негізгі тіркелгі жоқ.',
 			'profiles.failedToLoadHomeUsers' => 'Plex Home пайдаланушыларын жүктеу мүмкін болмады.',
 			'profiles.failedToVerifyPin' => 'PIN кодын тексеру мүмкін болмады.',
 			'profiles.newProfile' => 'Жаңа профиль',
 			'profiles.profileNameHint' => 'мысалы, Қонақтар, Балалар',
-			'profiles.pinProtectionOptional' => 'PIN қорғанысы (қосымша)',
 			'profiles.pinExplain' => 'Профильдер арасында ауысу үшін 4 таңбалы PIN код қажет.',
 			'profiles.continueButton' => 'Жалғастыру',
 			'profiles.pinsDontMatch' => 'PIN кодтар сәйкес келмейді',
 			'profiles.tokenIdentityMismatch' => 'Plex профилінің токені күтілмеген серверді анықтады',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Қосылымдар',
 			'connections.addConnection' => 'Қосылым қосу',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex арқылы кіріңіз немесе Jellyfin не Emby серверіне қосылыңыз',
@@ -4436,6 +4416,8 @@ extension on TranslationsKk {
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} бұл тіркелгіге кіруден бас тартты',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} сервер бұл тіркелгіге кіруден бас тартты',
 			'connections.signInAgain' => 'Қайтадан кіру',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} қосылымын өңдеу',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => '${serverName} үшін URL мекенжайларды қосыңыз немесе өшіріңіз. lgscobra.xyz ең төмен кідірісі бар қолжетімді URL мекенжайды пайдаланады.',
 			'accountPreferences.sectionTitle' => 'Тіркелгі баптаулары',
@@ -4939,8 +4921,6 @@ extension on TranslationsKk {
 			'liveTv.recordSettings.anyChannel' => 'Кез келген арнадан жазу',
 			'liveTv.recordSettings.anyTime' => 'Кез келген уақытта жазу',
 			'liveTv.recordSettings.skipInLibrary' => 'Кітапханада бар эпизодтарды өткізіп жіберу',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpTo' => 'Сақталатын эпизодтар',
 			'liveTv.recordSettings.keepUpToHint' => '0 барлық эпизодты сақтайды',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} мин кейін басталады',
@@ -4950,6 +4930,8 @@ extension on TranslationsKk {
 			'liveTv.failedToBuildStreamUrl' => 'Ағын URL-ін құру мүмкін болмады',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Арнаны іске қосу мүмкін болмады: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Арнаны ауыстыру мүмкін болмады: ${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'collections.title' => 'Топтамалар',
 			'collections.collection' => 'Топтама',
 			'collections.empty' => 'Топтама бос',
@@ -5453,8 +5435,6 @@ extension on TranslationsKk {
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm HW',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderSoftware' => 'Бағдарламалық',
 			'performanceOverlay.decoderHardware' => 'Аппараттық',
 			'performanceOverlay.tunnelingActive' => 'Белсенді',
@@ -5464,6 +5444,8 @@ extension on TranslationsKk {
 			'externalPlayer.useExternalPlayerDescription' => 'Видеоларды басқа қолданбада ашу',
 			'externalPlayer.selectPlayer' => 'Ойнатқышты таңдау',
 			'externalPlayer.customPlayers' => 'Арнайы ойнатқыштар',
+			_ => null,
+		} ?? switch (path) {
 			'externalPlayer.systemDefault' => 'Жүйелік әдепкі',
 			'externalPlayer.addCustomPlayer' => 'Арнайы ойнатқыш қосу',
 			'externalPlayer.playerName' => 'Ойнатқыш атауы',

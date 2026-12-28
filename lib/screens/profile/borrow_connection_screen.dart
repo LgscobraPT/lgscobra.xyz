@@ -12,7 +12,6 @@ import '../../profiles/active_profile_binder.dart';
 import '../../profiles/plex_home_service.dart';
 import '../../profiles/plex_home_switch.dart';
 import '../../profiles/profile.dart';
-import '../../profiles/profile_activation.dart';
 import '../../profiles/profile_connection.dart';
 import '../../profiles/profile_connection_registry.dart';
 import '../../profiles/profile_merge.dart';
@@ -26,7 +25,7 @@ import '../../widgets/backend_badge.dart';
 import '../../widgets/loading_indicator_box.dart';
 import '../../widgets/focused_scroll_scaffold.dart';
 import '../libraries/state_messages.dart';
-import 'pin_entry_dialog.dart';
+import 'pin_screen.dart';
 
 /// Pick a connection from another profile and attach it to [targetProfile]
 /// as an independent copy.
@@ -285,14 +284,7 @@ class _BorrowConnectionScreenState extends State<BorrowConnectionScreen> {
   Future<bool> _verifySourcePin(_BorrowCandidate cand) async {
     if (!cand.source.isPinProtected) return true;
     if (cand.source.isLocal) {
-      final pin = await showPinEntryDialog(context, cand.source.displayName);
-      if (pin == null) return false;
-      if (!verifyProfilePin(cand.source, pin)) {
-        if (!mounted) return false;
-        showErrorSnackBar(context, t.profiles.incorrectPin);
-        return false;
-      }
-      return true;
+      return await unlockProfile(context, cand.source) != null;
     }
     // Plex Home source: defer to _borrowPlex's PIN prompt for Plex borrows.
     if (cand.connection is PlexAccountConnection) return true;

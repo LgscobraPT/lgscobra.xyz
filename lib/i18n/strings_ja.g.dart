@@ -230,11 +230,7 @@ class _Translations$update$ja extends Translations$update$en {
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String get available => 'アップデート利用可能';
-	@override String versionAvailable({required Object version}) => 'バージョン ${version} が利用可能です';
 	@override String currentVersion({required Object version}) => '現在: ${version}';
-	@override String get skipVersion => 'このバージョンをスキップ';
-	@override String get viewRelease => 'リリースを表示';
 	@override String get latestVersion => '最新バージョンです';
 	@override String get checkFailed => 'アップデートの確認に失敗しました';
 }
@@ -429,7 +425,6 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get about => 'アプリについて';
 	@override String get aboutDescription => 'アプリ情報とライセンス';
 	@override String get updates => 'アップデート';
-	@override String get updateAvailable => 'アップデート利用可能';
 	@override String get checkForUpdates => 'アップデートを確認';
 	@override String get autoCheckUpdatesOnStartup => '起動時にアップデートを自動的に確認';
 	@override String get autoCheckUpdatesOnStartupDescription => '起動時にアップデートがある場合は通知します';
@@ -1202,8 +1197,6 @@ class _Translations$profiles$ja extends Translations$profiles$en {
 	@override String get pinManagedByPlex => 'PINはPlexで管理されています。plex.tvで編集してください。';
 	@override String get noPinSetEditOnPlex => 'PINが設定されていません。PINを必須にするには、plex.tvでHomeユーザーを編集してください。';
 	@override String get setPin => 'PINを設定';
-	@override String get setPinTitle => 'PINを設定';
-	@override String get confirmPinTitle => 'PINを確認';
 	@override String get pinSet => 'PIN設定済み';
 	@override String get changePin => '変更';
 	@override String get removePin => '削除';
@@ -1228,14 +1221,12 @@ class _Translations$profiles$ja extends Translations$profiles$en {
 	@override String borrowFromProfile({required Object displayName}) => '${displayName}から利用';
 	@override String get borrowConnectionBorrowed => '接続を追加しました。';
 	@override String get borrowFailed => '接続を追加できませんでした。';
-	@override String get incorrectPin => 'PINが正しくありません。';
 	@override String get incorrectPinTryAgain => 'PINが正しくありません。もう一度お試しください。';
 	@override String get sourceProfileMissingParentAccount => '元のプロフィールに親アカウントがありません。';
 	@override String get failedToLoadHomeUsers => 'Plex Homeユーザーを読み込めませんでした。接続を確認して、もう一度お試しください。';
 	@override String get failedToVerifyPin => 'PINを確認できませんでした。';
 	@override String get newProfile => '新しいプロフィール';
 	@override String get profileNameHint => '例：ゲスト、キッズ、ファミリールーム';
-	@override String get pinProtectionOptional => 'PIN保護（オプション）';
 	@override String get pinExplain => 'プロフィール切り替えには4桁のPINが必要です。';
 	@override String get continueButton => '続ける';
 	@override String get pinsDontMatch => 'PINが一致しません';
@@ -3515,11 +3506,7 @@ extension on TranslationsJa {
 			'screens.subtitleStyling' => '字幕スタイル',
 			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'ログ',
-			'update.available' => 'アップデート利用可能',
-			'update.versionAvailable' => ({required Object version}) => 'バージョン ${version} が利用可能です',
 			'update.currentVersion' => ({required Object version}) => '現在: ${version}',
-			'update.skipVersion' => 'このバージョンをスキップ',
-			'update.viewRelease' => 'リリースを表示',
 			'update.latestVersion' => '最新バージョンです',
 			'update.checkFailed' => 'アップデートの確認に失敗しました',
 			'supporter.title' => 'テーマ＆アイコンパック',
@@ -3701,7 +3688,6 @@ extension on TranslationsJa {
 			'settings.about' => 'アプリについて',
 			'settings.aboutDescription' => 'アプリ情報とライセンス',
 			'settings.updates' => 'アップデート',
-			'settings.updateAvailable' => 'アップデート利用可能',
 			'settings.checkForUpdates' => 'アップデートを確認',
 			'settings.autoCheckUpdatesOnStartup' => '起動時にアップデートを自動的に確認',
 			'settings.autoCheckUpdatesOnStartupDescription' => '起動時にアップデートがある場合は通知します',
@@ -3899,13 +3885,13 @@ extension on TranslationsJa {
 			'themeEditor.slots.surface' => 'サーフェス',
 			'themeEditor.slots.outline' => '枠線',
 			'themeEditor.slots.text' => 'テキスト',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.textMuted' => '補助テキスト',
 			'themeEditor.slots.accent' => 'アクセント',
 			'themeEditor.opacity' => '不透明度',
 			'themeEditor.hexHint' => '#RRGGBB または #AARRGGBB',
 			'themeEditor.fromOtherThemes' => '他のテーマから',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme}の${color}',
 			'themeEditor.contrast.textOnBg' => '背景上のテキスト',
 			'themeEditor.contrast.textOnSurface' => 'サーフェス上のテキスト',
@@ -4375,8 +4361,6 @@ extension on TranslationsJa {
 			'profiles.pinManagedByPlex' => 'PINはPlexで管理されています。plex.tvで編集してください。',
 			'profiles.noPinSetEditOnPlex' => 'PINが設定されていません。PINを必須にするには、plex.tvでHomeユーザーを編集してください。',
 			'profiles.setPin' => 'PINを設定',
-			'profiles.setPinTitle' => 'PINを設定',
-			'profiles.confirmPinTitle' => 'PINを確認',
 			'profiles.pinSet' => 'PIN設定済み',
 			'profiles.changePin' => '変更',
 			'profiles.removePin' => '削除',
@@ -4401,20 +4385,16 @@ extension on TranslationsJa {
 			'profiles.borrowFromProfile' => ({required Object displayName}) => '${displayName}から利用',
 			'profiles.borrowConnectionBorrowed' => '接続を追加しました。',
 			'profiles.borrowFailed' => '接続を追加できませんでした。',
-			'profiles.incorrectPin' => 'PINが正しくありません。',
 			'profiles.incorrectPinTryAgain' => 'PINが正しくありません。もう一度お試しください。',
 			'profiles.sourceProfileMissingParentAccount' => '元のプロフィールに親アカウントがありません。',
 			'profiles.failedToLoadHomeUsers' => 'Plex Homeユーザーを読み込めませんでした。接続を確認して、もう一度お試しください。',
 			'profiles.failedToVerifyPin' => 'PINを確認できませんでした。',
 			'profiles.newProfile' => '新しいプロフィール',
 			'profiles.profileNameHint' => '例：ゲスト、キッズ、ファミリールーム',
-			'profiles.pinProtectionOptional' => 'PIN保護（オプション）',
 			'profiles.pinExplain' => 'プロフィール切り替えには4桁のPINが必要です。',
 			'profiles.continueButton' => '続ける',
 			'profiles.pinsDontMatch' => 'PINが一致しません',
 			'profiles.tokenIdentityMismatch' => 'Plexプロフィールのトークンから予期しないサーバーが特定されました',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => '接続',
 			'connections.addConnection' => '接続を追加',
 			'connections.addConnectionSubtitleNoProfile' => 'Plexでサインインするか、JellyfinまたはEmbyサーバーに接続',
@@ -4424,6 +4404,8 @@ extension on TranslationsJa {
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} がこのアカウントへのアクセスを拒否しました',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} 台のサーバーがこのアカウントへのアクセスを拒否しました',
 			'connections.signInAgain' => '再度サインイン',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product}接続を編集',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => '${serverName}のURLを追加または削除します。lgscobra.xyzは到達可能なURLのうち、レイテンシーが最も低いものを使用します。',
 			'accountPreferences.sectionTitle' => 'アカウント設定',
@@ -4927,8 +4909,6 @@ extension on TranslationsJa {
 			'liveTv.recordSettings.anyChannel' => 'すべてのチャンネルで録画',
 			'liveTv.recordSettings.anyTime' => 'すべての時間帯で録画',
 			'liveTv.recordSettings.skipInLibrary' => 'ライブラリにあるエピソードをスキップ',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpTo' => '保持するエピソード数',
 			'liveTv.recordSettings.keepUpToHint' => '0 ですべてのエピソードを保持',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes}分後に開始',
@@ -4938,6 +4918,8 @@ extension on TranslationsJa {
 			'liveTv.failedToBuildStreamUrl' => 'ストリームURLを生成できませんでした',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'チャンネルを再生できませんでした: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'チャンネルを切り替えられませんでした: ${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'collections.title' => 'コレクション',
 			'collections.collection' => 'コレクション',
 			'collections.empty' => 'コレクションは空です',
@@ -5441,8 +5423,6 @@ extension on TranslationsJa {
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm HW',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderSoftware' => 'ソフトウェア',
 			'performanceOverlay.decoderHardware' => 'ハードウェア',
 			'performanceOverlay.tunnelingActive' => '有効',
@@ -5452,6 +5432,8 @@ extension on TranslationsJa {
 			'externalPlayer.useExternalPlayerDescription' => '動画を別のアプリで開きます',
 			'externalPlayer.selectPlayer' => 'プレーヤーを選択',
 			'externalPlayer.customPlayers' => 'カスタムプレーヤー',
+			_ => null,
+		} ?? switch (path) {
 			'externalPlayer.systemDefault' => 'システム既定',
 			'externalPlayer.addCustomPlayer' => 'カスタムプレーヤーを追加',
 			'externalPlayer.playerName' => 'プレーヤー名',

@@ -36,6 +36,7 @@ bool sortMediaHubsByLibraryOrder(List<MediaHub> hubs, List<MediaLibrary> library
 }
 
 int? _hubLibraryOrderIndex(MediaHub hub, Map<String, int> orderByGlobalKey) {
+  if (hub.isPopularHub) return -1;
   final hubLibraryKey = _globalKey(serverIdOrNull(hub.serverId), hub.libraryId);
   final hubIndex = hubLibraryKey == null ? null : orderByGlobalKey[hubLibraryKey];
   if (hubIndex != null) return hubIndex;

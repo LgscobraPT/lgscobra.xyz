@@ -1,0 +1,136 @@
+part of '../../jellyfin_client.dart';
+
+/// Rows picked from everything a library holds (see [ShelfSource]).
+mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource {
+  static const _knownFor = Duration(hours: 2);
+  static const _mostTitles = 6000;
+  static const _idsPerRequest = 80;
+
+  final Map<String, ({DateTime at, Future<List<ShelfTitle>> titles})> _shelfTitles = {};
+
+  /// Every film and series of a library, with just enough to choose from.
+  Future<List<ShelfTitle>> _titlesOf(String libraryId) {
+    final now = DateTime.now();
+    final known = _shelfTitles[libraryId];
+    if (known != null && now.difference(known.at).abs() < _knownFor) return known.titles;
+    final titles = _fetchTitlesOf(libraryId);
+    _shelfTitles[libraryId] = (at: now, titles: titles);
+    titles.ignore();
+    // A failure is not worth keeping for hours.
+    titles.then<void>((_) {}, onError: (_) => _shelfTitles.remove(libraryId));
+    return titles;
+  }
+
+  Future<List<ShelfTitle>> _fetchTitlesOf(String libraryId) async {
+    final response = await _http.get(
+      '/Items',
+      queryParameters: {
+        'userId': connection.userId,
+        'ParentId': libraryId,
+        'Recursive': 'true',
+        'IncludeItemTypes': 'Movie,Series',
+        'Fields': 'Genres,OriginalTitle',
+        'SortBy': 'DateCreated',
+        'SortOrder': 'Descending',
+        'Limit': '$_mostTitles',
+        'EnableImages': 'false',
+        'EnableUserData': 'false',
+        'EnableTotalRecordCount': 'false',
+      },
+      timeout: const Duration(seconds: 12),
+    );
+    throwIfHttpError(response);
+    final data = response.data;
+    final rows = data is Map<String, dynamic> ? data['Items'] : null;
+    return [
+      for (final row in (rows is List ? rows : const []).whereType<Map<String, dynamic>>())
+        if (row case {'Id': final String id, 'Name': final String name})
+          ShelfTitle(
+            id: id,
+            names: [name, if (row['OriginalTitle'] case final String original) original],
+            kind: row['Type'] == 'Series' ? MediaKind.show : MediaKind.movie,
+            year: (row['ProductionYear'] as num?)?.toInt(),
+            rating: (row['CommunityRating'] as num?)?.toDouble(),
+            released: DateTime.tryParse(row['PremiereDate'] as String? ?? ''),
+            genres: [
+              for (final genre in (row['GenreItems'] as List? ?? const []).whereType<Map<String, dynamic>>())
+                if (genre case {'Id': final String id, 'Name': final String name}) (id: id, name: name),
+            ],
+          ),
+    ];
+  }
+
+  Future<Map<String, Map<String, dynamic>>> _rowsById(List<String> ids) async {
+    final pages = await Future.wait([
+      for (var start = 0; start < ids.length; start += _idsPerRequest)
+        _safeFetchItemsArray('/Items', {
+          'userId': connection.userId,
+          'Ids': ids.skip(start).take(_idsPerRequest).join(','),
+          'Fields': _hubRowFields,
+          'EnableTotalRecordCount': 'false',
+          ...jellyfinImageQueryParameters,
+        }),
+    ]);
+    return {for (final row in pages.expand((page) => page)) row['Id'] as String: row};
+  }
+
+  @override
+  Future<List<MediaHub>> fetchShelves(
+    List<String> libraryIds, {
+    int maxGenres = 12,
+    int limit = defaultHubPreviewLimit,
+  }) async {
+    if (libraryIds.isEmpty) return const [];
+    try {
+      final (libraries, trends) = await (Future.wait(libraryIds.map(_titlesOf)), WorldTrends.current()).wait;
+      final titles = {for (final title in libraries.expand((titles) => titles)) title.id: title}.values.toList();
+      if (titles.isEmpty) return const [];
+
+      final now = DateTime.now();
+      final popular = pickPopular(
+        titles,
+        readsOf: (title) => trends.readsOf(names: title.names, kind: title.kind, year: title.year),
+        now: now,
+        limit: limit,
+      );
+      final genres = pickGenres(titles, now: now, maxGenres: maxGenres, limit: limit);
+      // With only a few of them known to be, the row does not claim it.
+      final isTrending = popular.trending >= 5;
+      final featured = isTrending ? popular.titles.take(popular.trending).toList() : popular.titles;
+
+      final rows = await _rowsById(
+        {
+          for (final title in featured) title.id,
+          for (final genre in genres)
+            for (final title in genre.titles) title.id,
+        }.toList(),
+      );
+      final scope = libraryIds.length == 1 ? 'library.${libraryIds.single}' : 'home';
+      MediaHub shelf(String suffix, String name, List<ShelfTitle> titles, {bool more = false}) {
+        final items = [
+          for (final title in titles)
+            if (rows[title.id] case final row?) ?_mapItem(row),
+        ];
+        return MediaHub(
+          id: '$scope.$suffix',
+          identifier: '$scope.$suffix',
+          title: name,
+          type: 'mixed',
+          items: items,
+          size: items.length,
+          more: more,
+          serverId: serverId,
+          serverName: serverName,
+        );
+      }
+
+      return [
+        shelf(kPopularShelf, isTrending ? t.cinema.popularNow : t.cinema.highlights, featured),
+        for (final (:genre, :titles, :more) in genres) shelf('genre-${genre.id}', genre.name, titles, more: more),
+      ].where((hub) => hub.items.isNotEmpty).toList();
+    } catch (error, stackTrace) {
+      appLogger.w('Shelves of $libraryIds unavailable', error: error, stackTrace: stackTrace);
+      return const [];
+    }
+  }
+}

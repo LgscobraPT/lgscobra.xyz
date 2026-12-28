@@ -45,14 +45,14 @@
         <domain includeSubdomains="true">simkl.com</domain>
         <!-- data.simkl.in (lib/services/trackers/simkl/simkl_constants.dart:22). -->
         <domain includeSubdomains="true">simkl.in</domain>
-        <!-- cdn.jsdelivr.net: appcast (lib/services/update_service.dart:19). -->
-        <domain includeSubdomains="true">jsdelivr.net</domain>
-        <!-- api.github.com: release check (lib/services/update_service.dart:157);
+        <!-- The most read articles (lib/services/world_trends.dart). -->
+        <domain includeSubdomains="true">wikimedia.org</domain>
+        <!-- api.github.com: releases of the app (lib/services/update_service.dart);
              github.com: anime mappings release asset
              (lib/services/trackers/anime_mappings_store.dart:29). -->
         <domain includeSubdomains="true">github.com</domain>
         <!-- release-assets.githubusercontent.com: where github.com redirects
-             that release asset download. -->
+             release downloads. -->
         <domain includeSubdomains="true">githubusercontent.com</domain>
         <!-- TMDB artwork (lib/services/catalog/seerr_catalog_source.dart:163). -->
         <domain includeSubdomains="true">image.tmdb.org</domain>

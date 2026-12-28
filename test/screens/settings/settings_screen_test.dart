@@ -136,12 +136,6 @@ void main() {
       const _MigratedRow(title: 'Test ANR', isVisible: kDebugMode),
       _MigratedRow(title: t.settings.exportSettings, focusLabel: 'settings_export_settings'),
       _MigratedRow(title: t.settings.importSettings, focusLabel: 'settings_import_settings'),
-      _MigratedRow(
-        title: t.settings.checkForUpdates,
-        focusLabel: 'settings_check_for_updates',
-        isVisible: UpdateService.isUpdateCheckAvailable && UpdateService.useNativeUpdater,
-        hasSubtitle: false,
-      ),
     ];
 
     final referenceHeight = tester.getSize(_focusableTileFor(t.settings.viewLogs)).height;
@@ -180,11 +174,9 @@ void main() {
         expect(focusable.focusNode, isNull, reason: '${row.title} intentionally uses the tile-owned focus node');
       }
 
-      if (row.hasSubtitle) {
-        // Subtitle rows occupy the same vertical space as an existing standard
-        // SettingNavigationTile in this screen.
-        expect(tester.getSize(focusableFinder).height, referenceHeight);
-      }
+      // Subtitle rows occupy the same vertical space as an existing standard
+      // SettingNavigationTile in this screen.
+      expect(tester.getSize(focusableFinder).height, referenceHeight);
     }
 
     // Exercise both input paths against real callbacks rather than merely
@@ -241,13 +233,8 @@ void main() {
       await _pumpUi(tester);
     }
 
-    if (!UpdateService.isUpdateCheckAvailable) {
+    if (!UpdateService.isSupported) {
       expect(find.text(t.settings.checkForUpdates), findsNothing);
-      return;
-    }
-
-    if (UpdateService.useNativeUpdater) {
-      expect(_navigationTileFor(t.settings.checkForUpdates), findsOneWidget);
       return;
     }
 
@@ -266,7 +253,7 @@ void main() {
     expect(updateTile.onTap, isNotNull);
     expect(find.descendant(of: updateTileFinder, matching: find.byType(LoadingIndicatorBox)), findsNothing);
 
-    // The generic updater deliberately remains a FocusableListTile: unlike a
+    // The updater deliberately remains a FocusableListTile: unlike a
     // SettingNavigationTile, its trailing slot can be replaced by the progress
     // indicator and its callback disabled while a request is in flight.
     expect(materialUpdateTile.focusNode, isNotNull);
@@ -610,12 +597,11 @@ Finder _focusableTileWithin(Finder navigationTile) =>
     find.descendant(of: navigationTile, matching: find.byType(FocusableListTile));
 
 class _MigratedRow {
-  const _MigratedRow({required this.title, this.focusLabel, this.isVisible = true, this.hasSubtitle = true});
+  const _MigratedRow({required this.title, this.focusLabel, this.isVisible = true});
 
   final String title;
   final String? focusLabel;
   final bool isVisible;
-  final bool hasSubtitle;
 }
 
 class _SettingsHarness {

@@ -14,6 +14,7 @@ import '../media/episode_collection.dart';
 import '../media/library_filter_result.dart';
 import '../media/library_genre.dart';
 import '../media/library_query.dart';
+import '../media/library_shelves.dart';
 import 'favorite_channels_repository.dart';
 import 'live_session_tracker.dart';
 import 'file_info_parser.dart';
@@ -89,9 +90,11 @@ import 'video_decode_capabilities.dart';
 import '../mpv/mpv.dart';
 import '../profiles/viewer_history.dart';
 import 'sign_in_posters.dart';
+import 'world_trends.dart';
 import '../utils/codec_utils.dart';
 
 part 'jellyfin_client/parts/viewer_profiles.dart';
+part 'jellyfin_client/parts/shelves.dart';
 part 'jellyfin_client/parts/account_preferences.dart';
 part 'jellyfin_client/parts/browse.dart';
 part 'jellyfin_client/parts/music.dart';
@@ -277,6 +280,7 @@ class JellyfinClient
         MediaServerCacheMixin,
         _JellyfinClientInternals,
         _JellyfinViewerMethods,
+        _JellyfinShelfMethods,
         _JellyfinAccountPreferencesMethods,
         _JellyfinBrowseMethods,
         _JellyfinMusicMethods,

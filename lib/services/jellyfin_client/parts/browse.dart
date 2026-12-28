@@ -2226,6 +2226,28 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       if (dot > 0) parentId = rest.substring(0, dot);
     }
     final tail = hubId.split('.').last;
+    if (tail.startsWith('genre-')) {
+      return _safeFetchMediaPage(
+        '/Items',
+        {
+          'userId': connection.userId,
+          'ParentId': ?parentId,
+          'GenreIds': tail.substring('genre-'.length),
+          'Recursive': 'true',
+          'IncludeItemTypes': 'Movie,Series',
+          'StartIndex': offset.toString(),
+          'Limit': effectiveLimit,
+          'EnableTotalRecordCount': 'true',
+          'SortBy': 'CommunityRating,SortName',
+          'SortOrder': 'Descending,Ascending',
+          'Fields': _hubRowFields,
+          ...jellyfinImageQueryParameters,
+        },
+        offset: offset,
+        requestedSize: pageSize,
+        abort: abort,
+      );
+    }
     switch (tail) {
       case 'recent':
         return _safeFetchMediaPage(

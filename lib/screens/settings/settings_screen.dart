@@ -38,6 +38,7 @@ import '../../services/update_service.dart';
 import '../../utils/dialogs.dart';
 import '../../utils/snackbar_helper.dart';
 import '../../utils/platform_detector.dart';
+import '../../utils/app_logger.dart';
 import '../../utils/update_dialog.dart';
 import '../../widgets/desktop_app_bar.dart';
 import '../../widgets/dialog_action_button.dart';
@@ -129,7 +130,6 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
 
   // Update checking state
   bool _isCheckingForUpdate = false;
-  Map<String, dynamic>? _updateInfo;
 
   @override
   void initState() {
@@ -234,7 +234,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
 
                   _buildAdvancedSection(),
 
-                  if (UpdateService.isUpdateCheckAvailable) ...[_buildUpdateSection()],
+                  if (UpdateService.isSupported) ...[_buildUpdateSection()],
 
                   // Hidden on Android TV / tvOS (no document picker); desktop in
                   // force-TV mode keeps it — FilePickerService works there.
@@ -656,47 +656,17 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
   );
 
   Widget _buildUpdateSection() {
-    if (UpdateService.useNativeUpdater) {
-      return SettingsGroup(
-        title: t.settings.updates,
-        children: [
-          SettingNavigationTile(
-            focusNode: _focusTracker.get(_kCheckForUpdates),
-            icon: Symbols.system_update_rounded,
-            title: t.settings.checkForUpdates,
-            onTap: () => UpdateService.checkForUpdatesNative(inBackground: false),
-          ),
-          _buildAutoCheckUpdatesOnStartupTile(),
-        ],
-      );
-    }
-
-    final hasUpdate = _updateInfo != null && _updateInfo!['hasUpdate'] == true;
-
     return SettingsGroup(
       title: t.settings.updates,
       children: [
         FocusableListTile(
           focusNode: _focusTracker.get(_kCheckForUpdates),
-          leading: AppIcon(
-            hasUpdate ? Symbols.system_update_rounded : Symbols.check_circle_rounded,
-            fill: 1,
-            color: hasUpdate ? Colors.orange : null,
-          ),
-          title: Text(hasUpdate ? t.settings.updateAvailable : t.settings.checkForUpdates),
-          subtitle: hasUpdate ? Text(t.update.versionAvailable(version: _updateInfo!['latestVersion'])) : null,
+          leading: const AppIcon(Symbols.system_update_rounded, fill: 1),
+          title: Text(t.settings.checkForUpdates),
           trailing: _isCheckingForUpdate
               ? const LoadingIndicatorBox(size: 24)
               : const AppIcon(Symbols.chevron_right_rounded, fill: 1),
-          onTap: _isCheckingForUpdate
-              ? null
-              : () {
-                  if (hasUpdate) {
-                    _showUpdateDialog();
-                  } else {
-                    _checkForUpdates();
-                  }
-                },
+          onTap: _isCheckingForUpdate ? null : _checkForUpdates,
         ),
         _buildAutoCheckUpdatesOnStartupTile(),
       ],
@@ -922,34 +892,20 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
 
   Future<void> _checkForUpdates() async {
     setState(() => _isCheckingForUpdate = true);
-
     try {
-      final updateInfo = await UpdateService.checkForUpdates();
-
-      if (mounted) {
-        setState(() {
-          _updateInfo = updateInfo;
-          _isCheckingForUpdate = false;
-        });
-
-        if (updateInfo == null || updateInfo['hasUpdate'] != true) {
-          showAppSnackBar(context, t.update.latestVersion);
-        }
+      final update = await UpdateService.check();
+      if (!mounted) return;
+      if (update == null) {
+        showAppSnackBar(context, t.update.latestVersion);
+      } else {
+        unawaited(showUpdateDialog(context, update));
       }
-    } catch (e) {
-      if (mounted) {
-        setState(() => _isCheckingForUpdate = false);
-        showErrorSnackBar(context, t.update.checkFailed);
-      }
+    } catch (error, stackTrace) {
+      appLogger.w('Update check failed', error: error, stackTrace: stackTrace);
+      if (mounted) showErrorSnackBar(context, t.update.checkFailed);
+    } finally {
+      setStateIfMounted(() => _isCheckingForUpdate = false);
     }
-  }
-
-  void _showUpdateDialog() {
-    final updateInfo = _updateInfo;
-    if (updateInfo == null) return;
-    unawaited(
-      showUpdateAvailableDialog(context, updateInfo, title: t.settings.updateAvailable, dismissLabel: t.common.close),
-    );
   }
 }
 

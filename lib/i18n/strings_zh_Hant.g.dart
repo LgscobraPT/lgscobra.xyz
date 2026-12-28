@@ -231,11 +231,7 @@ class _Translations$update$zh_Hant extends Translations$update$zh {
 	final TranslationsZhHant _root; // ignore: unused_field
 
 	// Translations
-	@override String get available => '有可用更新';
-	@override String versionAvailable({required Object version}) => '版本 ${version} 已發佈';
 	@override String currentVersion({required Object version}) => '目前版本：${version}';
-	@override String get skipVersion => '跳過此版本';
-	@override String get viewRelease => '查看版本詳情';
 	@override String get latestVersion => '已安裝的版本為最新版本';
 	@override String get checkFailed => '無法檢查更新';
 }
@@ -430,7 +426,6 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get about => '關於';
 	@override String get aboutDescription => '應用程式資訊與授權條款';
 	@override String get updates => '更新';
-	@override String get updateAvailable => '有可用更新';
 	@override String get checkForUpdates => '檢查更新';
 	@override String get autoCheckUpdatesOnStartup => '啟動時自動檢查更新';
 	@override String get autoCheckUpdatesOnStartupDescription => '啟動時若有可用更新便顯示通知';
@@ -1203,8 +1198,6 @@ class _Translations$profiles$zh_Hant extends Translations$profiles$zh {
 	@override String get pinManagedByPlex => 'PIN 碼由 Plex 管理。請至 plex.tv 進行編輯。';
 	@override String get noPinSetEditOnPlex => '未設定 PIN 碼。如需啟用 PIN 碼限制，請在 plex.tv 編輯 Home 使用者設定。';
 	@override String get setPin => '設定 PIN 碼';
-	@override String get setPinTitle => '設定 PIN 碼';
-	@override String get confirmPinTitle => '確認 PIN 碼';
 	@override String get pinSet => 'PIN 碼已設定';
 	@override String get changePin => '變更';
 	@override String get removePin => '移除';
@@ -1229,14 +1222,12 @@ class _Translations$profiles$zh_Hant extends Translations$profiles$zh {
 	@override String borrowFromProfile({required Object displayName}) => '來自 ${displayName}';
 	@override String get borrowConnectionBorrowed => '已共用連線。';
 	@override String get borrowFailed => '無法共用連線。';
-	@override String get incorrectPin => 'PIN 碼不正確。';
 	@override String get incorrectPinTryAgain => 'PIN 碼不正確。請重試。';
 	@override String get sourceProfileMissingParentAccount => '來源使用者設定檔缺少其父帳戶資訊。';
 	@override String get failedToLoadHomeUsers => '無法載入您的 Plex Home 使用者。請檢查網路連線後重試。';
 	@override String get failedToVerifyPin => '無法驗證 PIN 碼。';
 	@override String get newProfile => '建立使用者設定檔';
 	@override String get profileNameHint => '例如：訪客、兒童、客廳';
-	@override String get pinProtectionOptional => 'PIN 碼保護（選填）';
 	@override String get pinExplain => '切換至此使用者設定檔時需要 4 位數 PIN 碼。';
 	@override String get continueButton => '繼續';
 	@override String get pinsDontMatch => 'PIN 碼不符合';
@@ -3516,11 +3507,7 @@ extension on TranslationsZhHant {
 			'screens.subtitleStyling' => '字幕樣式',
 			'screens.mpvConfig' => 'mpv.conf 設定',
 			'screens.logs' => '日誌',
-			'update.available' => '有可用更新',
-			'update.versionAvailable' => ({required Object version}) => '版本 ${version} 已發佈',
 			'update.currentVersion' => ({required Object version}) => '目前版本：${version}',
-			'update.skipVersion' => '跳過此版本',
-			'update.viewRelease' => '查看版本詳情',
 			'update.latestVersion' => '已安裝的版本為最新版本',
 			'update.checkFailed' => '無法檢查更新',
 			'supporter.title' => '主題與圖示包',
@@ -3702,7 +3689,6 @@ extension on TranslationsZhHant {
 			'settings.about' => '關於',
 			'settings.aboutDescription' => '應用程式資訊與授權條款',
 			'settings.updates' => '更新',
-			'settings.updateAvailable' => '有可用更新',
 			'settings.checkForUpdates' => '檢查更新',
 			'settings.autoCheckUpdatesOnStartup' => '啟動時自動檢查更新',
 			'settings.autoCheckUpdatesOnStartupDescription' => '啟動時若有可用更新便顯示通知',
@@ -3900,13 +3886,13 @@ extension on TranslationsZhHant {
 			'themeEditor.slots.surface' => '面板',
 			'themeEditor.slots.outline' => '外框',
 			'themeEditor.slots.text' => '文字',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.textMuted' => '次要文字',
 			'themeEditor.slots.accent' => '強調色',
 			'themeEditor.opacity' => '不透明度',
 			'themeEditor.hexHint' => '#RRGGBB 或 #AARRGGBB',
 			'themeEditor.fromOtherThemes' => '來自其他主題',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} ${color}',
 			'themeEditor.contrast.textOnBg' => '背景上的文字',
 			'themeEditor.contrast.textOnSurface' => '面板上的文字',
@@ -4376,8 +4362,6 @@ extension on TranslationsZhHant {
 			'profiles.pinManagedByPlex' => 'PIN 碼由 Plex 管理。請至 plex.tv 進行編輯。',
 			'profiles.noPinSetEditOnPlex' => '未設定 PIN 碼。如需啟用 PIN 碼限制，請在 plex.tv 編輯 Home 使用者設定。',
 			'profiles.setPin' => '設定 PIN 碼',
-			'profiles.setPinTitle' => '設定 PIN 碼',
-			'profiles.confirmPinTitle' => '確認 PIN 碼',
 			'profiles.pinSet' => 'PIN 碼已設定',
 			'profiles.changePin' => '變更',
 			'profiles.removePin' => '移除',
@@ -4402,20 +4386,16 @@ extension on TranslationsZhHant {
 			'profiles.borrowFromProfile' => ({required Object displayName}) => '來自 ${displayName}',
 			'profiles.borrowConnectionBorrowed' => '已共用連線。',
 			'profiles.borrowFailed' => '無法共用連線。',
-			'profiles.incorrectPin' => 'PIN 碼不正確。',
 			'profiles.incorrectPinTryAgain' => 'PIN 碼不正確。請重試。',
 			'profiles.sourceProfileMissingParentAccount' => '來源使用者設定檔缺少其父帳戶資訊。',
 			'profiles.failedToLoadHomeUsers' => '無法載入您的 Plex Home 使用者。請檢查網路連線後重試。',
 			'profiles.failedToVerifyPin' => '無法驗證 PIN 碼。',
 			'profiles.newProfile' => '建立使用者設定檔',
 			'profiles.profileNameHint' => '例如：訪客、兒童、客廳',
-			'profiles.pinProtectionOptional' => 'PIN 碼保護（選填）',
 			'profiles.pinExplain' => '切換至此使用者設定檔時需要 4 位數 PIN 碼。',
 			'profiles.continueButton' => '繼續',
 			'profiles.pinsDontMatch' => 'PIN 碼不符合',
 			'profiles.tokenIdentityMismatch' => 'Plex 使用者設定檔權杖解析到非預期的伺服器',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => '連線',
 			'connections.addConnection' => '新增連線',
 			'connections.addConnectionSubtitleNoProfile' => '使用 Plex 登入或連線至 Jellyfin 或 Emby 伺服器',
@@ -4425,6 +4405,8 @@ extension on TranslationsZhHant {
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} 拒絕此帳戶存取',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} 台伺服器拒絕此帳戶存取',
 			'connections.signInAgain' => '重新登入',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '編輯 ${product} 連線',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => '為 ${serverName} 新增或移除 URL。lgscobra.xyz 將使用延遲最低且可連線的 URL。',
 			'accountPreferences.sectionTitle' => '帳戶偏好設定',
@@ -4928,8 +4910,6 @@ extension on TranslationsZhHant {
 			'liveTv.recordSettings.anyChannel' => '在任何頻道錄影',
 			'liveTv.recordSettings.anyTime' => '在任何時間錄影',
 			'liveTv.recordSettings.skipInLibrary' => '略過媒體庫中已有的劇集',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpTo' => '要保留的劇集數',
 			'liveTv.recordSettings.keepUpToHint' => '0 表示保留所有劇集',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} 分鐘後開始',
@@ -4939,6 +4919,8 @@ extension on TranslationsZhHant {
 			'liveTv.failedToBuildStreamUrl' => '無法建立串流 URL',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => '無法開始播放此頻道：${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => '無法切換頻道：${reason}',
+			_ => null,
+		} ?? switch (path) {
 			'collections.title' => '收藏集',
 			'collections.collection' => '收藏集',
 			'collections.empty' => '收藏集為空',
@@ -5442,8 +5424,6 @@ extension on TranslationsZhHant {
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm 硬體',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek 硬體',
 			'performanceOverlay.decoderExynosHw' => 'Exynos 硬體',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderSoftware' => '軟體',
 			'performanceOverlay.decoderHardware' => '硬體',
 			'performanceOverlay.tunnelingActive' => '已啟用',
@@ -5453,6 +5433,8 @@ extension on TranslationsZhHant {
 			'externalPlayer.useExternalPlayerDescription' => '在其他應用程式中開啟影片',
 			'externalPlayer.selectPlayer' => '選擇播放器',
 			'externalPlayer.customPlayers' => '自訂播放器',
+			_ => null,
+		} ?? switch (path) {
 			'externalPlayer.systemDefault' => '系統預設',
 			'externalPlayer.addCustomPlayer' => '新增自訂播放器',
 			'externalPlayer.playerName' => '播放器名稱',
