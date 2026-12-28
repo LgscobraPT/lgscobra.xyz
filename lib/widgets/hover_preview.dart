@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../i18n/strings.g.dart';
@@ -51,6 +52,56 @@ abstract final class HoverPreview {
 
   /// Closes the open preview, if any.
   static void dismiss() => _open?.close();
+
+  /// Where the mouse was when the page last scrolled. Posters pass under it
+  /// then, and no card opens until it has moved on from there.
+  static Offset? _scrolledAt;
+  static const _nudge = 6.0;
+
+  static bool _restsAfterScroll(Offset position) {
+    final scrolledAt = _scrolledAt;
+    if (scrolledAt == null) return false;
+    if ((position - scrolledAt).distance <= _nudge) return true;
+    _scrolledAt = null;
+    return false;
+  }
+
+  /// The region under the mouse, and how many there are.
+  static _HoverPreviewRegionState? _hovered;
+  static int _regions = 0;
+
+  static void _addRegion() {
+    if (_regions++ == 0) GestureBinding.instance.pointerRouter.addGlobalRoute(_watchScroll);
+  }
+
+  static void _removeRegion() {
+    if (--_regions > 0) return;
+    GestureBinding.instance.pointerRouter.removeGlobalRoute(_watchScroll);
+    _scrolledAt = null;
+  }
+
+  /// Scrolling is for the page, so an open card makes way for it.
+  static void _watchScroll(PointerEvent event) {
+    if (event is! PointerScrollEvent && event is! PointerPanZoomStartEvent) return;
+    _scrolledAt = event.position;
+    _hovered?._cancel();
+    final open = _open;
+    if (open == null) return;
+    final tookIt = open.covers(event.position);
+    open.close();
+    if (tookIt) _passOn(event);
+  }
+
+  /// Gives [event], which the closed card received, to what lies under it.
+  static void _passOn(PointerEvent event) {
+    final below = HitTestResult();
+    GestureBinding.instance.hitTestInView(below, event.position, event.viewId);
+    for (final entry in below.path) {
+      // The binding itself is still busy with this event, and completes it.
+      if (entry.target == GestureBinding.instance) continue;
+      entry.target.handleEvent(event.transformed(entry.transform), entry);
+    }
+  }
 }
 
 class HoverPreviewRegion extends StatefulWidget {
@@ -72,10 +123,25 @@ class _HoverPreviewRegionState extends State<HoverPreviewRegion> {
   _PreviewHandle? _handle;
 
   @override
+  void initState() {
+    super.initState();
+    HoverPreview._addRegion();
+  }
+
+  @override
   void dispose() {
     _cancel();
     _handle?.close(immediately: true);
+    if (HoverPreview._hovered == this) HoverPreview._hovered = null;
+    HoverPreview._removeRegion();
     super.dispose();
+  }
+
+  /// Opens the card once the mouse has rested here for [dwell].
+  void _await(Duration dwell) {
+    _cancel();
+    _glance = Timer(HoverPreview._glance, _prepare);
+    _dwell = Timer(dwell, _show);
   }
 
   void _cancel() {
@@ -136,13 +202,19 @@ class _HoverPreviewRegionState extends State<HoverPreviewRegion> {
         onEnter: (event) {
           // A held button is a drag or a click in progress, not a look.
           if (event.buttons != 0) return;
+          HoverPreview._hovered = this;
           _cancel();
+          if (HoverPreview._restsAfterScroll(event.position)) return;
           final closed = HoverPreview._sinceClosed;
           final onAStreak = closed.isRunning && closed.elapsed < HoverPreview._streak;
-          _glance = Timer(HoverPreview._glance, _prepare);
-          _dwell = Timer(onAStreak ? HoverPreview._nextDwell : HoverPreview._dwell, _show);
+          _await(onAStreak ? HoverPreview._nextDwell : HoverPreview._dwell);
+        },
+        onHover: (event) {
+          if (HoverPreview._scrolledAt == null || HoverPreview._restsAfterScroll(event.position)) return;
+          _await(HoverPreview._dwell);
         },
         onExit: (_) {
+          if (HoverPreview._hovered == this) HoverPreview._hovered = null;
           _cancel();
           _handle?.scheduleCloseUnlessEntered();
         },
@@ -207,8 +279,16 @@ class _PreviewHandle {
   final VoidCallback onClosed;
   late final OverlayEntry entry;
   final GlobalKey<_PreviewCardState> _key = GlobalKey();
+  final GlobalKey _surface = GlobalKey();
   bool entered = false;
   bool _closed = false;
+
+  bool get isClosed => _closed;
+
+  bool covers(Offset position) {
+    final box = _surface.currentContext?.findRenderObject();
+    return box is RenderBox && box.hasSize && box.size.contains(box.globalToLocal(position));
+  }
 
   /// The card opened over the poster, so the mouse leaves one for the other.
   void scheduleCloseUnlessEntered() {
@@ -235,8 +315,9 @@ class _PreviewHandle {
   }
 
   void _remove() {
-    if (entry.mounted) entry.remove();
-    entry.dispose();
+    entry
+      ..remove()
+      ..dispose();
   }
 }
 
@@ -290,12 +371,10 @@ class _PreviewCardState extends State<_PreviewCard> with TickerProviderStateMixi
     );
     _playback.addListener(_syncStill);
     unawaited(_playback.start());
-    GestureBinding.instance.pointerRouter.addGlobalRoute(_handlePointer);
   }
 
   @override
   void dispose() {
-    GestureBinding.instance.pointerRouter.removeGlobalRoute(_handlePointer);
     _playback.removeListener(_syncStill);
     unawaited(_playback.stop());
     _playback.dispose();
@@ -311,10 +390,6 @@ class _PreviewCardState extends State<_PreviewCard> with TickerProviderStateMixi
     } else {
       _still.value = 1;
     }
-  }
-
-  void _handlePointer(PointerEvent event) {
-    if (event is PointerScrollEvent || event is PointerPanZoomStartEvent) widget.handle.close();
   }
 
   Future<void> playExit() async {
@@ -350,40 +425,44 @@ class _PreviewCardState extends State<_PreviewCard> with TickerProviderStateMixi
             opacity: _curve,
             scale: _scale,
             origin: _layout.origin,
-            child: MouseRegion(
-              onEnter: (_) => widget.handle.entered = true,
-              onExit: (_) => widget.handle.close(),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: radius,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Color.lerp(Colors.black, tk.auroraColors[1], 0.35)!.withValues(alpha: 0.6),
-                      blurRadius: 28,
-                      offset: const Offset(0, 12),
-                    ),
-                  ],
-                ),
-                child: Material(
-                  type: MaterialType.transparency,
-                  child: Column(
-                    children: [
-                      GestureDetector(
-                        onTap: () => _run(widget.handle.onOpen),
-                        child: MouseRegion(
-                          cursor: SystemMouseCursors.click,
-                          child: SizedBox(
-                            height: mediaHeight,
-                            width: width,
-                            child: ClipRRect(
-                              borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
-                              child: _buildPicture(width, mediaHeight),
+            child: _TouchableWhileOpen(
+              key: widget.handle._surface,
+              handle: widget.handle,
+              child: MouseRegion(
+                onEnter: (_) => widget.handle.entered = true,
+                onExit: (_) => widget.handle.close(),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: radius,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Color.lerp(Colors.black, tk.auroraColors[1], 0.35)!.withValues(alpha: 0.6),
+                        blurRadius: 28,
+                        offset: const Offset(0, 12),
+                      ),
+                    ],
+                  ),
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: Column(
+                      children: [
+                        GestureDetector(
+                          onTap: () => _run(widget.handle.onOpen),
+                          child: MouseRegion(
+                            cursor: SystemMouseCursors.click,
+                            child: SizedBox(
+                              height: mediaHeight,
+                              width: width,
+                              child: ClipRRect(
+                                borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+                                child: _buildPicture(width, mediaHeight),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      Expanded(child: _buildInfo(tk)),
-                    ],
+                        Expanded(child: _buildInfo(tk)),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -535,6 +614,28 @@ class _PreviewCardState extends State<_PreviewCard> with TickerProviderStateMixi
       ),
     );
   }
+}
+
+/// Lets the mouse through from the moment the card closes, while it still
+/// shrinks away.
+class _TouchableWhileOpen extends SingleChildRenderObjectWidget {
+  const _TouchableWhileOpen({super.key, required this.handle, required super.child});
+
+  final _PreviewHandle handle;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderTouchableWhileOpen(handle);
+}
+
+class _RenderTouchableWhileOpen extends RenderProxyBox {
+  _RenderTouchableWhileOpen(this.handle);
+
+  /// One card, one handle: it never changes.
+  final _PreviewHandle handle;
+
+  @override
+  bool hitTest(BoxHitTestResult result, {required Offset position}) =>
+      !handle.isClosed && super.hitTest(result, position: position);
 }
 
 /// Grows [child] out of [origin] while it fades in.

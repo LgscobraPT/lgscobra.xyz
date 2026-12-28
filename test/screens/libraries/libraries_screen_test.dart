@@ -12,12 +12,10 @@ import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/library_filter_result.dart';
-import 'package:plezy/media/library_genre.dart';
 import 'package:plezy/media/library_query.dart';
 import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_hub.dart';
 import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_filter.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/media/media_library.dart';
 import 'package:plezy/media/media_server_client.dart';
@@ -31,6 +29,7 @@ import 'package:plezy/providers/hidden_libraries_provider.dart';
 import 'package:plezy/providers/libraries_provider.dart';
 import 'package:plezy/providers/multi_server_provider.dart';
 import 'package:plezy/screens/libraries/libraries_screen.dart';
+import 'package:plezy/screens/libraries/library_browse_grouping.dart';
 import 'package:plezy/screens/collection_detail_screen.dart';
 import 'package:plezy/screens/libraries/tabs/library_browse_tab.dart';
 import 'package:plezy/screens/libraries/tabs/library_recommended_tab.dart';
@@ -74,6 +73,29 @@ const _libraryB = MediaLibrary(
   kind: MediaKind.show,
   serverId: 'server',
 );
+// Films and series are one page. These have the whole row of tabs.
+const _videosA = MediaLibrary(
+  id: 'videos-a',
+  backend: MediaBackend.plex,
+  title: 'Videos A',
+  kind: MediaKind.clip,
+  serverId: 'server',
+);
+const _videosB = MediaLibrary(
+  id: 'videos-b',
+  backend: MediaBackend.plex,
+  title: 'Videos B',
+  kind: MediaKind.clip,
+  serverId: 'server',
+);
+// Holds both films and series, as an anime library may.
+const _mixedLibrary = MediaLibrary(
+  id: 'mixed',
+  backend: MediaBackend.jellyfin,
+  title: 'Mixed',
+  defaultBrowseKinds: [MediaKind.movie, MediaKind.show],
+  serverId: 'server',
+);
 // Shared libraries show only Browse and Playlists, so switching to one
 // rebuilds the tab set.
 const _sharedLibrary = MediaLibrary(
@@ -93,23 +115,22 @@ const _musicLibrary = MediaLibrary(
   kind: MediaKind.artist,
   serverId: 'server-c',
 );
-// A movie library on the live fake server, so its Genres tab and the Browse
-// tab it hands off to both load.
-const _jellyfinMovies = MediaLibrary(
-  id: 'jf-movies',
+// On the live fake server, so its Browse tab loads.
+const _jellyfinVideos = MediaLibrary(
+  id: 'jf-videos',
   backend: MediaBackend.jellyfin,
-  title: 'Movies',
-  kind: MediaKind.movie,
+  title: 'Videos',
+  kind: MediaKind.clip,
   serverId: 'server-c',
 );
-// A long name on a non-shared show library, so the phone toolbar carries
+// A long name on a non-shared video library, so the phone toolbar carries
 // Shuffle as well as Manage and Refresh — and Library options too once Browse
 // is the saved tab. That is the four-action worst case of #3021.
 const _longLibrary = MediaLibrary(
   id: 'anime',
   backend: MediaBackend.plex,
   title: 'Animés (KenzNath) Japanese Animation',
-  kind: MediaKind.show,
+  kind: MediaKind.clip,
   serverId: 'server',
   serverName: 'Living Room Media Server With A Long Name',
 );
@@ -206,40 +227,40 @@ void main() {
 
   testWidgets('stale saved tab cannot replace the current library tab', (tester) async {
     final preferences = _GatedPreferences({
-      'selected_library_key': _libraryB.globalKey,
-      'library_tab_${_libraryA.globalKey}': LibraryTabType.playlists.name,
-      'library_tab_${_libraryB.globalKey}': LibraryTabType.browse.name,
+      'selected_library_key': _videosB.globalKey,
+      'library_tab_${_videosA.globalKey}': LibraryTabType.playlists.name,
+      'library_tab_${_videosB.globalKey}': LibraryTabType.browse.name,
     });
-    final harness = await _Harness.create(preferences);
+    final harness = await _Harness.create(preferences, libraryOrder: const [_videosA, _videosB]);
     addTearDown(harness.dispose);
     final selected = <String>[];
 
     await harness.pump(tester, onLibrarySelected: selected.add);
     expect(harness.controller(tester).index, 1);
 
-    preferences.blockNextSelectedLibraryWrite(_libraryA.globalKey);
+    preferences.blockNextSelectedLibraryWrite(_videosA.globalKey);
     final loadable = tester.state(find.byType(LibrariesScreen)) as LibraryLoadable;
-    loadable.loadLibraryByKey(_libraryA.globalKey);
+    loadable.loadLibraryByKey(_videosA.globalKey);
     await preferences.blocked;
 
-    loadable.loadLibraryByKey(_libraryB.globalKey);
+    loadable.loadLibraryByKey(_videosB.globalKey);
     await tester.pumpAndSettle();
-    expect(selected.last, _libraryB.globalKey);
+    expect(selected.last, _videosB.globalKey);
     expect(harness.controller(tester).index, 1);
 
     preferences.release();
     await tester.pumpAndSettle();
-    expect(selected.last, _libraryB.globalKey);
+    expect(selected.last, _videosB.globalKey);
     expect(harness.controller(tester).index, 1);
   });
 
   testWidgets('a tab set change restores the destination library saved tab', (tester) async {
     final preferences = _GatedPreferences({
-      'selected_library_key': _libraryA.globalKey,
-      'library_tab_${_libraryA.globalKey}': LibraryTabType.playlists.name,
+      'selected_library_key': _videosA.globalKey,
+      'library_tab_${_videosA.globalKey}': LibraryTabType.playlists.name,
       'library_tab_${_sharedLibrary.globalKey}': LibraryTabType.browse.name,
     });
-    final harness = await _Harness.create(preferences, libraryOrder: const [_libraryA, _sharedLibrary]);
+    final harness = await _Harness.create(preferences, libraryOrder: const [_videosA, _sharedLibrary]);
     addTearDown(harness.dispose);
 
     await harness.pump(tester);
@@ -257,18 +278,18 @@ void main() {
 
   testWidgets('restoration applies a saved first tab', (tester) async {
     final preferences = _GatedPreferences({
-      'selected_library_key': _libraryB.globalKey,
-      'library_tab_${_libraryA.globalKey}': LibraryTabType.recommended.name,
-      'library_tab_${_libraryB.globalKey}': LibraryTabType.browse.name,
+      'selected_library_key': _videosB.globalKey,
+      'library_tab_${_videosA.globalKey}': LibraryTabType.recommended.name,
+      'library_tab_${_videosB.globalKey}': LibraryTabType.browse.name,
     });
-    final harness = await _Harness.create(preferences);
+    final harness = await _Harness.create(preferences, libraryOrder: const [_videosA, _videosB]);
     addTearDown(harness.dispose);
 
     await harness.pump(tester);
     expect(harness.controller(tester).index, 1);
 
     final loadable = tester.state(find.byType(LibrariesScreen)) as LibraryLoadable;
-    loadable.loadLibraryByKey(_libraryA.globalKey);
+    loadable.loadLibraryByKey(_videosA.globalKey);
     await tester.pumpAndSettle();
 
     expect(harness.controller(tester).index, 0);
@@ -323,52 +344,68 @@ void main() {
     expect(selected.length, selectionsBefore);
   });
 
-  testWidgets('opening a genre shows Browse filtered to that genre alone, built or not', (tester) async {
-    final client = _GenresClient();
-    final preferences = _GatedPreferences({
-      'selected_library_key': _jellyfinMovies.globalKey,
-      'library_tab_${_jellyfinMovies.globalKey}': LibraryTabType.genres.name,
+  for (final (name, viewport, tv) in [
+    ('a PC', const Size(1280, 720), false),
+    ('a phone', _phoneViewport, false),
+    ('a TV', const Size(960, 540), true),
+  ]) {
+    testWidgets('films and series are one page without a row of tabs on $name', (tester) async {
+      TvDetectionService.debugSetAppleTVOverride(tv);
+      final harness = await _Harness.create(
+        // Saved by a version that still had the other tabs.
+        _GatedPreferences({
+          'selected_library_key': _libraryA.globalKey,
+          'library_tab_${_libraryA.globalKey}': LibraryTabType.browse.name,
+        }),
+        clients: [_HubClient()],
+        libraryOrder: const [_libraryA, _libraryB, _mixedLibrary],
+      );
+      addTearDown(harness.dispose);
+      await harness.pump(tester, viewport: viewport, settle: false);
+      await pumpRequestFrames(tester);
+
+      for (final library in [_libraryA, _libraryB, _mixedLibrary]) {
+        (tester.state(find.byType(LibrariesScreen)) as LibraryLoadable).loadLibraryByKey(library.globalKey);
+        await pumpRequestFrames(tester);
+        expect(find.byType(FocusableTabChip), findsNothing);
+        expect(find.byType(LibraryRecommendedTab), findsOneWidget);
+        expect(harness.controller(tester).length, 1);
+      }
+      expect(tester.takeException(), isNull);
     });
-    final harness = await _Harness.create(preferences, clients: [client], libraryOrder: const [_jellyfinMovies]);
+  }
+
+  testWidgets('without a row of tabs the keys go from the first row to the actions and back', (tester) async {
+    final harness = await _Harness.create(
+      _GatedPreferences({'selected_library_key': _libraryA.globalKey}),
+      clients: [_HubClient()],
+      libraryOrder: const [_libraryA],
+    );
     addTearDown(harness.dispose);
-    final storage = await StorageService.getInstance();
-    await storage.saveLibraryFilters([
-      LibraryFilter(field: MediaFilterField.year, values: ['1999']),
-    ], sectionId: _jellyfinMovies.globalKey);
+    await harness.pump(tester);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pumpAndSettle();
+    _rowState(tester, 'A').requestFocusAt(0);
+    await tester.pumpAndSettle();
 
-    await harness.pump(tester, settle: false);
-    await pumpRequestFrames(tester);
-    expect(client.queries, isEmpty, reason: 'Browse has not been built yet');
-
-    await tester.tap(find.text('Comedy'));
-    await pumpRequestFrames(tester);
-    await pumpRequestFrames(tester);
-
-    expect(harness.controller(tester).index, LibraryTabType.browse.index);
-    expect(client.queries.last.filters, [
-      LibraryFilter(field: MediaFilterField.genre, values: ['Comedy']),
-    ]);
-    expect(storage.getLibraryTab(_jellyfinMovies.globalKey), LibraryTabType.browse.name);
-
-    // Browse is now built and showing Comedy: the next genre must replace it.
-    harness.controller(tester).index = LibraryTabType.genres.index;
-    await pumpRequestFrames(tester);
-    await tester.tap(find.text('Action'));
-    await pumpRequestFrames(tester);
-    await pumpRequestFrames(tester);
-
-    expect(harness.controller(tester).index, LibraryTabType.browse.index);
-    expect(client.queries.last.filters, [
-      LibraryFilter(field: MediaFilterField.genre, values: ['Action']),
-    ]);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    await tester.pumpAndSettle();
+    expect(_focusedLabel(), 'libraries_manage');
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pumpAndSettle();
+    expect(_focusedHub(), 'A');
   });
+
   testWidgets('switching through the TV Recommended backdrop keeps sibling tabs mounted', (tester) async {
     TvDetectionService.debugSetAppleTVOverride(true);
     final client = _HubClient();
     final harness = await _Harness.create(
-      _GatedPreferences({'selected_library_key': _libraryA.globalKey}),
+      _GatedPreferences({
+        'selected_library_key': _videosA.globalKey,
+        'library_grouping_${_videosA.globalKey}': browseGroupingAll,
+      }),
       clients: [client],
-      libraryOrder: const [_libraryA],
+      libraryOrder: const [_videosA],
     );
     addTearDown(harness.dispose);
     await harness.pump(tester, settle: false);
@@ -647,11 +684,12 @@ void main() {
     final client = _PagedClient('server-c');
     final harness = await _Harness.create(
       _GatedPreferences({
-        'selected_library_key': _jellyfinMovies.globalKey,
-        'library_tab_${_jellyfinMovies.globalKey}': LibraryTabType.browse.name,
+        'selected_library_key': _jellyfinVideos.globalKey,
+        'library_tab_${_jellyfinVideos.globalKey}': LibraryTabType.browse.name,
+        'library_grouping_${_jellyfinVideos.globalKey}': browseGroupingAll,
       }),
       clients: [client],
-      libraryOrder: const [_jellyfinMovies],
+      libraryOrder: const [_jellyfinVideos],
     );
     addTearDown(harness.dispose);
     // Paged browse content never quiesces enough for pumpAndSettle.
@@ -1005,31 +1043,6 @@ class _PagedClient implements MediaServerClient {
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
-
-/// Movie-library client whose Genres tab lists two genres, recording the
-/// queries Browse runs.
-class _GenresClient extends _PagedClient {
-  _GenresClient() : super('server-c');
-
-  final queries = <LibraryQuery>[];
-
-  @override
-  Future<List<LibraryGenre>> fetchLibraryGenres(String libraryId, {required MediaKind libraryKind}) async => const [
-    LibraryGenre(title: 'Action', filterValue: 'Action'),
-    LibraryGenre(title: 'Comedy', filterValue: 'Comedy'),
-  ];
-
-  @override
-  Future<LibraryPage<MediaItem>> fetchLibraryPagedContent(
-    String libraryId, {
-    required LibraryQuery query,
-    MediaKind? libraryKind,
-    AbortController? abort,
-  }) {
-    queries.add(query);
-    return super.fetchLibraryPagedContent(libraryId, query: query, libraryKind: libraryKind, abort: abort);
-  }
 }
 
 HubSectionState _rowState(WidgetTester tester, String id) =>
