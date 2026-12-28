@@ -69,6 +69,9 @@ String? watchNoticeText(WatchNotice notice, {owp.Media? media, owp.Participant? 
     NotSharedNotice() => notices.downloadNotShared,
     OpenFailedNotice() => notices.openFailed,
     ChoiceFailedNotice() => t.watchTogether.choiceFailed,
+    VoteOpenedNotice() => host == null ? t.watchTogether.vote.opened : t.watchTogether.vote.openedBy(name: host.name),
+    VoteDecidedNotice(:final title) => t.watchTogether.vote.won(title: title),
+    VoteFailedNotice(:final forbidden) => forbidden ? t.watchTogether.vote.forbidden : t.watchTogether.vote.failed,
   };
 }
 

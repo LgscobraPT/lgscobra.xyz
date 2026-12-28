@@ -2095,7 +2095,34 @@
       "unsupported": "El servidor de retransmisión no admite esta función.",
       "generic": "Algo salió mal. Inténtalo de nuevo."
     },
-    "untitledEpisode": "Episodio ${number}"
+    "untitledEpisode": "Episodio ${number}",
+    "vote": {
+      "start": "",
+      "again": "",
+      "label": "",
+      "title": "",
+      "emptyHint": "",
+      "progress": "",
+      "suggest": "",
+      "decide": "",
+      "cancel": "",
+      "winner": "",
+      "drawn": "",
+      "waitingForHost": "",
+      "suggestedBy": "",
+      "withdraw": "",
+      "votes(plural, param=count)": {
+        "one": "",
+        "other": ""
+      },
+      "notVisible": "",
+      "noSuggestionsLeft": "",
+      "opened": "",
+      "openedBy": "",
+      "won": "",
+      "failed": "",
+      "forbidden": ""
+    }
   },
   "downloads": {
     "title": "Descargas",

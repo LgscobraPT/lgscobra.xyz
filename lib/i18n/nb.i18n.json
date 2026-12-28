@@ -2095,7 +2095,34 @@
       "unsupported": "Reléserveren støtter ikke dette.",
       "generic": "Noe gikk galt. Prøv igjen."
     },
-    "untitledEpisode": "Episode ${number}"
+    "untitledEpisode": "Episode ${number}",
+    "vote": {
+      "start": "",
+      "again": "",
+      "label": "",
+      "title": "",
+      "emptyHint": "",
+      "progress": "",
+      "suggest": "",
+      "decide": "",
+      "cancel": "",
+      "winner": "",
+      "drawn": "",
+      "waitingForHost": "",
+      "suggestedBy": "",
+      "withdraw": "",
+      "votes(plural, param=count)": {
+        "one": "",
+        "other": ""
+      },
+      "notVisible": "",
+      "noSuggestionsLeft": "",
+      "opened": "",
+      "openedBy": "",
+      "won": "",
+      "failed": "",
+      "forbidden": ""
+    }
   },
   "downloads": {
     "title": "Nedlastinger",

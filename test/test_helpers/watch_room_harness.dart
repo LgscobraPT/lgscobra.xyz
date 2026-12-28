@@ -20,6 +20,7 @@ import 'package:plezy/watch_together/models/watch_copy.dart';
 import 'package:plezy/watch_together/models/watch_notice.dart';
 import 'package:plezy/watch_together/providers/watch_together_provider.dart';
 import 'package:plezy/watch_together/services/library_resolver.dart';
+import 'package:plezy/watch_together/services/movie_night.dart';
 import 'package:plezy/watch_together/services/player_adapter.dart';
 import 'package:plezy/watch_together/widgets/watch_together_overlay.dart';
 import 'package:plezy/widgets/overlay_sheet.dart';
@@ -144,6 +145,7 @@ final class WatchRoomHarness {
     String? relayBaseUrl,
     ServerClientLookup? clientFor,
     TitleCopyFinder? findCopies,
+    VoteServer? voteServer,
   }) {
     final provider = WatchTogetherProvider(
       partyFactory: relay.party,
@@ -153,18 +155,20 @@ final class WatchRoomHarness {
       customRelayBaseUrl: () => relayBaseUrl,
       clientFor: clientFor,
       findCopies: findCopies,
+      voteServer: () => voteServer,
     );
     _providers.add(provider);
     return provider;
   }
 
   /// A participant who shares files of [watchHostServerId].
-  WatchTogetherProvider host({String name = 'Anna', String? profileId, String? relayBaseUrl}) {
+  WatchTogetherProvider host({String name = 'Anna', String? profileId, String? relayBaseUrl, VoteServer? voteServer}) {
     final server = _HostServer();
     return member(
       name,
       profileId: profileId,
       relayBaseUrl: relayBaseUrl,
+      voteServer: voteServer,
       clientFor: (serverId) => serverId == watchHostServerId ? server : null,
     );
   }

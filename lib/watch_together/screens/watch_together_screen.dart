@@ -30,12 +30,15 @@ import '../../widgets/loading_indicator_box.dart';
 import '../../widgets/overlay_sheet.dart';
 import '../../widgets/poster_wall.dart';
 import '../providers/watch_together_provider.dart';
+import '../services/movie_night.dart';
 import '../services/recent_rooms_service.dart';
 import '../services/tonight_titles.dart';
+import '../services/vote_slip.dart';
 import '../widgets/cinema_screen.dart';
 import '../widgets/cinema_seats.dart';
 import '../widgets/room_code_field.dart';
 import '../widgets/room_remote.dart';
+import '../widgets/vote_ballot.dart';
 import '../widgets/watch_labels.dart';
 import '../widgets/watch_panel.dart';
 import '../widgets/watch_room_sections.dart';
@@ -799,7 +802,15 @@ class _RoomView extends StatelessWidget {
           main: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (provider.hasMedia) const _PlayingScreen() else const _WaitingScreen(),
+              if (provider.hasMedia)
+                const _PlayingScreen()
+              else if (provider.movieNight.isOpen || provider.movieNight.isDecided) ...[
+                const _VoteScreen(),
+                const SizedBox(height: 20),
+                const VoteBallot(),
+                const SizedBox(height: 14),
+              ] else
+                const _WaitingScreen(),
               const CinemaSeats(),
               if (showsMatch) ...[const SizedBox(height: 22), const WatchPanel(child: WatchMatchSection())],
             ],
@@ -835,7 +846,7 @@ class _WaitingScreen extends StatelessWidget {
         posters: posters,
         title: t.watchTogether.tonight,
         details: Text(t.watchTogether.nothingPlayingHost, style: muted),
-        actions: _choosingActions(context, main: true),
+        actions: [..._choosingActions(context, main: true), ..._voteAction(provider)],
       );
     }
     return CinemaScreen(
@@ -843,16 +854,132 @@ class _WaitingScreen extends StatelessWidget {
       label: t.watchTogether.upNext,
       title: _titleOf(planned),
       details: _factsOf(context, planned),
+      actions: [_StartButton(planned), ..._choosingActions(context), ..._voteAction(provider)],
+    );
+  }
+}
+
+/// Lets the room decide instead, where a vote can run.
+List<Widget> _voteAction(WatchTogetherProvider provider, {bool again = false}) {
+  final vote = provider.movieNight;
+  return [
+    if (vote.canStart || vote.isStarting)
+      _PageButton(
+        label: again ? t.watchTogether.vote.again : t.watchTogether.vote.start,
+        icon: Symbols.how_to_vote_rounded,
+        busy: vote.isStarting,
+        onPressed: vote.isStarting ? null : () => unawaited(vote.start()),
+      ),
+  ];
+}
+
+/// Starts [item] for the room.
+class _StartButton extends StatelessWidget {
+  const _StartButton(this.item);
+
+  final MediaItem item;
+
+  @override
+  Widget build(BuildContext context) => _PageButton(
+    // A series opens its page, where the episode is chosen.
+    label: item.isShow ? t.watchTogether.chooseEpisode : t.watchTogether.startForEveryone,
+    icon: item.isShow ? Symbols.playlist_play_rounded : Symbols.play_arrow_rounded,
+    main: true,
+    autofocus: true,
+    onPressed: () => unawaited(navigateToMediaItem(context, item, playDirectly: !item.isShow)),
+  );
+}
+
+/// The vote on what to watch, and then what won it.
+class _VoteScreen extends StatelessWidget {
+  const _VoteScreen();
+
+  Future<void> _suggest(BuildContext context, MovieNight vote) async {
+    final chosen = await Navigator.of(
+      context,
+    ).push<MediaItem>(MaterialPageRoute<MediaItem>(builder: (_) => const TitlePickerScreen()));
+    if (chosen != null) vote.suggest(chosen);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final provider = context.watch<WatchTogetherProvider>();
+    final vote = provider.movieNight;
+    final ballot = vote.ballot;
+    final leaders = MovieNight.leadersOf(ballot);
+    final muted = TextStyle(fontSize: 15, height: 1.4, color: tokens(context).textMuted);
+    const icon = AppIcon(Symbols.how_to_vote_rounded, fill: 1, size: 16);
+
+    if (vote.isDecided) {
+      final item = vote.winner?.item;
+      final host = provider.host?.name;
+      return CinemaScreen(
+        item: item,
+        label: t.watchTogether.vote.winner,
+        labelIcon: icon,
+        title: item == null ? t.watchTogether.vote.notVisible : _titleOf(item),
+        details: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (item != null) _factsOf(context, item),
+            if (leaders.length > 1) ...[const SizedBox(height: 6), Text(t.watchTogether.vote.drawn, style: muted)],
+            if (!provider.isHost && host != null) ...[
+              const SizedBox(height: 6),
+              Text(t.watchTogether.vote.waitingForHost(name: host), style: muted),
+            ],
+          ],
+        ),
+        actions: [
+          if (provider.isHost) ...[
+            if (item != null) _StartButton(item),
+            ..._voteAction(provider, again: true),
+            _PageButton(label: t.common.close, icon: Symbols.close_rounded, onPressed: vote.cancel),
+          ],
+        ],
+      );
+    }
+
+    final voted = vote.voted;
+    // Someone whose app closed stays in the room for a while.
+    final expected = provider.participants.where((person) => person.connected || voted.contains(person.peerId)).length;
+    final left = vote.suggestionsLeft;
+    final shelves = tonightShelves(context.watch<DiscoverProvider?>());
+    return CinemaScreen(
+      low: ballot.isNotEmpty,
+      posters: ballot.isNotEmpty
+          ? [for (final title in ballot) ?title.item]
+          : shelves.isEmpty
+          ? const []
+          : shelves.first.items,
+      label: t.watchTogether.vote.label,
+      labelIcon: icon,
+      title: t.watchTogether.vote.title,
+      details: Text(
+        ballot.isEmpty
+            ? t.watchTogether.vote.emptyHint(count: VoteSlip.maxSuggestions)
+            : [
+                t.watchTogether.vote.progress(count: voted.length, total: expected),
+                if (left <= 0) t.watchTogether.vote.noSuggestionsLeft,
+              ].join('\n'),
+        style: muted,
+      ),
       actions: [
         _PageButton(
-          // A series opens its page, where the episode is chosen.
-          label: planned.isShow ? t.watchTogether.chooseEpisode : t.watchTogether.startForEveryone,
-          icon: planned.isShow ? Symbols.playlist_play_rounded : Symbols.play_arrow_rounded,
-          main: true,
+          label: t.watchTogether.vote.suggest,
+          icon: Symbols.add_rounded,
+          main: leaders.isEmpty || !provider.isHost,
           autofocus: true,
-          onPressed: () => unawaited(navigateToMediaItem(context, planned, playDirectly: !planned.isShow)),
+          onPressed: left <= 0 ? null : () => unawaited(_suggest(context, vote)),
         ),
-        ..._choosingActions(context),
+        if (provider.isHost) ...[
+          _PageButton(
+            label: t.watchTogether.vote.decide,
+            icon: Symbols.trophy_rounded,
+            main: leaders.isNotEmpty,
+            onPressed: leaders.isEmpty ? null : provider.decideVote,
+          ),
+          _PageButton(label: t.watchTogether.vote.cancel, icon: Symbols.close_rounded, onPressed: vote.cancel),
+        ],
       ],
     );
   }

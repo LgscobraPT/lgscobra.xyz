@@ -2095,7 +2095,34 @@
       "unsupported": "릴레이에서 지원하지 않는 기능입니다.",
       "generic": "문제가 발생했습니다. 다시 시도하세요."
     },
-    "untitledEpisode": "${number}화"
+    "untitledEpisode": "${number}화",
+    "vote": {
+      "start": "",
+      "again": "",
+      "label": "",
+      "title": "",
+      "emptyHint": "",
+      "progress": "",
+      "suggest": "",
+      "decide": "",
+      "cancel": "",
+      "winner": "",
+      "drawn": "",
+      "waitingForHost": "",
+      "suggestedBy": "",
+      "withdraw": "",
+      "votes(plural, param=count)": {
+        "one": "",
+        "other": ""
+      },
+      "notVisible": "",
+      "noSuggestionsLeft": "",
+      "opened": "",
+      "openedBy": "",
+      "won": "",
+      "failed": "",
+      "forbidden": ""
+    }
   },
   "downloads": {
     "title": "다운로드",
