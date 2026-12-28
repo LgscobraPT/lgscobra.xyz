@@ -790,7 +790,7 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
       return _DownloadButtonSpec(
         icon: const AppIcon(Symbols.pause_circle_outline_rounded, fill: 1),
         tooltip: t.downloads.resumeDownload,
-        foregroundColor: Colors.amber,
+        foregroundColor: activeBlue,
       );
     }
 

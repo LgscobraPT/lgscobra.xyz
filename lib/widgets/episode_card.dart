@@ -26,6 +26,7 @@ import '../widgets/media_context_menu.dart';
 import '../widgets/placeholder_container.dart';
 import '../theme/mono_tokens.dart';
 import '../media/media_server_client.dart';
+import '../theme/aurora.dart';
 
 /// Episode card widget with D-pad long-press support
 class EpisodeCard extends StatefulWidget {
@@ -92,7 +93,7 @@ class _EpisodeCardState extends State<EpisodeCard> with ContextMenuTapMixin<Epis
           children: [
             const Padding(
               padding: .only(top: 2),
-              child: AppIcon(Symbols.star_rounded, size: 12, fill: 1, color: Colors.amber),
+              child: AppIcon(Symbols.star_rounded, size: 12, fill: 1, color: activeBlue),
             ),
             const SizedBox(width: 2),
             Text(

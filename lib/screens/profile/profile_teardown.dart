@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../connection/connection.dart';
 import '../../connection/connection_registry.dart';
 import '../../database/app_database.dart';
 import '../../database/download_collection_operations.dart';
@@ -15,6 +16,8 @@ import '../../profiles/profile.dart';
 import '../../profiles/profile_connection_cleanup.dart';
 import '../../profiles/profile_connection_registry.dart';
 import '../../profiles/profile_registry.dart';
+import '../../profiles/viewer_history.dart';
+import '../../profiles/viewer_profiles.dart';
 import '../../providers/account_preferences_controller.dart';
 import '../../providers/companion_remote_provider.dart';
 import '../../providers/download_provider.dart';
@@ -31,6 +34,7 @@ import '../../utils/dialogs.dart';
 import '../../utils/global_key_utils.dart';
 import '../../utils/snackbar_helper.dart';
 import '../auth_screen.dart';
+import 'viewer_accounts.dart';
 
 /// The collaborators every teardown flow needs, snapshotted from [context]
 /// BEFORE the first await so no flow touches `context.read` mid-teardown.
@@ -198,6 +202,7 @@ Future<bool> confirmAndDeleteProfile(
 Future<void> deleteProfile(BuildContext context, Profile profile) async {
   final scope = SessionTeardownScope.of(context);
   final endedOwner = scope.active.activeId == profile.id ? profile.id : null;
+  final account = ViewerHistory.isViewer(profile.id) ? accountOf(scope.active, profile) : null;
   await withEndedProfileSession(scope, endedOwner, () async {
     await scope.downloads.deleteDownloadsForProfile(profile.id);
     await scope.database.deleteSyncRulesForProfile(profile.id);
@@ -208,9 +213,29 @@ Future<void> deleteProfile(BuildContext context, Profile profile) async {
     await scope.profileRegistry.remove(profile.id);
     await scope.storage.clearProfileLastUsed(profile.id);
     await scope.storage.clearUserScopedPreferencesForProfile(profile.id);
+    await ViewerHistory.forget(profile.id);
+    if (account != null) await _forgetViewerOnServer(scope, profile, account);
 
     await settleSessionAfterRemoval(scope, endedShelfOwner: endedOwner);
   });
+}
+
+/// The account's other devices drop the profile once they read the roster.
+Future<void> _forgetViewerOnServer(SessionTeardownScope scope, Profile profile, JellyfinConnection account) async {
+  final viewers = ViewerProfiles(
+    registry: scope.profileRegistry,
+    links: scope.profileConnections,
+    prefs: scope.storage.prefs,
+  );
+  await viewers.recordRemoval(profile, connection: account);
+  final client = scope.serverManager.getJellyfinClientByCompoundId(account.id);
+  if (client == null) return;
+  try {
+    await viewers.sync(client, account);
+    await client.writeViewerRow(ViewerHistory.rowIdFor(profile.id), const {});
+  } catch (error, stackTrace) {
+    appLogger.w('Removed profile not reported to the server yet', error: error, stackTrace: stackTrace);
+  }
 }
 
 /// Ends [endedOwner]'s system-shelf session (when non-null), runs [body], and
@@ -365,6 +390,7 @@ Future<void> logoutAllProfiles(BuildContext context) async {
     await scope.shelf.endProfileSession(activeOwner);
   }
 
+  await ViewerHistory.active?.flush();
   await companionRemote.resetForLogout();
   // Credentials and the signed-out users' server-side preferences go first so
   // nothing below can read them back as the next sign-in's defaults.
@@ -384,6 +410,8 @@ Future<void> logoutAllProfiles(BuildContext context) async {
   await scope.storage.clearActiveProfileId();
   await scope.storage.clearAllProfileLastUsed();
   await scope.storage.clearAllUserScopedPreferences();
+  await ViewerHistory.forgetAll();
+  await ViewerProfiles.forgetAll(scope.storage.prefs);
   // Queued watch actions, sync rules and downloads' collection membership are
   // keyed by the profiles that just ceased to exist; left behind they'd
   // strand forever (or worse, replay through the next sign-in's clients).

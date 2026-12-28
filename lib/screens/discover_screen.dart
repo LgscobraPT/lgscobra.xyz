@@ -985,7 +985,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                                 width: 8,
                                 height: 8,
                                 decoration: BoxDecoration(
-                                  color: Colors.green,
+                                  color: activeBlue,
                                   shape: BoxShape.circle,
                                   border: Border.fromBorderSide(BorderSide(color: foregroundColor, width: 1)),
                                 ),
@@ -1476,7 +1476,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                                                 width: fillWidth,
                                                 height: dotSize,
                                                 decoration: BoxDecoration(
-                                                  gradient: tokens(context).aurora,
+                                                  gradient: tokens(context).auroraLine,
                                                   borderRadius: BorderRadius.circular(dotSize / 2),
                                                 ),
                                               ),

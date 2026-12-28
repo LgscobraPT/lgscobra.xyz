@@ -23,6 +23,7 @@ import 'download_version_utils.dart';
 import 'platform_detector.dart';
 import 'snackbar_helper.dart';
 import '../utils/error_message_utils.dart';
+import '../theme/aurora.dart';
 
 @visibleForTesting
 String? validateEpisodeCountInput(String text, {required bool allowZero}) {
@@ -610,7 +611,7 @@ List<FocusableAction> buildSyncRuleActions(
         onPressed: hasRule
             ? () => manageSyncRule(context, downloadProvider: context.read<DownloadProvider>(), globalKey: ruleKey)
             : onDownload,
-        iconColor: hasRule ? Colors.teal : null,
+        iconColor: hasRule ? activeBlue : null,
       ),
     if (hasRule)
       FocusableAction(

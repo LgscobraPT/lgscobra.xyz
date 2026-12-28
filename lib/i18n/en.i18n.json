@@ -2,7 +2,13 @@
   "cinema": {
     "moreInfo": "More info",
     "welcomeTitle": "What are we watching tonight?",
-    "welcomeSubtitle": "Sign in and pick up right where you left off."
+    "welcomeSubtitle": "Sign in and pick up right where you left off.",
+    "postersTitle": "Your films on the sign-in page",
+    "postersOffer": "Show the posters of your films and series behind the sign-in form, also on devices where nobody has signed in yet? Anyone who opens that page can see those posters, and nothing else.",
+    "postersShow": "Show posters",
+    "postersHint": "Shown to everyone who opens the app, before signing in",
+    "postersFailed": "The server did not accept the change.",
+    "signInPage": "Sign-in page"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -139,7 +145,8 @@
       "clip": "Clip",
       "photo": "Photo",
       "folder": "Folder"
-    }
+    },
+    "notNow": "Not now"
   },
   "screens": {
     "licenses": "Licenses",
@@ -1102,10 +1109,35 @@
     "newProfile": "New profile",
     "profileNameHint": "e.g. Guests, Kids, Family Room",
     "pinProtectionOptional": "PIN protection (optional)",
-    "pinExplain": "4-digit PIN required to switch profiles.",
+    "pinExplain": "4 digits, asked for every time this profile is opened.",
     "continueButton": "Continue",
     "pinsDontMatch": "PINs don't match",
-    "tokenIdentityMismatch": "The Plex profile token resolved to an unexpected server"
+    "tokenIdentityMismatch": "The Plex profile token resolved to an unexpected server",
+    "whoIsWatching": "Who's watching?",
+    "addProfile": "Add profile",
+    "manageProfiles": "Manage profiles",
+    "done": "Done",
+    "createProfile": "Create profile",
+    "editProfile": "Edit profile",
+    "createHint": "Each profile has its own “Continue watching”.",
+    "changePhoto": "Change photo",
+    "choosePhoto": "Choose a photo",
+    "pickOwnPhoto": "Use my own photo",
+    "photoCharacters": "Characters",
+    "photoTitles": "Films and series",
+    "photoSymbols": "Symbols",
+    "photosUnavailable": "The server's pictures could not be loaded.",
+    "photoUnreadable": "That file could not be read as a photo.",
+    "saveFailed": "The profile could not be saved.",
+    "deleteViewerMessage": "Delete ${displayName} and everything it has watched?",
+    "otherAccount": "Sign in with another account",
+    "forgotPin": "Forgot PIN?",
+    "forgotPinMessage": "Enter the password of the account “${user}” to remove the PIN.",
+    "accountPassword": "Account password",
+    "removePinAction": "Remove PIN",
+    "pinRemoved": "PIN removed.",
+    "wrongPassword": "That password is not right.",
+    "passwordCheckFailed": "The password could not be checked. Try again."
   },
   "connections": {
     "sectionTitle": "Connections",

@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:http/http.dart' as http;
+import 'package:uuid/uuid.dart';
 
 import '../connection/connection.dart';
 import '../exceptions/media_server_exceptions.dart';
@@ -10,6 +11,7 @@ import '../i18n/strings.g.dart';
 import '../media/media_browser_dialect.dart';
 import '../utils/media_server_http_client.dart';
 import '../utils/media_server_timeouts.dart';
+import '../utils/app_logger.dart';
 import '../utils/log_redaction_manager.dart';
 import '../utils/poll_with_backoff.dart';
 import 'jellyfin_auth_header.dart';
@@ -160,6 +162,44 @@ class JellyfinConnectionAuthService {
     } finally {
       client.close();
     }
+  }
+
+  /// Whether [password] is that of [connection]'s account.
+  ///
+  /// Signs in as a device of its own: signing in again as this one would end
+  /// the session in use.
+  Future<bool> verifyPassword(JellyfinConnection connection, String password) async {
+    final JellyfinConnection session;
+    try {
+      session = await authenticateByName(
+        baseUrl: connection.baseUrl,
+        username: connection.userName,
+        password: password,
+        deviceId: const Uuid().v4(),
+      );
+    } on MediaServerAuthException {
+      return false;
+    }
+    final client = _buildHttpClient(
+      baseUrl: session.baseUrl,
+      headers: {
+        'Authorization': buildJellyfinAuthHeader(
+          clientName: clientName,
+          clientVersion: clientVersion,
+          deviceName: deviceName,
+          deviceId: session.deviceId,
+          accessToken: session.accessToken,
+        ),
+      },
+    );
+    try {
+      await client.post('/Sessions/Logout');
+    } catch (error) {
+      appLogger.d('Password check left its session behind', error: error);
+    } finally {
+      client.close();
+    }
+    return session.userId == connection.userId;
   }
 
   /// Whether [baseUrl] has Quick Connect enabled. Returns `false` without a

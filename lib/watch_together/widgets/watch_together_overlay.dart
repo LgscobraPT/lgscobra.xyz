@@ -12,6 +12,7 @@ import '../../widgets/app_icon.dart';
 import '../../widgets/overlay_sheet.dart';
 import '../providers/watch_together_provider.dart';
 import 'watch_session_sheet.dart';
+import '../../theme/aurora.dart';
 
 /// The player header's room pill: participant count and connection; it opens
 /// the session sheet.
@@ -69,7 +70,7 @@ class WatchTogetherSessionIndicator extends StatelessWidget {
                         : const CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                   )
                 else
-                  AppIcon(Symbols.group_rounded, size: 18, fill: 1, color: isHost ? Colors.amber : Colors.white),
+                  AppIcon(Symbols.group_rounded, size: 18, fill: 1, color: isHost ? activeBlue : Colors.white),
                 const SizedBox(width: 6),
                 Text(
                   '$count',

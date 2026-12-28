@@ -2,7 +2,13 @@
   "cinema": {
     "moreInfo": "Mais informações",
     "welcomeTitle": "O que vamos ver hoje?",
-    "welcomeSubtitle": "Entre e continue de onde parou."
+    "welcomeSubtitle": "Entre e continue de onde parou.",
+    "postersTitle": "Seus filmes na página de login",
+    "postersOffer": "Mostrar as capas dos seus filmes e séries no fundo da página de login, também em dispositivos onde ninguém entrou ainda? Quem abrir essa página vê essas capas, e mais nada.",
+    "postersShow": "Mostrar capas",
+    "postersHint": "Visíveis para quem abre o app, antes de entrar",
+    "postersFailed": "O servidor não aceitou a alteração.",
+    "signInPage": "Página de login"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -139,7 +145,8 @@
       "clip": "Clipe",
       "photo": "Foto",
       "folder": "Pasta"
-    }
+    },
+    "notNow": "Agora não"
   },
   "screens": {
     "licenses": "Licenças",
@@ -1105,7 +1112,32 @@
     "pinExplain": "PIN de 4 dígitos necessário para trocar perfis.",
     "continueButton": "Continuar",
     "pinsDontMatch": "Os PINs não correspondem",
-    "tokenIdentityMismatch": "O token do perfil do Plex foi associado a um servidor inesperado"
+    "tokenIdentityMismatch": "O token do perfil do Plex foi associado a um servidor inesperado",
+    "whoIsWatching": "Quem está assistindo?",
+    "addProfile": "Adicionar perfil",
+    "manageProfiles": "Gerenciar perfis",
+    "done": "Concluído",
+    "createProfile": "Criar perfil",
+    "editProfile": "Editar perfil",
+    "createHint": "Cada perfil tem o seu próprio “Continuar assistindo”.",
+    "changePhoto": "Mudar a foto",
+    "choosePhoto": "Escolha uma foto",
+    "pickOwnPhoto": "Usar uma foto minha",
+    "photoCharacters": "Personagens",
+    "photoTitles": "Filmes e séries",
+    "photoSymbols": "Símbolos",
+    "photosUnavailable": "Não foi possível carregar as imagens do servidor.",
+    "photoUnreadable": "Não foi possível ler esse arquivo como foto.",
+    "saveFailed": "Não foi possível salvar o perfil.",
+    "deleteViewerMessage": "Excluir ${displayName} e tudo o que já assistiu?",
+    "otherAccount": "Entrar com outra conta",
+    "forgotPin": "Esqueceu o PIN?",
+    "forgotPinMessage": "Digite a senha da conta “${user}” para remover o PIN.",
+    "accountPassword": "Senha da conta",
+    "removePinAction": "Remover PIN",
+    "pinRemoved": "PIN removido.",
+    "wrongPassword": "Essa senha não está certa.",
+    "passwordCheckFailed": "Não foi possível confirmar a senha. Tente de novo."
   },
   "connections": {
     "sectionTitle": "Conexões",

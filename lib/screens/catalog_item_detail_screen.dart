@@ -60,6 +60,7 @@ import '../widgets/overlay_sheet.dart';
 import '../widgets/seerr_request_sheet.dart';
 import '../widgets/settings_section.dart';
 import '../widgets/stat_chip.dart';
+import '../theme/aurora.dart';
 
 /// Detail screen for a catalog item (Explore tab). Renders from provider
 /// data — no media server required — and resolves library availability in
@@ -836,7 +837,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
       if (item.votes case final votes?) {
         score = '$score (${t.explore.stats.votes(n: compact.format(votes))})';
       }
-      add(score, icon: Symbols.star_rounded, iconColor: Colors.amber);
+      add(score, icon: Symbols.star_rounded, iconColor: activeBlue);
     }
     if (item.airStatus case final status?) add(statusLabel(status));
     if (item.episodeCount case final count?) add(t.explore.episodeCount(n: count));
@@ -915,7 +916,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
       }
       chips.add(
         badge == null
-            ? StatChip(icon: Symbols.star_rounded, iconColor: Colors.amber, label: label)
+            ? StatChip(icon: Symbols.star_rounded, iconColor: activeBlue, label: label)
             : StatChip(
                 leading: SvgPicture.asset(
                   badge.assetPath,

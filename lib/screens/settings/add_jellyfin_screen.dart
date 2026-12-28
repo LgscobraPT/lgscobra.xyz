@@ -636,6 +636,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
         onFieldSubmitted: busy ? null : (_) => _passwordFocus.requestFocus(),
         decoration: InputDecoration(
           labelText: t.addServer.username,
+          hintText: t.addServer.username,
           floatingLabelBehavior: _credentialLabelBehavior,
           contentPadding: _credentialPadding,
           prefixIcon: const AppIcon(Symbols.person_rounded, fill: 1),
@@ -652,6 +653,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
         onFieldSubmitted: busy ? null : (_) => _signIn(),
         decoration: InputDecoration(
           labelText: t.addServer.password,
+          hintText: t.addServer.password,
           floatingLabelBehavior: _credentialLabelBehavior,
           contentPadding: _credentialPadding,
           prefixIcon: const AppIcon(Symbols.lock_rounded, fill: 1),

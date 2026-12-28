@@ -114,6 +114,24 @@ class Translations$cinema$en {
 
 	/// en: 'Sign in and pick up right where you left off.'
 	String get welcomeSubtitle => 'Sign in and pick up right where you left off.';
+
+	/// en: 'Your films on the sign-in page'
+	String get postersTitle => 'Your films on the sign-in page';
+
+	/// en: 'Show the posters of your films and series behind the sign-in form, also on devices where nobody has signed in yet? Anyone who opens that page can see those posters, and nothing else.'
+	String get postersOffer => 'Show the posters of your films and series behind the sign-in form, also on devices where nobody has signed in yet? Anyone who opens that page can see those posters, and nothing else.';
+
+	/// en: 'Show posters'
+	String get postersShow => 'Show posters';
+
+	/// en: 'Shown to everyone who opens the app, before signing in'
+	String get postersHint => 'Shown to everyone who opens the app, before signing in';
+
+	/// en: 'The server did not accept the change.'
+	String get postersFailed => 'The server did not accept the change.';
+
+	/// en: 'Sign-in page'
+	String get signInPage => 'Sign-in page';
 }
 
 // Path: app
@@ -381,6 +399,9 @@ class Translations$common$en {
 	String get letterKeys => 'ABC';
 
 	late final Translations$common$mediaKind$en mediaKind = Translations$common$mediaKind$en.internal(_root);
+
+	/// en: 'Not now'
+	String get notNow => 'Not now';
 }
 
 // Path: screens
@@ -3122,8 +3143,8 @@ class Translations$profiles$en {
 	/// en: 'PIN protection (optional)'
 	String get pinProtectionOptional => 'PIN protection (optional)';
 
-	/// en: '4-digit PIN required to switch profiles.'
-	String get pinExplain => '4-digit PIN required to switch profiles.';
+	/// en: '4 digits, asked for every time this profile is opened.'
+	String get pinExplain => '4 digits, asked for every time this profile is opened.';
 
 	/// en: 'Continue'
 	String get continueButton => 'Continue';
@@ -3133,6 +3154,81 @@ class Translations$profiles$en {
 
 	/// en: 'The Plex profile token resolved to an unexpected server'
 	String get tokenIdentityMismatch => 'The Plex profile token resolved to an unexpected server';
+
+	/// en: 'Who's watching?'
+	String get whoIsWatching => 'Who\'s watching?';
+
+	/// en: 'Add profile'
+	String get addProfile => 'Add profile';
+
+	/// en: 'Manage profiles'
+	String get manageProfiles => 'Manage profiles';
+
+	/// en: 'Done'
+	String get done => 'Done';
+
+	/// en: 'Create profile'
+	String get createProfile => 'Create profile';
+
+	/// en: 'Edit profile'
+	String get editProfile => 'Edit profile';
+
+	/// en: 'Each profile has its own “Continue watching”.'
+	String get createHint => 'Each profile has its own “Continue watching”.';
+
+	/// en: 'Change photo'
+	String get changePhoto => 'Change photo';
+
+	/// en: 'Choose a photo'
+	String get choosePhoto => 'Choose a photo';
+
+	/// en: 'Use my own photo'
+	String get pickOwnPhoto => 'Use my own photo';
+
+	/// en: 'Characters'
+	String get photoCharacters => 'Characters';
+
+	/// en: 'Films and series'
+	String get photoTitles => 'Films and series';
+
+	/// en: 'Symbols'
+	String get photoSymbols => 'Symbols';
+
+	/// en: 'The server's pictures could not be loaded.'
+	String get photosUnavailable => 'The server\'s pictures could not be loaded.';
+
+	/// en: 'That file could not be read as a photo.'
+	String get photoUnreadable => 'That file could not be read as a photo.';
+
+	/// en: 'The profile could not be saved.'
+	String get saveFailed => 'The profile could not be saved.';
+
+	/// en: 'Delete ${displayName} and everything it has watched?'
+	String deleteViewerMessage({required Object displayName}) => 'Delete ${displayName} and everything it has watched?';
+
+	/// en: 'Sign in with another account'
+	String get otherAccount => 'Sign in with another account';
+
+	/// en: 'Forgot PIN?'
+	String get forgotPin => 'Forgot PIN?';
+
+	/// en: 'Enter the password of the account “${user}” to remove the PIN.'
+	String forgotPinMessage({required Object user}) => 'Enter the password of the account “${user}” to remove the PIN.';
+
+	/// en: 'Account password'
+	String get accountPassword => 'Account password';
+
+	/// en: 'Remove PIN'
+	String get removePinAction => 'Remove PIN';
+
+	/// en: 'PIN removed.'
+	String get pinRemoved => 'PIN removed.';
+
+	/// en: 'That password is not right.'
+	String get wrongPassword => 'That password is not right.';
+
+	/// en: 'The password could not be checked. Try again.'
+	String get passwordCheckFailed => 'The password could not be checked. Try again.';
 }
 
 // Path: connections
@@ -8147,6 +8243,12 @@ extension on Translations {
 			'cinema.moreInfo' => 'More info',
 			'cinema.welcomeTitle' => 'What are we watching tonight?',
 			'cinema.welcomeSubtitle' => 'Sign in and pick up right where you left off.',
+			'cinema.postersTitle' => 'Your films on the sign-in page',
+			'cinema.postersOffer' => 'Show the posters of your films and series behind the sign-in form, also on devices where nobody has signed in yet? Anyone who opens that page can see those posters, and nothing else.',
+			'cinema.postersShow' => 'Show posters',
+			'cinema.postersHint' => 'Shown to everyone who opens the app, before signing in',
+			'cinema.postersFailed' => 'The server did not accept the change.',
+			'cinema.signInPage' => 'Sign-in page',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'App icon',
 			'appIcon.defaultIcon' => 'Default',
@@ -8270,6 +8372,7 @@ extension on Translations {
 			'common.mediaKind.clip' => 'Clip',
 			'common.mediaKind.photo' => 'Photo',
 			'common.mediaKind.folder' => 'Folder',
+			'common.notNow' => 'Not now',
 			'screens.licenses' => 'Licenses',
 			'screens.switchProfile' => 'Switch Profile',
 			'screens.subtitleStyling' => 'Subtitle Styling',
@@ -8649,6 +8752,8 @@ extension on Translations {
 			'themeEditor.editCustom' => 'Edit custom theme',
 			'themeEditor.editCustomDescription' => 'Choose every color yourself',
 			'themeEditor.locked' => 'Unlock with the Theme & Icon Pack',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.savedLocked' => 'Saved — unlocks with the Theme & Icon Pack',
 			'themeEditor.title' => 'Custom Theme',
 			'themeEditor.startFrom' => 'Start from',
@@ -8656,8 +8761,6 @@ extension on Translations {
 			'themeEditor.colors' => 'Colors',
 			'themeEditor.preview' => 'Preview',
 			'themeEditor.slots.bg' => 'Background',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.surface' => 'Surface',
 			'themeEditor.slots.outline' => 'Outline',
 			'themeEditor.slots.text' => 'Text',
@@ -9163,6 +9266,8 @@ extension on Translations {
 			'profiles.borrowEmptySubtitle' => 'Connect Plex, Jellyfin, or Emby to another profile first.',
 			'profiles.borrowLoadFailed' => 'Available connections could not be loaded. Try again.',
 			'profiles.borrowFromProfile' => ({required Object displayName}) => 'From ${displayName}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowConnectionBorrowed' => 'Connection borrowed.',
 			'profiles.borrowFailed' => 'Failed to borrow connection.',
 			'profiles.incorrectPin' => 'Incorrect PIN.',
@@ -9170,15 +9275,38 @@ extension on Translations {
 			'profiles.sourceProfileMissingParentAccount' => 'Source profile is missing its parent account.',
 			'profiles.failedToLoadHomeUsers' => 'Could not load your Plex Home users. Check your connection and try again.',
 			'profiles.failedToVerifyPin' => 'Failed to verify PIN.',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.newProfile' => 'New profile',
 			'profiles.profileNameHint' => 'e.g. Guests, Kids, Family Room',
 			'profiles.pinProtectionOptional' => 'PIN protection (optional)',
-			'profiles.pinExplain' => '4-digit PIN required to switch profiles.',
+			'profiles.pinExplain' => '4 digits, asked for every time this profile is opened.',
 			'profiles.continueButton' => 'Continue',
 			'profiles.pinsDontMatch' => 'PINs don\'t match',
 			'profiles.tokenIdentityMismatch' => 'The Plex profile token resolved to an unexpected server',
+			'profiles.whoIsWatching' => 'Who\'s watching?',
+			'profiles.addProfile' => 'Add profile',
+			'profiles.manageProfiles' => 'Manage profiles',
+			'profiles.done' => 'Done',
+			'profiles.createProfile' => 'Create profile',
+			'profiles.editProfile' => 'Edit profile',
+			'profiles.createHint' => 'Each profile has its own “Continue watching”.',
+			'profiles.changePhoto' => 'Change photo',
+			'profiles.choosePhoto' => 'Choose a photo',
+			'profiles.pickOwnPhoto' => 'Use my own photo',
+			'profiles.photoCharacters' => 'Characters',
+			'profiles.photoTitles' => 'Films and series',
+			'profiles.photoSymbols' => 'Symbols',
+			'profiles.photosUnavailable' => 'The server\'s pictures could not be loaded.',
+			'profiles.photoUnreadable' => 'That file could not be read as a photo.',
+			'profiles.saveFailed' => 'The profile could not be saved.',
+			'profiles.deleteViewerMessage' => ({required Object displayName}) => 'Delete ${displayName} and everything it has watched?',
+			'profiles.otherAccount' => 'Sign in with another account',
+			'profiles.forgotPin' => 'Forgot PIN?',
+			'profiles.forgotPinMessage' => ({required Object user}) => 'Enter the password of the account “${user}” to remove the PIN.',
+			'profiles.accountPassword' => 'Account password',
+			'profiles.removePinAction' => 'Remove PIN',
+			'profiles.pinRemoved' => 'PIN removed.',
+			'profiles.wrongPassword' => 'That password is not right.',
+			'profiles.passwordCheckFailed' => 'The password could not be checked. Try again.',
 			'connections.sectionTitle' => 'Connections',
 			'connections.addConnection' => 'Add connection',
 			'connections.addConnectionSubtitleNoProfile' => 'Sign in with Plex or connect a Jellyfin or Emby server',
@@ -9652,6 +9780,8 @@ extension on Translations {
 			'liveTv.favoritesLoadFailed' => 'Could not load favorites. Check your connection and try again.',
 			'liveTv.favoritesUpdateFailed' => 'Could not update favorites. Check your connection and try again.',
 			'liveTv.joinSession' => 'Join Session in Progress',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.watchFromStart' => ({required Object minutes}) => 'Watch from start (${minutes} min ago)',
 			'liveTv.watchLive' => 'Watch Live',
 			'liveTv.goToLive' => 'Go to Live',
@@ -9684,8 +9814,6 @@ extension on Translations {
 			'liveTv.recordingsCount' => ({required Object count}) => '${count} scheduled',
 			'liveTv.editRule' => 'Edit rule',
 			'liveTv.editRuleAction' => 'Edit',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingRuleUpdated' => 'Recording rule updated',
 			'liveTv.guideReloadRequested' => 'Guide refresh requested',
 			'liveTv.guideReloadFailed' => 'Couldn\'t refresh the guide',
@@ -10166,6 +10294,8 @@ extension on Translations {
 			'performanceOverlay.buffer' => 'Buffer',
 			'performanceOverlay.app' => 'App',
 			'performanceOverlay.decoder' => 'Decoder',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.rawDecoder' => 'Raw Decoder',
 			'performanceOverlay.tunneling' => 'Tunneling',
 			'performanceOverlay.passthrough' => 'Passthrough',
@@ -10198,8 +10328,6 @@ extension on Translations {
 			'performanceOverlay.minLuma' => 'Min Luma',
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheUsed' => 'Cache Used',
 			'performanceOverlay.cacheLimit' => 'Cache Limit',
 			'performanceOverlay.speed' => 'Speed',

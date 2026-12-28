@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
@@ -86,8 +87,11 @@ import 'subtitle_preference.dart';
 import 'track_selection_service.dart';
 import 'video_decode_capabilities.dart';
 import '../mpv/mpv.dart';
+import '../profiles/viewer_history.dart';
+import 'sign_in_posters.dart';
 import '../utils/codec_utils.dart';
 
+part 'jellyfin_client/parts/viewer_profiles.dart';
 part 'jellyfin_client/parts/account_preferences.dart';
 part 'jellyfin_client/parts/browse.dart';
 part 'jellyfin_client/parts/music.dart';
@@ -177,6 +181,10 @@ mixin _JellyfinClientInternals on MediaServerCacheMixin {
   /// implementation widens it with optional retry/abort/diagnostics knobs that
   /// only its own call sites pass.
   Future<List<Map<String, dynamic>>> _safeFetchItemsArray(String path, Map<String, dynamic> queryParameters);
+
+  Future<List<Map<String, dynamic>>?> _viewerRows(String path, Map<String, dynamic> query, {AbortController? abort});
+  Future<void> _markForViewer(ViewerHistory history, MediaItem item, {required bool played});
+  Future<void> _pingPlaySession(String? playSessionId);
 
   /// Row metadata Jellyfin volunteers on `/Items` list responses but Emby
   /// withholds unless it is named in `Fields`.
@@ -268,6 +276,7 @@ class JellyfinClient
     with
         MediaServerCacheMixin,
         _JellyfinClientInternals,
+        _JellyfinViewerMethods,
         _JellyfinAccountPreferencesMethods,
         _JellyfinBrowseMethods,
         _JellyfinMusicMethods,

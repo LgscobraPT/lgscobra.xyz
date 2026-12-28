@@ -2,38 +2,36 @@ import 'package:flutter/material.dart';
 
 import 'mono_tokens.dart';
 
-/// The app's signature gradient: the theme accent swept towards violet.
+/// Marks what is switched on, over video and other surfaces that stay dark
+/// whatever the theme.
+const Color activeBlue = Color(0xFF6AA2F5);
+
+/// The app's signature gradient: the theme accent from its darkest shade up.
 ///
-/// Derived from the accent so every theme keeps it, and flat for the
-/// monochrome themes, whose accent has no hue to sweep.
+/// One hue throughout, derived from the accent so every theme keeps it, and
+/// flat for the monochrome themes, whose accent has no hue to shade.
 extension Aurora on MonoTokens {
   bool get _isMonochrome => HSLColor.fromColor(accent).saturation < 0.12;
 
-  List<Color> get auroraColors {
-    if (_isMonochrome) return [accent, accent, accent];
+  Color _shade(double lightness) {
     final base = HSLColor.fromColor(accent);
-    Color stop(double turn, double lightness) => base
-        .withHue((base.hue + turn) % 360)
-        .withSaturation(base.saturation.clamp(0.6, 0.9))
-        .withLightness(lightness)
-        .toColor();
-    return [stop(4, 0.50), stop(32, 0.58), stop(66, 0.60)];
+    return base.withSaturation(base.saturation.clamp(0.55, 0.82)).withLightness(lightness).toColor();
   }
+
+  /// Fills that carry text: deep enough for white at every stop.
+  List<Color> get auroraColors => _isMonochrome ? [accent, accent, accent] : [_shade(0.22), _shade(0.32), _shade(0.44)];
 
   LinearGradient get aurora => LinearGradient(colors: auroraColors);
 
+  /// Thin lines and small marks on a dark page, where [aurora] would sink.
+  LinearGradient get auroraLine =>
+      LinearGradient(colors: _isMonochrome ? [accent, accent] : [_shade(0.44), _shade(0.62)]);
+
   /// Text and icons drawn on [aurora].
   Color get onAurora => _isMonochrome ? bg : Colors.white;
-
-  /// Raised translucent panel: brighter at the lit top-left edge.
-  LinearGradient get glass => LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [text.withValues(alpha: 0.13), text.withValues(alpha: 0.05)],
-  );
 }
 
-/// The theme colour lit from three corners, drawn over whatever is behind it.
+/// The theme colour falling from the top of the page into the background.
 class AuroraGlow extends StatelessWidget {
   const AuroraGlow({super.key, this.strength = 1});
 
@@ -41,29 +39,26 @@ class AuroraGlow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = tokens(context).auroraColors;
-    Widget glow(Alignment center, double radius, Color color, double alpha) => Positioned.fill(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: center,
-            radius: radius,
-            colors: [
-              color.withValues(alpha: alpha * strength),
-              color.withValues(alpha: 0),
-            ],
-          ),
-        ),
-      ),
-    );
+    final color = tokens(context).auroraColors[1];
+    // A single gradient over the part it reaches; nothing is painted below.
     return IgnorePointer(
-      child: RepaintBoundary(
-        child: Stack(
-          children: [
-            glow(const Alignment(-0.9, -1.1), 1.1, colors[0], 0.16),
-            glow(const Alignment(1.1, -0.2), 0.9, colors[2], 0.13),
-            glow(const Alignment(-0.3, 1.4), 1.0, colors[1], 0.14),
-          ],
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: FractionallySizedBox(
+          widthFactor: 1,
+          heightFactor: 0.62,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  color.withValues(alpha: 0.30 * strength),
+                  color.withValues(alpha: 0),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );

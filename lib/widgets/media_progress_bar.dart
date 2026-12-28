@@ -41,7 +41,7 @@ class MediaProgressBar extends StatelessWidget {
           child: FractionallySizedBox(
             alignment: AlignmentDirectional.centerStart,
             widthFactor: progress.clamp(0.0, 1.0),
-            child: DecoratedBox(decoration: BoxDecoration(gradient: tokens(context).aurora)),
+            child: DecoratedBox(decoration: BoxDecoration(gradient: tokens(context).auroraLine)),
           ),
         ),
       ],

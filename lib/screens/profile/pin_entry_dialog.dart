@@ -9,6 +9,7 @@ import '../../focus/focusable_button.dart';
 import '../../i18n/strings.g.dart';
 import '../../mixins/controller_disposer_mixin.dart';
 import '../../profiles/plex_home_switch.dart';
+import '../../theme/mono_tokens.dart';
 import '../../utils/platform_detector.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/clickable_cursor.dart';
@@ -18,7 +19,10 @@ class PinEntryDialog extends StatefulWidget {
   final String userName;
   final String? errorMessage;
 
-  const PinEntryDialog({super.key, required this.userName, this.errorMessage});
+  /// Offers a way out for a forgotten PIN. Called as the dialog closes.
+  final VoidCallback? onForgot;
+
+  const PinEntryDialog({super.key, required this.userName, this.errorMessage, this.onForgot});
 
   @override
   State<PinEntryDialog> createState() => _PinEntryDialogState();
@@ -72,6 +76,20 @@ class _PinEntryDialogState extends State<PinEntryDialog> with SingleTickerProvid
     Navigator.of(context).pop<String>();
   }
 
+  void _forgot() {
+    if (_completed || !_isCurrentRoute) return;
+    _cancel();
+    widget.onForgot?.call();
+  }
+
+  Widget _buildForgotButton() => FocusableButton(
+    useBackgroundFocus: true,
+    onPressed: _forgot,
+    onNavigateUp: _focusPinInput,
+    onBack: _cancel,
+    child: TextButton(onPressed: _forgot, child: Text(t.profiles.forgotPin)),
+  );
+
   void _focusPinInput() {
     _pinInputKey.currentState?._requestInputFocus();
   }
@@ -96,7 +114,6 @@ class _PinEntryDialogState extends State<PinEntryDialog> with SingleTickerProvid
       title: _buildTitle(theme),
       content: Column(
         mainAxisSize: .min,
-        crossAxisAlignment: .start,
         children: [
           _TvPinInput(
             key: _pinInputKey,
@@ -112,6 +129,7 @@ class _PinEntryDialogState extends State<PinEntryDialog> with SingleTickerProvid
         ],
       ),
       actions: [
+        if (widget.onForgot != null) _buildForgotButton(),
         FocusableButton(
           focusNode: _cancelFocusNode,
           useBackgroundFocus: true,
@@ -136,6 +154,7 @@ class _PinEntryDialogState extends State<PinEntryDialog> with SingleTickerProvid
         decoration: BoxDecoration(
           color: colorScheme.surface.withValues(alpha: 0.96),
           borderRadius: BorderRadius.circular(28),
+          border: Border.all(color: tokens(context).outline),
         ),
         child: Column(
           mainAxisSize: .min,
@@ -154,6 +173,7 @@ class _PinEntryDialogState extends State<PinEntryDialog> with SingleTickerProvid
               const SizedBox(height: 12),
               Text(widget.errorMessage!, style: TextStyle(color: colorScheme.error, fontSize: 12), maxLines: 2),
             ],
+            if (widget.onForgot != null) ...[const SizedBox(height: 4), _buildForgotButton()],
           ],
         ),
       ),
@@ -595,7 +615,12 @@ class _TvPinInputState extends State<_TvPinInput> with ControllerDisposerMixin {
                 showCursor: false,
                 cursorColor: Colors.transparent,
                 style: const TextStyle(color: Colors.transparent, fontSize: 1, height: 1),
-                decoration: const InputDecoration(counterText: '', border: InputBorder.none, contentPadding: .zero),
+                decoration: const InputDecoration(
+                  counterText: '',
+                  filled: false,
+                  border: InputBorder.none,
+                  contentPadding: .zero,
+                ),
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
                 onChanged: _onMobilePinChanged,
                 onSubmitted: (_) => _trySubmit(),
@@ -680,14 +705,19 @@ class _PinKey {
 }
 
 /// Shows the PIN entry dialog and returns the entered PIN, or null if cancelled
-Future<String?> showPinEntryDialog(BuildContext context, String userName, {String? errorMessage}) {
+Future<String?> showPinEntryDialog(
+  BuildContext context,
+  String userName, {
+  String? errorMessage,
+  VoidCallback? onForgot,
+}) {
   // PIN entry guards root-owned profile activation and must survive disposal of
   // the active profile session while the binder switches users.
   return showDialog<String>(
     context: context,
     useRootNavigator: true,
     barrierDismissible: false,
-    builder: (context) => PinEntryDialog(userName: userName, errorMessage: errorMessage),
+    builder: (context) => PinEntryDialog(userName: userName, errorMessage: errorMessage, onForgot: onForgot),
   );
 }
 

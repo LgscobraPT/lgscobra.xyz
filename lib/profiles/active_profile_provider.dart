@@ -10,6 +10,7 @@ import '../services/storage_service.dart';
 import '../utils/app_logger.dart';
 import 'plex_home_service.dart';
 import 'profile.dart';
+import 'viewer_history.dart';
 import 'profile_avatar_source.dart';
 import 'profile_connection.dart';
 import 'profile_connection_registry.dart';
@@ -41,7 +42,13 @@ class ActiveProfileProvider extends ChangeNotifier with DisposableChangeNotifier
   StorageService? _storage;
   final Future<void> Function(String profileId)? _activeProfileIdWriter;
 
-  Profile? _active;
+  Profile? _activeProfile;
+  Profile? get _active => _activeProfile;
+  set _active(Profile? value) {
+    _activeProfile = value;
+    ViewerHistory.select(value?.id);
+  }
+
   List<Profile> _profiles = const [];
   List<Profile> _localProfiles = const [];
   Map<String, List<PlexHomeUser>> _plexHomeUsers = const {};
@@ -229,7 +236,8 @@ class ActiveProfileProvider extends ChangeNotifier with DisposableChangeNotifier
   }
 
   Future<void> _reloadSnapshot() async {
-    _storage ??= await StorageService.getInstance();
+    final storage = _storage ??= await StorageService.getInstance();
+    ViewerHistory.attach(storage.prefs);
     // Hydrate the Plex Home cache before we read it — `_plexHome.current`
     // is only populated after the disk-cache load finishes.
     await _plexHome.hydrate();

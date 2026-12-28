@@ -165,7 +165,7 @@ class MediaFacts extends StatelessWidget {
             children: [
               ShaderMask(
                 blendMode: BlendMode.srcIn,
-                shaderCallback: (bounds) => tk.aurora.createShader(bounds),
+                shaderCallback: (bounds) => tk.auroraLine.createShader(bounds),
                 child: AppIcon(Symbols.star_rounded, fill: 1, size: fontSize + 5),
               ),
               const SizedBox(width: 4),
@@ -273,7 +273,7 @@ class _DeckCardState extends State<_DeckCard> {
             height: width * 9 / 16,
             padding: const EdgeInsets.all(2),
             decoration: BoxDecoration(
-              gradient: widget.selected ? tk.aurora : null,
+              gradient: widget.selected ? tk.auroraLine : null,
               color: widget.selected ? null : tk.text.withValues(alpha: _hovered ? 0.6 : 0.16),
               borderRadius: BorderRadius.circular(12),
               boxShadow: widget.selected
@@ -306,7 +306,7 @@ class _DeckCardState extends State<_DeckCard> {
                           widthFactor: widget.progress.value.clamp(0.0, 1.0),
                           child: SizedBox(
                             height: 3,
-                            child: DecoratedBox(decoration: BoxDecoration(gradient: tk.aurora)),
+                            child: DecoratedBox(decoration: BoxDecoration(gradient: tk.auroraLine)),
                           ),
                         ),
                       ),

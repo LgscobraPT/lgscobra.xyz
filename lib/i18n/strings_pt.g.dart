@@ -106,6 +106,12 @@ class Translations$cinema$pt extends Translations$cinema$en {
 	@override String get moreInfo => 'Mais informações';
 	@override String get welcomeTitle => 'O que vamos ver hoje?';
 	@override String get welcomeSubtitle => 'Entre e continue de onde parou.';
+	@override String get postersTitle => 'Seus filmes na página de login';
+	@override String get postersOffer => 'Mostrar as capas dos seus filmes e séries no fundo da página de login, também em dispositivos onde ninguém entrou ainda? Quem abrir essa página vê essas capas, e mais nada.';
+	@override String get postersShow => 'Mostrar capas';
+	@override String get postersHint => 'Visíveis para quem abre o app, antes de entrar';
+	@override String get postersFailed => 'O servidor não aceitou a alteração.';
+	@override String get signInPage => 'Página de login';
 }
 
 // Path: app
@@ -220,6 +226,7 @@ class Translations$common$pt extends Translations$common$en {
 	@override String get url => 'URL';
 	@override String get letterKeys => 'ABC';
 	@override late final Translations$common$mediaKind$pt mediaKind = Translations$common$mediaKind$pt.internal(_root);
+	@override String get notNow => 'Agora não';
 }
 
 // Path: screens
@@ -1257,6 +1264,31 @@ class Translations$profiles$pt extends Translations$profiles$en {
 	@override String get continueButton => 'Continuar';
 	@override String get pinsDontMatch => 'Os PINs não correspondem';
 	@override String get tokenIdentityMismatch => 'O token do perfil do Plex foi associado a um servidor inesperado';
+	@override String get whoIsWatching => 'Quem está assistindo?';
+	@override String get addProfile => 'Adicionar perfil';
+	@override String get manageProfiles => 'Gerenciar perfis';
+	@override String get done => 'Concluído';
+	@override String get createProfile => 'Criar perfil';
+	@override String get editProfile => 'Editar perfil';
+	@override String get createHint => 'Cada perfil tem o seu próprio “Continuar assistindo”.';
+	@override String get changePhoto => 'Mudar a foto';
+	@override String get choosePhoto => 'Escolha uma foto';
+	@override String get pickOwnPhoto => 'Usar uma foto minha';
+	@override String get photoCharacters => 'Personagens';
+	@override String get photoTitles => 'Filmes e séries';
+	@override String get photoSymbols => 'Símbolos';
+	@override String get photosUnavailable => 'Não foi possível carregar as imagens do servidor.';
+	@override String get photoUnreadable => 'Não foi possível ler esse arquivo como foto.';
+	@override String get saveFailed => 'Não foi possível salvar o perfil.';
+	@override String deleteViewerMessage({required Object displayName}) => 'Excluir ${displayName} e tudo o que já assistiu?';
+	@override String get otherAccount => 'Entrar com outra conta';
+	@override String get forgotPin => 'Esqueceu o PIN?';
+	@override String forgotPinMessage({required Object user}) => 'Digite a senha da conta “${user}” para remover o PIN.';
+	@override String get accountPassword => 'Senha da conta';
+	@override String get removePinAction => 'Remover PIN';
+	@override String get pinRemoved => 'PIN removido.';
+	@override String get wrongPassword => 'Essa senha não está certa.';
+	@override String get passwordCheckFailed => 'Não foi possível confirmar a senha. Tente de novo.';
 }
 
 // Path: connections
@@ -3415,6 +3447,12 @@ extension on TranslationsPt {
 			'cinema.moreInfo' => 'Mais informações',
 			'cinema.welcomeTitle' => 'O que vamos ver hoje?',
 			'cinema.welcomeSubtitle' => 'Entre e continue de onde parou.',
+			'cinema.postersTitle' => 'Seus filmes na página de login',
+			'cinema.postersOffer' => 'Mostrar as capas dos seus filmes e séries no fundo da página de login, também em dispositivos onde ninguém entrou ainda? Quem abrir essa página vê essas capas, e mais nada.',
+			'cinema.postersShow' => 'Mostrar capas',
+			'cinema.postersHint' => 'Visíveis para quem abre o app, antes de entrar',
+			'cinema.postersFailed' => 'O servidor não aceitou a alteração.',
+			'cinema.signInPage' => 'Página de login',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ícone do app',
 			'appIcon.defaultIcon' => 'Padrão',
@@ -3538,6 +3576,7 @@ extension on TranslationsPt {
 			'common.mediaKind.clip' => 'Clipe',
 			'common.mediaKind.photo' => 'Foto',
 			'common.mediaKind.folder' => 'Pasta',
+			'common.notNow' => 'Agora não',
 			'screens.licenses' => 'Licenças',
 			'screens.switchProfile' => 'Trocar Perfil',
 			'screens.subtitleStyling' => 'Estilo de Legendas',
@@ -3917,6 +3956,8 @@ extension on TranslationsPt {
 			'themeEditor.editCustom' => 'Editar tema personalizado',
 			'themeEditor.editCustomDescription' => 'Escolha você mesmo cada cor',
 			'themeEditor.locked' => 'Desbloqueie com o Pacote de temas e ícones',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.savedLocked' => 'Salvo — desbloqueia com o Pacote de temas e ícones',
 			'themeEditor.title' => 'Tema personalizado',
 			'themeEditor.startFrom' => 'Começar a partir de',
@@ -3924,8 +3965,6 @@ extension on TranslationsPt {
 			'themeEditor.colors' => 'Cores',
 			'themeEditor.preview' => 'Pré-visualização',
 			'themeEditor.slots.bg' => 'Fundo',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.surface' => 'Superfície',
 			'themeEditor.slots.outline' => 'Contorno',
 			'themeEditor.slots.text' => 'Texto',
@@ -4431,6 +4470,8 @@ extension on TranslationsPt {
 			'profiles.borrowFailed' => 'Não foi possível adicionar a conexão.',
 			'profiles.incorrectPin' => 'PIN incorreto.',
 			'profiles.incorrectPinTryAgain' => 'PIN incorreto. Tente novamente.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.sourceProfileMissingParentAccount' => 'O perfil de origem não tem a conta principal.',
 			'profiles.failedToLoadHomeUsers' => 'Não foi possível carregar os usuários do Plex Home. Verifique sua conexão e tente novamente.',
 			'profiles.failedToVerifyPin' => 'Não foi possível verificar o PIN.',
@@ -4438,11 +4479,34 @@ extension on TranslationsPt {
 			'profiles.profileNameHint' => 'Ex.: Visitantes, Crianças, Sala de família',
 			'profiles.pinProtectionOptional' => 'Proteção por PIN (opcional)',
 			'profiles.pinExplain' => 'PIN de 4 dígitos necessário para trocar perfis.',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.continueButton' => 'Continuar',
 			'profiles.pinsDontMatch' => 'Os PINs não correspondem',
 			'profiles.tokenIdentityMismatch' => 'O token do perfil do Plex foi associado a um servidor inesperado',
+			'profiles.whoIsWatching' => 'Quem está assistindo?',
+			'profiles.addProfile' => 'Adicionar perfil',
+			'profiles.manageProfiles' => 'Gerenciar perfis',
+			'profiles.done' => 'Concluído',
+			'profiles.createProfile' => 'Criar perfil',
+			'profiles.editProfile' => 'Editar perfil',
+			'profiles.createHint' => 'Cada perfil tem o seu próprio “Continuar assistindo”.',
+			'profiles.changePhoto' => 'Mudar a foto',
+			'profiles.choosePhoto' => 'Escolha uma foto',
+			'profiles.pickOwnPhoto' => 'Usar uma foto minha',
+			'profiles.photoCharacters' => 'Personagens',
+			'profiles.photoTitles' => 'Filmes e séries',
+			'profiles.photoSymbols' => 'Símbolos',
+			'profiles.photosUnavailable' => 'Não foi possível carregar as imagens do servidor.',
+			'profiles.photoUnreadable' => 'Não foi possível ler esse arquivo como foto.',
+			'profiles.saveFailed' => 'Não foi possível salvar o perfil.',
+			'profiles.deleteViewerMessage' => ({required Object displayName}) => 'Excluir ${displayName} e tudo o que já assistiu?',
+			'profiles.otherAccount' => 'Entrar com outra conta',
+			'profiles.forgotPin' => 'Esqueceu o PIN?',
+			'profiles.forgotPinMessage' => ({required Object user}) => 'Digite a senha da conta “${user}” para remover o PIN.',
+			'profiles.accountPassword' => 'Senha da conta',
+			'profiles.removePinAction' => 'Remover PIN',
+			'profiles.pinRemoved' => 'PIN removido.',
+			'profiles.wrongPassword' => 'Essa senha não está certa.',
+			'profiles.passwordCheckFailed' => 'Não foi possível confirmar a senha. Tente de novo.',
 			'connections.sectionTitle' => 'Conexões',
 			'connections.addConnection' => 'Adicionar conexão',
 			'connections.addConnectionSubtitleNoProfile' => 'Entre com Plex ou conecte um servidor Jellyfin ou Emby',
@@ -4920,6 +4984,8 @@ extension on TranslationsPt {
 			'liveTv.recordOptions' => 'Opções de gravação',
 			'liveTv.saveTo' => 'Salvar em',
 			'liveTv.recordings' => 'Gravações',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Agendadas',
 			'liveTv.recordingRules' => 'Regras de gravação',
 			'liveTv.noScheduledRecordings' => 'Sem gravações agendadas',
@@ -4952,8 +5018,6 @@ extension on TranslationsPt {
 			'liveTv.recordSettings.startEarly' => 'Começar antes (segundos)',
 			'liveTv.recordSettings.endLate' => 'Terminar depois (segundos)',
 			'liveTv.recordSettings.newOnly' => 'Apenas episódios novos',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.anyChannel' => 'Gravar em qualquer canal',
 			'liveTv.recordSettings.anyTime' => 'Gravar a qualquer hora',
 			'liveTv.recordSettings.skipInLibrary' => 'Ignorar episódios que já estão na biblioteca',
@@ -5434,6 +5498,8 @@ extension on TranslationsPt {
 			'performanceOverlay.dvPath' => 'Caminho DV',
 			'performanceOverlay.dvRouteDecoder' => 'Decodificador Dolby Vision',
 			'performanceOverlay.dvRouteDecoderP81' => 'Decodificador Dolby Vision (P7→8.1)',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteBaseLayer' => 'Camada base',
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'Camada base HDR10',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'Camada base HLG',
@@ -5466,8 +5532,6 @@ extension on TranslationsPt {
 			'performanceOverlay.fps' => 'FPS',
 			'performanceOverlay.decoderAndroidHw' => 'Android HW',
 			'performanceOverlay.decoderNvidiaHw' => 'NVIDIA HW',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm HW',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',

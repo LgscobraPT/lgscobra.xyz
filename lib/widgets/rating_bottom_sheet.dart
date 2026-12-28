@@ -24,6 +24,7 @@ import 'backend_badge.dart';
 import 'bottom_sheet_page_scaffold.dart';
 import 'catalog_source_logo.dart';
 import 'clickable_cursor.dart';
+import '../theme/aurora.dart';
 
 class RatingBottomSheet extends StatefulWidget {
   final MediaItem item;
@@ -758,9 +759,7 @@ class _StarRatingControlState extends State<_StarRatingControl> {
                       child: AppIcon(
                         half ? Symbols.star_half_rounded : Symbols.star_rounded,
                         fill: filled || half ? 1 : 0,
-                        color: filled || half
-                            ? Colors.amber
-                            : theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.34),
+                        color: filled || half ? activeBlue : theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.34),
                         size: iconSize,
                       ),
                     ),

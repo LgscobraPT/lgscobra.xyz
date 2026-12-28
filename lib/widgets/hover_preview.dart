@@ -387,7 +387,7 @@ class _PreviewCardState extends State<_PreviewCard> with SingleTickerProviderSta
                       child: FractionallySizedBox(
                         alignment: Alignment.centerLeft,
                         widthFactor: progress.clamp(0.0, 1.0),
-                        child: DecoratedBox(decoration: BoxDecoration(gradient: tk.aurora)),
+                        child: DecoratedBox(decoration: BoxDecoration(gradient: tk.auroraLine)),
                       ),
                     ),
                   ),

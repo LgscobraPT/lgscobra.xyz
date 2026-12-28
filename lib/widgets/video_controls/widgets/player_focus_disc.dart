@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../focus/card_focus_scope.dart';
 import '../../../focus/focus_theme.dart';
+import '../../../theme/aurora.dart';
 
 /// Focus chrome for a round player control sitting on video.
 ///
@@ -40,7 +41,7 @@ class PlayerFocusDisc extends StatelessWidget {
   final Widget Function(BuildContext context, Color iconColor) builder;
 
   static const Color _fill = Colors.white;
-  static const Color _activeFill = Colors.amber;
+  static const Color _activeFill = activeBlue;
 
   @override
   Widget build(BuildContext context) {

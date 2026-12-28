@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/connection/connection.dart';
 import 'package:plezy/connection/connection_registry.dart';
@@ -10,7 +9,6 @@ import 'package:plezy/database/app_database.dart';
 import 'package:plezy/focus/focusable_wrapper.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/models/plex/plex_home_user.dart';
 import 'package:plezy/profiles/active_profile_provider.dart';
 import 'package:plezy/profiles/plex_home_service.dart';
 import 'package:plezy/profiles/profile.dart';
@@ -19,13 +17,11 @@ import 'package:plezy/profiles/profile_connection.dart';
 import 'package:plezy/profiles/profile_connection_registry.dart';
 import 'package:plezy/profiles/profile_registry.dart';
 import 'package:plezy/screens/profile/pin_entry_dialog.dart';
-import 'package:plezy/screens/profile/profile_detail_screen.dart';
+import 'package:plezy/screens/profile/profile_editor_screen.dart';
 import 'package:plezy/screens/profile/profile_switch_screen.dart';
-import 'package:plezy/services/deep_links/deep_link.dart';
 import 'package:plezy/services/storage_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/utils/platform_detector.dart';
-import 'package:plezy/widgets/deep_link_dialog.dart';
 import 'package:provider/provider.dart';
 
 import '../../test_helpers/prefs.dart';
@@ -36,58 +32,6 @@ void main() {
   setUp(() {
     resetSharedPreferencesForTest();
     LocaleSettings.setLocaleSync(AppLocale.en);
-  });
-
-  testWidgets('D-pad can focus profile actions and open the manage menu', (tester) async {
-    await _pumpPicker(
-      tester,
-      profiles: [Profile.local(id: 'local-owner', displayName: 'Owner', createdAt: DateTime(2026, 1, 1))],
-      connections: const [],
-    );
-
-    expect(find.text('Owner'), findsOneWidget);
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ProfileTile:local-owner');
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-    await tester.pump();
-
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ProfileActions:local-owner');
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await tester.pumpAndSettle();
-
-    expect(find.text(t.profiles.manage), findsOneWidget);
-    expect(find.text(t.profiles.delete), findsOneWidget);
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump();
-  });
-
-  testWidgets('D-pad reaches Show profile link in the tile menu and opens the profile link', (tester) async {
-    final owner = Profile.local(id: 'local-owner', displayName: 'Owner', createdAt: DateTime(2026, 1, 1));
-    await _pumpPicker(tester, profiles: [owner], connections: const []);
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-    await tester.pump();
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await tester.pumpAndSettle();
-
-    // The menu opens on Manage; Show profile link is the next entry.
-    expect(find.text(t.deepLinks.showProfileLink), findsOneWidget);
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    await tester.pump();
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await tester.pumpAndSettle();
-
-    expect(find.byType(ProfileLinkDialog), findsOneWidget);
-    const link = 'lgscobra://open?profile=local-owner';
-    expect(find.text(link), findsOneWidget);
-    final parsed = DeepLink.tryParse(link);
-    expect(parsed, isA<OpenLink>());
-    expect(resolveLinkProfile([owner], parsed!.profile!), owner);
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump();
   });
 
   testWidgets('orders profiles by recent usage from storage', (tester) async {
@@ -101,7 +45,10 @@ void main() {
       lastUsedAt: {'local-kids': DateTime(2026, 1, 3)},
     );
 
-    expect(tester.getTopLeft(find.text('Kids')).dy, lessThan(tester.getTopLeft(find.text('Owner')).dy));
+    expect(tester.getCenter(find.text('Kids')).dx, lessThan(tester.getCenter(find.text('Owner')).dx));
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
   });
 
   testWidgets('passes derived Jellyfin avatar URLs only to linked profile tiles', (tester) async {
@@ -264,323 +211,109 @@ void main() {
     await tester.pump();
   });
 
-  testWidgets('names the Plex Home user and the account together, not the account alone', (tester) async {
-    // The account half only tells profiles apart once a second account is
-    // signed in; see the single-account tests below.
-    await _pumpPicker(
-      tester,
-      profiles: [
-        Profile.plexHome(
-          id: 'home-alice',
-          displayName: 'Alice',
-          parentConnectionId: 'plex-account',
-          plexHomeUserUuid: 'alice-uuid',
-          createdAt: DateTime(2026, 1, 1),
-        ),
-      ],
-      connections: [
-        _plexAccount('Bob'),
-        _plexAccount('Dana', id: 'plex-account-2'),
-      ],
-    );
-
-    expect(find.text('Alice'), findsOneWidget);
-    expect(
-      _relationChip(tester, tile: _tileFor('Alice'), first: 'Alice', second: 'Bob'),
-      t.profiles.plexAccountUserChip(user: 'Alice', account: 'Bob'),
-    );
-    expect(find.text('Bob'), findsNothing, reason: 'the owner name alone reads as being signed in as the owner');
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump();
-  });
-
-  testWidgets('names the borrowed Home user and the account it came from', (tester) async {
-    await _pumpPicker(
-      tester,
-      profiles: [Profile.local(id: 'local-alice', displayName: 'Alice', createdAt: DateTime(2026, 1, 1))],
-      connections: [
-        _plexAccount('Bob'),
-        _plexAccount('Dana', id: 'plex-account-2'),
-      ],
-      profileConnections: const [
-        ProfileConnection(
-          profileId: 'local-alice',
-          connectionId: 'plex-account',
-          userToken: 'borrowed-token',
-          userIdentifier: 'charlie-uuid',
-        ),
-      ],
-      homeUsers: [_homeUser('charlie-uuid', 'Charlie')],
-    );
-
-    expect(
-      _relationChip(tester, tile: _tileFor('Alice'), first: 'Charlie', second: 'Bob'),
-      t.profiles.plexAccountUserChip(user: 'Charlie', account: 'Bob'),
-    );
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump();
-  });
-
-  testWidgets('with one Plex account, a Plex Home tile shows only its own name', (tester) async {
-    await _pumpPicker(
-      tester,
-      profiles: [
-        Profile.plexHome(
-          id: 'home-alice',
-          displayName: 'Alice',
-          parentConnectionId: 'plex-account',
-          plexHomeUserUuid: 'alice-uuid',
-          createdAt: DateTime(2026, 1, 1),
-        ),
-      ],
-      connections: [_plexAccount('Bob')],
-    );
-
-    expect(find.textContaining('Bob'), findsNothing, reason: '"Alice via Bob" would repeat under every tile');
-    expect(find.text(t.profiles.noConnections), findsNothing, reason: 'the profile does have a connection');
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump();
-  });
-
-  testWidgets('with one Plex account, a borrowed Home user is named without the account', (tester) async {
-    await _pumpPicker(
-      tester,
-      profiles: [Profile.local(id: 'local-alice', displayName: 'Alice', createdAt: DateTime(2026, 1, 1))],
-      connections: [_plexAccount('Bob')],
-      profileConnections: const [
-        ProfileConnection(
-          profileId: 'local-alice',
-          connectionId: 'plex-account',
-          userToken: 'borrowed-token',
-          userIdentifier: 'charlie-uuid',
-        ),
-      ],
-      homeUsers: [_homeUser('charlie-uuid', 'Charlie')],
-    );
-
-    expect(find.descendant(of: _tileFor('Alice'), matching: find.text('Charlie')), findsOneWidget);
-    expect(find.textContaining('Bob'), findsNothing);
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump();
-  });
-
-  testWidgets('falls back to naming the account when the Home user cannot be resolved', (tester) async {
-    await _pumpPicker(
-      tester,
-      profiles: [Profile.local(id: 'local-alice', displayName: 'Alice', createdAt: DateTime(2026, 1, 1))],
-      connections: [_plexAccount('Bob')],
-      profileConnections: const [
-        ProfileConnection(
-          profileId: 'local-alice',
-          connectionId: 'plex-account',
-          userToken: 'borrowed-token',
-          userIdentifier: 'departed-uuid',
-        ),
-      ],
-    );
-
-    expect(find.text(t.profiles.plexAccountChip(account: 'Bob')), findsOneWidget);
-    expect(find.text('Bob'), findsNothing);
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump();
-  });
-
-  testWidgets('lets a locale put the account before the user', (tester) async {
-    // ja renders the relation as `${account}経由の${user}`. Splitting the two
-    // halves across widgets — or across two translated fragments — would pin
-    // them to English order; this is the assertion that keeps them in one
-    // translated string.
-    // `runAsync`: a deferred locale library loads on the real event loop,
-    // which the widget tester's fake async would otherwise never pump.
-    await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.ja));
-    addTearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
-    await _pumpPicker(
-      tester,
-      profiles: [
-        Profile.plexHome(
-          id: 'home-alice',
-          displayName: 'Alice',
-          parentConnectionId: 'plex-account',
-          plexHomeUserUuid: 'alice-uuid',
-          createdAt: DateTime(2026, 1, 1),
-        ),
-      ],
-      connections: [
-        _plexAccount('Bob'),
-        _plexAccount('Dana', id: 'plex-account-2'),
-      ],
-    );
-
-    final label = _relationChip(tester, tile: _tileFor('Alice'), first: 'Alice', second: 'Bob');
-    expect(label, t.profiles.plexAccountUserChip(user: 'Alice', account: 'Bob'));
-    expect(label.indexOf('Bob'), lessThan(label.indexOf('Alice')));
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump();
-  });
-
-  testWidgets('Manage on a PIN-protected non-active local profile requires its PIN', (tester) async {
-    await _pumpPicker(
-      tester,
-      profiles: [
-        Profile.local(id: 'local-owner', displayName: 'Owner', createdAt: DateTime(2026, 1, 1)),
-        Profile.local(
-          id: 'local-kids',
-          displayName: 'Kids',
-          pinHash: computePinHash('1234'),
-          createdAt: DateTime(2026, 1, 2),
-        ),
-      ],
-      connections: const [],
-      activeProfileId: 'local-owner',
-    );
-
-    // Bounded pumps whenever the PIN dialog is open: its autofocused field's
-    // cursor blink keeps scheduling frames, so pumpAndSettle never settles.
-    await _openTileMenu(tester, 'Kids');
-    await tester.tap(find.text(t.profiles.manage));
-    await _pumpBounded(tester);
-
-    expect(find.byType(PinEntryDialog), findsOneWidget, reason: 'Manage on a protected profile must ask for its PIN');
-    expect(find.byType(ProfileDetailScreen), findsNothing);
-
-    // A wrong PIN re-prompts with the retry error and never navigates.
-    await tester.enterText(find.byType(TextField), '9999');
-    await _pumpBounded(tester);
-
-    expect(find.byType(PinEntryDialog), findsOneWidget);
-    expect(find.text(t.profiles.incorrectPinTryAgain), findsOneWidget);
-    expect(find.byType(ProfileDetailScreen), findsNothing);
-
-    // Backing out of the retry leaves the picker unnavigated.
-    await tester.tap(find.text(t.common.cancel));
-    await _pumpBounded(tester);
-
-    expect(find.byType(PinEntryDialog), findsNothing);
-    expect(find.byType(ProfileDetailScreen), findsNothing);
-
-    // The right PIN proceeds to the detail screen. Bounded pumps only from
-    // here: the mounted detail screen never settles (indeterminate chrome),
-    // so pumpAndSettle would run into the test timeout.
-    await _openTileMenu(tester, 'Kids');
-    await tester.tap(find.text(t.profiles.manage));
-    await _pumpBounded(tester);
-    await tester.enterText(find.byType(TextField), '1234');
-    await _pumpBounded(tester);
-
-    expect(find.byType(ProfileDetailScreen), findsOneWidget);
-
-    // Pop the detail route before the shrink teardown so its subtree disposes
-    // inside a live navigator rather than during a whole-tree unmount.
-    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    // A duration pump: the detail screen's Drift stream builders schedule a
-    // zero-duration close timer on unmount, and a bare pump does not elapse
-    // fake time, so the timer would still be pending at the end-of-test check.
-    await tester.pump(const Duration(milliseconds: 100));
-  });
-
-  testWidgets('Delete on a PIN-protected non-active local profile requires its PIN', (tester) async {
-    await _pumpPicker(
-      tester,
-      profiles: [
-        Profile.local(id: 'local-owner', displayName: 'Owner', createdAt: DateTime(2026, 1, 1)),
-        Profile.local(
-          id: 'local-kids',
-          displayName: 'Kids',
-          pinHash: computePinHash('1234'),
-          createdAt: DateTime(2026, 1, 2),
-        ),
-      ],
-      connections: const [],
-      activeProfileId: 'local-owner',
-    );
-
-    // Bounded pumps while the PIN dialog is open — see the manage test.
-    await _openTileMenu(tester, 'Kids');
-    await tester.tap(find.text(t.profiles.delete));
-    await _pumpBounded(tester);
-
-    expect(find.byType(PinEntryDialog), findsOneWidget, reason: 'Delete on a protected profile must ask for its PIN');
-    expect(find.text(t.profiles.deleteThisProfileTitle), findsNothing);
-
-    // Cancelling the PIN prompt blocks the delete confirmation entirely.
-    await tester.tap(find.text(t.common.cancel));
-    await _pumpBounded(tester);
-
-    expect(find.byType(PinEntryDialog), findsNothing);
-    expect(find.text(t.profiles.deleteThisProfileTitle), findsNothing);
-
-    // The right PIN reaches the confirmation; close it without deleting.
-    await _openTileMenu(tester, 'Kids');
-    await tester.tap(find.text(t.profiles.delete));
-    await _pumpBounded(tester);
-    await tester.enterText(find.byType(TextField), '1234');
-    await _pumpBounded(tester);
-
-    expect(find.text(t.profiles.deleteThisProfileTitle), findsOneWidget);
-
-    await tester.tap(find.text(t.common.cancel));
-    await _pumpBounded(tester);
-    expect(find.text('Kids'), findsOneWidget);
-
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump(const Duration(milliseconds: 100));
-  });
-
-  testWidgets('Manage on an unprotected profile opens the detail screen without a PIN prompt', (tester) async {
+  testWidgets('a picture opens its editor in manage mode', (tester) async {
     await _pumpPicker(
       tester,
       profiles: [Profile.local(id: 'local-owner', displayName: 'Owner', createdAt: DateTime(2026, 1, 1))],
-      connections: const [],
     );
 
-    await _openTileMenu(tester, 'Owner');
-    await tester.tap(find.text(t.profiles.manage));
-    // Bounded pumps only: the mounted detail screen never settles.
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text(t.profiles.whoIsWatching), findsOneWidget);
+    await tester.tap(find.text(t.profiles.manageProfiles));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Owner'));
+    await _pumpBounded(tester);
 
     expect(find.byType(PinEntryDialog), findsNothing);
-    expect(find.byType(ProfileDetailScreen), findsOneWidget);
+    expect(find.text(t.profiles.editProfile), findsOneWidget);
+    await _close(tester);
+  });
 
-    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
+  testWidgets('the last tile opens the editor for a new profile', (tester) async {
+    await _pumpPicker(
+      tester,
+      profiles: [Profile.local(id: 'local-owner', displayName: 'Owner', createdAt: DateTime(2026, 1, 1))],
+    );
 
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.text(t.profiles.addProfile));
+    await _pumpBounded(tester);
+
+    expect(find.byType(ProfileEditorScreen), findsOneWidget);
+    expect(tester.widget<ProfileEditorScreen>(find.byType(ProfileEditorScreen)).profile, isNull);
+    await _close(tester);
+  });
+
+  final kids = Profile.local(
+    id: 'local-kids',
+    displayName: 'Kids',
+    pinHash: computePinHash('1234'),
+    createdAt: DateTime(2026, 1, 2),
+  );
+
+  testWidgets('editing a protected profile takes its PIN', (tester) async {
+    await _pumpPicker(
+      tester,
+      profiles: [
+        Profile.local(id: 'local-owner', displayName: 'Owner', createdAt: DateTime(2026, 1, 1)),
+        kids,
+      ],
+      activeProfileId: 'local-owner',
+    );
+    await tester.tap(find.text(t.profiles.manageProfiles));
+    await tester.pumpAndSettle();
+
+    // Bounded pumps from here: the dialog's cursor blink never settles.
+    await tester.tap(find.text('Kids'));
+    await _pumpBounded(tester);
+    expect(find.byType(PinEntryDialog), findsOneWidget);
+    expect(find.text(t.profiles.forgotPin), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), '9999');
+    await _pumpBounded(tester);
+    expect(find.text(t.profiles.incorrectPinTryAgain), findsOneWidget);
+    expect(find.byType(ProfileEditorScreen), findsNothing);
+
+    await tester.enterText(find.byType(TextField), '1234');
+    await _pumpBounded(tester);
+    expect(find.byType(ProfileEditorScreen), findsOneWidget);
+    await _close(tester);
+  });
+
+  testWidgets('the active profile skips its PIN only once the app is open', (tester) async {
+    for (final requireSelection in [false, true]) {
+      await _pumpPicker(tester, profiles: [kids], activeProfileId: 'local-kids', requireSelection: requireSelection);
+      await tester.tap(find.text(t.profiles.manageProfiles));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Kids'));
+      await _pumpBounded(tester);
+
+      expect(find.byType(PinEntryDialog), requireSelection ? findsOneWidget : findsNothing);
+      expect(find.byType(ProfileEditorScreen), requireSelection ? findsNothing : findsOneWidget);
+      await _close(tester);
+    }
   });
 }
 
 /// Three bounded pumps covering a dialog/route transition without requiring
-/// quiescence: a focused text field's cursor blink and a mounted
-/// [ProfileDetailScreen] both keep scheduling work, so [WidgetTester
-/// .pumpAndSettle] would hang until the test timeout.
+/// quiescence: a focused text field's cursor blink keeps scheduling frames, so
+/// [WidgetTester.pumpAndSettle] would hang until the test timeout.
 Future<void> _pumpBounded(WidgetTester tester) async {
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 400));
   await tester.pump(const Duration(milliseconds: 400));
 }
 
-/// Boots the picker over a fixed profile/connection set. [homeUsers] seeds the
-/// live Plex Home cache, which is what turns a borrowed connection's
-/// `userIdentifier` uuid into a name.
+Future<void> _close(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox.shrink());
+  await tester.pump(const Duration(milliseconds: 100));
+}
+
+/// Boots the picker over a fixed profile/connection set.
 Future<void> _pumpPicker(
   WidgetTester tester, {
   required List<Profile> profiles,
-  required List<Connection> connections,
+  List<Connection> connections = const [],
   List<ProfileConnection> profileConnections = const [],
-  List<PlexHomeUser> homeUsers = const [],
+  bool requireSelection = false,
   String? activeProfileId,
   Map<String, DateTime> lastUsedAt = const {},
   bool settle = true,
@@ -600,7 +333,7 @@ Future<void> _pumpPicker(
     connections: connectionRegistry,
     profileConnections: profileConnectionRegistry,
     storage: storage,
-    plexHomeUserFetcher: (_) async => homeUsers,
+    plexHomeUserFetcher: (_) async => const [],
   );
   final activeProfile = ActiveProfileProvider(
     registry: profileRegistry,
@@ -614,12 +347,6 @@ Future<void> _pumpPicker(
     await plexHome.dispose();
     await db.close();
   });
-  if (homeUsers.isNotEmpty) {
-    for (final connection in connections.whereType<PlexAccountConnection>()) {
-      expect(await plexHome.refresh(connection), isTrue);
-    }
-  }
-
   // Boot initializes the provider before the picker is reachable; mirror that.
   await activeProfile.initialize();
   await tester.pumpWidget(
@@ -633,62 +360,14 @@ Future<void> _pumpPicker(
           Provider<PlexHomeService>.value(value: plexHome),
           ChangeNotifierProvider<ActiveProfileProvider>.value(value: activeProfile),
         ],
-        child: MaterialApp(theme: monoTheme(MonoPalette.dark), home: const ProfileSwitchScreen()),
+        child: MaterialApp(
+          theme: monoTheme(MonoPalette.dark),
+          home: ProfileSwitchScreen(requireSelection: requireSelection),
+        ),
       ),
     ),
   );
   if (settle) await tester.pumpAndSettle();
-}
-
-PlexAccountConnection _plexAccount(String accountLabel, {String id = 'plex-account'}) {
-  return PlexAccountConnection(
-    id: id,
-    accountToken: 'token',
-    clientIdentifier: 'client',
-    accountLabel: accountLabel,
-    createdAt: DateTime(2026, 1, 1),
-  );
-}
-
-PlexHomeUser _homeUser(String uuid, String title) {
-  return PlexHomeUser(
-    id: 1,
-    uuid: uuid,
-    title: title,
-    thumb: '',
-    hasPassword: false,
-    restricted: false,
-    updatedAt: null,
-    admin: false,
-    guest: false,
-    protected: false,
-  );
-}
-
-Finder _tileFor(String displayName) {
-  return find.ancestor(of: find.text(displayName), matching: find.byType(FocusableWrapper));
-}
-
-/// Opens the actions menu on the tile named [name] via its trailing button.
-Future<void> _openTileMenu(WidgetTester tester, String name) async {
-  await tester.tap(find.descendant(of: _tileFor(name), matching: find.byTooltip(t.profiles.manage)));
-  await tester.pumpAndSettle();
-}
-
-/// The single chip label inside [tile] that names both [first] and [second].
-///
-/// Asserting that exactly one text node carries both halves is the point: two
-/// nodes, or one node plus a neighbouring label, would mean the relation is
-/// assembled in Dart and no locale could reorder it.
-String _relationChip(WidgetTester tester, {required Finder tile, required String first, required String second}) {
-  final labels = tester
-      .widgetList<Text>(find.descendant(of: tile, matching: find.byType(Text)))
-      .map((text) => text.data)
-      .whereType<String>()
-      .where((label) => label.contains(first) && label.contains(second))
-      .toList();
-  expect(labels, hasLength(1), reason: 'both halves must render as one translated string');
-  return labels.single;
 }
 
 /// Tile labels in painted order. Only the two names the reorder tests seed are

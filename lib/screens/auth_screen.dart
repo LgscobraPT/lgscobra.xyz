@@ -13,6 +13,8 @@ import '../theme/aurora.dart';
 import '../theme/mono_tokens.dart';
 import '../utils/navigation_transitions.dart';
 import '../widgets/poster_wall.dart';
+import 'profile/profile_switch_screen.dart';
+import 'profile/viewer_accounts.dart';
 import 'settings/add_jellyfin_screen.dart';
 
 class AuthScreen extends StatefulWidget {
@@ -60,9 +62,15 @@ class _AuthScreenState extends State<AuthScreen> {
 
   /// The connection persisted and the manager registered the client;
   /// [MainScreen] reads the active client from the server provider.
-  void _openSession() {
+  ///
+  /// Signing in leads to the profiles first: the account may already have
+  /// several, and otherwise this is where the others get added.
+  Future<void> _openSession() async {
+    await syncViewerProfiles(context).timeout(const Duration(seconds: 8), onTimeout: () {});
     if (!mounted) return;
-    unawaited(Navigator.pushReplacement(context, fadeRoute(const ProfileSessionScreen())));
+    await Navigator.push(context, fadeRoute(const ProfileSwitchScreen(requireSelection: true)));
+    if (!mounted) return;
+    unawaited(Navigator.pushReplacement(context, fadeRoute(const ProfileSessionScreen(initialPromptHandled: true))));
   }
 
   @override
@@ -85,17 +93,14 @@ class _AuthScreenState extends State<AuthScreen> {
               ],
             ),
             SizedBox(height: size.height < 700 ? 28 : 44),
-            ShaderMask(
-              blendMode: BlendMode.srcIn,
-              shaderCallback: (bounds) => LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [tk.text, tk.text, tk.auroraColors[2]],
-                stops: const [0, 0.55, 1],
-              ).createShader(bounds),
-              child: Text(
-                t.cinema.welcomeTitle,
-                style: TextStyle(fontSize: wide ? 46 : 34, height: 1.08, fontWeight: .w800, letterSpacing: -1.2),
+            Text(
+              t.cinema.welcomeTitle,
+              style: TextStyle(
+                fontSize: wide ? 46 : 34,
+                height: 1.08,
+                fontWeight: .w800,
+                letterSpacing: -1.2,
+                color: tk.text,
               ),
             ),
             const SizedBox(height: 14),
@@ -107,12 +112,23 @@ class _AuthScreenState extends State<AuthScreen> {
       ),
     );
 
-    // The wall fades into the page on the side the form sits on.
+    // The posters stay dark all over and sink into the page where the form is.
     final veil = LinearGradient(
       begin: wide ? Alignment.centerLeft : Alignment.bottomCenter,
       end: wide ? Alignment.centerRight : Alignment.topCenter,
-      colors: [tk.bg, tk.bg, tk.bg.withValues(alpha: 0.82), tk.bg.withValues(alpha: 0.12)],
-      stops: wide ? const [0, 0.30, 0.48, 0.92] : const [0, 0.5, 0.72, 1],
+      colors: [
+        tk.bg.withValues(alpha: 0.97),
+        tk.bg.withValues(alpha: 0.90),
+        tk.bg.withValues(alpha: 0.55),
+        tk.bg.withValues(alpha: 0.38),
+      ],
+      stops: wide ? const [0, 0.36, 0.62, 1] : const [0, 0.48, 0.74, 1],
+    );
+    final edges = LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [tk.bg.withValues(alpha: 0.75), tk.bg.withValues(alpha: 0), tk.bg.withValues(alpha: 0), tk.bg],
+      stops: const [0, 0.22, 0.72, 1],
     );
 
     return Focus(
@@ -122,9 +138,10 @@ class _AuthScreenState extends State<AuthScreen> {
         body: Stack(
           fit: StackFit.expand,
           children: [
+            const AuroraGlow(),
             const PosterWall(),
             DecoratedBox(decoration: BoxDecoration(gradient: veil)),
-            const AuroraGlow(strength: 1.2),
+            DecoratedBox(decoration: BoxDecoration(gradient: edges)),
             SafeArea(
               child: Align(
                 alignment: wide ? Alignment.centerLeft : Alignment.bottomCenter,

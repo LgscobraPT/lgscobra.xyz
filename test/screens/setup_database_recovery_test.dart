@@ -8,6 +8,9 @@ import 'package:plezy/services/base_shared_preferences_service.dart';
 
 import '../test_helpers/prefs.dart';
 
+Finder _field(String label) =>
+    find.byWidgetPredicate((widget) => widget is TextField && widget.decoration?.labelText == label);
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -63,8 +66,8 @@ void main() {
     await tester.pump();
 
     expect(find.text(t.auth.localDataRecoveryRequired), findsOneWidget);
-    expect(find.text(t.addServer.username), findsOneWidget);
-    expect(find.text(t.addServer.password), findsOneWidget);
+    expect(_field(t.addServer.username), findsOneWidget);
+    expect(_field(t.addServer.password), findsOneWidget);
     expect(find.text(t.addServer.signIn), findsOneWidget);
     expect(find.text(t.addServer.serverUrls), findsNothing);
     expect(find.text(t.auth.signInWithPlex), findsNothing);
@@ -75,8 +78,8 @@ void main() {
     await tester.pump();
 
     expect(find.text(t.auth.localDataRecoveryRequired), findsNothing);
-    expect(find.text(t.addServer.username), findsOneWidget);
-    expect(find.text(t.addServer.password), findsOneWidget);
+    expect(_field(t.addServer.username), findsOneWidget);
+    expect(_field(t.addServer.password), findsOneWidget);
     expect(find.text(t.addServer.signIn), findsOneWidget);
     expect(find.text(t.addServer.serverUrls), findsNothing);
     expect(find.text(t.auth.signInWithPlex), findsNothing);

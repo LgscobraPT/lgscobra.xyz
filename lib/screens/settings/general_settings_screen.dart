@@ -16,6 +16,7 @@ import '../../widgets/focusable_list_tile.dart';
 import '../../widgets/setting_tile.dart';
 import '../../widgets/settings_page.dart';
 import '../../widgets/settings_section.dart';
+import '../../widgets/sign_in_posters_tile.dart';
 import 'settings_utils.dart';
 
 /// App-level preferences that are not about looks or playback: language,
@@ -53,6 +54,9 @@ class GeneralSettingsScreen extends StatelessWidget {
               ),
           ],
         ),
+
+        if (administratorClient(context) != null)
+          SettingsGroup(title: t.cinema.signInPage, children: const [SignInPostersTile()]),
 
         if (PlatformDetector.isDesktopOS())
           SettingsGroup(

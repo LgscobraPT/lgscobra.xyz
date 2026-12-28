@@ -70,6 +70,7 @@ import '../widgets/navigation_label_fit.dart';
 import '../widgets/mobile_navigation_rail.dart';
 import '../widgets/vertical_bar_shell.dart';
 import '../widgets/side_navigation_rail.dart';
+import '../widgets/sign_in_posters_tile.dart';
 import '../focus/covered_route_focus_boundary.dart';
 import '../focus/dpad_navigator.dart';
 import '../focus/key_event_utils.dart';
@@ -84,6 +85,7 @@ import 'settings/settings_screen.dart';
 import 'profile/profile_switch_screen.dart';
 import 'video_player_screen.dart';
 import 'profile/profile_teardown.dart';
+import 'profile/viewer_accounts.dart';
 import '../watch_together/watch_together.dart';
 
 /// Provides access to the main screen's focus control.
@@ -771,6 +773,9 @@ class _MainScreenState extends State<MainScreen>
 
     if (!mounted) return;
     _primeContentTabs();
+    await syncViewerProfiles(context);
+    if (!mounted || _isShowingProfileSelection || VideoPlayerScreenState.activeGlobalKey != null) return;
+    await offerSignInPosters(context);
   }
 
   /// Resume queued downloads for servers the last resume didn't cover,
@@ -2440,13 +2445,7 @@ class _MainScreenState extends State<MainScreen>
 
   Widget _buildPortraitShell(BuildContext context) {
     return Scaffold(
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          _buildTickerAwareStack(),
-          const AuroraGlow(strength: 0.8),
-        ],
-      ),
+      body: _buildTickerAwareStack(),
       bottomNavigationBar: Column(
         key: _navBarKey,
         mainAxisSize: .min,

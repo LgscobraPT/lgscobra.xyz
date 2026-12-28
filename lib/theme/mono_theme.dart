@@ -89,14 +89,14 @@ class MonoPalette {
     accent: Color(0xFFEDEDED),
   );
 
-  /// The default: deep navy with an electric-blue accent, from the logo.
+  /// The default: black with dark blue, the accent a lighter cut of the same.
   static const cobra = MonoPalette(
-    bg: Color(0xFF070A18),
-    surface: Color(0xFF121834),
-    outline: Color(0x26A9BBFF),
-    text: Color(0xFFE8F1FF),
-    textMuted: Color(0xA8CFE0FF),
-    accent: Color(0xFF5CC3FF),
+    bg: Color(0xFF04060B),
+    surface: Color(0xFF0B1220),
+    outline: Color(0x21A8C4F0),
+    text: Color(0xFFEAF0FA),
+    textMuted: Color(0xA8C6D4EA),
+    accent: Color(0xFF6AA2F5),
   );
 
   // Presets keep bg/surface low-chroma so artwork stays the loudest thing on
@@ -275,6 +275,14 @@ ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
     platform: platform,
     useMaterial3: true,
     brightness: brightness,
+    dialogTheme: DialogThemeData(
+      // A question on a wide window stays a box, not a banner.
+      constraints: const BoxConstraints(minWidth: 280, maxWidth: 560),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(26),
+        side: BorderSide(color: c.outline),
+      ),
+    ),
     // Linux resolves UI text through fontconfig, which on a minimal desktop
     // may have no CJK font at all; the bundled subtitle fonts (pubspec
     // `fonts:`) cover it. Other platforms keep their native CJK fonts.

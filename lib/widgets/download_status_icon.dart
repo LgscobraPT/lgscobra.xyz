@@ -4,6 +4,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import '../models/download_models.dart';
 import '../utils/platform_detector.dart';
 import '../widgets/app_icon.dart';
+import '../theme/aurora.dart';
 
 /// Visual weight preset.
 ///
@@ -93,7 +94,7 @@ class DownloadStatusIcon extends StatelessWidget {
           Symbols.pause_circle_outline_rounded,
           fill: 1,
           size: size,
-          color: _tint(variant == DownloadStatusIconVariant.muted ? Colors.amber : Colors.grey),
+          color: _tint(variant == DownloadStatusIconVariant.muted ? activeBlue : Colors.grey),
         );
       case DownloadStatus.failed:
         return AppIcon(

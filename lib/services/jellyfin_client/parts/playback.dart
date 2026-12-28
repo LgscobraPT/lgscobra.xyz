@@ -1144,6 +1144,9 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
     throwIfHttpError(response);
   }
 
+  /// Whether progress belongs to a viewer profile. Live channels have none.
+  bool _reportsToViewer(String? liveStreamId) => ViewerHistory.active != null && liveStreamId == null;
+
   /// Session id for a `/Sessions/Playing*` body.
   ///
   /// Normally the caller forwards the id returned by the PlaybackInfo
@@ -1175,18 +1178,22 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
     String? mediaSourceId,
     int? audioStreamIndex,
     int? subtitleStreamIndex,
-  }) => _postPlayingState(
-    '/Sessions/Playing',
-    itemId: itemId,
-    position: position,
-    isPaused: false,
-    playSessionId: playSessionId,
-    playMethod: playMethod,
-    liveStreamId: liveStreamId,
-    mediaSourceId: mediaSourceId,
-    audioStreamIndex: audioStreamIndex,
-    subtitleStreamIndex: subtitleStreamIndex,
-  );
+  }) async {
+    // Starting playback resets the account's own played mark.
+    if (_reportsToViewer(liveStreamId)) return;
+    await _postPlayingState(
+      '/Sessions/Playing',
+      itemId: itemId,
+      position: position,
+      isPaused: false,
+      playSessionId: playSessionId,
+      playMethod: playMethod,
+      liveStreamId: liveStreamId,
+      mediaSourceId: mediaSourceId,
+      audioStreamIndex: audioStreamIndex,
+      subtitleStreamIndex: subtitleStreamIndex,
+    );
+  }
 
   /// Periodic progress ping (5–10s cadence is typical). Server uses this to
   /// drive the resume position, detect idle sessions, and save remembered
@@ -1203,18 +1210,24 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
     String? mediaSourceId,
     int? audioStreamIndex,
     int? subtitleStreamIndex,
-  }) => _postPlayingState(
-    '/Sessions/Playing/Progress',
-    itemId: itemId,
-    position: position,
-    isPaused: isPaused,
-    playSessionId: playSessionId,
-    playMethod: playMethod,
-    liveStreamId: liveStreamId,
-    mediaSourceId: mediaSourceId,
-    audioStreamIndex: audioStreamIndex,
-    subtitleStreamIndex: subtitleStreamIndex,
-  );
+  }) async {
+    if (_reportsToViewer(liveStreamId)) {
+      ViewerHistory.active!.report(itemId, position: position, duration: duration);
+      return _pingPlaySession(playSessionId);
+    }
+    await _postPlayingState(
+      '/Sessions/Playing/Progress',
+      itemId: itemId,
+      position: position,
+      isPaused: isPaused,
+      playSessionId: playSessionId,
+      playMethod: playMethod,
+      liveStreamId: liveStreamId,
+      mediaSourceId: mediaSourceId,
+      audioStreamIndex: audioStreamIndex,
+      subtitleStreamIndex: subtitleStreamIndex,
+    );
+  }
 
   /// End-of-playback signal. Final position becomes the resume bookmark.
   /// [duration] is accepted for interface symmetry with Plex but ignored.
@@ -1234,6 +1247,11 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
     int? subtitleStreamIndex,
     PlaybackReportMetadata report = const PlaybackReportMetadata.live(),
   }) async {
+    final viewer = _reportsToViewer(liveStreamId) ? ViewerHistory.active : null;
+    if (viewer != null) {
+      viewer.report(itemId, position: position, duration: duration);
+      unawaited(viewer.flush());
+    }
     final response = await _http.post(
       '/Sessions/Playing/Stopped',
       body: {
@@ -1241,8 +1259,10 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
         'MediaSourceId': ?mediaSourceId,
         'AudioStreamIndex': ?audioStreamIndex,
         'SubtitleStreamIndex': ?subtitleStreamIndex,
-        'PositionTicks': msToJellyfinTicks(position.inMilliseconds),
-        'Failed': false,
+        if (viewer == null) 'PositionTicks': msToJellyfinTicks(position.inMilliseconds),
+        // A failed playback ends the session, transcode included, and leaves
+        // the account's history alone.
+        'Failed': viewer != null,
         'PlaySessionId': ?_resolvePlaySessionId(playSessionId, itemId),
         'LiveStreamId': ?liveStreamId,
       },

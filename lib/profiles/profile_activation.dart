@@ -7,6 +7,7 @@ import '../database/app_database.dart';
 import '../database/download_operations.dart';
 import '../i18n/strings.g.dart';
 import '../screens/profile/pin_entry_dialog.dart';
+import '../screens/profile/viewer_accounts.dart';
 import '../utils/snackbar_helper.dart';
 import '../utils/app_logger.dart';
 import '../services/system_shelf_service.dart';
@@ -67,9 +68,22 @@ Future<_ProfileActivationResult> _activateProfileWithPin(BuildContext context, P
     if (!context.mounted) {
       return const _ProfileActivationResult(ProfileActivationOutcome.cancelled);
     }
-    final pin = await showPinEntryDialog(context, profile.displayName, errorMessage: errorMessage);
+    var forgot = false;
+    final pin = await showPinEntryDialog(
+      context,
+      profile.displayName,
+      errorMessage: errorMessage,
+      onForgot: () => forgot = true,
+    );
     if (!context.mounted) {
       return const _ProfileActivationResult(ProfileActivationOutcome.cancelled);
+    }
+    if (forgot) {
+      final unlocked = await resetForgottenPin(context, profile);
+      if (!context.mounted) return const _ProfileActivationResult(ProfileActivationOutcome.cancelled);
+      if (unlocked != null) return _activateVerifiedProfile(context, unlocked);
+      errorMessage = null;
+      continue;
     }
     if (pin == null) {
       return const _ProfileActivationResult(ProfileActivationOutcome.cancelled);

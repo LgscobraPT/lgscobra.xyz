@@ -1,9 +1,13 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../utils/initials_palette.dart';
 import '../utils/media_image_helper.dart';
 import '../widgets/app_icon.dart';
+import 'builtin_avatar.dart';
 import 'profile.dart';
 
 class ProfileAvatar extends StatelessWidget {
@@ -69,9 +73,15 @@ class ProfileAvatar extends StatelessWidget {
     final override = avatarUrl;
     final thumb = override != null && override.isNotEmpty ? override : p.avatarThumbUrl;
     if (thumb != null && thumb.isNotEmpty) {
+      final builtin = BuiltinAvatar.parse(thumb);
+      if (builtin != null) return BuiltinAvatarImage(avatar: builtin, size: size);
       return Image(
-        image: MediaImageHelper.serverArtworkProvider(imageUrl: thumb, memWidth: memCacheSize, memHeight: memCacheSize),
+        image:
+            ownPhoto(thumb) ??
+            MediaImageHelper.serverArtworkProvider(imageUrl: thumb, memWidth: memCacheSize, memHeight: memCacheSize),
         fit: BoxFit.cover,
+        // Portraits and posters keep the face, which sits in the upper part.
+        alignment: const Alignment(0, -0.7),
         errorBuilder: (context, error, stackTrace) => _initialFallback(theme, p),
         frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
           if (wasSynchronouslyLoaded || frame != null) return child;
@@ -80,6 +90,20 @@ class ProfileAvatar extends StatelessWidget {
       );
     }
     return _initialFallback(theme, p);
+  }
+
+  static const _photoScheme = 'data:image/png;base64,';
+  static final Map<String, MemoryImage> _photos = {};
+
+  /// A picture from the device, kept whole in the profile so that it needs no
+  /// place on the server.
+  static String encodePhoto(Uint8List png) => '$_photoScheme${base64Encode(png)}';
+
+  static ImageProvider? ownPhoto(String value) {
+    if (!value.startsWith(_photoScheme)) return null;
+    // One provider per photo: the image cache tells them apart by identity.
+    if (_photos.length > 16) _photos.clear();
+    return _photos[value] ??= MemoryImage(base64Decode(value.substring(_photoScheme.length)));
   }
 
   Widget _initialFallback(ThemeData theme, Profile p) {

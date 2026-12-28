@@ -17,6 +17,7 @@ mixin _JellyfinWatchStateMethods on _JellyfinClientInternals {
   /// resets their children recursively, so nothing extra is owed here.
   @override
   Future<void> markWatched(MediaItem item) async {
+    if (ViewerHistory.active case final own?) return _markForViewer(own, item, played: true);
     final response = await _http.post(paths.playedItem(item.id), queryParameters: {'userId': connection.userId});
     throwIfHttpError(response);
 
@@ -40,6 +41,7 @@ mixin _JellyfinWatchStateMethods on _JellyfinClientInternals {
 
   @override
   Future<void> markUnwatched(MediaItem item) async {
+    if (ViewerHistory.active case final own?) return _markForViewer(own, item, played: false);
     final response = await _http.delete(paths.playedItem(item.id), queryParameters: {'userId': connection.userId});
     throwIfHttpError(response);
   }

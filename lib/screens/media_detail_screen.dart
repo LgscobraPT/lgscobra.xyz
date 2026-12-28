@@ -1440,7 +1440,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     final active = isNumeric ? hasRating : metadata.isFavorite == true;
 
     final iconData = isNumeric ? Symbols.star_rounded : Symbols.favorite_rounded;
-    final activeIconColor = isNumeric ? Colors.amber : Colors.redAccent;
+    final activeIconColor = isNumeric ? activeBlue : Colors.redAccent;
     final label = _userRatingChipLabel(metadata);
 
     return ListenableBuilder(

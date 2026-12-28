@@ -30,7 +30,7 @@ jobs:
           .\windows\tool\install-patched-engine.ps1
 
       - name: Build
-        run: flutter build windows --release
+        run: flutter build windows --release --split-debug-info=debug-info
 
       - name: Build installer
         shell: pwsh
@@ -73,7 +73,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
         with:
           name: lgscobra-windows
       # One rolling release that always holds the newest Windows build.

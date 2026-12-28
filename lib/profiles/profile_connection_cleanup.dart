@@ -237,8 +237,7 @@ class ProfileConnectionCleanup {
 }
 
 // [ServerId]-typed for the preference APIs, which drops ids that fail to
-// parse; the twin in profile_detail_screen.dart stays raw so it can be
-// differenced against download keys.
+// parse.
 Set<ServerId> _serverIdsForConnection(Connection connection) {
   return switch (connection) {
     PlexAccountConnection(:final servers) => {

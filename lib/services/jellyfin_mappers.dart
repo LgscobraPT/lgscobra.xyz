@@ -16,6 +16,7 @@ import '../utils/json_utils.dart';
 import '../utils/resolution_label.dart';
 import 'file_info_parser.dart';
 import 'jellyfin_display_metadata.dart';
+import '../profiles/viewer_history.dart';
 
 Map<String, dynamic>? jellyfinFirstVideoStream(Object? streams) {
   if (streams is! List) return null;
@@ -188,12 +189,13 @@ class JellyfinMappers {
   /// backend badge/label. Jellyfin and Emby DTOs are field-identical, so the
   /// mapping itself is shared.
   static MediaItem? mediaItem(
-    Map<String, dynamic> item, {
+    Map<String, dynamic> row, {
     required ServerId serverId,
     String? serverName,
     required JellyfinImageAbsolutizer? absolutizer,
     MediaBrowserDialect dialect = MediaBrowserDialect.jellyfin,
   }) {
+    final item = ViewerHistory.overlay(row);
     final id = item['Id'] as String?;
     if (id == null || id.isEmpty) return null;
     final type = item['Type'] as String?;

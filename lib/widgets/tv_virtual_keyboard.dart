@@ -632,6 +632,7 @@ class _TvVirtualKeyboardDialogState extends State<_TvVirtualKeyboardDialog> {
 
     return Dialog(
       key: const Key('tv_virtual_keyboard_dialog'),
+      constraints: const BoxConstraints(),
       alignment: .bottomCenter,
       insetPadding: .only(
         left: metrics.edgeInset,

@@ -20,12 +20,12 @@ Color colorForName(String name, ThemeData theme) {
 }
 
 const _palette = <Color>[
-  Color(0xFF1565C0), // blue
-  Color(0xFF2E7D32), // green
-  Color(0xFFAD1457), // pink
-  Color(0xFF6A1B9A), // purple
-  Color(0xFF00838F), // teal
-  Color(0xFFE65100), // orange
-  Color(0xFF4527A0), // deep purple
-  Color(0xFFC62828), // red
+  Color(0xFF1E4FA3), // cobalt
+  Color(0xFF0F3A6E), // navy
+  Color(0xFF2B6CB0), // steel blue
+  Color(0xFF14567A), // deep sea
+  Color(0xFF33557F), // slate blue
+  Color(0xFF0B4F8A), // ocean
+  Color(0xFF3D4F66), // slate
+  Color(0xFF1B3B8B), // royal blue
 ];

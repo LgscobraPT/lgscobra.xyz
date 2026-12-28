@@ -2328,6 +2328,11 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     AbortController? abort,
   }) async {
     try {
+      if (await _viewerRows(path, queryParameters, abort: abort) case final own?) {
+        // The history is short enough to page by asking until a page is short.
+        final more = own.length >= requestedSize ? 1 : 0;
+        return LibraryPage<MediaItem>(items: _mapItems(own), totalCount: offset + own.length + more, offset: offset);
+      }
       final response = await _http.get(path, queryParameters: queryParameters, abort: abort);
       throwIfHttpError(response);
       return _pagedItems(
@@ -2847,6 +2852,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     _HubRetryPolicy? retry,
     AbortController? abort,
   }) async {
+    if (await _viewerRows(path, queryParameters, abort: abort) case final own?) return own;
     final response = await _getItemsResponse(path, queryParameters, retry, abort: abort);
     abort?.throwIfAborted();
     throwIfHttpError(response);
@@ -2864,6 +2870,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     bool allowEndpointFailover = true,
   }) async {
     try {
+      if (await _viewerRows(path, queryParameters, abort: abort) case final own?) return own;
       final response = await _getItemsResponse(
         path,
         queryParameters,

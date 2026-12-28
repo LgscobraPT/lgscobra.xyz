@@ -17,6 +17,7 @@ import '../../widgets/focused_scroll_scaffold.dart';
 import '../../widgets/app_icon.dart';
 import '../libraries/state_messages.dart';
 import '../../i18n/strings.g.dart';
+import '../../theme/aurora.dart';
 
 class SyncRulesScreen extends StatefulWidget {
   const SyncRulesScreen({super.key});
@@ -251,7 +252,7 @@ class _SyncRuleTileState extends State<_SyncRuleTile> {
               dense: true,
               visualDensity: const VisualDensity(vertical: -3),
               shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
-              leading: AppIcon(_leadingIcon(), color: rule.enabled ? Colors.teal : null, size: 20),
+              leading: AppIcon(_leadingIcon(), color: rule.enabled ? activeBlue : null, size: 20),
               title: Text(title, maxLines: 1, overflow: .ellipsis),
               subtitle: Column(
                 crossAxisAlignment: .start,

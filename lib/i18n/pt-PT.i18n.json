@@ -2,7 +2,13 @@
   "cinema": {
     "moreInfo": "Mais informações",
     "welcomeTitle": "O que vamos ver hoje?",
-    "welcomeSubtitle": "Inicia sessão e continua de onde ficaste."
+    "welcomeSubtitle": "Inicia sessão e continua de onde ficaste.",
+    "postersTitle": "Os teus filmes na página de login",
+    "postersOffer": "Mostrar as capas dos teus filmes e séries no fundo da página de login, também em dispositivos onde ainda ninguém entrou? Quem abrir essa página vê essas capas, e mais nada.",
+    "postersShow": "Mostrar capas",
+    "postersHint": "Visíveis para quem abre a app, antes de iniciar sessão",
+    "postersFailed": "O servidor não aceitou a alteração.",
+    "signInPage": "Página de login"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -139,7 +145,8 @@
       "clip": "Clip",
       "photo": "Foto",
       "folder": "Pasta"
-    }
+    },
+    "notNow": "Agora não"
   },
   "screens": {
     "licenses": "Licenças",
@@ -1102,10 +1109,35 @@
     "newProfile": "Novo perfil",
     "profileNameHint": "Ex.: Visitas, Crianças, Sala",
     "pinProtectionOptional": "Proteção por PIN (opcional)",
-    "pinExplain": "PIN de 4 dígitos necessário para mudar de perfil.",
+    "pinExplain": "4 dígitos, pedidos sempre que alguém abre este perfil.",
     "continueButton": "Continuar",
     "pinsDontMatch": "Os PINs não correspondem",
-    "tokenIdentityMismatch": "O token do perfil do Plex foi associado a um servidor inesperado"
+    "tokenIdentityMismatch": "O token do perfil do Plex foi associado a um servidor inesperado",
+    "whoIsWatching": "Quem está a ver?",
+    "addProfile": "Adicionar perfil",
+    "manageProfiles": "Gerir perfis",
+    "done": "Concluído",
+    "createProfile": "Criar perfil",
+    "editProfile": "Editar perfil",
+    "createHint": "Cada perfil tem o seu próprio “Continuar a ver”.",
+    "changePhoto": "Mudar a foto",
+    "choosePhoto": "Escolhe uma foto",
+    "pickOwnPhoto": "Usar uma foto minha",
+    "photoCharacters": "Personagens",
+    "photoTitles": "Filmes e séries",
+    "photoSymbols": "Símbolos",
+    "photosUnavailable": "Não foi possível carregar as imagens do servidor.",
+    "photoUnreadable": "Não foi possível ler esse ficheiro como foto.",
+    "saveFailed": "Não foi possível guardar o perfil.",
+    "deleteViewerMessage": "Eliminar ${displayName} e tudo o que já viu?",
+    "otherAccount": "Entrar com outra conta",
+    "forgotPin": "Esqueceste-te do PIN?",
+    "forgotPinMessage": "Escreve a palavra-passe da conta “${user}” para remover o PIN.",
+    "accountPassword": "Palavra-passe da conta",
+    "removePinAction": "Remover PIN",
+    "pinRemoved": "PIN removido.",
+    "wrongPassword": "Essa palavra-passe não está certa.",
+    "passwordCheckFailed": "Não foi possível confirmar a palavra-passe. Tenta outra vez."
   },
   "connections": {
     "sectionTitle": "Ligações",
