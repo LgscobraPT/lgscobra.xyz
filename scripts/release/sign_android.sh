@@ -20,7 +20,7 @@ key=$(mktemp -d)
 trap 'rm -rf "$key"' EXIT
 if ! tr -d '[:space:]' <<<"${ANDROID_SIGNING:?}" | base64 -d 2>/dev/null | tar -xz -C "$key" 2>/dev/null ||
   [[ ! -s $key/key.properties || ! -s $key/upload-keystore.jks ]]; then
-  echo "ANDROID_SIGNING is not complete. Paste the whole text of github-secret.txt again." >&2
+  echo "ANDROID_SIGNING is not complete: set it again, as the top of this script says." >&2
   exit 1
 fi
 property() { sed -n "s/^$1=//p" "$key/key.properties" | tr -d '\r'; }
