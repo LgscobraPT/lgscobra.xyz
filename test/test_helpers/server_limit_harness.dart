@@ -91,6 +91,9 @@ class ServerLimitRun {
   /// Every URL handed to mpv's `loadfile`, in order.
   final List<String> loadfileUrls = [];
 
+  /// Every value written to mpv's `pause`, in order.
+  final List<Object?> pauseWrites = [];
+
   Finder get dialogTitle => find.text(t.messages.serverLimitTitle);
   Finder get playButton => find.text(serverLimitPlayLabel);
 }
@@ -104,6 +107,7 @@ Future<void> runServerLimitPlayer(
   required TranscodeQualityPreset preset,
   required bool Function(int openNumber, String url) refuses,
   required Future<void> Function(ServerLimitRun run) body,
+  TargetPlatform? platform,
 }) async {
   final client = ServerLimitPlexClient();
   final multi = testMultiServer(clients: [client]);
@@ -145,6 +149,10 @@ Future<void> runServerLimitPlayer(
     eventChannelName: 'com.plezy/mpv_player/events',
     methodHandler: (call) async {
       if (call.method == 'initialize') return true;
+      if (call.method == 'setProperty') {
+        final arguments = call.arguments as Map;
+        if (arguments['name'] == 'pause') run.pauseWrites.add(arguments['value']);
+      }
       if (call.method != 'command') return null;
       final args = (call.arguments as Map?)?['args'];
       if (args is! List || args.isEmpty || args.first != 'loadfile') return null;
@@ -184,6 +192,7 @@ Future<void> runServerLimitPlayer(
           ],
           child: MaterialApp(
             navigatorKey: navigator,
+            theme: ThemeData(platform: platform),
             home: const Scaffold(body: Text('Browse')),
           ),
         ),

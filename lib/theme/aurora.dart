@@ -109,6 +109,7 @@ class _AuroraButtonState extends State<AuroraButton> {
     final t = tokens(context);
     final enabled = widget.onPressed != null;
     final radius = BorderRadius.circular(widget.height / 2);
+    final ink = enabled ? t.onAurora : t.onAurora.withValues(alpha: 0.5);
     return Semantics(
       button: true,
       enabled: enabled,
@@ -122,7 +123,7 @@ class _AuroraButtonState extends State<AuroraButton> {
           onTapUp: (_) => setState(() => _pressed = false),
           onTapCancel: () => setState(() => _pressed = false),
           child: AnimatedScale(
-            scale: _pressed
+            scale: _pressed && enabled
                 ? 0.97
                 : _hovered && enabled
                 ? 1.03
@@ -135,11 +136,19 @@ class _AuroraButtonState extends State<AuroraButton> {
               width: widget.expand ? double.infinity : null,
               padding: const EdgeInsets.symmetric(horizontal: 26),
               decoration: BoxDecoration(
-                gradient: t.aurora,
+                gradient: enabled
+                    ? t.aurora
+                    : LinearGradient(colors: [for (final color in t.auroraColors) color.withValues(alpha: 0.4)]),
                 borderRadius: radius,
                 boxShadow: [
                   BoxShadow(
-                    color: t.auroraColors[1].withValues(alpha: _hovered && enabled ? 0.55 : 0.28),
+                    color: t.auroraColors[1].withValues(
+                      alpha: !enabled
+                          ? 0
+                          : _hovered
+                          ? 0.55
+                          : 0.28,
+                    ),
                     blurRadius: _hovered ? 30 : 18,
                     offset: const Offset(0, 6),
                   ),
@@ -148,9 +157,9 @@ class _AuroraButtonState extends State<AuroraButton> {
               child: Center(
                 widthFactor: 1,
                 child: IconTheme.merge(
-                  data: IconThemeData(color: t.onAurora, size: 22),
+                  data: IconThemeData(color: ink, size: 22),
                   child: DefaultTextStyle.merge(
-                    style: TextStyle(color: t.onAurora, fontSize: 15, fontWeight: FontWeight.w700),
+                    style: TextStyle(color: ink, fontSize: 15, fontWeight: FontWeight.w700),
                     child: widget.child,
                   ),
                 ),
@@ -190,10 +199,14 @@ class _GlassButtonState extends State<GlassButton> {
   @override
   Widget build(BuildContext context) {
     final t = tokens(context);
+    final enabled = widget.onPressed != null;
+    final lit = _hovered && enabled;
+    final ink = enabled ? t.text : t.text.withValues(alpha: 0.4);
     final button = Semantics(
       button: true,
+      enabled: enabled,
       child: MouseRegion(
-        cursor: SystemMouseCursors.click,
+        cursor: enabled ? SystemMouseCursors.click : MouseCursor.defer,
         onEnter: (_) => setState(() => _hovered = true),
         onExit: (_) => setState(() => _hovered = false),
         child: GestureDetector(
@@ -204,16 +217,16 @@ class _GlassButtonState extends State<GlassButton> {
             width: widget.round ? widget.size : null,
             padding: widget.round ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 22),
             decoration: BoxDecoration(
-              color: t.text.withValues(alpha: _hovered ? 0.24 : 0.13),
+              color: t.text.withValues(alpha: lit ? 0.24 : 0.13),
               borderRadius: BorderRadius.circular(widget.size / 2),
-              border: Border.all(color: t.text.withValues(alpha: _hovered ? 0.45 : 0.18)),
+              border: Border.all(color: t.text.withValues(alpha: lit ? 0.45 : 0.18)),
             ),
             child: Center(
               widthFactor: 1,
               child: IconTheme.merge(
-                data: IconThemeData(color: t.text, size: widget.size * 0.46),
+                data: IconThemeData(color: ink, size: widget.size * 0.46),
                 child: DefaultTextStyle.merge(
-                  style: TextStyle(color: t.text, fontSize: 15, fontWeight: FontWeight.w600),
+                  style: TextStyle(color: ink, fontSize: 15, fontWeight: FontWeight.w600),
                   child: widget.child,
                 ),
               ),

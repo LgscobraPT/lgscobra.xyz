@@ -6,6 +6,7 @@ import '../../media/ids.dart';
 
 import 'package:flutter/gestures.dart'
     show
+        LongPressGestureRecognizer,
         PointerCancelEvent,
         PointerDeviceKind,
         PointerDownEvent,
@@ -13,6 +14,7 @@ import 'package:flutter/gestures.dart'
         PointerScrollEvent,
         PointerSignalEvent,
         PointerUpEvent,
+        TapGestureRecognizer,
         kDoubleTapTimeout;
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -57,6 +59,7 @@ import '../../services/video_volume_controller.dart';
 import '../../utils/codec_utils.dart';
 import '../../utils/formatters.dart';
 import '../../utils/orientation_helper.dart';
+import '../../utils/interactive_hit_test.dart';
 import '../../utils/platform_detector.dart';
 import '../../utils/player_utils.dart';
 import '../../theme/mono_tokens.dart';
@@ -858,6 +861,9 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
   double? _lastEdgeAdjustmentWriteValue;
   Timer? _edgeAdjustmentIndicatorHideTimer;
   Timer? _edgeAdjustmentIndicatorClearTimer;
+  // What the last play/pause press asked for, until the player reports it.
+  final ValueNotifier<bool?> _requestedPlaying = ValueNotifier<bool?>(null);
+  Timer? _requestedPlayingTimer;
   // Seek throttle
   late final Throttle _seekThrottle;
   Duration? _lastDispatchedTimelineSeek;
@@ -1116,6 +1122,8 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
     _feedbackTimer?.cancel();
     _feedbackHideTimer?.cancel();
     _accumulatedSkipSeconds.dispose();
+    _requestedPlayingTimer?.cancel();
+    _requestedPlaying.dispose();
     _edgeAdjustmentIndicatorHideTimer?.cancel();
     _edgeAdjustmentIndicatorClearTimer?.cancel();
     _edgeAdjustmentLifecycleListener?.dispose();
@@ -1315,12 +1323,25 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                                 },
                                 child: Builder(
                                   builder: (context) {
-                                    return GestureDetector(
-                                      onTapUp: (details) =>
-                                          _handleControlsOverlayTap(details, renderBoxSizeOf(context)),
-                                      onLongPressStart: (_) => _handleLongPressStart(),
-                                      onLongPressEnd: (_) => _handleLongPressEnd(),
-                                      onLongPressCancel: _handleLongPressCancel,
+                                    return RawGestureDetector(
+                                      gestures: {
+                                        TapGestureRecognizer:
+                                            GestureRecognizerFactoryWithHandlers<TapGestureRecognizer>(
+                                              () => TapGestureRecognizer(debugOwner: this),
+                                              (tap) =>
+                                                  tap.onTapUp = (details) =>
+                                                      _handleControlsOverlayTap(details, renderBoxSizeOf(context)),
+                                            ),
+                                        _PictureLongPressRecognizer:
+                                            GestureRecognizerFactoryWithHandlers<_PictureLongPressRecognizer>(
+                                              () => _PictureLongPressRecognizer(debugOwner: this),
+                                              (press) => press
+                                                ..isOnPicture = _isOnPicture
+                                                ..onLongPressStart = ((_) => _handleLongPressStart())
+                                                ..onLongPressEnd = ((_) => _handleLongPressEnd())
+                                                ..onLongPressCancel = _handleLongPressCancel,
+                                            ),
+                                      },
                                       behavior: HitTestBehavior.deferToChild,
                                       child: ValueListenableBuilder<bool>(
                                         valueListenable: widget.hasFirstFrame ?? _fallbackHasFirstFrame,
@@ -1331,19 +1352,11 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                                           // a runtimeType change here would re-inflate the whole
                                           // controls subtree and drop its state.
                                           return RasterizedGradient(
-                                            gradient: hasFrame
-                                                ? LinearGradient(
-                                                    begin: Alignment.topCenter,
-                                                    end: Alignment.bottomCenter,
-                                                    colors: [
-                                                      Colors.black.withValues(alpha: 0.7),
-                                                      Colors.transparent,
-                                                      Colors.transparent,
-                                                      Colors.black.withValues(alpha: 0.7),
-                                                    ],
-                                                    stops: const [0.0, 0.2, 0.8, 1.0],
-                                                  )
-                                                : const LinearGradient(colors: [Colors.black, Colors.black]),
+                                            gradient: !hasFrame
+                                                ? const LinearGradient(colors: [Colors.black, Colors.black])
+                                                : isMobile
+                                                ? _phoneScrim
+                                                : _desktopScrim,
                                             child: child,
                                           );
                                         },
@@ -1372,6 +1385,9 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                                                       onSeekRequested: widget.onSeekRequested,
                                                       onSeekCompleted: widget.onSeekCompleted,
                                                       onPlayPause: () => unawaited(_playOrPause()),
+                                                      requestedPlaying: _requestedPlaying,
+                                                      onSeekBackward: () => unawaited(_seekByTime(forward: false)),
+                                                      onSeekForward: () => unawaited(_seekByTime(forward: true)),
                                                       onCancelAutoHide: widget.chromeController.cancelAutoHide,
                                                       onStartAutoHide: _startHideTimer,
                                                       onBack: widget.onBack,
@@ -1496,7 +1512,7 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                         if (widget.chromeController.contentStripVisible) {
                           return 180.0;
                         }
-                        return isMobile ? 80.0 : 115.0;
+                        return isMobile ? 80.0 : 148.0;
                       }(),
                       child: AnimatedOpacity(
                         opacity: 1.0,
@@ -1508,12 +1524,12 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                     AnimatedPositioned(
                       duration: const Duration(milliseconds: 200),
                       curve: Curves.easeInOut,
-                      top: _showControls ? (isMobile ? 100.0 : 60.0) : 16.0,
+                      top: _showControls ? (isMobile ? 100.0 : 64.0) : 16.0,
                       left: 16,
                       right: 16,
-                      // Clear the bottom controls (same clearance as the skip button) so the
-                      // overlay can shrink to fit instead of being clipped by the screen edge.
-                      bottom: !_showControls ? 16.0 : (isMobile ? 80.0 : 115.0),
+                      // Clear the bottom controls and, on a computer, the title above them,
+                      // so the overlay can shrink to fit instead of covering them.
+                      bottom: !_showControls ? 16.0 : (isMobile ? 80.0 : 216.0),
                       // Align loosens the tight constraints from the fully-anchored Positioned;
                       // without it the card would stretch to fill the whole region.
                       child: Align(
@@ -1540,4 +1556,31 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
       },
     );
   }
+}
+
+/// Darkens the edges the controls stand on and leaves the picture alone.
+const LinearGradient _desktopScrim = LinearGradient(
+  begin: Alignment.topCenter,
+  end: Alignment.bottomCenter,
+  colors: [Color(0x80000000), Color(0x00000000), Color(0x00000000), Color(0x99000308), Color(0xE6000308)],
+  stops: [0.0, 0.16, 0.55, 0.82, 1.0],
+);
+
+/// A phone's controls stand in the middle too, so the whole picture steps back.
+const LinearGradient _phoneScrim = LinearGradient(
+  begin: Alignment.topCenter,
+  end: Alignment.bottomCenter,
+  colors: [Color(0xB3000000), Color(0x66000000), Color(0x66000000), Color(0xCC000308)],
+  stops: [0.0, 0.3, 0.7, 1.0],
+);
+
+/// Holding the picture speeds it up. Holding a control must not: a slow press
+/// on Pause would otherwise lose to this after half a second and do nothing.
+class _PictureLongPressRecognizer extends LongPressGestureRecognizer {
+  _PictureLongPressRecognizer({super.debugOwner});
+
+  late bool Function(Offset globalPosition) isOnPicture;
+
+  @override
+  bool isPointerAllowed(PointerDownEvent event) => isOnPicture(event.position) && super.isPointerAllowed(event);
 }

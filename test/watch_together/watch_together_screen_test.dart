@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:openwatchparty/openwatchparty.dart' as owp;
+import 'package:plezy/focus/focusable_button.dart';
 import 'package:plezy/focus/key_event_utils.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/media_kind.dart';
@@ -12,7 +13,10 @@ import 'package:plezy/watch_together/providers/watch_together_provider.dart';
 import 'package:plezy/watch_together/screens/watch_together_screen.dart';
 import 'package:plezy/watch_together/services/recent_rooms_service.dart';
 import 'package:plezy/watch_together/services/watch_party_relays.dart';
-import 'package:plezy/watch_together/widgets/join_session_dialog.dart';
+import 'package:plezy/watch_together/widgets/cinema_seats.dart';
+import 'package:plezy/watch_together/widgets/room_code_field.dart';
+import 'package:plezy/watch_together/widgets/room_remote.dart';
+import 'package:plezy/watch_together/widgets/watch_panel.dart';
 import 'package:plezy/watch_together/widgets/watch_room_sections.dart';
 
 import '../test_helpers/fake_owp_relay.dart';
@@ -57,16 +61,21 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
   await settleWatchFrames(tester);
 }
 
-bool _enabled(WidgetTester tester, String label) => tester
-    .widget<ButtonStyleButton>(
-      find.ancestor(of: find.text(label), matching: find.byWidgetPredicate((w) => w is ButtonStyleButton)).first,
-    )
-    .enabled;
+bool _enabled(WidgetTester tester, String label) =>
+    tester
+        .widget<FocusableButton>(find.ancestor(of: find.text(label), matching: find.byType(FocusableButton)).first)
+        .onPressed !=
+    null;
+
+/// The room code as the page shows it, one symbol to a box.
+Finder _code(String symbols) => find.byWidgetPredicate((w) => w is RoomCodeBoxes && w.symbols == symbols);
+
+final _hostMark = find.byKey(const ValueKey('host'));
 
 bool _switchOn(WidgetTester tester, String title) =>
     tester.widget<SwitchListTile>(find.widgetWithText(SwitchListTile, title)).value;
 
-Finder _row(String name) => find.widgetWithText(WatchParticipantTile, name);
+Finder _row(String name) => find.widgetWithText(CinemaSeat, name);
 
 owp.Participant _seenBy(WatchTogetherProvider viewer, WatchTogetherProvider who) =>
     viewer.participants.firstWhere((p) => p.peerId == who.myPeerId);
@@ -96,16 +105,16 @@ void main() {
       await _openScreen(tester, host);
       expect(find.text(t.watchTogether.relayPublic), findsOneWidget);
 
-      await tester.tap(find.text(t.watchTogether.createRoom));
+      await _tap(tester, find.text(t.watchTogether.createRoom));
       await world.until(() => host.isConnected, 'the room exists');
       await tester.pump();
 
       expect(world.relay.sent('create'), hasLength(1));
-      expect(find.text('K7M-Q2X'), findsOneWidget);
-      expect(find.text(t.watchTogether.youAreHost), findsOneWidget);
+      expect(_code('K7MQ2X'), findsOneWidget);
+      expect(find.textContaining(t.watchTogether.youAreHost), findsOneWidget);
       final me = _row(t.watchTogether.nameYou(name: 'Anna'));
       expect(me, findsOneWidget);
-      expect(find.descendant(of: me, matching: find.byType(WatchHostBadge)), findsOneWidget);
+      expect(find.descendant(of: me, matching: _hostMark), findsOneWidget);
       expect(find.text(t.watchTogether.roomSettings), findsOneWidget);
       expect(find.text(t.watchTogether.nothingPlayingHost), findsOneWidget);
       expect(find.text(t.watchTogether.endRoom), findsOneWidget);
@@ -119,7 +128,7 @@ void main() {
       final host = world.host();
       await _openScreen(tester, host);
 
-      await tester.tap(find.text(t.watchTogether.createRoom));
+      await _tap(tester, find.text(t.watchTogether.createRoom));
       await world.until(
         () => find.text(t.watchTogether.errors.rateLimited).evaluate().isNotEmpty,
         'the lobby says why',
@@ -130,31 +139,44 @@ void main() {
 
       other.leave();
       await world.until(() => world.relay.peerIds.isEmpty, 'the other room is gone');
-      await tester.tap(find.text(t.watchTogether.createRoom));
+      await _tap(tester, find.text(t.watchTogether.createRoom));
       await world.until(() => host.isConnected, 'the room exists');
       await tester.pump();
       expect(find.text(t.watchTogether.errors.rateLimited), findsNothing);
-      expect(find.text('K7M-Q2X'), findsOneWidget);
+      expect(_code('K7MQ2X'), findsOneWidget);
     });
 
-    _screenTest('Join Room asks for the code and shows the room once joined', (tester, world) async {
+    _screenTest('a room opens with the title and the control chosen for it', (tester, world) async {
+      final host = world.host();
+      final film = watchMovie(id: 'alien');
+      host.planTitle(film);
+      await _openScreen(tester, host);
+      expect(find.text(t.watchTogether.upNext), findsOneWidget);
+      expect(find.text('Alien'), findsOneWidget);
+
+      await _tap(tester, find.text(t.watchTogether.everyone));
+      await _tap(tester, find.text(t.watchTogether.createRoom));
+      await world.until(() => host.control == owp.Control.everyone, 'everyone may control the room');
+      await settleWatchFrames(tester);
+      expect(find.text(t.watchTogether.startForEveryone), findsOneWidget);
+      expect(world.relay.sent('setMedia'), isEmpty, reason: 'nothing starts before the host says so');
+
+      final copied = mockWatchClipboard();
+      await _tap(tester, find.text(t.watchTogether.shareInvite));
+      expect(copied.single, contains('Alien'));
+
+      await world.hostPlays(host, film);
+      await tester.pump();
+      expect(host.plannedTitle, isNull, reason: 'it is on now');
+    });
+
+    _screenTest('a series is started from its own page, where the episode is chosen', (tester, world) async {
       final host = world.host();
       await world.settle(host.createRoom());
-      final guest = world.guest();
-      await _openScreen(tester, guest);
-
-      await tester.tap(find.text(t.watchTogether.joinRoom));
-      await settleWatchFrames(tester);
-      expect(find.byType(JoinRoomDialog), findsOneWidget);
-
-      await tester.enterText(find.byType(TextField), 'k7mq2x');
-      await tester.testTextInput.receiveAction(TextInputAction.go);
-      await world.until(() => guest.isConnected, 'the guest is in');
-      await settleWatchFrames(tester);
-
-      expect(find.byType(JoinRoomDialog), findsNothing);
-      expect(find.text('K7M-Q2X'), findsOneWidget);
-      expect(find.text(t.watchTogether.hostedBy(name: 'Anna')), findsOneWidget);
+      host.planTitle(watchMovie(id: 'show', title: 'Severance', kind: MediaKind.show));
+      await _openScreen(tester, host);
+      expect(find.text(t.watchTogether.chooseEpisode), findsOneWidget);
+      expect(find.text(t.watchTogether.startForEveryone), findsNothing);
     });
 
     _screenTest('recent rooms of this relay are listed; a tile joins its room, makes it again, or says why it cannot', (
@@ -179,7 +201,7 @@ void main() {
       await _tap(tester, find.text('K7M-Q2X'));
       await world.until(() => guest.isConnected, 'the guest is in');
       await tester.pump();
-      expect(find.text(t.watchTogether.hostedBy(name: 'Anna')), findsOneWidget);
+      expect(find.textContaining(t.watchTogether.hostedBy(name: 'Anna')), findsOneWidget);
       expect(guest.isHost, isFalse, reason: 'the room exists, so the tile joins it');
 
       host.endRoom();
@@ -209,7 +231,7 @@ void main() {
         await _tap(tester, find.byTooltip(t.watchTogether.roomActions));
         await tester.tap(find.text(t.watchTogether.renameRoom));
         await settleWatchFrames(tester);
-        await tester.enterText(find.byType(TextField), name);
+        await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), name);
         await tester.tap(find.text(t.common.save));
         await settleWatchFrames(tester);
       }
@@ -259,7 +281,8 @@ void main() {
       await tester.pump(const Duration(seconds: 10));
       await settleWatchFrames(tester);
       await _tap(tester, find.text(t.watchTogether.shareInvite));
-      expect(copied.last, t.watchTogether.inviteMessage(code: 'K7M-Q2X'));
+      expect(copied.last, roomInvite('K7M-Q2X'));
+      expect(roomCodeIn(copied.last), 'K7MQ2X', reason: 'pasted whole, the invite still lets someone in');
       expect(find.text(t.watchTogether.inviteCopied), findsOneWidget);
     });
 
@@ -277,15 +300,16 @@ void main() {
       await _openScreen(tester, host);
 
       final anna = _row(t.watchTogether.nameYou(name: 'Anna'));
-      expect(find.descendant(of: anna, matching: find.byType(WatchHostBadge)), findsOneWidget);
-      expect(find.descendant(of: _row('Ben'), matching: find.byType(WatchHostBadge)), findsNothing);
-      expect(find.descendant(of: _row('Ben'), matching: find.text('Plezy · Connected · Idle')), findsOneWidget);
+      expect(find.descendant(of: anna, matching: _hostMark), findsOneWidget);
+      expect(find.descendant(of: _row('Ben'), matching: _hostMark), findsNothing);
+      expect(find.descendant(of: _row('Ben'), matching: find.text(t.watchTogether.inRoom)), findsOneWidget);
 
       await world.hostPlays(host, alien);
       await world.until(() => guest.isFollowing, 'the guest follows');
       await world.until(() => _seenBy(host, guest).match?.state == owp.MatchState.matched, 'the host sees the match');
+      await world.until(() => host.room?.phase == owp.Phase.playing, 'the room plays');
       await tester.pump();
-      expect(find.descendant(of: _row('Ben'), matching: find.textContaining(t.watchTogether.matchMatched)), findsOne);
+      expect(find.descendant(of: _row('Ben'), matching: find.text(t.watchTogether.watching)), findsOne);
 
       final guestPlayer = screen.players.single;
       guestPlayer.player.emitBuffering(true);
@@ -303,25 +327,26 @@ void main() {
       final guest = world.guest();
       await world.together(host, [guest]);
       await _openScreen(tester, host);
-      expect(_switchOn(tester, t.watchTogether.letEveryoneControl), isFalse);
-      expect(find.text(t.watchTogether.hostControlsPlayback), findsNWidgets(2));
+      bool everyone() => tester.widget<ControlChoice>(find.byType(ControlChoice)).everyone;
+      expect(everyone(), isFalse);
+      expect(find.textContaining(t.watchTogether.hostControlsPlayback), findsOneWidget);
 
-      await _tap(tester, find.text(t.watchTogether.letEveryoneControl));
+      await _tap(tester, find.text(t.watchTogether.everyone));
       await world.until(() => guest.canControl, 'the guest controls playback');
       await tester.pump();
-      expect(_switchOn(tester, t.watchTogether.letEveryoneControl), isTrue);
-      expect(find.text(t.watchTogether.anyoneCanControl), findsNWidgets(2));
+      expect(everyone(), isTrue);
+      expect(find.textContaining(t.watchTogether.anyoneCanControl), findsOneWidget);
 
       await _tap(tester, find.text(t.watchTogether.lockRoom));
       await world.until(() => guest.isLocked, 'the guest sees the lock');
       await tester.pump();
       expect(_switchOn(tester, t.watchTogether.lockRoom), isTrue);
-      expect(find.text(t.watchTogether.roomLocked), findsOneWidget);
+      expect(find.textContaining(t.watchTogether.roomLocked), findsOneWidget);
 
       await _tap(tester, find.text(t.watchTogether.lockRoom));
       await world.until(() => !guest.isLocked, 'the guest sees the unlock');
       await tester.pump();
-      expect(find.text(t.watchTogether.roomLocked), findsNothing);
+      expect(find.textContaining(t.watchTogether.roomLocked), findsNothing);
     });
 
     _screenTest('Make host asks first, then hands the room over', (tester, world) async {
@@ -349,8 +374,8 @@ void main() {
       await settleWatchFrames(tester);
 
       expect(find.text(t.watchTogether.makeHost), findsNothing, reason: 'the actions closed');
-      expect(find.text(t.watchTogether.hostedBy(name: 'Ben')), findsOneWidget);
-      expect(find.descendant(of: _row('Ben'), matching: find.byType(WatchHostBadge)), findsOneWidget);
+      expect(find.textContaining(t.watchTogether.hostedBy(name: 'Ben')), findsOneWidget);
+      expect(find.descendant(of: _row('Ben'), matching: _hostMark), findsOneWidget);
       expect(find.text(t.watchTogether.roomSettings), findsNothing);
       expect(find.text(t.watchTogether.endRoom), findsNothing);
       expect(tester.takeException(), isNull);
@@ -395,7 +420,7 @@ void main() {
       await tester.tap(find.text(t.common.cancel));
       await settleWatchFrames(tester);
       expect(guest.isConnected, isTrue);
-      expect(find.text('K7M-Q2X'), findsOneWidget);
+      expect(_code('K7MQ2X'), findsOneWidget);
 
       await _tap(tester, find.text(t.watchTogether.leaveRoom));
       await tester.tap(find.text(t.watchTogether.leave));
@@ -404,7 +429,7 @@ void main() {
       await settleWatchFrames(tester);
       expect(guest.state.endReason, owp.EndReason.left);
       expect(find.text(t.watchTogether.createRoom), findsOneWidget);
-      expect(find.text('K7M-Q2X'), findsNothing);
+      expect(_code('K7MQ2X'), findsNothing);
     });
 
     _screenTest('End asks first and ends the room for everyone', (tester, world) async {
@@ -427,10 +452,7 @@ void main() {
       expect(find.text(t.watchTogether.createRoom), findsOneWidget);
     });
 
-    _screenTest('the side safe area insets the screen once; its list tiles add none of it again', (
-      tester,
-      world,
-    ) async {
+    _screenTest('the side safe area insets the screen once; its panels add none of it again', (tester, world) async {
       // An iPhone in landscape: 62 logical pixels on each side.
       final ratio = tester.view.devicePixelRatio;
       tester.view.padding = FakeViewPadding(left: 62 * ratio, right: 62 * ratio);
@@ -440,11 +462,11 @@ void main() {
       await world.together(host, [guest]);
       await _openScreen(tester, guest);
 
-      final tile = find.descendant(of: _row('Anna'), matching: find.byType(ListTile)).first;
-      final padding = MediaQuery.paddingOf(tester.element(tile));
+      final panel = find.byType(WatchPanel).first;
+      final padding = MediaQuery.paddingOf(tester.element(panel));
       expect((padding.left, padding.right), (0.0, 0.0));
-      expect(tester.getTopLeft(tile).dx, greaterThanOrEqualTo(62));
-      expect(tester.getTopRight(tile).dx, lessThanOrEqualTo(tester.view.physicalSize.width / ratio - 62));
+      expect(tester.getTopLeft(panel).dx, greaterThanOrEqualTo(62));
+      expect(tester.getTopRight(panel).dx, lessThanOrEqualTo(tester.view.physicalSize.width / ratio - 62));
     });
 
     _screenTest('a guest sees who hosts, but no host settings, End Room or participant actions', (tester, world) async {
@@ -453,9 +475,9 @@ void main() {
       await world.together(host, [guest]);
       await _openScreen(tester, guest);
 
-      expect(find.text(t.watchTogether.hostedBy(name: 'Anna')), findsOneWidget);
+      expect(find.textContaining(t.watchTogether.hostedBy(name: 'Anna')), findsOneWidget);
       expect(find.text(t.watchTogether.nothingPlayingGuest), findsOneWidget);
-      expect(find.descendant(of: _row('Anna'), matching: find.byType(WatchHostBadge)), findsOneWidget);
+      expect(find.descendant(of: _row('Anna'), matching: _hostMark), findsOneWidget);
       expect(find.text(t.watchTogether.roomSettings), findsNothing);
       expect(find.text(t.watchTogether.endRoom), findsNothing);
       expect(find.text(t.watchTogether.leaveRoom), findsOneWidget);
@@ -478,7 +500,7 @@ void main() {
 
       expect(find.text(t.watchTogether.reconnecting), findsOneWidget);
       expect(find.text(t.watchTogether.reconnectingDescription), findsOneWidget);
-      expect(find.text('K7M-Q2X'), findsOneWidget, reason: 'the room stays on screen');
+      expect(_code('K7MQ2X'), findsOneWidget, reason: 'the room stays on screen');
       await world.until(() => !_seenBy(host, guest).connected, 'the host sees the drop');
     });
 
@@ -491,7 +513,7 @@ void main() {
       world.relay.drop(guest.myPeerId!);
       await world.until(() => !_seenBy(host, guest).connected, 'the host sees the drop');
       await tester.pump();
-      expect(find.descendant(of: _row('Ben'), matching: find.text('Plezy · Disconnected')), findsOneWidget);
+      expect(find.descendant(of: _row('Ben'), matching: find.text(t.watchTogether.disconnected)), findsOneWidget);
     });
 
     _screenTest('a video without catalogue identity is marked as not shareable; a movie is not', (tester, world) async {
@@ -502,7 +524,6 @@ void main() {
       await world.hostPlays(host, watchMovie(id: 'alien'));
       await tester.pump();
       expect(find.text('Alien (1979)'), findsWidgets);
-      expect(find.text(t.watchTogether.sharingYourCopy), findsOneWidget);
       expect(find.text(t.watchTogether.notShareable), findsNothing);
 
       await world.hostPlays(host, watchMovie(id: 'home', title: 'Birthday', kind: MediaKind.clip));
@@ -510,6 +531,41 @@ void main() {
       expect(host.media?.kind, owp.MediaKind.video);
       expect(find.text('Birthday'), findsWidgets);
       expect(find.text(t.watchTogether.notShareable), findsOneWidget);
+    });
+
+    _screenTest('the remote moves the room for whoever may control it, with no player open here', (
+      tester,
+      world,
+    ) async {
+      final host = world.host();
+      final guest = world.guest(
+        copies: () => [watchMovie(id: 'g-alien', serverId: watchGuestServerId, version: 'g-hd')],
+      );
+      // The film never opens on this device: it is only a remote.
+      guest.navigatorOpener = (_) async => false;
+      await world.together(host, [guest]);
+      await world.hostPlays(host, watchMovie(id: 'alien'));
+      await world.until(() => guest.hasMedia, 'the guest sees the film');
+      await _openScreen(tester, guest);
+      expect(find.byType(RoomRemote), findsOneWidget);
+      expect(find.byTooltip(t.common.pause), findsNothing, reason: 'only the host controls the room');
+
+      host.setControl(owp.Control.everyone);
+      await world.until(() => guest.canUseRemote, 'the guest may control the room');
+      await tester.pump();
+
+      await _tap(tester, find.byTooltip(t.common.pause));
+      await world.until(() => host.room?.phase == owp.Phase.paused, 'the room is paused');
+      await tester.pump();
+      expect(find.text(t.watchTogether.phasePaused), findsOneWidget);
+
+      final before = guest.roomPosition!;
+      await _tap(tester, find.byTooltip(t.videoControls.seekForwardButton(seconds: 10)));
+      await world.until(() => host.roomPosition! > before, 'the room moved on');
+      expect(host.roomPosition! - before, const Duration(seconds: 10));
+
+      await _tap(tester, find.byTooltip(t.common.play));
+      await world.until(() => host.room?.phase != owp.Phase.paused, 'the room goes on');
     });
 
     _screenTest('Join Current Playback opens the room file for a guest who is not watching it', (tester, world) async {
@@ -591,8 +647,14 @@ void main() {
       await _openScreenWithKeys(tester, world.guest());
       expectWatchFocus(t.watchTogether.createRoom);
 
+      // The code boxes, then their buttons.
+      await pressWatchKey(tester, LogicalKeyboardKey.arrowDown);
+      expect(FocusManager.instance.primaryFocus?.debugLabel, 'RoomCode');
       await pressWatchKey(tester, LogicalKeyboardKey.arrowDown);
       expectWatchFocus(t.watchTogether.joinRoom);
+      await pressWatchKey(tester, LogicalKeyboardKey.arrowRight);
+      expectWatchFocus(t.watchTogether.paste);
+      await pressWatchKey(tester, LogicalKeyboardKey.arrowUp);
       await pressWatchKey(tester, LogicalKeyboardKey.arrowUp);
       expectWatchFocus(t.watchTogether.createRoom);
 
@@ -601,7 +663,7 @@ void main() {
       expect(find.text(WatchTestLauncher.label), findsOneWidget);
     });
 
-    _screenTest('a room created with the keyboard focuses Copy Code; arrows reach every room control', (
+    _screenTest('a room created with the keyboard focuses Share Invite; arrows reach every room control', (
       tester,
       world,
     ) async {
@@ -612,20 +674,21 @@ void main() {
       await world.until(() => host.isConnected, 'the room exists');
       await world.together(host, [guest]);
       await settleWatchFrames(tester);
-      expectWatchFocus(t.watchTogether.copyCode);
+      expectWatchFocus(t.watchTogether.shareInvite);
 
       Future<void> press(LogicalKeyboardKey key, String expected) async {
         await pressWatchKey(tester, key);
         expectWatchFocus(expected);
       }
 
-      await press(LogicalKeyboardKey.arrowRight, t.watchTogether.shareInvite);
-      await press(LogicalKeyboardKey.arrowLeft, t.watchTogether.copyCode);
-      await press(LogicalKeyboardKey.arrowDown, 'Ben');
-      await press(LogicalKeyboardKey.arrowDown, t.watchTogether.letEveryoneControl);
+      await press(LogicalKeyboardKey.arrowRight, t.watchTogether.copyCode);
+      await press(LogicalKeyboardKey.arrowLeft, t.watchTogether.shareInvite);
+      await press(LogicalKeyboardKey.arrowUp, 'Ben');
+      await press(LogicalKeyboardKey.arrowDown, t.watchTogether.shareInvite);
+      await press(LogicalKeyboardKey.arrowDown, t.watchTogether.onlyMe);
+      await press(LogicalKeyboardKey.arrowRight, t.watchTogether.everyone);
       await press(LogicalKeyboardKey.arrowDown, t.watchTogether.lockRoom);
-      await press(LogicalKeyboardKey.arrowDown, t.watchTogether.leaveRoom);
-      await press(LogicalKeyboardKey.arrowRight, t.watchTogether.endRoom);
+      await press(LogicalKeyboardKey.arrowDown, t.watchTogether.endRoom);
       await press(LogicalKeyboardKey.arrowLeft, t.watchTogether.leaveRoom);
       await press(LogicalKeyboardKey.arrowUp, t.watchTogether.lockRoom);
 
@@ -642,9 +705,9 @@ void main() {
       final guest = world.guest();
       await world.together(host, [guest]);
       await _openScreenWithKeys(tester, host);
-      expectWatchFocus(t.watchTogether.copyCode);
+      expectWatchFocus(t.watchTogether.shareInvite);
 
-      await pressWatchKey(tester, LogicalKeyboardKey.arrowDown);
+      await pressWatchKey(tester, LogicalKeyboardKey.arrowUp);
       expectWatchFocus('Ben');
       await pressWatchKey(tester, LogicalKeyboardKey.enter);
       expectWatchFocus(t.watchTogether.makeHost);

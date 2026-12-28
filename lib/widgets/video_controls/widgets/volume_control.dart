@@ -33,6 +33,9 @@ class VolumeControl extends StatefulWidget {
   /// Called on any keyboard activity (to reset hide timer).
   final VoidCallback? onFocusActivity;
 
+  /// Whether there is room for the slider beside the mute button.
+  final bool showSlider;
+
   const VolumeControl({
     super.key,
     required this.volumeController,
@@ -40,6 +43,7 @@ class VolumeControl extends StatefulWidget {
     this.onKeyEvent,
     this.onFocusChange,
     this.onFocusActivity,
+    this.showSlider = true,
   });
 
   @override
@@ -161,8 +165,7 @@ class _VolumeControlState extends State<VolumeControl> {
                   )
                 else
                   muteButton(Colors.white),
-                const SizedBox(width: 8),
-                _buildVolumeSlider(volume, maxVolume),
+                if (widget.showSlider) ...[const SizedBox(width: 8), _buildVolumeSlider(volume, maxVolume)],
               ],
             );
           },
@@ -198,8 +201,9 @@ class _VolumeControlState extends State<VolumeControl> {
             ),
           SliderTheme(
             data: SliderTheme.of(context).copyWith(
-              trackHeight: 8,
+              trackHeight: 4,
               trackGap: 0,
+              thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6, elevation: 0, pressedElevation: 0),
               padding: .zero,
               overlayShape: const RoundSliderOverlayShape(overlayRadius: 0),
               tickMarkShape: SliderTickMarkShape.noTickMark,
@@ -218,7 +222,7 @@ class _VolumeControlState extends State<VolumeControl> {
                 onChanged: widget.volumeController.preview,
                 onChangeEnd: widget.volumeController.commit,
                 activeColor: Colors.white,
-                inactiveColor: Colors.white.withValues(alpha: 0.3),
+                inactiveColor: Colors.white.withValues(alpha: 0.25),
               ),
             ),
           ),

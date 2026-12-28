@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
@@ -10,11 +11,13 @@ import '../../utils/desktop_window_padding.dart';
 import '../../utils/platform_detector.dart';
 import '../../i18n/strings.g.dart';
 import 'player_chrome_controller.dart';
-import 'widgets/circular_control_button.dart';
+import 'icons.dart';
+import 'video_control_button.dart';
 import 'widgets/content_strip.dart';
 import 'widgets/content_strip_panel.dart';
 import 'widgets/first_frame_guard.dart';
 import 'widgets/play_pause_stream_builder.dart';
+import 'widgets/player_play_button.dart';
 import 'widgets/live_timeline_bar.dart';
 import 'widgets/video_controls_header.dart';
 import 'widgets/video_timeline_bar.dart';
@@ -44,6 +47,11 @@ class MobileVideoControls extends StatefulWidget {
   final Future<void> Function(Duration position)? onSeekRequested;
   final Function(Duration)? onSeekCompleted;
   final VoidCallback onPlayPause;
+
+  /// The play state a press just asked for, until the player confirms it.
+  final ValueListenable<bool?>? requestedPlaying;
+  final VoidCallback? onSeekBackward;
+  final VoidCallback? onSeekForward;
   final VoidCallback? onCancelAutoHide;
   final VoidCallback? onStartAutoHide;
   final VoidCallback? onBack;
@@ -101,6 +109,9 @@ class MobileVideoControls extends StatefulWidget {
     this.onScrubStart,
     this.onScrubEnd,
     required this.onPlayPause,
+    this.requestedPlaying,
+    this.onSeekBackward,
+    this.onSeekForward,
     this.onSeekRequested,
     this.onSeekCompleted,
     this.onCancelAutoHide,
@@ -350,46 +361,69 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
   }
 
   Widget _buildPlaybackControlsContent(BuildContext _) {
-    return PlayPauseStreamBuilder(
-      player: widget.player,
-      builder: (context, isPlaying) {
-        return Row(
-          mainAxisAlignment: .center,
-          children: [
-            if (!widget.isLive) ...[
-              CircularControlButton(
-                semanticLabel: t.videoControls.previousButton,
-                icon: Symbols.skip_previous_rounded,
-                iconSize: 48,
-                onPressed: widget.onPrevious,
-              ),
-              const SizedBox(width: 24),
-            ],
-            CircularControlButton(
-              semanticLabel: isPlaying ? t.videoControls.pauseButton : t.videoControls.playButton,
-              icon: isPlaying ? Symbols.pause_rounded : Symbols.play_arrow_rounded,
-              iconSize: 72,
-              onPressed: () {
-                widget.onPlayPause();
-                if (isPlaying) {
-                  widget.onCancelAutoHide?.call();
-                } else {
-                  widget.onStartAutoHide?.call();
-                }
-              },
-            ),
-            if (!widget.isLive) ...[
-              const SizedBox(width: 24),
-              CircularControlButton(
-                semanticLabel: t.videoControls.nextButton,
-                icon: Symbols.skip_next_rounded,
-                iconSize: 48,
-                onPressed: widget.onNext,
-              ),
-            ],
-          ],
-        );
-      },
+    final canSeek = !widget.isLive;
+    final hasPrevious = canSeek && widget.onPrevious != null;
+    final hasNext = canSeek && widget.onNext != null;
+    // Stands in for a missing neighbour, so the play button stays in the middle.
+    const absent = SizedBox(width: 60);
+    return Row(
+      mainAxisAlignment: .center,
+      children: [
+        if (!hasPrevious && hasNext) absent,
+        if (hasPrevious) ...[
+          VideoControlButton(
+            semanticLabel: t.videoControls.previousButton,
+            icon: Symbols.skip_previous_rounded,
+            iconSize: 34,
+            onPressed: widget.onPrevious,
+          ),
+          const SizedBox(width: 10),
+        ],
+        if (canSeek) ...[
+          VideoControlButton(
+            semanticLabel: t.videoControls.seekBackwardButton(seconds: widget.seekTimeSmall),
+            icon: getReplayIcon(widget.seekTimeSmall),
+            iconSize: 38,
+            onPressed: widget.onSeekBackward,
+          ),
+          const SizedBox(width: 18),
+        ],
+        PlayPauseStreamBuilder(
+          player: widget.player,
+          requested: widget.requestedPlaying,
+          builder: (context, isPlaying) => PlayerPlayButton(
+            isPlaying: isPlaying,
+            size: 76,
+            onPressed: () {
+              widget.onPlayPause();
+              if (isPlaying) {
+                widget.onCancelAutoHide?.call();
+              } else {
+                widget.onStartAutoHide?.call();
+              }
+            },
+          ),
+        ),
+        if (canSeek) ...[
+          const SizedBox(width: 18),
+          VideoControlButton(
+            semanticLabel: t.videoControls.seekForwardButton(seconds: widget.seekTimeSmall),
+            icon: getForwardIcon(widget.seekTimeSmall),
+            iconSize: 38,
+            onPressed: widget.onSeekForward,
+          ),
+        ],
+        if (!hasNext && hasPrevious) absent,
+        if (hasNext) ...[
+          const SizedBox(width: 10),
+          VideoControlButton(
+            semanticLabel: t.videoControls.nextButton,
+            icon: Symbols.skip_next_rounded,
+            iconSize: 34,
+            onPressed: widget.onNext,
+          ),
+        ],
+      ],
     );
   }
 

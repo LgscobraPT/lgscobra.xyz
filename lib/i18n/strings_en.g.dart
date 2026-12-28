@@ -4569,8 +4569,92 @@ class Translations$watchTogether$en {
 	/// en: 'Watch Together'
 	String get title => 'Watch Together';
 
-	/// en: 'Watch content in sync with friends and family'
-	String get description => 'Watch content in sync with friends and family';
+	/// en: 'One of you presses play, and everyone sees the same moment.'
+	String get description => 'One of you presses play, and everyone sees the same moment.';
+
+	/// en: 'Movie night, each on their own sofa'
+	String get lobbyTitle => 'Movie night, each on their own sofa';
+
+	/// en: 'What are we watching?'
+	String get tonight => 'What are we watching?';
+
+	/// en: 'Pick it now, or once everyone is in.'
+	String get tonightHint => 'Pick it now, or once everyone is in.';
+
+	/// en: 'Choose a title'
+	String get chooseTitle => 'Choose a title';
+
+	/// en: 'Change'
+	String get changeTitle => 'Change';
+
+	/// en: 'Surprise us'
+	String get surprise => 'Surprise us';
+
+	/// en: 'Search films and series'
+	String get searchLibrary => 'Search films and series';
+
+	/// en: 'Search for a film or series to choose it'
+	String get searchToChoose => 'Search for a film or series to choose it';
+
+	/// en: 'Who can pause and skip?'
+	String get whoControls => 'Who can pause and skip?';
+
+	/// en: 'Only me'
+	String get onlyMe => 'Only me';
+
+	/// en: 'Everyone'
+	String get everyone => 'Everyone';
+
+	/// en: 'Got a code?'
+	String get haveCode => 'Got a code?';
+
+	/// en: 'Up next'
+	String get upNext => 'Up next';
+
+	/// en: 'Start for everyone'
+	String get startForEveryone => 'Start for everyone';
+
+	/// en: 'Choose the episode'
+	String get chooseEpisode => 'Choose the episode';
+
+	/// en: '${name} is choosing what to watch'
+	String hostChoosing({required Object name}) => '${name} is choosing what to watch';
+
+	/// en: 'Playing'
+	String get phasePlaying => 'Playing';
+
+	/// en: 'Getting everyone ready'
+	String get phaseWaiting => 'Getting everyone ready';
+
+	/// en: 'Paused'
+	String get phasePaused => 'Paused';
+
+	/// en: 'Speed for everyone'
+	String get speedForEveryone => 'Speed for everyone';
+
+	/// en: 'In the room'
+	String get inRoom => 'In the room';
+
+	/// en: 'Watching'
+	String get watching => 'Watching';
+
+	/// en: 'Not watching'
+	String get notWatching => 'Not watching';
+
+	/// en: 'Can't find it'
+	String get noCopy => 'Can\'t find it';
+
+	/// en: 'Invite'
+	String get inviteSeat => 'Invite';
+
+	/// en: 'Click for more'
+	String get seatActions => 'Click for more';
+
+	/// en: 'We're watching ${title}.'
+	String inviteTitle({required Object title}) => 'We\'re watching ${title}.';
+
+	/// en: 'No app yet? Get it here: ${url}'
+	String inviteApp({required Object url}) => 'No app yet? Get it here: ${url}';
 
 	/// en: 'Create Room'
 	String get createRoom => 'Create Room';
@@ -4629,8 +4713,8 @@ class Translations$watchTogether$en {
 	/// en: 'Invite copied. Paste it into a message.'
 	String get inviteCopied => 'Invite copied. Paste it into a message.';
 
-	/// en: 'Join my Watch Together room in lgscobra.xyz: open Watch Together, choose Join Room and enter ${code}.'
-	String inviteMessage({required Object code}) => 'Join my Watch Together room in lgscobra.xyz: open Watch Together, choose Join Room and enter ${code}.';
+	/// en: 'Join my Watch Together room in lgscobra.xyz: open Watch Together and enter ${code}.'
+	String inviteMessage({required Object code}) => 'Join my Watch Together room in lgscobra.xyz: open Watch Together and enter ${code}.';
 
 	/// en: 'Open Watch Together session controls'
 	String get openSessionControls => 'Open Watch Together session controls';
@@ -9959,7 +10043,35 @@ extension on Translations {
 			'music.discography.live' => 'Live',
 			'music.discography.compilations' => 'Compilations',
 			'watchTogether.title' => 'Watch Together',
-			'watchTogether.description' => 'Watch content in sync with friends and family',
+			'watchTogether.description' => 'One of you presses play, and everyone sees the same moment.',
+			'watchTogether.lobbyTitle' => 'Movie night, each on their own sofa',
+			'watchTogether.tonight' => 'What are we watching?',
+			'watchTogether.tonightHint' => 'Pick it now, or once everyone is in.',
+			'watchTogether.chooseTitle' => 'Choose a title',
+			'watchTogether.changeTitle' => 'Change',
+			'watchTogether.surprise' => 'Surprise us',
+			'watchTogether.searchLibrary' => 'Search films and series',
+			'watchTogether.searchToChoose' => 'Search for a film or series to choose it',
+			'watchTogether.whoControls' => 'Who can pause and skip?',
+			'watchTogether.onlyMe' => 'Only me',
+			'watchTogether.everyone' => 'Everyone',
+			'watchTogether.haveCode' => 'Got a code?',
+			'watchTogether.upNext' => 'Up next',
+			'watchTogether.startForEveryone' => 'Start for everyone',
+			'watchTogether.chooseEpisode' => 'Choose the episode',
+			'watchTogether.hostChoosing' => ({required Object name}) => '${name} is choosing what to watch',
+			'watchTogether.phasePlaying' => 'Playing',
+			'watchTogether.phaseWaiting' => 'Getting everyone ready',
+			'watchTogether.phasePaused' => 'Paused',
+			'watchTogether.speedForEveryone' => 'Speed for everyone',
+			'watchTogether.inRoom' => 'In the room',
+			'watchTogether.watching' => 'Watching',
+			'watchTogether.notWatching' => 'Not watching',
+			'watchTogether.noCopy' => 'Can\'t find it',
+			'watchTogether.inviteSeat' => 'Invite',
+			'watchTogether.seatActions' => 'Click for more',
+			'watchTogether.inviteTitle' => ({required Object title}) => 'We\'re watching ${title}.',
+			'watchTogether.inviteApp' => ({required Object url}) => 'No app yet? Get it here: ${url}',
 			'watchTogether.createRoom' => 'Create Room',
 			'watchTogether.creatingRoom' => 'Creating room...',
 			'watchTogether.joinRoom' => 'Join Room',
@@ -9979,7 +10091,7 @@ extension on Translations {
 			'watchTogether.codeCopied' => 'Room code copied',
 			'watchTogether.shareInvite' => 'Share Invite',
 			'watchTogether.inviteCopied' => 'Invite copied. Paste it into a message.',
-			'watchTogether.inviteMessage' => ({required Object code}) => 'Join my Watch Together room in lgscobra.xyz: open Watch Together, choose Join Room and enter ${code}.',
+			'watchTogether.inviteMessage' => ({required Object code}) => 'Join my Watch Together room in lgscobra.xyz: open Watch Together and enter ${code}.',
 			'watchTogether.openSessionControls' => 'Open Watch Together session controls',
 			'watchTogether.reconnecting' => 'Reconnecting...',
 			'watchTogether.reconnectingDescription' => 'The connection dropped. You rejoin the room automatically.',
@@ -10302,6 +10414,8 @@ extension on Translations {
 			'companionRemote.remote.volumeUp' => 'Up',
 			'companionRemote.remote.fullscreen' => 'Fullscreen',
 			'companionRemote.remote.subtitles' => 'Subtitles',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.remote.audio' => 'Audio',
 			'companionRemote.remote.searchHint' => 'Search on desktop...',
 			'companionRemote.errors.noNetworkInterface' => 'No network interface found',
@@ -10330,8 +10444,6 @@ extension on Translations {
 			'videoSettings.hdrToneMappingFailed' => 'Couldn\'t change HDR tone mapping — the previous mode is still active.',
 			'videoSettings.audioOutput' => 'Audio Output',
 			'videoSettings.performanceOverlay' => 'Performance Overlay',
-			_ => null,
-		} ?? switch (path) {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Surround',

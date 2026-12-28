@@ -29,9 +29,19 @@ import 'optimized_media_image.dart';
 /// The card that grows out of a poster under the mouse and plays a piece of
 /// the film. One at a time, desktop only.
 abstract final class HoverPreview {
-  static const _dwell = Duration(milliseconds: 550);
+  /// How long the mouse rests on a poster before its card opens.
+  static const _dwell = Duration(milliseconds: 320);
+
+  /// The same for someone going from one card to the next.
+  static const _nextDwell = Duration(milliseconds: 140);
+  static const _streak = Duration(milliseconds: 900);
+
+  /// A mouse passing over a poster stays shorter than this. From here on the
+  /// card is likely enough to fetch what it needs.
+  static const _glance = Duration(milliseconds: 90);
 
   static _PreviewHandle? _open;
+  static final Stopwatch _sinceClosed = Stopwatch();
   static bool _muted = true;
 
   static bool supports(BuildContext context, MediaItem item) =>
@@ -57,32 +67,63 @@ class HoverPreviewRegion extends StatefulWidget {
 }
 
 class _HoverPreviewRegionState extends State<HoverPreviewRegion> {
+  Timer? _glance;
   Timer? _dwell;
   _PreviewHandle? _handle;
 
   @override
   void dispose() {
-    _dwell?.cancel();
+    _cancel();
     _handle?.close(immediately: true);
     super.dispose();
   }
 
-  void _show() {
-    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
+  void _cancel() {
+    _glance?.cancel();
+    _dwell?.cancel();
+  }
+
+  /// The poster and the space around it, or null where no card may open.
+  ({OverlayState overlay, Rect card, Size bounds})? _place() {
+    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) return null;
     final overlay = Overlay.of(context);
     final box = context.findRenderObject();
     final overlayBox = overlay.context.findRenderObject();
-    if (box is! RenderBox || overlayBox is! RenderBox || !box.hasSize) return;
+    if (box is! RenderBox || overlayBox is! RenderBox || !box.hasSize) return null;
     final card = box.localToGlobal(Offset.zero, ancestor: overlayBox) & box.size;
+    return (overlay: overlay, card: card, bounds: overlayBox.size);
+  }
+
+  void _prepare() {
+    final place = _place();
+    if (place == null) return;
+    final client = context.getMediaClientForItemOrNull(widget.item);
+    final layout = _PreviewLayout(place.card, place.bounds);
+    unawaited(
+      OptimizedMediaImage.precache(
+        context,
+        client: client,
+        imagePath: _previewArt(widget.item),
+        width: layout.width,
+        height: layout.mediaHeight,
+        imageType: ImageType.art,
+      ),
+    );
+    _PreviewPlayback.prepare(widget.item, client);
+  }
+
+  void _show() {
+    final place = _place();
+    if (place == null) return;
     HoverPreview.dismiss();
     _handle = _PreviewHandle(
-      overlay: overlay,
+      overlay: place.overlay,
       item: widget.item,
       client: context.getMediaClientForItemOrNull(widget.item),
-      card: card,
-      bounds: overlayBox.size,
+      card: place.card,
+      bounds: place.bounds,
       onOpen: widget.onOpen,
-      theme: InheritedTheme.capture(from: context, to: overlay.context),
+      theme: InheritedTheme.capture(from: context, to: place.overlay.context),
       onClosed: () => _handle = null,
     );
   }
@@ -90,22 +131,52 @@ class _HoverPreviewRegionState extends State<HoverPreviewRegion> {
   @override
   Widget build(BuildContext context) {
     return Listener(
-      onPointerDown: (_) => _dwell?.cancel(),
+      onPointerDown: (_) => _cancel(),
       child: MouseRegion(
         onEnter: (event) {
           // A held button is a drag or a click in progress, not a look.
           if (event.buttons != 0) return;
-          _dwell?.cancel();
-          _dwell = Timer(HoverPreview._dwell, _show);
+          _cancel();
+          final closed = HoverPreview._sinceClosed;
+          final onAStreak = closed.isRunning && closed.elapsed < HoverPreview._streak;
+          _glance = Timer(HoverPreview._glance, _prepare);
+          _dwell = Timer(onAStreak ? HoverPreview._nextDwell : HoverPreview._dwell, _show);
         },
         onExit: (_) {
-          _dwell?.cancel();
+          _cancel();
           _handle?.scheduleCloseUnlessEntered();
         },
         child: widget.child,
       ),
     );
   }
+}
+
+String? _previewArt(MediaItem item) =>
+    item.heroArtCandidates(containerAspectRatio: 16 / 9).firstOrNull ?? item.thumbPath;
+
+/// Where the card stands: over its poster, as far as the window allows.
+class _PreviewLayout {
+  _PreviewLayout(this.card, Size bounds)
+    : width = math.min<double>(math.max<double>(card.width * 1.28, 380), bounds.width - 32),
+      _bounds = bounds;
+
+  static const double _infoHeight = 142;
+
+  final Rect card;
+  final Size _bounds;
+  final double width;
+
+  double get mediaHeight => width * 9 / 16;
+  double get height => mediaHeight + _infoHeight;
+  double get left => (card.center.dx - width / 2).clamp(16.0, math.max(16.0, _bounds.width - width - 16)).toDouble();
+  double get top => (card.center.dy - height / 2).clamp(76.0, math.max(76.0, _bounds.height - height - 16)).toDouble();
+
+  /// The poster's middle within the card, which grows out of it.
+  Alignment get origin => Alignment(
+    ((card.center.dx - left) / width * 2 - 1).clamp(-1.0, 1.0),
+    ((card.center.dy - top) / height * 2 - 1).clamp(-1.0, 1.0),
+  );
 }
 
 class _PreviewHandle {
@@ -150,6 +221,9 @@ class _PreviewHandle {
     if (_closed) return;
     _closed = true;
     if (HoverPreview._open == this) HoverPreview._open = null;
+    HoverPreview._sinceClosed
+      ..reset()
+      ..start();
     onClosed();
     final card = _key.currentState;
     if (immediately || card == null) {
@@ -175,42 +249,68 @@ class _PreviewCard extends StatefulWidget {
   State<_PreviewCard> createState() => _PreviewCardState();
 }
 
-class _PreviewCardState extends State<_PreviewCard> with SingleTickerProviderStateMixin {
+class _PreviewCardState extends State<_PreviewCard> with TickerProviderStateMixin {
   late final AnimationController _entrance = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 340),
-    reverseDuration: const Duration(milliseconds: 160),
+    duration: const Duration(milliseconds: 260),
+    reverseDuration: const Duration(milliseconds: 130),
   );
   late final CurvedAnimation _curve = CurvedAnimation(
     parent: _entrance,
     curve: Easing.emphasizedDecelerate,
     reverseCurve: Curves.easeIn,
   );
+  late final Animation<double> _scale = Tween<double>(begin: 0.8, end: 1).animate(_curve);
+
+  /// The still over the moving picture, which it gives way to.
+  late final AnimationController _still = AnimationController(
+    vsync: this,
+    value: 1,
+    duration: const Duration(milliseconds: 320),
+  );
+  late final Animation<double> _stillOpacity = _still.drive(CurveTween(curve: Curves.easeOut));
+  late final _PreviewLayout _layout = _PreviewLayout(widget.handle.card, widget.handle.bounds);
   late final _PreviewPlayback _playback = _PreviewPlayback(widget.handle.item, widget.handle.client);
+
+  /// The picture sits in the window at fixed coordinates, so it is only shown
+  /// once the card has stopped growing.
+  bool _settled = false;
 
   MediaItem get _item => widget.handle.item;
 
   @override
   void initState() {
     super.initState();
-    // The picture sits in the window at fixed coordinates, so it starts once
-    // the card has stopped growing.
     unawaited(
       _entrance.forward().then((_) {
-        if (mounted) unawaited(_playback.start());
+        if (!mounted) return;
+        setState(() => _settled = true);
+        _syncStill();
       }),
     );
+    _playback.addListener(_syncStill);
+    unawaited(_playback.start());
     GestureBinding.instance.pointerRouter.addGlobalRoute(_handlePointer);
   }
 
   @override
   void dispose() {
     GestureBinding.instance.pointerRouter.removeGlobalRoute(_handlePointer);
+    _playback.removeListener(_syncStill);
     unawaited(_playback.stop());
     _playback.dispose();
+    _still.dispose();
     _curve.dispose();
     _entrance.dispose();
     super.dispose();
+  }
+
+  void _syncStill() {
+    if (_settled && _playback.hasPicture.value) {
+      unawaited(_still.reverse());
+    } else {
+      _still.value = 1;
+    }
   }
 
   void _handlePointer(PointerEvent event) {
@@ -234,38 +334,22 @@ class _PreviewCardState extends State<_PreviewCard> with SingleTickerProviderSta
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
-    final card = widget.handle.card;
-    final bounds = widget.handle.bounds;
-    final width = math.min<double>(math.max<double>(card.width * 1.28, 380), bounds.width - 32);
-    final mediaHeight = width * 9 / 16;
-    const infoHeight = 142.0;
-    final height = mediaHeight + infoHeight;
-    final left = (card.center.dx - width / 2).clamp(16.0, math.max(16.0, bounds.width - width - 16)).toDouble();
-    final top = (card.center.dy - height / 2).clamp(76.0, math.max(76.0, bounds.height - height - 16)).toDouble();
-    final art = _item.heroArtCandidates(containerAspectRatio: 16 / 9);
+    final width = _layout.width;
+    final mediaHeight = _layout.mediaHeight;
     final radius = BorderRadius.circular(18);
 
     return Stack(
       children: [
         Positioned(
-          left: left,
-          top: top,
+          left: _layout.left,
+          top: _layout.top,
           width: width,
-          height: height,
-          child: AnimatedBuilder(
-            animation: _curve,
-            builder: (context, child) => Opacity(
-              opacity: _curve.value.clamp(0.0, 1.0),
-              child: Transform.scale(
-                scale: 0.78 + 0.22 * _curve.value,
-                // Grows out of the poster rather than out of its own middle.
-                alignment: Alignment(
-                  ((card.center.dx - left) / width * 2 - 1).clamp(-1.0, 1.0),
-                  ((card.center.dy - top) / height * 2 - 1).clamp(-1.0, 1.0),
-                ),
-                child: child,
-              ),
-            ),
+          height: _layout.height,
+          // The card is painted once; growing and fading only move the result.
+          child: _PreviewEntrance(
+            opacity: _curve,
+            scale: _scale,
+            origin: _layout.origin,
             child: MouseRegion(
               onEnter: (_) => widget.handle.entered = true,
               onExit: (_) => widget.handle.close(),
@@ -273,8 +357,11 @@ class _PreviewCardState extends State<_PreviewCard> with SingleTickerProviderSta
                 decoration: BoxDecoration(
                   borderRadius: radius,
                   boxShadow: [
-                    BoxShadow(color: Colors.black.withValues(alpha: 0.6), blurRadius: 40, offset: const Offset(0, 18)),
-                    BoxShadow(color: tk.auroraColors[1].withValues(alpha: 0.30), blurRadius: 50),
+                    BoxShadow(
+                      color: Color.lerp(Colors.black, tk.auroraColors[1], 0.35)!.withValues(alpha: 0.6),
+                      blurRadius: 28,
+                      offset: const Offset(0, 12),
+                    ),
                   ],
                 ),
                 child: Material(
@@ -290,7 +377,7 @@ class _PreviewCardState extends State<_PreviewCard> with SingleTickerProviderSta
                             width: width,
                             child: ClipRRect(
                               borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
-                              child: _buildPicture(art, width, mediaHeight),
+                              child: _buildPicture(width, mediaHeight),
                             ),
                           ),
                         ),
@@ -307,26 +394,29 @@ class _PreviewCardState extends State<_PreviewCard> with SingleTickerProviderSta
     );
   }
 
-  Widget _buildPicture(List<String> art, double width, double height) {
+  Widget _buildPicture(double width, double height) {
     final tk = tokens(context);
     return ListenableBuilder(
       listenable: _playback,
       builder: (context, _) {
-        final player = _playback.player;
+        final player = _settled ? _playback.player : null;
         return Stack(
           fit: StackFit.expand,
           children: [
-            OptimizedMediaImage(
-              client: widget.handle.client,
-              imagePath: art.firstOrNull ?? _item.thumbPath,
-              width: width,
-              height: height,
-              imageType: ImageType.art,
-            ),
             if (player != null) ...[
               Video(player: player, hasFirstFrame: _playback.hasPicture, backgroundColor: Colors.transparent),
               if (_playback.hasPicture.value) const _VideoWindow(),
             ],
+            FadeTransition(
+              opacity: _stillOpacity,
+              child: OptimizedMediaImage(
+                client: widget.handle.client,
+                imagePath: _previewArt(_item),
+                width: width,
+                height: height,
+                imageType: ImageType.art,
+              ),
+            ),
             DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -447,6 +537,26 @@ class _PreviewCardState extends State<_PreviewCard> with SingleTickerProviderSta
   }
 }
 
+/// Grows [child] out of [origin] while it fades in.
+class _PreviewEntrance extends StatelessWidget {
+  const _PreviewEntrance({required this.opacity, required this.scale, required this.origin, required this.child});
+
+  final Animation<double> opacity;
+  final Animation<double> scale;
+  final Alignment origin;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+    opacity: opacity,
+    child: ScaleTransition(
+      scale: scale,
+      alignment: origin,
+      child: RepaintBoundary(child: child),
+    ),
+  );
+}
+
 /// Opens a hole in the interface: mpv draws in the window behind it.
 class _VideoWindow extends LeafRenderObjectWidget {
   const _VideoWindow();
@@ -469,11 +579,107 @@ class _RenderVideoWindow extends RenderBox {
   }
 }
 
-/// One muted mpv player for one preview.
+/// What each title plays, asked for once and kept while people browse.
+abstract final class _PreviewSources {
+  static const _limit = 60;
+  static final Map<String, Future<({String url, Duration start})?>> _known = {};
+
+  static Future<({String url, Duration start})?> of(MediaItem item, JellyfinClient client) {
+    // Where to start moves along with what has been watched.
+    final key = '${item.globalKey}@${item.viewOffsetMs}';
+    final known = _known.remove(key);
+    if (known != null) return _known[key] = known;
+    if (_known.length >= _limit) _known.remove(_known.keys.first);
+    final source = client.resolvePreviewStream(item);
+    source.then<void>((_) {}, onError: (Object _) => _known.remove(key));
+    return _known[key] = source;
+  }
+}
+
+/// The mpv player behind the previews.
+///
+/// Starting one takes longer than anything else about a preview, so it starts
+/// while the mouse is still resting on the poster and stays for the next one.
+abstract final class _PreviewEngine {
+  static const _idle = Duration(seconds: 45);
+
+  static Player? _player;
+  static Future<Player>? _ready;
+  static Future<void> _closing = Future.value();
+  static Timer? _retirement;
+
+  static Future<Player> acquire() {
+    _retirement?.cancel();
+    return _ready ??= _start();
+  }
+
+  /// Gives the player back; it goes if nobody asks for it again soon.
+  static void release() {
+    _retirement?.cancel();
+    if (_ready != null) _retirement = Timer(_idle, () => unawaited(close()));
+  }
+
+  static bool owns(PlayerNative player) => identical(player, _player);
+
+  static Future<Player> _start() async {
+    await _closing;
+    PlayerNative.beforeVideoCore = _PreviewPlayback._yieldTo;
+    final player = _player = Player();
+    try {
+      await player.setProperty('hwdec', 'auto-safe');
+    } catch (_) {
+      _ready = null;
+      _player = null;
+      _closing = _dispose(player);
+      rethrow;
+    }
+    await Future.wait([
+      for (final MapEntry(:key, :value) in const {
+        'sid': 'no',
+        'panscan': '1.0',
+        // The nearest key frame will do, and it is there much sooner.
+        'hr-seek': 'no',
+        // A small picture needs none of the film's own finesse.
+        'scale': 'bilinear',
+        'cscale': 'bilinear',
+        'dscale': 'bilinear',
+        'deband': 'no',
+        'vd-lavc-fast': 'yes',
+        'vd-lavc-skiploopfilter': 'nonref',
+        'demuxer-lavf-analyzeduration': '1',
+        // Small buffers: a glance at a poster should not pull down a film.
+        'demuxer-max-bytes': '24MiB',
+        'demuxer-max-back-bytes': '1MiB',
+        'demuxer-readahead-secs': '6',
+      }.entries)
+        player.setProperty(key, value).catchError((Object error) {
+          appLogger.d('Hover preview: $key not applied', error: error);
+        }),
+    ]);
+    return player;
+  }
+
+  static Future<void> close() {
+    _retirement?.cancel();
+    final ready = _ready;
+    if (ready == null) return _closing;
+    _ready = null;
+    return _closing = ready.then<void>((player) {
+      if (identical(_player, player)) _player = null;
+      return _dispose(player);
+    }, onError: (Object _) {});
+  }
+
+  static Future<void> _dispose(Player player) => player.dispose().catchError((Object error) {
+    appLogger.w('Hover preview player did not close cleanly', error: error);
+  });
+}
+
+/// One preview's turn at the shared player.
 class _PreviewPlayback extends ChangeNotifier {
   _PreviewPlayback(this._item, this._client);
 
-  /// Ends of the previews before this one; the native player is a single slot.
+  /// Ends of the previews before this one.
   static Future<void> _previous = Future.value();
   static _PreviewPlayback? _current;
 
@@ -492,29 +698,40 @@ class _PreviewPlayback extends ChangeNotifier {
 
   bool get muted => HoverPreview._muted;
 
+  /// Fetches what a preview of [item] needs before anyone asks to see it.
+  static void prepare(MediaItem item, MediaServerClient? client) {
+    if (client is! JellyfinClient) return;
+    unawaited(_PreviewSources.of(item, client).then<void>((_) {}, onError: (Object _) {}));
+    unawaited(_PreviewEngine.acquire().then<void>((_) {}, onError: (Object _) {}));
+    if (_current == null) _PreviewEngine.release();
+  }
+
+  /// The native side holds one video player: a film takes it from here.
   static Future<void> _yieldTo(PlayerNative newcomer) async {
-    final current = _current;
-    if (identical(current?.player, newcomer)) return;
-    await current?.stop();
+    if (_PreviewEngine.owns(newcomer)) return;
+    await _current?.stop();
     await _previous;
+    await _PreviewEngine.close();
   }
 
   Future<void> start() async {
     final client = _client;
     if (client is! JellyfinClient) return;
-    PlayerNative.beforeVideoCore = _yieldTo;
     await _previous;
     if (_stopping != null) return;
     _current = this;
     try {
-      final source = await client.resolvePreviewStream(_item);
-      if (source == null || _stopping != null) return;
-      final player = this.player = Player();
+      final engine = _PreviewEngine.acquire();
+      final source = await _PreviewSources.of(_item, client);
+      final player = await engine;
+      if (_stopping != null) return;
+      if (source == null) return await stop();
+      this.player = player;
       _firstPicture = player.streams.playbackRestart.listen((_) {
         if (_stopping != null || hasPicture.value) return;
         _timeout?.cancel();
         // The decoder is ready a little before its first picture is on screen.
-        _timeout = Timer(const Duration(milliseconds: 250), () {
+        _timeout = Timer(const Duration(milliseconds: 80), () {
           if (_stopping != null) return;
           hasPicture.value = true;
           notifyListeners();
@@ -524,19 +741,8 @@ class _PreviewPlayback extends ChangeNotifier {
         if (completed) unawaited(stop());
       });
       _timeout = Timer(_patience, () => unawaited(stop()));
-      // Small buffers: a glance at a poster should not pull down a film.
-      for (final MapEntry(:key, :value) in {
-        'hwdec': 'auto-safe',
-        'mute': muted ? 'yes' : 'no',
-        'sid': 'no',
-        'panscan': '1.0',
-        'demuxer-max-bytes': '24MiB',
-        'demuxer-max-back-bytes': '1MiB',
-        'demuxer-readahead-secs': '6',
-      }.entries) {
-        await player.setProperty(key, value);
-        if (_stopping != null) return;
-      }
+      await _applySound(player);
+      if (_stopping != null) return;
       notifyListeners();
       await player.open(Media(source.url, start: source.start));
     } catch (error, stackTrace) {
@@ -545,10 +751,17 @@ class _PreviewPlayback extends ChangeNotifier {
     }
   }
 
+  /// Without sound there is no audio track to fetch and decode either.
+  Future<void> _applySound(Player player) async {
+    await player.setProperty('mute', muted ? 'yes' : 'no');
+    await player.setProperty('aid', muted ? 'no' : 'auto');
+  }
+
   Future<void> toggleMuted() async {
     HoverPreview._muted = !HoverPreview._muted;
     notifyListeners();
-    await player?.setProperty('mute', muted ? 'yes' : 'no');
+    final player = this.player;
+    if (player != null) await _applySound(player);
   }
 
   Future<void> stop() => _stopping ??= _stop();
@@ -559,15 +772,18 @@ class _PreviewPlayback extends ChangeNotifier {
     this.player = null;
     hasPicture.value = false;
     if (!_disposed) notifyListeners();
-    if (identical(_current, this)) _current = null;
     unawaited(_firstPicture?.cancel());
     unawaited(_finished?.cancel());
-    if (player == null) return;
-    final done = player.dispose().catchError((Object error) {
-      appLogger.w('Hover preview player did not close cleanly', error: error);
-    });
-    _previous = done;
-    await done;
+    if (!identical(_current, this)) return;
+    _current = null;
+    if (player != null) {
+      final done = player.stop().catchError((Object error) {
+        appLogger.d('Hover preview did not stop cleanly', error: error);
+      });
+      _previous = done;
+      await done;
+    }
+    if (_current == null) _PreviewEngine.release();
   }
 
   @override

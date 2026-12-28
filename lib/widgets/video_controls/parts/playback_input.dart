@@ -207,12 +207,20 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
     // Rewind-on-resume keys off the *resolved* intent, not the current state:
     // a directed pause on an already-paused video must leave the position
     // untouched instead of jumping backwards.
+    final unconfirmed = _requestedPlaying.value;
+    final playing = unconfirmed ?? widget.player.state.playing;
     final willPlay = switch (command) {
       TransportCommand.play => true,
       TransportCommand.pause => false,
-      TransportCommand.toggle => !widget.player.state.playing,
+      TransportCommand.toggle => !playing,
     };
-    if (willPlay && !widget.player.state.playing && _rewindOnResume > 0) {
+    // The player still reports the state before the last press, so its own
+    // toggle would repeat that press instead of undoing it.
+    if (command == TransportCommand.toggle && unconfirmed != null) {
+      command = willPlay ? TransportCommand.play : TransportCommand.pause;
+    }
+    _showRequestedPlaying(willPlay);
+    if (willPlay && !playing && _rewindOnResume > 0) {
       final target = widget.player.state.position - Duration(seconds: _rewindOnResume);
       final clamped = clampSeekPosition(widget.player, target);
       await (widget.onSeekRequested ?? widget.player.seek)(clamped);
@@ -227,6 +235,24 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
       TransportCommand.pause => widget.player.pause(),
       TransportCommand.toggle => widget.player.playOrPause(),
     };
+  }
+
+  /// Shows the pressed state at once, and until the player reports it or has
+  /// had a fair chance to.
+  void _showRequestedPlaying(bool playing) {
+    _requestedPlayingTimer?.cancel();
+    if (widget.player.state.playing == playing) {
+      _requestedPlaying.value = null;
+      return;
+    }
+    _requestedPlaying.value = playing;
+    _requestedPlayingTimer = Timer(const Duration(milliseconds: 1500), () => _requestedPlaying.value = null);
+  }
+
+  void _confirmRequestedPlaying(bool playing) {
+    if (_requestedPlaying.value != playing) return;
+    _requestedPlayingTimer?.cancel();
+    _requestedPlaying.value = null;
   }
 
   /// Throttled seek for timeline slider - executes immediately then throttles to 200ms.
@@ -901,6 +927,10 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
   /// supplies a handler (Watch Together declares it to the room), else
   /// directly on the player.
   Future<void> _requestRate(double rate) => (widget.onRateRequested ?? widget.player.setRate)(rate);
+
+  /// Whether a press there is on the picture rather than on one of the controls.
+  bool _isOnPicture(Offset globalPosition) =>
+      !hasControlAt(_chromeScopeNode.context?.findRenderObject(), globalPosition);
 
   /// Handle long-press start - activate 2x speed
   void _handleLongPressStart() {

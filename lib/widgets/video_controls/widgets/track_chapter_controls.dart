@@ -18,7 +18,9 @@ import '../sheets/video_settings_sheet.dart';
 import '../../../utils/track_label_builder.dart';
 import '../video_control_button.dart';
 
-/// Row of track and chapter control buttons for the video player
+/// The buttons at the end of the player's controls: tracks, chapters, queue,
+/// settings, then the screen lock on a phone or fullscreen on a computer.
+/// Anything used once per film at most lives in the settings sheet instead.
 class TrackChapterControls extends StatelessWidget {
   final Player player;
   final List<MediaChapter> chapters;
@@ -143,44 +145,6 @@ class TrackChapterControls extends StatelessWidget {
         final buttons = <Widget>[];
         int buttonIndex = 0;
 
-        buttons.add(
-          ListenableBuilder(
-            listenable: SleepTimerService(),
-            builder: (context, _) {
-              final sleepTimer = SleepTimerService();
-              final shaderService = state.shaderService;
-              final isShaderActive =
-                  shaderService != null && shaderService.isSupported && shaderService.currentPreset.isEnabled;
-              final isZoomActive = (state.videoZoomScale - 1.0).abs() > 0.0001;
-              final isActive =
-                  sleepTimer.isActive ||
-                  state.audioSyncOffset != 0 ||
-                  state.subtitleSyncOffset != 0 ||
-                  isShaderActive ||
-                  isZoomActive;
-              return _buildTrackButton(
-                buttonIndex: 0,
-                icon: Symbols.tune_rounded,
-                isActive: isActive,
-                checked: isActive,
-                tooltip: t.videoControls.settingsButton,
-                semanticValue: _versionQualitySemanticValue(),
-                semanticLabel: t.videoControls.settingsButton,
-                buttons: buttons,
-                onPressed: () {
-                  state.onCancelAutoHide?.call();
-                  OverlaySheetController.of(context)
-                      .show(
-                        builder: (_) => VideoSettingsSheet(player: player, trackControlsState: state),
-                      )
-                      .whenComplete(() => state.onStartAutoHide?.call());
-                },
-              );
-            },
-          ),
-        );
-        buttonIndex++;
-
         {
           final currentIndex = buttonIndex;
           buttons.add(
@@ -268,54 +232,44 @@ class TrackChapterControls extends StatelessWidget {
           buttonIndex++;
         }
 
-        if (state.onTogglePIPMode != null) {
-          final currentIndex = buttonIndex;
-          buttons.add(
-            _buildTrackButton(
-              buttonIndex: currentIndex,
-              icon: Symbols.picture_in_picture_alt_rounded,
-              tooltip: t.videoControls.pipButton,
-              semanticLabel: t.videoControls.pipButton,
-              buttons: buttons,
-              onPressed: state.onTogglePIPMode,
-            ),
-          );
-          buttonIndex++;
-        }
-
-        // BoxFit mode button
-        if (state.onCycleBoxFitMode != null) {
-          final currentIndex = buttonIndex;
-          buttons.add(
-            _buildTrackButton(
-              buttonIndex: currentIndex,
-              icon: _getBoxFitIcon(state.boxFitMode),
-              tooltip: _getBoxFitTooltip(state.boxFitMode),
-              semanticLabel: t.videoControls.aspectRatioButton,
-              semanticValue: _getBoxFitTooltip(state.boxFitMode),
-              buttons: buttons,
-              onPressed: state.onCycleBoxFitMode,
-            ),
-          );
-          buttonIndex++;
-        }
-
-        // Rotation lock button (mobile only, not on TV since screens don't rotate)
-        if (isMobile && !PlatformDetector.isTV()) {
-          final currentIndex = buttonIndex;
-          buttons.add(
-            _buildTrackButton(
-              buttonIndex: currentIndex,
-              icon: state.isRotationLocked ? Symbols.screen_lock_rotation_rounded : Symbols.screen_rotation_rounded,
-              tooltip: state.isRotationLocked ? t.videoControls.unlockRotation : t.videoControls.lockRotation,
-              semanticLabel: t.videoControls.rotationLockButton,
-              checked: state.isRotationLocked,
-              buttons: buttons,
-              onPressed: state.onToggleRotationLock,
-            ),
-          );
-          buttonIndex++;
-        }
+        final settingsIndex = buttonIndex;
+        buttons.add(
+          ListenableBuilder(
+            listenable: SleepTimerService(),
+            builder: (context, _) {
+              final sleepTimer = SleepTimerService();
+              final shaderService = state.shaderService;
+              final isShaderActive =
+                  shaderService != null && shaderService.isSupported && shaderService.currentPreset.isEnabled;
+              final isZoomActive = (state.videoZoomScale - 1.0).abs() > 0.0001;
+              final isActive =
+                  sleepTimer.isActive ||
+                  state.audioSyncOffset != 0 ||
+                  state.subtitleSyncOffset != 0 ||
+                  isShaderActive ||
+                  isZoomActive;
+              return _buildTrackButton(
+                buttonIndex: settingsIndex,
+                icon: Symbols.tune_rounded,
+                isActive: isActive,
+                checked: isActive,
+                tooltip: t.videoControls.settingsButton,
+                semanticValue: _versionQualitySemanticValue(),
+                semanticLabel: t.videoControls.settingsButton,
+                buttons: buttons,
+                onPressed: () {
+                  state.onCancelAutoHide?.call();
+                  OverlaySheetController.of(context)
+                      .show(
+                        builder: (_) => VideoSettingsSheet(player: player, trackControlsState: state),
+                      )
+                      .whenComplete(() => state.onStartAutoHide?.call());
+                },
+              );
+            },
+          ),
+        );
+        buttonIndex++;
 
         // Screen lock button (mobile only, not on TV)
         if (isMobile && !PlatformDetector.isTV()) {
@@ -328,24 +282,6 @@ class TrackChapterControls extends StatelessWidget {
               semanticLabel: t.videoControls.screenLockButton,
               buttons: buttons,
               onPressed: state.onToggleScreenLock,
-            ),
-          );
-          buttonIndex++;
-        }
-
-        // Always on top button (desktop only, not TV)
-        if (isDesktop && state.onToggleAlwaysOnTop != null) {
-          final currentIndex = buttonIndex;
-          buttons.add(
-            _buildTrackButton(
-              buttonIndex: currentIndex,
-              icon: Symbols.layers_rounded,
-              tooltip: t.videoControls.alwaysOnTopButton,
-              semanticLabel: t.videoControls.alwaysOnTopButton,
-              isActive: state.isAlwaysOnTop,
-              checked: state.isAlwaysOnTop,
-              buttons: buttons,
-              onPressed: state.onToggleAlwaysOnTop,
             ),
           );
           buttonIndex++;
@@ -423,31 +359,5 @@ class TrackChapterControls extends StatelessWidget {
     }
 
     return values.isEmpty ? null : values.join(', ');
-  }
-
-  IconData _getBoxFitIcon(int mode) {
-    switch (mode) {
-      case 0:
-        return Symbols.fit_screen_rounded; // contain (letterbox)
-      case 1:
-        return Symbols.aspect_ratio_rounded; // cover (fill screen)
-      case 2:
-        return Symbols.settings_overscan_rounded; // fill (stretch)
-      default:
-        return Symbols.fit_screen_rounded;
-    }
-  }
-
-  String _getBoxFitTooltip(int mode) {
-    switch (mode) {
-      case 0:
-        return t.videoControls.letterbox;
-      case 1:
-        return t.videoControls.fillScreen;
-      case 2:
-        return t.videoControls.stretch;
-      default:
-        return t.videoControls.letterbox;
-    }
   }
 }

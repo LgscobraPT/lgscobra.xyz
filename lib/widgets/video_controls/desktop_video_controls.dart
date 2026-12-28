@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/services.dart';
@@ -17,7 +18,6 @@ import '../../services/scrub_preview_source.dart';
 import '../../services/video_volume_controller.dart';
 import '../../utils/desktop_window_padding.dart';
 import '../../utils/platform_detector.dart';
-import '../../utils/formatters.dart';
 import '../../i18n/strings.g.dart';
 import '../../models/livetv_capture_buffer.dart';
 import 'models/track_controls_state.dart';
@@ -26,8 +26,9 @@ import 'widgets/content_strip.dart';
 import 'widgets/content_strip_panel.dart';
 import 'widgets/live_timeline_bar.dart';
 import 'widgets/first_frame_guard.dart';
-import 'widgets/finish_time_builder.dart';
 import 'widgets/play_pause_stream_builder.dart';
+import 'widgets/player_play_button.dart';
+import 'widgets/player_title_block.dart';
 import 'widgets/video_controls_header.dart';
 import 'widgets/video_timeline_bar.dart';
 import 'widgets/volume_control.dart';
@@ -42,12 +43,13 @@ class DesktopVideoControls extends StatefulWidget {
   final VoidCallback? onNext;
   final VoidCallback? onPrevious;
   final VoidCallback onPlayPause;
+
+  /// The play state a press just asked for, until the player confirms it.
+  final ValueListenable<bool?>? requestedPlaying;
   final List<MediaChapter> chapters;
   final bool chaptersLoaded;
   final bool showChapterMarkersOnTimeline;
   final int seekTimeSmall;
-  final VoidCallback onSeekToPreviousChapter;
-  final VoidCallback onSeekToNextChapter;
   final VoidCallback? onSeekBackward;
   final VoidCallback? onSeekForward;
   final ValueChanged<Duration> onSeek;
@@ -121,12 +123,11 @@ class DesktopVideoControls extends StatefulWidget {
     this.onNext,
     this.onPrevious,
     required this.onPlayPause,
+    this.requestedPlaying,
     required this.chapters,
     required this.chaptersLoaded,
     this.showChapterMarkersOnTimeline = true,
     required this.seekTimeSmall,
-    required this.onSeekToPreviousChapter,
-    required this.onSeekToNextChapter,
     this.onSeekBackward,
     this.onSeekForward,
     required this.onSeek,
@@ -171,11 +172,9 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
   bool get _isLive => _trackControlsState.isLive;
 
   late final FocusNode _prevItemFocusNode;
-  late final FocusNode _prevChapterFocusNode;
   late final FocusNode _skipBackFocusNode;
   late final FocusNode _playPauseFocusNode;
   late final FocusNode _skipForwardFocusNode;
-  late final FocusNode _nextChapterFocusNode;
   late final FocusNode _nextItemFocusNode;
   late final FocusNode _goToLiveFocusNode;
   late final FocusNode _timelineFocusNode;
@@ -185,8 +184,6 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
   late final List<FocusNode> _trackControlFocusNodes;
 
   late final List<FocusNode> _buttonFocusNodes;
-  late Stream<String?> _previousChapterLabelStream;
-  late Stream<String?> _nextChapterLabelStream;
 
   LogicalKeyboardKey? _seekDirection; // Current direction being held
   int _seekRepeatCount = 0; // Consecutive key repeats for acceleration
@@ -209,11 +206,9 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
   void initState() {
     super.initState();
     _prevItemFocusNode = FocusNode(debugLabel: 'PrevItem');
-    _prevChapterFocusNode = FocusNode(debugLabel: 'PrevChapter');
     _skipBackFocusNode = FocusNode(debugLabel: 'SkipBack');
     _playPauseFocusNode = FocusNode(debugLabel: 'PlayPause');
     _skipForwardFocusNode = FocusNode(debugLabel: 'SkipForward');
-    _nextChapterFocusNode = FocusNode(debugLabel: 'NextChapter');
     _nextItemFocusNode = FocusNode(debugLabel: 'NextItem');
     _goToLiveFocusNode = FocusNode(debugLabel: 'GoToLive');
     _timelineFocusNode = FocusNode(debugLabel: 'Timeline');
@@ -224,15 +219,12 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
 
     _buttonFocusNodes = [
       _prevItemFocusNode,
-      _prevChapterFocusNode,
       _skipBackFocusNode,
       _playPauseFocusNode,
       _skipForwardFocusNode,
-      _nextChapterFocusNode,
       _nextItemFocusNode,
       _goToLiveFocusNode,
     ];
-    _bindChapterLabelStreams();
     widget.chromeController?.addListener(_onChromeControllerChanged);
     _timelineSeek = DebouncedSeekAccumulator(
       currentPosition: () => widget.player.state.position,
@@ -249,23 +241,9 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
   /// it was seeking through is being replaced.
   void abandonPendingSeek() => _timelineSeek.cancel();
 
-  void _bindChapterLabelStreams() {
-    if (widget.chapters.isEmpty) {
-      _previousChapterLabelStream = const Stream<String?>.empty();
-      _nextChapterLabelStream = const Stream<String?>.empty();
-      return;
-    }
-
-    _previousChapterLabelStream = widget.player.streams.position.map(_getPreviousChapterLabel).distinct();
-    _nextChapterLabelStream = widget.player.streams.position.map(_getNextChapterLabel).distinct();
-  }
-
   @override
   void didUpdateWidget(DesktopVideoControls oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!identical(oldWidget.player, widget.player) || !identical(oldWidget.chapters, widget.chapters)) {
-      _bindChapterLabelStreams();
-    }
     if (oldWidget.player != widget.player) {
       _timelineSeek.attachPlayheadJumps(widget.player.streams.playheadJump);
     }
@@ -281,11 +259,9 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     _keyRepeatThumbnailTimer?.cancel();
     _timelineSeek.dispose();
     _prevItemFocusNode.dispose();
-    _prevChapterFocusNode.dispose();
     _skipBackFocusNode.dispose();
     _playPauseFocusNode.dispose();
     _skipForwardFocusNode.dispose();
-    _nextChapterFocusNode.dispose();
     _nextItemFocusNode.dispose();
     _goToLiveFocusNode.dispose();
     _timelineFocusNode.dispose();
@@ -329,21 +305,10 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     _onContentStripNavigateUp();
   }
 
-  /// Handle left navigation from first track control - go to volume (or last button on TV)
-  void navigateFromTrackToVolume() {
-    if (PlatformDetector.isTV()) {
-      // On TV (no volume), go to last mounted button
-      for (int i = _buttonFocusNodes.length - 1; i >= 0; i--) {
-        if (_buttonFocusNodes[i].context != null) {
-          _buttonFocusNodes[i].requestFocus();
-          widget.onFocusActivity?.call();
-          return;
-        }
-      }
-      _playPauseFocusNode.requestFocus(); // fallback
-    } else {
-      _volumeFocusNode.requestFocus();
-    }
+  /// Focus the control nearest the end of the centre group.
+  void _focusLastButton() {
+    final last = _buttonFocusNodes.lastWhere((node) => node.context != null, orElse: () => _playPauseFocusNode);
+    last.requestFocus();
     widget.onFocusActivity?.call();
   }
 
@@ -471,7 +436,10 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
       }
     }
 
-    // Find nearest mounted right neighbor, falling through to volume/track controls
+    // The volume stands before the first button; TV has no volume control.
+    if (!PlatformDetector.isTV()) leftTarget ??= _volumeFocusNode;
+
+    // Find nearest mounted right neighbor, falling through to track controls
     FocusNode? rightTarget;
     for (int i = index + 1; i < _buttonFocusNodes.length; i++) {
       if (_buttonFocusNodes[i].context != null) {
@@ -479,9 +447,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
         break;
       }
     }
-    rightTarget ??= PlatformDetector.isTV()
-        ? (_trackControlFocusNodes.isNotEmpty ? _trackControlFocusNodes.first : null)
-        : _volumeFocusNode;
+    rightTarget ??= _trackControlFocusNodes.first;
 
     return _handleDirectionalNavigation(event, leftTarget: leftTarget, rightTarget: rightTarget);
   }
@@ -490,8 +456,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
   KeyEventResult _handleVolumeKeyEvent(FocusNode _, KeyEvent event) {
     return _handleDirectionalNavigation(
       event,
-      leftTarget: _nextItemFocusNode,
-      rightTarget: _trackControlFocusNodes.isNotEmpty ? _trackControlFocusNodes.first : null,
+      rightTarget: _buttonFocusNodes.firstWhere((node) => node.context != null, orElse: () => _playPauseFocusNode),
     );
   }
 
@@ -622,11 +587,11 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                 const Spacer(),
                 // When content strip is visible, hide the normal controls (like mobile)
                 if (!_contentStripVisible)
-                  _absorbMissedClicks(
-                    Stack(
+                  LayoutBuilder(
+                    builder: (context, constraints) => Stack(
                       clipBehavior: Clip.none,
                       children: [
-                        _buildBottomControlsContent(context, hasFrame: true),
+                        _buildBottomControls(constraints.maxWidth),
                         // Down arrow hint when strip content is available
                         if (widget.useDpadNavigation && _hasStripContent)
                           const ContentStripHint(Symbols.keyboard_arrow_down_rounded),
@@ -701,7 +666,10 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
           Expanded(
             child: VideoControlsHeader(
               metadata: widget.metadata,
-              style: Platform.isMacOS ? VideoHeaderStyle.singleLine : VideoHeaderStyle.multiLine,
+              showTitle: false,
+              // A computer has a clock of its own, and the title says when
+              // playback ends.
+              showClock: PlatformDetector.isTV(),
               onBack: widget.onBack,
               onCancelAutoHide: widget.onCancelAutoHide,
               onStartAutoHide: widget.onStartAutoHide,
@@ -725,251 +693,234 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     return DesktopAppBarHelper.wrapWithGestureDetector(_absorbMissedClicks(topBar), opaque: true);
   }
 
-  Widget _buildBottomControlsContent(BuildContext _, {required bool hasFrame}) {
-    final canInteract = _canControl && hasFrame;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-      child: Column(
-        children: [
-          if (_isLive && widget.captureBuffer != null) ...[
-            LiveTimelineBar(
-              player: widget.player,
-              captureBuffer: widget.captureBuffer!,
-              epochForPosition: widget.liveEpochForPosition!,
-              isAtLiveEdge: widget.isAtLiveEdge,
-              onSeekEnd: widget.onLiveSeek,
-              horizontalLayout: true,
-              focusNode: _timelineFocusNode,
-              onKeyEvent: _handleTimelineKeyEvent,
-              onFocusChange: _onFocusChange,
-              enabled: canInteract,
-            ),
-          ] else if (!_isLive) ...[
-            VideoTimelineBar(
-              player: widget.player,
-              chapters: widget.chapters,
-              chaptersLoaded: widget.chaptersLoaded,
-              showChapterMarkersOnTimeline: widget.showChapterMarkersOnTimeline,
-              onSeek: widget.onSeek,
-              onSeekEnd: widget.onSeekEnd,
-              onScrubStart: widget.onScrubStart,
-              onScrubEnd: widget.onScrubEnd,
-              horizontalLayout: true,
-              focusNode: _timelineFocusNode,
-              onKeyEvent: _handleTimelineKeyEvent,
-              onFocusChange: _onFocusChange,
-              enabled: canInteract,
-              thumbnailDataBuilder: widget.thumbnailDataBuilder,
-              showKeyRepeatThumbnail: _showKeyRepeatThumbnail,
-              previewPosition: _timelineSeek.pendingPosition,
-            ),
-          ],
-          Focus(
-            onFocusChange: _onButtonRowFocusChange,
-            skipTraversal: true,
-            child: Row(
+  /// Below this width the volume slider goes, and the controls no longer keep
+  /// the play button on the centre line.
+  static const double _compactWidth = 760;
+
+  Widget _buildBottomControls(double width) {
+    final compact = width < _compactWidth;
+    final side = compact ? 20.0 : 40.0;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // The title is part of the picture: a click on it plays or pauses. The
+        // space at its end is where a skip button appears.
+        IgnorePointer(
+          child: Padding(
+            padding: EdgeInsets.only(left: side, right: compact ? side : 260),
+            child: PlayerTitleBlock(metadata: widget.metadata, player: widget.player, large: !compact, isLive: _isLive),
+          ),
+        ),
+        _absorbMissedClicks(
+          Padding(
+            padding: EdgeInsets.fromLTRB(side, compact ? 4 : 10, side, compact ? 12 : 22),
+            child: Column(
               children: [
-                if (!_isLive) ...[
-                  Opacity(
-                    opacity: _canControl ? 1.0 : 0.5,
-                    child: _buildFocusableButton(
-                      focusNode: _prevItemFocusNode,
-                      index: 0,
-                      icon: Symbols.skip_previous_rounded,
-                      color: widget.onPrevious != null && _canControl ? Colors.white : Colors.white54,
-                      onPressed: _canControl ? widget.onPrevious : null,
-                      semanticLabel: t.videoControls.previousButton,
-                    ),
-                  ),
-                  // Previous chapter
-                  StreamBuilder<String?>(
-                    stream: _previousChapterLabelStream,
-                    initialData: _getPreviousChapterLabel(widget.player.state.position),
-                    builder: (context, prevLabelSnapshot) {
-                      return Opacity(
-                        opacity: _canControl ? 1.0 : 0.5,
-                        child: _buildFocusableButton(
-                          focusNode: _prevChapterFocusNode,
-                          index: 1,
-                          icon: Symbols.fast_rewind_rounded,
-                          color: widget.chapters.isNotEmpty && _canControl ? Colors.white : Colors.white54,
-                          onPressed: _canControl && widget.chapters.isNotEmpty ? widget.onSeekToPreviousChapter : null,
-                          semanticLabel: t.videoControls.previousChapterButton,
-                          tooltip: prevLabelSnapshot.data,
-                        ),
-                      );
-                    },
-                  ),
-                ],
-                if (!_isLive || widget.captureBuffer != null) ...[
-                  // Skip backward
-                  Opacity(
-                    opacity: _canControl ? 1.0 : 0.5,
-                    child: _buildFocusableButton(
-                      focusNode: _skipBackFocusNode,
-                      index: 2,
-                      icon: widget.getReplayIcon(widget.seekTimeSmall),
-                      onPressed: _canControl ? widget.onSeekBackward : null,
-                      semanticLabel: t.videoControls.seekBackwardButton(seconds: widget.seekTimeSmall),
-                    ),
-                  ),
-                ],
-                // Play/Pause
-                Opacity(
-                  opacity: _canControl ? 1.0 : 0.5,
-                  child: PlayPauseStreamBuilder(
-                    player: widget.player,
-                    builder: (context, isPlaying) {
-                      return _buildFocusableButton(
-                        focusNode: _playPauseFocusNode,
-                        index: 3,
-                        icon: isPlaying ? Symbols.pause_rounded : Symbols.play_arrow_rounded,
-                        iconSize: 32,
-                        onPressed: _canControl ? widget.onPlayPause : null,
-                        semanticLabel: isPlaying ? t.videoControls.pauseButton : t.videoControls.playButton,
-                      );
-                    },
-                  ),
-                ),
-                if (!_isLive || widget.captureBuffer != null) ...[
-                  // Skip forward
-                  Opacity(
-                    opacity: _canControl ? 1.0 : 0.5,
-                    child: _buildFocusableButton(
-                      focusNode: _skipForwardFocusNode,
-                      index: 4,
-                      icon: widget.getForwardIcon(widget.seekTimeSmall),
-                      onPressed: _canControl ? widget.onSeekForward : null,
-                      semanticLabel: t.videoControls.seekForwardButton(seconds: widget.seekTimeSmall),
-                    ),
-                  ),
-                ],
-                if (!_isLive) ...[
-                  // Next chapter
-                  StreamBuilder<String?>(
-                    stream: _nextChapterLabelStream,
-                    initialData: _getNextChapterLabel(widget.player.state.position),
-                    builder: (context, nextLabelSnapshot) {
-                      return Opacity(
-                        opacity: _canControl ? 1.0 : 0.5,
-                        child: _buildFocusableButton(
-                          focusNode: _nextChapterFocusNode,
-                          index: 5,
-                          icon: Symbols.fast_forward_rounded,
-                          color: widget.chapters.isNotEmpty && _canControl ? Colors.white : Colors.white54,
-                          onPressed: _canControl && widget.chapters.isNotEmpty ? widget.onSeekToNextChapter : null,
-                          semanticLabel: t.videoControls.nextChapterButton,
-                          tooltip: nextLabelSnapshot.data,
-                        ),
-                      );
-                    },
-                  ),
-                  // Next item
-                  Opacity(
-                    opacity: _canControl ? 1.0 : 0.5,
-                    child: _buildFocusableButton(
-                      focusNode: _nextItemFocusNode,
-                      index: 6,
-                      icon: Symbols.skip_next_rounded,
-                      color: widget.onNext != null && _canControl ? Colors.white : Colors.white54,
-                      onPressed: _canControl ? widget.onNext : null,
-                      semanticLabel: t.videoControls.nextButton,
-                    ),
-                  ),
-                ],
-                // Live TV: Go to Live, only while time-shifted behind the live
-                // edge. A labelled pill, since no glyph names this action and
-                // a tooltip never shows under D-pad focus. It takes the slot
-                // VOD gives the finish time, so a long translation ellipsizes
-                // instead of overflowing the row.
-                // VOD: finish time, faded when too narrow.
-                if (_isLive)
-                  Expanded(
-                    child: widget.captureBuffer != null && !widget.isAtLiveEdge && widget.onJumpToLive != null
-                        ? Align(
-                            alignment: AlignmentDirectional.centerStart,
-                            child: _buildFocusableButton(
-                              focusNode: _goToLiveFocusNode,
-                              index: 7,
-                              icon: Symbols.fiber_manual_record_rounded,
-                              iconSize: 12,
-                              label: t.liveTv.goToLive,
-                              onPressed: _canControl ? widget.onJumpToLive : null,
-                              semanticLabel: t.liveTv.goToLive,
-                            ),
-                          )
-                        : const SizedBox.shrink(),
-                  )
-                else
-                  Expanded(
-                    child: FinishTimeBuilder(
-                      player: widget.player,
-                      builder: (context, finishTime) {
-                        if (finishTime == null) return const SizedBox.shrink();
-
-                        final text = t.videoControls.endsAt(
-                          time: formatClockTime(finishTime, is24Hour: MediaQuery.alwaysUse24HourFormatOf(context)),
-                        );
-                        const style = TextStyle(color: Colors.white70, fontSize: 13);
-
-                        return Padding(
-                          padding: const EdgeInsets.only(left: 8),
-                          child: Text(text, style: style, maxLines: 1, softWrap: false, overflow: .fade),
-                        );
-                      },
-                    ),
-                  ),
-                // Volume control (hidden on TV — hardware handles volume)
-                if (!PlatformDetector.isTV()) ...[
-                  VolumeControl(
-                    volumeController: widget.volumeController,
-                    focusNode: _volumeFocusNode,
-                    onKeyEvent: _handleVolumeKeyEvent,
-                    onFocusChange: _onFocusChange,
-                    onFocusActivity: widget.onFocusActivity,
-                  ),
-                  const SizedBox(width: 16),
-                ],
-                // Audio track, subtitle, and chapter controls
-                TrackChapterControls(
-                  player: widget.player,
-                  chapters: widget.chapters,
-                  chaptersLoaded: widget.chaptersLoaded,
-                  trackControlsState: _trackControlsState,
-                  onSeekRequested: widget.onSeekRequested,
-                  onSeekCompleted: widget.onSeekCompleted,
-                  focusNodes: _trackControlFocusNodes,
-                  onFocusChange: _onFocusChange,
-                  onNavigateLeft: navigateFromTrackToVolume,
-                  onNavigateUp: () {
-                    _timelineFocusNode.requestFocus();
-                    widget.onFocusActivity?.call();
-                  },
-                  onNavigateDown: () {
-                    if (widget.useDpadNavigation && _hasStripContent) {
-                      _showContentStrip();
-                    }
-                  },
-                  hideChaptersAndQueue: widget.useDpadNavigation && _hasStripContent,
+                _buildTimeline(),
+                const SizedBox(height: 6),
+                Focus(
+                  onFocusChange: _onButtonRowFocusChange,
+                  skipTraversal: true,
+                  child: _buildButtonRow(compact: compact),
                 ),
               ],
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
-  /// Returns the label of the next chapter the user would seek to, or null.
-  String? _getNextChapterLabel(Duration position) {
-    final index = MediaChapter.seekTargetIndex(position, widget.chapters, forward: true);
-    return index == null ? null : widget.chapters[index].label;
+  Widget _buildTimeline() {
+    if (_isLive) {
+      final captureBuffer = widget.captureBuffer;
+      if (captureBuffer == null) return const SizedBox.shrink();
+      return LiveTimelineBar(
+        player: widget.player,
+        captureBuffer: captureBuffer,
+        epochForPosition: widget.liveEpochForPosition!,
+        isAtLiveEdge: widget.isAtLiveEdge,
+        onSeekEnd: widget.onLiveSeek,
+        horizontalLayout: true,
+        focusNode: _timelineFocusNode,
+        onKeyEvent: _handleTimelineKeyEvent,
+        onFocusChange: _onFocusChange,
+        enabled: _canControl,
+      );
+    }
+    return VideoTimelineBar(
+      player: widget.player,
+      chapters: widget.chapters,
+      chaptersLoaded: widget.chaptersLoaded,
+      showChapterMarkersOnTimeline: widget.showChapterMarkersOnTimeline,
+      onSeek: widget.onSeek,
+      onSeekEnd: widget.onSeekEnd,
+      onScrubStart: widget.onScrubStart,
+      onScrubEnd: widget.onScrubEnd,
+      horizontalLayout: true,
+      focusNode: _timelineFocusNode,
+      onKeyEvent: _handleTimelineKeyEvent,
+      onFocusChange: _onFocusChange,
+      enabled: _canControl,
+      thumbnailDataBuilder: widget.thumbnailDataBuilder,
+      showKeyRepeatThumbnail: _showKeyRepeatThumbnail,
+      previewPosition: _timelineSeek.pendingPosition,
+    );
   }
 
-  /// Returns the label of the previous chapter the user would seek to, or null.
-  String? _getPreviousChapterLabel(Duration position) {
-    final index = MediaChapter.seekTargetIndex(position, widget.chapters, forward: false);
-    return index == null ? null : widget.chapters[index].label;
+  Widget _buildButtonRow({required bool compact}) {
+    // Hidden on TV, whose remote handles the volume.
+    final volume = PlatformDetector.isTV()
+        ? const SizedBox.shrink()
+        : VolumeControl(
+            volumeController: widget.volumeController,
+            focusNode: _volumeFocusNode,
+            onKeyEvent: _handleVolumeKeyEvent,
+            onFocusChange: _onFocusChange,
+            onFocusActivity: widget.onFocusActivity,
+            showSlider: !compact,
+          );
+    final tracks = TrackChapterControls(
+      player: widget.player,
+      chapters: widget.chapters,
+      chaptersLoaded: widget.chaptersLoaded,
+      trackControlsState: _trackControlsState,
+      onSeekRequested: widget.onSeekRequested,
+      onSeekCompleted: widget.onSeekCompleted,
+      focusNodes: _trackControlFocusNodes,
+      onFocusChange: _onFocusChange,
+      onNavigateLeft: _focusLastButton,
+      onNavigateUp: () {
+        _timelineFocusNode.requestFocus();
+        widget.onFocusActivity?.call();
+      },
+      onNavigateDown: () {
+        if (widget.useDpadNavigation && _hasStripContent) {
+          _showContentStrip();
+        }
+      },
+      hideChaptersAndQueue: widget.useDpadNavigation && _hasStripContent,
+    );
+    if (compact) {
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          volume,
+          _buildTransport(gap: 0),
+          Flexible(
+            child: FittedBox(fit: BoxFit.scaleDown, child: tracks),
+          ),
+        ],
+      );
+    }
+    // Equal sides keep the play button on the centre line.
+    return Row(
+      children: [
+        Expanded(
+          child: Align(alignment: Alignment.centerLeft, child: volume),
+        ),
+        _buildTransport(gap: 10),
+        Expanded(
+          child: Align(alignment: Alignment.centerRight, child: tracks),
+        ),
+      ],
+    );
+  }
+
+  /// Previous, back, play, forward and next, each only while it can do
+  /// something.
+  Widget _buildTransport({required double gap}) {
+    final canSeek = !_isLive || widget.captureBuffer != null;
+    final showGoToLive = _isLive && canSeek && !widget.isAtLiveEdge && widget.onJumpToLive != null;
+    final hasPrevious = !_isLive && widget.onPrevious != null;
+    final hasNext = !_isLive && widget.onNext != null;
+    // Stands in for a missing neighbour, so that the first and last episode
+    // keep the play button where every other one has it.
+    const absent = SizedBox(width: 44);
+    return Opacity(
+      opacity: _canControl ? 1.0 : 0.5,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (hasPrevious)
+            _buildFocusableButton(
+              focusNode: _prevItemFocusNode,
+              index: 0,
+              icon: Symbols.skip_previous_rounded,
+              iconSize: 28,
+              onPressed: _canControl ? widget.onPrevious : null,
+              semanticLabel: t.videoControls.previousButton,
+              tooltip: t.videoControls.previousButton,
+            )
+          else if (hasNext)
+            absent,
+          if (canSeek) ...[
+            SizedBox(width: gap),
+            _buildFocusableButton(
+              focusNode: _skipBackFocusNode,
+              index: 1,
+              icon: widget.getReplayIcon(widget.seekTimeSmall),
+              iconSize: 30,
+              onPressed: _canControl ? widget.onSeekBackward : null,
+              semanticLabel: t.videoControls.seekBackwardButton(seconds: widget.seekTimeSmall),
+            ),
+          ],
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 8 + gap),
+            child: PlayPauseStreamBuilder(
+              player: widget.player,
+              requested: widget.requestedPlaying,
+              builder: (context, isPlaying) => PlayerPlayButton(
+                isPlaying: isPlaying,
+                focusNode: _playPauseFocusNode,
+                onKeyEvent: (node, event) => _handleButtonKeyEvent(node, event, 2),
+                onFocusChange: _onFocusChange,
+                onPressed: _canControl ? widget.onPlayPause : null,
+              ),
+            ),
+          ),
+          if (canSeek) ...[
+            _buildFocusableButton(
+              focusNode: _skipForwardFocusNode,
+              index: 3,
+              icon: widget.getForwardIcon(widget.seekTimeSmall),
+              iconSize: 30,
+              onPressed: _canControl ? widget.onSeekForward : null,
+              semanticLabel: t.videoControls.seekForwardButton(seconds: widget.seekTimeSmall),
+            ),
+            SizedBox(width: gap),
+          ],
+          if (hasNext)
+            _buildFocusableButton(
+              focusNode: _nextItemFocusNode,
+              index: 4,
+              icon: Symbols.skip_next_rounded,
+              iconSize: 28,
+              onPressed: _canControl ? widget.onNext : null,
+              semanticLabel: t.videoControls.nextButton,
+              tooltip: t.videoControls.nextButton,
+            )
+          else if (hasPrevious)
+            absent,
+          // Only while time-shifted behind the live edge. A labelled pill,
+          // since no glyph names this action and a tooltip never shows under
+          // D-pad focus.
+          if (showGoToLive)
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 160),
+              child: _buildFocusableButton(
+                focusNode: _goToLiveFocusNode,
+                index: 5,
+                icon: Symbols.fiber_manual_record_rounded,
+                iconSize: 12,
+                label: t.liveTv.goToLive,
+                onPressed: _canControl ? widget.onJumpToLive : null,
+                semanticLabel: t.liveTv.goToLive,
+              ),
+            ),
+        ],
+      ),
+    );
   }
 
   Widget _buildFocusableButton({

@@ -4,11 +4,11 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:window_manager/window_manager.dart';
 
 import '../services/fullscreen_state_manager.dart';
 import '../theme/mono_tokens.dart';
+import '../utils/interactive_hit_test.dart';
 
 /// The app's own window bar on Windows and Linux, in place of the system one.
 ///
@@ -75,21 +75,7 @@ class _WindowFrameState extends State<WindowFrame> with WindowListener {
   Future<void> _toggleMaximized() => _maximized ? windowManager.unmaximize() : windowManager.maximize();
 
   /// Whether the page has something clickable or typable at [position].
-  bool _pageIsInteractiveAt(Offset position) {
-    final box = _pageKey.currentContext?.findRenderObject();
-    if (box is! RenderBox) return false;
-    final result = BoxHitTestResult();
-    box.hitTest(result, position: box.globalToLocal(position));
-    for (final entry in result.path) {
-      final target = entry.target;
-      if (target is RenderMouseRegion &&
-          (target.cursor == SystemMouseCursors.click || target.cursor == SystemMouseCursors.text)) {
-        return true;
-      }
-      if (target is RenderEditable) return true;
-    }
-    return false;
-  }
+  bool _pageIsInteractiveAt(Offset position) => hasControlAt(_pageKey.currentContext?.findRenderObject(), position);
 
   void _handleDown(PointerDownEvent event) {
     if (event.buttons != kPrimaryButton) return;
@@ -128,15 +114,17 @@ class _WindowFrameState extends State<WindowFrame> with WindowListener {
                 child: Listener(
                   behavior: HitTestBehavior.translucent,
                   onPointerDown: _handleDown,
-                  child: GestureDetector(
+                  child: RawGestureDetector(
                     behavior: HitTestBehavior.translucent,
                     excludeFromSemantics: true,
-                    supportedDevices: const {
-                      PointerDeviceKind.mouse,
-                      PointerDeviceKind.touch,
-                      PointerDeviceKind.stylus,
+                    gestures: {
+                      _WindowDragRecognizer: GestureRecognizerFactoryWithHandlers<_WindowDragRecognizer>(
+                        _WindowDragRecognizer.new,
+                        (drag) => drag
+                          ..pageIsInteractiveAt = _pageIsInteractiveAt
+                          ..onStart = (_) => unawaited(windowManager.startDragging()),
+                      ),
                     },
-                    onPanStart: (_) => unawaited(windowManager.startDragging()),
                   ),
                 ),
               ),
@@ -179,6 +167,19 @@ class _WindowFrameState extends State<WindowFrame> with WindowListener {
       },
     );
   }
+}
+
+/// Drags the window by the empty part of its bar. A press on something the page
+/// put there stays the page's: a mouse drag starts after 2 px, so following it
+/// would turn a slightly slipping click on a button into a moved window.
+class _WindowDragRecognizer extends PanGestureRecognizer {
+  _WindowDragRecognizer()
+    : super(supportedDevices: const {PointerDeviceKind.mouse, PointerDeviceKind.touch, PointerDeviceKind.stylus});
+
+  late bool Function(Offset globalPosition) pageIsInteractiveAt;
+
+  @override
+  bool isPointerAllowed(PointerEvent event) => super.isPointerAllowed(event) && !pageIsInteractiveAt(event.position);
 }
 
 enum _ControlGlyph { minimize, maximize, restore, close }

@@ -8,6 +8,8 @@ import 'package:provider/provider.dart';
 
 import '../../focus/focusable_button.dart';
 import '../../i18n/strings.g.dart';
+import '../../services/update_service.dart';
+import '../../theme/aurora.dart';
 import '../../utils/dialogs.dart';
 import '../../utils/snackbar_helper.dart';
 import '../../widgets/app_icon.dart';
@@ -24,7 +26,7 @@ import 'watch_labels.dart';
 /// page: the room code, the media and this user's match, the sync offset,
 /// participants and host tools.
 
-enum WatchButtonStyle { filled, tonal, outlined }
+enum WatchButtonStyle { filled, outlined }
 
 /// A D-pad focusable button of the room UI.
 class WatchButton extends StatelessWidget {
@@ -51,30 +53,29 @@ class WatchButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final icon = busy ? const LoadingIndicatorBox() : (this.icon == null ? null : AppIcon(this.icon!, fill: 1));
-    final text = Text(label);
-    final button = switch ((style, icon)) {
-      (WatchButtonStyle.filled, final Widget icon) => FilledButton.icon(onPressed: onPressed, icon: icon, label: text),
-      (WatchButtonStyle.filled, null) => FilledButton(onPressed: onPressed, child: text),
-      (WatchButtonStyle.tonal, final Widget icon) => FilledButton.tonalIcon(
-        onPressed: onPressed,
-        icon: icon,
-        label: text,
-      ),
-      (WatchButtonStyle.tonal, null) => FilledButton.tonal(onPressed: onPressed, child: text),
-      (WatchButtonStyle.outlined, final Widget icon) => OutlinedButton.icon(
-        onPressed: onPressed,
-        icon: icon,
-        label: text,
-      ),
-      (WatchButtonStyle.outlined, null) => OutlinedButton(onPressed: onPressed, child: text),
-    };
+    final content = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (busy) ...[
+          const LoadingIndicatorBox(),
+          const SizedBox(width: 8),
+        ] else if (icon case final icon?) ...[
+          AppIcon(icon, fill: 1, size: 18),
+          const SizedBox(width: 8),
+        ],
+        Flexible(
+          child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14)),
+        ),
+      ],
+    );
     return FocusableButton(
       onPressed: onPressed,
       autofocus: autofocus,
       focusNode: focusNode,
-      useBackgroundFocus: style != WatchButtonStyle.outlined,
-      child: button,
+      useBackgroundFocus: true,
+      child: style == WatchButtonStyle.filled
+          ? AuroraButton(height: 42, onPressed: onPressed, child: content)
+          : GlassButton(size: 42, onPressed: onPressed, child: content),
     );
   }
 }
@@ -180,86 +181,22 @@ Future<void> copyRoomCode(BuildContext context, String formattedCode) async {
   if (context.mounted) showAppSnackBar(context, t.watchTogether.codeCopied);
 }
 
+/// The invite to a room: its code, what is planned, and where the app is for
+/// whoever has none yet.
+String roomInvite(String formattedCode, {String? title}) => [
+  t.watchTogether.inviteMessage(code: formattedCode),
+  if (title != null) t.watchTogether.inviteTitle(title: title),
+  t.watchTogether.inviteApp(url: UpdateService.downloadPage),
+].join('\n');
+
 /// Puts an invite naming the room code on the clipboard, for a message.
 Future<void> shareRoomInvite(BuildContext context, String formattedCode) async {
-  await Clipboard.setData(ClipboardData(text: t.watchTogether.inviteMessage(code: formattedCode)));
+  final provider = context.read<WatchTogetherProvider>();
+  final media = provider.media;
+  final planned = provider.plannedTitle;
+  final title = media != null ? watchMediaTitle(media) : planned?.grandparentTitle ?? planned?.displayTitle;
+  await Clipboard.setData(ClipboardData(text: roomInvite(formattedCode, title: title)));
   if (context.mounted) showAppSnackBar(context, t.watchTogether.inviteCopied);
-}
-
-/// The room code, copy and share, and who runs the room.
-class WatchRoomHeader extends StatelessWidget {
-  const WatchRoomHeader({super.key, this.autofocus = false});
-
-  /// Focuses the copy button when the header appears.
-  final bool autofocus;
-
-  @override
-  Widget build(BuildContext context) {
-    final provider = context.watch<WatchTogetherProvider>();
-    final code = provider.formattedRoomCode ?? '';
-    final theme = Theme.of(context);
-    final hostName = provider.host?.name;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Text(t.watchTogether.roomCode, style: _muted(context, theme.textTheme.labelLarge)),
-        const SizedBox(height: 4),
-        Text(
-          code,
-          style: theme.textTheme.displaySmall?.copyWith(
-            fontFamily: 'monospace',
-            fontWeight: FontWeight.bold,
-            letterSpacing: 4,
-          ),
-        ),
-        const SizedBox(height: 12),
-        WatchButtonRow(
-          alignment: WrapAlignment.center,
-          children: [
-            WatchButton(
-              label: t.watchTogether.copyCode,
-              icon: Symbols.content_copy_rounded,
-              style: WatchButtonStyle.tonal,
-              autofocus: autofocus,
-              onPressed: () => unawaited(copyRoomCode(context, code)),
-            ),
-            WatchButton(
-              label: t.watchTogether.shareInvite,
-              icon: Symbols.share_rounded,
-              onPressed: () => unawaited(shareRoomInvite(context, code)),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Text(
-          provider.isHost
-              ? t.watchTogether.youAreHost
-              : (hostName == null ? '' : t.watchTogether.hostedBy(name: hostName)),
-          style: theme.textTheme.bodyMedium,
-          textAlign: TextAlign.center,
-        ),
-        Text(
-          provider.control == owp.Control.everyone
-              ? t.watchTogether.anyoneCanControl
-              : t.watchTogether.hostControlsPlayback,
-          style: _muted(context, theme.textTheme.bodySmall),
-          textAlign: TextAlign.center,
-        ),
-        if (provider.isLocked)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AppIcon(Symbols.lock_rounded, size: 16, color: theme.colorScheme.onSurfaceVariant),
-                const SizedBox(width: 4),
-                Text(t.watchTogether.roomLocked, style: _muted(context, theme.textTheme.bodySmall)),
-              ],
-            ),
-          ),
-      ],
-    );
-  }
 }
 
 /// The reconnecting state, while the party resumes on its own.

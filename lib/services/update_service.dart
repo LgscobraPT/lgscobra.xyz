@@ -38,6 +38,9 @@ class AppUpdate {
 /// Finds new releases of the app on GitHub and installs them.
 abstract final class UpdateService {
   static const repository = 'LgscobraPT/lgscobra.xyz';
+
+  /// Where someone without the app gets it.
+  static const downloadPage = 'https://github.com/$repository/releases/latest';
   static const _channel = MethodChannel('com.plezy/updates');
 
   /// The release file for this device, or null where the app cannot replace

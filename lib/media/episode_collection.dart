@@ -403,3 +403,15 @@ String? _fallbackGrandparentTitle(MediaItem fallback, {required bool isShow}) {
   if (isShow) return fallback.title;
   return fallback.grandparentTitle ?? fallback.parentTitle;
 }
+
+/// The episode Play starts for [show]: where the viewer is in it, else its
+/// first one (specials last). Null when it has none.
+Future<MediaItem?> episodeToPlayOf(MediaServerClient client, MediaItem show) async {
+  var episode = (await client.fetchItemWithOnDeck(show.id)).onDeckEpisode;
+  if (episode == null) {
+    final episodes = await client.fetchPlayableDescendants(show.id);
+    final ordered = episodes.where((e) => e.kind == MediaKind.episode).toList()..sort(compareEpisodesSpecialsLast);
+    episode = ordered.firstOrNull;
+  }
+  return episode?.serverId == null ? episode?.copyWith(serverId: show.serverId) : episode;
+}

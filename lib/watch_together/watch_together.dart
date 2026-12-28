@@ -13,7 +13,7 @@ export 'providers/watch_together_provider.dart';
 export 'screens/watch_together_screen.dart';
 
 // Widgets
-export 'widgets/join_session_dialog.dart';
+export 'widgets/room_code_field.dart';
 export 'widgets/watch_labels.dart';
 export 'widgets/watch_notice_listener.dart';
 export 'widgets/watch_room_sections.dart';

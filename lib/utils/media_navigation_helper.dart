@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../i18n/strings.g.dart';
 import '../media/catalog_item_ref.dart';
+import '../media/episode_collection.dart';
 import '../media/ids.dart';
 import '../media/media_backend.dart';
 import '../media/media_item.dart';
@@ -17,11 +18,13 @@ import '../screens/media_detail_screen.dart';
 import '../screens/playlist/playlist_detail_screen.dart';
 import '../services/settings_service.dart';
 import '../utils/global_key_utils.dart';
+import 'app_logger.dart';
 import 'catalog_navigation_helper.dart';
 import 'dialogs.dart';
 import 'formatters.dart';
 import 'music_navigation.dart';
 import 'plex_library_section_utils.dart';
+import 'provider_extensions.dart';
 import 'video_player_navigation.dart';
 
 /// Result of media navigation indicating what action was taken
@@ -168,7 +171,8 @@ Future<MediaItem?> _pickContinueWatchingCopy(BuildContext context, List<MediaIte
 /// For seasons, navigates to season detail screen.
 /// For playlists, navigates to playlist detail screen.
 /// For collections, navigates to collection detail screen.
-/// For other types (shows), navigates to media detail screen.
+/// For other types (shows), navigates to media detail screen; with
+/// [playDirectly] a show plays from the episode the viewer is at.
 /// For artists/albums, navigates to the music detail screens; tracks start
 /// playback in their album queue.
 ///
@@ -302,9 +306,46 @@ Future<MediaNavigationResult> navigateToMediaItem(
     case MediaKind.season:
       return navigateToMediaItemDetails(context, mi, isOffline: isOffline, onRefresh: onRefresh);
 
+    case MediaKind.show:
+      if (!playDirectly || isOffline || shouldOpenContinueWatchingDetails) {
+        return navigateToMediaItemDetails(context, mi, isOffline: isOffline, onRefresh: onRefresh);
+      }
+      return _playShow(context, mi, onRefresh: onRefresh);
+
     default:
       return navigateToMediaItemDetails(context, mi, isOffline: isOffline, onRefresh: onRefresh);
   }
+}
+
+/// Series whose episode to play is being looked up, so that a second press
+/// does not start it twice.
+final _showsStarting = <String>{};
+
+/// Plays [show] from the episode the viewer is at. Without one to play, or
+/// when the server does not say, its page opens instead.
+Future<MediaNavigationResult> _playShow(
+  BuildContext context,
+  MediaItem show, {
+  void Function(MediaItem source)? onRefresh,
+}) async {
+  if (!_showsStarting.add(show.globalKey)) return MediaNavigationResult.navigated;
+  // The home stage may have turned to its next title by the time the server
+  // answers, and taken the button and its context with it.
+  final stable = Navigator.of(context).overlay?.context ?? context;
+  MediaItem? episode;
+  try {
+    final client = context.tryGetMediaClientForServer(serverIdOrNull(show.serverId));
+    if (client != null) episode = await episodeToPlayOf(client, show);
+  } catch (e, stackTrace) {
+    appLogger.w('Could not read which episode of ${show.globalKey} to play', error: e, stackTrace: stackTrace);
+  } finally {
+    _showsStarting.remove(show.globalKey);
+  }
+  if (!stable.mounted) return MediaNavigationResult.navigated;
+  if (episode == null) return navigateToMediaItemDetails(stable, show, onRefresh: onRefresh);
+  final result = await navigateToVideoPlayer(stable, metadata: episode);
+  if (result == true) onRefresh?.call(show);
+  return MediaNavigationResult.navigated;
 }
 
 Future<MediaNavigationResult> navigateToMediaItemDetails(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../i18n/strings.g.dart';
 import '../../../mpv/mpv.dart';
 import '../../../media/media_source_info.dart';
 import '../../../services/scrub_preview_source.dart';
@@ -137,10 +138,17 @@ class VideoTimelineBar extends StatelessWidget {
       children: [
         _buildSlider(position, duration, bufferRanges),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 2),
           child: Row(
             mainAxisAlignment: .spaceBetween,
-            children: [_buildTimestamp(position), _buildRemainingTimestamp(remaining)],
+            children: [
+              _buildTimestamp(position),
+              const SizedBox(width: 12),
+              // On a narrow phone, or in large text, it shrinks to fit.
+              Flexible(
+                child: FittedBox(fit: .scaleDown, child: _buildRemainingTimestamp(remaining)),
+              ),
+            ],
           ),
         ),
       ],
@@ -164,7 +172,10 @@ class VideoTimelineBar extends StatelessWidget {
       builder: (context, finishTime) {
         if (finishTime == null) return _buildTimestamp(remaining);
         final clock = formatClockTime(finishTime, is24Hour: MediaQuery.alwaysUse24HourFormatOf(context));
-        return Text('${formatDurationTimestamp(remaining)} · $clock', style: _timestampStyle);
+        return Text(
+          toBulletedString([t.videoControls.endsAt(time: clock), formatDurationTimestamp(remaining)]),
+          style: _timestampStyle,
+        );
       },
     );
   }

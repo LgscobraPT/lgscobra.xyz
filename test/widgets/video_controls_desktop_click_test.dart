@@ -18,9 +18,9 @@ import 'package:plezy/services/video_volume_controller.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/watch_together/providers/watch_together_provider.dart';
 import 'package:plezy/widgets/video_controls/player_chrome_controller.dart';
-import 'package:plezy/widgets/video_controls/video_control_button.dart';
 import 'package:plezy/widgets/video_controls/video_controls.dart';
 import 'package:plezy/widgets/video_controls/widgets/player_toast_indicator.dart';
+import 'package:plezy/widgets/video_controls/widgets/player_play_button.dart';
 import 'package:plezy/widgets/video_controls/widgets/timeline_slider.dart';
 import 'package:plezy/widgets/video_controls/widgets/video_controls_header.dart';
 import 'package:plezy/widgets/video_controls/widgets/video_timeline_bar.dart';
@@ -53,6 +53,7 @@ void main() {
   late AppDatabase database;
   late ValueNotifier<bool> hasFirstFrame;
   late int playPauseRequests;
+  late List<TransportCommand> commands;
   late List<Duration> seekRequests;
 
   setUp(() async {
@@ -90,6 +91,7 @@ void main() {
     watchTogether = WatchTogetherProvider();
     hasFirstFrame = ValueNotifier<bool>(true);
     playPauseRequests = 0;
+    commands = [];
     seekRequests = [];
   });
 
@@ -132,7 +134,10 @@ void main() {
               chromeController: chrome,
               hasFirstFrame: hasFirstFrame,
               canNavigateMediaItems: false,
-              onPlayPauseRequested: (TransportCommand _) async => playPauseRequests++,
+              onPlayPauseRequested: (command) async {
+                playPauseRequests++;
+                commands.add(command);
+              },
               onSeekRequested: (position) async => seekRequests.add(position),
             ),
           ),
@@ -157,27 +162,23 @@ void main() {
     chrome.cancelAutoHide();
   }
 
-  Rect buttonRect(WidgetTester tester, IconData icon) =>
-      tester.getRect(find.ancestor(of: find.byIcon(icon), matching: find.byType(VideoControlButton)));
-
   /// Points inside the chrome bars that no control owns.
   Map<String, Offset> missedClicks(WidgetTester tester) {
     final slider = tester.getRect(find.byType(TimelineSlider));
     final elapsed = tester.getRect(
       find.descendant(of: find.byType(VideoTimelineBar), matching: find.byType(Text)).first,
     );
-    final playPause = buttonRect(tester, Symbols.pause_rounded);
+    final playPause = tester.getRect(find.byType(PlayerPlayButton));
     final volumeControl = tester.getRect(find.byType(VolumeControl));
     final header = tester.getRect(find.byType(VideoControlsHeader));
     return {
       'just above the seek bar': Offset(slider.center.dx, slider.top - 3),
       'just below the seek bar': Offset(slider.center.dx, slider.bottom + 3),
       'the elapsed timestamp': elapsed.center,
-      // No chapters, so this button is disabled.
-      'the disabled next-chapter button': buttonRect(tester, Symbols.fast_forward_rounded).center,
-      'the space beside the volume control': Offset(volumeControl.left - 10, playPause.center.dy),
+      'the space beside the volume control': Offset(volumeControl.right + 10, playPause.center.dy),
+      'the gap between two buttons': Offset(playPause.right + 6, playPause.center.dy),
       'the padding under the buttons': Offset(playPause.center.dx, surface.height - 4),
-      'the top bar beside the title': Offset(header.center.dx + 200, header.center.dy),
+      'the top bar beside the back button': Offset(header.center.dx + 200, header.center.dy),
     };
   }
 
@@ -216,7 +217,7 @@ void main() {
   testWidgets('the bar controls still take their own clicks', (tester) async {
     await pumpControls(tester, clickTogglesPlayback: true);
 
-    await click(tester, buttonRect(tester, Symbols.pause_rounded).center);
+    await click(tester, tester.getCenter(find.byType(PlayerPlayButton)));
     expect(playPauseRequests, 1);
 
     final slider = tester.getRect(find.byType(TimelineSlider));
@@ -227,6 +228,47 @@ void main() {
     expect(seekRequests.last.inSeconds, closeTo(const Duration(minutes: 45).inSeconds * 0.75, 60));
     expect(playPauseRequests, 1, reason: 'a click on the seek bar also toggled playback');
 
+    await unmountControls(tester);
+  });
+
+  testWidgets('a slow press on the play button still acts, and does not speed the video up', (tester) async {
+    await pumpControls(tester, clickTogglesPlayback: true);
+
+    final press = await tester.startGesture(tester.getCenter(find.byType(PlayerPlayButton)));
+    await tester.pump(const Duration(milliseconds: 900));
+    await press.up();
+    await tester.pump(kDoubleTapTimeout);
+    chrome.cancelAutoHide();
+    expect(playPauseRequests, 1);
+
+    await tester.pump(const Duration(seconds: 2));
+    await unmountControls(tester);
+  });
+
+  testWidgets('a press shows at once, and a second one undoes it before the player answers', (tester) async {
+    await pumpControls(tester, clickTogglesPlayback: true);
+    final button = tester.getCenter(find.byType(PlayerPlayButton));
+    expect(find.byIcon(Symbols.pause_rounded), findsOneWidget);
+
+    // The fake player never reports the change, like one that is still busy.
+    await tester.tapAt(button);
+    await tester.pump();
+    expect(find.byIcon(Symbols.play_arrow_rounded), findsOneWidget);
+    expect(find.byIcon(Symbols.pause_rounded), findsNothing);
+
+    await tester.tapAt(button);
+    await tester.pump();
+    expect(find.byIcon(Symbols.pause_rounded), findsOneWidget);
+    expect(commands, [TransportCommand.toggle, TransportCommand.play]);
+
+    // With no answer in the end, the icon goes back to what the player says.
+    await tester.tapAt(button);
+    await tester.pump();
+    expect(find.byIcon(Symbols.play_arrow_rounded), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byIcon(Symbols.pause_rounded), findsOneWidget);
+
+    chrome.cancelAutoHide();
     await unmountControls(tester);
   });
 }

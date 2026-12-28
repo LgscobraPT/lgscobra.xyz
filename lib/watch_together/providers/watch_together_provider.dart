@@ -442,6 +442,49 @@ class WatchTogetherProvider extends ChangeNotifier {
     return true;
   }
 
+  // ---------------------------------------------------------------------------
+  // The remote on the Watch Together page. It works for anyone the room lets
+  // control playback, with no player of their own open.
+
+  MediaItem? _planned;
+
+  /// What this user means to start for the room once everyone is in. Theirs
+  /// alone: the room hears of a title when it starts.
+  MediaItem? get plannedTitle => _planned;
+
+  void planTitle(MediaItem? item) {
+    if (identical(item, _planned)) return;
+    _planned = item;
+    notifyListeners();
+  }
+
+  /// Where the room is now; null without media, or until its clock is known.
+  Duration? get roomPosition {
+    final ms = isConnected ? _party?.roomPositionMs() : null;
+    return ms == null ? null : Duration(milliseconds: ms);
+  }
+
+  bool get canUseRemote => isConnected && canControl && hasMedia;
+
+  void remoteTogglePlaying() {
+    if (!canUseRemote) return;
+    final paused = room?.phase == owp.Phase.paused;
+    _guard(() => paused ? _party?.play() : _party?.pause());
+  }
+
+  /// Moves the room to [position] of its own media.
+  void remoteSeek(Duration position) {
+    final media = this.media;
+    if (!canUseRemote || media == null) return;
+    // The party takes a position in this user's file, which the offset shifts.
+    final local = position.inMilliseconds.clamp(0, media.durationMs) + _state.offsetMs;
+    _guard(() => _party?.seek(local < 0 ? 0 : local));
+  }
+
+  void remoteSetRate(double rate) {
+    if (canUseRemote) _guard(() => _party?.setRate(rate.clamp(minRoomRate, maxRoomRate)));
+  }
+
   /// Ends the room's media for everyone: the room seeks to its end and pauses
   /// there, and the host's app decides what plays next. Nothing happens once
   /// the room is at its end or on its way there.
@@ -691,6 +734,7 @@ class WatchTogetherProvider extends ChangeNotifier {
     if (adapter != null && isFollowing && _atMediaEnd(next) && !(wasFollowing && _atMediaEnd(previous))) {
       _playerHooks?.mediaEnded(adapter);
     }
+    if (next.media != null || next.connection == owp.Connection.ended) _planned = null;
     _openChoice();
     notifyListeners();
   }

@@ -1861,7 +1861,35 @@ class Translations$watchTogether$pt extends Translations$watchTogether$en {
 
 	// Translations
 	@override String get title => 'Assistir Juntos';
-	@override String get description => 'Assista a conteúdos sincronizados com amigos e familiares';
+	@override String get description => 'Um aperta o play e todos veem o mesmo momento.';
+	@override String get lobbyTitle => 'Noite de cinema, cada um no seu sofá';
+	@override String get tonight => 'O que vamos assistir?';
+	@override String get tonightHint => 'Escolha agora, ou quando todos já estiverem na sala.';
+	@override String get chooseTitle => 'Escolher um título';
+	@override String get changeTitle => 'Trocar';
+	@override String get surprise => 'Surpreenda a gente';
+	@override String get searchLibrary => 'Buscar filmes e séries';
+	@override String get searchToChoose => 'Busque um filme ou uma série para escolher';
+	@override String get whoControls => 'Quem pode pausar e avançar?';
+	@override String get onlyMe => 'Só eu';
+	@override String get everyone => 'Todos';
+	@override String get haveCode => 'Tem um código?';
+	@override String get upNext => 'A seguir';
+	@override String get startForEveryone => 'Começar para todos';
+	@override String get chooseEpisode => 'Escolher o episódio';
+	@override String hostChoosing({required Object name}) => '${name} está escolhendo o que assistir';
+	@override String get phasePlaying => 'Reproduzindo';
+	@override String get phaseWaiting => 'Esperando todos ficarem prontos';
+	@override String get phasePaused => 'Pausado';
+	@override String get speedForEveryone => 'Velocidade para todos';
+	@override String get inRoom => 'Na sala';
+	@override String get watching => 'Assistindo';
+	@override String get notWatching => 'Não está assistindo';
+	@override String get noCopy => 'Não encontrou';
+	@override String get inviteSeat => 'Convidar';
+	@override String get seatActions => 'Clique para mais opções';
+	@override String inviteTitle({required Object title}) => 'Vamos assistir ${title}.';
+	@override String inviteApp({required Object url}) => 'Ainda não tem o app? Está aqui: ${url}';
 	@override String get createRoom => 'Criar sala';
 	@override String get creatingRoom => 'Criando sala...';
 	@override String get joinRoom => 'Entrar na sala';
@@ -1881,7 +1909,7 @@ class Translations$watchTogether$pt extends Translations$watchTogether$en {
 	@override String get codeCopied => 'Código da sala copiado';
 	@override String get shareInvite => 'Compartilhar convite';
 	@override String get inviteCopied => 'Convite copiado. Cole-o em uma mensagem.';
-	@override String inviteMessage({required Object code}) => 'Entre na minha sala do Assistir Juntos no lgscobra.xyz: abra "Assistir Juntos", escolha "Entrar na sala" e insira ${code}.';
+	@override String inviteMessage({required Object code}) => 'Entre na minha sala do Assistir Juntos no lgscobra.xyz: abra "Assistir Juntos" e digite ${code}.';
 	@override String get openSessionControls => 'Abrir os controles da sessão Assistir Juntos';
 	@override String get reconnecting => 'Reconectando...';
 	@override String get reconnectingDescription => 'A conexão caiu. Você voltará à sala automaticamente.';
@@ -5130,7 +5158,35 @@ extension on TranslationsPt {
 			'music.discography.live' => 'Ao vivo',
 			'music.discography.compilations' => 'Compilações',
 			'watchTogether.title' => 'Assistir Juntos',
-			'watchTogether.description' => 'Assista a conteúdos sincronizados com amigos e familiares',
+			'watchTogether.description' => 'Um aperta o play e todos veem o mesmo momento.',
+			'watchTogether.lobbyTitle' => 'Noite de cinema, cada um no seu sofá',
+			'watchTogether.tonight' => 'O que vamos assistir?',
+			'watchTogether.tonightHint' => 'Escolha agora, ou quando todos já estiverem na sala.',
+			'watchTogether.chooseTitle' => 'Escolher um título',
+			'watchTogether.changeTitle' => 'Trocar',
+			'watchTogether.surprise' => 'Surpreenda a gente',
+			'watchTogether.searchLibrary' => 'Buscar filmes e séries',
+			'watchTogether.searchToChoose' => 'Busque um filme ou uma série para escolher',
+			'watchTogether.whoControls' => 'Quem pode pausar e avançar?',
+			'watchTogether.onlyMe' => 'Só eu',
+			'watchTogether.everyone' => 'Todos',
+			'watchTogether.haveCode' => 'Tem um código?',
+			'watchTogether.upNext' => 'A seguir',
+			'watchTogether.startForEveryone' => 'Começar para todos',
+			'watchTogether.chooseEpisode' => 'Escolher o episódio',
+			'watchTogether.hostChoosing' => ({required Object name}) => '${name} está escolhendo o que assistir',
+			'watchTogether.phasePlaying' => 'Reproduzindo',
+			'watchTogether.phaseWaiting' => 'Esperando todos ficarem prontos',
+			'watchTogether.phasePaused' => 'Pausado',
+			'watchTogether.speedForEveryone' => 'Velocidade para todos',
+			'watchTogether.inRoom' => 'Na sala',
+			'watchTogether.watching' => 'Assistindo',
+			'watchTogether.notWatching' => 'Não está assistindo',
+			'watchTogether.noCopy' => 'Não encontrou',
+			'watchTogether.inviteSeat' => 'Convidar',
+			'watchTogether.seatActions' => 'Clique para mais opções',
+			'watchTogether.inviteTitle' => ({required Object title}) => 'Vamos assistir ${title}.',
+			'watchTogether.inviteApp' => ({required Object url}) => 'Ainda não tem o app? Está aqui: ${url}',
 			'watchTogether.createRoom' => 'Criar sala',
 			'watchTogether.creatingRoom' => 'Criando sala...',
 			'watchTogether.joinRoom' => 'Entrar na sala',
@@ -5150,7 +5206,7 @@ extension on TranslationsPt {
 			'watchTogether.codeCopied' => 'Código da sala copiado',
 			'watchTogether.shareInvite' => 'Compartilhar convite',
 			'watchTogether.inviteCopied' => 'Convite copiado. Cole-o em uma mensagem.',
-			'watchTogether.inviteMessage' => ({required Object code}) => 'Entre na minha sala do Assistir Juntos no lgscobra.xyz: abra "Assistir Juntos", escolha "Entrar na sala" e insira ${code}.',
+			'watchTogether.inviteMessage' => ({required Object code}) => 'Entre na minha sala do Assistir Juntos no lgscobra.xyz: abra "Assistir Juntos" e digite ${code}.',
 			'watchTogether.openSessionControls' => 'Abrir os controles da sessão Assistir Juntos',
 			'watchTogether.reconnecting' => 'Reconectando...',
 			'watchTogether.reconnectingDescription' => 'A conexão caiu. Você voltará à sala automaticamente.',
@@ -5482,6 +5538,8 @@ extension on TranslationsPt {
 			'companionRemote.errors.joinTimedOut' => 'Tempo esgotado ao entrar na sessão',
 			'companionRemote.errors.failedToConnectAnyAddress' => 'Falha ao conectar a qualquer endereço',
 			'companionRemote.errors.connectionLostAfterAttempts' => ({required Object attempts}) => 'Conexão perdida após ${attempts} tentativas',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.errors.connectionLost' => 'Conexão perdida',
 			'companionRemote.closedBeforeAuth' => 'A conexão foi encerrada antes da autenticação',
 			'videoSettings.playbackSpeed' => 'Velocidade de Reprodução',
@@ -5510,8 +5568,6 @@ extension on TranslationsPt {
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Decodifica o áudio para PCM; a passagem direta fica desativada enquanto esta opção estiver ativa',
 			'performanceOverlay.color' => 'Cor',
 			'performanceOverlay.performance' => 'Desempenho',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.buffer' => 'Buffer',
 			'performanceOverlay.app' => 'App',
 			'performanceOverlay.decoder' => 'Decodificador',

@@ -2,6 +2,15 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.28.0
+
+- Pause reacts to the first click, also when the mouse moves a little while clicking.
+- A cleaner player: title at the top, one row of buttons at the bottom, and the picture left free in between.
+- Resting the mouse on a title starts its preview about twice as fast, and it moves in more smoothly.
+- Watch Together is now a small cinema: pick the film before anyone arrives, let the app surprise you, see who is in which seat, and type a six-symbol code to join.
+- Everyone who may control the room can pause, skip and change the speed from the room page, without opening the player.
+- Play on a series starts the episode you are at.
+
 ## 2.27.0
 
 - The app now checks for a new version when it opens, asks before it updates, and links to these notes.

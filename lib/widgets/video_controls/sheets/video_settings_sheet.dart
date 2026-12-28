@@ -41,6 +41,7 @@ import '../../../widgets/bottom_sheet_page_scaffold.dart';
 import '../../../widgets/file_info_bottom_sheet.dart';
 import '../../../widgets/focusable_list_tile.dart';
 import '../../../widgets/overlay_sheet.dart';
+import '../helpers/box_fit_mode.dart';
 import '../../../watch_together/providers/watch_together_provider.dart';
 import '../../../watch_together/widgets/watch_session_sheet.dart';
 import '../models/track_controls_state.dart';
@@ -72,6 +73,9 @@ class _SettingsMenuItem extends StatelessWidget {
   final bool isHighlighted;
   final bool allowValueOverflow;
 
+  /// Whether the row leads to a page of its own, which its chevron promises.
+  final bool opensPage;
+
   const _SettingsMenuItem({
     required this.icon,
     required this.title,
@@ -79,6 +83,7 @@ class _SettingsMenuItem extends StatelessWidget {
     required this.onTap,
     this.isHighlighted = false,
     this.allowValueOverflow = false,
+    this.opensPage = true,
   });
 
   @override
@@ -97,8 +102,10 @@ class _SettingsMenuItem extends StatelessWidget {
         mainAxisSize: .min,
         children: [
           if (allowValueOverflow) Flexible(child: valueWidget) else valueWidget,
-          const SizedBox(width: 8),
-          AppIcon(Symbols.chevron_right_rounded, fill: 1, color: t.textMuted),
+          if (opensPage) ...[
+            const SizedBox(width: 8),
+            AppIcon(Symbols.chevron_right_rounded, fill: 1, color: t.textMuted),
+          ],
         ],
       ),
       onTap: onTap,
@@ -366,6 +373,9 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
   late int _audioSyncOffset;
   late int _subtitleSyncOffset;
   late double _zoomScale;
+  late int _boxFitMode;
+  late bool _rotationLocked;
+  late bool _alwaysOnTop;
   String _dvConversionMode = 'auto';
   int _dvConversionWriteGeneration = 0;
   // Linux only, and answered by the native side. Starts false so the toggle
@@ -408,6 +418,9 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
     _audioSyncOffset = _state.audioSyncOffset;
     _subtitleSyncOffset = _state.subtitleSyncOffset;
     _zoomScale = VideoFilterManager.normalizeZoomScale(_state.videoZoomScale);
+    _boxFitMode = _state.boxFitMode;
+    _rotationLocked = _state.isRotationLocked;
+    _alwaysOnTop = _state.isAlwaysOnTop;
     _hdrToneMapping = SettingsService.instance.read(SettingsService.hdrToneMapping);
     _audioChannelLimit = SettingsService.instance.read(SettingsService.audioChannelLimit);
     _loadDebugDvConversionMode();
@@ -811,6 +824,18 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
     return context.tryGetMediaClientForServer(serverIdOrNull(_state.serverId));
   }
 
+  Widget _buildSwitch({
+    required IconData icon,
+    required String title,
+    required bool value,
+    required VoidCallback onToggle,
+  }) => FocusableListTile(
+    leading: AppIcon(icon, fill: 1, color: value ? activeBlue : tokens(context).textMuted),
+    title: Text(title),
+    trailing: Switch(value: value, onChanged: (_) => onToggle(), activeThumbColor: activeBlue),
+    onTap: onToggle,
+  );
+
   Widget _buildMenuView() {
     final sleepTimer = SleepTimerService();
     final isDesktop = PlatformDetector.isDesktop(context);
@@ -834,6 +859,19 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
             },
           ),
 
+        if (_state.onCycleBoxFitMode case final cycle?)
+          _SettingsMenuItem(
+            icon: boxFitModeIcon(_boxFitMode),
+            title: t.videoControls.aspectRatioButton,
+            valueText: boxFitModeLabel(_boxFitMode),
+            isHighlighted: _boxFitMode != 0,
+            opensPage: false,
+            onTap: () {
+              cycle();
+              setState(() => _boxFitMode = VideoFilterManager.nextBoxFitMode(_boxFitMode));
+            },
+          ),
+
         if (_state.onVideoZoomChanged != null || _state.onResetVideoZoom != null)
           _SettingsMenuItem(
             icon: Symbols.zoom_in_rounded,
@@ -850,6 +888,42 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
             valueText: _versionQualityValueText(),
             allowValueOverflow: true,
             onTap: () => _navigateTo(_SettingsView.versionQuality),
+          ),
+
+        if (_state.onTogglePIPMode case final togglePip?)
+          _SettingsMenuItem(
+            icon: Symbols.picture_in_picture_alt_rounded,
+            title: t.videoControls.pipButton,
+            valueText: '',
+            opensPage: false,
+            onTap: () {
+              // The small window shows whatever is on screen, so the sheet
+              // leaves first.
+              OverlaySheetController.of(context).close();
+              togglePip();
+            },
+          ),
+
+        if (isDesktop && _state.onToggleAlwaysOnTop != null)
+          _buildSwitch(
+            icon: Symbols.layers_rounded,
+            title: t.videoControls.alwaysOnTopButton,
+            value: _alwaysOnTop,
+            onToggle: () {
+              _state.onToggleAlwaysOnTop!();
+              setState(() => _alwaysOnTop = !_alwaysOnTop);
+            },
+          ),
+
+        if (PlatformDetector.isMobile(context) && !PlatformDetector.isTV() && _state.onToggleRotationLock != null)
+          _buildSwitch(
+            icon: Symbols.screen_lock_rotation_rounded,
+            title: t.videoControls.rotationLockButton,
+            value: _rotationLocked,
+            onToggle: () {
+              _state.onToggleRotationLock!();
+              setState(() => _rotationLocked = !_rotationLocked);
+            },
           ),
 
         // Sleep Timer

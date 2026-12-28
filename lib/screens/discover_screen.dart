@@ -1771,7 +1771,11 @@ class _DiscoverScreenState extends State<DiscoverScreen>
             return InkWell(
               onTap: () {
                 appLogger.d('Playing: ${heroItem.title}');
-                navigateToVideoPlayer(context, metadata: heroItem);
+                if (heroItem.isShow) {
+                  navigateToMediaItem(context, heroItem, playDirectly: true);
+                } else {
+                  navigateToVideoPlayer(context, metadata: heroItem);
+                }
               },
               borderRadius: BorderRadius.all(Radius.circular(isTv ? 32 : 24)),
               child: AnimatedContainer(

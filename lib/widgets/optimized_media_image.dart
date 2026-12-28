@@ -83,6 +83,39 @@ class OptimizedMediaImage extends StatefulWidget {
   /// the default and remap mixed marks too.
   final bool logoToneRemapMixed;
 
+  /// Fetches the picture that this widget would show at [width] by [height],
+  /// so that it is there by the time the widget is.
+  static Future<void> precache(
+    BuildContext context, {
+    required MediaServerClient? client,
+    required String? imagePath,
+    required double width,
+    required double height,
+    ImageType imageType = ImageType.poster,
+  }) async {
+    final pixelRatio = MediaImageHelper.artworkPixelRatio(context, imageType: imageType);
+    final imageUrl = MediaImageHelper.getOptimizedImageUrl(
+      client: client,
+      thumbPath: imagePath,
+      maxWidth: width,
+      maxHeight: height,
+      pixelRatio: pixelRatio,
+      imageType: imageType,
+    );
+    if (imageUrl.isEmpty) return;
+    final (memWidth, memHeight) = MediaImageHelper.getMemCacheDimensions(
+      displayWidth: (width * pixelRatio).round(),
+      displayHeight: (height * pixelRatio).round(),
+      imageType: imageType,
+    );
+    await precacheImage(
+      MediaImageHelper.serverArtworkProvider(imageUrl: imageUrl, memWidth: memWidth, memHeight: memHeight),
+      context,
+      // Shown by the widget itself, which has somewhere to show it.
+      onError: (_, _) {},
+    );
+  }
+
   const OptimizedMediaImage._({
     super.key,
     this.client,

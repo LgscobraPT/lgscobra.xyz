@@ -178,6 +178,10 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
       backgroundColor: Colors.transparent,
       body: GestureDetector(
         behavior: HitTestBehavior.translucent, // Allow taps to pass through to controls
+        // Pinching is for fingers. Watching a mouse for it would swallow every
+        // click that slips more than 2 px between press and release, because
+        // that already counts as a gesture under way for a precise pointer.
+        supportedDevices: const {PointerDeviceKind.touch, PointerDeviceKind.trackpad},
         onScaleStart: (details) {
           if (!isMobile) return;
           if (details.pointerCount >= 2) _startMobileZoomGesture();

@@ -25,7 +25,7 @@ import 'package:plezy/watch_together/providers/watch_together_provider.dart';
 import 'package:plezy/widgets/video_controls/video_controls.dart';
 import 'package:plezy/widgets/video_controls/models/track_controls_state.dart';
 import 'package:plezy/widgets/video_controls/player_chrome_controller.dart';
-import 'package:plezy/widgets/video_controls/painters/buffer_range_painter.dart';
+import 'package:plezy/widgets/video_controls/painters/timeline_track_painter.dart';
 import 'package:plezy/widgets/video_controls/widgets/mobile_skip_zones.dart';
 import 'package:plezy/widgets/video_controls/widgets/skip_marker_button.dart';
 import 'package:plezy/widgets/video_controls/widgets/sync_offset_control.dart';
@@ -39,6 +39,14 @@ import '../test_helpers/watch_together_fakes.dart';
 import '../test_helpers/media_items.dart';
 import '../test_helpers/prefs.dart';
 import '../test_helpers/theme.dart';
+
+TimelineTrackPainter timelinePainter(WidgetTester tester) => tester
+    .widgetList<CustomPaint>(find.byType(CustomPaint))
+    .map((paint) => paint.painter)
+    .whereType<TimelineTrackPainter>()
+    .single;
+
+double timelineProgress(WidgetTester tester) => timelinePainter(tester).progress;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -1210,8 +1218,6 @@ void main() {
                   chapters: const [],
                   chaptersLoaded: true,
                   seekTimeSmall: 10,
-                  onSeekToPreviousChapter: () {},
-                  onSeekToNextChapter: () {},
                   onSeek: (_) {},
                   onSeekEnd: (_) {},
                   getReplayIcon: (_) => Icons.replay,
@@ -1326,8 +1332,6 @@ void main() {
                   chapters: const [],
                   chaptersLoaded: true,
                   seekTimeSmall: 10,
-                  onSeekToPreviousChapter: () {},
-                  onSeekToNextChapter: () {},
                   onSeek: (_) {},
                   onSeekEnd: seekEnds.add,
                   getReplayIcon: (_) => Icons.replay,
@@ -1539,11 +1543,7 @@ void main() {
         ),
       );
 
-      final customPaint = tester.widget<CustomPaint>(
-        find.byWidgetPredicate((widget) => widget is CustomPaint && widget.painter is BufferRangePainter),
-      );
-
-      expect((customPaint.painter! as BufferRangePainter).chapters, isEmpty);
+      expect(timelinePainter(tester).chapters, isEmpty);
     });
 
     testWidgets('clamps stale position beyond duration before building slider', (tester) async {
@@ -1565,10 +1565,7 @@ void main() {
         ),
       );
 
-      final slider = tester.widget<Slider>(find.byType(Slider));
-
-      expect(slider.value, const Duration(minutes: 10).inMilliseconds.toDouble());
-      expect(slider.max, const Duration(minutes: 10).inMilliseconds.toDouble());
+      expect(timelineProgress(tester), 1);
     });
 
     testWidgets('clamps stale position when duration is unknown', (tester) async {
@@ -1590,10 +1587,7 @@ void main() {
         ),
       );
 
-      final slider = tester.widget<Slider>(find.byType(Slider));
-
-      expect(slider.value, 0.0);
-      expect(slider.max, 0.0);
+      expect(timelineProgress(tester), 0);
     });
 
     testWidgets('timeline bar displays pending preview position while player position is stale', (tester) async {
@@ -1618,8 +1612,7 @@ void main() {
         ),
       );
 
-      final slider = tester.widget<Slider>(find.byType(Slider));
-      expect(slider.value, const Duration(minutes: 4).inMilliseconds.toDouble());
+      expect(timelineProgress(tester), closeTo(0.4, 1e-9));
     });
 
     Future<void> pumpScrubSlider(

@@ -6,11 +6,13 @@ import '../../../i18n/strings.g.dart';
 import '../../../focus/focusable_wrapper.dart';
 import '../../../focus/input_mode_tracker.dart';
 import '../../../services/scrub_preview_source.dart';
+import '../../../theme/aurora.dart';
+import '../../../theme/mono_tokens.dart';
 import '../../../utils/formatters.dart';
+import '../../../utils/platform_detector.dart';
 import '../helpers/eager_horizontal_drag_recognizer.dart';
 import '../helpers/render_geometry.dart';
-import '../painters/buffer_range_painter.dart';
-import 'player_focus_disc.dart';
+import '../painters/timeline_track_painter.dart';
 
 /// Timeline slider with chapter markers for video playback
 ///
@@ -85,8 +87,10 @@ class _TimelineSliderState extends State<TimelineSlider> {
   bool _isFocused = false;
   bool _scrubbing = false;
 
-  // Must match the slider track inset: max(overlayRadius, thumbRadius)
   static const _sliderPadding = 0.0;
+
+  /// Taller than the line it draws, so a near miss still lands on the bar.
+  static const _height = 28.0;
 
   static const _thumbWidth = 160.0;
 
@@ -153,10 +157,6 @@ class _TimelineSliderState extends State<TimelineSlider> {
     final target = (base + delta.inMilliseconds).clamp(0.0, durationMs.toDouble());
     widget.onSeekEnd(Duration(milliseconds: target.round()));
   }
-
-  // Keeps the visual Slider in its enabled style; real input goes through the
-  // eager scrub recognizer above it.
-  static void _noopSliderChanged(double _) {}
 
   Object? _scrubFrameKey(ScrubFrame? frame) {
     return switch (frame) {
@@ -239,7 +239,7 @@ class _TimelineSliderState extends State<TimelineSlider> {
 
     final tooltipWidth = hasThumbnail ? _thumbWidth : 64.0;
     final tooltipHeight = hasThumbnail ? _thumbWidth / resolvedFrame.aspectRatio : 26.0;
-    final tooltipTop = -(tooltipHeight + 2.0);
+    final tooltipTop = -(tooltipHeight + 4.0);
 
     // Center tooltip on cursor, clamped so it stays within the slider bounds
     final left = (pixelX - tooltipWidth / 2).clamp(0.0, (sliderWidth - tooltipWidth).clamp(0.0, double.infinity));
@@ -308,7 +308,7 @@ class _TimelineSliderState extends State<TimelineSlider> {
     // in-flight drag must never be disposed mid-gesture by a tree flip, and
     // the eager recognizer claims the arena at pointer-down so ancestor
     // recognizers (content-strip swipe, long-press 2x) can't steal a scrub
-    // (#1302). The Material Slider is visual-only.
+    // (#1302).
     Widget slider = Builder(
       builder: (sliderContext) => RawGestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -333,23 +333,6 @@ class _TimelineSliderState extends State<TimelineSlider> {
           clipBehavior: Clip.none,
           alignment: .center,
           children: [
-            // Buffer range + segmented background track (with chapter gaps)
-            Positioned.fill(
-              child: IgnorePointer(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: _sliderPadding),
-                  child: CustomPaint(
-                    painter: BufferRangePainter(
-                      ranges: widget.bufferRanges,
-                      duration: widget.duration,
-                      chapters: widget.chaptersLoaded && widget.showChapterMarkersOnTimeline
-                          ? widget.chapters
-                          : const [],
-                    ),
-                  ),
-                ),
-              ),
-            ),
             Semantics(
               label: t.videoControls.timelineSlider,
               slider: true,
@@ -363,31 +346,22 @@ class _TimelineSliderState extends State<TimelineSlider> {
               enabled: widget.enabled,
               onIncrease: widget.enabled && durationMs > 0 ? () => _semanticSeekBy(const Duration(seconds: 10)) : null,
               onDecrease: widget.enabled && durationMs > 0 ? () => _semanticSeekBy(const Duration(seconds: -10)) : null,
-              child: ExcludeSemantics(
-                child: IgnorePointer(
-                  child: SliderTheme(
-                    data: SliderTheme.of(context).copyWith(
-                      trackHeight: 8,
-                      trackGap: 0,
-                      padding: .zero,
-                      overlayShape: const RoundSliderOverlayShape(overlayRadius: 0),
-                      tickMarkShape: SliderTickMarkShape.noTickMark,
-                      // D-pad focus swaps the 4x20 handle for a shadowed knob
-                      // (#2383); in pointer mode the handle always shows, and
-                      // an unfocused timeline in D-pad mode shows none.
-                      thumbShape: showFocus ? const _FocusKnobThumbShape() : null,
-                      thumbSize: WidgetStatePropertyAll(
-                        (!isKeyboardMode || _isFocused) ? const Size(4, 20) : Size.zero,
-                      ),
-                    ),
-                    child: Slider(
-                      value: displayValue,
-                      min: 0.0,
-                      max: max,
-                      onChanged: _noopSliderChanged,
-                      activeColor: Colors.white,
-                      inactiveColor: Colors.transparent,
-                    ),
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: widget.enabled && (_mousePosition != null || _dragValue != null) ? 1 : 0),
+                duration: const Duration(milliseconds: 120),
+                builder: (context, emphasis, _) => CustomPaint(
+                  size: const Size(double.infinity, _height),
+                  painter: TimelineTrackPainter(
+                    progress: max > 0 ? displayValue / max : 0,
+                    ranges: widget.bufferRanges,
+                    duration: widget.duration,
+                    chapters: widget.chaptersLoaded && widget.showChapterMarkersOnTimeline ? widget.chapters : const [],
+                    playedColors: tokens(context).auroraLine.colors,
+                    emphasis: emphasis,
+                    // A finger needs to see what it is about to grab; a mouse
+                    // finds the knob by pointing at the bar.
+                    idleKnobRadius: PlatformDetector.isMobile(context) ? 6 : 0,
+                    focused: showFocus,
                   ),
                 ),
               ),
@@ -508,27 +482,4 @@ class _ScrubFrameView extends StatelessWidget {
         );
     }
   }
-}
-
-class _FocusKnobThumbShape extends SliderComponentShape {
-  const _FocusKnobThumbShape();
-
-  @override
-  Size getPreferredSize(bool isEnabled, bool isDiscrete) => const Size.fromRadius(playerFocusKnobRadius);
-
-  @override
-  void paint(
-    PaintingContext context,
-    Offset center, {
-    required Animation<double> activationAnimation,
-    required Animation<double> enableAnimation,
-    required bool isDiscrete,
-    required TextPainter labelPainter,
-    required RenderBox parentBox,
-    required SliderThemeData sliderTheme,
-    required TextDirection textDirection,
-    required double value,
-    required double textScaleFactor,
-    required Size sizeWithOverflow,
-  }) => paintPlayerFocusKnob(context.canvas, center);
 }

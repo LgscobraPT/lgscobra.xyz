@@ -808,10 +808,23 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
   /// Always the original file, never a transcode: moving the mouse over a row
   /// must not start encoding jobs on the server.
   Future<({String url, Duration start})?> resolvePreviewStream(MediaItem item) async {
-    final trailers = await _http.get(
-      '/Items/${_segment(item.id)}/LocalTrailers',
-      queryParameters: {'userId': connection.userId},
-    );
+    final isSeries = item.kind == MediaKind.show || item.kind == MediaKind.season;
+    // Asked together: a preview has no time for one answer after the other.
+    final (trailers, episodes) = await (
+      _http.get('/Items/${_segment(item.id)}/LocalTrailers', queryParameters: {'userId': connection.userId}),
+      isSeries
+          ? _safeFetchItemsArray('/Items', {
+              'userId': connection.userId,
+              'ParentId': item.id,
+              'IncludeItemTypes': 'Episode',
+              'Recursive': 'true',
+              'SortBy': 'ParentIndexNumber,IndexNumber',
+              'IsMissing': 'false',
+              'MinIndexNumber': '1',
+              'Limit': '1',
+            })
+          : Future.value(const <Map<String, dynamic>>[]),
+    ).wait;
     if (trailers.data case [final Map<String, dynamic> trailer, ...]) {
       if (trailer['Id'] case final String id) return (url: buildDirectStreamUrl(id), start: Duration.zero);
     }
@@ -819,17 +832,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
     var id = item.id;
     var durationMs = item.durationMs;
     var resumeMs = item.viewOffsetMs;
-    if (item.kind == MediaKind.show || item.kind == MediaKind.season) {
-      final episodes = await _safeFetchItemsArray('/Items', {
-        'userId': connection.userId,
-        'ParentId': item.id,
-        'IncludeItemTypes': 'Episode',
-        'Recursive': 'true',
-        'SortBy': 'ParentIndexNumber,IndexNumber',
-        'IsMissing': 'false',
-        'MinIndexNumber': '1',
-        'Limit': '1',
-      });
+    if (isSeries) {
       final episode = episodes.where((row) => row['ParentIndexNumber'] != 0).firstOrNull ?? episodes.firstOrNull;
       if (episode == null || episode['Id'] is! String) return null;
       id = episode['Id'] as String;

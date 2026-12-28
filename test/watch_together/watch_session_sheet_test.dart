@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:openwatchparty/openwatchparty.dart' as owp;
+import 'package:plezy/focus/focusable_button.dart';
 import 'package:plezy/focus/key_event_utils.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/services/settings_service.dart';
@@ -70,11 +71,11 @@ Finder _row(String name) => find.widgetWithText(WatchParticipantTile, name);
 owp.Participant _seenBy(WatchTogetherProvider viewer, WatchTogetherProvider who) =>
     viewer.participants.firstWhere((p) => p.peerId == who.myPeerId);
 
-bool _enabled(WidgetTester tester, String label) => tester
-    .widget<ButtonStyleButton>(
-      find.ancestor(of: find.text(label), matching: find.byWidgetPredicate((w) => w is ButtonStyleButton)).first,
-    )
-    .enabled;
+bool _enabled(WidgetTester tester, String label) =>
+    tester
+        .widget<FocusableButton>(find.ancestor(of: find.text(label), matching: find.byType(FocusableButton)).first)
+        .onPressed !=
+    null;
 
 void main() {
   setUp(() async {

@@ -39,6 +39,9 @@ class VideoControlsHeader extends StatelessWidget {
   /// controls.
   final bool showClock;
 
+  /// Whether to show the title. Off where the title stands above the timeline.
+  final bool showTitle;
+
   const VideoControlsHeader({
     super.key,
     required this.metadata,
@@ -48,6 +51,7 @@ class VideoControlsHeader extends StatelessWidget {
     this.onCancelAutoHide,
     this.onStartAutoHide,
     this.showClock = true,
+    this.showTitle = true,
   });
 
   @override
@@ -58,7 +62,9 @@ class VideoControlsHeader extends StatelessWidget {
         AppBarBackButton(style: BackButtonStyle.video, onPressed: onBack ?? () => Navigator.of(context).pop(true)),
         const SizedBox(width: 16),
         Expanded(
-          child: style == VideoHeaderStyle.singleLine
+          child: !showTitle
+              ? const SizedBox.shrink()
+              : style == VideoHeaderStyle.singleLine
               ? _buildSingleLineTitle(itemTitle)
               : _buildMultiLineTitle(itemTitle),
         ),

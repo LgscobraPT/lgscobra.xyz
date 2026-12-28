@@ -180,7 +180,7 @@ void main() {
 
     await twoFingerTap(tester);
 
-    expect(transportCommands, [TransportCommand.toggle, TransportCommand.toggle]);
+    expect(transportCommands, [TransportCommand.toggle, TransportCommand.play]);
     expect(player.state.playing, isTrue);
     expect(chrome.controlsVisible, isFalse);
 
@@ -217,7 +217,7 @@ void main() {
     await twoFingerTap(tester);
 
     expect(zoomResets, 0, reason: 'the chord is transport-only; reset lives in the sheet, keys and pinch');
-    expect(transportCommands, [TransportCommand.toggle, TransportCommand.toggle]);
+    expect(transportCommands, [TransportCommand.toggle, TransportCommand.play]);
     expect(player.state.playing, isTrue, reason: 'two toggles return to the starting state');
 
     await settle(tester);
