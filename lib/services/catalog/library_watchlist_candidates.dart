@@ -3,6 +3,8 @@ import '../../media/media_kind.dart';
 import '../../media/media_server_client.dart';
 import '../../models/catalog/catalog_item.dart';
 import '../../utils/app_logger.dart';
+import '../../watchlist/own_list_source.dart';
+import '../../watchlist/watchlist_entry.dart';
 import 'catalog_source.dart';
 
 /// A watchlist-capable catalog source paired with a library item's ids in
@@ -51,11 +53,21 @@ final Set<String> _watchlistMutationsInFlight = {};
 ///
 /// Returns false when the identical mutation is already in flight (nothing
 /// ran). API failures propagate to the caller, which owns user feedback.
-Future<bool> mutateWatchlistMembership(MediaKind kind, WatchlistCandidate candidate, {required bool add}) async {
+///
+/// [title] describes the item for the app's own list, which shows titles that
+/// no library holds.
+Future<bool> mutateWatchlistMembership(
+  MediaKind kind,
+  WatchlistCandidate candidate, {
+  required bool add,
+  WatchlistEntry? title,
+}) async {
   final key = '${candidate.source.id.name}/${kind.id}/${candidate.ids.canonicalKey ?? ''}';
   if (!_watchlistMutationsInFlight.add(key)) return false;
   try {
-    if (add) {
+    if (candidate.source case final OwnListSource own when add && title != null) {
+      own.addTitle(title.copyWith(ids: candidate.ids.mergedWith(title.ids)));
+    } else if (add) {
       await candidate.source.addToWatchlist(kind, candidate.ids);
     } else {
       await candidate.source.removeFromWatchlist(kind, candidate.ids);

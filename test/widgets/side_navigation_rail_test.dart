@@ -457,16 +457,19 @@ void main() {
     final catalogSources = _FakeCatalogSourcesProvider();
     addTearDown(catalogSources.dispose);
 
+    // Off until asked for: requests connect on their own, and the watchlist
+    // has a page of its own.
     await _pumpBasicRail(tester, alwaysExpanded: true, catalogSources: catalogSources);
+    expect(find.widgetWithText(NavigationRailItem, 'Explore'), findsNothing);
+    expect(find.widgetWithText(NavigationRailItem, 'Watchlist'), findsOneWidget);
+
+    await SettingsService.instance.write(SettingsService.showExploreTab, true);
+    await tester.pumpAndSettle();
     expect(find.widgetWithText(NavigationRailItem, 'Explore'), findsOneWidget);
 
     await SettingsService.instance.write(SettingsService.showExploreTab, false);
     await tester.pumpAndSettle();
     expect(find.widgetWithText(NavigationRailItem, 'Explore'), findsNothing);
-
-    await SettingsService.instance.write(SettingsService.showExploreTab, true);
-    await tester.pumpAndSettle();
-    expect(find.widgetWithText(NavigationRailItem, 'Explore'), findsOneWidget);
   });
 
   testWidgets('collapsing the Libraries section survives a fresh rail', (tester) async {
@@ -539,7 +542,8 @@ void main() {
     sideNavKey.currentState!.focusActiveItem();
     await tester.pumpAndSettle();
 
-    // Home -> Libraries -> Search. The Movies row is skipped while collapsed.
+    // Home -> Libraries -> Watchlist -> Search. The Movies row is skipped while collapsed.
+    await _press(tester, LogicalKeyboardKey.arrowDown);
     await _press(tester, LogicalKeyboardKey.arrowDown);
     await _press(tester, LogicalKeyboardKey.arrowDown);
     await _press(tester, LogicalKeyboardKey.enter);
@@ -602,8 +606,9 @@ void main() {
     sideNavKey.currentState!.focusActiveItem();
     await tester.pumpAndSettle();
 
-    // Home -> Libraries -> Search. The Movies row stays out of D-pad order
+    // Home -> Libraries -> Watchlist -> Search. The Movies row stays out of D-pad order
     // while the rail is collapsed, so DOWN lands on the next real row.
+    await _press(tester, LogicalKeyboardKey.arrowDown);
     await _press(tester, LogicalKeyboardKey.arrowDown);
     await _press(tester, LogicalKeyboardKey.arrowDown);
     await _press(tester, LogicalKeyboardKey.enter);
@@ -824,7 +829,8 @@ void main() {
     sideNavKey.currentState!.focusActiveItem();
     await tester.pumpAndSettle();
 
-    // Home -> Libraries -> Search -> Settings. Downloads is hidden on Apple TV.
+    // Home -> Libraries -> Watchlist -> Search -> Settings. Downloads is hidden on Apple TV.
+    await _press(tester, LogicalKeyboardKey.arrowDown);
     await _press(tester, LogicalKeyboardKey.arrowDown);
     await _press(tester, LogicalKeyboardKey.arrowDown);
     await _press(tester, LogicalKeyboardKey.arrowDown);

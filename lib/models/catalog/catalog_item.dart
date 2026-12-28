@@ -6,8 +6,9 @@ import '../../utils/external_ids.dart';
 import 'catalog_cast_member.dart';
 import 'catalog_metadata.dart';
 
-/// External catalog providers that can back the Explore tab.
-enum CatalogSourceId { plex, trakt, mal, anilist, simkl, seerr, mdblist }
+/// External catalog providers that can back the Explore tab, and the app's
+/// [own] watchlist, which backs none.
+enum CatalogSourceId { plex, trakt, mal, anilist, simkl, seerr, mdblist, own }
 
 /// Normalized airing/production status across providers (Trakt `status`,
 /// MAL `status`). Null when unknown or uninteresting (released movies).

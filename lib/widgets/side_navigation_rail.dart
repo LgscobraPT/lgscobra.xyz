@@ -471,6 +471,7 @@ class SideNavigationRailState extends State<SideNavigationRail>
 
   static const _kHome = 'home';
   static const _kExplore = 'explore';
+  static const _kWatchlist = 'watchlist';
   static const _kNowPlaying = 'nowPlaying';
   static const _kLibraries = 'libraries';
   static const _kSearch = 'search';
@@ -632,6 +633,8 @@ class SideNavigationRailState extends State<SideNavigationRail>
         return _kHome;
       case NavigationTabId.explore:
         return _kExplore;
+      case NavigationTabId.watchlist:
+        return _kWatchlist;
       case NavigationTabId.libraries:
         final libKey = widget.selectedLibraryKey;
         if (libKey != null && _librariesExpanded) {
@@ -689,6 +692,7 @@ class SideNavigationRailState extends State<SideNavigationRail>
       if (hasNowPlaying) _kNowPlaying,
       _kLibraries,
       if (hasExplore) _kExplore,
+      _kWatchlist,
       _kSearch,
       if (_showDownloads) _kDownloads,
       _kSettings,
@@ -784,6 +788,7 @@ class SideNavigationRailState extends State<SideNavigationRail>
         ],
         if (hasLiveTv) 'liveTv',
         if (hasExplore) _kExplore,
+        _kWatchlist,
         _kSearch,
       ],
       if (_showDownloads) _kDownloads,
@@ -1072,6 +1077,16 @@ class SideNavigationRailState extends State<SideNavigationRail>
                                         ),
                                         const SizedBox(height: _itemGap),
                                       ],
+                                      _buildNavItem(
+                                        icon: Symbols.bookmark_rounded,
+                                        selectedIcon: Symbols.bookmark_rounded,
+                                        label: Translations.of(context).watchlist.title,
+                                        isSelected: widget.selectedTab == NavigationTabId.watchlist,
+                                        onTap: () => widget.onDestinationSelected(NavigationTabId.watchlist),
+                                        focusNode: _focusTracker.get(_kWatchlist),
+                                        isCollapsed: isCollapsed,
+                                      ),
+                                      const SizedBox(height: _itemGap),
                                       _buildNavItem(
                                         icon: Symbols.search_rounded,
                                         selectedIcon: Symbols.search_rounded,

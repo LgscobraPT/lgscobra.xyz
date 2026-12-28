@@ -110,6 +110,14 @@ class SeerrCatalogSource implements CatalogSource {
     );
   }
 
+  /// One title with its state on the server, without its cast and related
+  /// titles. Null when Seerr has no such title.
+  Future<CatalogItem?> fetchTitle(MediaKind kind, int tmdbId) async {
+    final origin = _tmdbImageOrigin();
+    final details = await _fetchDetails(kind, tmdbId);
+    return details == null ? null : _toDetailCatalogItem(details, kind, await origin);
+  }
+
   /// Seerr requests key on TMDB ids, so any library item carrying one is in
   /// scope; the watchlist action stays hidden regardless
   /// ([supportsWatchlist] is false).

@@ -2,6 +2,12 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.30.0
+
+- A watchlist for every profile: films, series and anime you want to watch, on the server or not. It follows you to all your devices.
+- Titles that are not on the server have a Request button, on the watchlist, under Add titles and in the search.
+- Bring your list from MyAnimeList or AniList with just your name there, or from a file exported by MyAnimeList, IMDb, Letterboxd or Trakt.
+
 ## 2.29.0
 
 - Your year in review: hours watched, your biggest month, top films and series, and favourite genres, for every profile. Open it from Home, or later from the profile menu.

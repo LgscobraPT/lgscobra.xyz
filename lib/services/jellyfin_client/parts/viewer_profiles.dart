@@ -203,6 +203,15 @@ mixin _JellyfinViewerMethods on _JellyfinClientInternals implements ViewerStore 
     await _http.post('/Sessions/Playing/Ping', queryParameters: {'playSessionId': playSessionId});
   }
 
+  /// Lets whoever shows [code] sign in as this account.
+  Future<void> approveQuickConnect(String code) async {
+    final response = await _http.post(
+      '/QuickConnect/Authorize',
+      queryParameters: {'code': code, 'userId': connection.userId},
+    );
+    throwIfHttpError(response);
+  }
+
   /// Ids of films and series with a poster, newest and random mixed.
   Future<List<String>> fetchPosterIds({int count = 48}) async {
     Future<List<Map<String, dynamic>>> pick(String type, String sortBy) async {

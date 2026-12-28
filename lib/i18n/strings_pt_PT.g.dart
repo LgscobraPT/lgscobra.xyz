@@ -77,6 +77,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$licenses$pt_PT licenses = _Translations$licenses$pt_PT._(_root);
 	@override late final _Translations$navigation$pt_PT navigation = _Translations$navigation$pt_PT._(_root);
 	@override late final _Translations$explore$pt_PT explore = _Translations$explore$pt_PT._(_root);
+	@override late final _Translations$watchlist$pt_PT watchlist = _Translations$watchlist$pt_PT._(_root);
 	@override late final _Translations$liveTv$pt_PT liveTv = _Translations$liveTv$pt_PT._(_root);
 	@override late final _Translations$collections$pt_PT collections = _Translations$collections$pt_PT._(_root);
 	@override late final _Translations$playlists$pt_PT playlists = _Translations$playlists$pt_PT._(_root);
@@ -1663,6 +1664,69 @@ class _Translations$explore$pt_PT extends Translations$explore$pt {
 		one: '${n} resultado',
 		other: '${n} resultados',
 	);
+}
+
+// Path: watchlist
+class _Translations$watchlist$pt_PT extends Translations$watchlist$en {
+	_Translations$watchlist$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Lista para ver';
+	@override String titles({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} título',
+		other: '${n} títulos',
+	);
+	@override String get add => 'Adicionar títulos';
+	@override String get import => 'Importar uma lista';
+	@override String get anime => 'Anime';
+	@override String get onServer => 'Prontos a ver';
+	@override String get notOnServer => 'Ainda não estão no servidor';
+	@override String get availableNow => 'No servidor';
+	@override String get empty => 'A tua lista está vazia';
+	@override String get emptyMessage => 'Adiciona filmes, séries e animes que queres ver, mesmo os que não estão no servidor, ou traz a tua lista do MyAnimeList.';
+	@override String get emptyFilter => 'Ainda não há nada deste tipo na tua lista';
+	@override String get checkFailed => 'Não foi possível consultar o servidor, por isso o que já lá está não aparece assinalado.';
+	@override String get searchHint => 'Procurar qualquer filme, série ou anime';
+	@override String get trending => 'Populares neste momento';
+	@override String get searchFailed => 'A pesquisa não funcionou. Tenta outra vez.';
+	@override String get alreadyRequested => 'Alguém já pediu este título.';
+	@override String get requestNotAllowed => 'A tua conta não pode pedir títulos.';
+	@override String get connectTitle => 'Ativar pedidos';
+	@override String connectMessage({required Object user}) => 'Para pedires títulos, confirma uma vez a palavra-passe de ${user}.';
+	@override String get connectAction => 'Ativar';
+	@override String get connectFailed => 'Não foi possível chegar aos pedidos. Tenta outra vez.';
+	@override String get connectNeeded => 'Para procurar além do servidor é preciso ativar os pedidos.';
+	@override String get importTitle => 'Importar uma lista';
+	@override String get importIntro => 'Traz de outro site o que queres ver. A lista de lá fica como está.';
+	@override String get fromFile => 'De um ficheiro';
+	@override String userName({required Object site}) => 'O teu nome no ${site}, ou um link para o teu perfil';
+	@override String get fileMessage => 'Escolhe uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.';
+	@override String get chooseFile => 'Escolher ficheiro';
+	@override String get getList => 'Obter a lista';
+	@override String get reading => 'A ler a lista…';
+	@override String listNotFound({required Object site}) => 'Não foi encontrada nenhuma lista com esse nome. Confirma se está bem escrito e se a lista é pública no ${site}.';
+	@override String siteUnavailable({required Object site}) => 'O ${site} não respondeu. Tenta mais tarde, ou importa um ficheiro exportado de lá.';
+	@override String get unreadableFile => 'Este ficheiro não é uma lista que a app consiga ler.';
+	@override String get emptyList => 'Não há nada nessa lista.';
+	@override String get statusPlanned => 'Quero ver';
+	@override String get statusWatching => 'A ver';
+	@override String get statusPaused => 'Em pausa';
+	@override String get statusDropped => 'Desistidos';
+	@override String get statusCompleted => 'Vistos';
+	@override String summaryOnServer({required Object n}) => '${n} já no servidor';
+	@override String summaryKnown({required Object n}) => '${n} já na tua lista';
+	@override String addCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'Adicionar ${n} título',
+		other: 'Adicionar ${n} títulos',
+	);
+	@override String added({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} título adicionado à tua lista',
+		other: '${n} títulos adicionados à tua lista',
+	);
+	@override String get nothingNew => 'Tudo isto já está na tua lista';
+	@override String get full => 'A tua lista está cheia';
 }
 
 // Path: liveTv
@@ -5115,6 +5179,53 @@ extension on TranslationsPtPt {
 			'explore.detail.relatedTitles' => 'Títulos relacionados',
 			'explore.detail.background' => 'Contexto',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} resultado', other: '${n} resultados', ), 
+			'watchlist.title' => 'Lista para ver',
+			'watchlist.titles' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} título', other: '${n} títulos', ), 
+			'watchlist.add' => 'Adicionar títulos',
+			'watchlist.import' => 'Importar uma lista',
+			'watchlist.anime' => 'Anime',
+			'watchlist.onServer' => 'Prontos a ver',
+			'watchlist.notOnServer' => 'Ainda não estão no servidor',
+			'watchlist.availableNow' => 'No servidor',
+			'watchlist.empty' => 'A tua lista está vazia',
+			'watchlist.emptyMessage' => 'Adiciona filmes, séries e animes que queres ver, mesmo os que não estão no servidor, ou traz a tua lista do MyAnimeList.',
+			'watchlist.emptyFilter' => 'Ainda não há nada deste tipo na tua lista',
+			'watchlist.checkFailed' => 'Não foi possível consultar o servidor, por isso o que já lá está não aparece assinalado.',
+			'watchlist.searchHint' => 'Procurar qualquer filme, série ou anime',
+			'watchlist.trending' => 'Populares neste momento',
+			'watchlist.searchFailed' => 'A pesquisa não funcionou. Tenta outra vez.',
+			'watchlist.alreadyRequested' => 'Alguém já pediu este título.',
+			'watchlist.requestNotAllowed' => 'A tua conta não pode pedir títulos.',
+			'watchlist.connectTitle' => 'Ativar pedidos',
+			'watchlist.connectMessage' => ({required Object user}) => 'Para pedires títulos, confirma uma vez a palavra-passe de ${user}.',
+			'watchlist.connectAction' => 'Ativar',
+			'watchlist.connectFailed' => 'Não foi possível chegar aos pedidos. Tenta outra vez.',
+			'watchlist.connectNeeded' => 'Para procurar além do servidor é preciso ativar os pedidos.',
+			'watchlist.importTitle' => 'Importar uma lista',
+			'watchlist.importIntro' => 'Traz de outro site o que queres ver. A lista de lá fica como está.',
+			'watchlist.fromFile' => 'De um ficheiro',
+			'watchlist.userName' => ({required Object site}) => 'O teu nome no ${site}, ou um link para o teu perfil',
+			'watchlist.fileMessage' => 'Escolhe uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.',
+			'watchlist.chooseFile' => 'Escolher ficheiro',
+			'watchlist.getList' => 'Obter a lista',
+			_ => null,
+		} ?? switch (path) {
+			'watchlist.reading' => 'A ler a lista…',
+			'watchlist.listNotFound' => ({required Object site}) => 'Não foi encontrada nenhuma lista com esse nome. Confirma se está bem escrito e se a lista é pública no ${site}.',
+			'watchlist.siteUnavailable' => ({required Object site}) => 'O ${site} não respondeu. Tenta mais tarde, ou importa um ficheiro exportado de lá.',
+			'watchlist.unreadableFile' => 'Este ficheiro não é uma lista que a app consiga ler.',
+			'watchlist.emptyList' => 'Não há nada nessa lista.',
+			'watchlist.statusPlanned' => 'Quero ver',
+			'watchlist.statusWatching' => 'A ver',
+			'watchlist.statusPaused' => 'Em pausa',
+			'watchlist.statusDropped' => 'Desistidos',
+			'watchlist.statusCompleted' => 'Vistos',
+			'watchlist.summaryOnServer' => ({required Object n}) => '${n} já no servidor',
+			'watchlist.summaryKnown' => ({required Object n}) => '${n} já na tua lista',
+			'watchlist.addCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Adicionar ${n} título', other: 'Adicionar ${n} títulos', ), 
+			'watchlist.added' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} título adicionado à tua lista', other: '${n} títulos adicionados à tua lista', ), 
+			'watchlist.nothingNew' => 'Tudo isto já está na tua lista',
+			'watchlist.full' => 'A tua lista está cheia',
 			'liveTv.title' => 'TV em direto',
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
@@ -5144,8 +5255,6 @@ extension on TranslationsPtPt {
 			'liveTv.morning' => 'Manhã',
 			'liveTv.daytime' => 'Dia',
 			'liveTv.evening' => 'Noite',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.lateNight' => 'Madrugada',
 			'liveTv.whatsOn' => 'O que está a passar',
 			'liveTv.watchChannel' => 'Ver o canal',
@@ -5613,6 +5722,8 @@ extension on TranslationsPtPt {
 			'shaders.noShaderDescription' => 'Sem melhoramento de vídeo',
 			'shaders.nvscalerDescription' => 'Dimensionamento de imagem da NVIDIA para vídeos mais nítidos',
 			'shaders.artcnnVariantNeutral' => 'Neutro',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.artcnnVariantDenoise' => 'Redução de ruído',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Redução de ruído + nitidez',
 			'shaders.qualityFast' => 'Rápido',
@@ -5658,8 +5769,6 @@ extension on TranslationsPtPt {
 			'companionRemote.remote.reconnecting' => 'A voltar a ligar...',
 			'companionRemote.remote.attemptOf' => ({required Object current}) => 'Tentativa ${current} de 5',
 			'companionRemote.remote.retryNow' => 'Tentar agora',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.remote.tabRemote' => 'Remoto',
 			'companionRemote.remote.tabPlay' => 'Reproduzir',
 			'companionRemote.remote.tabMore' => 'Mais',

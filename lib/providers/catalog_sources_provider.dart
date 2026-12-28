@@ -37,6 +37,7 @@ import 'seerr_account_provider.dart';
 import 'trackers_provider.dart';
 import '../utils/platform_detector.dart';
 import '../utils/app_logger.dart';
+import '../watchlist/own_list_source.dart';
 
 typedef PlexDiscoverSessionSupplier = Future<PlexDiscoverSession?> Function();
 
@@ -97,7 +98,10 @@ class _CatalogSourceBinding<Client extends Object, Source extends CatalogSource>
 /// every source appears and disappears with its owning account connection
 /// (which also drives the Explore tab's visibility).
 class CatalogSourcesProvider extends ChangeNotifier with DisposableChangeNotifierMixin {
-  CatalogSourcesProvider({this.plexSessionSupplier});
+  CatalogSourcesProvider({this.plexSessionSupplier, this.ownList});
+
+  /// The app's own watchlist: always there, and not a source to explore.
+  final OwnListSource? ownList;
 
   final PlexDiscoverSessionSupplier? plexSessionSupplier;
   final _CatalogSourceBinding<PlexDiscoverSession, PlexCatalogSource> _plex = _CatalogSourceBinding(
@@ -165,22 +169,25 @@ class CatalogSourcesProvider extends ChangeNotifier with DisposableChangeNotifie
   /// The source backing watchlist membership/mutation surfaces (media-detail
   /// action). Independent of [activeSource] so switching the Explore tab to a
   /// watchlist-less source (e.g. a future Seerr) keeps the action alive.
-  CatalogSource? get watchlistCapableSource => connectedSources.firstWhereOrNull((s) => s.supportsWatchlist);
+  CatalogSource? get watchlistCapableSource => watchlistCapableSources.firstOrNull;
 
   /// All connected sources whose watchlist can be read and mutated, for
   /// surfaces that offer a choice (media-detail bookmark with several
   /// providers connected).
-  List<CatalogSource> get watchlistCapableSources => [...connectedSources.where((source) => source.supportsWatchlist)];
+  List<CatalogSource> get watchlistCapableSources => [
+    ?ownList,
+    ...connectedSources.where((source) => source.supportsWatchlist),
+  ];
 
   /// The watchlist source catalog-item surfaces (detail screen, card menu)
   /// must bind to: the item's OWN source — a MAL card toggles the MAL Plan to
   /// Watch, never another provider's list. An item whose source is connected
-  /// but has no watchlist (Seerr) gets none at all — no falling back to
-  /// another provider's list. The fallback exists only for items whose
-  /// source got disconnected mid-session.
+  /// but has no watchlist (Seerr) goes on the app's own list, never on another
+  /// provider's. The other fallback exists only for items whose source got
+  /// disconnected mid-session.
   CatalogSource? watchlistSourceFor(CatalogItem item) {
     final own = connectedSources.firstWhereOrNull((s) => s.id == item.source);
-    if (own != null) return own.supportsWatchlist ? own : null;
+    if (own != null) return own.supportsWatchlist ? own : ownList;
     return watchlistCapableSource;
   }
 
@@ -363,6 +370,7 @@ class CatalogSourcesProvider extends ChangeNotifier with DisposableChangeNotifie
 
   @override
   void dispose() {
+    ownList?.dispose();
     _plex.dispose();
     _trakt.dispose();
     _mal.dispose();

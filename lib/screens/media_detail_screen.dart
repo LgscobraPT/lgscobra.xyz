@@ -81,6 +81,7 @@ import '../widgets/home_stage.dart' show kBackdropFocus;
 import '../widgets/horizontal_scroll_with_arrows.dart';
 import '../widgets/media_context_menu.dart';
 import '../widgets/watchlist_source_chooser.dart';
+import '../watchlist/watchlist_entry.dart';
 import 'libraries/state_messages.dart';
 import '../widgets/overlay_sheet.dart';
 import '../widgets/media_details_sheet.dart';

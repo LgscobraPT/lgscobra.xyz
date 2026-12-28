@@ -1,7 +1,7 @@
 part of '../../jellyfin_client.dart';
 
 /// Rows picked from everything a library holds (see [ShelfSource]).
-mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource {
+mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource, LibraryTitlesSource {
   static const _knownFor = Duration(hours: 2);
   static const _mostTitles = 6000;
   static const _idsPerRequest = 80;
@@ -57,6 +57,46 @@ mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource {
                 if (genre case {'Id': final String id, 'Name': final String name}) (id: id, name: name),
             ],
           ),
+    ];
+  }
+
+  @override
+  Future<List<LibraryTitle>> fetchLibraryTitles() async {
+    final response = await _http.get(
+      '/Items',
+      queryParameters: {
+        'userId': connection.userId,
+        'Recursive': 'true',
+        'IncludeItemTypes': 'Movie,Series',
+        'Fields': 'ProviderIds,OriginalTitle',
+        'EnableImages': 'false',
+        'EnableUserData': 'false',
+        'EnableTotalRecordCount': 'false',
+      },
+      timeout: const Duration(seconds: 20),
+    );
+    throwIfHttpError(response);
+    final data = response.data;
+    final rows = data is Map<String, dynamic> ? data['Items'] : null;
+    return [
+      for (final row in (rows is List ? rows : const []).whereType<Map<String, dynamic>>())
+        if (row case {'Id': final String id, 'Name': final String name})
+          LibraryTitle(
+            id: id,
+            kind: row['Type'] == 'Series' ? MediaKind.show : MediaKind.movie,
+            names: [name, if (row['OriginalTitle'] case final String original) original],
+            year: (row['ProductionYear'] as num?)?.toInt(),
+            ids: libraryIdsOf((row['ProviderIds'] as Map?)?.cast<String, Object?>() ?? const {}),
+          ),
+    ];
+  }
+
+  @override
+  Future<List<MediaItem>> fetchTitlesById(List<String> ids) async {
+    final rows = await _rowsById(ids);
+    return [
+      for (final id in ids)
+        if (rows[id] case final row?) ?_mapItem(row),
     ];
   }
 

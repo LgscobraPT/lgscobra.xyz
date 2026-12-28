@@ -1672,6 +1672,62 @@
       "other": "${n} results"
     }
   },
+  "watchlist": {
+    "title": "Watchlist",
+    "titles": {
+      "one": "${n} title",
+      "other": "${n} titles"
+    },
+    "add": "Add titles",
+    "import": "Import a list",
+    "anime": "Anime",
+    "onServer": "Ready to watch",
+    "notOnServer": "Not on the server yet",
+    "availableNow": "On the server",
+    "empty": "Your list is empty",
+    "emptyMessage": "Add films, series and anime you want to watch, even ones that are not on the server, or bring your list from MyAnimeList.",
+    "emptyFilter": "Nothing of this kind on your list yet",
+    "checkFailed": "The server could not be checked, so what is already on it is not marked.",
+    "searchHint": "Search any film, series or anime",
+    "trending": "Popular right now",
+    "searchFailed": "The search did not work. Try again.",
+    "alreadyRequested": "Someone already asked for this one.",
+    "requestNotAllowed": "Your account is not allowed to ask for titles.",
+    "connectTitle": "Turn on requests",
+    "connectMessage": "To ask for titles, confirm the password of ${user} once.",
+    "connectAction": "Turn on",
+    "connectFailed": "Requests could not be reached. Try again.",
+    "connectNeeded": "Searching beyond the server needs requests to be turned on.",
+    "importTitle": "Import a list",
+    "importIntro": "Bring what you want to watch from another site. Your list there stays as it is.",
+    "fromFile": "From a file",
+    "userName": "Your ${site} name, or a link to your profile",
+    "fileMessage": "Choose a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.",
+    "chooseFile": "Choose a file",
+    "getList": "Get the list",
+    "reading": "Reading the list…",
+    "listNotFound": "No list was found under that name. Check the spelling, and that the list is public on ${site}.",
+    "siteUnavailable": "${site} did not answer. Try again in a while, or import a file exported there.",
+    "unreadableFile": "This file is not a list the app can read.",
+    "emptyList": "There is nothing on that list.",
+    "statusPlanned": "Want to watch",
+    "statusWatching": "Watching",
+    "statusPaused": "On hold",
+    "statusDropped": "Dropped",
+    "statusCompleted": "Watched",
+    "summaryOnServer": "${n} already on the server",
+    "summaryKnown": "${n} already on your list",
+    "addCount": {
+      "one": "Add ${n} title",
+      "other": "Add ${n} titles"
+    },
+    "added": {
+      "one": "${n} title added to your watchlist",
+      "other": "${n} titles added to your watchlist"
+    },
+    "nothingNew": "Everything here is already on your list",
+    "full": "Your watchlist is full"
+  },
   "liveTv": {
     "title": "Live TV",
     "guide": "Guide",

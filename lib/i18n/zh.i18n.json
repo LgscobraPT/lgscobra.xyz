@@ -764,12 +764,15 @@
     "confirmDeleteTarget": "从你的服务器永久删除 ${title}？",
     "deleteMultipleWarning": "这包括所有剧集及其文件。",
     "deleteEpisodeCountWarning": {
+      "one": "",
       "other": "这将删除其中全部 ${n} 集以及它们的文件。"
     },
     "deleteMultiPartWarning": {
+      "one": "",
       "other": "此项目存储在 ${n} 个文件中，所有这些文件都会被删除。"
     },
     "deleteSharedFileHeading": {
+      "one": "",
       "other": "另外 ${n} 集存储在同一个文件中，也会一并删除："
     },
     "deleteScopeUnverifiedProbeFailed": "lgscobra.xyz 无法确认此操作会删除哪些文件，因此删除范围可能超出上面提到的项目。请取消后重试，或仍然删除。",
@@ -934,6 +937,7 @@
     "markedAsUnwatchedOffline": "已标记为未观看（将在联网时同步）",
     "autoRemovedWatchedDownload": "已自动移除：${title}",
     "autoRemovedWatchedDownloads": {
+      "one": "",
       "other": "已自动移除 ${n} 个看过的下载"
     },
     "removedFromContinueWatching": "已从继续观看中移除",
@@ -1258,6 +1262,7 @@
     "minutesLeft": "剩余 ${minutes} 分钟",
     "moreLikeThis": "更多类似内容",
     "titleCount": {
+      "one": "",
       "other": "${n} 个标题"
     },
     "person": {
@@ -1510,6 +1515,7 @@
       "upcoming": "即将上线"
     },
     "episodeCount": {
+      "one": "",
       "other": "${n} 集"
     },
     "cast": "演员表",
@@ -1524,6 +1530,7 @@
     "inTheseLibraries": "在这些媒体库中",
     "checkingLibrary": "正在检查你的媒体库…",
     "libraryCheckFailed": {
+      "one": "",
       "other": "无法检查 ${n} 台服务器"
     },
     "emptyTitle": "这里还什么都没有",
@@ -1566,6 +1573,7 @@
       "favorited": "${n} 人收藏",
       "dropRate": "${percent} 弃番",
       "comments": {
+        "one": "",
         "other": "${n} 条评论"
       },
       "votes": "${n} 票",
@@ -1649,6 +1657,7 @@
       "ratings": "评分",
       "schedule": "播出时间",
       "recommendedByUsers": {
+        "one": "",
         "other": "由 ${n} 位用户推荐"
       },
       "recommendedBy": "由 ${who} 推荐",
@@ -1659,8 +1668,65 @@
       "background": "背景"
     },
     "totalResults": {
+      "one": "",
       "other": "${n} 条结果"
     }
+  },
+  "watchlist": {
+    "title": "",
+    "titles": {
+      "one": "",
+      "other": ""
+    },
+    "add": "",
+    "import": "",
+    "anime": "",
+    "onServer": "",
+    "notOnServer": "",
+    "availableNow": "",
+    "empty": "",
+    "emptyMessage": "",
+    "emptyFilter": "",
+    "checkFailed": "",
+    "searchHint": "",
+    "trending": "",
+    "searchFailed": "",
+    "alreadyRequested": "",
+    "requestNotAllowed": "",
+    "connectTitle": "",
+    "connectMessage": "",
+    "connectAction": "",
+    "connectFailed": "",
+    "connectNeeded": "",
+    "importTitle": "",
+    "importIntro": "",
+    "fromFile": "",
+    "userName": "",
+    "fileMessage": "",
+    "chooseFile": "",
+    "getList": "",
+    "reading": "",
+    "listNotFound": "",
+    "siteUnavailable": "",
+    "unreadableFile": "",
+    "emptyList": "",
+    "statusPlanned": "",
+    "statusWatching": "",
+    "statusPaused": "",
+    "statusDropped": "",
+    "statusCompleted": "",
+    "summaryOnServer": "",
+    "summaryKnown": "",
+    "addCount": {
+      "one": "",
+      "other": ""
+    },
+    "added": {
+      "one": "",
+      "other": ""
+    },
+    "nothingNew": "",
+    "full": ""
   },
   "liveTv": {
     "title": "直播电视",
@@ -1817,6 +1883,7 @@
     "addToQueue": "添加到队列",
     "discNumber": "碟片 ${n}",
     "trackCount": {
+      "one": "",
       "other": "${n} 首"
     },
     "nowPlaying": "正在播放",
@@ -1942,6 +2009,7 @@
     "offsetPlusSecond": "+1 秒",
     "participants": "参与者",
     "participantCount": {
+      "one": "",
       "other": "${n} 位参与者"
     },
     "hostBadge": "主持人",

@@ -506,7 +506,12 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
     try {
       // Optimistic inside the source; the row/screens listening to
       // watchlistChanges (including this one) rebuild immediately.
-      await mutateWatchlistMembership(metadata.kind, candidate, add: !current);
+      await mutateWatchlistMembership(
+        metadata.kind,
+        candidate,
+        add: !current,
+        title: WatchlistEntry.fromLibrary(metadata),
+      );
     } catch (_) {
       if (mounted) showErrorSnackBar(context, t.explore.watchlistUpdateFailed);
     } finally {

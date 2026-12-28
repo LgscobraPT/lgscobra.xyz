@@ -1,0 +1,223 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import '../app_config.dart';
+import '../media/media_kind.dart';
+import '../media/title_copies.dart';
+import '../mixins/disposable_change_notifier_mixin.dart';
+import '../models/catalog/catalog_item.dart';
+import '../models/catalog/catalog_metadata.dart';
+import '../models/seerr/seerr_public_settings.dart';
+import '../models/seerr/seerr_session.dart';
+import '../providers/seerr_account_provider.dart';
+import '../services/catalog/catalog_source.dart';
+import '../services/catalog/seerr_catalog_source.dart';
+import '../services/jellyfin_client.dart';
+import '../services/seerr/seerr_client.dart';
+import '../services/trackers/future_coalescer.dart';
+import '../utils/app_logger.dart';
+import '../utils/title_match_candidates.dart';
+import 'watchlist.dart';
+import 'watchlist_entry.dart';
+
+/// Where a title stands between being wanted and being on the server.
+enum RequestStanding { open, requested, onServer }
+
+RequestStanding standingOf(CatalogServerState? state) => switch (state) {
+  CatalogServerState(availability: CatalogAvailability.available) => RequestStanding.onServer,
+  CatalogServerState(
+    request: CatalogRequestState.pending || CatalogRequestState.approved || CatalogRequestState.processing,
+  ) =>
+    RequestStanding.requested,
+  _ => RequestStanding.open,
+};
+
+/// The server's Jellyseerr, as far as wanted titles need it: what a title is,
+/// whether someone asked for it, and asking for it.
+///
+/// Connected with the account the person is signed in with already. Jellyseerr
+/// hands out a Quick Connect code and the app, which holds the account's
+/// session, approves it; only where that is not supported does it take the
+/// password once more ([connectWithPassword]).
+class RequestDesk extends ChangeNotifier with DisposableChangeNotifierMixin {
+  RequestDesk({required this._account, required this._list, required this._jellyfin, this._url = fixedRequestsUrl}) {
+    _account.addListener(_accountChanged);
+  }
+
+  static const _atOnce = 4;
+  static const _approvalTimeout = Duration(seconds: 15);
+  static const _learnDelay = Duration(seconds: 1);
+
+  final SeerrAccountProvider _account;
+  final Watchlist _list;
+  final JellyfinClient? Function() _jellyfin;
+  final String _url;
+
+  SeerrClient? _client;
+  SeerrCatalogSource? _source;
+  bool _quietFailed = false;
+  final FutureCoalescer<bool> _connecting = FutureCoalescer();
+
+  final Map<String, CatalogItem?> _known = {};
+  final KeyedFutureCoalescer<String, CatalogItem?> _lookUps = KeyedFutureCoalescer();
+  final List<Completer<void>> _waiting = [];
+  int _running = 0;
+
+  final Map<WatchlistEntry, CatalogItem> _learned = {};
+  Timer? _learnTimer;
+
+  /// Null while not connected.
+  SeerrCatalogSource? get source {
+    final client = _account.catalogClient;
+    if (!identical(client, _client)) {
+      _source?.dispose();
+      _client = client;
+      _source = client == null ? null : SeerrCatalogSource(client);
+    }
+    return _source;
+  }
+
+  bool get isConnected => source != null;
+
+  /// The account name the password belongs to.
+  String? get userName => _jellyfin()?.connection.userName;
+
+  void _accountChanged() {
+    if (!identical(_client, _account.catalogClient)) {
+      _known.clear();
+      _lookUps.clear();
+    }
+    safeNotifyListeners();
+  }
+
+  /// Connects without asking the person anything. Tried once until something
+  /// about the connection changes.
+  Future<bool> connect() => _connecting.run(() async {
+    await _account.hydrated;
+    if (isConnected) return true;
+    final jellyfin = _jellyfin();
+    if (_quietFailed || isDisposed || jellyfin == null) return false;
+    try {
+      final auth = _account.authService;
+      final settings = await auth.probe(_url);
+      final code = await auth.initiateQuickConnect(_url);
+      await jellyfin.approveQuickConnect(code.code);
+      final session = await auth.signInWithQuickConnect(
+        baseUrl: _url,
+        secret: code.secret,
+        shouldCancel: () => isDisposed,
+        timeout: _approvalTimeout,
+      );
+      if (session == null) throw TimeoutException('Quick Connect was not confirmed');
+      await _adopt(session, settings);
+      return isConnected;
+    } catch (error, stackTrace) {
+      _quietFailed = true;
+      appLogger.i('Requests not connected on their own', error: error, stackTrace: stackTrace);
+      return false;
+    }
+  });
+
+  /// Throws what Jellyseerr answers when it turns the password down.
+  Future<void> connectWithPassword(String password) async {
+    final auth = _account.authService;
+    final settings = await auth.probe(_url);
+    await _adopt(await auth.signInWithJellyfin(baseUrl: _url, username: userName ?? '', password: password), settings);
+  }
+
+  Future<void> _adopt(SeerrSession session, SeerrPublicSettings settings) async {
+    if (isDisposed) return;
+    await _account.adoptSession(session.copyWith(instanceLabel: settings.instanceLabel, product: settings.product));
+  }
+
+  static String _key(WatchlistEntry entry) =>
+      entry.ids.tmdb == null ? entry.titleKey : '${entry.kind.id}/tmdb:${entry.ids.tmdb}';
+
+  /// What a finished [lookUp] found, without asking again.
+  CatalogItem? known(WatchlistEntry entry) => _known[_key(entry)];
+
+  /// What Jellyseerr knows about [entry]: its picture, whether it was asked
+  /// for. Null when it knows no such title or cannot be reached.
+  Future<CatalogItem?> lookUp(WatchlistEntry entry, {bool again = false}) {
+    final key = _key(entry);
+    if (!again && _known.containsKey(key)) return Future.value(_known[key]);
+    return _lookUps.run(key, () async {
+      final source = this.source;
+      if (source == null) return null;
+      if (_running >= _atOnce) {
+        final turn = Completer<void>();
+        _waiting.add(turn);
+        await turn.future;
+      }
+      _running++;
+      try {
+        final found = await _find(source, entry);
+        if (isDisposed || !identical(source, this.source)) return null;
+        _known[key] = found;
+        if (found != null) {
+          final title = WatchlistEntry.fromCatalogItem(found);
+          _known[_key(title)] = found;
+          _learn(entry, found);
+        }
+        safeNotifyListeners();
+        return found;
+      } catch (error) {
+        appLogger.d('Requests: ${entry.title} could not be looked up', error: error);
+        return null;
+      } finally {
+        _running--;
+        if (_waiting.isNotEmpty) _waiting.removeAt(0).complete();
+      }
+    });
+  }
+
+  Future<CatalogItem?> _find(SeerrCatalogSource source, WatchlistEntry entry) async {
+    if (entry.ids.tmdb case final tmdb?) return source.fetchTitle(entry.kind, tmdb);
+    for (final id in [if (entry.ids.imdb case final id?) 'imdb:$id', if (entry.ids.tvdb case final id?) 'tvdb:$id']) {
+      final found = (await source.search(id)).where((item) => item.kind == entry.kind).firstOrNull;
+      if (found != null) return found;
+    }
+    final sequel = entry.anime && entry.kind == MediaKind.show ? stripSeasonSuffix(entry.title) : null;
+    final title = sequel ?? entry.title;
+    final year = sequel == null ? entry.year : null;
+    return (await source.search(title)).where((item) {
+      if (item.kind != entry.kind) return false;
+      if (year != null && item.year != null && (year - item.year!).abs() > 1) return false;
+      final wanted = foldTitle(title);
+      return wanted == foldTitle(item.title) || wanted == foldTitle(item.originalTitle ?? '');
+    }).firstOrNull;
+  }
+
+  /// Gathered, so that a page of new pictures is saved once.
+  void _learn(WatchlistEntry entry, CatalogItem found) {
+    if (!_list.contains(entry)) return;
+    _learned[entry] = found;
+    _learnTimer ??= Timer(_learnDelay, () {
+      _learnTimer = null;
+      _list.learn(Map.of(_learned));
+      _learned.clear();
+    });
+  }
+
+  Future<List<CatalogItem>> search(String query) async => _remember(await source?.search(query));
+
+  Future<List<CatalogItem>> trending() async => _remember((await source?.fetchRow(CatalogRowId.trending))?.items);
+
+  /// Films and series of an answer, which also says where each one stands.
+  List<CatalogItem> _remember(List<CatalogItem>? items) {
+    final titles = [...?items?.where((item) => item.kind == MediaKind.movie || item.kind == MediaKind.show)];
+    for (final item in titles) {
+      _known[_key(WatchlistEntry.fromCatalogItem(item))] = item;
+    }
+    return titles;
+  }
+
+  @override
+  void dispose() {
+    _account.removeListener(_accountChanged);
+    _learnTimer?.cancel();
+    _source?.dispose();
+    super.dispose();
+  }
+}

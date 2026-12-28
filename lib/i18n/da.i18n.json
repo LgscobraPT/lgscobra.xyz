@@ -1672,6 +1672,62 @@
       "other": "${n} resultater"
     }
   },
+  "watchlist": {
+    "title": "",
+    "titles": {
+      "one": "",
+      "other": ""
+    },
+    "add": "",
+    "import": "",
+    "anime": "",
+    "onServer": "",
+    "notOnServer": "",
+    "availableNow": "",
+    "empty": "",
+    "emptyMessage": "",
+    "emptyFilter": "",
+    "checkFailed": "",
+    "searchHint": "",
+    "trending": "",
+    "searchFailed": "",
+    "alreadyRequested": "",
+    "requestNotAllowed": "",
+    "connectTitle": "",
+    "connectMessage": "",
+    "connectAction": "",
+    "connectFailed": "",
+    "connectNeeded": "",
+    "importTitle": "",
+    "importIntro": "",
+    "fromFile": "",
+    "userName": "",
+    "fileMessage": "",
+    "chooseFile": "",
+    "getList": "",
+    "reading": "",
+    "listNotFound": "",
+    "siteUnavailable": "",
+    "unreadableFile": "",
+    "emptyList": "",
+    "statusPlanned": "",
+    "statusWatching": "",
+    "statusPaused": "",
+    "statusDropped": "",
+    "statusCompleted": "",
+    "summaryOnServer": "",
+    "summaryKnown": "",
+    "addCount": {
+      "one": "",
+      "other": ""
+    },
+    "added": {
+      "one": "",
+      "other": ""
+    },
+    "nothingNew": "",
+    "full": ""
+  },
   "liveTv": {
     "title": "Live TV",
     "guide": "Guide",

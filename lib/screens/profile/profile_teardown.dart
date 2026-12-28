@@ -30,6 +30,7 @@ import '../../services/multi_server_manager.dart';
 import '../../services/storage_service.dart';
 import '../../services/system_shelf_service.dart';
 import '../../utils/app_logger.dart';
+import '../../watchlist/watchlist.dart';
 import '../../utils/dialogs.dart';
 import '../../utils/global_key_utils.dart';
 import '../../utils/snackbar_helper.dart';
@@ -214,6 +215,7 @@ Future<void> deleteProfile(BuildContext context, Profile profile) async {
     await scope.storage.clearProfileLastUsed(profile.id);
     await scope.storage.clearUserScopedPreferencesForProfile(profile.id);
     await ViewerHistory.forget(profile.id);
+    await Watchlist.forget(scope.storage.prefs, profile.id);
     if (account != null) await _forgetViewerOnServer(scope, profile, account);
 
     await settleSessionAfterRemoval(scope, endedShelfOwner: endedOwner);
@@ -233,6 +235,7 @@ Future<void> _forgetViewerOnServer(SessionTeardownScope scope, Profile profile, 
   try {
     await viewers.sync(client, account);
     await client.writeViewerRow(ViewerHistory.rowIdFor(profile.id), const {});
+    await client.writeViewerRow(Watchlist.rowIdFor(profile.id), const {});
   } catch (error, stackTrace) {
     appLogger.w('Removed profile not reported to the server yet', error: error, stackTrace: stackTrace);
   }
@@ -411,6 +414,7 @@ Future<void> logoutAllProfiles(BuildContext context) async {
   await scope.storage.clearAllProfileLastUsed();
   await scope.storage.clearAllUserScopedPreferences();
   await ViewerHistory.forgetAll();
+  await Watchlist.forgetAll(scope.storage.prefs);
   await ViewerProfiles.forgetAll(scope.storage.prefs);
   // Queued watch actions, sync rules and downloads' collection membership are
   // keyed by the profiles that just ceased to exist; left behind they'd
