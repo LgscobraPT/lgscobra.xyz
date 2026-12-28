@@ -29,7 +29,9 @@ import '../../widgets/supporter_sheet.dart';
 class AppIconSetting extends StatelessWidget {
   const AppIconSetting({super.key});
 
-  static const _hasOwnAlternates = false;
+  /// Turn on once this app has alternate icons of its own.
+  @visibleForTesting
+  static bool hasOwnAlternates = false;
 
   /// Whether this install offers alternate icons: the Supporter perks are not
   /// hidden in this build and the device can switch its icon (iOS, iPadOS,
@@ -38,7 +40,7 @@ class AppIconSetting extends StatelessWidget {
   ///
   /// Never in this fork: the alternates are Plezy's artwork.
   static bool isShown(BuildContext context) =>
-      _hasOwnAlternates &&
+      hasOwnAlternates &&
       context.select<SupporterService?, bool>((supporter) => supporter?.isAvailable ?? false) &&
       context.select<AppIconService?, bool>((appIcons) => appIcons?.isSupported ?? false);
 

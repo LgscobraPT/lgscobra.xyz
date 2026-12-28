@@ -3,6 +3,10 @@ import 'dart:convert';
 import '../utils/media_server_http_client.dart';
 import 'plezy_server.dart';
 
+/// Whether there is a server to upload logs to. This fork has none; logs can
+/// still be copied.
+bool logUploadAvailable = plezyServerBaseUrl.isNotEmpty;
+
 /// Plezy server endpoint that returns a short, quotable Log ID.
 const String logUploadEndpoint = '$plezyServerBaseUrl/logs';
 

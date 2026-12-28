@@ -22,6 +22,9 @@ import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/widgets/app_bar_back_button.dart';
 
 void main() {
+  setUp(() => logUploadAvailable = true);
+  tearDown(() => logUploadAvailable = false);
+
   setUpAll(() {
     LocaleSettings.setLocaleSync(AppLocale.en);
   });
@@ -34,7 +37,7 @@ void main() {
     MemoryLogOutput.clearLogs();
   });
   test('log upload payload preserves the header and newest complete lines', () {
-    const header = 'Plezy test device\n---\n';
+    const header = 'lgscobra.xyz test device\n---\n';
     const logs = 'oldest line that should be removed\nmiddle line that should be removed\nnewest 🚀 line';
 
     final payload = constrainLogUploadPayload(header: header, logs: logs, maxBytes: 52);
@@ -59,7 +62,7 @@ void main() {
     String? clipboardText;
 
     PackageInfo.setMockInitialValues(
-      appName: 'Plezy',
+      appName: 'lgscobra.xyz',
       packageName: 'com.plezy.test',
       version: '1.2.3',
       buildNumber: '45',
@@ -141,7 +144,7 @@ void main() {
     expect(find.text(capability, findRichText: true), findsOneWidget);
     expect(utf8.encode(uploadedBody!).length, lessThanOrEqualTo(maxLogUploadBytes));
     expect(uploadedRequest!.method, 'POST');
-    expect(uploadedRequest!.url, Uri.parse('https://ice.plezy.app/logs'));
+    expect(uploadedRequest!.url, Uri.parse(logUploadEndpoint));
     final contentType = uploadedRequest!.headers.entries
         .singleWhere((entry) => entry.key.toLowerCase() == 'content-type')
         .value;
@@ -171,7 +174,7 @@ void main() {
 
     Future<void> pumpLogs(WidgetTester tester) async {
       PackageInfo.setMockInitialValues(
-        appName: 'Plezy',
+        appName: 'lgscobra.xyz',
         packageName: 'com.plezy.test',
         version: '2.11.0',
         buildNumber: '124',
@@ -237,7 +240,7 @@ void main() {
 
     setUp(() {
       PackageInfo.setMockInitialValues(
-        appName: 'Plezy',
+        appName: 'lgscobra.xyz',
         packageName: 'com.plezy.test',
         version: '1.2.3',
         buildNumber: '45',
@@ -440,7 +443,7 @@ void main() {
       await tester.pump();
 
       expect(clipboardText, isNotNull);
-      expect(clipboardText, startsWith('Plezy'));
+      expect(clipboardText, startsWith('lgscobra.xyz'));
       expect(clipboardText, matches(RegExp(r'---\n\[')));
       expect(clipboardText, matches(RegExp(r'newer-row\n\[')));
       expect(clipboardText, endsWith('older-row'));
@@ -463,7 +466,7 @@ void main() {
 
       await pumpLogs(tester);
       await pumpSelectionRegistration(tester);
-      final header = find.textContaining('Plezy', findRichText: true);
+      final header = find.textContaining('lgscobra.xyz', findRichText: true);
       final newerRow = find.textContaining('newer-row', findRichText: true);
       final gesture = await tester.startGesture(
         tester.getTopLeft(header) + const Offset(1, 6),
@@ -501,7 +504,7 @@ void main() {
       await TvDetectionService.getInstance(forceTv: true);
       TvDetectionService.setForceTVSync(true);
       PackageInfo.setMockInitialValues(
-        appName: 'Plezy',
+        appName: 'lgscobra.xyz',
         packageName: 'com.plezy.test',
         version: '1.2.3',
         buildNumber: '45',

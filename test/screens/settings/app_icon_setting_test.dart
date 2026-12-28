@@ -26,6 +26,9 @@ import '../../test_helpers/app_icon_fakes.dart';
 import '../../test_helpers/prefs.dart';
 
 void main() {
+  setUp(() => AppIconSetting.hasOwnAlternates = true);
+  tearDown(() => AppIconSetting.hasOwnAlternates = false);
+
   late FakeAppIconPlatform platform;
 
   setUp(() async {

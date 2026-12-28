@@ -60,14 +60,14 @@ class TrackerServiceInfo {
 
   /// Display order shared by every list. Built per call because [displayName]
   /// reads the active locale.
-  ///
-  /// Empty here: every tracker signs in through an app registration and OAuth
-  /// proxy that belong to Plezy. Return [_plezyTrackers] once this app has its
-  /// own.
-  static List<TrackerServiceInfo> get all => const [];
+  static List<TrackerServiceInfo> get all => available ? _trackers : const [];
 
-  // ignore: unused_element
-  static List<TrackerServiceInfo> get _plezyTrackers => [
+  /// Off in this fork: every tracker signs in through an app registration and
+  /// OAuth proxy that belong to Plezy. Turn on once this app has its own.
+  @visibleForTesting
+  static bool available = false;
+
+  static List<TrackerServiceInfo> get _trackers => [
     TrackerServiceInfo(
       service: TrackerService.trakt,
       displayName: t.trakt.title,
