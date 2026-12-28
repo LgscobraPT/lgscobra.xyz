@@ -20,6 +20,7 @@ import '../utils/tone_mapped_logo_image.dart';
 import 'app_icon.dart';
 import 'cycling_media_backdrop.dart';
 import 'fitting_title_text.dart';
+import 'gliding_bar.dart';
 import 'optimized_media_image.dart';
 import '../utils/platform_detector.dart';
 
@@ -263,7 +264,6 @@ class StageRotation {
   final ValueNotifier<int> index = ValueNotifier(0);
   final ValueNotifier<double> progress = ValueNotifier(0);
 
-  static const _tick = Duration(milliseconds: 200);
   Timer? _timer;
   int _count = 0;
 
@@ -279,8 +279,13 @@ class StageRotation {
       _timer = null;
       return;
     }
-    _timer ??= Timer.periodic(_tick, (_) {
-      final next = progress.value + _tick.inMilliseconds / dwell.inMilliseconds;
+    if (_timer != null) return;
+    var ticks = 0;
+    _timer = Timer.periodic(GlidingBar.step, (timer) {
+      // A busy moment can swallow ticks; the time still counts.
+      final passed = GlidingBar.step * (timer.tick - ticks);
+      ticks = timer.tick;
+      final next = progress.value + passed.inMicroseconds / dwell.inMicroseconds;
       if (next < 1) {
         progress.value = next;
       } else {
@@ -591,16 +596,7 @@ class StageMarks extends StatelessWidget {
                     color: tk.text.withValues(alpha: 0.28),
                     borderRadius: BorderRadius.circular(2),
                   ),
-                  child: i != index
-                      ? null
-                      : ValueListenableBuilder(
-                          valueListenable: progress,
-                          builder: (context, value, _) => FractionallySizedBox(
-                            widthFactor: value.clamp(0.0, 1.0),
-                            heightFactor: 1,
-                            child: DecoratedBox(decoration: BoxDecoration(gradient: tk.auroraLine)),
-                          ),
-                        ),
+                  child: i != index ? null : GlidingBar(progress: progress, gradient: tk.auroraLine),
                 ),
               ),
             ),
@@ -682,18 +678,12 @@ class _DeckCardState extends State<_DeckCard> {
                     child: ColoredBox(color: tk.bg),
                   ),
                   if (widget.selected)
-                    Align(
-                      alignment: Alignment.bottomLeft,
-                      child: AnimatedBuilder(
-                        animation: widget.progress,
-                        builder: (context, _) => FractionallySizedBox(
-                          widthFactor: widget.progress.value.clamp(0.0, 1.0),
-                          child: SizedBox(
-                            height: 3,
-                            child: DecoratedBox(decoration: BoxDecoration(gradient: tk.auroraLine)),
-                          ),
-                        ),
-                      ),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      height: 3,
+                      child: GlidingBar(progress: widget.progress, gradient: tk.auroraLine),
                     ),
                 ],
               ),

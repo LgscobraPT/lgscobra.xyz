@@ -2,6 +2,10 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.28.1
+
+- The bar on the small pictures under the featured title now glides instead of moving in steps, on Home, Movies and Shows.
+
 ## 2.28.0
 
 - Pause reacts to the first click, also when the mouse moves a little while clicking.

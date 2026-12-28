@@ -22,6 +22,7 @@ import '../media/media_hub.dart';
 import '../utils/media_image_helper.dart';
 import '../utils/content_utils.dart';
 import '../widgets/cycling_media_backdrop.dart';
+import '../widgets/gliding_bar.dart';
 import '../widgets/hero_carousel_backdrop.dart';
 import '../widgets/home_stage.dart';
 import '../widgets/optimized_media_image.dart' show ClearLogoImage, blurArtwork;
@@ -82,7 +83,6 @@ class DiscoverScreen extends StatefulWidget {
 class _DiscoverScreenState extends State<DiscoverScreen>
     with Refreshable, ManualRefreshable, FullRefreshable, TabVisibilityAware, FocusableTab, WidgetsBindingObserver {
   static const Duration _heroAutoScrollDuration = Duration(seconds: 8);
-  static const Duration _indicatorUpdateInterval = Duration(milliseconds: 200);
 
   /// Data + refresh policy live in [DiscoverProvider]; this state keeps only
   /// UI concerns (hero carousel, focus, spotlight). The proxy getters keep
@@ -601,11 +601,12 @@ class _DiscoverScreenState extends State<DiscoverScreen>
 
       final nextPage = (_heroIndex.value + 1) % _heroItems.length;
       _heroController.animateToPage(nextPage, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
-      // Wait for page transition to complete before resetting progress
+      // The turned page starts its own progress. A single title has no page to
+      // turn to, and starts over here.
       Future.delayed(const Duration(milliseconds: 500), () {
-        if (mounted && !_isAutoScrollPaused) {
-          _startIndicatorProgress();
-        }
+        final running = _autoScrollTimer?.isActive ?? false;
+        final filling = _indicatorTimer?.isActive ?? false;
+        if (mounted && running && !filling) _startIndicatorProgress();
       });
     });
   }
@@ -614,18 +615,14 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     if (!mounted) return;
     _indicatorTimer?.cancel();
     _indicatorProgress.value = 0.0;
-    final totalSteps = _heroAutoScrollDuration.inMilliseconds ~/ _indicatorUpdateInterval.inMilliseconds;
-    int step = 0;
-    _indicatorTimer = Timer.periodic(_indicatorUpdateInterval, (timer) {
+    _indicatorTimer = Timer.periodic(GlidingBar.step, (timer) {
       if (!mounted) {
         timer.cancel();
         return;
       }
-      step++;
-      _indicatorProgress.value = (step / totalSteps).clamp(0.0, 1.0);
-      if (step >= totalSteps) {
-        timer.cancel();
-      }
+      final passed = GlidingBar.step * timer.tick;
+      _indicatorProgress.value = (passed.inMicroseconds / _heroAutoScrollDuration.inMicroseconds).clamp(0.0, 1.0);
+      if (passed >= _heroAutoScrollDuration) timer.cancel();
     });
   }
 
@@ -1390,33 +1387,20 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                                 final dotSize = _getDotSize(index, range.start, range.end);
 
                                 return isActive
-                                    ? ValueListenableBuilder<double>(
-                                        valueListenable: _indicatorProgress,
-                                        builder: (context, progress, child) {
-                                          final maxWidth = dotSize * 3;
-                                          final fillWidth = dotSize + ((maxWidth - dotSize) * progress);
-                                          final onSurface = Theme.of(context).colorScheme.onSurface;
-                                          return Container(
-                                            margin: const EdgeInsets.symmetric(horizontal: 4),
-                                            width: maxWidth,
-                                            height: dotSize,
-                                            decoration: BoxDecoration(
-                                              color: onSurface.withValues(alpha: 0.4),
-                                              borderRadius: BorderRadius.circular(dotSize / 2),
-                                            ),
-                                            child: Align(
-                                              alignment: .centerLeft,
-                                              child: Container(
-                                                width: fillWidth,
-                                                height: dotSize,
-                                                decoration: BoxDecoration(
-                                                  gradient: tokens(context).auroraLine,
-                                                  borderRadius: BorderRadius.circular(dotSize / 2),
-                                                ),
-                                              ),
-                                            ),
-                                          );
-                                        },
+                                    ? Container(
+                                        margin: const EdgeInsets.symmetric(horizontal: 4),
+                                        width: dotSize * 3,
+                                        height: dotSize,
+                                        decoration: BoxDecoration(
+                                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.4),
+                                          borderRadius: BorderRadius.circular(dotSize / 2),
+                                        ),
+                                        child: GlidingBar(
+                                          progress: _indicatorProgress,
+                                          gradient: tokens(context).auroraLine,
+                                          radius: dotSize / 2,
+                                          from: dotSize,
+                                        ),
                                       )
                                     : AnimatedContainer(
                                         duration: tokens(context).slow,
