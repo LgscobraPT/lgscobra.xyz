@@ -2039,7 +2039,34 @@
       "unsupported": "Reläservern stöder inte detta.",
       "generic": "Något gick fel. Försök igen."
     },
-    "untitledEpisode": "Avsnitt ${number}"
+    "untitledEpisode": "Avsnitt ${number}",
+    "vote": {
+      "start": "",
+      "again": "",
+      "label": "",
+      "title": "",
+      "emptyHint": "",
+      "progress": "",
+      "suggest": "",
+      "decide": "",
+      "cancel": "",
+      "winner": "",
+      "drawn": "",
+      "waitingForHost": "",
+      "suggestedBy": "",
+      "withdraw": "",
+      "votes(plural, param=count)": {
+        "one": "",
+        "other": ""
+      },
+      "notVisible": "",
+      "noSuggestionsLeft": "",
+      "opened": "",
+      "openedBy": "",
+      "won": "",
+      "failed": "",
+      "forbidden": ""
+    }
   },
   "downloads": {
     "title": "Nedladdningar",

@@ -2007,6 +2007,7 @@ class _Translations$watchTogether$pt_PT extends Translations$watchTogether$pt {
 	@override late final _Translations$watchTogether$ended$pt_PT ended = _Translations$watchTogether$ended$pt_PT._(_root);
 	@override late final _Translations$watchTogether$errors$pt_PT errors = _Translations$watchTogether$errors$pt_PT._(_root);
 	@override String untitledEpisode({required Object number}) => 'Episódio ${number}';
+	@override late final _Translations$watchTogether$vote$pt_PT vote = _Translations$watchTogether$vote$pt_PT._(_root);
 }
 
 // Path: downloads
@@ -3331,6 +3332,40 @@ class _Translations$watchTogether$errors$pt_PT extends Translations$watchTogethe
 	@override String get resumeFailed => 'Não foi possível voltar à sala.';
 	@override String get unsupported => 'O servidor de retransmissão não suporta isto.';
 	@override String get generic => 'Algo correu mal. Tente novamente.';
+}
+
+// Path: watchTogether.vote
+class _Translations$watchTogether$vote$pt_PT extends Translations$watchTogether$vote$pt {
+	_Translations$watchTogether$vote$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get start => 'Votar no que ver';
+	@override String get again => 'Votar outra vez';
+	@override String get label => 'Votação para a noite de cinema';
+	@override String get title => 'O que vamos ver?';
+	@override String emptyHint({required Object count}) => 'Cada pessoa pode sugerir até ${count} títulos e votar em todos os que quiser.';
+	@override String progress({required Object count, required Object total}) => '${count} de ${total} já votaram';
+	@override String get suggest => 'Sugerir um título';
+	@override String get decide => 'Contar os votos';
+	@override String get cancel => 'Cancelar a votação';
+	@override String get winner => 'A sala escolheu';
+	@override String get drawn => 'Houve empate, por isso o vencedor foi sorteado.';
+	@override String waitingForHost({required Object name}) => '${name} já pode começar.';
+	@override String suggestedBy({required Object name}) => 'Sugerido por ${name}';
+	@override String get withdraw => 'Retirar a tua sugestão';
+	@override String votes({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(count,
+		one: '1 voto',
+		other: '${count} votos',
+	);
+	@override String get notVisible => 'Não está na tua biblioteca';
+	@override String get noSuggestionsLeft => 'Já fizeste todas as tuas sugestões. Retira uma para sugerir outra.';
+	@override String get opened => 'A sala está a votar no que ver';
+	@override String openedBy({required Object name}) => '${name} abriu uma votação para escolher o que ver';
+	@override String won({required Object title}) => '${title} ganhou a votação';
+	@override String get failed => 'Não foi possível abrir a votação. Verifica a ligação e tenta de novo.';
+	@override String get forbidden => 'A tua conta não tem permissão para votar. O dono do servidor pode ativar o SyncPlay para ela.';
 }
 
 // Path: downloads.backgroundWarning
@@ -5425,6 +5460,28 @@ extension on TranslationsPtPt {
 			'watchTogether.errors.unsupported' => 'O servidor de retransmissão não suporta isto.',
 			'watchTogether.errors.generic' => 'Algo correu mal. Tente novamente.',
 			'watchTogether.untitledEpisode' => ({required Object number}) => 'Episódio ${number}',
+			'watchTogether.vote.start' => 'Votar no que ver',
+			'watchTogether.vote.again' => 'Votar outra vez',
+			'watchTogether.vote.label' => 'Votação para a noite de cinema',
+			'watchTogether.vote.title' => 'O que vamos ver?',
+			'watchTogether.vote.emptyHint' => ({required Object count}) => 'Cada pessoa pode sugerir até ${count} títulos e votar em todos os que quiser.',
+			'watchTogether.vote.progress' => ({required Object count, required Object total}) => '${count} de ${total} já votaram',
+			'watchTogether.vote.suggest' => 'Sugerir um título',
+			'watchTogether.vote.decide' => 'Contar os votos',
+			'watchTogether.vote.cancel' => 'Cancelar a votação',
+			'watchTogether.vote.winner' => 'A sala escolheu',
+			'watchTogether.vote.drawn' => 'Houve empate, por isso o vencedor foi sorteado.',
+			'watchTogether.vote.waitingForHost' => ({required Object name}) => '${name} já pode começar.',
+			'watchTogether.vote.suggestedBy' => ({required Object name}) => 'Sugerido por ${name}',
+			'watchTogether.vote.withdraw' => 'Retirar a tua sugestão',
+			'watchTogether.vote.votes' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(count, one: '1 voto', other: '${count} votos', ), 
+			'watchTogether.vote.notVisible' => 'Não está na tua biblioteca',
+			'watchTogether.vote.noSuggestionsLeft' => 'Já fizeste todas as tuas sugestões. Retira uma para sugerir outra.',
+			'watchTogether.vote.opened' => 'A sala está a votar no que ver',
+			'watchTogether.vote.openedBy' => ({required Object name}) => '${name} abriu uma votação para escolher o que ver',
+			'watchTogether.vote.won' => ({required Object title}) => '${title} ganhou a votação',
+			'watchTogether.vote.failed' => 'Não foi possível abrir a votação. Verifica a ligação e tenta de novo.',
+			'watchTogether.vote.forbidden' => 'A tua conta não tem permissão para votar. O dono do servidor pode ativar o SyncPlay para ela.',
 			'downloads.title' => 'Transferências',
 			'downloads.manage' => 'Gerir',
 			'downloads.tvShows' => 'Séries de TV',
@@ -5601,6 +5658,8 @@ extension on TranslationsPtPt {
 			'companionRemote.remote.reconnecting' => 'A voltar a ligar...',
 			'companionRemote.remote.attemptOf' => ({required Object current}) => 'Tentativa ${current} de 5',
 			'companionRemote.remote.retryNow' => 'Tentar agora',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.remote.tabRemote' => 'Remoto',
 			'companionRemote.remote.tabPlay' => 'Reproduzir',
 			'companionRemote.remote.tabMore' => 'Mais',
@@ -5623,8 +5682,6 @@ extension on TranslationsPtPt {
 			'companionRemote.remote.fullscreen' => 'Ecrã inteiro',
 			'companionRemote.remote.subtitles' => 'Legendas',
 			'companionRemote.remote.audio' => 'Áudio',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.remote.searchHint' => 'Pesquisar no computador...',
 			'companionRemote.errors.noNetworkInterface' => 'Nenhuma interface de rede encontrada',
 			'companionRemote.errors.authenticationFailed' => 'Falha na autenticação',

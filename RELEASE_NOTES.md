@@ -6,6 +6,7 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 
 - Your year in review: hours watched, your biggest month, top films and series, and favourite genres, for every profile. Open it from Home, or later from the profile menu.
 - It counts what you watched before you had the app. A menu shows earlier years, or everything so far.
+- Watch Together can now vote on what to watch. The host opens the vote, everyone suggests up to three titles and votes for as many as they like, and the winner is ready to start. Friends need this version to see the vote.
 
 ## 2.28.2
 

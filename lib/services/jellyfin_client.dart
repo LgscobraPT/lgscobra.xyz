@@ -90,11 +90,13 @@ import 'track_selection_service.dart';
 import 'video_decode_capabilities.dart';
 import '../mpv/mpv.dart';
 import '../profiles/viewer_history.dart';
+import '../watch_together/services/vote_board.dart';
 import 'sign_in_posters.dart';
 import 'world_trends.dart';
 import '../utils/codec_utils.dart';
 
 part 'jellyfin_client/parts/viewer_profiles.dart';
+part 'jellyfin_client/parts/vote_board.dart';
 part 'jellyfin_client/parts/shelves.dart';
 part 'jellyfin_client/parts/year_review.dart';
 part 'jellyfin_client/parts/account_preferences.dart';
@@ -282,6 +284,7 @@ class JellyfinClient
         MediaServerCacheMixin,
         _JellyfinClientInternals,
         _JellyfinViewerMethods,
+        _JellyfinVoteBoardMethods,
         _JellyfinShelfMethods,
         _JellyfinYearReviewMethods,
         _JellyfinAccountPreferencesMethods,

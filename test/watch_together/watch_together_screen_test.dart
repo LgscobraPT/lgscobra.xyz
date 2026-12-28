@@ -9,6 +9,7 @@ import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/watch_together/models/watch_copy.dart';
+import 'package:plezy/watch_together/models/watch_notice.dart';
 import 'package:plezy/watch_together/providers/watch_together_provider.dart';
 import 'package:plezy/watch_together/screens/watch_together_screen.dart';
 import 'package:plezy/watch_together/services/recent_rooms_service.dart';
@@ -20,6 +21,7 @@ import 'package:plezy/watch_together/widgets/watch_panel.dart';
 import 'package:plezy/watch_together/widgets/watch_room_sections.dart';
 
 import '../test_helpers/fake_owp_relay.dart';
+import '../test_helpers/fake_vote_board.dart';
 import '../test_helpers/library_lookup.dart';
 import '../test_helpers/prefs.dart';
 import '../test_helpers/watch_room_harness.dart';
@@ -97,6 +99,100 @@ void main() {
     PlatformDetector.debugSetIsDesktopOSOverride(null);
     TvDetectionService.debugSetAppleTVOverride(null);
     BackKeyCoordinator.clear();
+  });
+
+  group('movie night', () {
+    const alien = 'a0000000000000000000000000000001';
+    const brazil = 'a0000000000000000000000000000002';
+    final titles = [watchMovie(id: alien), watchMovie(id: brazil, title: 'Brazil', year: 1985)];
+
+    _screenTest('the host opens a vote, counts it and has the winner ready to start', (tester, world) async {
+      final server = FakeVoteServer(titles: titles);
+      final host = world.host(voteServer: server.device('anna'));
+      final guest = world.member('Ben', voteServer: server.device('ben'));
+      await world.together(host, [guest]);
+      await _openScreen(tester, host);
+
+      await _tap(tester, find.text(t.watchTogether.vote.start));
+      expect(find.text(t.watchTogether.vote.title), findsOneWidget);
+      expect(_enabled(tester, t.watchTogether.vote.decide), isFalse, reason: 'there is nothing to count');
+
+      host.movieNight.suggest(titles.first);
+      await world.until(() => guest.movieNight.ballot.isNotEmpty, 'the guest sees the title');
+      guest.movieNight.suggest(titles.last);
+      await world.until(() => host.movieNight.ballot.length == 2, 'the host sees both titles');
+      await settleWatchFrames(tester);
+
+      // The host agrees with the guest.
+      await _tap(tester, find.text('Brazil'));
+      expect(find.text(t.watchTogether.vote.progress(count: 2, total: 2)), findsOneWidget);
+      await _tap(tester, find.text(t.watchTogether.vote.decide));
+      expect(find.text(t.watchTogether.vote.winner), findsOneWidget);
+      expect(find.text(t.watchTogether.startForEveryone), findsOneWidget);
+      expect(host.plannedTitle?.id, brazil);
+
+      await world.hostPlays(host, watchMovie(id: 'film', title: 'Brazil'));
+      await world.until(() => server.notes.isEmpty, 'the vote is over');
+      await settleWatchFrames(tester);
+      expect(find.text(t.watchTogether.vote.winner), findsNothing);
+    });
+
+    _screenTest('someone whose app closed is not waited for', (tester, world) async {
+      final server = FakeVoteServer(titles: titles);
+      final host = world.host(voteServer: server.device('anna'));
+      final guest = world.guest();
+      await world.together(host, [guest]);
+      await _openScreen(tester, host);
+      await world.settle(host.movieNight.start());
+      host.movieNight.suggest(titles.first);
+      await settleWatchFrames(tester);
+      expect(find.text(t.watchTogether.vote.progress(count: 1, total: 2)), findsOneWidget);
+
+      world.relay.drop(guest.myPeerId!);
+      await world.until(() => !_seenBy(host, guest).connected, 'the host sees the drop');
+      await tester.pump();
+      expect(find.text(t.watchTogether.vote.progress(count: 1, total: 1)), findsOneWidget);
+    });
+
+    _screenTest('a guest is told of the vote, votes by key, and sees who won', (tester, world) async {
+      final server = FakeVoteServer(titles: titles);
+      final host = world.member('Anna', voteServer: server.device('anna'));
+      final guest = world.member('Ben', voteServer: server.device('ben'));
+      await world.together(host, [guest]);
+      await _openScreen(tester, guest);
+      expect(find.text(t.watchTogether.vote.start), findsNothing, reason: 'only the host opens a vote');
+
+      final notices = recordWatchNotices(guest);
+      await world.settle(host.movieNight.start());
+      host.movieNight.suggest(titles.first);
+      await world.until(() => guest.movieNight.ballot.firstOrNull?.item != null, 'the guest sees the title');
+      await settleWatchFrames(tester);
+      expect(notices, contains(isA<VoteOpenedNotice>()));
+      expect(find.text(t.watchTogether.vote.decide), findsNothing);
+      expect(find.text(t.watchTogether.vote.suggestedBy(name: 'Anna')), findsOneWidget);
+
+      // Up from the options under the seats.
+      for (var i = 0; i < 6 && !watchFocusIsOn('Alien'); i++) {
+        await pressWatchKey(tester, LogicalKeyboardKey.arrowUp);
+      }
+      expectWatchFocus('Alien');
+      await pressWatchKey(tester, LogicalKeyboardKey.enter);
+      expect(guest.movieNight.voted, hasLength(2));
+
+      await world.until(() => host.movieNight.voted.length == 2, 'the host has the vote');
+      host.decideVote();
+      await world.until(() => guest.movieNight.isDecided, 'the guest hears of it');
+      await settleWatchFrames(tester);
+      expect(find.text(t.watchTogether.vote.waitingForHost(name: 'Anna')), findsOneWidget);
+      expect(find.text(t.watchTogether.startForEveryone), findsNothing);
+    });
+
+    _screenTest('without a server to vote on, nothing offers it', (tester, world) async {
+      final host = world.host();
+      await world.settle(host.createRoom());
+      await _openScreen(tester, host);
+      expect(find.text(t.watchTogether.vote.start), findsNothing);
+    });
   });
 
   group('out of a room', () {

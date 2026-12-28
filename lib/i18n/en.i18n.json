@@ -2039,7 +2039,34 @@
       "unsupported": "The relay doesn't support this.",
       "generic": "Something went wrong. Try again."
     },
-    "untitledEpisode": "Episode ${number}"
+    "untitledEpisode": "Episode ${number}",
+    "vote": {
+      "start": "Vote on it",
+      "again": "Vote again",
+      "label": "Movie night vote",
+      "title": "What are we watching?",
+      "emptyHint": "Everyone can suggest up to ${count} titles and vote for as many as they like.",
+      "progress": "${count} of ${total} have voted",
+      "suggest": "Suggest a title",
+      "decide": "Count the votes",
+      "cancel": "Cancel the vote",
+      "winner": "The room has chosen",
+      "drawn": "It was a tie, so the winner was drawn at random.",
+      "waitingForHost": "${name} can start it now.",
+      "suggestedBy": "Suggested by ${name}",
+      "withdraw": "Take back your suggestion",
+      "votes(plural, param=count)": {
+        "one": "1 vote",
+        "other": "${count} votes"
+      },
+      "notVisible": "Not in your library",
+      "noSuggestionsLeft": "You have made all your suggestions. Take one back to suggest another.",
+      "opened": "The room is voting on what to watch",
+      "openedBy": "${name} opened a vote on what to watch",
+      "won": "${title} won the vote",
+      "failed": "The vote couldn't be opened. Check your connection and try again.",
+      "forbidden": "Your account isn't allowed to vote. The server's owner can turn on SyncPlay for it."
+    }
   },
   "downloads": {
     "title": "Downloads",

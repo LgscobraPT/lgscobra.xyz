@@ -2039,7 +2039,34 @@
       "unsupported": "Le relais ne prend pas en charge cette fonction.",
       "generic": "Une erreur s’est produite. Réessayez."
     },
-    "untitledEpisode": "Épisode ${number}"
+    "untitledEpisode": "Épisode ${number}",
+    "vote": {
+      "start": "",
+      "again": "",
+      "label": "",
+      "title": "",
+      "emptyHint": "",
+      "progress": "",
+      "suggest": "",
+      "decide": "",
+      "cancel": "",
+      "winner": "",
+      "drawn": "",
+      "waitingForHost": "",
+      "suggestedBy": "",
+      "withdraw": "",
+      "votes(plural, param=count)": {
+        "one": "",
+        "other": ""
+      },
+      "notVisible": "",
+      "noSuggestionsLeft": "",
+      "opened": "",
+      "openedBy": "",
+      "won": "",
+      "failed": "",
+      "forbidden": ""
+    }
   },
   "downloads": {
     "title": "Téléchargements",

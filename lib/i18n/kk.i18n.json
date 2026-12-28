@@ -2039,7 +2039,34 @@
       "unsupported": "Реле бұған қолдау көрсетпейді.",
       "generic": "Қате орын алды. Қайтадан байқап көріңіз."
     },
-    "untitledEpisode": "${number}-бөлім"
+    "untitledEpisode": "${number}-бөлім",
+    "vote": {
+      "start": "",
+      "again": "",
+      "label": "",
+      "title": "",
+      "emptyHint": "",
+      "progress": "",
+      "suggest": "",
+      "decide": "",
+      "cancel": "",
+      "winner": "",
+      "drawn": "",
+      "waitingForHost": "",
+      "suggestedBy": "",
+      "withdraw": "",
+      "votes(plural, param=count)": {
+        "one": "",
+        "other": ""
+      },
+      "notVisible": "",
+      "noSuggestionsLeft": "",
+      "opened": "",
+      "openedBy": "",
+      "won": "",
+      "failed": "",
+      "forbidden": ""
+    }
   },
   "downloads": {
     "title": "Жүктеулер",

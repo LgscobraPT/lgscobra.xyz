@@ -79,3 +79,21 @@ class OpenFailedNotice extends WatchNotice {
 class ChoiceFailedNotice extends WatchNotice {
   const ChoiceFailedNotice();
 }
+
+/// The host opened a vote on what to watch.
+class VoteOpenedNotice extends WatchNotice {
+  const VoteOpenedNotice();
+}
+
+/// The vote is over and [title] won.
+class VoteDecidedNotice extends WatchNotice {
+  const VoteDecidedNotice(this.title);
+  final String title;
+}
+
+/// The vote could not be opened or joined. [forbidden]: the server does not
+/// let this account use what the vote runs on.
+class VoteFailedNotice extends WatchNotice {
+  const VoteFailedNotice({required this.forbidden});
+  final bool forbidden;
+}
