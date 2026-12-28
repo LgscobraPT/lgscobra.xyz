@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart'
-    show BuildContext, ListenableBuilder, MouseRegion, StatelessWidget, SystemMouseCursors, Widget;
+    show BuildContext, ListenableBuilder, MouseRegion, State, StatefulWidget, SystemMouseCursors, Widget;
+
+import '../window_frame.dart';
 
 /// Reasons that keep the video-player chrome visible and suppress auto-hide.
-enum PlayerChromeHold { pip, contentStrip, promptInteraction, scrub, pointerPress }
+enum PlayerChromeHold { pip, contentStrip, promptInteraction, scrub, pointerPress, windowFrame }
 
 /// Owns video-player chrome visibility and auto-hide policy for one player route.
 class PlayerChromeController extends ChangeNotifier implements ValueListenable<bool> {
@@ -261,7 +263,11 @@ class PlayerChromeController extends ChangeNotifier implements ValueListenable<b
 }
 
 /// Defines the pointer boundary for all interactive video-player chrome.
-class PlayerChromeInteractionRegion extends StatelessWidget {
+///
+/// The window's own buttons count as inside: they lie over the player and come
+/// and go with its chrome, so hiding for a mouse that moved onto one would take
+/// the button away from under it and bring it back with the next movement.
+class PlayerChromeInteractionRegion extends StatefulWidget {
   final PlayerChromeController controller;
   final bool hideOnExit;
   final Widget child;
@@ -274,20 +280,61 @@ class PlayerChromeInteractionRegion extends StatelessWidget {
   });
 
   @override
+  State<PlayerChromeInteractionRegion> createState() => _PlayerChromeInteractionRegionState();
+}
+
+class _PlayerChromeInteractionRegionState extends State<PlayerChromeInteractionRegion> {
+  bool _pointerOnPlayer = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WindowFrame.pointerOnFrame.addListener(_onPointerOnFrameChanged);
+  }
+
+  @override
+  void dispose() {
+    WindowFrame.pointerOnFrame.removeListener(_onPointerOnFrameChanged);
+    super.dispose();
+  }
+
+  void _onPointerOnFrameChanged() {
+    if (WindowFrame.pointerOnFrame.value) {
+      widget.controller.hold(PlayerChromeHold.windowFrame);
+    } else {
+      widget.controller.release(PlayerChromeHold.windowFrame);
+      _hideIfPointerLeft();
+    }
+  }
+
+  /// One movement reports the region it leaves before the one it reaches, so
+  /// whether the mouse left altogether is known only once both have been told.
+  void _hideIfPointerLeft() {
+    if (!widget.hideOnExit) return;
+    scheduleMicrotask(() {
+      if (!mounted || _pointerOnPlayer || WindowFrame.pointerOnFrame.value) return;
+      widget.controller.cancelAutoHide();
+      widget.controller.hideForPointerExit();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: controller,
+      listenable: widget.controller,
       builder: (context, _) {
         return MouseRegion(
-          cursor: controller.controlsVisible ? SystemMouseCursors.basic : SystemMouseCursors.none,
-          onHover: (_) => controller.recordPointerActivity(),
-          onEnter: hideOnExit ? (_) => controller.recordPointerEnter() : null,
-          onExit: (_) {
-            if (!hideOnExit) return;
-            controller.cancelAutoHide();
-            controller.hideForPointerExit();
+          cursor: widget.controller.controlsVisible ? SystemMouseCursors.basic : SystemMouseCursors.none,
+          onHover: (_) => widget.controller.recordPointerActivity(),
+          onEnter: (_) {
+            _pointerOnPlayer = true;
+            if (widget.hideOnExit) widget.controller.recordPointerEnter();
           },
-          child: child,
+          onExit: (_) {
+            _pointerOnPlayer = false;
+            _hideIfPointerLeft();
+          },
+          child: widget.child,
         );
       },
     );
