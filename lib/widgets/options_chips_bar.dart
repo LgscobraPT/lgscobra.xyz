@@ -81,6 +81,9 @@ class OptionsChipsBar extends StatelessWidget {
   /// Invoked on LEFT from the first chip (typically focuses the sidebar).
   final VoidCallback? onNavigateLeftEdge;
 
+  /// Side margin, matching the page the bar sits on.
+  final double inset;
+
   /// Invoked on BACK from any chip.
   final VoidCallback? onBack;
 
@@ -90,6 +93,7 @@ class OptionsChipsBar extends StatelessWidget {
     this.onNavigateDown,
     this.onNavigateUp,
     this.onNavigateLeftEdge,
+    this.inset = 16,
     this.onBack,
   });
 
@@ -97,7 +101,7 @@ class OptionsChipsBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: EdgeInsets.symmetric(horizontal: inset),
       alignment: .centerLeft,
       child: Row(
         mainAxisSize: .min,

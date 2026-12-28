@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/services.dart';
 
+import '../window_frame.dart';
 import '../../focus/dpad_navigator.dart';
 import '../../media/media_item.dart';
 import '../../media/stepped_seek.dart';
@@ -691,7 +692,10 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
 
   Widget _buildTopBarContent(BuildContext _, double leftPadding) {
     final topBar = Padding(
-      padding: .only(left: leftPadding, right: 16),
+      padding: .only(
+        left: leftPadding,
+        right: WindowFrame.enabled && !FullscreenStateManager().isFullscreen ? WindowFrame.controlsWidth + 8 : 16,
+      ),
       child: Row(
         children: [
           Expanded(

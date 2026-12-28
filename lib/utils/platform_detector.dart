@@ -241,6 +241,19 @@ class PlatformDetector {
     return isDesktop(context);
   }
 
+  /// Desktop computers navigate from a bar across the top; TV keeps the side
+  /// rail, which a remote reaches more easily.
+  static bool usesTopNavigation(BuildContext context) {
+    return isDesktopOS() && !isTV() && shouldUseSideNavigation(context);
+  }
+
+  /// Side margin of a page's content: wide under the desktop top bar, [narrow]
+  /// everywhere else.
+  static double pageGutter(BuildContext context, {double narrow = 16}) =>
+      usesTopNavigation(context) ? desktopPageGutter : narrow;
+
+  static const double desktopPageGutter = 48;
+
   /// Mobile shell in landscape: the bottom navigation bar becomes a leading
   /// [NavigationRail] so a wide, short viewport — a rotated phone, a car head
   /// unit — keeps its height for content. Not the desktop/TV sidebar: every

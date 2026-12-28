@@ -142,7 +142,7 @@ class AppearanceSettingsScreen extends StatelessWidget {
                 title: t.settings.showExploreTab,
                 subtitle: t.settings.showExploreTabDescription,
               ),
-            if (PlatformDetector.shouldUseSideNavigation(context))
+            if (PlatformDetector.shouldUseSideNavigation(context) && !PlatformDetector.usesTopNavigation(context))
               SettingSwitchTile(
                 pref: SettingsService.alwaysKeepSidebarOpen,
                 icon: Symbols.dock_to_left_rounded,

@@ -96,6 +96,7 @@ import 'i18n/app_locale_utils.dart';
 import 'i18n/strings.g.dart';
 import 'widgets/app_icon.dart';
 import 'widgets/app_system_ui_style.dart';
+import 'widgets/window_frame.dart';
 import 'focus/input_mode_tracker.dart';
 import 'focus/key_event_utils.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -852,7 +853,7 @@ class _StartupBootstrapState<T> extends State<StartupBootstrap<T>> {
             theme: resolved?.lightTheme ?? widget.lightTheme,
             darkTheme: resolved?.darkTheme ?? widget.darkTheme,
             themeMode: resolved?.themeMode ?? widget.themeMode,
-            builder: (context, child) => AppSystemUiStyle(child: child!),
+            builder: (context, child) => AppSystemUiStyle(child: WindowFrame(child: child!)),
             home: Builder(builder: _buildBootstrapHome),
           ),
         ),
@@ -961,6 +962,8 @@ Future<_StartupDependencies> _initializeStartup(SettingsService settings) async 
     if (PlatformDetector.isDesktopOS()) {
       await _optionalGatePhase(StartupPhase.windowManager, () async {
         await windowManager.ensureInitialized();
+        // The Windows runner removes its own title bar.
+        if (Platform.isLinux) await windowManager.setTitleBarStyle(TitleBarStyle.hidden);
         if (Platform.isMacOS) await MacOSWindowService.setupCustomTitlebar();
       });
     }
@@ -2029,7 +2032,9 @@ Widget rootShell(Widget? child) {
       child: FormFactorScale(
         child: ScaffoldMessenger(
           key: rootScaffoldMessengerKey,
-          child: Scaffold(backgroundColor: Colors.transparent, body: child),
+          child: WindowFrame(
+            child: Scaffold(backgroundColor: Colors.transparent, body: child),
+          ),
         ),
       ),
     ),

@@ -39,6 +39,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	TranslationsPt $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsPt(meta: meta ?? this.$meta);
 
 	// Translations
+	@override late final Translations$cinema$pt cinema = Translations$cinema$pt.internal(_root);
 	@override late final Translations$app$pt app = Translations$app$pt.internal(_root);
 	@override late final Translations$appIcon$pt appIcon = Translations$appIcon$pt.internal(_root);
 	@override late final Translations$auth$pt auth = Translations$auth$pt.internal(_root);
@@ -93,6 +94,18 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$seerr$pt seerr = Translations$seerr$pt.internal(_root);
 	@override late final Translations$services$pt services = Translations$services$pt.internal(_root);
 	@override late final Translations$addServer$pt addServer = Translations$addServer$pt.internal(_root);
+}
+
+// Path: cinema
+class Translations$cinema$pt extends Translations$cinema$en {
+	Translations$cinema$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get moreInfo => 'Mais informações';
+	@override String get welcomeTitle => 'O que vamos ver hoje?';
+	@override String get welcomeSubtitle => 'Entre e continue de onde parou.';
 }
 
 // Path: app
@@ -3399,6 +3412,9 @@ class Translations$services$libraryFilter$pt extends Translations$services$libra
 extension on TranslationsPt {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'cinema.moreInfo' => 'Mais informações',
+			'cinema.welcomeTitle' => 'O que vamos ver hoje?',
+			'cinema.welcomeSubtitle' => 'Entre e continue de onde parou.',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ícone do app',
 			'appIcon.defaultIcon' => 'Padrão',
@@ -3908,11 +3924,11 @@ extension on TranslationsPt {
 			'themeEditor.colors' => 'Cores',
 			'themeEditor.preview' => 'Pré-visualização',
 			'themeEditor.slots.bg' => 'Fundo',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.slots.surface' => 'Superfície',
 			'themeEditor.slots.outline' => 'Contorno',
 			'themeEditor.slots.text' => 'Texto',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.textMuted' => 'Texto secundário',
 			'themeEditor.slots.accent' => 'Destaque',
 			'themeEditor.opacity' => 'Opacidade',
@@ -4422,11 +4438,11 @@ extension on TranslationsPt {
 			'profiles.profileNameHint' => 'Ex.: Visitantes, Crianças, Sala de família',
 			'profiles.pinProtectionOptional' => 'Proteção por PIN (opcional)',
 			'profiles.pinExplain' => 'PIN de 4 dígitos necessário para trocar perfis.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.continueButton' => 'Continuar',
 			'profiles.pinsDontMatch' => 'Os PINs não correspondem',
 			'profiles.tokenIdentityMismatch' => 'O token do perfil do Plex foi associado a um servidor inesperado',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Conexões',
 			'connections.addConnection' => 'Adicionar conexão',
 			'connections.addConnectionSubtitleNoProfile' => 'Entre com Plex ou conecte um servidor Jellyfin ou Emby',
@@ -4936,11 +4952,11 @@ extension on TranslationsPt {
 			'liveTv.recordSettings.startEarly' => 'Começar antes (segundos)',
 			'liveTv.recordSettings.endLate' => 'Terminar depois (segundos)',
 			'liveTv.recordSettings.newOnly' => 'Apenas episódios novos',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordSettings.anyChannel' => 'Gravar em qualquer canal',
 			'liveTv.recordSettings.anyTime' => 'Gravar a qualquer hora',
 			'liveTv.recordSettings.skipInLibrary' => 'Ignorar episódios que já estão na biblioteca',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpTo' => 'Episódios a manter',
 			'liveTv.recordSettings.keepUpToHint' => '0 mantém todos os episódios',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Começa em ${minutes} min',
@@ -5450,11 +5466,11 @@ extension on TranslationsPt {
 			'performanceOverlay.fps' => 'FPS',
 			'performanceOverlay.decoderAndroidHw' => 'Android HW',
 			'performanceOverlay.decoderNvidiaHw' => 'NVIDIA HW',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoderQualcommHw' => 'Qualcomm HW',
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderSoftware' => 'Software',
 			'performanceOverlay.decoderHardware' => 'Hardware',
 			'performanceOverlay.tunnelingActive' => 'Ativo',

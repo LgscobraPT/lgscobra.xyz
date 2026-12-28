@@ -1,9 +1,11 @@
 import 'dart:math' as math;
 
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'gapped_track_shape.dart';
 import 'mono_tokens.dart';
+import 'page_transitions.dart';
 
 /// One of the six colours a [MonoPalette] holds. [id] is the key the custom
 /// theme persists the colour under.
@@ -89,9 +91,9 @@ class MonoPalette {
 
   /// The default: deep navy with an electric-blue accent, from the logo.
   static const cobra = MonoPalette(
-    bg: Color(0xFF080D1A),
-    surface: Color(0xFF111A30),
-    outline: Color(0x26A9CBFF),
+    bg: Color(0xFF070A18),
+    surface: Color(0xFF121834),
+    outline: Color(0x26A9BBFF),
     text: Color(0xFFE8F1FF),
     textMuted: Color(0xA8CFE0FF),
     accent: Color(0xFF5CC3FF),
@@ -291,8 +293,8 @@ ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
       onSecondary: c.bg,
       surface: c.surface,
       onSurface: c.text,
-      error: const Color(0xFFB00020),
-      onError: Colors.white,
+      error: brightness == Brightness.dark ? const Color(0xFFFF6B7D) : const Color(0xFFB00020),
+      onError: brightness == Brightness.dark ? const Color(0xFF2A0008) : Colors.white,
       tertiary: c.text,
       onTertiary: c.bg,
       primaryContainer: c.surface,
@@ -309,6 +311,16 @@ ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
       inverseSurface: c.text,
       onInverseSurface: c.bg,
       inversePrimary: c.bg,
+    ),
+    // iPhone keeps its edge-swipe back, which its own builder provides.
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.windows: RisePageTransitionsBuilder(),
+        TargetPlatform.linux: RisePageTransitionsBuilder(),
+        TargetPlatform.macOS: RisePageTransitionsBuilder(),
+        TargetPlatform.android: RisePageTransitionsBuilder(),
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+      },
     ),
     // remove "Material feel"
     splashFactory: NoSplash.splashFactory,

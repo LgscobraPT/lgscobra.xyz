@@ -138,7 +138,16 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
     }) {
       if (!isKeyboardMode && !isTv) {
         if (padding != null) {
-          return FilledButton.styleFrom(padding: padding, shape: shape);
+          final tk = tokens(context);
+          return FilledButton.styleFrom(
+            padding: padding,
+            shape: shape,
+            foregroundColor: tk.onAurora,
+            backgroundBuilder: (context, states, child) => DecoratedBox(
+              decoration: ShapeDecoration(shape: shape ?? const StadiumBorder(), gradient: tk.aurora),
+              child: child,
+            ),
+          );
         }
         return IconButton.styleFrom(
           minimumSize: const Size(48, 48),

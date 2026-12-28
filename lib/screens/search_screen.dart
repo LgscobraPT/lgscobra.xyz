@@ -471,7 +471,7 @@ class _SearchScreenState extends State<SearchScreen>
         // The search field's own bottom padding provides the gap above; the
         // results sliver below shrinks its top padding to match (16/16 visual
         // rhythm around the strip instead of the default 24/24).
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: EdgeInsets.symmetric(horizontal: PlatformDetector.pageGutter(context)),
         child: TabChipStrip(
           children: [
             for (final (index, filter) in filters.indexed) ...[
@@ -504,11 +504,12 @@ class _SearchScreenState extends State<SearchScreen>
     final showServerName = multiServer.totalServerCount > 1;
     final showChips = _showFilterChips;
     final visible = _visibleResults;
+    final gutter = PlatformDetector.pageGutter(context);
     return buildResultsSliver(
       childCount: visible.length,
       // Half the default top padding when the chip strip sits directly above:
       // the strip already separates results from the search field.
-      padding: showChips ? const EdgeInsets.fromLTRB(16, 8, 16, 16) : const EdgeInsets.all(16),
+      padding: EdgeInsets.fromLTRB(gutter, showChips ? 8 : 16, gutter, 16),
       (context, index) {
         final isFirst = index == 0;
         final onNavigateUp = isFirst ? (showChips ? _focusFilterChips : focusSearchInput) : null;
@@ -541,12 +542,18 @@ class _SearchScreenState extends State<SearchScreen>
 
   @override
   Widget build(BuildContext context) {
+    final topNavigation = PlatformDetector.usesTopNavigation(context);
     return Scaffold(
+      backgroundColor: topNavigation ? Colors.transparent : null,
       body: SafeArea(
         child: CustomScrollView(
           primary: false,
           slivers: [
-            DesktopSliverAppBar(title: Text(t.common.search), floating: true),
+            // The top bar already names the page.
+            if (topNavigation)
+              const SliverToBoxAdapter(child: SizedBox(height: 28))
+            else
+              DesktopSliverAppBar(title: Text(t.common.search), floating: true),
             SliverToBoxAdapter(
               child: SearchInputField(
                 controller: searchController,

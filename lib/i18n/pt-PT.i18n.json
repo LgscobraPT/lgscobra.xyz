@@ -1,4 +1,9 @@
 {
+  "cinema": {
+    "moreInfo": "Mais informações",
+    "welcomeTitle": "O que vamos ver hoje?",
+    "welcomeSubtitle": "Inicia sessão e continua de onde ficaste."
+  },
   "app": {
     "title": "lgscobra.xyz"
   },

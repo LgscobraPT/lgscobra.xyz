@@ -26,6 +26,7 @@ import '../../services/jellyfin_auth_service.dart';
 import '../../services/jellyfin_endpoint_discovery.dart';
 import '../../services/jellyfin_lan_discovery_service.dart';
 import '../../services/storage_service.dart';
+import '../../theme/aurora.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/app_version.dart';
@@ -616,6 +617,11 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
     ];
   }
 
+  // The label reads as a placeholder: floated, it would straddle the edge of
+  // these borderless fields.
+  static const _credentialLabelBehavior = FloatingLabelBehavior.never;
+  static const _credentialPadding = EdgeInsets.symmetric(horizontal: 16, vertical: 18);
+
   List<Widget> _buildCredentialFields() {
     return [
       FocusableTextFormField(
@@ -630,6 +636,8 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
         onFieldSubmitted: busy ? null : (_) => _passwordFocus.requestFocus(),
         decoration: InputDecoration(
           labelText: t.addServer.username,
+          floatingLabelBehavior: _credentialLabelBehavior,
+          contentPadding: _credentialPadding,
           prefixIcon: const AppIcon(Symbols.person_rounded, fill: 1),
         ),
         validator: (v) => v == null || v.trim().isEmpty ? t.addServer.required : null,
@@ -644,6 +652,8 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
         onFieldSubmitted: busy ? null : (_) => _signIn(),
         decoration: InputDecoration(
           labelText: t.addServer.password,
+          floatingLabelBehavior: _credentialLabelBehavior,
+          contentPadding: _credentialPadding,
           prefixIcon: const AppIcon(Symbols.lock_rounded, fill: 1),
         ),
         // Empty passwords are valid on some MediaBrowser servers, so don't
@@ -654,10 +664,11 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
         focusNode: _signInFocus,
         useBackgroundFocus: true,
         onPressed: busy ? null : _signIn,
-        child: FilledButton.icon(
+        child: AuroraButton(
+          expand: true,
+          height: 52,
           onPressed: busy ? null : _signIn,
-          icon: busy ? const LoadingIndicatorBox() : const AppIcon(Symbols.login_rounded, fill: 1),
-          label: Text(t.addServer.signIn),
+          child: busy ? const LoadingIndicatorBox() : Text(t.addServer.signIn),
         ),
       ),
       if (widget.dialect.supportsQuickConnect && _quickConnectEnabled) ...[
@@ -670,6 +681,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
             onPressed: busy ? null : _startQuickConnect,
             icon: const AppIcon(Symbols.tap_and_play_rounded, fill: 1),
             label: Text(t.auth.useQuickConnect),
+            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
           ),
         ),
       ],

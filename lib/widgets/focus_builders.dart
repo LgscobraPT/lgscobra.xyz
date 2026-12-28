@@ -21,6 +21,7 @@ class FocusBuilders {
   /// - [onTap]: Callback for tap/click events
   /// - [padding]: Padding inside the chip
   /// - [backgroundColor]: Background color for the chip
+  /// - [gradient]: Fill used in place of [backgroundColor]
   /// - [borderRadius]: Border radius for the chip (defaults to 20)
   /// - [child]: The content to display inside the chip
   static Widget buildFocusableChip({
@@ -32,6 +33,7 @@ class FocusBuilders {
     bool? selected,
     required EdgeInsetsGeometry padding,
     required Color backgroundColor,
+    Gradient? gradient,
     double borderRadius = 20,
     required Widget child,
   }) {
@@ -53,7 +55,11 @@ class FocusBuilders {
               duration: duration,
               curve: Curves.easeOutCubic,
               padding: padding,
-              decoration: BoxDecoration(color: backgroundColor, borderRadius: BorderRadius.circular(borderRadius)),
+              decoration: BoxDecoration(
+                color: gradient == null ? backgroundColor : null,
+                gradient: gradient,
+                borderRadius: BorderRadius.circular(borderRadius),
+              ),
               child: child,
             ),
           ),

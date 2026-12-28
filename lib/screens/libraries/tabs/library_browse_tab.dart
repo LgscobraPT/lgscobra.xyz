@@ -1945,6 +1945,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
   /// Builds the chips bar widget
   Widget _buildChipsBar() {
     return OptionsChipsBar(
+      inset: PlatformDetector.pageGutter(context),
       chips: [
         OptionsChipDescriptor(
           anchorKey: _groupingChipKey,
@@ -2126,7 +2127,11 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     final isPhone = _isPhone(context);
     final topPadding = isPhone ? _gridTopPaddingPhone : _gridTopPadding;
     _effectiveTopPadding = topPadding;
-    final rightPadding = _shouldShowAlphaJumpBar && !isPhone ? _alphaJumpBarLaneWidth + _alphaJumpBarFocusGap : 8.0;
+    // The cards add their own 3px.
+    final gridInset = PlatformDetector.pageGutter(context, narrow: 11) - 3;
+    final rightPadding = _shouldShowAlphaJumpBar && !isPhone
+        ? _alphaJumpBarLaneWidth + _alphaJumpBarFocusGap
+        : gridInset;
 
     final useWideRatio = _selectedGrouping == 'episodes' && episodePosterMode == EpisodePosterMode.episodeThumbnail;
     // Music groupings are homogeneous, so the whole grid shares the square
@@ -2153,18 +2158,18 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
       _setListScrollMetrics(density: libraryDensity, usesWideAspectRatio: useWideRatio, shape: browseShape);
     }
 
-    final hasAlphaBarReservation = rightPadding > 8.0;
+    final hasAlphaBarReservation = rightPadding > gridInset;
     return MediaCardSliverLayout(
       findChildIndexCallback: (key) => _loadedIndexOfId((key as ValueKey<String>).value),
       viewMode: viewMode,
       itemCount: itemCount,
       density: libraryDensity,
-      padding: EdgeInsets.fromLTRB(8, topPadding, rightPadding, 8),
+      padding: EdgeInsets.fromLTRB(gridInset, topPadding, rightPadding, 8),
       useWideAspectRatio: useWideRatio,
       shape: browseShape,
       fullBleedImage: useFullCardLayout,
       crossAxisExtentForColumnCount: hasAlphaBarReservation
-          ? (crossAxisExtent) => crossAxisExtent + (rightPadding - 8.0)
+          ? (crossAxisExtent) => crossAxisExtent + (rightPadding - gridInset)
           : null,
       onGridGeometry: (geometry) {
         _scrollMetrics = LibraryAlphaScrollMetrics(

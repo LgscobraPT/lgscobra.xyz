@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../theme/aurora.dart';
+import '../theme/mono_tokens.dart';
+
 import '../focus/focusable_chip_mixin.dart';
 import '../focus/input_mode_tracker.dart';
 import '../utils/platform_detector.dart';
@@ -140,6 +143,8 @@ class _FocusableTabChipState extends State<FocusableTabChip> with FocusableChipS
       }
     }
 
+    final lit = widget.isSelected && !showFocus;
+    if (lit) foregroundColor = tokens(context).onAurora;
     final isHighlighted = showFocus || widget.isSelected;
 
     final label = Text(
@@ -160,6 +165,7 @@ class _FocusableTabChipState extends State<FocusableTabChip> with FocusableChipS
       selected: widget.isSelected,
       padding: hasImage ? const EdgeInsets.all(8) : const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       backgroundColor: backgroundColor,
+      gradient: lit ? tokens(context).aurora : null,
       borderRadius: hasImage ? 12 : 20,
       child: hasImage
           ? Column(

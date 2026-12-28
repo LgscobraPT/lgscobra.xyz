@@ -9,7 +9,10 @@ import '../profiles/profile.dart';
 import '../i18n/strings.g.dart';
 import '../focus/key_event_utils.dart';
 import '../navigation/profile_session_screen.dart';
+import '../theme/aurora.dart';
+import '../theme/mono_tokens.dart';
 import '../utils/navigation_transitions.dart';
+import '../widgets/poster_wall.dart';
 import 'settings/add_jellyfin_screen.dart';
 
 class AuthScreen extends StatefulWidget {
@@ -65,9 +68,52 @@ class _AuthScreenState extends State<AuthScreen> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    final wide = size.width > 700;
-    final compact = size.height < 640;
-    final form = ConstrainedBox(constraints: const BoxConstraints(maxWidth: 400), child: _buildAuthBody());
+    final wide = size.width > 860;
+    final tk = tokens(context);
+    final content = _Entrance(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: Column(
+          mainAxisSize: .min,
+          crossAxisAlignment: .start,
+          children: [
+            Row(
+              children: [
+                SvgPicture.asset('assets/lgscobra.svg', height: 40, excludeFromSemantics: true),
+                const SizedBox(width: 12),
+                Text(t.app.title, style: const TextStyle(fontSize: 17, fontWeight: .w700, letterSpacing: -0.2)),
+              ],
+            ),
+            SizedBox(height: size.height < 700 ? 28 : 44),
+            ShaderMask(
+              blendMode: BlendMode.srcIn,
+              shaderCallback: (bounds) => LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [tk.text, tk.text, tk.auroraColors[2]],
+                stops: const [0, 0.55, 1],
+              ).createShader(bounds),
+              child: Text(
+                t.cinema.welcomeTitle,
+                style: TextStyle(fontSize: wide ? 46 : 34, height: 1.08, fontWeight: .w800, letterSpacing: -1.2),
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(t.cinema.welcomeSubtitle, style: TextStyle(fontSize: 16, height: 1.45, color: tk.textMuted)),
+            const SizedBox(height: 30),
+            _buildAuthBody(),
+          ],
+        ),
+      ),
+    );
+
+    // The wall fades into the page on the side the form sits on.
+    final veil = LinearGradient(
+      begin: wide ? Alignment.centerLeft : Alignment.bottomCenter,
+      end: wide ? Alignment.centerRight : Alignment.topCenter,
+      colors: [tk.bg, tk.bg, tk.bg.withValues(alpha: 0.82), tk.bg.withValues(alpha: 0.12)],
+      stops: wide ? const [0, 0.30, 0.48, 0.92] : const [0, 0.5, 0.72, 1],
+    );
 
     return Focus(
       canRequestFocus: false,
@@ -76,28 +122,17 @@ class _AuthScreenState extends State<AuthScreen> {
         body: Stack(
           fit: StackFit.expand,
           children: [
-            const _CobraBackdrop(),
+            const PosterWall(),
+            DecoratedBox(decoration: BoxDecoration(gradient: veil)),
+            const AuroraGlow(strength: 1.2),
             SafeArea(
-              child: Center(
+              child: Align(
+                alignment: wide ? Alignment.centerLeft : Alignment.bottomCenter,
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(24),
-                  child: wide
-                      ? Row(
-                          mainAxisAlignment: .center,
-                          children: [
-                            Flexible(child: _Brand(markHeight: compact ? 160 : 260)),
-                            const SizedBox(width: 72),
-                            Flexible(child: form),
-                          ],
-                        )
-                      : Column(
-                          mainAxisSize: .min,
-                          children: [
-                            _Brand(markHeight: compact ? 90 : 150),
-                            SizedBox(height: compact ? 24 : 40),
-                            form,
-                          ],
-                        ),
+                  padding: wide
+                      ? EdgeInsets.symmetric(horizontal: (size.width * 0.075).clamp(48.0, 150.0), vertical: 32)
+                      : const EdgeInsets.fromLTRB(24, 32, 24, 32),
+                  child: content,
                 ),
               ),
             ),
@@ -126,73 +161,23 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 }
 
-/// The logo, lit from behind, over the app name.
-class _Brand extends StatelessWidget {
-  final double markHeight;
+/// Lifts the form into place once, as the page opens.
+class _Entrance extends StatelessWidget {
+  const _Entrance({required this.child});
 
-  const _Brand({required this.markHeight});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: .min,
-      children: [
-        SvgPicture.asset('assets/lgscobra.svg', height: markHeight, excludeFromSemantics: true),
-        const SizedBox(height: 20),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            t.app.title,
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: .w800, letterSpacing: -0.5),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// Theme background with two accent glows and the logo struck across it,
-/// oversized and faint. Built from theme colours so every theme suits it.
-class _CobraBackdrop extends StatelessWidget {
-  const _CobraBackdrop();
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    // Turned a little towards violet: the raw accent over navy reads as teal.
-    final base = HSLColor.fromColor(Theme.of(context).colorScheme.primary);
-    final accent = base.withHue((base.hue + 22) % 360).toColor();
-    final clear = accent.withValues(alpha: 0);
-    final height = MediaQuery.sizeOf(context).height;
-    return ExcludeSemantics(
-      child: ClipRect(
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  center: const Alignment(-0.7, -0.8),
-                  radius: 1.3,
-                  colors: [accent.withValues(alpha: 0.20), clear],
-                ),
-              ),
-            ),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  center: const Alignment(1, 1.1),
-                  radius: 1.1,
-                  colors: [accent.withValues(alpha: 0.12), clear],
-                ),
-              ),
-            ),
-            Positioned(
-              right: -height * 0.18,
-              top: -height * 0.2,
-              child: Opacity(opacity: 0.06, child: SvgPicture.asset('assets/lgscobra.svg', height: height * 1.4)),
-            ),
-          ],
-        ),
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 900),
+      curve: Easing.emphasizedDecelerate,
+      child: child,
+      builder: (context, value, child) => Opacity(
+        opacity: value,
+        child: Transform.translate(offset: Offset(0, 40 * (1 - value)), child: child),
       ),
     );
   }

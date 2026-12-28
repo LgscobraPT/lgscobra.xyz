@@ -105,6 +105,7 @@ import '../widgets/tv_spotlight_background.dart';
 import '../providers/account_preferences_controller.dart';
 import '../services/playback_track_preview.dart';
 import '../utils/error_message_utils.dart';
+import '../theme/aurora.dart';
 
 part 'media_detail/action_buttons.dart';
 part 'media_detail/playback_tracks_status.dart';
@@ -3554,9 +3555,9 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                           // tight under the hero's action row (the hero already
                           // contributes its own bottom inset above this).
                           padding: .fromLTRB(
-                            isTv ? TvLayoutConstants.horizontalInset : 16,
+                            isTv ? TvLayoutConstants.horizontalInset : PlatformDetector.pageGutter(context),
                             isTv ? 8 : 4,
-                            isTv ? TvLayoutConstants.horizontalInset : 16,
+                            isTv ? TvLayoutConstants.horizontalInset : PlatformDetector.pageGutter(context),
                             isTv ? 8 : 16,
                           ),
                           child: Column(
@@ -3701,6 +3702,8 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                     SliverPadding(padding: .only(bottom: MediaQuery.paddingOf(context).bottom)),
                   ],
                 ),
+                if (PlatformDetector.usesTopNavigation(context))
+                  const Positioned.fill(child: AuroraGlow(strength: 0.7)),
                 // Sticky top bar with fading background
                 Positioned(
                   top: 0,
@@ -4789,9 +4792,9 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
       bottom: false,
       child: Padding(
         padding: EdgeInsets.fromLTRB(
-          _heroSideInset,
+          PlatformDetector.pageGutter(context, narrow: _heroSideInset),
           MediaQuery.paddingOf(context).top + _heroChromeHeight,
-          _heroSideInset,
+          PlatformDetector.pageGutter(context, narrow: _heroSideInset),
           _heroBottomInset,
         ),
         child: _buildHeroHeaderContent(context, metadata),

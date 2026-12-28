@@ -1,5 +1,7 @@
 #include "flutter_window.h"
 
+#include <flutter_windows.h>
+
 #include <optional>
 
 #include "flutter/generated_plugin_registrant.h"
@@ -149,6 +151,11 @@ bool FlutterWindow::OnCreate() {
     return false;
   }
 
+  // Creation measured the frame before this class handled WM_NCCALCSIZE's
+  // caption; measure it again so the first layout already has the full height.
+  ::SetWindowPos(
+      GetHandle(), nullptr, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
+
   RECT frame = GetClientArea();
 
   // The size here must match the window dimensions to avoid unnecessary surface
@@ -208,6 +215,26 @@ void FlutterWindow::OnDestroy() {
 
 LRESULT
 FlutterWindow::MessageHandler(HWND hwnd, UINT const message, WPARAM const wparam, LPARAM const lparam) noexcept {
+  // The app draws its own title bar: give the caption's height back to the
+  // client area and keep the system's resize borders and shadow on the other
+  // three sides. Ahead of the plugins, because window_manager would otherwise
+  // apply its own idea of the frame. Fullscreen has no caption to remove.
+  if (message == WM_NCCALCSIZE && wparam == TRUE && !is_fullscreen_ &&
+      (::GetWindowLongPtr(hwnd, GWL_STYLE) & WS_CAPTION) == WS_CAPTION) {
+    auto* params = reinterpret_cast<NCCALCSIZE_PARAMS*>(lparam);
+    const LONG top = params->rgrc[0].top;
+    const LRESULT result = ::DefWindowProc(hwnd, message, wparam, lparam);
+    if (result != 0) return result;
+    params->rgrc[0].top = top;
+    if (::IsZoomed(hwnd)) {
+      // A maximized window hangs over the monitor edge by its border width.
+      const UINT dpi = FlutterDesktopGetDpiForHWND(hwnd);
+      params->rgrc[0].top += ::GetSystemMetricsForDpi(SM_CYSIZEFRAME, dpi) +
+                             ::GetSystemMetricsForDpi(SM_CXPADDEDBORDER, dpi);
+    }
+    return 0;
+  }
+
   // Give Flutter, including plugins, an opportunity to handle window messages.
   if (flutter_controller_) {
     std::optional<LRESULT> result = flutter_controller_->HandleTopLevelWindowProc(hwnd, message, wparam, lparam);

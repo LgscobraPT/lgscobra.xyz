@@ -23,6 +23,7 @@ import '../utils/media_image_helper.dart';
 import '../utils/content_utils.dart';
 import '../widgets/cycling_media_backdrop.dart';
 import '../widgets/hero_carousel_backdrop.dart';
+import '../widgets/home_stage.dart';
 import '../widgets/optimized_media_image.dart' show ClearLogoImage, blurArtwork;
 import '../widgets/rasterized_gradient.dart';
 import '../widgets/toolbar_scrim.dart';
@@ -60,6 +61,7 @@ import '../utils/video_player_navigation.dart';
 import '../utils/layout_constants.dart';
 import '../utils/platform_detector.dart';
 import '../utils/tone_mapped_logo_image.dart';
+import '../theme/aurora.dart';
 import '../theme/mono_tokens.dart';
 import 'libraries/content_state_builder.dart';
 import 'libraries/state_messages.dart';
@@ -178,7 +180,40 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     return keys;
   }
 
-  bool get _isHeroSectionVisible => _onDeck.isNotEmpty && context.settingsRead(SettingsService.showHeroSection);
+  static const int _maxHeroItems = 6;
+  List<MediaItem> _heroItemsMemo = const [];
+  (List<MediaItem>, List<MediaHub>)? _heroItemsKey;
+
+  /// What the stage features: the title to resume first, then a pick from
+  /// each row that has artwork to fill the screen. Rows take turns, so one
+  /// long row cannot claim every place.
+  List<MediaItem> get _heroItems {
+    final key = (_onDeck, _hubs);
+    if (_heroItemsKey == key) return _heroItemsMemo;
+    _heroItemsKey = key;
+    final picked = <String, MediaItem>{};
+    void add(MediaItem item) {
+      if (picked.length < _maxHeroItems) picked.putIfAbsent(item.seriesGlobalKey ?? item.globalKey, () => item);
+    }
+
+    _onDeck.take(1).forEach(add);
+    final rows = [
+      for (final hub in _hubs)
+        [
+          for (final item in hub.items)
+            if ((item.isMovie || item.isShow || item.isEpisode) && item.heroBackdropPaths.isNotEmpty) item,
+        ],
+    ];
+    for (var i = 0; i < 4; i++) {
+      for (final row in rows) {
+        if (i < row.length) add(row[i]);
+      }
+    }
+    _onDeck.forEach(add);
+    return _heroItemsMemo = picked.values.toList();
+  }
+
+  bool get _isHeroSectionVisible => _heroItems.isNotEmpty && context.settingsRead(SettingsService.showHeroSection);
 
   // Memoized on provider list identity (the provider always replaces _onDeck/
   // _hubs with fresh instances on change, never mutates in place) so unrelated
@@ -422,7 +457,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     final generation = _discover.loadGeneration;
     final isNewLoad = generation != _seenLoadGeneration;
     _seenLoadGeneration = generation;
-    final heroOutOfBounds = _heroIndex.value >= _onDeck.length;
+    final heroOutOfBounds = _heroIndex.value >= _heroItems.length;
     final signature = _renderSignature;
     final renderChanged = isNewLoad || heroOutOfBounds || signature != _seenRenderSignature;
     _seenRenderSignature = signature;
@@ -435,11 +470,14 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     }
     _applyPendingTvBrowseRailFocus();
 
-    if ((isNewLoad || heroOutOfBounds) && _heroController.hasClients && _onDeck.isNotEmpty) {
+    if ((isNewLoad || heroOutOfBounds) && _heroController.hasClients && _heroItems.isNotEmpty) {
       _heroController.jumpToPage(0);
     }
     // Focus hero when fresh content lands, but only if no modal route is on top
-    if (isNewLoad && !PlatformDetector.isTV() && _onDeck.isNotEmpty && (ModalRoute.of(context)?.isCurrent ?? false)) {
+    if (isNewLoad &&
+        !PlatformDetector.isTV() &&
+        _heroItems.isNotEmpty &&
+        (ModalRoute.of(context)?.isCurrent ?? false)) {
       _heroFocusNode.requestFocus();
     }
 
@@ -499,14 +537,14 @@ class _DiscoverScreenState extends State<DiscoverScreen>
         }
       },
       onRight: () {
-        if (_heroIndex.value < _onDeck.length - 1) {
+        if (_heroIndex.value < _heroItems.length - 1) {
           _heroController.nextPage(duration: tokens(context).slow, curve: Curves.easeInOut);
         }
       },
       onSelect: () {
         final heroIndex = _heroIndex.value;
-        if (_onDeck.isNotEmpty && heroIndex < _onDeck.length) {
-          navigateToMediaItem(context, _onDeck[heroIndex], playDirectly: true);
+        if (_heroItems.isNotEmpty && heroIndex < _heroItems.length) {
+          navigateToMediaItem(context, _heroItems[heroIndex], playDirectly: true);
         }
       },
     )(node, event);
@@ -556,14 +594,14 @@ class _DiscoverScreenState extends State<DiscoverScreen>
 
     _startIndicatorProgress();
     _autoScrollTimer = Timer.periodic(_heroAutoScrollDuration, (timer) {
-      if (_onDeck.isEmpty || !_heroController.hasClients || _isAutoScrollPaused) {
+      if (_heroItems.isEmpty || !_heroController.hasClients || _isAutoScrollPaused) {
         return;
       }
 
       // Validate current index is within bounds before calculating next page
-      if (_heroIndex.value >= _onDeck.length) _heroIndex.value = 0;
+      if (_heroIndex.value >= _heroItems.length) _heroIndex.value = 0;
 
-      final nextPage = (_heroIndex.value + 1) % _onDeck.length;
+      final nextPage = (_heroIndex.value + 1) % _heroItems.length;
       _heroController.animateToPage(nextPage, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
       // Wait for page transition to complete before resetting progress
       Future.delayed(const Duration(milliseconds: 500), () {
@@ -645,7 +683,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
 
   // Helper method to calculate visible dot range (max 5 dots)
   ({int start, int end}) _getVisibleDotRange() {
-    final totalDots = _onDeck.length;
+    final totalDots = _heroItems.length;
     if (totalDots <= 5) {
       return (start: 0, end: totalDots - 1);
     }
@@ -660,7 +698,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
 
   // Helper method to determine dot size based on position
   double _getDotSize(int dotIndex, int start, int end) {
-    final totalDots = _onDeck.length;
+    final totalDots = _heroItems.length;
 
     // If we have 5 or fewer dots, all are full size (8px)
     if (totalDots <= 5) {
@@ -1007,7 +1045,8 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     final theme = Theme.of(context);
     final continueWatchingHub = _onDeck.isEmpty ? null : _continueWatchingHub;
     return Material(
-      color: theme.scaffoldBackgroundColor,
+      // The desktop shell lights the page from behind.
+      color: PlatformDetector.usesTopNavigation(context) ? Colors.transparent : theme.scaffoldBackgroundColor,
       child: Stack(
         children: [
           CustomScrollView(
@@ -1016,7 +1055,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
               // Hero Section (Continue Watching) - at top of screen
               Builder(
                 builder: (context) {
-                  if (_onDeck.isNotEmpty && showHeroSection) {
+                  if (_heroItems.isNotEmpty && showHeroSection) {
                     return _buildHeroSection();
                   }
                   // Add top padding when hero is not shown
@@ -1116,7 +1155,9 @@ class _DiscoverScreenState extends State<DiscoverScreen>
           // Overlaid app bar — excluded from default focus traversal so that
           // initial/tab-switch focus lands on content (hero/hubs), not the toolbar.
           // Toolbar buttons are still reachable via explicit UP from hero section.
-          Positioned(top: 0, left: 0, right: 0, child: ExcludeFocusTraversal(child: _buildOverlaidAppBar())),
+          // Desktop keeps these actions in the navigation bar.
+          if (!PlatformDetector.usesTopNavigation(context))
+            Positioned(top: 0, left: 0, right: 0, child: ExcludeFocusTraversal(child: _buildOverlaidAppBar())),
           if (_switchingProfile) const ProfileSwitchingOverlay(),
         ],
       ),
@@ -1218,7 +1259,114 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     );
   }
 
+  /// Desktop hero: the artwork fills the window behind the navigation bar,
+  /// with the title at the lower left and the other picks at the lower right.
+  Widget _buildStage() {
+    final size = MediaQuery.sizeOf(context);
+    final height = (size.height * 0.80).clamp(520.0, 980.0);
+    final tk = tokens(context);
+    final hideSpoilers = SettingsService.instance.read(SettingsService.hideSpoilers);
+    return SliverToBoxAdapter(
+      child: Focus(
+        focusNode: _heroFocusNode,
+        onKeyEvent: _handleHeroKeyEvent,
+        child: SizedBox(
+          height: height,
+          child: Stack(
+            clipBehavior: Clip.none,
+            fit: StackFit.expand,
+            children: [
+              // Fades out at the bottom rather than into a flat colour, so the
+              // page's own light carries on behind the rows.
+              ShaderMask(
+                blendMode: BlendMode.dstIn,
+                shaderCallback: (bounds) => const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.black, Colors.black, Colors.transparent],
+                  stops: [0, 0.55, 1],
+                ).createShader(bounds),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    _buildHeroBackdrop(height, scrim: false),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            tk.bg.withValues(alpha: 0.92),
+                            tk.bg.withValues(alpha: 0.55),
+                            tk.bg.withValues(alpha: 0),
+                          ],
+                          stops: const [0, 0.32, 0.68],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              // Drives the backdrop crossfade; the text swaps on its own.
+              IgnorePointer(
+                child: PageView.builder(
+                  controller: _heroController,
+                  itemCount: _heroItems.length,
+                  onPageChanged: (index) {
+                    if (index < 0 || index >= _heroItems.length) return;
+                    _heroIndex.value = index;
+                    _resetAutoScrollTimer();
+                  },
+                  itemBuilder: (_, _) => const SizedBox.expand(),
+                ),
+              ),
+              Positioned(
+                left: kHomeGutter,
+                right: kHomeGutter,
+                bottom: 56,
+                child: ValueListenableBuilder<int>(
+                  valueListenable: _heroIndex,
+                  builder: (context, index, _) {
+                    final item = _heroItems[index.clamp(0, _heroItems.length - 1)];
+                    return Row(
+                      crossAxisAlignment: .end,
+                      children: [
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.bottomLeft,
+                            child: StageDetails(
+                              item: item,
+                              client: _getMediaClientForItem(item),
+                              hideSummary: hideSpoilers && item.shouldHideSpoiler,
+                            ),
+                          ),
+                        ),
+                        if (_heroItems.length > 1 && size.width > 1080)
+                          StageDeck(
+                            items: _heroItems,
+                            index: index,
+                            progress: _indicatorProgress,
+                            clientFor: _getMediaClientForItem,
+                            onSelected: (i) => unawaited(
+                              _heroController.animateToPage(
+                                i,
+                                duration: const Duration(milliseconds: 600),
+                                curve: Easing.emphasizedDecelerate,
+                              ),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildHeroSection() {
+    if (PlatformDetector.usesTopNavigation(context)) return _buildStage();
     final statusBarHeight = MediaQuery.paddingOf(context).top;
     final useSideNav = PlatformDetector.shouldUseSideNavigation(context);
     final isTv = PlatformDetector.isTV();
@@ -1247,15 +1395,15 @@ class _DiscoverScreenState extends State<DiscoverScreen>
               Positioned.fill(child: _buildHeroBackdrop(heroHeight)),
               PageView.builder(
                 controller: _heroController,
-                itemCount: _onDeck.length,
+                itemCount: _heroItems.length,
                 onPageChanged: (index) {
-                  if (index >= 0 && index < _onDeck.length) {
+                  if (index >= 0 && index < _heroItems.length) {
                     _heroIndex.value = index;
                     _resetAutoScrollTimer();
                   }
                 },
                 itemBuilder: (context, index) {
-                  return _buildHeroItem(_onDeck[index], heroHeight);
+                  return _buildHeroItem(_heroItems[index], heroHeight);
                 },
               ),
               // Page indicators with animated progress and pause/play button.
@@ -1328,7 +1476,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                                                 width: fillWidth,
                                                 height: dotSize,
                                                 decoration: BoxDecoration(
-                                                  color: onSurface,
+                                                  gradient: tokens(context).aurora,
                                                   borderRadius: BorderRadius.circular(dotSize / 2),
                                                 ),
                                               ),
@@ -1365,7 +1513,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   /// Artwork and scrim behind the hero pages. One shared layer instead of
   /// per-page artwork, so a swipe crossfades between backdrops rather than
   /// sliding two images past each other with a hard seam (#2660).
-  Widget _buildHeroBackdrop(double heroHeight) {
+  Widget _buildHeroBackdrop(double heroHeight, {bool scrim = true}) {
     final isTv = PlatformDetector.isTV();
     return IgnorePointer(
       child: Stack(
@@ -1395,9 +1543,9 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                   builder: (context, heroIndex, _) => HeroCarouselBackdrop(
                     controller: _heroController,
                     currentIndex: heroIndex,
-                    itemCount: _onDeck.length,
+                    itemCount: _heroItems.length,
                     backdropBuilder: (context, index, active, artSize) =>
-                        _buildHeroArtwork(_onDeck[index], heroHeight, artSize: artSize, active: active),
+                        _buildHeroArtwork(_heroItems[index], heroHeight, artSize: artSize, active: active),
                   ),
                 ),
               ),
@@ -1407,28 +1555,29 @@ class _DiscoverScreenState extends State<DiscoverScreen>
           // Impeller's GLES gradient shader over the artwork pushed raster
           // frames past 30ms while scrolling a full-size Linux window; the
           // strip texture keeps the hero at flat-quad cost (~2ms).
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: -4, // Extend past stack bounds to ensure coverage
-            child: Builder(
-              builder: (context) {
-                final bgColor = Theme.of(context).scaffoldBackgroundColor;
-                return RasterizedGradient(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    // Reach full bg before the bottom edge so the hero
-                    // blends seamlessly into the content below and the
-                    // page dots sit on a solid band.
-                    colors: [bgColor.withValues(alpha: 0), bgColor.withValues(alpha: 0.9), bgColor, bgColor],
-                    stops: isTv ? const [0.25, 0.78, 0.94, 1.0] : const [0.5, 0.85, 0.94, 1.0],
-                  ),
-                );
-              },
+          if (scrim)
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: -4, // Extend past stack bounds to ensure coverage
+              child: Builder(
+                builder: (context) {
+                  final bgColor = Theme.of(context).scaffoldBackgroundColor;
+                  return RasterizedGradient(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      // Reach full bg before the bottom edge so the hero
+                      // blends seamlessly into the content below and the
+                      // page dots sit on a solid band.
+                      colors: [bgColor.withValues(alpha: 0), bgColor.withValues(alpha: 0.9), bgColor, bgColor],
+                      stops: isTv ? const [0.25, 0.78, 0.94, 1.0] : const [0.5, 0.85, 0.94, 1.0],
+                    ),
+                  );
+                },
+              ),
             ),
-          ),
         ],
       ),
     );
@@ -1479,8 +1628,9 @@ class _DiscoverScreenState extends State<DiscoverScreen>
         : 120.0;
     final heroTitleStyle = theme.textTheme.displaySmall?.copyWith(
       color: colorScheme.onSurface,
-      fontWeight: .bold,
-      fontSize: isTv ? 52 : null,
+      fontWeight: isTv ? .bold : .w800,
+      fontSize: isTv ? 52 : 40,
+      letterSpacing: isTv ? null : -1,
       shadows: [Shadow(color: colorScheme.surface.withValues(alpha: 0.8), blurRadius: 8)],
     );
 
@@ -1580,20 +1730,23 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                             // Metadata as dot-separated text with content type
                             if (heroItem.year != null || heroItem.contentRating != null || heroItem.rating != null) ...[
                               const SizedBox(height: 16),
-                              Text(
-                                [
-                                  contentTypeLabel,
-                                  if (heroItem.rating != null) '★ ${formatRating(heroItem.rating!)}',
-                                  if (heroItem.contentRating != null) formatContentRating(heroItem.contentRating!),
-                                  if (heroItem.year != null) heroItem.year.toString(),
-                                ].join(' • '),
-                                style: TextStyle(
-                                  color: colorScheme.onSurface,
-                                  fontSize: isTv ? 18 : 14,
-                                  fontWeight: .w600,
+                              if (!isTv)
+                                MediaFacts(item: heroItem)
+                              else
+                                Text(
+                                  [
+                                    contentTypeLabel,
+                                    if (heroItem.rating != null) '★ ${formatRating(heroItem.rating!)}',
+                                    if (heroItem.contentRating != null) formatContentRating(heroItem.contentRating!),
+                                    if (heroItem.year != null) heroItem.year.toString(),
+                                  ].join(' • '),
+                                  style: TextStyle(
+                                    color: colorScheme.onSurface,
+                                    fontSize: isTv ? 18 : 14,
+                                    fontWeight: .w600,
+                                  ),
+                                  textAlign: alignLeft ? TextAlign.left : TextAlign.center,
                                 ),
-                                textAlign: alignLeft ? TextAlign.left : TextAlign.center,
-                              ),
                             ],
 
                             if (!alignLeft) ...[const SizedBox(height: 20), _buildSmartPlayButton(heroItem)],
@@ -1676,7 +1829,11 @@ class _DiscoverScreenState extends State<DiscoverScreen>
             final showFocus = isTv && _heroFocusNode.hasFocus && InputModeTracker.isKeyboardMode(context);
             final colorScheme = Theme.of(context).colorScheme;
             final backgroundColor = showFocus ? colorScheme.primary : Colors.white;
-            final foregroundColor = showFocus ? colorScheme.onPrimary : Colors.black;
+            final foregroundColor = !isTv
+                ? tokens(context).onAurora
+                : showFocus
+                ? colorScheme.onPrimary
+                : Colors.black;
             return InkWell(
               onTap: () {
                 appLogger.d('Playing: ${heroItem.title}');
@@ -1686,11 +1843,20 @@ class _DiscoverScreenState extends State<DiscoverScreen>
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 150),
                 curve: Curves.easeOutCubic,
-                padding: .symmetric(horizontal: isTv ? 34 : 24, vertical: isTv ? 16 : 12),
+                padding: .symmetric(horizontal: isTv ? 34 : 28, vertical: isTv ? 16 : 14),
                 decoration: BoxDecoration(
-                  color: backgroundColor,
-                  borderRadius: BorderRadius.all(Radius.circular(isTv ? 32 : 24)),
-                  boxShadow: showFocus
+                  color: isTv ? backgroundColor : null,
+                  gradient: isTv ? null : tokens(context).aurora,
+                  borderRadius: BorderRadius.all(Radius.circular(isTv ? 32 : 26)),
+                  boxShadow: !isTv
+                      ? [
+                          BoxShadow(
+                            color: tokens(context).auroraColors[1].withValues(alpha: 0.35),
+                            blurRadius: 22,
+                            offset: const Offset(0, 6),
+                          ),
+                        ]
+                      : showFocus
                       ? [BoxShadow(color: colorScheme.primary.withValues(alpha: 0.35), blurRadius: 28, spreadRadius: 4)]
                       : null,
                 ),

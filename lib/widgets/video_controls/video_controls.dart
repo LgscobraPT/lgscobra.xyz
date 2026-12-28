@@ -1,6 +1,7 @@
 import 'dart:async' show StreamSubscription, Timer, unawaited;
 import 'dart:io' show Platform;
 
+import '../window_frame.dart';
 import '../../media/ids.dart';
 
 import 'package:flutter/gestures.dart'
@@ -1154,6 +1155,8 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
         windowManager.setAlwaysOnTop(false);
       }
     }
+    // After the frame: the bar must not rebuild while this tree is torn down.
+    WidgetsBinding.instance.addPostFrameCallback((_) => WindowFrame.controlsVisible.value = true);
     if (Platform.isMacOS) {
       _trafficLightVisibilityGeneration++;
       unawaited(MacOSWindowService.setTrafficLightsVisible(true));

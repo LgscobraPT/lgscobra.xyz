@@ -127,7 +127,8 @@ abstract class PaginatedCardGridTabState<T extends Object, W extends BaseLibrary
 
   EdgeInsets get _effectivePadding {
     final base = GridLayoutConstants.gridPadding;
-    return base.copyWith(top: base.top + _focusDecorationPadding);
+    final inset = PlatformDetector.usesTopNavigation(context) ? PlatformDetector.desktopPageGutter - 3 : null;
+    return base.copyWith(top: base.top + _focusDecorationPadding, left: inset, right: inset);
   }
 
   Widget _buildItemsSliver(ViewMode viewMode, int density, {required bool fullCardLayout}) {

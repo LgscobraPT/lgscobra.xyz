@@ -800,6 +800,49 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
     );
   }
 
+  /// What a hover preview of [item] should play: its trailer when the server
+  /// has one, otherwise the title itself — from the resume point, or a tenth
+  /// of the way in, past the opening titles. A series previews its first
+  /// episode, which gives nothing away. Null when there is nothing to play.
+  ///
+  /// Always the original file, never a transcode: moving the mouse over a row
+  /// must not start encoding jobs on the server.
+  Future<({String url, Duration start})?> resolvePreviewStream(MediaItem item) async {
+    final trailers = await _http.get(
+      '/Items/${_segment(item.id)}/LocalTrailers',
+      queryParameters: {'userId': connection.userId},
+    );
+    if (trailers.data case [final Map<String, dynamic> trailer, ...]) {
+      if (trailer['Id'] case final String id) return (url: buildDirectStreamUrl(id), start: Duration.zero);
+    }
+
+    var id = item.id;
+    var durationMs = item.durationMs;
+    var resumeMs = item.viewOffsetMs;
+    if (item.kind == MediaKind.show || item.kind == MediaKind.season) {
+      final episodes = await _safeFetchItemsArray('/Items', {
+        'userId': connection.userId,
+        'ParentId': item.id,
+        'IncludeItemTypes': 'Episode',
+        'Recursive': 'true',
+        'SortBy': 'ParentIndexNumber,IndexNumber',
+        'IsMissing': 'false',
+        'MinIndexNumber': '1',
+        'Limit': '1',
+      });
+      final episode = episodes.where((row) => row['ParentIndexNumber'] != 0).firstOrNull ?? episodes.firstOrNull;
+      if (episode == null || episode['Id'] is! String) return null;
+      id = episode['Id'] as String;
+      durationMs = switch (episode['RunTimeTicks']) {
+        final num ticks => ticks ~/ 10000,
+        _ => null,
+      };
+      resumeMs = null;
+    }
+    final startMs = resumeMs != null && resumeMs > 0 ? resumeMs : (durationMs ?? 0) ~/ 10;
+    return (url: buildDirectStreamUrl(id), start: Duration(milliseconds: startMs));
+  }
+
   /// Audio sibling of [buildDirectStreamUrl]: `/Audio/{id}/stream` with the
   /// same `Static=true` + token query + `DeviceId` self-authentication. Used
   /// for track direct-play fallback, downloads, and external players.

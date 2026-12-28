@@ -955,15 +955,30 @@ class _LibrariesScreenState extends State<LibrariesScreen>
         ),
     ];
 
+    final topNavigation = PlatformDetector.usesTopNavigation(context);
+    final pageColor = Theme.of(context).scaffoldBackgroundColor;
+
     Widget appBar({required bool floating}) => DesktopSliverAppBar(
-      title: _buildAppBarTitle(visibleLibraries, selectedLibrary, groupByServer: groupByServerSetting),
+      title: Padding(
+        padding: EdgeInsets.only(left: topNavigation ? PlatformDetector.desktopPageGutter - 16 : 0),
+        child: _buildAppBarTitle(visibleLibraries, selectedLibrary, groupByServer: groupByServerSetting),
+      ),
       // When showing the tab content, let the app bar float away with the
       // content. Otherwise (loading / empty / error states) keep it pinned so
       // it stays visible over the centered state widget.
       pinned: !floating,
       floating: floating,
       snap: floating,
-      backgroundColor: useTvRecommendedBackdrop ? Colors.transparent : Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: useTvRecommendedBackdrop
+          ? Colors.transparent
+          : topNavigation
+          // Clear over the page glow, solid once content passes beneath.
+          ? WidgetStateColor.resolveWith(
+              (states) => states.contains(WidgetState.scrolledUnder)
+                  ? pageColor.withValues(alpha: 0.94)
+                  : pageColor.withValues(alpha: 0),
+            )
+          : pageColor,
       surfaceTintColor: Colors.transparent,
       shadowColor: Colors.transparent,
       scrolledUnderElevation: 0,
@@ -974,6 +989,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
           onNavigateDown: _focusCurrentTab,
           actions: appBarActions(),
         ),
+        if (topNavigation) const SizedBox(width: PlatformDetector.desktopPageGutter - 16),
       ],
     );
 
@@ -1134,6 +1150,6 @@ class _LibrariesScreenState extends State<LibrariesScreen>
       child: body,
     );
 
-    return Scaffold(body: scrollBody);
+    return Scaffold(backgroundColor: topNavigation ? Colors.transparent : null, body: scrollBody);
   }
 }

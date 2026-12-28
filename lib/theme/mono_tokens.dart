@@ -1,7 +1,10 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 
-MonoTokens tokens(BuildContext context) => Theme.of(context).extension<MonoTokens>()!;
+MonoTokens tokens(BuildContext context) {
+  final theme = Theme.of(context);
+  return theme.extension<MonoTokens>() ?? MonoTokens.fromColorScheme(theme.colorScheme);
+}
 
 /// M3E connected-group geometry for item [index] of a [count]-item group:
 /// large radii on the group's outer corners, small radii between adjacent
@@ -67,6 +70,27 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
     required this.textMuted,
     required this.accent,
   });
+
+  /// For screens shown under a plain Material theme, such as the start-up
+  /// failure screen when the saved theme cannot be read.
+  factory MonoTokens.fromColorScheme(ColorScheme scheme) => MonoTokens(
+    radiusSm: 8,
+    radiusMd: 12,
+    radiusLg: 20,
+    radiusXs: 5,
+    groupGap: 2,
+    space: 12,
+    fast: const Duration(milliseconds: 120),
+    normal: const Duration(milliseconds: 200),
+    slow: const Duration(milliseconds: 300),
+    expressive: const Duration(milliseconds: 350),
+    bg: scheme.surface,
+    surface: scheme.surfaceContainer,
+    outline: scheme.outlineVariant,
+    text: scheme.onSurface,
+    textMuted: scheme.onSurfaceVariant,
+    accent: scheme.primary,
+  );
 
   @override
   MonoTokens copyWith({

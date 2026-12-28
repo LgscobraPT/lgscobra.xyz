@@ -31,7 +31,11 @@ import '../mixins/mounted_set_state_mixin.dart';
 import '../mixins/refreshable.dart';
 import '../widgets/overlay_sheet.dart';
 import '../mixins/tab_visibility_aware.dart';
+import '../navigation/main_navigation_focus.dart';
 import '../navigation/navigation_tabs.dart';
+import '../theme/aurora.dart';
+import '../theme/page_transitions.dart';
+import '../widgets/top_navigation_bar.dart';
 import '../navigation/profile_navigation_scope.dart';
 import '../navigation/settings_shortcut.dart';
 import '../profiles/active_profile_binder.dart';
@@ -473,7 +477,13 @@ class _MainScreenState extends State<MainScreen>
   /// consumer discards the concrete `State<X>` type and pattern-matches on a
   /// capability mixin (Refreshable, FocusableTab, …) instead.
   final Map<NavigationTabId, GlobalKey> _screenKeys = {for (final id in NavigationTabId.values) id: GlobalKey()};
-  final GlobalKey<SideNavigationRailState> _sideNavKey = GlobalKey();
+
+  /// Holds whichever navigation the shell shows: the side rail or the top bar.
+  final GlobalKey _sideNavKey = GlobalKey();
+  MainNavigationFocus? get _navigation => _sideNavKey.currentState as MainNavigationFocus?;
+
+  /// Whether the current section has scrolled away from its top.
+  final ValueNotifier<bool> _contentScrolled = ValueNotifier(false);
 
   /// Measures the mobile navigation area (bottom bar or landscape rail) for
   /// the music mini-player.
@@ -1029,7 +1039,7 @@ class _MainScreenState extends State<MainScreen>
       if (tabs.isEmpty) return;
       _selectTab(tabs.first.id);
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _sideNavKey.currentState?.focusHomeItem();
+        if (mounted) _navigation?.focusHomeItem();
       });
     };
     receiver.onSearchAction = (query) {
@@ -1102,6 +1112,7 @@ class _MainScreenState extends State<MainScreen>
     // A replacement MainScreen may already have attached its session.
     _detachDeepLinks();
 
+    _contentScrolled.dispose();
     super.dispose();
   }
 
@@ -1229,12 +1240,15 @@ class _MainScreenState extends State<MainScreen>
       children: [
         const AuthErrorBanner(),
         Expanded(
-          child: IndexedStack(
+          child: SectionSwitchTransition(
             index: _currentIndex,
-            clipBehavior: Clip.none,
-            children: [
-              for (var i = 0; i < _screens.length; i++) TickerMode(enabled: i == _currentIndex, child: _screens[i]),
-            ],
+            child: IndexedStack(
+              index: _currentIndex,
+              clipBehavior: Clip.none,
+              children: [
+                for (var i = 0; i < _screens.length; i++) TickerMode(enabled: i == _currentIndex, child: _screens[i]),
+              ],
+            ),
           ),
         ),
       ],
@@ -1248,7 +1262,7 @@ class _MainScreenState extends State<MainScreen>
   Widget _buildScreenSlot(NavigationTabId tab) {
     if (!_mountedTabs.contains(tab)) return const SizedBox.shrink();
 
-    return switch (tab) {
+    final screen = switch (tab) {
       NavigationTabId.discover => DiscoverScreen(key: _screenKeys[tab]),
       NavigationTabId.explore => ExploreScreen(key: _screenKeys[tab]),
       NavigationTabId.libraries => LibrariesScreen(
@@ -1261,6 +1275,26 @@ class _MainScreenState extends State<MainScreen>
       NavigationTabId.downloads => DownloadsScreen(key: _screenKeys[tab]),
       NavigationTabId.settings => SettingsScreen(key: _screenKeys[tab]),
     };
+    if (tab != NavigationTabId.settings && tab != NavigationTabId.downloads) return screen;
+    // Pages of plain lists take the shared margin and glow from here.
+    return Builder(
+      key: ValueKey(tab),
+      builder: (context) => PlatformDetector.usesTopNavigation(context)
+          ? ColoredBox(
+              color: Theme.of(context).scaffoldBackgroundColor,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: PlatformDetector.desktopPageGutter - 16),
+                    child: screen,
+                  ),
+                  const AuroraGlow(),
+                ],
+              ),
+            )
+          : screen,
+    );
   }
 
   /// Normalize tab ID when switching between offline/online modes.
@@ -1427,7 +1461,7 @@ class _MainScreenState extends State<MainScreen>
     if (!restoreContentFocus) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        _sideNavKey.currentState?.focusActiveItem();
+        _navigation?.focusActiveItem();
       });
     }
 
@@ -1456,13 +1490,13 @@ class _MainScreenState extends State<MainScreen>
   void _focusSidebar() {
     // Capture target before requestFocus() auto-focuses a sidebar descendant
     // and overwrites lastFocusedKey (e.g. to the Libraries toggle button).
-    final targetKey = _sideNavKey.currentState?.lastFocusedKey;
+    final targetKey = _navigation?.lastFocusedKey;
     setState(() => _isSidebarFocused = true);
     _updateTvosMenuPassthrough();
     _sidebarFocusScope.requestFocus();
     // Focus the active item after the focus scope has focus
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _sideNavKey.currentState?.focusActiveItem(targetKey: targetKey);
+      _navigation?.focusActiveItem(targetKey: targetKey);
     });
   }
 
@@ -1540,7 +1574,7 @@ class _MainScreenState extends State<MainScreen>
       _selectTab(homeTab);
       // Keep the focus ring in step with the new selection; the sidebar scope
       // already has focus, so no post-frame deferral is needed.
-      _sideNavKey.currentState?.focusHomeItem();
+      _navigation?.focusHomeItem();
       _lastBackPressAt = null;
       return KeyEventResult.handled;
     }
@@ -1754,7 +1788,7 @@ class _MainScreenState extends State<MainScreen>
 
   void _onLibraryOrderChanged() {
     // Refresh side navigation when library order changes
-    _sideNavKey.currentState?.reloadLibraries();
+    _navigation?.reloadLibraries();
   }
 
   /// Invalidate cached data across screens after a profile switch.
@@ -2082,7 +2116,104 @@ class _MainScreenState extends State<MainScreen>
     return CoveredRouteFocusBoundary(child: _buildContent(context, useSideNav));
   }
 
+  KeyEventResult _handleShellKey(FocusNode node, KeyEvent event) {
+    final rootEscapeResult = _handleDesktopRootEscape(event);
+    if (rootEscapeResult == KeyEventResult.handled) return rootEscapeResult;
+    final fullscreenResult = _handleFullscreenShortcut(event);
+    if (fullscreenResult == KeyEventResult.handled) return fullscreenResult;
+    final refreshResult = _handlePageRefreshShortcut(event);
+    if (refreshResult == KeyEventResult.handled) return refreshResult;
+    final searchResult = _handleSearchShortcut(event);
+    if (searchResult == KeyEventResult.handled) return searchResult;
+    final settingsResult = _handleSettingsShortcut(event);
+    if (settingsResult == KeyEventResult.handled) return settingsResult;
+    return _handleBackKey(event);
+  }
+
+  bool _trackContentScroll(ScrollNotification notification) {
+    if (notification.metrics.axis != Axis.vertical) return false;
+    _contentScrolled.value = notification.metrics.extentBefore > 24;
+    return false;
+  }
+
+  /// Desktop: the section fills the window under a floating bar, which it
+  /// clears through its top padding as it would a phone's status bar.
+  Widget _buildTopNavigationShell(BuildContext context) {
+    final media = MediaQuery.of(context);
+    const inset = EdgeInsets.only(top: TopNavigationBar.height);
+    final viewportWidth = media.size.width;
+    return OverlaySheetHost(
+      onOpenChanged: _handleOverlaySheetOpenChanged,
+      canPop: false,
+      child: Focus(
+        onKeyEvent: _handleShellKey,
+        child: MainScreenFocusScope(
+          focusSidebar: _focusSidebar,
+          sideNavigationWidth: 0,
+          reservedSideNavigationWidth: 0,
+          foregroundLeft: 0,
+          foregroundWidth: viewportWidth,
+          viewportWidth: viewportWidth,
+          selectLibrary: _selectLibrary,
+          openSettings: _openSettings,
+          child: SideNavigationScope(
+            child: AuroraBackground(
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  MediaQuery(
+                    data: media.copyWith(padding: media.padding.copyWith(top: 0) + inset),
+                    child: NotificationListener<ScrollNotification>(
+                      onNotification: _trackContentScroll,
+                      child: FocusScope(node: _contentFocusScope, child: _buildTickerAwareStack()),
+                    ),
+                  ),
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    child: FocusScope(
+                      node: _sidebarFocusScope,
+                      child: ListenableBuilder(
+                        listenable: FullscreenStateManager(),
+                        builder: (context, _) => TopNavigationBar(
+                          key: _sideNavKey,
+                          tabs: _getVisibleTabs(_isOffline),
+                          selectedTab: _currentTab,
+                          selectedLibraryKey: _selectedLibraryGlobalKey,
+                          scrolled: _contentScrolled,
+                          isOffline: _isOffline,
+                          isReconnecting: _isReconnecting,
+                          onReconnect: _triggerReconnect,
+                          onRefresh: () =>
+                              _onScreen<ManualRefreshable>(_currentTab, (screen) => screen.manualRefresh()),
+                          onDestinationSelected: (tab) {
+                            _contentScrolled.value = false;
+                            final restorePreviousFocus = tab == _currentTab;
+                            _selectTab(tab);
+                            _focusContent(restorePreviousFocus: restorePreviousFocus);
+                          },
+                          onLibrarySelected: (key) {
+                            _contentScrolled.value = false;
+                            _selectLibrary(key);
+                            _focusContent(restorePreviousFocus: false);
+                          },
+                          onNavigateToContent: _focusContent,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildContent(BuildContext context, bool useSideNav) {
+    if (PlatformDetector.usesTopNavigation(context)) return _buildTopNavigationShell(context);
     if (useSideNav) {
       return SettingValueBuilder<bool>(
         pref: SettingsService.alwaysKeepSidebarOpen,
@@ -2101,19 +2232,7 @@ class _MainScreenState extends State<MainScreen>
             // chain to home. The host still closes an open sheet on system back.
             canPop: false,
             child: Focus(
-              onKeyEvent: (node, event) {
-                final rootEscapeResult = _handleDesktopRootEscape(event);
-                if (rootEscapeResult == KeyEventResult.handled) return rootEscapeResult;
-                final fullscreenResult = _handleFullscreenShortcut(event);
-                if (fullscreenResult == KeyEventResult.handled) return fullscreenResult;
-                final refreshResult = _handlePageRefreshShortcut(event);
-                if (refreshResult == KeyEventResult.handled) return refreshResult;
-                final searchResult = _handleSearchShortcut(event);
-                if (searchResult == KeyEventResult.handled) return searchResult;
-                final settingsResult = _handleSettingsShortcut(event);
-                if (settingsResult == KeyEventResult.handled) return settingsResult;
-                return _handleBackKey(event);
-              },
+              onKeyEvent: _handleShellKey,
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   final viewportWidth = constraints.maxWidth;
@@ -2321,7 +2440,13 @@ class _MainScreenState extends State<MainScreen>
 
   Widget _buildPortraitShell(BuildContext context) {
     return Scaffold(
-      body: _buildTickerAwareStack(),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          _buildTickerAwareStack(),
+          const AuroraGlow(strength: 0.8),
+        ],
+      ),
       bottomNavigationBar: Column(
         key: _navBarKey,
         mainAxisSize: .min,

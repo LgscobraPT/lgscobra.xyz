@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../theme/aurora.dart';
+import '../theme/mono_tokens.dart';
+
 /// Reusable media progress bar widget for displaying watch progress
 ///
 /// Shows a linear progress indicator based on viewOffset and duration.
@@ -24,11 +27,24 @@ class MediaProgressBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final progress = duration > 0 ? viewOffset / duration : 0.0;
 
-    return LinearProgressIndicator(
+    final bar = LinearProgressIndicator(
       value: progress.clamp(0.0, 1.0),
       backgroundColor: backgroundColor ?? Theme.of(context).colorScheme.surfaceContainerHighest,
-      valueColor: AlwaysStoppedAnimation<Color>(valueColor ?? Theme.of(context).colorScheme.primary),
+      valueColor: AlwaysStoppedAnimation<Color>(valueColor ?? Colors.transparent),
       minHeight: minHeight ?? 4,
+    );
+    if (valueColor != null) return bar;
+    return Stack(
+      children: [
+        bar,
+        Positioned.fill(
+          child: FractionallySizedBox(
+            alignment: AlignmentDirectional.centerStart,
+            widthFactor: progress.clamp(0.0, 1.0),
+            child: DecoratedBox(decoration: BoxDecoration(gradient: tokens(context).aurora)),
+          ),
+        ),
+      ],
     );
   }
 }

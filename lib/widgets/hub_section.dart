@@ -15,6 +15,7 @@ import 'settings_builder.dart';
 import '../utils/layout_constants.dart';
 import '../utils/platform_detector.dart';
 import '../theme/mono_tokens.dart';
+import 'home_stage.dart' show kHomeGutter;
 import '../focus/locked_hub_controller.dart';
 import '../media/media_hub.dart';
 import '../media/media_item.dart';
@@ -129,6 +130,9 @@ class HubSection extends StatefulWidget {
 }
 
 class HubSectionState extends State<HubSection> with MountedSetStateMixin, SkeletonUpgradeScheduler {
+  /// Desktop shelves: wider margins, room between rows, no icon by the title.
+  bool _isCinematic(BuildContext context) => !widget.inset && PlatformDetector.usesTopNavigation(context);
+
   late FocusNode _hubFocusNode;
   final ScrollController _scrollController = ScrollController();
 
@@ -495,14 +499,19 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
     final isKeyboardMode = InputModeTracker.isKeyboardMode(context);
     final isTv = PlatformDetector.isTV();
     final leadingPadding = _leadingPaddingFor(isTv);
-    final titleStyle = Theme.of(
-      context,
-    ).textTheme.titleLarge?.copyWith(fontSize: isTv ? 26 : null, fontWeight: isTv ? FontWeight.w700 : null);
+    final cinematic = _isCinematic(context);
+    final titleStyle = Theme.of(context).textTheme.titleLarge?.copyWith(
+      fontSize: isTv ? 26 : 21,
+      fontWeight: FontWeight.w700,
+      letterSpacing: isTv ? null : -0.4,
+    );
 
     return Padding(
       padding: .only(
         bottom: isTv && !widget.inset && widget.cardSizing == HubCardSizing.shelf
             ? TvLayoutConstants.shelfVerticalGap
+            : cinematic
+            ? 26
             : 0,
       ),
       child: Column(
@@ -513,7 +522,9 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
           Padding(
             padding: widget.inset
                 ? EdgeInsets.symmetric(vertical: isTv ? 6 : 2)
-                : EdgeInsets.fromLTRB(leadingPadding - 4, isTv ? 6 : 2, 8, isTv ? 8 : 2),
+                : cinematic
+                ? const EdgeInsets.fromLTRB(kHomeGutter - 4, 2, 8, 8)
+                : EdgeInsets.fromLTRB(leadingPadding - 4, isTv ? 6 : 10, 8, isTv ? 8 : 6),
             child: ExcludeFocus(
               child: InkWell(
                 mouseCursor: widget.hub.more ? SystemMouseCursors.click : MouseCursor.defer,
@@ -526,8 +537,7 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                   child: Row(
                     mainAxisSize: .min,
                     children: [
-                      AppIcon(widget.icon, fill: 1, size: isTv ? 28 : null),
-                      SizedBox(width: isTv ? 12 : 8),
+                      if (isTv) ...[AppIcon(widget.icon, fill: 1, size: 28), const SizedBox(width: 12)],
                       Flexible(
                         child: Text(widget.hub.title, style: titleStyle, overflow: .ellipsis, maxLines: 1),
                       ),
@@ -683,7 +693,14 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                           scrollCacheExtent: isTv ? null : const ScrollCacheExtent.pixels(0),
                           padding: widget.inset
                               ? EdgeInsets.symmetric(vertical: isTv ? 6 : 2)
-                              : EdgeInsets.symmetric(horizontal: isTv ? leadingPadding : 8, vertical: isTv ? 6 : 2),
+                              : EdgeInsets.symmetric(
+                                  horizontal: isTv
+                                      ? leadingPadding
+                                      : cinematic
+                                      ? kHomeGutter - 3 - cardGap / 2
+                                      : 8,
+                                  vertical: isTv ? 6 : 2,
+                                ),
                           itemCount: isKeyboardMode ? _totalItemCount : widget.hub.items.length,
                           itemBuilder: (context, index) {
                             final isItemFocused = hasFocus && index == _focusedIndex;

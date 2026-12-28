@@ -251,8 +251,14 @@ class PlayerNative extends PlayerBase {
     return _initFuture ??= _doInitialize();
   }
 
+  /// Awaited before a video core starts. The native side hosts one video
+  /// player at a time, so whoever runs a disposable one (the hover preview)
+  /// hands the slot over here.
+  static Future<void> Function(PlayerNative player)? beforeVideoCore;
+
   Future<void> _doInitialize() async {
     try {
+      if (!audioOnly) await beforeVideoCore?.call(this);
       // The video core carries the session's decode intent so Android can
       // choose its vo before mpv_initialize, and the subtitle "Render
       // Resolution" fraction for its vo=mediacodec OSD plane (the same knob the

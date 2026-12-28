@@ -15,6 +15,7 @@ import '../focus/input_mode_tracker.dart';
 import '../media/media_item.dart';
 import '../media/media_library.dart';
 import '../mixins/mounted_set_state_mixin.dart';
+import '../navigation/main_navigation_focus.dart';
 import '../navigation/navigation_tabs.dart';
 import '../providers/catalog_sources_provider.dart';
 import '../providers/hidden_libraries_provider.dart';
@@ -427,7 +428,9 @@ class SideNavigationRail extends StatefulWidget {
   State<SideNavigationRail> createState() => SideNavigationRailState();
 }
 
-class SideNavigationRailState extends State<SideNavigationRail> with MountedSetStateMixin {
+class SideNavigationRailState extends State<SideNavigationRail>
+    with MountedSetStateMixin
+    implements MainNavigationFocus {
   /// Libraries section expansion, held in settings rather than widget state so
   /// it survives relaunch, remount and layout switches (#1896). The rail's
   /// [ListenableBuilder] below listens to the pref, so the toggle just writes.
@@ -577,11 +580,13 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
   }
 
   /// The key of the last focused sidebar item (for pre-capture before focus shifts).
+  @override
   String? get lastFocusedKey => _focusTracker.lastFocusedKey;
 
   /// Focus the last focused nav item, or Home as fallback.
   /// If [targetKey] is provided, try it first (used when the caller captured
   /// the intended target before a focus-scope switch overwrote it).
+  @override
   void focusActiveItem({String? targetKey}) {
     final node = _resolveFocusNode(targetKey) ?? _mountedFocusNodeFor(_kHome);
     if (node == null) return;
@@ -589,6 +594,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
   }
 
   /// Focus the Home nav item (Back returning to the home tab).
+  @override
   void focusHomeItem() {
     final node = _mountedFocusNodeFor(_kHome);
     if (node == null) return;
@@ -836,6 +842,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
   }
 
   /// Reload libraries (called when servers change or profile switches)
+  @override
   void reloadLibraries() {
     final librariesProvider = context.read<LibrariesProvider>();
     librariesProvider.refresh();

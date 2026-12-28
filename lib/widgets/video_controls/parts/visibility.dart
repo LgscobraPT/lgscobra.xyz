@@ -330,6 +330,7 @@ extension _PlexVideoControlsVisibilityMethods on _PlexVideoControlsState {
     if (visibilityChanged && Platform.isMacOS) {
       _updateTrafficLightVisibility();
     }
+    if (visibilityChanged) WindowFrame.controlsVisible.value = controlsVisible;
 
     if (focusPlayPause) {
       _requestPlayPauseFocus();

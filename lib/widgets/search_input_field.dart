@@ -5,6 +5,7 @@ import '../focus/focusable_button.dart';
 import '../focus/focusable_text_field.dart';
 import 'app_icon.dart';
 import 'pill_input_decoration.dart';
+import '../utils/platform_detector.dart';
 
 /// The pill search field the search screens put above their results, with the
 /// clear affordance that appears once there is text: RIGHT out of the field
@@ -61,7 +62,7 @@ class _SearchInputFieldState extends State<SearchInputField> {
   Widget build(BuildContext context) {
     final hasText = widget.controller.text.isNotEmpty;
     return Padding(
-      padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
+      padding: EdgeInsets.fromLTRB(PlatformDetector.pageGutter(context), 0, PlatformDetector.pageGutter(context), 16),
       child: Stack(
         alignment: Alignment.centerRight,
         children: [

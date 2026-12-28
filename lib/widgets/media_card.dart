@@ -35,6 +35,7 @@ import '../utils/formatters.dart';
 import '../utils/media_navigation_helper.dart';
 import '../utils/snackbar_helper.dart';
 import '../theme/mono_tokens.dart';
+import 'hover_preview.dart';
 import '../i18n/strings.g.dart';
 import 'media_context_menu.dart';
 import 'media_card_list_layout.dart';
@@ -277,7 +278,9 @@ class MediaCard extends StatefulWidget {
   /// Inset between a captioned grid card's cell and its artwork.
   static const EdgeInsets gridCardPadding = EdgeInsets.fromLTRB(3, 3, 3, 1);
 
-  static const TextStyle _gridTitleStyle = TextStyle(fontWeight: .w600, fontSize: 13, height: 1.1);
+  /// Desktop windows are read from further away than a phone.
+  static TextStyle _gridTitleStyle(BuildContext context) =>
+      TextStyle(fontWeight: .w600, fontSize: PlatformDetector.usesTopNavigation(context) ? 14.5 : 13, height: 1.1);
 
   /// Height a captioned grid card spends outside its artwork: the vertical
   /// [gridCardPadding], the poster→title gap, and one title plus one caption
@@ -307,7 +310,7 @@ class MediaCard extends StatefulWidget {
 
     return gridCardPadding.vertical +
         context.settingsRead(SettingsService.gridSpacing).posterTitleGap +
-        lineHeight(_gridTitleStyle) +
+        lineHeight(_gridTitleStyle(context)) +
         lineHeight(_MediaCardHelpers._captionMetricsStyle(context));
   }
 
@@ -525,6 +528,10 @@ class MediaCardState extends State<MediaCard> with ContextMenuTapMixin<MediaCard
     // navigateToMediaItem.
     if ((item is MediaItem && item.isCatalogItem) || widget.onLongPress != null) return cardWidget;
 
+    if (item is MediaItem && viewMode == ViewMode.grid && HoverPreview.supports(context, item)) {
+      cardWidget = HoverPreviewRegion(item: item, onOpen: handleTap, child: cardWidget);
+    }
+
     // MediaContextMenu as a non-widget helper — only wrap with its key for
     // programmatic context menu access; gesture callbacks are on InkWell directly.
     return MediaContextMenu(
@@ -708,7 +715,7 @@ class MediaCardState extends State<MediaCard> with ContextMenuTapMixin<MediaCard
               if (widget.onTap == null && item is MediaItem && !_impliesShowTitle(item) && _hasClickableTitle(item))
                 _ClickableText(
                   text: item.displayTitle,
-                  style: MediaCard._gridTitleStyle,
+                  style: MediaCard._gridTitleStyle(context),
                   onTap: () => _navigateToFocusedDetail(context, item, isOffline: widget.isOffline),
                 )
               else
@@ -721,7 +728,7 @@ class MediaCardState extends State<MediaCard> with ContextMenuTapMixin<MediaCard
                     },
                     maxLines: 1,
                     overflow: .ellipsis,
-                    style: MediaCard._gridTitleStyle,
+                    style: MediaCard._gridTitleStyle(context),
                   ),
                 ),
               if (item is MediaPlaylist)
@@ -1208,8 +1215,9 @@ Widget _buildPosterImage(
 class _MediaCardHelpers {
   /// The caption's metrics without its color, so grid geometry can measure it
   /// without depending on the theme's color tokens.
-  static TextStyle? _captionMetricsStyle(BuildContext context) =>
-      Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 11, height: 1.1);
+  static TextStyle? _captionMetricsStyle(BuildContext context) => Theme.of(
+    context,
+  ).textTheme.bodySmall?.copyWith(fontSize: PlatformDetector.usesTopNavigation(context) ? 12.5 : 11, height: 1.1);
 
   static TextStyle? _captionStyle(BuildContext context) =>
       _captionMetricsStyle(context)?.copyWith(color: tokens(context).textMuted);

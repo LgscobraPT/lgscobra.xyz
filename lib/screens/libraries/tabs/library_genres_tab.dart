@@ -113,7 +113,12 @@ class _LibraryGenresTabState extends BaseLibraryTabState<LibraryGenre, LibraryGe
         slivers: [
           SliverOverlapInjector(handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context)),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(_horizontalInset, _focusDecorationPadding, _horizontalInset, 16),
+            padding: EdgeInsets.fromLTRB(
+              PlatformDetector.pageGutter(context, narrow: _horizontalInset),
+              _focusDecorationPadding,
+              PlatformDetector.pageGutter(context, narrow: _horizontalInset),
+              16,
+            ),
             sliver: SliverLayoutBuilder(
               builder: (context, constraints) {
                 final width = constraints.crossAxisExtent;
