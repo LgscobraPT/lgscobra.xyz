@@ -11,7 +11,6 @@ import '../../focus/input_mode_tracker.dart';
 import '../../mixins/tab_navigation_mixin.dart';
 import '../../mixins/tab_visibility_aware.dart';
 import '../../media/ids.dart';
-import '../../media/library_genre.dart';
 import '../../media/media_kind.dart';
 import '../../media/media_library.dart';
 import '../../providers/hidden_libraries_provider.dart';
@@ -36,21 +35,17 @@ import 'state_messages.dart';
 import 'tabs/library_browse_tab.dart';
 import 'tabs/library_recommended_tab.dart';
 import 'tabs/library_collections_tab.dart';
-import 'tabs/library_genres_tab.dart';
 import 'tabs/library_playlists_tab.dart';
 import 'tabs/base_library_tab.dart';
 
-enum LibraryTabType { recommended, browse, collections, playlists, genres }
+enum LibraryTabType { recommended, browse, collections, playlists }
 
 List<LibraryTabType> visibleLibraryTabs(MediaLibrary library) {
   if (library.isShared) return [LibraryTabType.browse, LibraryTabType.playlists];
-  // Genres filter the library's own type; only movie and show libraries
-  // browse a type both backends tag with genres.
-  final hasGenres = library.kind == MediaKind.movie || library.kind == MediaKind.show;
-  return [
-    for (final tab in LibraryTabType.values)
-      if (tab != LibraryTabType.genres || hasGenres) tab,
-  ];
+  // Films and series are one page: its rows and the search lead to all of it.
+  final kinds = [library.kind, ...library.defaultBrowseKinds];
+  final isCinema = kinds.any((kind) => kind == MediaKind.movie || kind == MediaKind.show);
+  return isCinema ? const [LibraryTabType.recommended] : LibraryTabType.values;
 }
 
 /// Entries of the narrow-phone toolbar's ⋮ menu.
@@ -79,7 +74,6 @@ class _LibrariesScreenState extends State<LibrariesScreen>
   final _recommendedTabKey = GlobalKey();
   final _browseTabKey = GlobalKey();
   final _collectionsTabKey = GlobalKey();
-  final _genresTabKey = GlobalKey();
   final _playlistsTabKey = GlobalKey();
 
   String? _selectedLibraryGlobalKey;
@@ -134,10 +128,37 @@ class _LibrariesScreenState extends State<LibrariesScreen>
   /// Override the mixin's [focusTabBar] so we reveal the floating header
   /// (which contains the tab chips) before requesting focus. Programmatic
   /// requestFocus alone does not snap a floating SliverAppBar back into view.
+  ///
+  /// A page of its own has no chips, and nothing between its content and the
+  /// main navigation.
   @override
   void focusTabBar() {
     _resetOuterScroll();
-    super.focusTabBar();
+    if (_hasTabRow) {
+      super.focusTabBar();
+    } else {
+      setState(() => suppressAutoFocus = true);
+      onTabBarBack();
+    }
+  }
+
+  bool get _hasTabRow => _visibleTabs.length > 1;
+
+  /// Up from the content: to the tab chips, or without them to the actions.
+  void _focusBar() {
+    if (_hasTabRow) return focusTabBar();
+    _resetOuterScroll();
+    setState(() => suppressAutoFocus = true);
+    _actionBarKey.currentState?.requestFocusOnFirst();
+  }
+
+  /// Left from the actions: to the last tab chip, or to the main navigation.
+  void _focusBeforeActions() {
+    if (_hasTabRow) {
+      getTabChipFocusNode(_visibleTabs.length - 1).requestFocus();
+    } else {
+      onTabBarBack();
+    }
   }
 
   @override
@@ -285,10 +306,14 @@ class _LibrariesScreenState extends State<LibrariesScreen>
     // A loading tab has no content yet, so focusContentOrChrome would fall
     // back to focusTabBar, which sets suppressAutoFocus — and the load's
     // onDataLoaded then leaves focus stranded on the tab bar. Hold focus on
-    // the tab chip without suppressing, so that completion moves it on.
+    // the bar without suppressing, so that completion moves it on.
     if (awaitLoad && tabState is BaseLibraryTabState && tabState.isLoading) {
       _resetOuterScroll();
-      getTabChipFocusNode(tabController.index).requestFocus();
+      if (_hasTabRow) {
+        getTabChipFocusNode(tabController.index).requestFocus();
+      } else {
+        _actionBarKey.currentState?.requestFocusOnFirst();
+      }
       return;
     }
     (tabState as dynamic).focusContentOrChrome();
@@ -332,7 +357,6 @@ class _LibrariesScreenState extends State<LibrariesScreen>
       LibraryTabType.recommended => _recommendedTabKey.currentState,
       LibraryTabType.browse => _browseTabKey.currentState,
       LibraryTabType.collections => _collectionsTabKey.currentState,
-      LibraryTabType.genres => _genresTabKey.currentState,
       LibraryTabType.playlists => _playlistsTabKey.currentState,
     };
   }
@@ -350,20 +374,6 @@ class _LibrariesScreenState extends State<LibrariesScreen>
   void _handleBrowseFiltersActiveChanged(bool active) {
     if (_browseFiltersActive == active) return;
     setState(() => _browseFiltersActive = active);
-  }
-
-  /// Show [genre] in Browse: persist it as the selection, reload a Browse
-  /// page that is already built, and switch to it. A user switch like a chip
-  /// tap, so the Browse tab is saved and focus follows the load.
-  Future<void> _openGenre(MediaLibrary library, LibraryGenre genre, {required bool canGroupByFolders}) async {
-    final libraryGlobalKey = library.globalKey;
-    await saveGenreBrowseSelection(library, genre, canGroupByFolders: canGroupByFolders);
-    if (!mounted || _selectedLibraryGlobalKey != libraryGlobalKey) return;
-    final browseIndex = _visibleTabs.indexOf(LibraryTabType.browse);
-    if (browseIndex < 0) return;
-    final Object? browse = _browseTabKey.currentState;
-    if (browse is Refreshable) browse.refresh();
-    tabController.animateTo(browseIndex);
   }
 
   /// Handle when a tab's data has finished loading
@@ -437,7 +447,6 @@ class _LibrariesScreenState extends State<LibrariesScreen>
     LibraryTabType.recommended => t.libraries.tabs.recommended,
     LibraryTabType.browse => t.libraries.tabs.browse,
     LibraryTabType.collections => t.libraries.tabs.collections,
-    LibraryTabType.genres => t.libraries.tabs.genres,
     LibraryTabType.playlists => t.libraries.tabs.playlists,
   };
 
@@ -456,7 +465,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
         suppressAutoFocus: suppressAutoFocus,
         onDataLoaded: () => _handleTabDataLoaded(tabIndex),
         onBack: focusTabBar,
-        onNavigateToChrome: focusTabBar,
+        onNavigateToChrome: _focusBar,
       ),
       LibraryTabType.browse => LibraryBrowseTab(
         key: _browseTabKey,
@@ -476,15 +485,6 @@ class _LibrariesScreenState extends State<LibrariesScreen>
         suppressAutoFocus: suppressAutoFocus,
         onDataLoaded: () => _handleTabDataLoaded(tabIndex),
         onBack: focusTabBar,
-      ),
-      LibraryTabType.genres => LibraryGenresTab(
-        key: _genresTabKey,
-        library: library,
-        isActive: isActive,
-        suppressAutoFocus: suppressAutoFocus,
-        onDataLoaded: () => _handleTabDataLoaded(tabIndex),
-        onBack: focusTabBar,
-        onGenreSelected: (genre) => unawaited(_openGenre(library, genre, canGroupByFolders: canGroupByFolders)),
       ),
       LibraryTabType.playlists => LibraryPlaylistsTab(
         key: _playlistsTabKey,
@@ -761,6 +761,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
 
     // On desktop/TV with side nav, show tabs in app bar (library name is in side nav)
     if (PlatformDetector.shouldUseSideNavigation(context)) {
+      if (!_hasTabRow) return const SizedBox.shrink();
       return TabChipStrip(
         children: [
           for (int i = 0; i < _visibleTabs.length; i++) ...[
@@ -873,7 +874,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
         : null;
 
     final useSideNavigation = PlatformDetector.shouldUseSideNavigation(context);
-    final showMobileTabsRow = selectedLibrary != null && !useSideNavigation;
+    final showMobileTabsRow = selectedLibrary != null && !useSideNavigation && _hasTabRow;
     final currentTabIndex = _visibleTabs.isEmpty ? 0 : tabController.index.clamp(0, _visibleTabs.length - 1).toInt();
     final currentTabType = _visibleTabs.isEmpty ? null : _visibleTabs[currentTabIndex];
     final useTvRecommendedBackdrop = PlatformDetector.isTV() && currentTabType == LibraryTabType.recommended;
@@ -985,7 +986,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
       actions: [
         FocusableActionBar(
           key: _actionBarKey,
-          onNavigateLeft: () => getTabChipFocusNode(_visibleTabs.length - 1).requestFocus(),
+          onNavigateLeft: _focusBeforeActions,
           onNavigateDown: _focusCurrentTab,
           actions: appBarActions(),
         ),
@@ -1017,7 +1018,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
           actions: [
             FocusableActionBar(
               key: _actionBarKey,
-              onNavigateLeft: () => getTabChipFocusNode(_visibleTabs.length - 1).requestFocus(),
+              onNavigateLeft: _focusBeforeActions,
               onNavigateDown: _focusCurrentTab,
               actions: appBarActions(),
             ),
@@ -1077,7 +1078,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
         clipBehavior: topNavigation ? Clip.none : Clip.hardEdge,
         // Disable swipe on desktop/TV - trackpad and d-pad scroll actions can trigger accidental tab switches.
         // See: https://github.com/flutter/flutter/issues/11132
-        physics: useSideNavigation ? const NeverScrollableScrollPhysics() : null,
+        physics: useSideNavigation || !_hasTabRow ? const NeverScrollableScrollPhysics() : null,
         children: [for (int i = 0; i < _visibleTabs.length; i++) buildTab(i)],
       );
 

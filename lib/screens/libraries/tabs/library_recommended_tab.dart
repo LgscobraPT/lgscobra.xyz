@@ -389,7 +389,7 @@ class _LibraryRecommendedTabState extends BaseLibraryTabState<MediaHub, LibraryR
                   onRemoveFromContinueWatching: isContinueWatching ? _refreshContinueWatching : null,
                   onVerticalNavigation: (isUp) => _handleVerticalNavigation(hubKeys, index, isUp),
                   onBack: widget.onBack,
-                  onNavigateUp: index == 0 ? widget.onBack : null,
+                  onNavigateUp: index == 0 ? (widget.onNavigateToChrome ?? widget.onBack) : null,
                   onNavigateToSidebar: _navigateToSidebar,
                 );
               },
