@@ -4135,8 +4135,8 @@ class Translations$watchlist$en {
 	/// en: 'Your ${site} name, or a link to your profile'
 	String userName({required Object site}) => 'Your ${site} name, or a link to your profile';
 
-	/// en: 'Choose a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.'
-	String get fileMessage => 'Choose a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.';
+	/// en: 'Choose a text file from Notepad with one name on each line, a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.'
+	String get fileMessage => 'Choose a text file from Notepad with one name on each line, a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.';
 
 	/// en: 'Choose a file'
 	String get chooseFile => 'Choose a file';
@@ -4197,6 +4197,9 @@ class Translations$watchlist$en {
 
 	/// en: 'Your watchlist is full'
 	String get full => 'Your watchlist is full';
+
+	/// en: 'Not recognised: ${names}. Check how they are written, or look for them under Add titles.'
+	String notRecognised({required Object names}) => 'Not recognised: ${names}. Check how they are written, or look for them under Add titles.';
 }
 
 // Path: liveTv
@@ -10232,7 +10235,7 @@ extension on Translations {
 			'watchlist.importIntro' => 'Bring what you want to watch from another site. Your list there stays as it is.',
 			'watchlist.fromFile' => 'From a file',
 			'watchlist.userName' => ({required Object site}) => 'Your ${site} name, or a link to your profile',
-			'watchlist.fileMessage' => 'Choose a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.',
+			'watchlist.fileMessage' => 'Choose a text file from Notepad with one name on each line, a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.',
 			'watchlist.chooseFile' => 'Choose a file',
 			_ => null,
 		} ?? switch (path) {
@@ -10253,6 +10256,7 @@ extension on Translations {
 			'watchlist.added' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} title added to your watchlist', other: '${n} titles added to your watchlist', ), 
 			'watchlist.nothingNew' => 'Everything here is already on your list',
 			'watchlist.full' => 'Your watchlist is full',
+			'watchlist.notRecognised' => ({required Object names}) => 'Not recognised: ${names}. Check how they are written, or look for them under Add titles.',
 			'liveTv.title' => 'Live TV',
 			'liveTv.guide' => 'Guide',
 			'liveTv.noChannels' => 'No channels available',
@@ -10747,9 +10751,9 @@ extension on Translations {
 			'downloads.notificationPaused' => 'Download paused',
 			'shaders.title' => 'Shaders',
 			'shaders.noShaderDescription' => 'No video enhancement',
-			'shaders.nvscalerDescription' => 'NVIDIA image scaling for sharper video',
 			_ => null,
 		} ?? switch (path) {
+			'shaders.nvscalerDescription' => 'NVIDIA image scaling for sharper video',
 			'shaders.artcnnVariantNeutral' => 'Neutral',
 			'shaders.artcnnVariantDenoise' => 'Denoise',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Denoise + Sharpen',

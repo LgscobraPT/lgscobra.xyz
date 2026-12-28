@@ -17,6 +17,8 @@ import '../../utils/snackbar_helper.dart';
 import '../../watchlist/library_titles.dart';
 import '../../watchlist/list_import.dart';
 import '../../watchlist/list_sites.dart';
+import '../../watchlist/name_list.dart';
+import '../../watchlist/request_desk.dart';
 import '../../watchlist/watchlist.dart';
 import '../../watchlist/watchlist_entry.dart';
 import '../../widgets/app_icon.dart';
@@ -42,6 +44,10 @@ class _ImportListScreenState extends State<ImportListScreen> {
   final _getFocus = FocusNode(debugLabel: 'ImportList:Get');
 
   bool _reading = false;
+
+  /// How far a list of names is, and the names nothing was found for.
+  String? _progress;
+  List<String> _unknown = const [];
   String? _error;
   List<ImportedTitle>? _titles;
   LibraryTitles? _library;
@@ -68,6 +74,8 @@ class _ImportListScreenState extends State<ImportListScreen> {
       _reading = false;
       _error = null;
       _titles = null;
+      _progress = null;
+      _unknown = const [];
     });
   }
 
@@ -84,7 +92,24 @@ class _ImportListScreenState extends State<ImportListScreen> {
     final picked = await FilePickerService.instance.pickFiles(withData: true);
     final bytes = picked?.files.firstOrNull?.bytes;
     if (bytes == null || !mounted) return;
-    await _read(() async => readListFile(bytes));
+    await _read(() async {
+      final names = readNameList(bytes);
+      return names == null ? readListFile(bytes) : await _fromNames(names);
+    });
+  }
+
+  Future<List<ImportedTitle>> _fromNames(List<String> names) async {
+    final round = _round;
+    final desk = context.read<RequestDesk>();
+    final connected = await desk.connect();
+    void show(int done) {
+      if (mounted && round == _round) setState(() => _progress = '$done / ${names.length}');
+    }
+
+    show(0);
+    final found = await NameFinder(search: connected ? desk.search : null, onProgress: show).find(names);
+    if (mounted && round == _round) _unknown = found.unknown;
+    return found.titles;
   }
 
   Future<void> _read(Future<List<ImportedTitle>> Function() read) async {
@@ -94,17 +119,19 @@ class _ImportListScreenState extends State<ImportListScreen> {
       _reading = true;
       _error = null;
       _titles = null;
+      _progress = null;
+      _unknown = const [];
     });
     String? error;
     List<ImportedTitle>? titles;
     LibraryTitles? library;
     try {
       titles = await read();
-      if (titles.isEmpty) error = t.watchlist.emptyList;
+      if (titles.isEmpty && _unknown.isEmpty) error = t.watchlist.emptyList;
       titles = await _withIds(titles);
       library = await server.load();
     } on ListSiteException catch (e) {
-      final site = _site?.label ?? '';
+      final site = (_site ?? ListSite.aniList).label;
       error = switch (e.problem) {
         ListSiteProblem.notFound => t.watchlist.listNotFound(site: site),
         ListSiteProblem.unavailable => t.watchlist.siteUnavailable(site: site),
@@ -232,7 +259,7 @@ class _ImportListScreenState extends State<ImportListScreen> {
   Widget _source(MonoTokens tk) {
     final site = _site;
     final label = _reading
-        ? t.watchlist.reading
+        ? [t.watchlist.reading, ?_progress].join('  ')
         : site == null
         ? t.watchlist.chooseFile
         : t.watchlist.getList;
@@ -306,28 +333,38 @@ class _ImportListScreenState extends State<ImportListScreen> {
           ),
           const SizedBox(height: 20),
         ],
-        FocusableButton(
-          onPressed: add,
-          child: AuroraButton(
+        if (titles.isNotEmpty)
+          FocusableButton(
             onPressed: add,
-            child: Row(
-              mainAxisSize: .min,
-              children: [
-                const AppIcon(Symbols.bookmark_add_rounded, size: 20),
-                const SizedBox(width: 8),
-                Text(_new.isEmpty ? t.watchlist.nothingNew : t.watchlist.addCount(n: _new.length)),
-              ],
+            child: AuroraButton(
+              onPressed: add,
+              child: Row(
+                mainAxisSize: .min,
+                children: [
+                  const AppIcon(Symbols.bookmark_add_rounded, size: 20),
+                  const SizedBox(width: 8),
+                  Text(_new.isEmpty ? t.watchlist.nothingNew : t.watchlist.addCount(n: _new.length)),
+                ],
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 14),
-        Text(
-          [
-            if (_onServer > 0) t.watchlist.summaryOnServer(n: _onServer),
-            if (_known > 0) t.watchlist.summaryKnown(n: _known),
-          ].join('  ·  '),
-          style: TextStyle(color: tk.textMuted, fontSize: 14),
-        ),
+        if (_onServer > 0 || _known > 0) ...[
+          const SizedBox(height: 14),
+          Text(
+            [
+              if (_onServer > 0) t.watchlist.summaryOnServer(n: _onServer),
+              if (_known > 0) t.watchlist.summaryKnown(n: _known),
+            ].join('  ·  '),
+            style: TextStyle(color: tk.textMuted, fontSize: 14),
+          ),
+        ],
+        if (_unknown.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          Text(
+            t.watchlist.notRecognised(names: _unknown.join(', ')),
+            style: TextStyle(color: tk.text, fontSize: 14, height: 1.45),
+          ),
+        ],
       ],
     );
   }

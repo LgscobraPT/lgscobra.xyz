@@ -1702,7 +1702,7 @@
     "importIntro": "Bring what you want to watch from another site. Your list there stays as it is.",
     "fromFile": "From a file",
     "userName": "Your ${site} name, or a link to your profile",
-    "fileMessage": "Choose a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.",
+    "fileMessage": "Choose a text file from Notepad with one name on each line, a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.",
     "chooseFile": "Choose a file",
     "getList": "Get the list",
     "reading": "Reading the list…",
@@ -1726,7 +1726,8 @@
       "other": "${n} titles added to your watchlist"
     },
     "nothingNew": "Everything here is already on your list",
-    "full": "Your watchlist is full"
+    "full": "Your watchlist is full",
+    "notRecognised": "Not recognised: ${names}. Check how they are written, or look for them under Add titles."
   },
   "liveTv": {
     "title": "Live TV",
