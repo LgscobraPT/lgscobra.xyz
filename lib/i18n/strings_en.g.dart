@@ -4965,6 +4965,8 @@ class Translations$watchTogether$en {
 
 	/// en: 'Episode ${number}'
 	String untitledEpisode({required Object number}) => 'Episode ${number}';
+
+	late final Translations$watchTogether$vote$en vote = Translations$watchTogether$vote$en.internal(_root);
 }
 
 // Path: downloads
@@ -7884,6 +7886,84 @@ class Translations$watchTogether$errors$en {
 	String get generic => 'Something went wrong. Try again.';
 }
 
+// Path: watchTogether.vote
+class Translations$watchTogether$vote$en {
+	Translations$watchTogether$vote$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Vote on it'
+	String get start => 'Vote on it';
+
+	/// en: 'Vote again'
+	String get again => 'Vote again';
+
+	/// en: 'Movie night vote'
+	String get label => 'Movie night vote';
+
+	/// en: 'What are we watching?'
+	String get title => 'What are we watching?';
+
+	/// en: 'Everyone can suggest up to ${count} titles and vote for as many as they like.'
+	String emptyHint({required Object count}) => 'Everyone can suggest up to ${count} titles and vote for as many as they like.';
+
+	/// en: '${count} of ${total} have voted'
+	String progress({required Object count, required Object total}) => '${count} of ${total} have voted';
+
+	/// en: 'Suggest a title'
+	String get suggest => 'Suggest a title';
+
+	/// en: 'Count the votes'
+	String get decide => 'Count the votes';
+
+	/// en: 'Cancel the vote'
+	String get cancel => 'Cancel the vote';
+
+	/// en: 'The room has chosen'
+	String get winner => 'The room has chosen';
+
+	/// en: 'It was a tie, so the winner was drawn at random.'
+	String get drawn => 'It was a tie, so the winner was drawn at random.';
+
+	/// en: '${name} can start it now.'
+	String waitingForHost({required Object name}) => '${name} can start it now.';
+
+	/// en: 'Suggested by ${name}'
+	String suggestedBy({required Object name}) => 'Suggested by ${name}';
+
+	/// en: 'Take back your suggestion'
+	String get withdraw => 'Take back your suggestion';
+
+	/// en: '(one) {1 vote} (other) {${count} votes}'
+	String votes({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count,
+		one: '1 vote',
+		other: '${count} votes',
+	);
+
+	/// en: 'Not in your library'
+	String get notVisible => 'Not in your library';
+
+	/// en: 'You have made all your suggestions. Take one back to suggest another.'
+	String get noSuggestionsLeft => 'You have made all your suggestions. Take one back to suggest another.';
+
+	/// en: 'The room is voting on what to watch'
+	String get opened => 'The room is voting on what to watch';
+
+	/// en: '${name} opened a vote on what to watch'
+	String openedBy({required Object name}) => '${name} opened a vote on what to watch';
+
+	/// en: '${title} won the vote'
+	String won({required Object title}) => '${title} won the vote';
+
+	/// en: 'The vote couldn't be opened. Check your connection and try again.'
+	String get failed => 'The vote couldn\'t be opened. Check your connection and try again.';
+
+	/// en: 'Your account isn't allowed to vote. The server's owner can turn on SyncPlay for it.'
+	String get forbidden => 'Your account isn\'t allowed to vote. The server\'s owner can turn on SyncPlay for it.';
+}
+
 // Path: downloads.backgroundWarning
 class Translations$downloads$backgroundWarning$en {
 	Translations$downloads$backgroundWarning$en.internal(this._root);
@@ -10217,6 +10297,28 @@ extension on Translations {
 			'watchTogether.errors.unsupported' => 'The relay doesn\'t support this.',
 			'watchTogether.errors.generic' => 'Something went wrong. Try again.',
 			'watchTogether.untitledEpisode' => ({required Object number}) => 'Episode ${number}',
+			'watchTogether.vote.start' => 'Vote on it',
+			'watchTogether.vote.again' => 'Vote again',
+			'watchTogether.vote.label' => 'Movie night vote',
+			'watchTogether.vote.title' => 'What are we watching?',
+			'watchTogether.vote.emptyHint' => ({required Object count}) => 'Everyone can suggest up to ${count} titles and vote for as many as they like.',
+			'watchTogether.vote.progress' => ({required Object count, required Object total}) => '${count} of ${total} have voted',
+			'watchTogether.vote.suggest' => 'Suggest a title',
+			'watchTogether.vote.decide' => 'Count the votes',
+			'watchTogether.vote.cancel' => 'Cancel the vote',
+			'watchTogether.vote.winner' => 'The room has chosen',
+			'watchTogether.vote.drawn' => 'It was a tie, so the winner was drawn at random.',
+			'watchTogether.vote.waitingForHost' => ({required Object name}) => '${name} can start it now.',
+			'watchTogether.vote.suggestedBy' => ({required Object name}) => 'Suggested by ${name}',
+			'watchTogether.vote.withdraw' => 'Take back your suggestion',
+			'watchTogether.vote.votes' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(count, one: '1 vote', other: '${count} votes', ), 
+			'watchTogether.vote.notVisible' => 'Not in your library',
+			'watchTogether.vote.noSuggestionsLeft' => 'You have made all your suggestions. Take one back to suggest another.',
+			'watchTogether.vote.opened' => 'The room is voting on what to watch',
+			'watchTogether.vote.openedBy' => ({required Object name}) => '${name} opened a vote on what to watch',
+			'watchTogether.vote.won' => ({required Object title}) => '${title} won the vote',
+			'watchTogether.vote.failed' => 'The vote couldn\'t be opened. Check your connection and try again.',
+			'watchTogether.vote.forbidden' => 'Your account isn\'t allowed to vote. The server\'s owner can turn on SyncPlay for it.',
 			'downloads.title' => 'Downloads',
 			'downloads.manage' => 'Manage',
 			'downloads.tvShows' => 'TV Shows',
@@ -10392,6 +10494,8 @@ extension on Translations {
 			'companionRemote.remote.disconnectConfirm' => 'Do you want to disconnect from the remote session?',
 			'companionRemote.remote.reconnecting' => 'Reconnecting...',
 			'companionRemote.remote.attemptOf' => ({required Object current}) => 'Attempt ${current} of 5',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.remote.retryNow' => 'Retry Now',
 			'companionRemote.remote.tabRemote' => 'Remote',
 			'companionRemote.remote.tabPlay' => 'Play',
@@ -10414,8 +10518,6 @@ extension on Translations {
 			'companionRemote.remote.volumeUp' => 'Up',
 			'companionRemote.remote.fullscreen' => 'Fullscreen',
 			'companionRemote.remote.subtitles' => 'Subtitles',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.remote.audio' => 'Audio',
 			'companionRemote.remote.searchHint' => 'Search on desktop...',
 			'companionRemote.errors.noNetworkInterface' => 'No network interface found',

@@ -27,6 +27,7 @@ import '../providers/watch_state_store.dart';
 import '../database/app_database.dart';
 import '../screens/main_screen.dart';
 import '../screens/video_player_screen.dart';
+import '../services/jellyfin_client.dart';
 import '../services/api_cache.dart';
 import '../services/agent_control_service.dart';
 import '../services/catalog/catalog_library_matcher.dart';
@@ -310,6 +311,12 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                     findCopies: multiServer.aggregationService.findTitleCopiesAcrossServers,
                     displayName: () => activeProfile.active?.displayName ?? 'lgscobra.xyz',
                     profileId: () => activeProfile.activeId,
+                    voteServer: () {
+                      final client = multiServer.serverManager.visibleOnlineClients.values
+                          .whereType<JellyfinClient>()
+                          .firstOrNull;
+                      return client == null ? null : (board: client, fetchItem: client.fetchItem);
+                    },
                   );
                 },
               ),

@@ -25,6 +25,7 @@ class CinemaScreen extends StatelessWidget {
     this.details,
     this.actions = const [],
     this.controls,
+    this.low = false,
   });
 
   final MediaItem? item;
@@ -42,6 +43,9 @@ class CinemaScreen extends StatelessWidget {
   /// Under everything else, over the full width.
   final Widget? controls;
 
+  /// Leaves the room under it to something that matters more.
+  final bool low;
+
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
@@ -51,7 +55,7 @@ class CinemaScreen extends StatelessWidget {
         final compact = width < 560;
         final inset = compact ? 18.0 : 32.0;
         // Never so tall that the seats under it leave the window.
-        final height = math.min(width * 9 / 16, MediaQuery.sizeOf(context).height * 0.52);
+        final height = math.min(width * 9 / 16, MediaQuery.sizeOf(context).height * (low ? 0.36 : 0.52));
         final item = this.item;
         return Container(
           clipBehavior: Clip.antiAlias,
@@ -105,7 +109,16 @@ class CinemaScreen extends StatelessWidget {
                 child: Align(
                   alignment: Alignment.bottomLeft,
                   child: Padding(
-                    padding: EdgeInsets.fromLTRB(inset, compact ? 122 : 72, inset, compact ? 18 : 28),
+                    padding: EdgeInsets.fromLTRB(
+                      inset,
+                      compact
+                          ? 122
+                          : low
+                          ? 36
+                          : 72,
+                      inset,
+                      compact ? 18 : 28,
+                    ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,

@@ -17,6 +17,7 @@ import '../models/watch_copy.dart';
 import '../models/watch_notice.dart';
 import '../services/library_resolver.dart';
 import '../services/media_descriptor.dart';
+import '../services/movie_night.dart';
 import '../services/player_adapter.dart';
 import '../services/recent_rooms_service.dart';
 import '../services/watch_party_relays.dart';
@@ -66,6 +67,7 @@ class WatchTogetherProvider extends ChangeNotifier {
     String? Function()? customRelayBaseUrl,
     Future<String> Function()? clientName,
     WatchPartyFactory? partyFactory,
+    VoteServer? Function()? voteServer,
     this.shareDurationWait = const Duration(seconds: 30),
   }) : _clientFor = clientFor ?? _noClient,
        _displayName = displayName ?? _defaultName,
@@ -73,9 +75,12 @@ class WatchTogetherProvider extends ChangeNotifier {
        _customRelayBaseUrl = customRelayBaseUrl ?? _relaySetting,
        _clientName = clientName ?? _plezyClientName,
        _partyFactory = partyFactory ?? _defaultParty,
-       _resolver = LibraryResolver(clientFor: clientFor ?? _noClient, findCopies: findCopies ?? _noCopies);
+       _resolver = LibraryResolver(clientFor: clientFor ?? _noClient, findCopies: findCopies ?? _noCopies) {
+    movieNight = MovieNight(server: voteServer ?? _noVoteServer, onChanged: notifyListeners, onNotice: _notify);
+  }
 
   static MediaServerClient? _noClient(String serverId) => null;
+  static VoteServer? _noVoteServer() => null;
   static String _defaultName() => 'lgscobra.xyz';
   static String? _noProfile() => null;
   static String? _relaySetting() => SettingsService.instanceOrNull?.read(SettingsService.watchPartyRelayUrl);
@@ -97,6 +102,9 @@ class WatchTogetherProvider extends ChangeNotifier {
   /// How long a host's share waits for the player's length.
   final Duration shareDurationWait;
   final LibraryResolver _resolver;
+
+  /// The vote on what this room watches.
+  late final MovieNight movieNight;
 
   owp.WatchParty<WatchCopy>? _party;
   StreamSubscription<owp.PartyState<WatchCopy>>? _stateSubscription;
@@ -639,6 +647,7 @@ class WatchTogetherProvider extends ChangeNotifier {
       _away.remove(reason);
     }
     if (wasAway == _isAway) return;
+    movieNight.setPaused(_isAway);
     final party = _party;
     final player = _player;
     if (party == null) return;
@@ -735,8 +744,27 @@ class WatchTogetherProvider extends ChangeNotifier {
       _playerHooks?.mediaEnded(adapter);
     }
     if (next.media != null || next.connection == owp.Connection.ended) _planned = null;
+    _updateVote();
     _openChoice();
     notifyListeners();
+  }
+
+  /// A vote is for a room that has nothing on.
+  void _updateVote() {
+    final room = this.room;
+    final me = _state.peerId;
+    final host = room?.host?.peerId;
+    movieNight.roomChanged(
+      room == null || me == null || host == null || hasMedia
+          ? null
+          : (code: room.code, me: me, host: host, people: [for (final person in room.participants) person.peerId]),
+    );
+  }
+
+  /// Host: counts the votes, and plans the winner for the room.
+  void decideVote() {
+    final winner = movieNight.decide();
+    if (winner?.item case final item?) planTitle(item);
   }
 
   /// SDK.md §16.7: opens a new choice once per epoch and file. The party's
@@ -835,6 +863,7 @@ class WatchTogetherProvider extends ChangeNotifier {
     _eventSubscription = null;
     // The last state stays readable (the end reason) until the next party.
     _state = party.state;
+    _updateVote();
     await party.close();
     notifyListeners();
   }
@@ -857,6 +886,7 @@ class WatchTogetherProvider extends ChangeNotifier {
     _disposed = true;
     _player?.adapter.release();
     _player = null;
+    movieNight.dispose();
     unawaited(_closeParty());
     unawaited(_notices.close());
     super.dispose();
