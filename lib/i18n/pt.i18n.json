@@ -2039,7 +2039,34 @@
       "unsupported": "O servidor de retransmissão não é compatível com isso.",
       "generic": "Algo deu errado. Tente novamente."
     },
-    "untitledEpisode": "Episódio ${number}"
+    "untitledEpisode": "Episódio ${number}",
+    "vote": {
+      "start": "Votar no que assistir",
+      "again": "Votar de novo",
+      "label": "Votação da noite de cinema",
+      "title": "O que vamos assistir?",
+      "emptyHint": "Cada pessoa pode sugerir até ${count} títulos e votar em quantos quiser.",
+      "progress": "${count} de ${total} já votaram",
+      "suggest": "Sugerir um título",
+      "decide": "Contar os votos",
+      "cancel": "Cancelar a votação",
+      "winner": "A sala escolheu",
+      "drawn": "Deu empate, então o vencedor foi sorteado.",
+      "waitingForHost": "${name} já pode começar.",
+      "suggestedBy": "Sugerido por ${name}",
+      "withdraw": "Retirar sua sugestão",
+      "votes(plural, param=count)": {
+        "one": "1 voto",
+        "other": "${count} votos"
+      },
+      "notVisible": "Não está na sua biblioteca",
+      "noSuggestionsLeft": "Você já fez todas as suas sugestões. Retire uma para sugerir outra.",
+      "opened": "A sala está votando no que assistir",
+      "openedBy": "${name} abriu uma votação para escolher o que assistir",
+      "won": "${title} ganhou a votação",
+      "failed": "Não foi possível abrir a votação. Verifique a conexão e tente de novo.",
+      "forbidden": "Sua conta não tem permissão para votar. O dono do servidor pode ativar o SyncPlay para ela."
+    }
   },
   "downloads": {
     "title": "Downloads",

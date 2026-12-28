@@ -2063,7 +2063,34 @@
       "unsupported": "Сервер ретрансляции это не поддерживает.",
       "generic": "Что-то пошло не так. Попробуйте снова."
     },
-    "untitledEpisode": "Эпизод ${number}"
+    "untitledEpisode": "Эпизод ${number}",
+    "vote": {
+      "start": "",
+      "again": "",
+      "label": "",
+      "title": "",
+      "emptyHint": "",
+      "progress": "",
+      "suggest": "",
+      "decide": "",
+      "cancel": "",
+      "winner": "",
+      "drawn": "",
+      "waitingForHost": "",
+      "suggestedBy": "",
+      "withdraw": "",
+      "votes(plural, param=count)": {
+        "one": "",
+        "other": ""
+      },
+      "notVisible": "",
+      "noSuggestionsLeft": "",
+      "opened": "",
+      "openedBy": "",
+      "won": "",
+      "failed": "",
+      "forbidden": ""
+    }
   },
   "downloads": {
     "title": "Загрузки",
