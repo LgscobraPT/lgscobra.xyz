@@ -34,14 +34,17 @@ flutter build apk --release --split-per-abi   # Android
 flutter build windows --release               # Windows, on a Windows PC
 ```
 
-On Windows, run `windows\tool\install-patched-engine.ps1` first. The "Windows
-app" workflow does this and makes the installer. Icons are regenerated with
+On Windows, run `windows\tool\install-patched-engine.ps1` first. The "Release"
+workflow does this and makes the installer. Icons are regenerated with
 `python3 scripts/codegen/generate_brand_assets.py`.
 
 ## Release
 
 Raise the version in `pubspec.yaml`, describe it in `RELEASE_NOTES.md` and push
-to `main`. The "Windows app" workflow publishes the release with the installer.
-Then add `lgscobra-android.apk` (arm64) and `lgscobra-android-older-phones.apk`
-(arm), signed with the same key as before. Each device is offered a release once
+to `main`. The "Release" workflow publishes it with the Windows installer and the
+two Android files: `lgscobra-android.apk` (arm64) and
+`lgscobra-android-older-phones.apk` (arm). Each device is offered a release once
 its own file is in it.
+
+The Android files are signed with the key in the `ANDROID_SIGNING` repository
+secret, see `scripts/release/sign_android.sh`. Without it they are left out.
