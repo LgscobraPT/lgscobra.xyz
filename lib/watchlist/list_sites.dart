@@ -100,17 +100,37 @@ query ($name: String) {
   }
 }''';
 
-Future<List<ImportedTitle>> _aniList(http.Client client, String userName) async {
-  final response = await client
-      .post(
-        Uri.https('graphql.anilist.co', '/'),
-        headers: {..._headers, 'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'query': _aniListQuery,
-          'variables': {'name': userName},
-        }),
-      )
-      .timeout(_timeout);
-  if (response.statusCode != 200) _failed(response.statusCode);
-  return readAniListCollection(jsonDecode(utf8.decode(response.bodyBytes)));
+Future<List<ImportedTitle>> _aniList(http.Client client, String userName) async =>
+    readAniListCollection(await askAniList(client, _aniListQuery, {'name': userName}));
+
+/// AniList's answer to [query]. When it has answered enough for now, waits as
+/// long as it says, up to [mostWaits] times.
+Future<Object?> askAniList(
+  http.Client client,
+  String query,
+  Map<String, Object?> variables, {
+  Future<void> Function(Duration) wait = Future.delayed,
+  int mostWaits = 0,
+}) async {
+  for (var waits = 0; ; waits++) {
+    final http.Response response;
+    try {
+      response = await client
+          .post(
+            Uri.https('graphql.anilist.co', '/'),
+            headers: {..._headers, 'Content-Type': 'application/json'},
+            body: jsonEncode({'query': query, 'variables': variables}),
+          )
+          .timeout(_timeout);
+    } catch (_) {
+      throw const ListSiteException(ListSiteProblem.unavailable);
+    }
+    if (response.statusCode == 429 && waits < mostWaits) {
+      final seconds = int.tryParse(response.headers['retry-after'] ?? '') ?? 60;
+      await wait(Duration(seconds: seconds.clamp(1, 90)));
+      continue;
+    }
+    if (response.statusCode != 200) _failed(response.statusCode);
+    return jsonDecode(utf8.decode(response.bodyBytes));
+  }
 }

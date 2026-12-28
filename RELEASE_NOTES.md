@@ -2,6 +2,10 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.31.0
+
+- Import a watchlist from a Notepad file: write one name on each line, choose the file under Import, and the app finds each anime, series or film. Names it does not know are listed, so nothing goes missing quietly.
+
 ## 2.30.0
 
 - A watchlist for every profile: films, series and anime you want to watch, on the server or not. It follows you to all your devices.

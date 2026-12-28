@@ -1726,7 +1726,8 @@
       "other": ""
     },
     "nothingNew": "",
-    "full": ""
+    "full": "",
+    "notRecognised": ""
   },
   "liveTv": {
     "title": "直播电视",
@@ -2739,15 +2740,19 @@
     "hoursWatched": "",
     "minutesWatched": "",
     "hours": {
+      "one": "",
       "other": ""
     },
     "films": {
+      "one": "",
       "other": ""
     },
     "episodes": {
+      "one": "",
       "other": ""
     },
     "fullDays": {
+      "one": "",
       "other": ""
     },
     "busiestMonth": "",

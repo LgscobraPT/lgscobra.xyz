@@ -56,13 +56,27 @@ List<ImportedTitle> _readListFile(Uint8List bytes) {
   return _readText(bytes);
 }
 
-List<ImportedTitle> _readText(List<int> bytes) {
-  var text = bytes.length > 2 && bytes[0] == 0xff && bytes[1] == 0xfe
+/// The text of a file, whichever way its editor wrote the letters.
+String decodeListText(List<int> bytes) {
+  final text = bytes.length > 2 && bytes[0] == 0xff && bytes[1] == 0xfe
       ? String.fromCharCodes(
           Uint16List.sublistView(Uint8List.fromList(bytes.sublist(2, bytes.length - bytes.length % 2))),
         )
-      : utf8.decode(bytes, allowMalformed: true);
-  text = text.replaceFirst('\u{feff}', '').trimLeft();
+      : _utf8OrLatin(bytes);
+  return text.replaceFirst('\u{feff}', '').trimLeft();
+}
+
+/// Older editors write one byte for each letter.
+String _utf8OrLatin(List<int> bytes) {
+  try {
+    return utf8.decode(bytes);
+  } on FormatException {
+    return latin1.decode(bytes);
+  }
+}
+
+List<ImportedTitle> _readText(List<int> bytes) {
+  final text = decodeListText(bytes);
   if (text.startsWith('<')) return readMyAnimeListXml(text);
   if (text.startsWith('[') || text.startsWith('{')) return readTraktJson(jsonDecode(text));
   return readCsvList(text);
@@ -164,21 +178,26 @@ List<ImportedTitle> readAniListCollection(Object? json) => [
       if (list['isCustomList'] != true)
         for (final entry in (list['entries'] as List? ?? const []).whereType<Map<String, dynamic>>())
           if (entry['media'] case final Map<String, dynamic> media)
-            if (media['title'] case final Map<String, dynamic> titles)
-              if (_text(titles['english']) ?? _text(titles['romaji']) ?? _text(titles['native']) case final title?)
-                if (_animeKind(media['format'] as String?) case final kind?)
-                  (
-                    title: WatchlistEntry(
-                      kind: kind,
-                      title: title,
-                      year: _number((media['startDate'] as Map?)?['year']),
-                      ids: CatalogItemIds(mal: _number(media['idMal']), anilist: _number(media['id'])),
-                      posterUrl: _text((media['coverImage'] as Map?)?['large']),
-                      anime: true,
-                    ),
-                    status: _statusNamed(entry['status'] as String?),
-                  ),
+            if (readAniListMedia(media) case final title?)
+              (title: title, status: _statusNamed(entry['status'] as String?)),
 ];
+
+/// One title as AniList describes it.
+WatchlistEntry? readAniListMedia(Map<String, dynamic> media) {
+  final titles = media['title'];
+  final kind = _animeKind(media['format'] as String?);
+  if (titles is! Map || kind == null) return null;
+  final title = _text(titles['english']) ?? _text(titles['romaji']) ?? _text(titles['native']);
+  if (title == null) return null;
+  return WatchlistEntry(
+    kind: kind,
+    title: title,
+    year: _number((media['startDate'] as Map?)?['year']),
+    ids: CatalogItemIds(mal: _number(media['idMal']), anilist: _number(media['id'])),
+    posterUrl: _text((media['coverImage'] as Map?)?['large']),
+    anime: true,
+  );
+}
 
 /// A Trakt list as its API and its export write it.
 List<ImportedTitle> readTraktJson(Object? json) {

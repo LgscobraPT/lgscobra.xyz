@@ -1702,7 +1702,7 @@
     "importIntro": "Traz de outro site o que queres ver. A lista de lá fica como está.",
     "fromFile": "De um ficheiro",
     "userName": "O teu nome no ${site}, ou um link para o teu perfil",
-    "fileMessage": "Escolhe uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.",
+    "fileMessage": "Escolhe um ficheiro de texto do Bloco de notas com um nome por linha, uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.",
     "chooseFile": "Escolher ficheiro",
     "getList": "Obter a lista",
     "reading": "A ler a lista…",
@@ -1726,7 +1726,8 @@
       "other": "${n} títulos adicionados à tua lista"
     },
     "nothingNew": "Tudo isto já está na tua lista",
-    "full": "A tua lista está cheia"
+    "full": "A tua lista está cheia",
+    "notRecognised": "Não reconhecidos: ${names}. Confirma como estão escritos, ou procura-os em Adicionar títulos."
   },
   "liveTv": {
     "title": "TV em direto",

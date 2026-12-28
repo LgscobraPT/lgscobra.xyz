@@ -1702,7 +1702,7 @@ class _Translations$watchlist$pt_PT extends Translations$watchlist$en {
 	@override String get importIntro => 'Traz de outro site o que queres ver. A lista de lá fica como está.';
 	@override String get fromFile => 'De um ficheiro';
 	@override String userName({required Object site}) => 'O teu nome no ${site}, ou um link para o teu perfil';
-	@override String get fileMessage => 'Escolhe uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.';
+	@override String get fileMessage => 'Escolhe um ficheiro de texto do Bloco de notas com um nome por linha, uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.';
 	@override String get chooseFile => 'Escolher ficheiro';
 	@override String get getList => 'Obter a lista';
 	@override String get reading => 'A ler a lista…';
@@ -1727,6 +1727,7 @@ class _Translations$watchlist$pt_PT extends Translations$watchlist$en {
 	);
 	@override String get nothingNew => 'Tudo isto já está na tua lista';
 	@override String get full => 'A tua lista está cheia';
+	@override String notRecognised({required Object names}) => 'Não reconhecidos: ${names}. Confirma como estão escritos, ou procura-os em Adicionar títulos.';
 }
 
 // Path: liveTv
@@ -5205,7 +5206,7 @@ extension on TranslationsPtPt {
 			'watchlist.importIntro' => 'Traz de outro site o que queres ver. A lista de lá fica como está.',
 			'watchlist.fromFile' => 'De um ficheiro',
 			'watchlist.userName' => ({required Object site}) => 'O teu nome no ${site}, ou um link para o teu perfil',
-			'watchlist.fileMessage' => 'Escolhe uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.',
+			'watchlist.fileMessage' => 'Escolhe um ficheiro de texto do Bloco de notas com um nome por linha, uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.',
 			'watchlist.chooseFile' => 'Escolher ficheiro',
 			'watchlist.getList' => 'Obter a lista',
 			_ => null,
@@ -5226,6 +5227,7 @@ extension on TranslationsPtPt {
 			'watchlist.added' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} título adicionado à tua lista', other: '${n} títulos adicionados à tua lista', ), 
 			'watchlist.nothingNew' => 'Tudo isto já está na tua lista',
 			'watchlist.full' => 'A tua lista está cheia',
+			'watchlist.notRecognised' => ({required Object names}) => 'Não reconhecidos: ${names}. Confirma como estão escritos, ou procura-os em Adicionar títulos.',
 			'liveTv.title' => 'TV em direto',
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
@@ -5721,9 +5723,9 @@ extension on TranslationsPtPt {
 			'shaders.title' => 'Shaders',
 			'shaders.noShaderDescription' => 'Sem melhoramento de vídeo',
 			'shaders.nvscalerDescription' => 'Dimensionamento de imagem da NVIDIA para vídeos mais nítidos',
-			'shaders.artcnnVariantNeutral' => 'Neutro',
 			_ => null,
 		} ?? switch (path) {
+			'shaders.artcnnVariantNeutral' => 'Neutro',
 			'shaders.artcnnVariantDenoise' => 'Redução de ruído',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Redução de ruído + nitidez',
 			'shaders.qualityFast' => 'Rápido',

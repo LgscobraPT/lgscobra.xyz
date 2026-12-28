@@ -1752,7 +1752,8 @@
       "other": ""
     },
     "nothingNew": "",
-    "full": ""
+    "full": "",
+    "notRecognised": ""
   },
   "liveTv": {
     "title": "TV na żywo",
@@ -2143,6 +2144,8 @@
       "withdraw": "",
       "votes(plural, param=count)": {
         "one": "",
+        "few": "",
+        "many": "",
         "other": ""
       },
       "notVisible": "",
