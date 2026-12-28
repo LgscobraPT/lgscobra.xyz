@@ -1266,6 +1266,41 @@ void main() {
     expect(find.text('Filmed over three winters.'), findsOneWidget);
   });
 
+  testWidgets('the picture takes its own height where the window has room for it', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const item = CatalogItem(
+      source: CatalogSourceId.trakt,
+      kind: MediaKind.movie,
+      title: 'Wide Movie',
+      ids: CatalogItemIds(tmdb: 23),
+      backdropUrl: 'https://images.example.com/wide.jpg',
+    );
+    final picture = find.byWidgetPredicate(
+      (widget) => widget is OptimizedMediaImage && widget.imagePath == item.backdropUrl,
+    );
+
+    tester.view.physicalSize = const Size(1280, 1000);
+    await _pumpDetail(
+      tester,
+      _FakeCatalogSource(detail: const CatalogDetail(item: item)),
+      item: item,
+    );
+    expect(tester.getSize(picture), const Size(1280, 720));
+    expect(tester.getTopLeft(find.text('Wide Movie')).dy, inInclusiveRange(400, 720));
+
+    // Too wide for all of it: the title stays in view.
+    tester.view.physicalSize = const Size(2550, 1000);
+    await tester.pump();
+    expect(tester.getSize(picture).height, inInclusiveRange(700, 800));
+    expect(tester.getBottomLeft(find.text('Wide Movie')).dy, lessThan(1000));
+
+    tester.view.physicalSize = const Size(360, 760);
+    await tester.pump();
+    expect(tester.getSize(picture).height, 320);
+    expect(tester.getTopLeft(find.text('Wide Movie')).dy, lessThan(200));
+  });
+
   testWidgets('budget and box office pair into columns on a wide window and stack on a narrow one', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(1400, 900);

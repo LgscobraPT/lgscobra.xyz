@@ -573,7 +573,8 @@ class SeerrCatalogSource implements CatalogSource {
       300: _tmdbImageUrl(origin, path, 'w300')!,
       780: _tmdbImageUrl(origin, path, 'w780')!,
       1280: _tmdbImageUrl(origin, path, 'w1280')!,
-      1920: _tmdbImageUrl(origin, path, 'w1920_and_h800_multi_faces')!,
+      // The whole picture: TMDB's own 1920 size is cut down to a strip.
+      1920: _tmdbImageUrl(origin, path, 'original')!,
     };
   }
 
