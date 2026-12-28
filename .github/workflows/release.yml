@@ -1,4 +1,4 @@
-name: Windows app
+name: Release
 
 on:
   workflow_dispatch:
@@ -82,8 +82,46 @@ jobs:
             first-screen.png
           if-no-files-found: error
 
+  # Without the signing key: the build runs code of many packages, and only the
+  # release job gets to see the key.
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@03ad4de0992f5dab5e18fcb136590ce7c4a0ac95 # v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          flutter-version: "3.47.1"
+
+      - name: Install dependencies
+        run: flutter pub get --enforce-lockfile --no-example
+
+      - name: Build
+        run: >-
+          flutter build apk --release --obfuscate --split-debug-info=debug-info
+          --split-per-abi --target-platform android-arm,android-arm64
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: lgscobra-android-unsigned
+          path: |
+            build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+            build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+          if-no-files-found: error
+
   release:
-    needs: windows
+    needs: [windows, android]
+    # Trouble on one side does not hold back the other.
+    if: ${{ !cancelled() && needs.windows.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -115,3 +153,28 @@ jobs:
           awk -v heading="## $version" '$0 == heading { on = 1; next } /^## / { on = 0 } on' RELEASE_NOTES.md > notes.md
           grep -q '[^[:space:]]' notes.md || { echo "RELEASE_NOTES.md has no section for $version"; exit 1; }
           gh release create "v$version" lgscobra-setup.exe --latest --target "$GITHUB_SHA" --title "lgscobra.xyz $version" --notes-file notes.md
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        if: needs.android.result == 'success'
+        with:
+          name: lgscobra-android-unsigned
+          path: unsigned
+      # Phones are offered the release from here on. A file that is out is never
+      # replaced: someone may be downloading it.
+      - name: Add the Android files
+        if: needs.android.result == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ANDROID_SIGNING: ${{ secrets.ANDROID_SIGNING }}
+        run: |
+          if [ -z "$ANDROID_SIGNING" ]; then
+            echo "::warning::The Android files were built but not released: the repository has no ANDROID_SIGNING secret."
+            exit 0
+          fi
+          version=$(python3 scripts/pubspec_version.py pubspec.yaml)
+          version=${version%%+*}
+          scripts/release/sign_android.sh unsigned signed
+          released=$(gh release view "v$version" --json assets --jq '.assets[].name')
+          for file in signed/*.apk; do
+            grep -qxF "$(basename "$file")" <<<"$released" || gh release upload "v$version" "$file"
+          done
