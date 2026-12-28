@@ -41,8 +41,46 @@ jobs:
           & $iscc.FullName "/DVersion=$version" windows\lgscobra.iss
           if ($LASTEXITCODE -ne 0) { throw "Installer build failed" }
 
+      - name: Install and open the app
+        shell: pwsh
+        run: |
+          $setup = Start-Process .\lgscobra-setup.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Setup exited with $($setup.ExitCode)" }
+          $exe = Get-Item "$env:LOCALAPPDATA\Programs\lgscobra.xyz\lgscobra.exe"
+          $app = Start-Process $exe.FullName -WorkingDirectory $exe.DirectoryName -PassThru
+          Start-Sleep -Seconds 25
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $area = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $shot = New-Object System.Drawing.Bitmap $area.Width, $area.Height
+          [System.Drawing.Graphics]::FromImage($shot).CopyFromScreen($area.Location, [System.Drawing.Point]::Empty, $area.Size)
+          $shot.Save("$PWD\first-screen.png")
+          $app.Refresh()
+          if ($app.HasExited) { throw "The app closed with exit code $($app.ExitCode)" }
+          "Window title: $($app.MainWindowTitle)"
+          Stop-Process -Id $app.Id
+
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: lgscobra-windows
-          path: lgscobra-setup.exe
+          path: |
+            lgscobra-setup.exe
+            first-screen.png
           if-no-files-found: error
+
+  release:
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: lgscobra-windows
+      # One rolling release that always holds the newest Windows build.
+      - name: Update the Windows release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view windows >/dev/null 2>&1 || gh release create windows --target "$GITHUB_SHA" --title "Windows app" --notes "Newest Windows build."
+          gh release upload windows lgscobra-setup.exe first-screen.png --clobber
