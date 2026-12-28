@@ -8,6 +8,7 @@ import '../i18n/strings.g.dart';
 import '../models/catalog/catalog_item.dart';
 import '../providers/catalog_sources_provider.dart';
 import '../services/catalog/library_watchlist_candidates.dart';
+import '../watchlist/watchlist_entry.dart';
 import '../utils/catalog_navigation_helper.dart';
 import '../utils/app_logger.dart';
 import '../utils/external_url.dart';
@@ -92,7 +93,12 @@ Future<void> showCatalogItemMenu(BuildContext context, CatalogItem item, {Offset
       try {
         // The shared guard keys by source+item so a re-opened menu can't
         // double-fire while one mutation is still in flight.
-        await mutateWatchlistMembership(item.kind, (source: source, ids: item.ids), add: !current);
+        await mutateWatchlistMembership(
+          item.kind,
+          (source: source, ids: item.ids),
+          add: !current,
+          title: WatchlistEntry.fromCatalogItem(item),
+        );
       } catch (_) {
         if (context.mounted) showErrorSnackBar(context, t.explore.watchlistUpdateFailed);
       }

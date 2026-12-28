@@ -32,7 +32,9 @@ import '../providers/seerr_account_provider.dart';
 import '../services/catalog/catalog_library_matcher.dart';
 import '../services/catalog/catalog_source.dart';
 import '../services/catalog/community_ratings.dart';
+import '../services/catalog/library_watchlist_candidates.dart';
 import '../services/catalog/seerr_catalog_source.dart';
+import '../watchlist/watchlist_entry.dart';
 import '../services/data_aggregation_service.dart';
 import '../utils/app_logger.dart';
 import '../utils/catalog_navigation_helper.dart';
@@ -711,11 +713,12 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
     }
     _mutatingWatchlist = true;
     try {
-      if (current) {
-        await source.removeFromWatchlist(_item.kind, _item.ids);
-      } else {
-        await source.addToWatchlist(_item.kind, _item.ids);
-      }
+      await mutateWatchlistMembership(
+        _item.kind,
+        (source: source, ids: _item.ids),
+        add: !current,
+        title: WatchlistEntry.fromCatalogItem(_item),
+      );
     } catch (_) {
       if (mounted) showErrorSnackBar(context, t.explore.watchlistUpdateFailed);
     } finally {

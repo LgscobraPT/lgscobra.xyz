@@ -77,6 +77,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$licenses$en licenses = Translations$licenses$en.internal(_root);
 	late final Translations$navigation$en navigation = Translations$navigation$en.internal(_root);
 	late final Translations$explore$en explore = Translations$explore$en.internal(_root);
+	late final Translations$watchlist$en watchlist = Translations$watchlist$en.internal(_root);
 	late final Translations$liveTv$en liveTv = Translations$liveTv$en.internal(_root);
 	late final Translations$collections$en collections = Translations$collections$en.internal(_root);
 	late final Translations$playlists$en playlists = Translations$playlists$en.internal(_root);
@@ -4042,6 +4043,159 @@ class Translations$explore$en {
 		one: '${n} result',
 		other: '${n} results',
 	);
+}
+
+// Path: watchlist
+class Translations$watchlist$en {
+	Translations$watchlist$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Watchlist'
+	String get title => 'Watchlist';
+
+	/// en: '(one) {${n} title} (other) {${n} titles}'
+	String titles({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} title',
+		other: '${n} titles',
+	);
+
+	/// en: 'Add titles'
+	String get add => 'Add titles';
+
+	/// en: 'Import a list'
+	String get import => 'Import a list';
+
+	/// en: 'Anime'
+	String get anime => 'Anime';
+
+	/// en: 'Ready to watch'
+	String get onServer => 'Ready to watch';
+
+	/// en: 'Not on the server yet'
+	String get notOnServer => 'Not on the server yet';
+
+	/// en: 'On the server'
+	String get availableNow => 'On the server';
+
+	/// en: 'Your list is empty'
+	String get empty => 'Your list is empty';
+
+	/// en: 'Add films, series and anime you want to watch, even ones that are not on the server, or bring your list from MyAnimeList.'
+	String get emptyMessage => 'Add films, series and anime you want to watch, even ones that are not on the server, or bring your list from MyAnimeList.';
+
+	/// en: 'Nothing of this kind on your list yet'
+	String get emptyFilter => 'Nothing of this kind on your list yet';
+
+	/// en: 'The server could not be checked, so what is already on it is not marked.'
+	String get checkFailed => 'The server could not be checked, so what is already on it is not marked.';
+
+	/// en: 'Search any film, series or anime'
+	String get searchHint => 'Search any film, series or anime';
+
+	/// en: 'Popular right now'
+	String get trending => 'Popular right now';
+
+	/// en: 'The search did not work. Try again.'
+	String get searchFailed => 'The search did not work. Try again.';
+
+	/// en: 'Someone already asked for this one.'
+	String get alreadyRequested => 'Someone already asked for this one.';
+
+	/// en: 'Your account is not allowed to ask for titles.'
+	String get requestNotAllowed => 'Your account is not allowed to ask for titles.';
+
+	/// en: 'Turn on requests'
+	String get connectTitle => 'Turn on requests';
+
+	/// en: 'To ask for titles, confirm the password of ${user} once.'
+	String connectMessage({required Object user}) => 'To ask for titles, confirm the password of ${user} once.';
+
+	/// en: 'Turn on'
+	String get connectAction => 'Turn on';
+
+	/// en: 'Requests could not be reached. Try again.'
+	String get connectFailed => 'Requests could not be reached. Try again.';
+
+	/// en: 'Searching beyond the server needs requests to be turned on.'
+	String get connectNeeded => 'Searching beyond the server needs requests to be turned on.';
+
+	/// en: 'Import a list'
+	String get importTitle => 'Import a list';
+
+	/// en: 'Bring what you want to watch from another site. Your list there stays as it is.'
+	String get importIntro => 'Bring what you want to watch from another site. Your list there stays as it is.';
+
+	/// en: 'From a file'
+	String get fromFile => 'From a file';
+
+	/// en: 'Your ${site} name, or a link to your profile'
+	String userName({required Object site}) => 'Your ${site} name, or a link to your profile';
+
+	/// en: 'Choose a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.'
+	String get fileMessage => 'Choose a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.';
+
+	/// en: 'Choose a file'
+	String get chooseFile => 'Choose a file';
+
+	/// en: 'Get the list'
+	String get getList => 'Get the list';
+
+	/// en: 'Reading the list…'
+	String get reading => 'Reading the list…';
+
+	/// en: 'No list was found under that name. Check the spelling, and that the list is public on ${site}.'
+	String listNotFound({required Object site}) => 'No list was found under that name. Check the spelling, and that the list is public on ${site}.';
+
+	/// en: '${site} did not answer. Try again in a while, or import a file exported there.'
+	String siteUnavailable({required Object site}) => '${site} did not answer. Try again in a while, or import a file exported there.';
+
+	/// en: 'This file is not a list the app can read.'
+	String get unreadableFile => 'This file is not a list the app can read.';
+
+	/// en: 'There is nothing on that list.'
+	String get emptyList => 'There is nothing on that list.';
+
+	/// en: 'Want to watch'
+	String get statusPlanned => 'Want to watch';
+
+	/// en: 'Watching'
+	String get statusWatching => 'Watching';
+
+	/// en: 'On hold'
+	String get statusPaused => 'On hold';
+
+	/// en: 'Dropped'
+	String get statusDropped => 'Dropped';
+
+	/// en: 'Watched'
+	String get statusCompleted => 'Watched';
+
+	/// en: '${n} already on the server'
+	String summaryOnServer({required Object n}) => '${n} already on the server';
+
+	/// en: '${n} already on your list'
+	String summaryKnown({required Object n}) => '${n} already on your list';
+
+	/// en: '(one) {Add ${n} title} (other) {Add ${n} titles}'
+	String addCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Add ${n} title',
+		other: 'Add ${n} titles',
+	);
+
+	/// en: '(one) {${n} title added to your watchlist} (other) {${n} titles added to your watchlist}'
+	String added({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} title added to your watchlist',
+		other: '${n} titles added to your watchlist',
+	);
+
+	/// en: 'Everything here is already on your list'
+	String get nothingNew => 'Everything here is already on your list';
+
+	/// en: 'Your watchlist is full'
+	String get full => 'Your watchlist is full';
 }
 
 // Path: liveTv
@@ -9872,6 +10026,53 @@ extension on Translations {
 			'explore.detail.relatedTitles' => 'Related titles',
 			'explore.detail.background' => 'Background',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} result', other: '${n} results', ), 
+			'watchlist.title' => 'Watchlist',
+			'watchlist.titles' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} title', other: '${n} titles', ), 
+			'watchlist.add' => 'Add titles',
+			'watchlist.import' => 'Import a list',
+			'watchlist.anime' => 'Anime',
+			'watchlist.onServer' => 'Ready to watch',
+			'watchlist.notOnServer' => 'Not on the server yet',
+			'watchlist.availableNow' => 'On the server',
+			'watchlist.empty' => 'Your list is empty',
+			'watchlist.emptyMessage' => 'Add films, series and anime you want to watch, even ones that are not on the server, or bring your list from MyAnimeList.',
+			'watchlist.emptyFilter' => 'Nothing of this kind on your list yet',
+			'watchlist.checkFailed' => 'The server could not be checked, so what is already on it is not marked.',
+			'watchlist.searchHint' => 'Search any film, series or anime',
+			'watchlist.trending' => 'Popular right now',
+			'watchlist.searchFailed' => 'The search did not work. Try again.',
+			'watchlist.alreadyRequested' => 'Someone already asked for this one.',
+			'watchlist.requestNotAllowed' => 'Your account is not allowed to ask for titles.',
+			'watchlist.connectTitle' => 'Turn on requests',
+			'watchlist.connectMessage' => ({required Object user}) => 'To ask for titles, confirm the password of ${user} once.',
+			'watchlist.connectAction' => 'Turn on',
+			'watchlist.connectFailed' => 'Requests could not be reached. Try again.',
+			'watchlist.connectNeeded' => 'Searching beyond the server needs requests to be turned on.',
+			'watchlist.importTitle' => 'Import a list',
+			'watchlist.importIntro' => 'Bring what you want to watch from another site. Your list there stays as it is.',
+			'watchlist.fromFile' => 'From a file',
+			'watchlist.userName' => ({required Object site}) => 'Your ${site} name, or a link to your profile',
+			'watchlist.fileMessage' => 'Choose a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.',
+			'watchlist.chooseFile' => 'Choose a file',
+			_ => null,
+		} ?? switch (path) {
+			'watchlist.getList' => 'Get the list',
+			'watchlist.reading' => 'Reading the list…',
+			'watchlist.listNotFound' => ({required Object site}) => 'No list was found under that name. Check the spelling, and that the list is public on ${site}.',
+			'watchlist.siteUnavailable' => ({required Object site}) => '${site} did not answer. Try again in a while, or import a file exported there.',
+			'watchlist.unreadableFile' => 'This file is not a list the app can read.',
+			'watchlist.emptyList' => 'There is nothing on that list.',
+			'watchlist.statusPlanned' => 'Want to watch',
+			'watchlist.statusWatching' => 'Watching',
+			'watchlist.statusPaused' => 'On hold',
+			'watchlist.statusDropped' => 'Dropped',
+			'watchlist.statusCompleted' => 'Watched',
+			'watchlist.summaryOnServer' => ({required Object n}) => '${n} already on the server',
+			'watchlist.summaryKnown' => ({required Object n}) => '${n} already on your list',
+			'watchlist.addCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Add ${n} title', other: 'Add ${n} titles', ), 
+			'watchlist.added' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} title added to your watchlist', other: '${n} titles added to your watchlist', ), 
+			'watchlist.nothingNew' => 'Everything here is already on your list',
+			'watchlist.full' => 'Your watchlist is full',
 			'liveTv.title' => 'Live TV',
 			'liveTv.guide' => 'Guide',
 			'liveTv.noChannels' => 'No channels available',
@@ -9900,8 +10101,6 @@ extension on Translations {
 			'liveTv.overnight' => 'Overnight',
 			'liveTv.morning' => 'Morning',
 			'liveTv.daytime' => 'Daytime',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.evening' => 'Evening',
 			'liveTv.lateNight' => 'Late Night',
 			'liveTv.whatsOn' => 'What\'s On',
@@ -10369,6 +10568,8 @@ extension on Translations {
 			'companionRemote.session.serverStopped' => 'Remote server stopped',
 			'companionRemote.session.serverRunningDescription' => 'Mobile devices on your network can connect to this app',
 			'companionRemote.session.serverStoppedDescription' => 'Start the server to allow mobile devices to connect',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.session.usePhoneToControl' => 'Use your mobile device to control this app',
 			'companionRemote.session.startServer' => 'Start Server',
 			'companionRemote.session.stopServer' => 'Stop Server',
@@ -10414,8 +10615,6 @@ extension on Translations {
 			'companionRemote.remote.volumeUp' => 'Up',
 			'companionRemote.remote.fullscreen' => 'Fullscreen',
 			'companionRemote.remote.subtitles' => 'Subtitles',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.remote.audio' => 'Audio',
 			'companionRemote.remote.searchHint' => 'Search on desktop...',
 			'companionRemote.errors.noNetworkInterface' => 'No network interface found',

@@ -30,6 +30,7 @@ import '../screens/video_player_screen.dart';
 import '../services/api_cache.dart';
 import '../services/agent_control_service.dart';
 import '../services/catalog/catalog_library_matcher.dart';
+import '../services/jellyfin_client.dart';
 import '../services/music/music_playback_service.dart';
 import '../services/music/music_playback_service_impl.dart';
 import '../services/music/music_session_store.dart';
@@ -40,6 +41,10 @@ import '../services/system_shelf_service.dart';
 import '../utils/app_logger.dart';
 import '../watch_together/providers/watch_together_provider.dart';
 import '../watch_together/watch_together.dart' show WatchNoticeListener;
+import '../watchlist/library_titles.dart';
+import '../watchlist/own_list_source.dart';
+import '../watchlist/request_desk.dart';
+import '../watchlist/watchlist.dart';
 import '../widgets/music/mini_player.dart';
 import '../widgets/agent_control_scope.dart';
 import 'profile_navigation_scope.dart';
@@ -52,8 +57,13 @@ CatalogSourcesProvider _createCatalogSourcesProvider(BuildContext context) {
       connections: context.read<ConnectionRegistry>(),
       profileConnections: context.read<ProfileConnectionRegistry>(),
     ),
+    ownList: OwnListSource(context.read<Watchlist>()),
   );
 }
+
+/// The active profile's server. There is one: the app is built for it.
+JellyfinClient? _jellyfinOf(MultiServerProvider servers) =>
+    servers.serverManager.visibleOnlineClients.values.whereType<JellyfinClient>().firstOrNull;
 
 /// Root route for an active profile session.
 ///
@@ -216,6 +226,32 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                     }),
                   );
                   return provider;
+                },
+              ),
+              ChangeNotifierProvider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  return Watchlist(
+                    profileId: activeId ?? '',
+                    prefs: context.read<StorageService>().prefs,
+                    store: () => _jellyfinOf(servers),
+                  );
+                },
+              ),
+              ChangeNotifierProvider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  return RequestDesk(
+                    account: context.read<SeerrAccountProvider>(),
+                    list: context.read<Watchlist>(),
+                    jellyfin: () => _jellyfinOf(servers),
+                  );
+                },
+              ),
+              Provider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  return ServerTitles(() => _jellyfinOf(servers));
                 },
               ),
               ChangeNotifierProxyProvider3<

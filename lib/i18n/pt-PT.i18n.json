@@ -1672,6 +1672,62 @@
       "other": "${n} resultados"
     }
   },
+  "watchlist": {
+    "title": "Lista para ver",
+    "titles": {
+      "one": "${n} título",
+      "other": "${n} títulos"
+    },
+    "add": "Adicionar títulos",
+    "import": "Importar uma lista",
+    "anime": "Anime",
+    "onServer": "Prontos a ver",
+    "notOnServer": "Ainda não estão no servidor",
+    "availableNow": "No servidor",
+    "empty": "A tua lista está vazia",
+    "emptyMessage": "Adiciona filmes, séries e animes que queres ver, mesmo os que não estão no servidor, ou traz a tua lista do MyAnimeList.",
+    "emptyFilter": "Ainda não há nada deste tipo na tua lista",
+    "checkFailed": "Não foi possível consultar o servidor, por isso o que já lá está não aparece assinalado.",
+    "searchHint": "Procurar qualquer filme, série ou anime",
+    "trending": "Populares neste momento",
+    "searchFailed": "A pesquisa não funcionou. Tenta outra vez.",
+    "alreadyRequested": "Alguém já pediu este título.",
+    "requestNotAllowed": "A tua conta não pode pedir títulos.",
+    "connectTitle": "Ativar pedidos",
+    "connectMessage": "Para pedires títulos, confirma uma vez a palavra-passe de ${user}.",
+    "connectAction": "Ativar",
+    "connectFailed": "Não foi possível chegar aos pedidos. Tenta outra vez.",
+    "connectNeeded": "Para procurar além do servidor é preciso ativar os pedidos.",
+    "importTitle": "Importar uma lista",
+    "importIntro": "Traz de outro site o que queres ver. A lista de lá fica como está.",
+    "fromFile": "De um ficheiro",
+    "userName": "O teu nome no ${site}, ou um link para o teu perfil",
+    "fileMessage": "Escolhe uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.",
+    "chooseFile": "Escolher ficheiro",
+    "getList": "Obter a lista",
+    "reading": "A ler a lista…",
+    "listNotFound": "Não foi encontrada nenhuma lista com esse nome. Confirma se está bem escrito e se a lista é pública no ${site}.",
+    "siteUnavailable": "O ${site} não respondeu. Tenta mais tarde, ou importa um ficheiro exportado de lá.",
+    "unreadableFile": "Este ficheiro não é uma lista que a app consiga ler.",
+    "emptyList": "Não há nada nessa lista.",
+    "statusPlanned": "Quero ver",
+    "statusWatching": "A ver",
+    "statusPaused": "Em pausa",
+    "statusDropped": "Desistidos",
+    "statusCompleted": "Vistos",
+    "summaryOnServer": "${n} já no servidor",
+    "summaryKnown": "${n} já na tua lista",
+    "addCount": {
+      "one": "Adicionar ${n} título",
+      "other": "Adicionar ${n} títulos"
+    },
+    "added": {
+      "one": "${n} título adicionado à tua lista",
+      "other": "${n} títulos adicionados à tua lista"
+    },
+    "nothingNew": "Tudo isto já está na tua lista",
+    "full": "A tua lista está cheia"
+  },
   "liveTv": {
     "title": "TV em direto",
     "guide": "Guia",

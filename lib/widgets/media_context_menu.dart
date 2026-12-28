@@ -59,6 +59,7 @@ import '../widgets/deep_link_dialog.dart';
 import '../widgets/tag_edit_dialog.dart';
 import '../widgets/file_info_bottom_sheet.dart';
 import '../widgets/overlay_sheet.dart';
+import '../watchlist/watchlist_entry.dart';
 import 'watchlist_source_chooser.dart';
 import '../widgets/rating_bottom_sheet.dart';
 import '../i18n/strings.g.dart';
@@ -1145,7 +1146,9 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     try {
       // Membership updates optimistically inside the source; Explore rows
       // and open detail screens listening to watchlistChanges follow.
-      if (!await mutateWatchlistMembership(item.kind, candidate, add: add)) return;
+      if (!await mutateWatchlistMembership(item.kind, candidate, add: add, title: WatchlistEntry.fromLibrary(item))) {
+        return;
+      }
       if (!context.mounted) return;
       showSuccessSnackBar(context, add ? t.explore.addedToWatchlist : t.explore.removedFromWatchlist);
     } catch (e, st) {

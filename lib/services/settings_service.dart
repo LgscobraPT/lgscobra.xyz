@@ -880,7 +880,7 @@ class SettingsService extends BaseSharedPreferencesService {
   /// Whether the Explore tab (Plex Discover / tracker catalog rows) is shown
   /// at all. UI-only: catalog sources stay connected so watchlist surfaces
   /// keep working while the tab is hidden.
-  static const showExploreTab = BoolPref('show_explore_tab', defaultValue: true);
+  static const showExploreTab = BoolPref('show_explore_tab', defaultValue: false);
   static const alwaysKeepSidebarOpen = BoolPref('always_keep_sidebar_open');
 
   /// Sidebar Libraries section expansion. Persisted so a collapsed section

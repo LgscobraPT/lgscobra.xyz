@@ -764,12 +764,15 @@
     "confirmDeleteTarget": "サーバーから「${title}」を完全に削除しますか？",
     "deleteMultipleWarning": "すべてのエピソードとそのファイルが含まれます。",
     "deleteEpisodeCountWarning": {
+      "one": "",
       "other": "中の全${n}エピソードとそのファイルが削除されます。"
     },
     "deleteMultiPartWarning": {
+      "one": "",
       "other": "このアイテムは${n}個のファイルにまたがって保存されており、すべて削除されます。"
     },
     "deleteSharedFileHeading": {
+      "one": "",
       "other": "同じファイルに保存されている他の${n}エピソードも削除されます："
     },
     "deleteScopeUnverifiedProbeFailed": "lgscobra.xyzは削除対象のファイルを確認できなかったため、上記のアイテム以上に削除される可能性があります。キャンセルして再試行するか、それでも削除してください。",
@@ -934,6 +937,7 @@
     "markedAsUnwatchedOffline": "未視聴にしました（オンライン時に同期）",
     "autoRemovedWatchedDownload": "自動削除: ${title}",
     "autoRemovedWatchedDownloads": {
+      "one": "",
       "other": "視聴済みダウンロードを${n}件自動削除しました"
     },
     "removedFromContinueWatching": "視聴中から削除しました",
@@ -1258,6 +1262,7 @@
     "minutesLeft": "残り${minutes}分",
     "moreLikeThis": "似ている作品",
     "titleCount": {
+      "one": "",
       "other": "${n}作品"
     },
     "person": {
@@ -1510,6 +1515,7 @@
       "upcoming": "放送予定"
     },
     "episodeCount": {
+      "one": "",
       "other": "${n}話"
     },
     "cast": "キャスト",
@@ -1524,6 +1530,7 @@
     "inTheseLibraries": "これらのライブラリにあります",
     "checkingLibrary": "ライブラリを確認中…",
     "libraryCheckFailed": {
+      "one": "",
       "other": "${n}台のサーバーを確認できませんでした"
     },
     "emptyTitle": "まだ何もありません",
@@ -1566,6 +1573,7 @@
       "favorited": "お気に入り ${n}件",
       "dropRate": "${percent}が視聴中止",
       "comments": {
+        "one": "",
         "other": "コメント ${n}件"
       },
       "votes": "投票 ${n}件",
@@ -1649,6 +1657,7 @@
       "ratings": "評価",
       "schedule": "放送予定",
       "recommendedByUsers": {
+        "one": "",
         "other": "${n}人のユーザーがおすすめ"
       },
       "recommendedBy": "${who}がおすすめ",
@@ -1659,8 +1668,65 @@
       "background": "背景"
     },
     "totalResults": {
+      "one": "",
       "other": "${n}件の結果"
     }
+  },
+  "watchlist": {
+    "title": "",
+    "titles": {
+      "one": "",
+      "other": ""
+    },
+    "add": "",
+    "import": "",
+    "anime": "",
+    "onServer": "",
+    "notOnServer": "",
+    "availableNow": "",
+    "empty": "",
+    "emptyMessage": "",
+    "emptyFilter": "",
+    "checkFailed": "",
+    "searchHint": "",
+    "trending": "",
+    "searchFailed": "",
+    "alreadyRequested": "",
+    "requestNotAllowed": "",
+    "connectTitle": "",
+    "connectMessage": "",
+    "connectAction": "",
+    "connectFailed": "",
+    "connectNeeded": "",
+    "importTitle": "",
+    "importIntro": "",
+    "fromFile": "",
+    "userName": "",
+    "fileMessage": "",
+    "chooseFile": "",
+    "getList": "",
+    "reading": "",
+    "listNotFound": "",
+    "siteUnavailable": "",
+    "unreadableFile": "",
+    "emptyList": "",
+    "statusPlanned": "",
+    "statusWatching": "",
+    "statusPaused": "",
+    "statusDropped": "",
+    "statusCompleted": "",
+    "summaryOnServer": "",
+    "summaryKnown": "",
+    "addCount": {
+      "one": "",
+      "other": ""
+    },
+    "added": {
+      "one": "",
+      "other": ""
+    },
+    "nothingNew": "",
+    "full": ""
   },
   "liveTv": {
     "title": "ライブTV",
@@ -1817,6 +1883,7 @@
     "addToQueue": "キューに追加",
     "discNumber": "ディスク ${n}",
     "trackCount": {
+      "one": "",
       "other": "${n}曲"
     },
     "nowPlaying": "再生中",
@@ -1942,6 +2009,7 @@
     "offsetPlusSecond": "+1秒",
     "participants": "参加者",
     "participantCount": {
+      "one": "",
       "other": "参加者${n}人"
     },
     "hostBadge": "ホスト",

@@ -13,6 +13,7 @@ import '../media/media_kind.dart';
 import '../media/media_item_merge.dart';
 import '../media/media_person.dart';
 import '../media/search_hit.dart';
+import '../models/catalog/catalog_item.dart';
 import '../mixins/debounced_media_search.dart';
 import '../mixins/mounted_set_state_mixin.dart';
 import '../mixins/refreshable.dart';
@@ -26,6 +27,9 @@ import '../utils/platform_detector.dart';
 import '../utils/snackbar_helper.dart';
 import '../utils/media_server_http_client.dart';
 import '../utils/search_relevance.dart';
+import '../watchlist/library_titles.dart';
+import '../watchlist/request_desk.dart';
+import '../watchlist/watchlist_entry.dart';
 import '../widgets/desktop_app_bar.dart';
 import '../widgets/loading_indicator_box.dart';
 import '../widgets/search_input_field.dart';
@@ -35,6 +39,8 @@ import '../widgets/person_search_row.dart';
 import '../utils/focus_utils.dart';
 import 'libraries/state_messages.dart';
 import 'main_screen.dart';
+import 'watchlist/add_titles_screen.dart';
+import 'watchlist/wanted_title.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -70,6 +76,10 @@ class _SearchScreenState extends State<SearchScreen>
   late final FocusNode _allChipFocusNode = FocusNode(debugLabel: 'SearchKindChipAll');
   late final FocusNode _peopleChipFocusNode = FocusNode(debugLabel: 'SearchPeopleChip');
   final Map<MediaKind, FocusNode> _kindChipFocusNodes = {};
+
+  /// What the query finds beyond the server, to be asked for there.
+  static const _mostElsewhere = 8;
+  List<CatalogItem> _elsewhere = const [];
 
   HiddenLibrariesProvider? _hiddenLibraries;
   Set<String> _lastSeenHiddenKeys = const {};
@@ -159,6 +169,29 @@ class _SearchScreenState extends State<SearchScreen>
     }
   }
 
+  /// Looks for [query] among titles the server does not have. Comes after the
+  /// server's own answer and never holds it up.
+  Future<void> _searchElsewhere(String query) async {
+    final desk = context.read<RequestDesk?>();
+    final server = context.read<ServerTitles?>();
+    if (desk == null || server == null) return;
+    try {
+      if (!await desk.connect() || !mounted || query != lastSearchedQuery) return;
+      final (found, library) = await (desk.search(query), server.load()).wait;
+      if (!mounted || query != lastSearchedQuery) return;
+      setState(() {
+        _elsewhere = [
+          for (final item in found)
+            if (standingOf(item.serverState) != RequestStanding.onServer &&
+                library?.find(WatchlistEntry.fromCatalogItem(item)) == null)
+              item,
+        ].take(_mostElsewhere).toList();
+      });
+    } catch (error) {
+      appLogger.d('Search beyond the server failed', error: error);
+    }
+  }
+
   @override
   void onSearchInvalidated() {
     _activeSearchAbort?.abort();
@@ -179,6 +212,7 @@ class _SearchScreenState extends State<SearchScreen>
 
   @override
   void onSearchCleared() {
+    _elsewhere = const [];
     _focusResultsForQuery = null;
     _pendingSearchOutcome = null;
     _resetFilter();
@@ -209,6 +243,8 @@ class _SearchScreenState extends State<SearchScreen>
     _candidateKinds = _kindsIn(_searchCandidates);
     if (!_hasCandidatesFor(_selectedFilter)) _selectedFilter = const _AllResults();
     _filteredResults = _rankFilteredResults(_selectedFilter, query);
+    _elsewhere = const [];
+    unawaited(_searchElsewhere(query));
 
     if (matched != null && matched.failedServerIds.isNotEmpty) {
       showAppSnackBar(context, t.messages.searchPartialResults);
@@ -540,6 +576,29 @@ class _SearchScreenState extends State<SearchScreen>
     );
   }
 
+  List<Widget> _buildElsewhere(BuildContext context) {
+    final gutter = PlatformDetector.pageGutter(context);
+    final alone = searchResults.isEmpty;
+    return [
+      SliverPadding(
+        padding: EdgeInsets.fromLTRB(gutter, 16, gutter, 0),
+        sliver: SliverToBoxAdapter(child: WatchlistHeading(t.watchlist.notOnServer)),
+      ),
+      buildResultsSliver(
+        childCount: _elsewhere.length,
+        padding: EdgeInsets.fromLTRB(gutter, 8, gutter, 24),
+        (context, index) => WantedTitleRow(
+          key: ValueKey(_elsewhere[index].identityKey),
+          entry: WatchlistEntry.fromCatalogItem(_elsewhere[index]),
+          overview: _elsewhere[index].overview,
+          focusNode: alone && index == 0 ? firstResultFocusNode : null,
+          onNavigateLeft: _navigateToSidebar,
+          onNavigateUp: alone && index == 0 ? focusSearchInput : null,
+        ),
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final topNavigation = PlatformDetector.usesTopNavigation(context);
@@ -562,7 +621,7 @@ class _SearchScreenState extends State<SearchScreen>
                 hintText: t.search.hint,
                 tvTextInputController: _tvTextInputController,
                 onNavigateLeft: _navigateToSidebar,
-                onNavigateDown: searchResults.isNotEmpty && !isSearching
+                onNavigateDown: (searchResults.isNotEmpty || _elsewhere.isNotEmpty) && !isSearching
                     ? (_showFilterChips ? _focusFilterChips : firstResultFocusNode.requestFocus)
                     : null,
                 onEditingComplete: PlatformDetector.isTV() ? handleSearchSubmit : null,
@@ -590,7 +649,7 @@ class _SearchScreenState extends State<SearchScreen>
               SliverFillRemaining(
                 child: StateMessageWidget(message: t.explore.searchFailed, icon: Symbols.error_rounded, iconSize: 80),
               )
-            else if (searchResults.isEmpty)
+            else if (searchResults.isEmpty && _elsewhere.isEmpty)
               SliverFillRemaining(
                 child: StateMessageWidget(
                   message: t.messages.noResultsFound,
@@ -601,7 +660,8 @@ class _SearchScreenState extends State<SearchScreen>
               )
             else ...[
               if (_showFilterChips) _buildFilterChips(),
-              _buildResultsList(context),
+              if (searchResults.isNotEmpty) _buildResultsList(context),
+              if (_elsewhere.isNotEmpty && _selectedFilter is _AllResults) ..._buildElsewhere(context),
             ],
           ],
         ),

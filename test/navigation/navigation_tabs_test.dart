@@ -69,7 +69,8 @@ void main() {
       expect(ids, contains(NavigationTabId.explore));
       // Explore sits after Live TV, directly before Search.
       expect(ids.indexOf(NavigationTabId.explore), ids.indexOf(NavigationTabId.liveTv) + 1);
-      expect(ids.indexOf(NavigationTabId.explore), ids.indexOf(NavigationTabId.search) - 1);
+      expect(ids.indexOf(NavigationTabId.explore), ids.indexOf(NavigationTabId.watchlist) - 1);
+      expect(ids.indexOf(NavigationTabId.watchlist), ids.indexOf(NavigationTabId.search) - 1);
     });
 
     test('Explore is online-only', () {

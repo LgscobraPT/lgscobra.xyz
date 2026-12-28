@@ -58,6 +58,11 @@ class SeerrAccountProvider extends ChangeNotifier with DisposableChangeNotifierM
   int _bindingGeneration = 0;
   SeerrClient? _catalogClient;
 
+  final Completer<void> _hydrated = Completer();
+
+  /// Done once the stored session, if there is one, was read.
+  Future<void> get hydrated => _hydrated.future;
+
   SeerrSession? get session => _session;
   bool get isConnected => _session != null;
   String? get displayName => _session?.displayName;
@@ -95,8 +100,11 @@ class SeerrAccountProvider extends ChangeNotifier with DisposableChangeNotifierM
     _activeUserUuid = userUuid;
     _setSessionAndRebind(userUuid, generation, null);
     if (!_isCurrentBinding(userUuid, generation)) return;
-    final loaded = await _store.load(userUuid);
-    _setSessionAndRebind(userUuid, generation, loaded);
+    try {
+      _setSessionAndRebind(userUuid, generation, await _store.load(userUuid));
+    } finally {
+      if (!_hydrated.isCompleted) _hydrated.complete();
+    }
     if (_isCurrentBinding(userUuid, generation)) unawaited(refreshUser());
   }
 
