@@ -171,9 +171,10 @@ void main() {
       expect(find.text(t.watchTogether.vote.decide), findsNothing);
       expect(find.text(t.watchTogether.vote.suggestedBy(name: 'Anna')), findsOneWidget);
 
-      // Up from the options under the seats.
-      for (var i = 0; i < 6 && !watchFocusIsOn('Alien'); i++) {
-        await pressWatchKey(tester, LogicalKeyboardKey.arrowUp);
+      // Left from the options beside the vote, then down to the ballot.
+      await pressWatchKey(tester, LogicalKeyboardKey.arrowLeft);
+      for (var i = 0; i < 3 && !watchFocusIsOn('Alien'); i++) {
+        await pressWatchKey(tester, LogicalKeyboardKey.arrowDown);
       }
       expectWatchFocus('Alien');
       await pressWatchKey(tester, LogicalKeyboardKey.enter);
@@ -735,6 +736,54 @@ void main() {
     });
   });
 
+  group('every size', () {
+    const sizes = {
+      'a small phone': Size(320, 568),
+      'a phone': Size(360, 740),
+      'a phone on its side': Size(740, 360),
+      'an upright tablet': Size(820, 1180),
+      'the smallest window': Size(480, 400),
+      'a small window': Size(760, 560),
+      'a full screen': Size(1920, 1080),
+    };
+
+    for (final MapEntry(key: name, value: size) in sizes.entries) {
+      _screenTest('$name shows the lobby, the vote and the film with nothing cut off', (tester, world) async {
+        tester.view
+          ..devicePixelRatio = 1
+          ..physicalSize = size;
+        addTearDown(tester.view.reset);
+        final films = [
+          for (var i = 1; i <= 3; i++)
+            watchMovie(id: 'a000000000000000000000000000000$i', title: 'A rather long title $i'),
+        ];
+        final host = world.host(voteServer: FakeVoteServer(titles: films).device('anna'));
+        await _openScreen(tester, host);
+        expect(tester.takeException(), isNull, reason: 'the lobby fits');
+
+        await world.together(host, [for (var i = 0; i < 6; i++) world.guest(name: 'Bernadette $i')]);
+        await _openScreen(tester, host);
+        // Beside the screen where the page is wide, and under it otherwise.
+        final beside = tester.getTopLeft(_code('K7MQ2X')).dy < tester.getTopLeft(find.byType(CinemaSeats)).dy;
+        expect(beside, size.width > size.height && size.width >= 660);
+
+        await world.settle(host.movieNight.start());
+        films.forEach(host.movieNight.suggest);
+        await settleWatchFrames(tester);
+        expect(find.text(films.last.title!), findsOneWidget);
+        expect(tester.takeException(), isNull, reason: 'the vote fits');
+
+        await world.hostPlays(host, films.first);
+        host.setControl(owp.Control.everyone);
+        await settleWatchFrames(tester);
+        expect(find.byTooltip(t.watchTogether.stopMedia), findsOneWidget);
+        await _tap(tester, find.text(t.watchTogether.syncOffset));
+        expect(find.text(t.watchTogether.offsetPlusSecond), findsOneWidget);
+        expect(tester.takeException(), isNull, reason: 'the film fits');
+      });
+    }
+  });
+
   group('keyboard and D-pad', () {
     _screenTest('the lobby focuses Create Room, arrows move between its buttons, Back leaves the screen', (
       tester,
@@ -743,15 +792,16 @@ void main() {
       await _openScreenWithKeys(tester, world.guest());
       expectWatchFocus(t.watchTogether.createRoom);
 
-      // The code boxes, then their buttons.
-      await pressWatchKey(tester, LogicalKeyboardKey.arrowDown);
-      expect(FocusManager.instance.primaryFocus?.debugLabel, 'RoomCode');
-      await pressWatchKey(tester, LogicalKeyboardKey.arrowDown);
+      // The buttons of the code boxes beside it, then the boxes.
+      await pressWatchKey(tester, LogicalKeyboardKey.arrowRight);
       expectWatchFocus(t.watchTogether.joinRoom);
       await pressWatchKey(tester, LogicalKeyboardKey.arrowRight);
       expectWatchFocus(t.watchTogether.paste);
       await pressWatchKey(tester, LogicalKeyboardKey.arrowUp);
-      await pressWatchKey(tester, LogicalKeyboardKey.arrowUp);
+      expect(FocusManager.instance.primaryFocus?.debugLabel, 'RoomCode');
+      await pressWatchKey(tester, LogicalKeyboardKey.arrowDown);
+      expectWatchFocus(t.watchTogether.joinRoom);
+      await pressWatchKey(tester, LogicalKeyboardKey.arrowLeft);
       expectWatchFocus(t.watchTogether.createRoom);
 
       await pressWatchKey(tester, LogicalKeyboardKey.escape);
@@ -779,12 +829,16 @@ void main() {
 
       await press(LogicalKeyboardKey.arrowRight, t.watchTogether.copyCode);
       await press(LogicalKeyboardKey.arrowLeft, t.watchTogether.shareInvite);
-      await press(LogicalKeyboardKey.arrowUp, 'Ben');
-      await press(LogicalKeyboardKey.arrowDown, t.watchTogether.shareInvite);
+      // The screen beside the options, and the seats under it.
+      await press(LogicalKeyboardKey.arrowLeft, t.watchTogether.chooseTitle);
+      await press(LogicalKeyboardKey.arrowDown, 'Ben');
+      await press(LogicalKeyboardKey.arrowUp, t.watchTogether.chooseTitle);
+      await press(LogicalKeyboardKey.arrowRight, t.watchTogether.shareInvite);
       await press(LogicalKeyboardKey.arrowDown, t.watchTogether.onlyMe);
       await press(LogicalKeyboardKey.arrowRight, t.watchTogether.everyone);
       await press(LogicalKeyboardKey.arrowDown, t.watchTogether.lockRoom);
-      await press(LogicalKeyboardKey.arrowDown, t.watchTogether.endRoom);
+      await press(LogicalKeyboardKey.arrowDown, t.watchTogether.leaveRoom);
+      await press(LogicalKeyboardKey.arrowRight, t.watchTogether.endRoom);
       await press(LogicalKeyboardKey.arrowLeft, t.watchTogether.leaveRoom);
       await press(LogicalKeyboardKey.arrowUp, t.watchTogether.lockRoom);
 
@@ -803,7 +857,8 @@ void main() {
       await _openScreenWithKeys(tester, host);
       expectWatchFocus(t.watchTogether.shareInvite);
 
-      await pressWatchKey(tester, LogicalKeyboardKey.arrowUp);
+      await pressWatchKey(tester, LogicalKeyboardKey.arrowLeft);
+      await pressWatchKey(tester, LogicalKeyboardKey.arrowDown);
       expectWatchFocus('Ben');
       await pressWatchKey(tester, LogicalKeyboardKey.enter);
       expectWatchFocus(t.watchTogether.makeHost);

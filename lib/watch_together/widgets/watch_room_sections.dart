@@ -567,7 +567,10 @@ class WatchCandidatesPage extends StatelessWidget {
 /// This user's offset against the room: steps, reset, and the length
 /// difference of their copy as a hint.
 class WatchOffsetSection extends StatelessWidget {
-  const WatchOffsetSection({super.key});
+  const WatchOffsetSection({super.key, this.showTitle = true});
+
+  /// False under a heading that already names it and shows the value.
+  final bool showTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -581,12 +584,13 @@ class WatchOffsetSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Expanded(child: Text(t.watchTogether.syncOffset, style: theme.textTheme.titleSmall)),
-            Text(watchOffsetText(offset), style: theme.textTheme.titleMedium),
-          ],
-        ),
+        if (showTitle)
+          Row(
+            children: [
+              Expanded(child: Text(t.watchTogether.syncOffset, style: theme.textTheme.titleSmall)),
+              Text(watchOffsetText(offset), style: theme.textTheme.titleMedium),
+            ],
+          ),
         Text(t.watchTogether.syncOffsetDescription, style: _muted(context, theme.textTheme.bodySmall)),
         const SizedBox(height: 8),
         WatchButtonRow(

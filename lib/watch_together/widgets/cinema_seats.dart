@@ -31,17 +31,31 @@ class CinemaSeats extends StatelessWidget {
     final code = provider.formattedRoomCode;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final seatWidth = constraints.maxWidth < 620 ? 106.0 : 126.0;
-        final perRow = (constraints.maxWidth / seatWidth).floor().clamp(2, 7);
+        final width = constraints.maxWidth;
+        final compact = width < 560;
+        final seatWidth = compact
+            ? 64.0
+            : width < 1000
+            ? 122.0
+            : 148.0;
+        final perRow = (width / seatWidth).floor().clamp(2, 8);
         final wanted = math.max(people.length + (provider.isLocked ? 0 : 1), math.min(perRow, 5));
+        final tiny = width < 440;
         final rows = (wanted / perRow).ceil();
         // The last row is filled up, so that the rows stay whole.
         final seats = rows == 1 ? wanted : rows * perRow;
         final each = math.min(rows == 1 ? seats : perRow, perRow);
+        final metrics = tiny
+            ? _SeatMetrics.tiny
+            : compact
+            ? _SeatMetrics.small
+            : width < 1000
+            ? _SeatMetrics.medium
+            : _SeatMetrics.large;
         return CustomPaint(
           painter: _ScreenLight(tokens(context).auroraColors.last),
           child: Padding(
-            padding: const EdgeInsets.only(top: 34),
+            padding: EdgeInsets.only(top: compact ? 18 : 30),
             child: Column(
               children: [
                 for (var row = 0; row < rows; row++)
@@ -55,15 +69,18 @@ class CinemaSeats extends StatelessWidget {
                           Flexible(
                             child: Padding(
                               // A row of seats bends around the screen.
-                              padding: EdgeInsets.only(top: _bend(i, each)),
+                              padding: EdgeInsets.only(top: _bend(i, each) * metrics.bend),
                               child: SizedBox(
-                                width: seatWidth,
+                                // A phone shares its whole width out.
+                                width: compact ? width / each : seatWidth,
                                 child: switch (row * perRow + i) {
                                   final seat when seat < people.length => CinemaSeat(
                                     key: ValueKey(people[seat].peerId),
                                     participant: people[seat],
+                                    metrics: metrics,
                                   ),
                                   final seat => _FreeSeat(
+                                    metrics: metrics,
                                     first: seat == people.length,
                                     onInvite: code == null || provider.isLocked
                                         ? null
@@ -87,8 +104,34 @@ class CinemaSeats extends StatelessWidget {
   static double _bend(int seat, int seats) {
     if (seats < 3) return 0;
     final fromMiddle = (seat - (seats - 1) / 2) / ((seats - 1) / 2);
-    return 16 * (1 - fromMiddle * fromMiddle);
+    return (1 - fromMiddle * fromMiddle);
   }
+}
+
+/// How big a seat is drawn, by the room there is.
+enum _SeatMetrics {
+  tiny(head: 42, back: 44, name: 11.5, state: 10.5, bend: 7),
+  small(head: 48, back: 46, name: 12, state: 10.5, bend: 7),
+  medium(head: 62, back: 58, name: 13, state: 11.5, bend: 16),
+  large(head: 76, back: 66, name: 14.5, state: 12.5, bend: 20);
+
+  const _SeatMetrics({
+    required this.head,
+    required this.back,
+    required this.name,
+    required this.state,
+    required this.bend,
+  });
+
+  final double head;
+  final double back;
+  final double name;
+  final double state;
+
+  /// How far the middle of a row stands back.
+  final double bend;
+
+  bool get narrow => this == tiny || this == small;
 }
 
 /// What the screen throws on the seats.
@@ -126,9 +169,10 @@ class _ScreenLight extends CustomPainter {
 /// One participant: their picture over the back of a seat with their name,
 /// and what their player is doing.
 class CinemaSeat extends StatelessWidget {
-  const CinemaSeat({super.key, required this.participant});
+  const CinemaSeat({super.key, required this.participant, this._metrics = _SeatMetrics.medium});
 
   final owp.Participant participant;
+  final _SeatMetrics _metrics;
 
   @override
   Widget build(BuildContext context) {
@@ -138,6 +182,8 @@ class CinemaSeat extends StatelessWidget {
     final canManage = provider.isHost && !me;
     final name = me ? t.watchTogether.nameYou(name: participant.name) : participant.name;
     final (state, color) = _state(provider, tk, Theme.of(context).colorScheme.error);
+    // The narrowest seats keep the name whole; the picture says who it is.
+    final shownName = _metrics == _SeatMetrics.tiny ? participant.name : name;
     final details = [
       watchClientApp(participant.client),
       state,
@@ -148,19 +194,20 @@ class CinemaSeat extends StatelessWidget {
       message: canManage ? '$details\n${t.watchTogether.seatActions}' : details,
       textAlign: TextAlign.center,
       child: _SeatShape(
+        metrics: _metrics,
         head: Opacity(
           opacity: participant.connected ? 1 : 0.35,
-          child: _Head(name: participant.name, me: me, host: participant.host),
+          child: _Head(name: participant.name, me: me, host: participant.host, size: _metrics.head),
         ),
         back: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              name,
+              shownName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, height: 1.25, fontWeight: FontWeight.w700, color: tk.text),
+              style: TextStyle(fontSize: _metrics.name, height: 1.25, fontWeight: FontWeight.w700, color: tk.text),
             ),
             const SizedBox(height: 3),
             FittedBox(
@@ -173,7 +220,11 @@ class CinemaSeat extends StatelessWidget {
                     decoration: BoxDecoration(shape: BoxShape.circle, color: color),
                   ),
                   const SizedBox(width: 5),
-                  Text(state, maxLines: 1, style: TextStyle(fontSize: 11.5, height: 1.25, color: tk.textMuted)),
+                  Text(
+                    state,
+                    maxLines: 1,
+                    style: TextStyle(fontSize: _metrics.state, height: 1.25, color: tk.textMuted),
+                  ),
                 ],
               ),
             ),
@@ -212,7 +263,9 @@ class CinemaSeat extends StatelessWidget {
 }
 
 class _FreeSeat extends StatefulWidget {
-  const _FreeSeat({required this.first, required this.onInvite});
+  const _FreeSeat({required this.metrics, required this.first, required this.onInvite});
+
+  final _SeatMetrics metrics;
 
   /// The one that says what it is for.
   final bool first;
@@ -228,6 +281,7 @@ class _FreeSeatState extends State<_FreeSeat> {
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
+    final headSize = widget.metrics.head;
     final invite = widget.onInvite;
     final lit = _hovered || widget.first;
     final seat = AnimatedOpacity(
@@ -238,25 +292,26 @@ class _FreeSeatState extends State<_FreeSeat> {
           : 0.45,
       duration: tk.fast,
       child: _SeatShape(
+        metrics: widget.metrics,
         free: true,
         head: invite == null || !lit
-            ? const SizedBox(width: _SeatShape.headSize, height: _SeatShape.headSize)
+            ? SizedBox(width: headSize, height: headSize)
             : Container(
-                width: _SeatShape.headSize,
-                height: _SeatShape.headSize,
+                width: headSize,
+                height: headSize,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: tk.text.withValues(alpha: _hovered ? 0.18 : 0.08),
                   border: Border.all(color: tk.text.withValues(alpha: 0.30)),
                 ),
-                child: AppIcon(Symbols.person_add_rounded, size: 24, fill: 1, color: tk.text),
+                child: AppIcon(Symbols.person_add_rounded, size: headSize * 0.39, fill: 1, color: tk.text),
               ),
         back: Text(
           invite != null && lit ? t.watchTogether.inviteSeat : '',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: tk.textMuted),
+          style: TextStyle(fontSize: widget.metrics.name, fontWeight: FontWeight.w600, color: tk.textMuted),
         ),
       ),
     );
@@ -281,10 +336,9 @@ class _FreeSeatState extends State<_FreeSeat> {
 
 /// A head over the back of a seat, both seen from behind.
 class _SeatShape extends StatelessWidget {
-  const _SeatShape({required this.head, required this.back, this.free = false});
+  const _SeatShape({required this.metrics, required this.head, required this.back, this.free = false});
 
-  static const double headSize = 62;
-
+  final _SeatMetrics metrics;
   final Widget head;
   final Widget back;
   final bool free;
@@ -293,17 +347,17 @@ class _SeatShape extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = tokens(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(5, 6, 5, 6),
+      padding: EdgeInsets.symmetric(horizontal: metrics.narrow ? 3 : 5, vertical: 6),
       child: Stack(
         alignment: Alignment.topCenter,
         children: [
           head,
           Container(
-            margin: const EdgeInsets.only(top: headSize * 0.80),
-            height: 58,
+            margin: EdgeInsets.only(top: metrics.head * 0.80),
+            height: metrics.back,
             width: double.infinity,
             alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
+            padding: EdgeInsets.symmetric(horizontal: metrics.narrow ? 4 : 8),
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.vertical(top: Radius.circular(20), bottom: Radius.circular(9)),
               border: Border.all(color: tk.text.withValues(alpha: free ? 0.12 : 0.16)),
@@ -326,16 +380,17 @@ class _SeatShape extends StatelessWidget {
 }
 
 class _Head extends StatelessWidget {
-  const _Head({required this.name, required this.me, required this.host});
+  const _Head({required this.name, required this.me, required this.host, required this.size});
 
   final String name;
   final bool me;
   final bool host;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
-    const size = _SeatShape.headSize;
+    final badge = size * 0.4;
     // Only their name travels with the others; this user's picture is here.
     final profiles = me ? context.watch<ActiveProfileProvider?>() : null;
     final profile = profiles?.active;
@@ -358,7 +413,7 @@ class _Head extends StatelessWidget {
               decoration: BoxDecoration(shape: BoxShape.circle, color: colorForName(name, Theme.of(context))),
               child: Text(
                 initialOf(name),
-                style: const TextStyle(color: Colors.white, fontSize: 25, height: 1, fontWeight: FontWeight.w700),
+                style: TextStyle(color: Colors.white, fontSize: size * 0.4, height: 1, fontWeight: FontWeight.w700),
               ),
             ),
           if (host)
@@ -369,14 +424,14 @@ class _Head extends StatelessWidget {
                 message: t.watchTogether.hostBadge,
                 child: Container(
                   key: const ValueKey('host'),
-                  width: 25,
-                  height: 25,
+                  width: badge,
+                  height: badge,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: tk.aurora,
                     border: Border.all(color: tk.bg, width: 2),
                   ),
-                  child: AppIcon(Symbols.crown_rounded, fill: 1, size: 14, color: tk.onAurora),
+                  child: AppIcon(Symbols.crown_rounded, fill: 1, size: badge * 0.56, color: tk.onAurora),
                 ),
               ),
             ),

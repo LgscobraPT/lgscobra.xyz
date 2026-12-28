@@ -2,6 +2,12 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.33.0
+
+- Watch Together fits every size: the screen and the room's options side by side in any window, a layout of its own for phones, and the whole width used on a full screen.
+- The picture stays free: buttons and the remote stand under it, with pause in the middle.
+- The room takes on the colours of the film, the vote is one board that shows how many have voted, and the room code is always at the top on phones.
+
 ## 2.31.1
 
 - Minimize, maximize and close hold still under the mouse while a film plays, and the first click counts.

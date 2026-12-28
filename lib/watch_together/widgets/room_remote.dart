@@ -85,11 +85,21 @@ class _RoomRemoteState extends State<RoomRemote> {
       fontFeatures: const [FontFeature.tabularFigures()],
     );
 
-    Widget button(IconData icon, String tooltip, VoidCallback onPressed) => FocusableButton(
+    Widget button(IconData icon, String tooltip, VoidCallback onPressed, {double size = 44}) => FocusableButton(
       useBackgroundFocus: true,
       onPressed: onPressed,
-      child: GlassButton(size: 44, round: true, tooltip: tooltip, onPressed: onPressed, child: AppIcon(icon, fill: 1)),
+      child: GlassButton(
+        size: size,
+        round: true,
+        tooltip: tooltip,
+        onPressed: onPressed,
+        child: AppIcon(icon, fill: 1),
+      ),
     );
+    final paused = room.phase == owp.Phase.paused;
+    final stop = provider.isHost
+        ? button(Symbols.stop_rounded, t.watchTogether.stopMedia, provider.stopMedia)
+        : const SizedBox.shrink();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -134,36 +144,46 @@ class _RoomRemoteState extends State<RoomRemote> {
           ],
         ),
         if (controls) ...[
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            crossAxisAlignment: WrapCrossAlignment.center,
+          const SizedBox(height: 6),
+          Row(
             children: [
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: FocusableButton(
+                    useBackgroundFocus: true,
+                    onPressed: () => unawaited(_chooseSpeed(provider)),
+                    child: GlassButton(
+                      size: 44,
+                      round: true,
+                      tooltip: t.watchTogether.speedForEveryone,
+                      onPressed: () => unawaited(_chooseSpeed(provider)),
+                      child: Text(formatPlaybackRate(room.rate), style: const TextStyle(fontSize: 13)),
+                    ),
+                  ),
+                ),
+              ),
               button(
                 Symbols.replay_10_rounded,
                 t.videoControls.seekBackwardButton(seconds: _step.inSeconds),
                 () => provider.remoteSeek(position - _step),
               ),
+              const SizedBox(width: 12),
               button(
-                room.phase == owp.Phase.paused ? Symbols.play_arrow_rounded : Symbols.pause_rounded,
-                room.phase == owp.Phase.paused ? t.common.play : t.common.pause,
+                paused ? Symbols.play_arrow_rounded : Symbols.pause_rounded,
+                paused ? t.common.play : t.common.pause,
                 provider.remoteTogglePlaying,
+                size: 58,
               ),
+              const SizedBox(width: 12),
               button(
                 Symbols.forward_10_rounded,
                 t.videoControls.seekForwardButton(seconds: _step.inSeconds),
                 () => provider.remoteSeek(position + _step),
               ),
-              FocusableButton(
-                useBackgroundFocus: true,
-                onPressed: () => unawaited(_chooseSpeed(provider)),
-                child: GlassButton(
-                  size: 44,
-                  tooltip: t.watchTogether.speedForEveryone,
-                  onPressed: () => unawaited(_chooseSpeed(provider)),
-                  child: Text(formatPlaybackRate(room.rate)),
-                ),
+              // As wide as the speed, which keeps the pause in the middle.
+              Expanded(
+                child: Align(alignment: Alignment.centerRight, child: stop),
               ),
             ],
           ),
