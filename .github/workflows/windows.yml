@@ -12,6 +12,7 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -59,10 +60,16 @@ jobs:
           "Window title: $($app.MainWindowTitle)"
 
           # As the app updates itself: over the running copy, which must come back as a new process.
-          $update = Start-Process .\lgscobra-setup.exe -ArgumentList '/SILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CLOSEAPPLICATIONS', '/relaunch=yes' -Wait -PassThru
-          if ($update.ExitCode -ne 0) { throw "Updating exited with $($update.ExitCode)" }
+          # Not -Wait: that also waits for the reopened app, which stays open.
+          "Updating over process $($app.Id)"
+          $update = Start-Process .\lgscobra-setup.exe -ArgumentList '/SILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CLOSEAPPLICATIONS', '/relaunch=yes', '/LOG=update.log' -PassThru
+          $null = $update.Handle # Without it the exit code is lost.
+          $done = $update.WaitForExit(120000)
           Start-Sleep -Seconds 10
-          $again = Get-Process lgscobra | Where-Object Id -ne $app.Id
+          Get-Content update.log | Select-Object -Last 40
+          if (-not $done) { throw "Updating took over two minutes" }
+          if ($update.ExitCode -ne 0) { throw "Updating exited with $($update.ExitCode)" }
+          $again = Get-Process lgscobra -ErrorAction SilentlyContinue | Where-Object Id -ne $app.Id
           if (-not $again) { throw "The app did not open again after the update" }
           "Reopened as process $($again.Id)"
           $again | Stop-Process
