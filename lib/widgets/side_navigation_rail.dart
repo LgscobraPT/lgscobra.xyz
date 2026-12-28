@@ -474,6 +474,7 @@ class SideNavigationRailState extends State<SideNavigationRail>
   static const _kWatchlist = 'watchlist';
   static const _kNowPlaying = 'nowPlaying';
   static const _kLibraries = 'libraries';
+  static const _kRequests = 'requests';
   static const _kSearch = 'search';
   static const _kDownloads = 'downloads';
   static const _kSettings = 'settings';
@@ -635,6 +636,8 @@ class SideNavigationRailState extends State<SideNavigationRail>
         return _kExplore;
       case NavigationTabId.watchlist:
         return _kWatchlist;
+      case NavigationTabId.requests:
+        return _kRequests;
       case NavigationTabId.libraries:
         final libKey = widget.selectedLibraryKey;
         if (libKey != null && _librariesExpanded) {
@@ -693,6 +696,7 @@ class SideNavigationRailState extends State<SideNavigationRail>
       _kLibraries,
       if (hasExplore) _kExplore,
       _kWatchlist,
+      _kRequests,
       _kSearch,
       if (_showDownloads) _kDownloads,
       _kSettings,
@@ -789,6 +793,7 @@ class SideNavigationRailState extends State<SideNavigationRail>
         if (hasLiveTv) 'liveTv',
         if (hasExplore) _kExplore,
         _kWatchlist,
+        _kRequests,
         _kSearch,
       ],
       if (_showDownloads) _kDownloads,
@@ -1084,6 +1089,16 @@ class SideNavigationRailState extends State<SideNavigationRail>
                                         isSelected: widget.selectedTab == NavigationTabId.watchlist,
                                         onTap: () => widget.onDestinationSelected(NavigationTabId.watchlist),
                                         focusNode: _focusTracker.get(_kWatchlist),
+                                        isCollapsed: isCollapsed,
+                                      ),
+                                      const SizedBox(height: _itemGap),
+                                      _buildNavItem(
+                                        icon: Symbols.add_to_queue_rounded,
+                                        selectedIcon: Symbols.add_to_queue_rounded,
+                                        label: Translations.of(context).requests.title,
+                                        isSelected: widget.selectedTab == NavigationTabId.requests,
+                                        onTap: () => widget.onDestinationSelected(NavigationTabId.requests),
+                                        focusNode: _focusTracker.get(_kRequests),
                                         isCollapsed: isCollapsed,
                                       ),
                                       const SizedBox(height: _itemGap),

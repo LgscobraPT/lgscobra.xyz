@@ -91,7 +91,9 @@ class WatchlistEntry {
     year: item.year,
     ids: item.ids,
     posterUrl: item.posterFor(500),
-    anime: item.genres?.contains('Anime') ?? false,
+    anime:
+        (item.genres?.contains('Anime') ?? false) ||
+        (item.tags?.any((tag) => tag.name.toLowerCase() == 'anime') ?? false),
   );
 
   /// A title of the library, whose picture the server has.

@@ -1729,6 +1729,23 @@
     "full": "A tua lista está cheia",
     "notRecognised": "Não reconhecidos: ${names}. Confirma como estão escritos, ou procura-os em Adicionar títulos."
   },
+  "requests": {
+    "title": "Pedidos",
+    "mine": "Os meus pedidos",
+    "empty": "Ainda não pediste nada",
+    "emptyMessage": "Procura um filme, série ou anime e carrega em Pedir. Aqui vês como está a correr.",
+    "loadFailed": "Não foi possível carregar. Tenta outra vez.",
+    "seasons": "Temporadas: ${list}",
+    "waiting": "À espera de aprovação",
+    "onItsWay": "A caminho",
+    "partlyOnServer": "Em parte no servidor",
+    "declined": "Recusado",
+    "failed": "Não resultou",
+    "cancel": "Cancelar pedido",
+    "cancelMessage": "${title} deixa de estar pedido. Podes voltar a pedir quando quiseres.",
+    "cancelled": "Pedido cancelado",
+    "cancelFailed": "Não foi possível cancelar o pedido. Pode já ter sido aprovado."
+  },
   "liveTv": {
     "title": "TV em direto",
     "guide": "Guia",

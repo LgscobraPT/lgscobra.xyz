@@ -21,6 +21,9 @@ abstract final class SeerrConstants {
   /// (server/api/themoviedb/constants.ts `ANIME_KEYWORD_ID`). Seerr routes
   /// such series to a Sonarr instance's anime defaults.
   static const int animeKeywordId = 210024;
+
+  /// TMDB genre "Animation", the same for films and series.
+  static const int animationGenreId = 16;
 }
 
 /// Seerr `MediaServerType` values (server/constants/server.ts), sent as

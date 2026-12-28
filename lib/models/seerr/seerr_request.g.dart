@@ -13,6 +13,7 @@ SeerrRequest _$SeerrRequestFromJson(Map<String, dynamic> json) => SeerrRequest(
   media: json['media'] == null
       ? null
       : SeerrMediaInfo.fromJson(json['media'] as Map<String, dynamic>),
+  type: json['type'] as String?,
   seasons: (json['seasons'] as List<dynamic>?)
       ?.map((e) => SeerrRequestSeason.fromJson(e as Map<String, dynamic>))
       .toList(),

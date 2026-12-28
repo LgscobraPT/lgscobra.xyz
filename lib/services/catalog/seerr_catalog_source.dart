@@ -80,6 +80,27 @@ class SeerrCatalogSource implements CatalogSource {
     return _toPage(await results, await origin);
   }
 
+  /// Popular anime, series and films taking turns.
+  Future<CatalogPage> fetchAnime({int page = 1}) async {
+    const keyword = SeerrConstants.animeKeywordId;
+    final (series, films, origin) = await (
+      client.getPopularTv(page: page, keyword: keyword),
+      client.getPopularMovies(page: page, keyword: keyword),
+      _tmdbImageOrigin(),
+    ).wait;
+    final shows = _toPage(series, origin, anime: true).items;
+    final movies = _toPage(films, origin, anime: true).items;
+    return CatalogPage(
+      items: [
+        for (var i = 0; i < shows.length || i < movies.length; i++) ...[
+          if (i < shows.length) shows[i],
+          if (i < movies.length) movies[i],
+        ],
+      ],
+      hasMore: series.hasMore || films.hasMore,
+    );
+  }
+
   @override
   Future<List<CatalogItem>> search(String query, {int limit = 30}) async {
     final trimmed = query.trim();
@@ -141,16 +162,16 @@ class SeerrCatalogSource implements CatalogSource {
   Future<void> removeFromWatchlist(MediaKind kind, CatalogItemIds ids) =>
       throw UnsupportedError('Seerr has no watchlist');
 
-  CatalogPage _toPage(SeerrPage<SeerrMedia> page, String imageOrigin) => CatalogPage(
+  CatalogPage _toPage(SeerrPage<SeerrMedia> page, String imageOrigin, {bool anime = false}) => CatalogPage(
     items: [
       for (final m in page.items)
-        if (m.displayTitle.isNotEmpty) _toCatalogItem(m, imageOrigin),
+        if (m.displayTitle.isNotEmpty) _toCatalogItem(m, imageOrigin, anime: anime),
     ],
     hasMore: page.hasMore,
     totalResults: page.totalResults,
   );
 
-  CatalogItem _toCatalogItem(SeerrMedia m, String imageOrigin) => CatalogItem(
+  CatalogItem _toCatalogItem(SeerrMedia m, String imageOrigin, {bool anime = false}) => CatalogItem(
     source: CatalogSourceId.seerr,
     kind: m.isMovie ? MediaKind.movie : MediaKind.show,
     title: m.displayTitle,
@@ -169,6 +190,7 @@ class SeerrCatalogSource implements CatalogSource {
     languages: _languageList(m.originalLanguage),
     countries: _countryCodes(m.originCountry),
     isAdult: m.isMovie ? m.adult : null,
+    tags: anime || m.isAnime ? const [CatalogTag(name: 'anime')] : null,
   );
 
   Future<SeerrDetails?> _fetchDetails(MediaKind kind, int tmdbId) async {

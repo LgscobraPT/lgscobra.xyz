@@ -23,9 +23,7 @@ import '../../widgets/focusable_media_card.dart';
 import '../../widgets/focusable_tab_chip.dart';
 import '../../widgets/loading_indicator_box.dart';
 import '../../widgets/media_card_sliver_layout.dart';
-import '../../widgets/media_grid_delegate.dart';
 import '../../widgets/settings_builder.dart';
-import '../../widgets/sliver_cross_axis_layout_builder.dart';
 import '../libraries/state_messages.dart';
 import '../main_screen.dart';
 import 'add_titles_screen.dart';
@@ -215,7 +213,7 @@ class _WatchlistScreenState extends State<WatchlistScreen>
               ],
               if (wanted.isNotEmpty) ...[
                 _heading(gutter, _library == null ? t.watchlist.title : t.watchlist.notOnServer, wanted.length),
-                _wantedGrid(gutter, wanted),
+                WantedTitleGrid(entries: wanted, onNavigateLeft: _toSidebar),
               ],
               const SliverToBoxAdapter(child: SizedBox(height: 32)),
             ],
@@ -347,37 +345,6 @@ class _WatchlistScreenState extends State<WatchlistScreen>
           onBack: _toSidebar,
         );
       },
-    ),
-  );
-
-  Widget _wantedGrid(double gutter, List<WatchlistEntry> entries) => SettingValueBuilder<int>(
-    pref: SettingsService.libraryDensity,
-    builder: (context, density, _) => SliverPadding(
-      padding: EdgeInsets.symmetric(horizontal: gutter),
-      sliver: SliverCrossAxisLayoutBuilder(
-        builder: (context, extent) {
-          final geometry = MediaGridGeometry.resolve(context: context, crossAxisExtent: extent, density: density);
-          // The cards of the grid above keep a margin inside their cell.
-          final columns = geometry.columnCount;
-          final spacing = geometry.spacing + 12;
-          final width = (extent - spacing * (columns - 1)) / columns;
-          return SliverGrid.builder(
-            addAutomaticKeepAlives: false,
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: columns,
-              crossAxisSpacing: spacing,
-              mainAxisSpacing: 24,
-              mainAxisExtent: WantedTitleCard.heightFor(context, width),
-            ),
-            itemCount: entries.length,
-            itemBuilder: (context, index) => WantedTitleCard(
-              key: ValueKey(entries[index].titleKey),
-              entry: entries[index],
-              onNavigateLeft: index % columns == 0 ? _toSidebar : null,
-            ),
-          );
-        },
-      ),
     ),
   );
 }

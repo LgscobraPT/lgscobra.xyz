@@ -33,10 +33,15 @@ class SeerrRequest {
   final bool? is4k;
   final SeerrMediaInfo? media;
 
+  /// `movie` or `tv`.
+  final String? type;
+
   /// TV only: the seasons this request covers.
   final List<SeerrRequestSeason>? seasons;
 
-  const SeerrRequest({required this.id, required this.status, this.is4k, this.media, this.seasons});
+  const SeerrRequest({required this.id, required this.status, this.is4k, this.media, this.type, this.seasons});
+
+  bool get isMovie => (type ?? media?.mediaType) == 'movie';
 
   factory SeerrRequest.fromJson(Map<String, dynamic> json) => _$SeerrRequestFromJson(json);
 }

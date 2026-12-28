@@ -1729,6 +1729,23 @@
     "full": "",
     "notRecognised": ""
   },
+  "requests": {
+    "title": "",
+    "mine": "",
+    "empty": "",
+    "emptyMessage": "",
+    "loadFailed": "",
+    "seasons": "",
+    "waiting": "",
+    "onItsWay": "",
+    "partlyOnServer": "",
+    "declined": "",
+    "failed": "",
+    "cancel": "",
+    "cancelMessage": "",
+    "cancelled": "",
+    "cancelFailed": ""
+  },
   "liveTv": {
     "title": "TV ao Vivo",
     "guide": "Guia",

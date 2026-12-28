@@ -8,7 +8,9 @@ import '../media/title_copies.dart';
 import '../mixins/disposable_change_notifier_mixin.dart';
 import '../models/catalog/catalog_item.dart';
 import '../models/catalog/catalog_metadata.dart';
+import '../models/seerr/seerr_media.dart';
 import '../models/seerr/seerr_public_settings.dart';
+import '../models/seerr/seerr_request.dart';
 import '../models/seerr/seerr_session.dart';
 import '../providers/seerr_account_provider.dart';
 import '../services/catalog/catalog_source.dart';
@@ -32,6 +34,50 @@ RequestStanding standingOf(CatalogServerState? state) => switch (state) {
     RequestStanding.requested,
   _ => RequestStanding.open,
 };
+
+/// What [RequestDesk.browse] can be narrowed to.
+enum BrowseKind { all, movies, shows, anime }
+
+/// How far something the person asked for has come.
+enum RequestProgress { waiting, onItsWay, partlyOnServer, onServer, declined, failed }
+
+/// Something the person asked for.
+class TitleRequest {
+  const TitleRequest({required this.id, required this.entry, required this.progress, this.seasons = const []});
+
+  final int id;
+
+  /// Known by its id alone; [RequestDesk.lookUp] has the name.
+  final WatchlistEntry entry;
+  final RequestProgress progress;
+  final List<int> seasons;
+
+  static TitleRequest? of(SeerrRequest request, SeerrProduct product) {
+    final media = request.media;
+    final tmdb = media?.tmdbId;
+    if (media == null || tmdb == null) return null;
+    final status = request.is4k ?? false ? media.status4k(product) : media.status(product);
+    return TitleRequest(
+      id: request.id,
+      entry: WatchlistEntry(
+        kind: request.isMovie ? MediaKind.movie : MediaKind.show,
+        title: '',
+        ids: CatalogItemIds(tmdb: tmdb),
+      ),
+      progress: switch (request.status) {
+        _ when status == SeerrMediaStatus.available => RequestProgress.onServer,
+        SeerrRequestStatus.completed => RequestProgress.onServer,
+        SeerrRequestStatus.pending => RequestProgress.waiting,
+        SeerrRequestStatus.declined => RequestProgress.declined,
+        SeerrRequestStatus.failed => RequestProgress.failed,
+        SeerrRequestStatus.approved when status == SeerrMediaStatus.partiallyAvailable =>
+          RequestProgress.partlyOnServer,
+        SeerrRequestStatus.approved => RequestProgress.onItsWay,
+      },
+      seasons: [for (final season in request.seasons ?? const <SeerrRequestSeason>[]) season.seasonNumber]..sort(),
+    );
+  }
+}
 
 /// The server's Jellyseerr, as far as wanted titles need it: what a title is,
 /// whether someone asked for it, and asking for it.
@@ -203,6 +249,36 @@ class RequestDesk extends ChangeNotifier with DisposableChangeNotifierMixin {
   Future<List<CatalogItem>> search(String query) async => _remember(await source?.search(query));
 
   Future<List<CatalogItem>> trending() async => _remember((await source?.fetchRow(CatalogRowId.trending))?.items);
+
+  /// Popular titles, a page at a time.
+  Future<({List<CatalogItem> items, bool more})> browse(BrowseKind kind, {int page = 1}) async {
+    final source = this.source;
+    if (source == null) return (items: const <CatalogItem>[], more: false);
+    final found = await switch (kind) {
+      BrowseKind.all => source.fetchRow(CatalogRowId.trending, page: page),
+      BrowseKind.movies => source.fetchRow(CatalogRowId.popularMovies, page: page),
+      BrowseKind.shows => source.fetchRow(CatalogRowId.popularShows, page: page),
+      BrowseKind.anime => source.fetchAnime(page: page),
+    };
+    return (items: _remember(found.items), more: found.hasMore);
+  }
+
+  /// What the person asked for, newest first.
+  Future<({List<TitleRequest> items, bool more})> ownRequests({int page = 1}) async {
+    final client = source?.client;
+    if (client == null) return (items: const <TitleRequest>[], more: false);
+    final found = await client.getOwnRequests(page: page);
+    return (
+      items: [for (final request in found.items) ?TitleRequest.of(request, client.session.product)],
+      more: found.hasMore,
+    );
+  }
+
+  /// Takes a request back that nobody has approved yet.
+  Future<void> cancel(TitleRequest request) async {
+    await source?.client.deleteRequest(request.id);
+    await lookUp(request.entry, again: true);
+  }
 
   /// Films and series of an answer, which also says where each one stands.
   List<CatalogItem> _remember(List<CatalogItem>? items) {

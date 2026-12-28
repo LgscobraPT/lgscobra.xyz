@@ -2,6 +2,12 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.34.0
+
+- A Requests tab: find any film, series or anime, see what is popular right now, and ask for it with one press.
+- My requests shows how each one is going, from waiting for approval to being on the server. One that is still waiting can be cancelled.
+- Anime found through the search now counts as anime on the watchlist.
+
 ## 2.33.0
 
 - Watch Together fits every size: the screen and the room's options side by side in any window, a layout of its own for phones, and the whole width used on a full screen.

@@ -8,13 +8,18 @@ import '../../focus/focusable_button.dart';
 import '../../focus/focusable_wrapper.dart';
 import '../../i18n/strings.g.dart';
 import '../../media/media_kind.dart';
+import '../../services/settings_service.dart';
 import '../../theme/aurora.dart';
 import '../../theme/mono_tokens.dart';
+import '../../utils/platform_detector.dart';
 import '../../watchlist/request_desk.dart';
 import '../../watchlist/watchlist.dart';
 import '../../watchlist/watchlist_entry.dart';
 import '../../widgets/app_icon.dart';
+import '../../widgets/media_grid_delegate.dart';
 import '../../widgets/optimized_media_image.dart';
+import '../../widgets/settings_builder.dart';
+import '../../widgets/sliver_cross_axis_layout_builder.dart';
 import 'request_flow.dart';
 
 String wantedKindLabel(WatchlistEntry entry) => entry.anime
@@ -26,9 +31,17 @@ String wantedKindLabel(WatchlistEntry entry) => entry.anime
 /// A wanted title that is not on the server: its poster, and under it the
 /// button that asks for it.
 class WantedTitleCard extends StatefulWidget {
-  const WantedTitleCard({super.key, required this.entry, this.focusNode, this.onNavigateLeft, this.onNavigateUp});
+  const WantedTitleCard({
+    super.key,
+    required this.entry,
+    this.onServer = false,
+    this.focusNode,
+    this.onNavigateLeft,
+    this.onNavigateUp,
+  });
 
   final WatchlistEntry entry;
+  final bool onServer;
   final FocusNode? focusNode;
   final VoidCallback? onNavigateLeft;
   final VoidCallback? onNavigateUp;
@@ -104,7 +117,9 @@ class _WantedTitleCardState extends State<WantedTitleCard> {
           height: WantedTitleCard._controlSize,
           child: Row(
             children: [
-              Expanded(child: RequestButton(entry: entry, expand: true)),
+              Expanded(
+                child: RequestButton(entry: entry, onServer: widget.onServer, expand: true),
+              ),
               const SizedBox(width: 6),
               WatchlistToggle(entry: entry),
             ],
@@ -115,12 +130,77 @@ class _WantedTitleCardState extends State<WantedTitleCard> {
   }
 }
 
+/// A grid of [WantedTitleCard]s.
+class WantedTitleGrid extends StatelessWidget {
+  const WantedTitleGrid({
+    super.key,
+    required this.entries,
+    this.onServer,
+    this.firstFocusNode,
+    this.onNavigateLeft,
+    this.onNavigateUp,
+    this.onNearEnd,
+  });
+
+  final List<WatchlistEntry> entries;
+  final bool Function(WatchlistEntry entry)? onServer;
+  final FocusNode? firstFocusNode;
+
+  /// Out of the first column, and out of the first row.
+  final VoidCallback? onNavigateLeft;
+  final VoidCallback? onNavigateUp;
+
+  /// Called while the last rows are being built, so that more can be loaded.
+  final VoidCallback? onNearEnd;
+
+  @override
+  Widget build(BuildContext context) => SettingValueBuilder<int>(
+    pref: SettingsService.libraryDensity,
+    builder: (context, density, _) => SliverPadding(
+      padding: EdgeInsets.symmetric(horizontal: PlatformDetector.pageGutter(context)),
+      sliver: SliverCrossAxisLayoutBuilder(
+        builder: (context, extent) {
+          final geometry = MediaGridGeometry.resolve(context: context, crossAxisExtent: extent, density: density);
+          // The cards of the library's grids keep a margin inside their cell.
+          final columns = geometry.columnCount;
+          final spacing = geometry.spacing + 12;
+          final width = (extent - spacing * (columns - 1)) / columns;
+          return SliverGrid.builder(
+            addAutomaticKeepAlives: false,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: columns,
+              crossAxisSpacing: spacing,
+              mainAxisSpacing: 24,
+              mainAxisExtent: WantedTitleCard.heightFor(context, width),
+            ),
+            itemCount: entries.length,
+            itemBuilder: (context, index) {
+              if (index >= entries.length - columns) onNearEnd?.call();
+              final entry = entries[index];
+              return WantedTitleCard(
+                key: ValueKey(entry.idKeys.firstOrNull ?? entry.titleKey),
+                entry: entry,
+                onServer: onServer?.call(entry) ?? false,
+                focusNode: index == 0 ? firstFocusNode : null,
+                onNavigateLeft: index % columns == 0 ? onNavigateLeft : null,
+                onNavigateUp: index < columns ? onNavigateUp : null,
+              );
+            },
+          );
+        },
+      ),
+    ),
+  );
+}
+
 /// A title found outside the server, as a row with what can be done about it.
 class WantedTitleRow extends StatelessWidget {
   const WantedTitleRow({
     super.key,
     required this.entry,
     this.overview,
+    this.note,
+    this.actions,
     this.onServer = false,
     this.focusNode,
     this.onNavigateLeft,
@@ -129,6 +209,12 @@ class WantedTitleRow extends StatelessWidget {
 
   final WatchlistEntry entry;
   final String? overview;
+
+  /// A line under the title.
+  final String? note;
+
+  /// Takes the place of asking for the title and putting it on the list.
+  final List<Widget>? actions;
   final bool onServer;
   final FocusNode? focusNode;
   final VoidCallback? onNavigateLeft;
@@ -141,11 +227,9 @@ class WantedTitleRow extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final narrow = constraints.maxWidth < 560;
-        final actions = [
-          RequestButton(entry: entry, onServer: onServer),
-          const SizedBox(width: 8),
-          WatchlistToggle(entry: entry),
-        ];
+        final actions =
+            this.actions ??
+            [RequestButton(entry: entry, onServer: onServer), const SizedBox(width: 8), WatchlistToggle(entry: entry)];
         final posterWidth = narrow ? 68.0 : 84.0;
         void open() => openWantedTitle(context, entry);
         Widget focusable({required double radius, required Widget child}) => FocusableWrapper(
@@ -183,10 +267,14 @@ class WantedTitleRow extends StatelessWidget {
                     children: [
                       GestureDetector(
                         onTap: open,
-                        child: _TitleLines(entry: entry),
+                        child: _TitleLines(entry: entry, note: note),
                       ),
                       const SizedBox(height: 10),
-                      Row(mainAxisSize: .min, children: actions),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Row(mainAxisSize: .min, children: actions),
+                      ),
                     ],
                   ),
                 ),
@@ -215,7 +303,7 @@ class WantedTitleRow extends StatelessWidget {
                               crossAxisAlignment: .start,
                               mainAxisSize: .min,
                               children: [
-                                _TitleLines(entry: entry),
+                                _TitleLines(entry: entry, note: note),
                                 if (overview != null && overview.isNotEmpty) ...[
                                   const SizedBox(height: 6),
                                   Text(
@@ -245,9 +333,10 @@ class WantedTitleRow extends StatelessWidget {
 }
 
 class _TitleLines extends StatelessWidget {
-  const _TitleLines({required this.entry, this.compact = false});
+  const _TitleLines({required this.entry, this.note, this.compact = false});
 
   final WatchlistEntry entry;
+  final String? note;
   final bool compact;
 
   @override
@@ -269,6 +358,13 @@ class _TitleLines extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: TextStyle(color: tk.textMuted, fontSize: compact ? 12 : 13, height: 1.4),
         ),
+        if (note case final note?)
+          Text(
+            note,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: tk.textMuted, fontSize: 13, height: 1.4),
+          ),
       ],
     );
   }
@@ -331,7 +427,7 @@ class _RequestButtonState extends State<RequestButton> {
     if (standing == RequestStanding.open) {
       return FocusableButton(
         onPressed: _busy ? null : _request,
-        child: _Pill(
+        child: TitlePill(
           onTap: _busy ? null : _request,
           expand: widget.expand,
           filled: true,
@@ -342,7 +438,7 @@ class _RequestButtonState extends State<RequestButton> {
       );
     }
     final onServer = standing == RequestStanding.onServer;
-    return _Pill(
+    return TitlePill(
       expand: widget.expand,
       icon: onServer ? Symbols.check_circle_rounded : Symbols.schedule_rounded,
       label: onServer ? t.watchlist.availableNow : t.seerr.statusRequested,
@@ -378,8 +474,9 @@ class WatchlistToggle extends StatelessWidget {
   }
 }
 
-class _Pill extends StatelessWidget {
-  const _Pill({
+class TitlePill extends StatelessWidget {
+  const TitlePill({
+    super.key,
     required this.icon,
     required this.label,
     this.onTap,
@@ -521,7 +618,7 @@ class WantedTitlePreview extends StatelessWidget {
           Expanded(child: _TitleLines(entry: entry)),
           if (onServer) ...[
             const SizedBox(width: 12),
-            _Pill(icon: Symbols.check_circle_rounded, label: t.watchlist.availableNow),
+            TitlePill(icon: Symbols.check_circle_rounded, label: t.watchlist.availableNow),
           ],
         ],
       ),

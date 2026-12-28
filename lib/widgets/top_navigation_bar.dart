@@ -239,7 +239,7 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
     // Labels need roughly this much each before they would meet the actions.
     final inlineCount = widget.isOffline
         ? 0
-        : math.min(TopNavigationBar.maxInlineLibraries, math.max(0, ((width - 620) / 110).floor()));
+        : math.min(TopNavigationBar.maxInlineLibraries, math.max(0, ((width - 730) / 110).floor()));
     final inline = libraries.take(inlineCount).toList();
     final overflow = libraries.skip(inlineCount).toList();
     final tabIds = {for (final tab in widget.tabs) tab.id};

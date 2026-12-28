@@ -29,11 +29,15 @@ SeerrMedia _$SeerrMediaFromJson(Map<String, dynamic> json) => SeerrMedia(
   originCountry: (json['originCountry'] as List<dynamic>?)
       ?.map((e) => e as String)
       .toList(),
+  genreIds: (json['genreIds'] as List<dynamic>?)
+      ?.map((e) => (e as num).toInt())
+      .toList(),
 );
 
 SeerrMediaInfo _$SeerrMediaInfoFromJson(Map<String, dynamic> json) =>
     SeerrMediaInfo(
       id: (json['id'] as num?)?.toInt(),
+      mediaType: json['mediaType'] as String?,
       tmdbId: (json['tmdbId'] as num?)?.toInt(),
       tvdbId: (json['tvdbId'] as num?)?.toInt(),
       statusCode: (json['status'] as num?)?.toInt(),
