@@ -97,6 +97,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$services$en services = Translations$services$en.internal(_root);
 	late final Translations$addServer$en addServer = Translations$addServer$en.internal(_root);
 	late final Translations$deepLinks$en deepLinks = Translations$deepLinks$en.internal(_root);
+	late final Translations$yearReview$en yearReview = Translations$yearReview$en.internal(_root);
 }
 
 // Path: cinema
@@ -6570,6 +6571,105 @@ class Translations$deepLinks$en {
 	String get copied => 'Link copied';
 }
 
+// Path: yearReview
+class Translations$yearReview$en {
+	Translations$yearReview$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Year in review'
+	String get title => 'Year in review';
+
+	/// en: 'Your ${year}'
+	String yours({required Object year}) => 'Your ${year}';
+
+	/// en: 'Everything so far'
+	String get everything => 'Everything so far';
+
+	/// en: 'All time'
+	String get allTime => 'All time';
+
+	/// en: 'hours watched'
+	String get hoursWatched => 'hours watched';
+
+	/// en: 'minutes watched'
+	String get minutesWatched => 'minutes watched';
+
+	/// en: '(one) {${n} hour} (other) {${n} hours}'
+	String hours({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} hour',
+		other: '${n} hours',
+	);
+
+	/// en: '(one) {${n} film} (other) {${n} films}'
+	String films({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} film',
+		other: '${n} films',
+	);
+
+	/// en: '(one) {${n} episode} (other) {${n} episodes}'
+	String episodes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} episode',
+		other: '${n} episodes',
+	);
+
+	/// en: '(one) {That is ${n} full day and night.} (other) {That is ${n} full days and nights.}'
+	String fullDays({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'That is ${n} full day and night.',
+		other: 'That is ${n} full days and nights.',
+	);
+
+	/// en: '${month} was your biggest month'
+	String busiestMonth({required Object month}) => '${month} was your biggest month';
+
+	/// en: '${time} in front of the screen'
+	String inMonth({required Object time}) => '${time} in front of the screen';
+
+	/// en: 'Your films'
+	String get topFilms => 'Your films';
+
+	/// en: 'Your series'
+	String get topSeries => 'Your series';
+
+	/// en: 'Mostly ${genre}'
+	String topGenre({required Object genre}) => 'Mostly ${genre}';
+
+	/// en: '${name}, ${year}'
+	String summary({required Object name, required Object year}) => '${name}, ${year}';
+
+	/// en: '${name}, so far'
+	String summaryAll({required Object name}) => '${name}, so far';
+
+	/// en: 'Counted from the last time each title was watched. Titles no longer on the server are left out.'
+	String get howCounted => 'Counted from the last time each title was watched. Titles no longer on the server are left out.';
+
+	/// en: 'Nothing here yet'
+	String get empty => 'Nothing here yet';
+
+	/// en: 'Films and episodes show up here once you have watched them.'
+	String get emptyHint => 'Films and episodes show up here once you have watched them.';
+
+	/// en: 'Your history could not be loaded.'
+	String get failed => 'Your history could not be loaded.';
+
+	/// en: 'Your ${year} is ready'
+	String ready({required Object year}) => 'Your ${year} is ready';
+
+	/// en: 'The hours, films and series that made your year.'
+	String get readyHint => 'The hours, films and series that made your year.';
+
+	/// en: 'See it'
+	String get open => 'See it';
+
+	/// en: 'Next'
+	String get next => 'Next';
+
+	/// en: 'Previous'
+	String get previous => 'Previous';
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$en {
 	Translations$appIcon$names$en.internal(this._root);
@@ -11075,6 +11175,32 @@ extension on Translations {
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Open as ${name}',
 			'deepLinks.copy' => 'Copy',
 			'deepLinks.copied' => 'Link copied',
+			'yearReview.title' => 'Year in review',
+			'yearReview.yours' => ({required Object year}) => 'Your ${year}',
+			'yearReview.everything' => 'Everything so far',
+			'yearReview.allTime' => 'All time',
+			'yearReview.hoursWatched' => 'hours watched',
+			'yearReview.minutesWatched' => 'minutes watched',
+			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} hour', other: '${n} hours', ), 
+			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} film', other: '${n} films', ), 
+			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} episode', other: '${n} episodes', ), 
+			'yearReview.fullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'That is ${n} full day and night.', other: 'That is ${n} full days and nights.', ), 
+			'yearReview.busiestMonth' => ({required Object month}) => '${month} was your biggest month',
+			'yearReview.inMonth' => ({required Object time}) => '${time} in front of the screen',
+			'yearReview.topFilms' => 'Your films',
+			'yearReview.topSeries' => 'Your series',
+			'yearReview.topGenre' => ({required Object genre}) => 'Mostly ${genre}',
+			'yearReview.summary' => ({required Object name, required Object year}) => '${name}, ${year}',
+			'yearReview.summaryAll' => ({required Object name}) => '${name}, so far',
+			'yearReview.howCounted' => 'Counted from the last time each title was watched. Titles no longer on the server are left out.',
+			'yearReview.empty' => 'Nothing here yet',
+			'yearReview.emptyHint' => 'Films and episodes show up here once you have watched them.',
+			'yearReview.failed' => 'Your history could not be loaded.',
+			'yearReview.ready' => ({required Object year}) => 'Your ${year} is ready',
+			'yearReview.readyHint' => 'The hours, films and series that made your year.',
+			'yearReview.open' => 'See it',
+			'yearReview.next' => 'Next',
+			'yearReview.previous' => 'Previous',
 			_ => null,
 		};
 	}

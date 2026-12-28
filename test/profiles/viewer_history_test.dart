@@ -134,4 +134,23 @@ void main() {
     ViewerHistory.select('viewer-a');
     expect(ViewerHistory.active!['m'], isNull);
   });
+
+  test('counts each time a title is watched to the end once', () {
+    ViewerHistory.select('viewer-a');
+    final history = ViewerHistory.active!;
+    void watchToTheEnd() {
+      for (final fraction in [0.1, 0.5, 0.92, 0.95, 1.0]) {
+        history.report('m', position: hour * fraction, duration: hour);
+      }
+    }
+
+    watchToTheEnd();
+    expect(history['m']!.plays, 1);
+    watchToTheEnd();
+    expect(history['m']!.plays, 2);
+    expect(WatchEntry.fromJson(history['m']!.toJson())!.plays, 2);
+    expect(WatchEntry.fromJson([0, 1, 5, null, null])!.plays, 1);
+    history.mark('m', played: false);
+    expect(history['m']!.plays, 0);
+  });
 }

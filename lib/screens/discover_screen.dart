@@ -39,6 +39,8 @@ import '../widgets/loading_indicator_box.dart';
 import '../widgets/profile_switching_overlay.dart';
 import 'profile/profile_switch_screen.dart';
 import 'profile/profile_teardown.dart';
+import 'year_review/year_review_invite.dart';
+import 'year_review/year_review_screen.dart';
 import '../profiles/active_profile_provider.dart';
 import '../profiles/profile.dart';
 import '../profiles/profile_activation.dart';
@@ -841,6 +843,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
         ),
       if (switchable.isNotEmpty) const AppMenuDivider(),
       AppMenuItem<String>(value: 'manage_profiles', icon: Symbols.group_rounded, label: t.profiles.sectionTitle),
+      AppMenuItem<String>(value: 'year_review', icon: Symbols.auto_awesome_rounded, label: t.yearReview.title),
       AppMenuItem<String>(value: 'settings', icon: Symbols.settings_rounded, label: t.common.settings),
       AppMenuItem<String>(value: 'logout', icon: Symbols.logout_rounded, label: t.common.logout),
     ];
@@ -854,6 +857,10 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     }
     if (value == 'manage_profiles') {
       _handleSwitchProfile(context);
+      return;
+    }
+    if (value == 'year_review') {
+      unawaited(openYearReview(context));
       return;
     }
     if (value == 'settings') {
@@ -1078,6 +1085,17 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                       onNavigateToSidebar: _navigateToSidebar,
                     ),
                   ),
+
+                SliverToBoxAdapter(
+                  child: ExcludeFocus(
+                    child: Builder(
+                      builder: (context) {
+                        final profileId = context.select<ActiveProfileProvider, String?>((p) => p.activeId);
+                        return YearReviewInvite(key: ValueKey(profileId), profileId: profileId);
+                      },
+                    ),
+                  ),
+                ),
 
                 // Recommendation Hubs (Trending, Top in Genre, etc.)
                 for (int i = 0; i < _hubs.length; i++)

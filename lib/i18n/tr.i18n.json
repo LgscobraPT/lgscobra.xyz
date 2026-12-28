@@ -2730,5 +2730,45 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "yearReview": {
+    "title": "",
+    "yours": "",
+    "everything": "",
+    "allTime": "",
+    "hoursWatched": "",
+    "minutesWatched": "",
+    "hours": {
+      "one": "",
+      "other": ""
+    },
+    "films": {
+      "one": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "fullDays": {
+      "one": "",
+      "other": ""
+    },
+    "busiestMonth": "",
+    "inMonth": "",
+    "topFilms": "",
+    "topSeries": "",
+    "topGenre": "",
+    "summary": "",
+    "summaryAll": "",
+    "howCounted": "",
+    "empty": "",
+    "emptyHint": "",
+    "failed": "",
+    "ready": "",
+    "readyHint": "",
+    "open": "",
+    "next": "",
+    "previous": ""
   }
 }
