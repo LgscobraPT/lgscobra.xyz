@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'hover_preview.dart';
 import '../media/media_item.dart';
 import '../services/settings_service.dart';
 import 'media_grid_delegate.dart';
@@ -128,7 +129,7 @@ class MediaCardSliverLayout extends StatelessWidget {
             );
             onGridGeometry?.call(geometry);
             final layoutEpoch = gridEpochBuilder?.call(geometry);
-            return SliverGrid.builder(
+            final grid = SliverGrid.builder(
               addAutomaticKeepAlives: false,
               addSemanticIndexes: false,
               gridDelegate: geometry.delegate,
@@ -146,6 +147,7 @@ class MediaCardSliverLayout extends StatelessWidget {
                 ),
               ),
             );
+            return HoverPreview.movesTitles(context) ? SliverHoverPreviewRow(sliver: grid) : grid;
           },
         ),
       ),

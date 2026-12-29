@@ -25,10 +25,11 @@ import '../utils/platform_detector.dart';
 import '../utils/provider_extensions.dart';
 import 'app_icon.dart';
 import 'home_stage.dart';
+import 'media_card.dart';
 import 'optimized_media_image.dart';
 
-/// The card that grows out of a poster under the mouse and plays a piece of
-/// the film. One at a time, desktop only.
+/// A title that widens where it stands when the mouse rests on it, pushing its
+/// neighbours aside, and plays a piece of the film. One at a time, desktop only.
 abstract final class HoverPreview {
   /// How long the mouse rests on a poster before its card opens.
   static const _dwell = Duration(milliseconds: 320);
@@ -50,8 +51,21 @@ abstract final class HoverPreview {
       !item.isCatalogItem &&
       (item.isMovie || item.isShow || item.isSeason || item.isEpisode);
 
+  /// Whether titles make room for each other here.
+  static bool movesTitles(BuildContext context) => PlatformDetector.usesTopNavigation(context);
+
   /// Closes the open preview, if any.
   static void dismiss() => _open?.close();
+
+  /// Closes the open title unless the mouse is on it, or on a neighbour that
+  /// is about to take over from it.
+  static void _closeIfLeft() {
+    Timer(const Duration(milliseconds: 90), () {
+      final open = _open;
+      if (open == null || open.entered || identical(_hovered?._slide, open.slide)) return;
+      open.close();
+    });
+  }
 
   /// Where the mouse was when the page last scrolled. Posters pass under it
   /// then, and no card opens until it has moved on from there.
@@ -88,7 +102,7 @@ abstract final class HoverPreview {
     final open = _open;
     if (open == null) return;
     final tookIt = open.covers(event.position);
-    open.close();
+    open.close(duration: _RowSlide.hurried);
     if (tookIt) _passOn(event);
   }
 
@@ -104,10 +118,177 @@ abstract final class HoverPreview {
   }
 }
 
+/// The titles that stand side by side in [sliver] and make room for the one
+/// under the mouse.
+class SliverHoverPreviewRow extends StatefulWidget {
+  const SliverHoverPreviewRow({super.key, required this.sliver});
+
+  final Widget sliver;
+
+  @override
+  State<SliverHoverPreviewRow> createState() => _SliverHoverPreviewRowState();
+}
+
+class _SliverHoverPreviewRowState extends State<SliverHoverPreviewRow> with SingleTickerProviderStateMixin {
+  late final _RowSlide _slide = _RowSlide(this);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // A page that goes out of sight stands still, and its cards with it.
+    if (!TickerMode.valuesOf(context).enabled) _slide.clear();
+  }
+
+  @override
+  void dispose() {
+    _slide.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => _RowScope(
+    slide: _slide,
+    child: _SliverMovedHits(slide: _slide, sliver: widget.sliver),
+  );
+}
+
+class _RowScope extends InheritedWidget {
+  const _RowScope({required this.slide, required super.child});
+
+  final _RowSlide slide;
+
+  @override
+  bool updateShouldNotify(_RowScope oldWidget) => !identical(slide, oldWidget.slide);
+}
+
+/// Moves a row: the open title, the one closing and all their neighbours run
+/// on this one clock, so their edges stay together.
+class _RowSlide {
+  _RowSlide(TickerProvider vsync) : _clock = AnimationController(vsync: vsync, value: 1) {
+    _clock.addStatusListener((status) {
+      if (status != AnimationStatus.completed) return;
+      for (final card in cards.toList()) {
+        card.isClosed ? card.remove() : card.settled.value = true;
+      }
+    });
+  }
+
+  static const opening = Duration(milliseconds: 420);
+  static const closing = Duration(milliseconds: 260);
+
+  /// Out of the way of a page that scrolls.
+  static const hurried = Duration(milliseconds: 150);
+  static const Curve _curve = Cubic(0.4, 0, 0.15, 1);
+
+  final AnimationController _clock;
+  final Set<_HoverPreviewRegionState> regions = {};
+
+  /// The open title and those still closing.
+  final List<_PreviewHandle> cards = [];
+  bool _disposed = false;
+
+  Listenable get ticks => _clock;
+  double get progress => _curve.transform(_clock.value);
+
+  _PreviewHandle? get open => cards.where((card) => !card.isClosed).firstOrNull;
+
+  /// Sends everything from where it is now to where it belongs.
+  void run(Duration duration) {
+    if (_disposed) return;
+    final open = this.open;
+    final opened = open?.region.rest;
+    for (final region in regions) {
+      final rest = region.rest;
+      final target = open == null || opened == null || rest == null || !_sameLine(opened, rest)
+          ? 0.0
+          : open.pushOn(rest, opened);
+      region.push = (from: region.shift, to: identical(region, open?.region) ? 0 : target);
+    }
+    for (final card in cards) {
+      card.aim();
+    }
+    _clock
+      ..duration = duration
+      ..forward(from: 0);
+  }
+
+  static bool _sameLine(Rect a, Rect b) => (a.center.dy - b.center.dy).abs() < math.min(a.height, b.height) / 2;
+
+  /// The neighbour that is seen at [position] (in [view]'s own coordinates)
+  /// while a title is open, and whether the row was moved there at all.
+  ({bool moved, RenderBox? box}) at(Offset position, RenderObject view) {
+    final open = this.open;
+    if (open == null) return (moved: false, box: null);
+    final line = open.region.box;
+    if (line == null) return (moved: false, box: null);
+    final lineRect = MatrixUtils.transformRect(line.getTransformTo(view), Offset.zero & line.size);
+    if (position.dy < lineRect.top || position.dy >= lineRect.bottom) return (moved: false, box: null);
+    for (final region in regions) {
+      final box = region.box;
+      if (box == null || identical(region, open.region)) continue;
+      final rect = MatrixUtils.transformRect(box.getTransformTo(view), Offset.zero & box.size);
+      if (rect.translate(region.shift, 0).contains(position)) return (moved: true, box: box);
+    }
+    return (moved: true, box: null);
+  }
+
+  double shiftOf(RenderBox box) => regions.where((region) => identical(region.box, box)).firstOrNull?.shift ?? 0;
+
+  /// Takes every card away at once.
+  void clear() {
+    for (final card in cards.toList()) {
+      card.close(immediately: true);
+    }
+  }
+
+  void dispose() {
+    _disposed = true;
+    clear();
+    _clock.dispose();
+  }
+}
+
+/// Finds titles where they are seen instead of where the list laid them out.
+class _SliverMovedHits extends SingleChildRenderObjectWidget {
+  const _SliverMovedHits({required this.slide, required Widget sliver}) : super(child: sliver);
+
+  final _RowSlide slide;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderSliverMovedHits(slide);
+}
+
+class _RenderSliverMovedHits extends RenderProxySliver {
+  _RenderSliverMovedHits(this.slide);
+
+  /// Lives as long as the row's state, as this does.
+  final _RowSlide slide;
+
+  @override
+  bool hitTest(SliverHitTestResult result, {required double mainAxisPosition, required double crossAxisPosition}) {
+    final position = constraints.axis == Axis.horizontal
+        ? Offset(mainAxisPosition, crossAxisPosition)
+        : Offset(crossAxisPosition, mainAxisPosition);
+    final (:moved, :box) = slide.at(position, this);
+    if (!moved) {
+      return super.hitTest(result, mainAxisPosition: mainAxisPosition, crossAxisPosition: crossAxisPosition);
+    }
+    if (box == null) return false;
+    return BoxHitTestResult.wrap(result).addWithPaintTransform(
+      transform: Matrix4.translationValues(slide.shiftOf(box), 0, 0)..multiply(box.getTransformTo(this)),
+      position: position,
+      hitTest: (result, position) => box.hitTest(result, position: position),
+    );
+  }
+}
+
+/// A title that makes room for its neighbours, and widens itself under the
+/// mouse if it has an [item] to show.
 class HoverPreviewRegion extends StatefulWidget {
   const HoverPreviewRegion({super.key, required this.item, required this.onOpen, required this.child});
 
-  final MediaItem item;
+  /// Null for a title that only makes room.
+  final MediaItem? item;
 
   /// Opens the title, as a click on the card does.
   final VoidCallback onOpen;
@@ -117,10 +298,34 @@ class HoverPreviewRegion extends StatefulWidget {
   State<HoverPreviewRegion> createState() => _HoverPreviewRegionState();
 }
 
-class _HoverPreviewRegionState extends State<HoverPreviewRegion> {
+class _HoverPreviewRegionState extends State<HoverPreviewRegion> with SingleTickerProviderStateMixin {
   Timer? _glance;
   Timer? _dwell;
   _PreviewHandle? _handle;
+  _RowSlide? _slide;
+
+  /// For a title that stands alone.
+  _RowSlide? _ownSlide;
+
+  /// Where the row moves this title, and from where.
+  ({double from, double to}) push = (from: 0, to: 0);
+
+  double get shift {
+    final slide = _slide;
+    return slide == null ? 0 : push.from + (push.to - push.from) * slide.progress;
+  }
+
+  RenderBox? get box {
+    if (!mounted) return null;
+    final box = context.findRenderObject();
+    return box is RenderBox && box.attached && box.hasSize ? box : null;
+  }
+
+  /// Where the title stands in the window when nothing is open.
+  Rect? get rest {
+    final box = this.box;
+    return box == null ? null : box.localToGlobal(Offset.zero) & box.size;
+  }
 
   @override
   void initState() {
@@ -129,15 +334,28 @@ class _HoverPreviewRegionState extends State<HoverPreviewRegion> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final slide = context.dependOnInheritedWidgetOfExactType<_RowScope>()?.slide ?? (_ownSlide ??= _RowSlide(this));
+    if (identical(slide, _slide)) return;
+    _handle?.close(immediately: true);
+    _slide?.regions.remove(this);
+    push = (from: 0, to: 0);
+    _slide = slide..regions.add(this);
+  }
+
+  @override
   void dispose() {
     _cancel();
     _handle?.close(immediately: true);
+    _slide?.regions.remove(this);
+    _ownSlide?.dispose();
     if (HoverPreview._hovered == this) HoverPreview._hovered = null;
     HoverPreview._removeRegion();
     super.dispose();
   }
 
-  /// Opens the card once the mouse has rested here for [dwell].
+  /// Opens the title once the mouse has rested here for [dwell].
   void _await(Duration dwell) {
     _cancel();
     _glance = Timer(HoverPreview._glance, _prepare);
@@ -149,172 +367,391 @@ class _HoverPreviewRegionState extends State<HoverPreviewRegion> {
     _dwell?.cancel();
   }
 
-  /// The poster and the space around it, or null where no card may open.
+  /// The title and the space around it, or null where none may open.
   ({OverlayState overlay, Rect card, Size bounds})? _place() {
     if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) return null;
     final overlay = Overlay.of(context);
-    final box = context.findRenderObject();
+    final box = this.box;
     final overlayBox = overlay.context.findRenderObject();
-    if (box is! RenderBox || overlayBox is! RenderBox || !box.hasSize) return null;
+    if (box == null || overlayBox is! RenderBox) return null;
     final card = box.localToGlobal(Offset.zero, ancestor: overlayBox) & box.size;
     return (overlay: overlay, card: card, bounds: overlayBox.size);
   }
 
   void _prepare() {
     final place = _place();
-    if (place == null) return;
-    final client = context.getMediaClientForItemOrNull(widget.item);
-    final layout = _PreviewLayout(place.card, place.bounds);
+    final item = widget.item;
+    if (place == null || item == null) return;
+    _prepareArt();
+    _PreviewPlayback.prepare(item, context.getMediaClientForItemOrNull(item));
+  }
+
+  void _prepareArt() {
+    final place = _place();
+    final item = widget.item;
+    if (place == null || item == null) return;
+    final client = context.getMediaClientForItemOrNull(item);
+    final size = _PreviewLayout.sizeFor(place.card, place.bounds);
     unawaited(
       OptimizedMediaImage.precache(
         context,
         client: client,
-        imagePath: _previewArt(widget.item),
-        width: layout.width,
-        height: layout.mediaHeight,
+        imagePath: _previewArt(item),
+        width: size.width,
+        height: size.height - _PreviewLayout.infoHeight,
         imageType: ImageType.art,
       ),
     );
-    _PreviewPlayback.prepare(widget.item, client);
+  }
+
+  /// The titles on either side, where the mouse is likely to go next.
+  void _prepareNeighbours(Rect card) {
+    for (final region in _slide!.regions) {
+      final rest = identical(region, this) ? null : region.rest;
+      if (rest == null || !_RowSlide._sameLine(rest, card)) continue;
+      if ((rest.center.dx - card.center.dx).abs() < card.width * 1.5) region._prepareArt();
+    }
   }
 
   void _show() {
     final place = _place();
-    if (place == null) return;
-    HoverPreview.dismiss();
+    final item = widget.item;
+    final slide = _slide;
+    if (place == null || item == null || slide == null || _handle != null) return;
+    final before = HoverPreview._open;
+    // A neighbour closes in the same movement that opens this one.
+    if (before != null) before.close(run: !identical(before.slide, slide));
+    final layout = _PreviewLayout(place.card, place.bounds, _mouse - _overlayOrigin(place.overlay));
+    final page = _PageDrift.of(context);
+    page.bringIntoView(layout);
     _handle = _PreviewHandle(
+      region: this,
+      page: page,
+      slide: slide,
       overlay: place.overlay,
-      item: widget.item,
-      client: context.getMediaClientForItemOrNull(widget.item),
-      card: place.card,
-      bounds: place.bounds,
+      item: item,
+      client: context.getMediaClientForItemOrNull(item),
+      layout: layout,
       onOpen: widget.onOpen,
       theme: InheritedTheme.capture(from: context, to: place.overlay.context),
       onClosed: () => _handle = null,
     );
+    slide.run(_RowSlide.opening);
+    _prepareNeighbours(place.card);
   }
+
+  static Offset _overlayOrigin(OverlayState overlay) =>
+      (overlay.context.findRenderObject()! as RenderBox).localToGlobal(Offset.zero);
+
+  Offset _mouse = Offset.zero;
 
   @override
   Widget build(BuildContext context) {
+    final moved = _Pushed(
+      region: this,
+      slide: _slide!,
+      child: RepaintBoundary(child: widget.child),
+    );
+    if (widget.item == null) return moved;
     return Listener(
-      onPointerDown: (_) => _cancel(),
+      onPointerDown: (_) {
+        _cancel();
+        HoverPreview.dismiss();
+      },
       child: MouseRegion(
         onEnter: (event) {
+          _mouse = event.position;
           // A held button is a drag or a click in progress, not a look.
           if (event.buttons != 0) return;
           HoverPreview._hovered = this;
           _cancel();
           if (HoverPreview._restsAfterScroll(event.position)) return;
           final closed = HoverPreview._sinceClosed;
-          final onAStreak = closed.isRunning && closed.elapsed < HoverPreview._streak;
+          final onAStreak = HoverPreview._open != null || (closed.isRunning && closed.elapsed < HoverPreview._streak);
           _await(onAStreak ? HoverPreview._nextDwell : HoverPreview._dwell);
         },
         onHover: (event) {
+          _mouse = event.position;
           if (HoverPreview._scrolledAt == null || HoverPreview._restsAfterScroll(event.position)) return;
           _await(HoverPreview._dwell);
         },
         onExit: (_) {
           if (HoverPreview._hovered == this) HoverPreview._hovered = null;
           _cancel();
-          _handle?.scheduleCloseUnlessEntered();
+          HoverPreview._closeIfLeft();
         },
-        child: widget.child,
+        child: moved,
       ),
     );
+  }
+}
+
+/// Paints a title where its row has moved it.
+class _Pushed extends SingleChildRenderObjectWidget {
+  const _Pushed({required this.region, required this.slide, required super.child});
+
+  final _HoverPreviewRegionState region;
+  final _RowSlide slide;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderPushed(region, slide);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderPushed renderObject) => renderObject.slide = slide;
+}
+
+class _RenderPushed extends RenderProxyBox {
+  _RenderPushed(this._region, this._slide);
+
+  final _HoverPreviewRegionState _region;
+  _RowSlide _slide;
+  double _painted = 0;
+  bool _paintedHidden = false;
+
+  /// Once the open card covers the poster, nothing of it may peek out.
+  bool get _hidden => (_region._handle?.now.shown ?? 0) >= 0.5;
+
+  set slide(_RowSlide value) {
+    if (identical(value, _slide)) return;
+    if (attached) _slide.ticks.removeListener(_tick);
+    _slide = value;
+    if (attached) _slide.ticks.addListener(_tick);
+    markNeedsPaint();
+  }
+
+  void _tick() {
+    if (_region.shift != _painted || _hidden != _paintedHidden) markNeedsPaint();
+  }
+
+  @override
+  void attach(PipelineOwner owner) {
+    super.attach(owner);
+    _slide.ticks.addListener(_tick);
+  }
+
+  @override
+  void detach() {
+    _slide.ticks.removeListener(_tick);
+    super.detach();
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    _painted = _region.shift;
+    _paintedHidden = _hidden;
+    if (_paintedHidden) return;
+    super.paint(context, offset.translate(_painted, 0));
   }
 }
 
 String? _previewArt(MediaItem item) =>
     item.heroArtCandidates(containerAspectRatio: 16 / 9).firstOrNull ?? item.thumbPath;
 
-/// Where the card stands: over its poster, as far as the window allows.
+/// How far a title at [card] widens, and to which side.
 class _PreviewLayout {
-  _PreviewLayout(this.card, Size bounds)
-    : width = math.min<double>(math.max<double>(card.width * 1.28, 380), bounds.width - 32),
-      _bounds = bounds;
+  _PreviewLayout(this.card, Size bounds, Offset mouse) {
+    final size = sizeFor(card, bounds);
+    // In line with the first and last title of the page, wherever they stand.
+    final low = card.left < 0 ? _margin : math.min(_margin, card.left);
+    final high = bounds.width - (card.right > bounds.width ? _margin : math.min(_margin, bounds.width - card.right));
+    final (left, right) = _along(card.left, card.right, size.width, low, high, mouse.dx);
+    final (top, bottom) = _along(card.top, card.bottom, size.height, 76, bounds.height - 16, mouse.dy);
+    open = Offset(left, top) & size;
+    missing = Offset(right, bottom);
+  }
 
-  static const double _infoHeight = 142;
+  /// Where a title of [extent] goes that stood from [start] to [end], and how
+  /// far that lies outside [low] to [high].
+  ///
+  /// It never gets out of its old place, so that its neighbours are only ever
+  /// pushed away, and never out from under the mouse.
+  static (double from, double missing) _along(
+    double start,
+    double end,
+    double extent,
+    double low,
+    double high,
+    double mouse,
+  ) {
+    var from = (start + end - extent) / 2;
+    from = from.clamp(low, math.max(low, high - extent)).toDouble();
+    from = from.clamp(mouse - extent + 8, mouse - 8).toDouble();
+    from = from.clamp(end - extent, math.max(start, end - extent)).toDouble();
+    final within = from.clamp(low, math.max(low, high - extent)).clamp(mouse - extent + 1, mouse - 1).toDouble();
+    return (from, within - from);
+  }
+
+  static const double _margin = PlatformDetector.desktopPageGutter - 3;
+
+  static const double infoHeight = 74;
+  static const double _leastWidth = 380;
+
+  /// As tall as the title was, unless that leaves too little for a picture.
+  static Size sizeFor(Rect card, Size bounds) {
+    final height = math.max(card.height, _leastWidth * 9 / 16 + infoHeight);
+    final most = math.max(_leastWidth, bounds.width * 0.45);
+    final width = math.max(math.min((height - infoHeight) * 16 / 9, most), card.width * 1.15);
+    return Size(math.min(width, bounds.width - 32), height);
+  }
 
   final Rect card;
-  final Size _bounds;
-  final double width;
 
-  double get mediaHeight => width * 9 / 16;
-  double get height => mediaHeight + _infoHeight;
-  double get left => (card.center.dx - width / 2).clamp(16.0, math.max(16.0, _bounds.width - width - 16)).toDouble();
-  double get top => (card.center.dy - height / 2).clamp(76.0, math.max(76.0, _bounds.height - height - 16)).toDouble();
+  /// The open size, over the title's old place.
+  late Rect open;
 
-  /// The poster's middle within the card, which grows out of it.
-  Alignment get origin => Alignment(
-    ((card.center.dx - left) / width * 2 - 1).clamp(-1.0, 1.0),
-    ((card.center.dy - top) / height * 2 - 1).clamp(-1.0, 1.0),
+  /// How far [open] has to move to be in sight.
+  late final Offset missing;
+}
+
+/// Follows the page and the row a title stands in as they scroll.
+class _PageDrift {
+  _PageDrift._(this._across, this._down) : _startAcross = _across?.pixels ?? 0, _startDown = _down?.pixels ?? 0;
+
+  factory _PageDrift.of(BuildContext context) => _PageDrift._(
+    Scrollable.maybeOf(context, axis: Axis.horizontal)?.position,
+    Scrollable.maybeOf(context, axis: Axis.vertical)?.position,
   );
+
+  final ScrollPosition? _across;
+  final ScrollPosition? _down;
+  final double _startAcross;
+  final double _startDown;
+
+  late final Listenable changes = Listenable.merge([_across, _down]);
+
+  /// How far the title has moved since.
+  Offset get offset =>
+      Offset(_startAcross - (_across?.pixels ?? _startAcross), _startDown - (_down?.pixels ?? _startDown));
+
+  /// Scrolls a title that the window cuts off into sight while it opens. What
+  /// the page can't give, the title moves by itself.
+  void bringIntoView(_PreviewLayout layout) {
+    final moved = Offset(_scroll(_across, layout.missing.dx), _scroll(_down, layout.missing.dy));
+    layout.open = layout.open.shift(layout.missing - moved);
+  }
+
+  static double _scroll(ScrollPosition? position, double by) {
+    if (position == null || by.abs() < 1) return 0;
+    final from = position.pixels;
+    final to = (from - by).clamp(position.minScrollExtent, position.maxScrollExtent).toDouble();
+    if (to == from) return 0;
+    unawaited(position.animateTo(to, duration: _RowSlide.opening, curve: _RowSlide._curve));
+    return from - to;
+  }
 }
 
 class _PreviewHandle {
   _PreviewHandle({
+    required this.region,
+    required this.slide,
+    required this.page,
     required this.overlay,
     required this.item,
     required this.client,
-    required this.card,
-    required this.bounds,
+    required this.layout,
     required this.onOpen,
     required this.theme,
     required this.onClosed,
   }) {
     HoverPreview._open = this;
+    // The title may still be on its way back from an earlier push.
+    _from = _to = (rect: layout.card.translate(region.shift, 0), shown: 0);
+    slide.cards.add(this);
     entry = OverlayEntry(
       builder: (_) => theme.wrap(_PreviewCard(key: _key, handle: this)),
     );
     overlay.insert(entry);
   }
 
+  final _HoverPreviewRegionState region;
+  final _RowSlide slide;
+  final _PageDrift page;
   final OverlayState overlay;
   final MediaItem item;
   final MediaServerClient? client;
-  final Rect card;
-  final Size bounds;
+  final _PreviewLayout layout;
   final VoidCallback onOpen;
   final CapturedThemes theme;
   final VoidCallback onClosed;
   late final OverlayEntry entry;
   final GlobalKey<_PreviewCardState> _key = GlobalKey();
   final GlobalKey _surface = GlobalKey();
+
+  /// Whether the title has stopped growing.
+  final ValueNotifier<bool> settled = ValueNotifier(false);
   bool entered = false;
   bool _closed = false;
+  bool _removed = false;
+  Timer? _overdue;
 
   bool get isClosed => _closed;
+
+  late ({Rect rect, double shown}) _from;
+  late ({Rect rect, double shown}) _to;
+
+  /// Where the card is right now, and how much of it shows over the poster.
+  ({Rect rect, double shown}) get now {
+    final progress = slide.progress;
+    return (
+      rect: Rect.lerp(_from.rect, _to.rect, progress)!,
+      shown: _from.shown + (_to.shown - _from.shown) * progress,
+    );
+  }
+
+  /// Heads for the open size, or back to the poster wherever that goes.
+  void aim() {
+    _from = now;
+    _to = _closed ? (rect: layout.card.translate(region.push.to, 0), shown: 0) : (rect: layout.open, shown: 1);
+  }
+
+  /// How far this open card, whose own title rests at [mine], pushes the one
+  /// at [other].
+  double pushOn(Rect other, Rect mine) =>
+      other.center.dx < mine.center.dx ? layout.open.left - layout.card.left : layout.open.right - layout.card.right;
 
   bool covers(Offset position) {
     final box = _surface.currentContext?.findRenderObject();
     return box is RenderBox && box.hasSize && box.size.contains(box.globalToLocal(position));
   }
 
-  /// The card opened over the poster, so the mouse leaves one for the other.
-  void scheduleCloseUnlessEntered() {
-    Timer(const Duration(milliseconds: 90), () {
-      if (!entered) close();
-    });
-  }
-
-  void close({bool immediately = false}) {
-    if (_closed) return;
+  /// With [run] false the caller sets the row in motion itself.
+  void close({bool immediately = false, bool run = true, Duration duration = _RowSlide.closing}) {
+    if (_closed) {
+      if (immediately) _removeAfterFrame();
+      return;
+    }
     _closed = true;
     if (HoverPreview._open == this) HoverPreview._open = null;
     HoverPreview._sinceClosed
       ..reset()
       ..start();
     onClosed();
-    final card = _key.currentState;
-    if (immediately || card == null) {
-      // May run while the tree is being torn down.
-      WidgetsBinding.instance.addPostFrameCallback((_) => _remove());
-      return;
+    if (immediately || _key.currentState == null) {
+      _removeAfterFrame();
+    } else if (now.shown == 0) {
+      // It never got to show.
+      remove();
+    } else {
+      _key.currentState!.leave();
+      // Should the row stand still before it is done.
+      _overdue = Timer(duration * 2, remove);
     }
-    unawaited(card.playExit().whenComplete(_remove));
+    if (!run) return;
+    if (immediately) {
+      // The tree may be on its way out, and the row with it.
+      WidgetsBinding.instance.addPostFrameCallback((_) => slide.run(duration));
+    } else {
+      slide.run(duration);
+    }
   }
 
-  void _remove() {
+  void _removeAfterFrame() => WidgetsBinding.instance.addPostFrameCallback((_) => remove());
+
+  void remove() {
+    if (_removed) return;
+    _removed = true;
+    _overdue?.cancel();
+    slide.cards.remove(this);
     entry
       ..remove()
       ..dispose();
@@ -330,19 +767,7 @@ class _PreviewCard extends StatefulWidget {
   State<_PreviewCard> createState() => _PreviewCardState();
 }
 
-class _PreviewCardState extends State<_PreviewCard> with TickerProviderStateMixin {
-  late final AnimationController _entrance = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 260),
-    reverseDuration: const Duration(milliseconds: 130),
-  );
-  late final CurvedAnimation _curve = CurvedAnimation(
-    parent: _entrance,
-    curve: Easing.emphasizedDecelerate,
-    reverseCurve: Curves.easeIn,
-  );
-  late final Animation<double> _scale = Tween<double>(begin: 0.8, end: 1).animate(_curve);
-
+class _PreviewCardState extends State<_PreviewCard> with SingleTickerProviderStateMixin {
   /// The still over the moving picture, which it gives way to.
   late final AnimationController _still = AnimationController(
     vsync: this,
@@ -350,37 +775,29 @@ class _PreviewCardState extends State<_PreviewCard> with TickerProviderStateMixi
     duration: const Duration(milliseconds: 320),
   );
   late final Animation<double> _stillOpacity = _still.drive(CurveTween(curve: Curves.easeOut));
-  late final _PreviewLayout _layout = _PreviewLayout(widget.handle.card, widget.handle.bounds);
   late final _PreviewPlayback _playback = _PreviewPlayback(widget.handle.item, widget.handle.client);
 
   /// The picture sits in the window at fixed coordinates, so it is only shown
   /// once the card has stopped growing.
-  bool _settled = false;
+  bool get _settled => widget.handle.settled.value;
 
   MediaItem get _item => widget.handle.item;
 
   @override
   void initState() {
     super.initState();
-    unawaited(
-      _entrance.forward().then((_) {
-        if (!mounted) return;
-        setState(() => _settled = true);
-        _syncStill();
-      }),
-    );
+    widget.handle.settled.addListener(_syncStill);
     _playback.addListener(_syncStill);
     unawaited(_playback.start());
   }
 
   @override
   void dispose() {
+    widget.handle.settled.removeListener(_syncStill);
     _playback.removeListener(_syncStill);
     unawaited(_playback.stop());
     _playback.dispose();
     _still.dispose();
-    _curve.dispose();
-    _entrance.dispose();
     super.dispose();
   }
 
@@ -392,91 +809,114 @@ class _PreviewCardState extends State<_PreviewCard> with TickerProviderStateMixi
     }
   }
 
-  Future<void> playExit() async {
-    unawaited(_playback.stop());
-    try {
-      await _entrance.reverse().orCancel;
-    } on TickerCanceled {
-      // Disposed mid-exit; the entry goes either way.
-    }
-  }
+  void leave() => unawaited(_playback.stop());
 
   void _run(VoidCallback action) {
     widget.handle.close();
     action();
   }
 
+  static const _radius = BorderRadius.all(Radius.circular(14));
+
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
-    final width = _layout.width;
-    final mediaHeight = _layout.mediaHeight;
-    final radius = BorderRadius.circular(18);
+    final handle = widget.handle;
+    final size = handle.layout.open.deflate(MediaCard.gridCardPadding.left).size;
+    final mediaHeight = size.height - _PreviewLayout.infoHeight;
 
-    return Stack(
-      children: [
-        Positioned(
-          left: _layout.left,
-          top: _layout.top,
-          width: width,
-          height: _layout.height,
-          // The card is painted once; growing and fading only move the result.
-          child: _PreviewEntrance(
-            opacity: _curve,
-            scale: _scale,
-            origin: _layout.origin,
-            child: _TouchableWhileOpen(
-              key: widget.handle._surface,
-              handle: widget.handle,
+    // Laid out and painted once at its full size; the growing window on it is
+    // all that moves.
+    final content = RepaintBoundary(
+      child: Material(
+        color: tk.surface,
+        child: Column(
+          children: [
+            GestureDetector(
+              onTap: () => _run(handle.onOpen),
               child: MouseRegion(
-                onEnter: (_) => widget.handle.entered = true,
-                onExit: (_) => widget.handle.close(),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    borderRadius: radius,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Color.lerp(Colors.black, tk.auroraColors[1], 0.35)!.withValues(alpha: 0.6),
-                        blurRadius: 28,
-                        offset: const Offset(0, 12),
-                      ),
-                    ],
-                  ),
-                  child: Material(
-                    type: MaterialType.transparency,
-                    child: Column(
-                      children: [
-                        GestureDetector(
-                          onTap: () => _run(widget.handle.onOpen),
-                          child: MouseRegion(
-                            cursor: SystemMouseCursors.click,
-                            child: SizedBox(
-                              height: mediaHeight,
-                              width: width,
-                              child: ClipRRect(
-                                borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
-                                child: _buildPicture(width, mediaHeight),
-                              ),
-                            ),
-                          ),
+                cursor: SystemMouseCursors.click,
+                child: SizedBox(height: mediaHeight, width: size.width, child: _buildPicture(size.width, mediaHeight)),
+              ),
+            ),
+            Expanded(child: _buildInfo(tk)),
+          ],
+        ),
+      ),
+    );
+    final surface = MouseRegion(
+      onEnter: (_) => handle.entered = true,
+      onExit: (_) {
+        handle.entered = false;
+        HoverPreview._closeIfLeft();
+      },
+      child: content,
+    );
+
+    return AnimatedBuilder(
+      animation: Listenable.merge([handle.slide.ticks, handle.page.changes]),
+      child: surface,
+      builder: (context, child) {
+        final (:rect, :shown) = handle.now;
+        // The poster's own margin, so the gaps in the row stay as they were.
+        final window = rect.shift(handle.page.offset).deflate(MediaCard.gridCardPadding.left);
+        final full = handle.layout.open.deflate(MediaCard.gridCardPadding.left);
+        return Stack(
+          children: [
+            Positioned.fromRect(
+              rect: window,
+              child: _TouchableWhileOpen(
+                key: handle._surface,
+                handle: handle,
+                child: Opacity(
+                  opacity: (shown * 2.5).clamp(0.0, 1.0),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: _radius,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Color.lerp(
+                            Colors.black,
+                            tk.auroraColors[1],
+                            0.35,
+                          )!.withValues(alpha: 0.5 * shown.clamp(0.0, 1.0)),
+                          blurRadius: 24,
+                          offset: const Offset(0, 8),
                         ),
-                        Expanded(child: _buildInfo(tk)),
                       ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: _radius,
+                      child: OverflowBox(
+                        alignment: Alignment(
+                          _anchor(rect.left - full.left, full.width - rect.width),
+                          _anchor(rect.top - full.top, full.height - rect.height),
+                        ),
+                        minWidth: full.width,
+                        maxWidth: full.width,
+                        minHeight: full.height,
+                        maxHeight: full.height,
+                        child: child,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-        ),
-      ],
+          ],
+        );
+      },
     );
   }
 
+  /// Keeps the content still while the window on it, [hidden] smaller, opens
+  /// from [before] on.
+  static double _anchor(double before, double hidden) =>
+      hidden <= 0.5 ? 0 : (before / hidden * 2 - 1).clamp(-1.0, 1.0).toDouble();
+
   Widget _buildPicture(double width, double height) {
-    final tk = tokens(context);
     return ListenableBuilder(
-      listenable: _playback,
+      listenable: Listenable.merge([_playback, widget.handle.settled]),
       builder: (context, _) {
         final player = _settled ? _playback.player : null;
         return Stack(
@@ -496,28 +936,6 @@ class _PreviewCardState extends State<_PreviewCard> with TickerProviderStateMixi
                 imageType: ImageType.art,
               ),
             ),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [tk.surface.withValues(alpha: 0), tk.surface.withValues(alpha: 0.85)],
-                  stops: const [0.55, 1],
-                ),
-              ),
-            ),
-            if (_playback.hasPicture.value)
-              Positioned(
-                right: 12,
-                bottom: 12,
-                child: GlassButton(
-                  size: 36,
-                  round: true,
-                  tooltip: t.common.mute,
-                  onPressed: () => unawaited(_playback.toggleMuted()),
-                  child: AppIcon(_playback.muted ? Symbols.volume_off_rounded : Symbols.volume_up_rounded, fill: 1),
-                ),
-              ),
           ],
         );
       },
@@ -532,37 +950,34 @@ class _PreviewCardState extends State<_PreviewCard> with TickerProviderStateMixi
     final progress = _item.hasActiveProgress ? _item.viewOffsetMs! / _item.durationMs! : null;
     return DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [tk.surface, Color.lerp(tk.surface, tk.auroraColors[2], 0.22)!],
         ),
       ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 8, 14, 14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (progress != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10, right: 4),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(2),
-                  child: SizedBox(
-                    height: 4,
-                    child: ColoredBox(
-                      color: tk.text.withValues(alpha: 0.18),
-                      child: FractionallySizedBox(
-                        alignment: Alignment.centerLeft,
-                        widthFactor: progress.clamp(0.0, 1.0),
-                        child: DecoratedBox(decoration: BoxDecoration(gradient: tk.auroraLine)),
-                      ),
+      child: Column(
+        children: [
+          if (progress != null)
+            SizedBox(
+              height: 3,
+              child: ColoredBox(
+                color: tk.text.withValues(alpha: 0.18),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: FractionallySizedBox(
+                    widthFactor: progress.clamp(0.0, 1.0),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(gradient: tk.auroraLine),
+                      child: const SizedBox.expand(),
                     ),
                   ),
                 ),
               ),
-            Expanded(
+            ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 14, right: 12),
               child: Row(
                 children: [
                   Expanded(
@@ -572,45 +987,64 @@ class _PreviewCardState extends State<_PreviewCard> with TickerProviderStateMixi
                       children: [
                         Text(
                           '$episode$title',
-                          maxLines: 2,
+                          maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             color: tk.text,
-                            fontSize: 18,
+                            fontSize: 16,
                             height: 1.2,
                             fontWeight: FontWeight.w700,
                             letterSpacing: -0.3,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 5),
                         // One line: whatever does not fit is left off.
                         ClipRect(
-                          child: SizedBox(height: 22, child: MediaFacts(item: _item, fontSize: 13, maxGenres: 1)),
+                          child: SizedBox(height: 20, child: MediaFacts(item: _item, fontSize: 12, maxGenres: 1)),
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  AuroraButton(
-                    height: 46,
-                    onPressed: () => _run(
-                      () => unawaited(navigateToMediaItem(widget.handle.overlay.context, _item, playDirectly: true)),
-                    ),
-                    child: AppIcon(Symbols.play_arrow_rounded, fill: 1, size: 26, semanticLabel: t.common.play),
+                  const SizedBox(width: 10),
+                  // Beside the picture's buttons, never on the picture.
+                  ListenableBuilder(
+                    listenable: _playback,
+                    builder: (context, _) => _playback.hasPicture.value
+                        ? Padding(
+                            padding: const EdgeInsets.only(right: 6),
+                            child: GlassButton(
+                              size: 38,
+                              round: true,
+                              tooltip: t.common.mute,
+                              onPressed: () => unawaited(_playback.toggleMuted()),
+                              child: AppIcon(
+                                _playback.muted ? Symbols.volume_off_rounded : Symbols.volume_up_rounded,
+                                fill: 1,
+                              ),
+                            ),
+                          )
+                        : const SizedBox.shrink(),
                   ),
-                  const SizedBox(width: 8),
                   GlassButton(
-                    size: 46,
+                    size: 38,
                     round: true,
                     tooltip: t.cinema.moreInfo,
                     onPressed: () => _run(() => unawaited(navigateToMediaItem(widget.handle.overlay.context, _item))),
                     child: const AppIcon(Symbols.info_rounded),
                   ),
+                  const SizedBox(width: 6),
+                  AuroraButton(
+                    height: 38,
+                    onPressed: () => _run(
+                      () => unawaited(navigateToMediaItem(widget.handle.overlay.context, _item, playDirectly: true)),
+                    ),
+                    child: AppIcon(Symbols.play_arrow_rounded, fill: 1, size: 24, semanticLabel: t.common.play),
+                  ),
                 ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -636,26 +1070,6 @@ class _RenderTouchableWhileOpen extends RenderProxyBox {
   @override
   bool hitTest(BoxHitTestResult result, {required Offset position}) =>
       !handle.isClosed && super.hitTest(result, position: position);
-}
-
-/// Grows [child] out of [origin] while it fades in.
-class _PreviewEntrance extends StatelessWidget {
-  const _PreviewEntrance({required this.opacity, required this.scale, required this.origin, required this.child});
-
-  final Animation<double> opacity;
-  final Animation<double> scale;
-  final Alignment origin;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => FadeTransition(
-    opacity: opacity,
-    child: ScaleTransition(
-      scale: scale,
-      alignment: origin,
-      child: RepaintBoundary(child: child),
-    ),
-  );
 }
 
 /// Opens a hole in the interface: mpv draws in the window behind it.

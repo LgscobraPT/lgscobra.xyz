@@ -2,6 +2,12 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.36.0
+
+- Rest the mouse on a film, series or anime and it widens right where it stands: the titles beside it slide away and a piece of it plays, instead of a card popping up over the page.
+- Move on to the next title and it takes over in one movement. A title the window cuts off slides into view as it opens.
+- The sound, info and play buttons stand under the picture, never on it.
+
 ## 2.35.0
 
 - Importing a Notepad file finds far more names, and long lists no longer stop after the first few. About 200 names take under half a minute.

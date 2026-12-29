@@ -29,6 +29,7 @@ import 'media_grid_delegate.dart';
 import 'skeleton_media_card.dart';
 import 'sliver_child_memo.dart';
 import '../utils/scroll_utils.dart';
+import 'hover_preview.dart';
 import 'horizontal_scroll_with_arrows.dart';
 import 'tv_browse_rail.dart';
 import '../i18n/strings.g.dart';
@@ -676,11 +677,7 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                       height: containerHeight + focusExtra + (isTv ? 12 : 4), // extra for scale + border top/bottom
                       child: HorizontalScrollWithArrows(
                         controller: _scrollController,
-                        builder: (scrollController) => ListView.builder(
-                          // Inert on media lists (no keep-alive clients): dropping the
-                          // per-child wrappers shrinks build + semantics work per item.
-                          addAutomaticKeepAlives: false,
-                          addSemanticIndexes: false,
+                        builder: (scrollController) => CustomScrollView(
                           controller: scrollController,
                           scrollDirection: Axis.horizontal,
                           clipBehavior: Clip.none,
@@ -691,127 +688,144 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                           // each). TV keeps the default: d-pad animateTo benefits from
                           // the prefetch and TV rows inflate via the focus path anyway.
                           scrollCacheExtent: isTv ? null : const ScrollCacheExtent.pixels(0),
-                          padding: widget.inset
-                              ? EdgeInsets.symmetric(vertical: isTv ? 6 : 2)
-                              : EdgeInsets.symmetric(
-                                  horizontal: isTv
-                                      ? leadingPadding
-                                      : cinematic
-                                      ? kHomeGutter - 3 - cardGap / 2
-                                      : 8,
-                                  vertical: isTv ? 6 : 2,
-                                ),
-                          itemCount: isKeyboardMode ? _totalItemCount : widget.hub.items.length,
-                          itemBuilder: (context, index) {
-                            final isItemFocused = hasFocus && index == _focusedIndex;
+                          slivers: [
+                            _hoverRow(
+                              context,
+                              SliverPadding(
+                                padding: widget.inset
+                                    ? EdgeInsets.symmetric(vertical: isTv ? 6 : 2)
+                                    : EdgeInsets.symmetric(
+                                        horizontal: isTv
+                                            ? leadingPadding
+                                            : cinematic
+                                            ? kHomeGutter - 3 - cardGap / 2
+                                            : 8,
+                                        vertical: isTv ? 6 : 2,
+                                      ),
+                                sliver: SliverList.builder(
+                                  // Inert on media lists (no keep-alive clients): dropping the
+                                  // per-child wrappers shrinks build + semantics work per item.
+                                  addAutomaticKeepAlives: false,
+                                  addSemanticIndexes: false,
+                                  itemCount: isKeyboardMode ? _totalItemCount : widget.hub.items.length,
+                                  itemBuilder: (context, index) {
+                                    final isItemFocused = hasFocus && index == _focusedIndex;
 
-                            if (index == widget.hub.items.length) {
-                              return Padding(
-                                key: _itemKeyFor(index),
-                                padding: cardPadding,
-                                child: FocusBuilders.buildLockedFocusWrapper(
-                                  context: context,
-                                  isFocused: isItemFocused,
-                                  onTap: () {
-                                    _onItemTapped(index);
-                                    _navigateToHubDetail(context);
-                                  },
-                                  child: SizedBox(
-                                    width: isTv ? 118 : 80,
-                                    height: containerHeight - 10,
-                                    child: Center(
-                                      child: Column(
-                                        mainAxisSize: .min,
-                                        children: [
-                                          AppIcon(
-                                            Symbols.arrow_forward_rounded,
-                                            size: isTv ? 42 : 32,
-                                            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
-                                          ),
-                                          const SizedBox(height: 4),
-                                          Text(
-                                            t.common.viewAll,
-                                            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                                              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
-                                              fontSize: isTv ? 16 : null,
+                                    if (index == widget.hub.items.length) {
+                                      return Padding(
+                                        key: _itemKeyFor(index),
+                                        padding: cardPadding,
+                                        child: FocusBuilders.buildLockedFocusWrapper(
+                                          context: context,
+                                          isFocused: isItemFocused,
+                                          onTap: () {
+                                            _onItemTapped(index);
+                                            _navigateToHubDetail(context);
+                                          },
+                                          child: SizedBox(
+                                            width: isTv ? 118 : 80,
+                                            height: containerHeight - 10,
+                                            child: Center(
+                                              child: Column(
+                                                mainAxisSize: .min,
+                                                children: [
+                                                  AppIcon(
+                                                    Symbols.arrow_forward_rounded,
+                                                    size: isTv ? 42 : 32,
+                                                    color: Theme.of(
+                                                      context,
+                                                    ).colorScheme.onSurface.withValues(alpha: 0.7),
+                                                  ),
+                                                  const SizedBox(height: 4),
+                                                  Text(
+                                                    t.common.viewAll,
+                                                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                                                      color: Theme.of(
+                                                        context,
+                                                      ).colorScheme.onSurface.withValues(alpha: 0.7),
+                                                      fontSize: isTv ? 16 : null,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
                                             ),
                                           ),
-                                        ],
+                                        ),
+                                      );
+                                    }
+
+                                    final item = widget.hub.items[index];
+
+                                    // Budget fresh inflations while an enclosing
+                                    // scrollable is moving (rows enter on the parent's
+                                    // vertical scroll); skeletons upgrade a frame
+                                    // later.
+                                    return realizeBudgeted(
+                                      _cardMemo,
+                                      context,
+                                      index,
+                                      item,
+                                      epoch: cardEpoch,
+                                      // Focus moves only rebuild the two affected
+                                      // indices instead of the whole realized row.
+                                      salt: isItemFocused,
+                                      keyboardMode: isKeyboardMode,
+                                      skeleton: () => Padding(
+                                        padding: cardPadding,
+                                        child: SizedBox(width: cardWidth, child: const SkeletonMediaCard()),
                                       ),
-                                    ),
-                                  ),
-                                ),
-                              );
-                            }
-
-                            final item = widget.hub.items[index];
-
-                            // Budget fresh inflations while an enclosing
-                            // scrollable is moving (rows enter on the parent's
-                            // vertical scroll); skeletons upgrade a frame
-                            // later.
-                            return realizeBudgeted(
-                              _cardMemo,
-                              context,
-                              index,
-                              item,
-                              epoch: cardEpoch,
-                              // Focus moves only rebuild the two affected
-                              // indices instead of the whole realized row.
-                              salt: isItemFocused,
-                              keyboardMode: isKeyboardMode,
-                              skeleton: () => Padding(
-                                padding: cardPadding,
-                                child: SizedBox(width: cardWidth, child: const SkeletonMediaCard()),
-                              ),
-                              build: () => Padding(
-                                key: _itemKeyFor(index),
-                                padding: cardPadding,
-                                child: FocusBuilders.buildLockedFocusWrapper(
-                                  context: context,
-                                  isFocused: isItemFocused,
-                                  // Pointer/touch taps never reach these: MediaCard's own
-                                  // tap region is deeper in the tree and always wins the
-                                  // gesture arena. Passing null lets the wrapper collapse
-                                  // to the bare card outside keyboard mode instead of
-                                  // building a second dead gesture-detector stack per card.
-                                  onTap: isKeyboardMode ? () => _onItemTapped(index) : null,
-                                  onLongPress: isKeyboardMode
-                                      ? () {
-                                          _onItemTapped(index);
-                                          _mediaCardKeys[index]?.currentState?.showContextMenu();
-                                        }
-                                      : null,
-                                  delegateFocusBorder: true,
-                                  child: MediaCard(
-                                    key: _getMediaCardKey(index),
-                                    item: item,
-                                    width: cardWidth,
-                                    height: posterHeight,
-                                    onRefresh: widget.onRefresh,
-                                    onRemoveFromContinueWatching: widget.onRemoveFromContinueWatching,
-                                    onTap: widget.onItemTap == null
-                                        ? null
-                                        : () {
-                                            _onItemTapped(index);
-                                            widget.onItemTap!(item);
-                                          },
-                                    onLongPress: widget.onItemLongPress == null
-                                        ? null
-                                        : () {
-                                            _onItemTapped(index);
-                                            widget.onItemLongPress!(item);
-                                          },
-                                    viewModeOverride: ViewMode.grid,
-                                    isInContinueWatching: widget.isInContinueWatching,
-                                    usesContinueWatchingAction: widget.usesContinueWatchingAction,
-                                    mixedHubContext: isMixedHub,
-                                    episodePosterModeOverride: episodePosterMode,
-                                  ),
+                                      build: () => Padding(
+                                        key: _itemKeyFor(index),
+                                        padding: cardPadding,
+                                        child: FocusBuilders.buildLockedFocusWrapper(
+                                          context: context,
+                                          isFocused: isItemFocused,
+                                          // Pointer/touch taps never reach these: MediaCard's own
+                                          // tap region is deeper in the tree and always wins the
+                                          // gesture arena. Passing null lets the wrapper collapse
+                                          // to the bare card outside keyboard mode instead of
+                                          // building a second dead gesture-detector stack per card.
+                                          onTap: isKeyboardMode ? () => _onItemTapped(index) : null,
+                                          onLongPress: isKeyboardMode
+                                              ? () {
+                                                  _onItemTapped(index);
+                                                  _mediaCardKeys[index]?.currentState?.showContextMenu();
+                                                }
+                                              : null,
+                                          delegateFocusBorder: true,
+                                          child: MediaCard(
+                                            key: _getMediaCardKey(index),
+                                            item: item,
+                                            width: cardWidth,
+                                            height: posterHeight,
+                                            onRefresh: widget.onRefresh,
+                                            onRemoveFromContinueWatching: widget.onRemoveFromContinueWatching,
+                                            onTap: widget.onItemTap == null
+                                                ? null
+                                                : () {
+                                                    _onItemTapped(index);
+                                                    widget.onItemTap!(item);
+                                                  },
+                                            onLongPress: widget.onItemLongPress == null
+                                                ? null
+                                                : () {
+                                                    _onItemTapped(index);
+                                                    widget.onItemLongPress!(item);
+                                                  },
+                                            viewModeOverride: ViewMode.grid,
+                                            isInContinueWatching: widget.isInContinueWatching,
+                                            usesContinueWatchingAction: widget.usesContinueWatchingAction,
+                                            mixedHubContext: isMixedHub,
+                                            episodePosterModeOverride: episodePosterMode,
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  },
                                 ),
                               ),
-                            );
-                          },
+                            ),
+                          ],
                         ),
                       ),
                     );
@@ -830,6 +844,10 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
       ),
     );
   }
+
+  /// Titles make room for the one under the mouse.
+  Widget _hoverRow(BuildContext context, Widget sliver) =>
+      HoverPreview.movesTitles(context) ? SliverHoverPreviewRow(sliver: sliver) : sliver;
 
   void _onItemTapped(int index) {
     if (_totalItemCount == 0) return;

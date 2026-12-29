@@ -526,11 +526,15 @@ class MediaCardState extends State<MediaCard> with ContextMenuTapMixin<MediaCard
     // entry in the context menu would break on serverId == null. Long-press
     // no-ops on them; taps route through the catalog branch in
     // navigateToMediaItem.
-    if ((item is MediaItem && item.isCatalogItem) || widget.onLongPress != null) return cardWidget;
-
-    if (item is MediaItem && viewMode == ViewMode.grid && HoverPreview.supports(context, item)) {
-      cardWidget = HoverPreviewRegion(item: item, onOpen: handleTap, child: cardWidget);
+    final hasOwnMenu = (item is MediaItem && item.isCatalogItem) || widget.onLongPress != null;
+    if (viewMode == ViewMode.grid && HoverPreview.movesTitles(context)) {
+      cardWidget = HoverPreviewRegion(
+        item: item is MediaItem && !hasOwnMenu && HoverPreview.supports(context, item) ? item : null,
+        onOpen: handleTap,
+        child: cardWidget,
+      );
     }
+    if (hasOwnMenu) return cardWidget;
 
     // MediaContextMenu as a non-widget helper — only wrap with its key for
     // programmatic context menu access; gesture callbacks are on InkWell directly.
