@@ -7,6 +7,9 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 - The app is black now, with only a touch of blue: on the progress of a film, on stars and switches, and as a thin rim around what is selected. Main buttons are white, on every page, on computers and phones.
 - The default theme is called Cobra Black. The other themes keep their colours, and any of them can still be chosen in Settings, Appearance.
 - The top 10 on the Requests page has a new look: ten posters side by side, and the one you point at opens up.
+- More titles show a clip on their page: when a film is too big for your connection, the server sends a smaller version, and a broken trailer file no longer keeps the film from playing.
+- Trailers of titles that are not on the server yet are also looked for in English, so more of them have one.
+- The thin line under the big picture is gone.
 
 ## 2.40.0
 
