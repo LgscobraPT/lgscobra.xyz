@@ -14,6 +14,7 @@ void main() {
   FlutterError.onError = (d) => say('flutter error ${d.exceptionAsString()}');
   runZonedGuarded(() {
     WidgetsFlutterBinding.ensureInitialized();
+    TrailerView.debugMessages = (m) => say('raw $m');
     runApp(const MaterialApp(home: Probe()));
   }, (e, s) => say('error $e'));
 }
@@ -36,7 +37,7 @@ class _ProbeState extends State<Probe> {
   Future<void> go() async {
     for (final (name, sources) in <(String, List<TrailerSource>)>[
       ('youtube', const [YouTubeTrailer('m8e-FF8MsqU')]),
-      ('fallback', const [YouTubeTrailer('aaaaaaaaaaa'), YouTubeTrailer('aqz-KE-bpKQ')]),
+      ('fallback', const [YouTubeTrailer('aqz-KE-bpKQ'), YouTubeTrailer('M7lc1UVf-VE')]),
       ('file', [FileTrailer(Platform.environment['PROBE_FILE'] ?? '')]),
     ]) {
       say('== $name');
@@ -49,7 +50,7 @@ class _ProbeState extends State<Probe> {
         await v.open();
         say('$name opened');
         setState(() => view = v);
-        await Future<void>.delayed(const Duration(seconds: 20));
+        await Future<void>.delayed(const Duration(seconds: 14));
         await v.setSound(true);
         await v.pause();
         await v.play();

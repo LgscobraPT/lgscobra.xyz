@@ -16,16 +16,18 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
 <div id="stage"></div>
 <script>
 // Plays the first trailer that works. The app calls trailer.*, and hears
-// "ready", "playing", "ended" and "failed" back.
+// "ready", "playing", "ended" and "failed" back,
+// the last one with what went wrong.
 const trailer = (() => {
   const stage = document.getElementById('stage');
   const patience = 12000;
   let sources = [], muted = true, held = false, turn = 0, timer, screen, api;
 
+  let problems = [];
   const tell = event => {
-    const text = JSON.stringify({ event });
-    if (window.chrome && chrome.webview) chrome.webview.postMessage({ event });
-    else if (window.TrailerHost) TrailerHost.postMessage(text);
+    const message = event === 'failed' ? { event, reason: problems.join(', ') } : { event };
+    if (window.chrome && chrome.webview) chrome.webview.postMessage(message);
+    else if (window.TrailerHost) TrailerHost.postMessage(JSON.stringify(message));
   };
 
   const youTubeApi = () => api ??= new Promise((done, fail) => {
@@ -57,9 +59,13 @@ const trailer = (() => {
         tell('playing');
       },
       ended: () => current() && tell('ended'),
-      failed: () => current() && next(),
+      failed: why => {
+        if (!current()) return;
+        problems.push(`${source.youtube ?? 'file'}: ${why}`);
+        next();
+      },
     };
-    timer = setTimeout(hooks.failed, patience);
+    timer = setTimeout(() => hooks.failed('no picture in time'), patience);
     if (source.youtube) showYouTube(source.youtube, current, hooks);
     else showFile(source.file, hooks);
   }
@@ -86,7 +92,7 @@ const trailer = (() => {
             if (data === YT.PlayerState.PLAYING) hooks.playing();
             if (data === YT.PlayerState.ENDED) hooks.ended();
           },
-          onError: hooks.failed,
+          onError: ({ data }) => hooks.failed(`YouTube error ${data}`),
         },
       });
       screen = {
@@ -95,7 +101,7 @@ const trailer = (() => {
         play: () => player.playVideo(),
         close: () => player.destroy(),
       };
-    }, hooks.failed);
+    }, () => hooks.failed('YouTube not reachable'));
   }
 
   function showFile(url, hooks) {
@@ -103,9 +109,9 @@ const trailer = (() => {
     Object.assign(video, { muted, playsInline: true, autoplay: !held, src: url });
     video.onplaying = hooks.playing;
     video.onended = hooks.ended;
-    video.onerror = hooks.failed;
+    video.onerror = () => hooks.failed(video.error?.message || 'not playable');
     // Sound without a picture is a format this browser only half knows.
-    video.onloadedmetadata = () => { if (!video.videoWidth) hooks.failed(); };
+    video.onloadedmetadata = () => { if (!video.videoWidth) hooks.failed('no picture'); };
     stage.append(video);
     screen = {
       sound: () => { video.muted = muted; },
@@ -116,15 +122,15 @@ const trailer = (() => {
   }
 
   return {
-    load(list, quiet) { sources = list; muted = quiet; held = false; next(); },
+    tell,
+    load(list, quiet) { sources = list; problems = []; muted = quiet; held = false; next(); },
     sound(on) { muted = !on; screen?.sound(); },
     pause() { held = true; clearTimeout(timer); screen?.pause(); },
     play() { held = false; screen?.play(); },
   };
 })();
 window.trailer = trailer;
-(window.chrome && chrome.webview) ? chrome.webview.postMessage({ event: 'ready' })
-  : window.TrailerHost && TrailerHost.postMessage('{"event":"ready"}');
+trailer.tell('ready');
 </script>
 </body>
 </html>

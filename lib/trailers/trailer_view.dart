@@ -34,6 +34,8 @@ abstract class TrailerView {
   @visibleForTesting
   static TrailerView? Function()? debugCreate;
 
+  static void Function(String)? debugMessages;
+
   static bool get isSupported => debugCreate != null || Platform.isWindows || Platform.isAndroid;
 
   final StreamController<TrailerEvent> _events = StreamController.broadcast();
@@ -61,7 +63,9 @@ abstract class TrailerView {
   void receive(Object? message) {
     final name = message is Map ? message['event'] : null;
     final event = TrailerEvent.values.where((event) => event.name == name).firstOrNull;
+    if (event == TrailerEvent.failed) appLogger.i('No trailer played: ${(message as Map)['reason']}');
     if (event != null && !_events.isClosed) _events.add(event);
+    debugMessages?.call('$message');
   }
 }
 
