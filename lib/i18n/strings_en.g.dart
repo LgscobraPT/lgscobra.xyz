@@ -79,6 +79,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$explore$en explore = Translations$explore$en.internal(_root);
 	late final Translations$watchlist$en watchlist = Translations$watchlist$en.internal(_root);
 	late final Translations$requests$en requests = Translations$requests$en.internal(_root);
+	late final Translations$alerts$en alerts = Translations$alerts$en.internal(_root);
 	late final Translations$liveTv$en liveTv = Translations$liveTv$en.internal(_root);
 	late final Translations$collections$en collections = Translations$collections$en.internal(_root);
 	late final Translations$playlists$en playlists = Translations$playlists$en.internal(_root);
@@ -4268,6 +4269,42 @@ class Translations$requests$en {
 
 	/// en: 'The request could not be cancelled. It may have been approved already.'
 	String get cancelFailed => 'The request could not be cancelled. It may have been approved already.';
+}
+
+// Path: alerts
+class Translations$alerts$en {
+	Translations$alerts$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'New episodes'
+	String get title => 'New episodes';
+
+	/// en: 'New episode: ${code}'
+	String episode({required Object code}) => 'New episode: ${code}';
+
+	/// en: '(one) {${n} new episode} (other) {${n} new episodes}'
+	String episodes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} new episode',
+		other: '${n} new episodes',
+	);
+
+	/// en: 'Now on the server'
+	String get arrived => 'Now on the server';
+
+	/// en: 'New episodes on your watchlist'
+	String get several => 'New episodes on your watchlist';
+
+	/// en: 'Notifications'
+	String get notifications => 'Notifications';
+
+	/// en: 'New episode alerts'
+	String get setting => 'New episode alerts';
+
+	/// en: 'Tells you when a series or anime on your watchlist gets a new episode'
+	String get settingDescription => 'Tells you when a series or anime on your watchlist gets a new episode';
 }
 
 // Path: liveTv
@@ -10380,6 +10417,14 @@ extension on Translations {
 			'requests.cancelMessage' => ({required Object title}) => '${title} will no longer be asked for. You can ask again at any time.',
 			'requests.cancelled' => 'Request cancelled',
 			'requests.cancelFailed' => 'The request could not be cancelled. It may have been approved already.',
+			'alerts.title' => 'New episodes',
+			'alerts.episode' => ({required Object code}) => 'New episode: ${code}',
+			'alerts.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} new episode', other: '${n} new episodes', ), 
+			'alerts.arrived' => 'Now on the server',
+			'alerts.several' => 'New episodes on your watchlist',
+			'alerts.notifications' => 'Notifications',
+			'alerts.setting' => 'New episode alerts',
+			'alerts.settingDescription' => 'Tells you when a series or anime on your watchlist gets a new episode',
 			'liveTv.title' => 'Live TV',
 			'liveTv.guide' => 'Guide',
 			'liveTv.noChannels' => 'No channels available',
@@ -10847,6 +10892,8 @@ extension on Translations {
 			'downloads.backgroundWarning.dialogFixFirst' => 'Fix this first',
 			'downloads.backgroundWarning.statusTile' => 'Background downloads',
 			'downloads.backgroundWarning.statusOk' => 'Allowed to run in the background',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.statusBlocked' => 'Blocked by system settings',
 			'downloads.backgroundWarning.statusDegraded' => 'Limited by system settings',
 			'downloads.backgroundWarning.statusUnknown' => 'Not checked yet',
@@ -10855,8 +10902,6 @@ extension on Translations {
 			'downloads.options' => 'Downloads options',
 			'downloads.groupings.library' => 'Library',
 			'downloads.groupings.collections' => 'Collections',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.unknownLibrary' => 'Unknown library',
 			'downloads.unknownShow' => 'Unknown Show',
 			'downloads.unknownSeason' => 'Unknown Season',

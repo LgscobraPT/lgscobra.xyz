@@ -1750,6 +1750,19 @@
     "cancelled": "Request cancelled",
     "cancelFailed": "The request could not be cancelled. It may have been approved already."
   },
+  "alerts": {
+    "title": "New episodes",
+    "episode": "New episode: ${code}",
+    "episodes": {
+      "one": "${n} new episode",
+      "other": "${n} new episodes"
+    },
+    "arrived": "Now on the server",
+    "several": "New episodes on your watchlist",
+    "notifications": "Notifications",
+    "setting": "New episode alerts",
+    "settingDescription": "Tells you when a series or anime on your watchlist gets a new episode"
+  },
   "liveTv": {
     "title": "Live TV",
     "guide": "Guide",

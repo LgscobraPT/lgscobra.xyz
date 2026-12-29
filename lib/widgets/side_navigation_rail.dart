@@ -16,6 +16,7 @@ import '../media/media_item.dart';
 import '../media/media_library.dart';
 import '../mixins/mounted_set_state_mixin.dart';
 import '../navigation/main_navigation_focus.dart';
+import '../alerts/new_episodes_mark.dart';
 import '../navigation/navigation_tabs.dart';
 import '../providers/catalog_sources_provider.dart';
 import '../providers/hidden_libraries_provider.dart';
@@ -1085,6 +1086,17 @@ class SideNavigationRailState extends State<SideNavigationRail>
                                       _buildNavItem(
                                         icon: Symbols.bookmark_rounded,
                                         selectedIcon: Symbols.bookmark_rounded,
+                                        iconWidget: NewEpisodesMark(
+                                          tab: NavigationTabId.watchlist,
+                                          child: AppIcon(
+                                            Symbols.bookmark_rounded,
+                                            fill: 1,
+                                            size: 22,
+                                            color: widget.selectedTab == NavigationTabId.watchlist
+                                                ? t.accent
+                                                : t.textMuted,
+                                          ),
+                                        ),
                                         label: Translations.of(context).watchlist.title,
                                         isSelected: widget.selectedTab == NavigationTabId.watchlist,
                                         onTap: () => widget.onDestinationSelected(NavigationTabId.watchlist),
@@ -1162,6 +1174,7 @@ class SideNavigationRailState extends State<SideNavigationRail>
   }
 
   Widget _buildNavItem({
+    Widget? iconWidget,
     required IconData icon,
     required IconData selectedIcon,
     required String label,
@@ -1175,6 +1188,7 @@ class SideNavigationRailState extends State<SideNavigationRail>
 
     return NavigationRailItem(
       icon: icon,
+      iconWidget: iconWidget,
       selectedIcon: selectedIcon,
       label: Text(
         label,

@@ -1776,6 +1776,21 @@
     "cancelled": "",
     "cancelFailed": ""
   },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
+  },
   "liveTv": {
     "title": "ТВ в прямом эфире",
     "guide": "Программа",

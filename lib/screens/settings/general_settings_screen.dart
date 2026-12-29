@@ -55,6 +55,18 @@ class GeneralSettingsScreen extends StatelessWidget {
           ],
         ),
 
+        SettingsGroup(
+          title: t.alerts.notifications,
+          children: [
+            SettingSwitchTile(
+              pref: SettingsService.episodeAlerts,
+              icon: Symbols.notifications_rounded,
+              title: t.alerts.setting,
+              subtitle: t.alerts.settingDescription,
+            ),
+          ],
+        ),
+
         if (administratorClient(context) != null)
           SettingsGroup(title: t.cinema.signInPage, children: const [SignInPostersTile()]),
 

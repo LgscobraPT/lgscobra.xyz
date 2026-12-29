@@ -9,6 +9,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
+import '../alerts/new_episodes_mark.dart';
 import '../focus/input_mode_tracker.dart';
 import '../i18n/strings.g.dart';
 import '../media/media_library.dart';
@@ -78,12 +79,13 @@ class TopNavigationBar extends StatefulWidget {
 }
 
 class _NavEntry {
-  const _NavEntry({required this.key, required this.label, required this.selected, required this.onTap});
+  const _NavEntry({required this.key, required this.label, required this.selected, required this.onTap, this.tab});
 
   final String key;
   final String label;
   final bool selected;
   final VoidCallback onTap;
+  final NavigationTabId? tab;
 }
 
 class TopNavigationBarState extends State<TopNavigationBar> implements MainNavigationFocus {
@@ -258,6 +260,7 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
         ] else if (tab.id != NavigationTabId.search && tab.id != NavigationTabId.settings)
           _NavEntry(
             key: 'tab:${tab.id.name}',
+            tab: tab.id,
             label: tab.getLabel(),
             selected: widget.selectedTab == tab.id,
             onTap: () => widget.onDestinationSelected(tab.id),
@@ -337,6 +340,7 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
                             _NavLabel(
                               key: _itemKeys.putIfAbsent(entry.key, GlobalKey.new),
                               label: entry.label,
+                              tab: entry.tab,
                               selected: entry.selected,
                               focusNode: _node(entry.key),
                               onTap: entry.onTap,
@@ -441,9 +445,11 @@ class _NavLabel extends StatefulWidget {
     required this.selected,
     required this.focusNode,
     required this.onTap,
+    this.tab,
   });
 
   final String label;
+  final NavigationTabId? tab;
   final bool selected;
   final FocusNode focusNode;
   final VoidCallback onTap;
@@ -490,7 +496,14 @@ class _NavLabelState extends State<_NavLabel> {
               child: AnimatedDefaultTextStyle(
                 duration: tk.normal,
                 style: TextStyle(color: color, fontSize: 14.5, fontWeight: FontWeight.w600),
-                child: Text(widget.label, maxLines: 1),
+                child: switch (widget.tab) {
+                  final tab? => NewEpisodesMark(
+                    tab: tab,
+                    offset: const Offset(13, -7),
+                    child: Text(widget.label, maxLines: 1),
+                  ),
+                  null => Text(widget.label, maxLines: 1),
+                },
               ),
             ),
           ),

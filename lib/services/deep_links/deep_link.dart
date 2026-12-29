@@ -18,6 +18,7 @@ import '../system_shelf_service.dart';
 /// plezy://play?content_id=plezy_<serverId>_<itemId>      (launcher shelf rows)
 /// plezy://live?channel=<channel>[&server=<serverId>][&start=beginning|live]
 /// plezy://watch?code=<room code>                           (Watch Together)
+/// plezy://title?server=<serverId>&id=<itemId>
 /// plezy://external-player/<result>/<session>?...           (external player return links)
 /// ```
 ///
@@ -52,6 +53,7 @@ sealed class DeepLink {
       PlayLink.host => PlayLink._parse(params, profile),
       LiveLink.host => LiveLink._parse(params, profile),
       WatchLink.host => WatchLink._parse(params, profile),
+      TitleLink.host => TitleLink._parse(params, profile),
       ExternalPlayerReturnLink.host => ExternalPlayerReturnLink(uri),
       _ => null,
     };
@@ -213,6 +215,25 @@ final class CatalogPlayTarget extends PlayTarget {
 
   @override
   int get hashCode => Object.hash(kind, ids.tmdb, ids.tvdb, ids.imdb, plexHash);
+}
+
+/// `plezy://title`: open the page of one title, as a notification does.
+final class TitleLink extends DeepLink {
+  const TitleLink({required this.serverId, required this.itemId, super.profile});
+
+  static const host = 'title';
+
+  final ServerId serverId;
+  final String itemId;
+
+  static TitleLink? _parse(Map<String, String> params, String? profile) {
+    final server = serverIdOrNull(_param(params, 'server'));
+    final id = _param(params, 'id');
+    return server == null || id == null ? null : TitleLink(serverId: server, itemId: id, profile: profile);
+  }
+
+  @override
+  Uri toUri() => DeepLink._uri(host, {'server': serverId, 'id': itemId, ..._profileParam});
 }
 
 /// `plezy://live`: tune a live TV channel.

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../i18n/strings.g.dart';
+import '../alerts/new_episodes_mark.dart';
 import '../navigation/navigation_tabs.dart';
 import 'app_icon.dart';
 import 'navigation_label_fit.dart';
@@ -141,7 +142,7 @@ class MobileNavigationRail extends StatelessWidget {
   }
 
   NavigationRailDestination _destination(BuildContext context, NavigationTab tab) {
-    Widget icon = AppIcon(tab.icon, fill: 1);
+    Widget icon = NewEpisodesMark(tab: tab.id, child: AppIcon(tab.icon, fill: 1));
     final onLongPress = onLibrariesLongPress;
     if (tab.id == NavigationTabId.libraries && onLongPress != null) {
       // Only a long-press recogniser: taps fall through to the rail's own

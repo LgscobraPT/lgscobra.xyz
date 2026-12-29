@@ -1750,6 +1750,19 @@
     "cancelled": "Pedido cancelado",
     "cancelFailed": "Não foi possível cancelar o pedido. Pode já ter sido aprovado."
   },
+  "alerts": {
+    "title": "Episódios novos",
+    "episode": "Episódio novo: ${code}",
+    "episodes": {
+      "one": "${n} episódio novo",
+      "other": "${n} episódios novos"
+    },
+    "arrived": "Já está no servidor",
+    "several": "Episódios novos na tua lista",
+    "notifications": "Notificações",
+    "setting": "Avisos de episódios novos",
+    "settingDescription": "Avisa quando uma série ou anime da tua lista tem um episódio novo"
+  },
   "liveTv": {
     "title": "TV em direto",
     "guide": "Guia",

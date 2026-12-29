@@ -1750,6 +1750,19 @@
     "cancelled": "",
     "cancelFailed": ""
   },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
+  },
   "liveTv": {
     "title": "TV en direct",
     "guide": "Guide",
