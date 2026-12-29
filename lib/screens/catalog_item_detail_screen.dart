@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
@@ -56,6 +57,7 @@ import '../widgets/backend_badge.dart';
 import '../widgets/cast_member_strip.dart';
 import '../widgets/collapsible_text.dart';
 import '../widgets/focusable_list_tile.dart';
+import '../widgets/home_stage.dart' show kBackdropFocus;
 import '../widgets/hub_section.dart';
 import '../widgets/optimized_media_image.dart';
 import '../widgets/overlay_sheet.dart';
@@ -63,6 +65,17 @@ import '../widgets/seerr_request_sheet.dart';
 import '../widgets/settings_section.dart';
 import '../widgets/stat_chip.dart';
 import '../theme/aurora.dart';
+
+const double _minBackdropHeight = 320;
+
+/// Leaves room under the picture for what the title is about.
+const double _maxBackdropFraction = 0.78;
+
+/// How far the poster and title reach up into the faded end of the picture.
+const double _headerOverlap = 240;
+
+/// Clears the back button.
+const double _minHeaderTop = 120;
 
 /// Detail screen for a catalog item (Explore tab). Renders from provider
 /// data — no media server required — and resolves library availability in
@@ -1382,6 +1395,12 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
     Navigator.pop(context);
   }
 
+  /// The whole 16:9 picture where the window has room for it. A strip of fixed
+  /// height would be scaled to the window's width and lose its top and bottom.
+  static double _backdropHeight(Size window) => (window.width * 9 / 16)
+      .clamp(_minBackdropHeight, math.max(_minBackdropHeight, window.height * _maxBackdropFraction))
+      .toDouble();
+
   @override
   Widget build(BuildContext context) {
     final item = _item;
@@ -1392,9 +1411,9 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
     // the permission mask (grant/revoke), both adopted in place upstream.
     context.select<CatalogSourcesProvider, SeerrCatalogSource?>((sources) => sources.seerrSource);
     context.select<SeerrAccountProvider?, int?>((account) => account?.permissions);
-    // The backdrop strip spans the full screen width (Positioned left/right: 0
+    // The backdrop spans the full screen width (Positioned left/right: 0
     // below), and backdropFor is width-keyed: target the rendered width, not
-    // the 320px slot height.
+    // the slot's height.
     final backdropUrl = item.backdropFor(
       MediaImageHelper.artworkTargetPx(context, MediaQuery.sizeOf(context).width, imageType: ImageType.art),
     );
@@ -1402,6 +1421,10 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
     final isMobile = PlatformDetector.isMobile(context);
 
     final viewInsets = MediaQuery.paddingOf(context);
+    final backdropHeight = _backdropHeight(MediaQuery.sizeOf(context));
+    final headerTop = backdropUrl == null
+        ? _minHeaderTop
+        : math.max(_minHeaderTop, backdropHeight - _headerOverlap - viewInsets.top);
     final blockSystemBack = PlatformDetector.isTV() || InputModeTracker.shouldBlockSystemBack(context);
     // Match the established detail-screen back policy: TV/keyboard back is
     // owned by the focus tree, while native mobile back and iOS swipe-back
@@ -1429,7 +1452,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                           top: 0,
                           left: 0,
                           right: 0,
-                          height: 320,
+                          height: backdropHeight,
                           child: ShaderMask(
                             shaderCallback: (rect) => LinearGradient(
                               begin: Alignment.topCenter,
@@ -1441,8 +1464,9 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                             child: OptimizedMediaImage.thumb(
                               imagePath: backdropUrl,
                               width: double.infinity,
-                              height: 320,
+                              height: backdropHeight,
                               fit: BoxFit.cover,
+                              alignment: kBackdropFocus,
                               fallbackIcon: null,
                             ),
                           ),
@@ -1455,7 +1479,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                         top: false,
                         bottom: false,
                         child: Padding(
-                          padding: EdgeInsets.fromLTRB(24, viewInsets.top + 120, 24, viewInsets.bottom + 32),
+                          padding: EdgeInsets.fromLTRB(24, viewInsets.top + headerTop, 24, viewInsets.bottom + 32),
                           child: Column(
                             crossAxisAlignment: .start,
                             children: [

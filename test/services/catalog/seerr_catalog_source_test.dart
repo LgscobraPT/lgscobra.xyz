@@ -152,7 +152,7 @@ void main() {
       expect(matrix.posterVariants?[342], 'https://image.tmdb.org/t/p/w342/matrix.jpg');
       expect(matrix.posterVariants?[600], matrix.posterUrl);
       expect(matrix.backdropVariants?.keys, [300, 780, 1280, 1920]);
-      expect(matrix.backdropVariants?[1920], matrix.backdropUrl);
+      expect(matrix.backdropVariants?[1920], 'https://image.tmdb.org/t/p/original/matrix-backdrop.jpg');
 
       expect(page.items.last.kind, MediaKind.show);
       expect(page.items.last.title, 'Breaking Bad');

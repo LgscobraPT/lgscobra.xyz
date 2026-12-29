@@ -2,6 +2,10 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.34.1
+
+- The page of a title from Requests shows its picture much larger, whole where the window has room, with faces in view.
+
 ## 2.34.0
 
 - A Requests tab: find any film, series or anime, see what is popular right now, and ask for it with one press.
