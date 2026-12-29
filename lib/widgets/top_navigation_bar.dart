@@ -497,7 +497,11 @@ class _NavLabelState extends State<_NavLabel> {
                 duration: tk.normal,
                 style: TextStyle(color: color, fontSize: 14.5, fontWeight: FontWeight.w600),
                 child: switch (widget.tab) {
-                  final tab? => NewEpisodesMark(tab: tab, child: Text(widget.label, maxLines: 1)),
+                  final tab? => NewEpisodesMark(
+                    tab: tab,
+                    offset: const Offset(13, -7),
+                    child: Text(widget.label, maxLines: 1),
+                  ),
                   null => Text(widget.label, maxLines: 1),
                 },
               ),

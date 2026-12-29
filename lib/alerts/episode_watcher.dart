@@ -140,6 +140,8 @@ class _EpisodeWatcherState extends State<EpisodeWatcher> with WidgetsBindingObse
       final storage = context.read<StorageService>();
       final profile = context.read<ActiveProfileProvider>().active;
       if (Platform.isAndroid) await _alerts.reload();
+      // A device new to this account has no list until it asks for it.
+      await _list.sync();
       final library = await serverTitles.load(again: true);
       if (library == null) return;
       final found = await _alerts.check(wanted: _list.entries, library: library, source: client);
@@ -171,7 +173,6 @@ class _EpisodeWatcherState extends State<EpisodeWatcher> with WidgetsBindingObse
     }
     // A film is not the moment; the mark on the watchlist stays.
     if (VideoPlayerScreenState.activeGlobalKey != null) return;
-    if (profileNavigationRegistry.mainScaffoldMessenger == null) return;
     showMainSnackBar(found.length == 1 ? '${found.single.title}: ${found.single.text}' : summaryOf(found));
   }
 
