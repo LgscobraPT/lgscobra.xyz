@@ -120,7 +120,11 @@ class _Choice extends StatelessWidget {
             duration: tk.normal,
             height: 40,
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            decoration: BoxDecoration(gradient: selected ? tk.aurora : null, borderRadius: BorderRadius.circular(20)),
+            decoration: BoxDecoration(
+              gradient: selected ? tk.aurora : null,
+              border: selected ? tk.auroraRim : null,
+              borderRadius: BorderRadius.circular(20),
+            ),
             child: Center(
               widthFactor: 1,
               child: Text(

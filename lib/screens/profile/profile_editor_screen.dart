@@ -452,7 +452,7 @@ class _PhotoButton extends StatelessWidget {
                   height: 42,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: tk.aurora,
+                    color: tk.auroraMark,
                     border: Border.all(color: tk.bg, width: 3),
                   ),
                   child: AppIcon(Symbols.edit_rounded, fill: 1, size: 19, color: tk.onAurora),

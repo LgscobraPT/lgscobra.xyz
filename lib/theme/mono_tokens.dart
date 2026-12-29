@@ -52,6 +52,10 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
   /// themes. Mirrors `colorScheme.primary`.
   final Color accent;
 
+  /// Mirrors `MonoPalette.accentFills`: false keeps large fills black and
+  /// leaves [accent] for lines and small marks.
+  final bool accentFills;
+
   const MonoTokens({
     required this.radiusSm,
     required this.radiusMd,
@@ -69,6 +73,7 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
     required this.text,
     required this.textMuted,
     required this.accent,
+    this.accentFills = true,
   });
 
   /// For screens shown under a plain Material theme, such as the start-up
@@ -110,6 +115,7 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
     Color? text,
     Color? textMuted,
     Color? accent,
+    bool? accentFills,
   }) => MonoTokens(
     radiusSm: radiusSm ?? this.radiusSm,
     radiusMd: radiusMd ?? this.radiusMd,
@@ -127,6 +133,7 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
     text: text ?? this.text,
     textMuted: textMuted ?? this.textMuted,
     accent: accent ?? this.accent,
+    accentFills: accentFills ?? this.accentFills,
   );
 
   @override
@@ -152,6 +159,7 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
       text: lerpC(text, other.text),
       textMuted: lerpC(textMuted, other.textMuted),
       accent: lerpC(accent, other.accent),
+      accentFills: t < 0.5 ? accentFills : other.accentFills,
     );
   }
 }

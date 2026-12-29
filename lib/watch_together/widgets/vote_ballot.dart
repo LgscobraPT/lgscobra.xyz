@@ -264,12 +264,12 @@ class _CandidateState extends State<_Candidate> {
       decoration: BoxDecoration(
         borderRadius: radius,
         color: tk.surface,
-        boxShadow: [if (widget.leads) BoxShadow(color: tk.auroraColors.last.withValues(alpha: 0.45), blurRadius: 22)],
+        boxShadow: [if (widget.leads) BoxShadow(color: tk.auroraMark.withValues(alpha: 0.45), blurRadius: 22)],
       ),
       foregroundDecoration: BoxDecoration(
         borderRadius: radius,
         border: Border.all(
-          color: widget.mine ? tk.auroraColors.last : tk.text.withValues(alpha: 0.12),
+          color: widget.mine ? tk.auroraMark : tk.text.withValues(alpha: 0.12),
           width: widget.mine ? 3 : 1,
         ),
       ),
@@ -321,7 +321,7 @@ class _CandidateState extends State<_Candidate> {
               child: Container(
                 width: 28,
                 height: 28,
-                decoration: BoxDecoration(shape: BoxShape.circle, gradient: tk.aurora),
+                decoration: BoxDecoration(shape: BoxShape.circle, color: tk.auroraMark),
                 child: AppIcon(Symbols.check_rounded, fill: 1, size: 18, color: tk.onAurora),
               ),
             ),

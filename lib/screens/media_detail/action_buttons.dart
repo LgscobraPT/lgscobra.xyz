@@ -142,9 +142,9 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
           return FilledButton.styleFrom(
             padding: padding,
             shape: shape,
-            foregroundColor: tk.onAurora,
+            foregroundColor: tk.onAction,
             backgroundBuilder: (context, states, child) => DecoratedBox(
-              decoration: ShapeDecoration(shape: shape ?? const StadiumBorder(), gradient: tk.aurora),
+              decoration: ShapeDecoration(shape: shape ?? const StadiumBorder(), gradient: tk.action),
               child: child,
             ),
           );

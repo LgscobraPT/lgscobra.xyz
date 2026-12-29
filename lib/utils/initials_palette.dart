@@ -19,13 +19,14 @@ Color colorForName(String name, ThemeData theme) {
   return _palette[hash % _palette.length];
 }
 
+// Dark, with only a breath of blue, so that a letter never outshines a page.
 const _palette = <Color>[
-  Color(0xFF1E4FA3), // cobalt
-  Color(0xFF0F3A6E), // navy
-  Color(0xFF2B6CB0), // steel blue
-  Color(0xFF14567A), // deep sea
-  Color(0xFF33557F), // slate blue
-  Color(0xFF0B4F8A), // ocean
-  Color(0xFF3D4F66), // slate
-  Color(0xFF1B3B8B), // royal blue
+  Color(0xFF1C2A45), // navy
+  Color(0xFF262B36), // graphite
+  Color(0xFF16323E), // deep sea
+  Color(0xFF2B3A52), // slate blue
+  Color(0xFF1B2230), // ink
+  Color(0xFF1F3A5C), // steel blue
+  Color(0xFF343A46), // slate
+  Color(0xFF232C5A), // indigo night
 ];

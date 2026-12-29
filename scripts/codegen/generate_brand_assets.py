@@ -110,7 +110,7 @@ def main() -> None:
     for colors in RES.glob("values*/colors.xml"):
         text = colors.read_text()
         text = re.sub(r'(ic_launcher_background">)#\w+', rf"\g<1>{NAVY}", text)
-        text = re.sub(r'((?:splash_background|splash_dark)">)#\w+', r"\g<1>#080D1A", text)
+        text = re.sub(r'((?:splash_background|splash_dark)">)#\w+', r"\g<1>#030304", text)
         colors.write_text(text)
 
     icon.save(

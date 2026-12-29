@@ -72,7 +72,6 @@ class _PlayerPlayButtonState extends State<PlayerPlayButton> {
     final theme = tokens(context);
     final enabled = widget.onPressed != null;
     final focused = CardFocusScope.maybeOf(context) ?? false;
-    final colors = theme.auroraColors;
     return MouseRegion(
       cursor: enabled ? SystemMouseCursors.click : MouseCursor.defer,
       onEnter: (_) => setState(() => _hovered = true),
@@ -105,8 +104,9 @@ class _PlayerPlayButtonState extends State<PlayerPlayButton> {
                   : LinearGradient(
                       begin: Alignment.bottomLeft,
                       end: Alignment.topRight,
-                      colors: [colors[1], colors[2]],
+                      colors: theme.auroraColors.sublist(1),
                     ),
+              border: focused ? null : theme.auroraRim,
               boxShadow: const [playerFocusShadow],
             ),
             alignment: Alignment.center,

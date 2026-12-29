@@ -123,7 +123,11 @@ class _YearReviewInviteState extends State<YearReviewInvite> {
     return Padding(
       padding: EdgeInsets.fromLTRB(edge, 8, edge, 24),
       child: DecoratedBox(
-        decoration: BoxDecoration(gradient: tk.aurora, borderRadius: BorderRadius.circular(tk.radiusLg)),
+        decoration: BoxDecoration(
+          gradient: tk.aurora,
+          border: tk.auroraRim,
+          borderRadius: BorderRadius.circular(tk.radiusLg),
+        ),
         child: Padding(
           padding: EdgeInsets.fromLTRB(compact ? 20 : 28, compact ? 14 : 20, 10, compact ? 18 : 20),
           child: compact

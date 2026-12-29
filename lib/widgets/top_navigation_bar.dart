@@ -447,6 +447,7 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: tk.aurora,
+                  border: tk.auroraRim,
                   borderRadius: BorderRadius.circular(rect.height / 2),
                   boxShadow: [BoxShadow(color: tk.auroraColors[1].withValues(alpha: 0.4), blurRadius: 16)],
                 ),

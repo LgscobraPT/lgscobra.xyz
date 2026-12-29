@@ -51,6 +51,7 @@ class MonoPalette {
     required this.text,
     required this.textMuted,
     required this.accent,
+    this.accentFills = true,
   });
 
   final Color bg;
@@ -62,6 +63,11 @@ class MonoPalette {
   /// Primary, filled buttons, switches, sliders, progress, selection and the
   /// focus ring. The built-ins set it to [text], which keeps them monochrome.
   final Color accent;
+
+  /// Whether large fills take the [accent]. Without it they stay black, main
+  /// buttons take [text], and the accent is left for lines and small marks.
+  /// Not a colour of its own, so it follows the palette an edit started from.
+  final bool accentFills;
 
   // Neutral greys tuned for crisp contrast.
   static const light = MonoPalette(
@@ -89,14 +95,15 @@ class MonoPalette {
     accent: Color(0xFFEDEDED),
   );
 
-  /// The default: black with dark blue, the accent a lighter cut of the same.
+  /// The default: black, with blue only where something small is lit.
   static const cobra = MonoPalette(
-    bg: Color(0xFF04060B),
-    surface: Color(0xFF0B1220),
-    outline: Color(0x21A8C4F0),
-    text: Color(0xFFEAF0FA),
-    textMuted: Color(0xA8C6D4EA),
+    bg: Color(0xFF030304),
+    surface: Color(0xFF0E0F12),
+    outline: Color(0x1FE4EAF6),
+    text: Color(0xFFF0F2F6),
+    textMuted: Color(0xA3D8DCE6),
     accent: Color(0xFF6AA2F5),
+    accentFills: false,
   );
 
   // Presets keep bg/surface low-chroma so artwork stays the loudest thing on
@@ -167,6 +174,10 @@ class MonoPalette {
         : white;
   }
 
+  /// Main buttons, and the label on them.
+  Color get action => accentFills ? accent : text;
+  Color get onAction => accentFills ? onAccent : bg;
+
   static double _contrastRatio(double a, double b) => (math.max(a, b) + 0.05) / (math.min(a, b) + 0.05);
 
   /// WCAG 2 contrast ratio between two colours, ignoring alpha: composite a
@@ -190,10 +201,15 @@ class MonoPalette {
     text: slot == MonoPaletteSlot.text ? color : text,
     textMuted: slot == MonoPaletteSlot.textMuted ? color : textMuted,
     accent: slot == MonoPaletteSlot.accent ? color : accent,
+    accentFills: accentFills,
   );
 
-  /// `{"bg": "#AARRGGBB", …}`, keyed by [MonoPaletteSlot.id].
-  Map<String, String> toJson() => {for (final slot in MonoPaletteSlot.values) slot.id: colorToArgbHex(this[slot])};
+  /// `{"bg": "#AARRGGBB", …}`, keyed by [MonoPaletteSlot.id], and `fills`
+  /// only where it is not the accent.
+  Map<String, String> toJson() => {
+    for (final slot in MonoPaletteSlot.values) slot.id: colorToArgbHex(this[slot]),
+    if (!accentFills) 'fills': 'black',
+  };
 
   /// Reads the [toJson] shape. Throws [FormatException] unless every slot
   /// holds a hex colour, so a partial or corrupt value never yields a palette
@@ -214,6 +230,7 @@ class MonoPalette {
       text: read(MonoPaletteSlot.text),
       textMuted: read(MonoPaletteSlot.textMuted),
       accent: read(MonoPaletteSlot.accent),
+      accentFills: json['fills'] != 'black',
     );
   }
 
@@ -225,10 +242,11 @@ class MonoPalette {
       other.outline == outline &&
       other.text == text &&
       other.textMuted == textMuted &&
-      other.accent == accent;
+      other.accent == accent &&
+      other.accentFills == accentFills;
 
   @override
-  int get hashCode => Object.hash(bg, surface, outline, text, textMuted, accent);
+  int get hashCode => Object.hash(bg, surface, outline, text, textMuted, accent, accentFills);
 }
 
 final Map<({MonoPalette palette, TargetPlatform platform}), ThemeData> _monoThemeCache = {};
@@ -263,12 +281,22 @@ ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
     padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 18, vertical: 14)),
     elevation: const WidgetStatePropertyAll(0),
     backgroundColor: WidgetStateProperty.resolveWith(
-      (states) => states.contains(WidgetState.disabled) ? c.text.withValues(alpha: 0.12) : c.accent,
+      (states) => states.contains(WidgetState.disabled) ? c.text.withValues(alpha: 0.12) : c.action,
     ),
     foregroundColor: WidgetStateProperty.resolveWith(
-      (states) => states.contains(WidgetState.disabled) ? c.text.withValues(alpha: 0.38) : onAccent,
+      (states) => states.contains(WidgetState.disabled) ? c.text.withValues(alpha: 0.38) : c.onAction,
     ),
     shape: const WidgetStatePropertyAll(StadiumBorder()),
+  );
+
+  final quietButtonStyle = ButtonStyle(
+    mouseCursor: clickableCursor,
+    // Null leaves the accent Material gives them.
+    foregroundColor: c.accentFills
+        ? null
+        : WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.disabled) ? c.text.withValues(alpha: 0.38) : c.text,
+          ),
   );
 
   final base = ThemeData(
@@ -364,8 +392,8 @@ ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
     inputDecorationTheme: _inputDecorationTheme(c.text, c.textMuted),
     elevatedButtonTheme: ElevatedButtonThemeData(style: buttonStyle),
     filledButtonTheme: FilledButtonThemeData(style: buttonStyle),
-    textButtonTheme: TextButtonThemeData(style: ButtonStyle(mouseCursor: clickableCursor)),
-    outlinedButtonTheme: OutlinedButtonThemeData(style: ButtonStyle(mouseCursor: clickableCursor)),
+    textButtonTheme: TextButtonThemeData(style: quietButtonStyle),
+    outlinedButtonTheme: OutlinedButtonThemeData(style: quietButtonStyle),
     iconButtonTheme: IconButtonThemeData(style: ButtonStyle(mouseCursor: clickableCursor)),
     sliderTheme: SliderThemeData(
       // The mono scheme maps surfaceContainerHighest (the M3 default inactive
@@ -431,6 +459,7 @@ ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
         text: c.text,
         textMuted: c.textMuted,
         accent: c.accent,
+        accentFills: c.accentFills,
       ),
     ],
   );

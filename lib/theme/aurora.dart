@@ -6,7 +6,9 @@ import 'mono_tokens.dart';
 /// whatever the theme.
 const Color activeBlue = Color(0xFF6AA2F5);
 
-/// The app's signature gradient: the theme accent from its darkest shade up.
+/// The app's signature gradient: the theme accent from its darkest shade up,
+/// or black with a breath of it where the theme keeps its fills black
+/// ([MonoTokens.accentFills]).
 ///
 /// One hue throughout, derived from the accent so every theme keeps it, and
 /// flat for the monochrome themes, whose accent has no hue to shade.
@@ -18,8 +20,14 @@ extension Aurora on MonoTokens {
     return base.withSaturation(base.saturation.clamp(0.55, 0.82)).withLightness(lightness).toColor();
   }
 
+  Color _ink(double lightness) => HSLColor.fromColor(accent).withSaturation(0.16).withLightness(lightness).toColor();
+
   /// Fills that carry text: deep enough for white at every stop.
-  List<Color> get auroraColors => _isMonochrome ? [accent, accent, accent] : [_shade(0.22), _shade(0.32), _shade(0.44)];
+  List<Color> get auroraColors => _isMonochrome
+      ? [accent, accent, accent]
+      : accentFills
+      ? [_shade(0.22), _shade(0.32), _shade(0.44)]
+      : [_ink(0.09), _ink(0.14), _ink(0.20)];
 
   LinearGradient get aurora => LinearGradient(colors: auroraColors);
 
@@ -29,6 +37,25 @@ extension Aurora on MonoTokens {
 
   /// Text and icons drawn on [aurora].
   Color get onAurora => _isMonochrome ? bg : Colors.white;
+
+  /// Small marks that have to be seen, such as a counter or a tick: always
+  /// the colour of the theme. Takes [onAurora] on it.
+  Color get auroraMark => _isMonochrome ? accent : _shade(0.44);
+
+  /// The rim that sets a black [aurora] apart from a black page. Null where
+  /// the fill shows by itself.
+  Border? get auroraRim => _isMonochrome || accentFills ? null : Border.all(color: accent.withValues(alpha: 0.34));
+
+  /// Light the theme throws on a page, from its top or from a lit screen.
+  Color get auroraLight => _isMonochrome
+      ? accent
+      : accentFills
+      ? _shade(0.32)
+      : _shade(0.32).withValues(alpha: 0.36);
+
+  /// Fill of the main button on a page, and its label.
+  LinearGradient get action => accentFills || _isMonochrome ? aurora : LinearGradient(colors: [text, text]);
+  Color get onAction => accentFills || _isMonochrome ? onAurora : bg;
 }
 
 /// The theme colour falling from the top of the page into the background.
@@ -39,7 +66,7 @@ class AuroraGlow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = tokens(context).auroraColors[1];
+    final color = tokens(context).auroraLight;
     // A single gradient over the part it reaches; nothing is painted below.
     return IgnorePointer(
       child: Align(
@@ -53,7 +80,7 @@ class AuroraGlow extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  color.withValues(alpha: 0.30 * strength),
+                  color.withValues(alpha: color.a * 0.30 * strength),
                   color.withValues(alpha: 0),
                 ],
               ),
@@ -87,7 +114,7 @@ class AuroraBackground extends StatelessWidget {
   }
 }
 
-/// Pill button filled with [Aurora.aurora]; lifts and glows under the mouse.
+/// Pill button filled with [Aurora.action]; lifts and glows under the mouse.
 class AuroraButton extends StatefulWidget {
   const AuroraButton({super.key, required this.onPressed, required this.child, this.height = 48, this.expand = false});
 
@@ -109,7 +136,7 @@ class _AuroraButtonState extends State<AuroraButton> {
     final t = tokens(context);
     final enabled = widget.onPressed != null;
     final radius = BorderRadius.circular(widget.height / 2);
-    final ink = enabled ? t.onAurora : t.onAurora.withValues(alpha: 0.5);
+    final ink = enabled ? t.onAction : t.onAction.withValues(alpha: 0.5);
     return Semantics(
       button: true,
       enabled: enabled,
@@ -137,17 +164,19 @@ class _AuroraButtonState extends State<AuroraButton> {
               padding: EdgeInsets.symmetric(horizontal: widget.expand ? 8 : 26),
               decoration: BoxDecoration(
                 gradient: enabled
-                    ? t.aurora
-                    : LinearGradient(colors: [for (final color in t.auroraColors) color.withValues(alpha: 0.4)]),
+                    ? t.action
+                    : LinearGradient(colors: [for (final color in t.action.colors) color.withValues(alpha: 0.4)]),
                 borderRadius: radius,
                 boxShadow: [
                   BoxShadow(
-                    color: t.auroraColors[1].withValues(
+                    color: t.auroraLight.withValues(
                       alpha: !enabled
                           ? 0
                           : _hovered
                           ? 0.55
-                          : 0.28,
+                          : t.accentFills
+                          ? 0.28
+                          : 0,
                     ),
                     blurRadius: _hovered ? 30 : 18,
                     offset: const Offset(0, 6),

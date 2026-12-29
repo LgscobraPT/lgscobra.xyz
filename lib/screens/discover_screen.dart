@@ -1789,7 +1789,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
             final colorScheme = Theme.of(context).colorScheme;
             final backgroundColor = showFocus ? colorScheme.primary : Colors.white;
             final foregroundColor = !isTv
-                ? tokens(context).onAurora
+                ? tokens(context).onAction
                 : showFocus
                 ? colorScheme.onPrimary
                 : Colors.black;
@@ -1809,12 +1809,12 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                 padding: .symmetric(horizontal: isTv ? 34 : 28, vertical: isTv ? 16 : 14),
                 decoration: BoxDecoration(
                   color: isTv ? backgroundColor : null,
-                  gradient: isTv ? null : tokens(context).aurora,
+                  gradient: isTv ? null : tokens(context).action,
                   borderRadius: BorderRadius.all(Radius.circular(isTv ? 32 : 26)),
                   boxShadow: !isTv
                       ? [
                           BoxShadow(
-                            color: tokens(context).auroraColors[1].withValues(alpha: 0.35),
+                            color: tokens(context).auroraLight.withValues(alpha: tokens(context).auroraLight.a * 0.35),
                             blurRadius: 22,
                             offset: const Offset(0, 6),
                           ),
