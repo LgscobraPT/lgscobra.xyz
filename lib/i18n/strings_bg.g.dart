@@ -76,6 +76,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$licenses$bg licenses = _Translations$licenses$bg._(_root);
 	@override late final _Translations$navigation$bg navigation = _Translations$navigation$bg._(_root);
 	@override late final _Translations$explore$bg explore = _Translations$explore$bg._(_root);
+	@override late final _Translations$requests$bg requests = _Translations$requests$bg._(_root);
 	@override late final _Translations$liveTv$bg liveTv = _Translations$liveTv$bg._(_root);
 	@override late final _Translations$collections$bg collections = _Translations$collections$bg._(_root);
 	@override late final _Translations$playlists$bg playlists = _Translations$playlists$bg._(_root);
@@ -1600,6 +1601,33 @@ class _Translations$explore$bg extends Translations$explore$en {
 		one: '${n} резултат',
 		other: '${n} резултата',
 	);
+}
+
+// Path: requests
+class _Translations$requests$bg extends Translations$requests$en {
+	_Translations$requests$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'Изненадай ме';
+	@override String get surpriseFound => 'Какво ще кажеш за това?';
+	@override String rank({required Object n}) => '№ ${n} в момента';
+	@override String get topTen => 'Топ 10 в момента';
+	@override String get more => 'Какво още се гледа';
+	@override String get byGenre => 'Избери жанр';
+	@override String get allGenres => 'Всички жанрове';
+	@override String get comingSoon => 'Очаквайте скоро';
+	@override String get inProgress => 'В процес';
+	@override String get notDone => 'Не се получиха';
+	@override String get popular => 'Популярни';
+	@override String get bestRated => 'С най-висока оценка';
+	@override String get newest => 'Най-нови';
+	@override String get stepAsked => 'Поискано';
+	@override String get stepApproved => 'Одобрено';
+	@override String downloading({required Object percent}) => 'Изтегляне, ${percent}%';
+	@override String readyIn({required Object time}) => 'готово след около ${time}';
+	@override String outOn({required Object date}) => 'Излиза на ${date}';
 }
 
 // Path: liveTv
@@ -4852,6 +4880,24 @@ extension on TranslationsBg {
 			'explore.detail.relatedTitles' => 'Свързани заглавия',
 			'explore.detail.background' => 'Фон',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n, one: '${n} резултат', other: '${n} резултата', ), 
+			'requests.surprise' => 'Изненадай ме',
+			'requests.surpriseFound' => 'Какво ще кажеш за това?',
+			'requests.rank' => ({required Object n}) => '№ ${n} в момента',
+			'requests.topTen' => 'Топ 10 в момента',
+			'requests.more' => 'Какво още се гледа',
+			'requests.byGenre' => 'Избери жанр',
+			'requests.allGenres' => 'Всички жанрове',
+			'requests.comingSoon' => 'Очаквайте скоро',
+			'requests.inProgress' => 'В процес',
+			'requests.notDone' => 'Не се получиха',
+			'requests.popular' => 'Популярни',
+			'requests.bestRated' => 'С най-висока оценка',
+			'requests.newest' => 'Най-нови',
+			'requests.stepAsked' => 'Поискано',
+			'requests.stepApproved' => 'Одобрено',
+			'requests.downloading' => ({required Object percent}) => 'Изтегляне, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'готово след около ${time}',
+			'requests.outOn' => ({required Object date}) => 'Излиза на ${date}',
 			'liveTv.title' => 'Телевизия на живо',
 			'liveTv.guide' => 'ТВ програма',
 			'liveTv.noChannels' => 'Няма налични канали',
@@ -4924,6 +4970,8 @@ extension on TranslationsBg {
 			'liveTv.editRule' => 'Редактирай правило',
 			'liveTv.editRuleAction' => 'Редактирай',
 			'liveTv.recordingRuleUpdated' => 'Правилото за запис е обновено',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Заявено е опресняване на ТВ програмата',
 			'liveTv.guideReloadFailed' => 'ТВ програмата не можа да бъде презаредена',
 			'liveTv.rulesProcessRequested' => 'Заявена е преоценка на правилата',
@@ -4942,8 +4990,6 @@ extension on TranslationsBg {
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} върна невалидни данни за възпроизвеждане на телевизия на живо',
 			'liveTv.failedToStartChannel' => 'Каналът на живо не можа да бъде пуснат',
 			'liveTv.failedToBuildStreamUrl' => 'URL за потока не можа да бъде създаден',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Каналът не можа да бъде стартиран: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Каналът не можа да бъде сменен: ${reason}',
 			'collections.title' => 'Колекции',
@@ -5438,6 +5484,8 @@ extension on TranslationsBg {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Използван кеш',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Лимит на кеша',
 			'performanceOverlay.speed' => 'Скорост',
 			'performanceOverlay.player' => 'Плеър',
@@ -5456,8 +5504,6 @@ extension on TranslationsBg {
 			'externalPlayer.title' => 'Външен плеър',
 			'externalPlayer.useExternalPlayer' => 'Използвай външен плеър',
 			'externalPlayer.useExternalPlayerDescription' => 'Отваряй видеата в друго приложение',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.selectPlayer' => 'Избери плейър',
 			'externalPlayer.customPlayers' => 'Потребителски плейъри',
 			'externalPlayer.systemDefault' => 'Системен по подразбиране',

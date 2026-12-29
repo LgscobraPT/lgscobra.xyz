@@ -76,6 +76,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$licenses$ja licenses = _Translations$licenses$ja._(_root);
 	@override late final _Translations$navigation$ja navigation = _Translations$navigation$ja._(_root);
 	@override late final _Translations$explore$ja explore = _Translations$explore$ja._(_root);
+	@override late final _Translations$requests$ja requests = _Translations$requests$ja._(_root);
 	@override late final _Translations$liveTv$ja liveTv = _Translations$liveTv$ja._(_root);
 	@override late final _Translations$collections$ja collections = _Translations$collections$ja._(_root);
 	@override late final _Translations$playlists$ja playlists = _Translations$playlists$ja._(_root);
@@ -1592,6 +1593,33 @@ class _Translations$explore$ja extends Translations$explore$en {
 	@override String totalResults({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: '${n}件の結果',
 	);
+}
+
+// Path: requests
+class _Translations$requests$ja extends Translations$requests$en {
+	_Translations$requests$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'おまかせ';
+	@override String get surpriseFound => 'これはどうですか？';
+	@override String rank({required Object n}) => '現在${n}位';
+	@override String get topTen => '今のトップ10';
+	@override String get more => 'ほかにも見られている作品';
+	@override String get byGenre => 'ジャンルを選ぶ';
+	@override String get allGenres => 'すべてのジャンル';
+	@override String get comingSoon => '近日公開';
+	@override String get inProgress => '進行中';
+	@override String get notDone => '実現しなかったリクエスト';
+	@override String get popular => '人気';
+	@override String get bestRated => '高評価';
+	@override String get newest => '新着';
+	@override String get stepAsked => 'リクエスト済み';
+	@override String get stepApproved => '承認済み';
+	@override String downloading({required Object percent}) => 'ダウンロード中 ${percent}%';
+	@override String readyIn({required Object time}) => 'あと約${time}で完了';
+	@override String outOn({required Object date}) => '${date}公開';
 }
 
 // Path: liveTv
@@ -4840,6 +4868,24 @@ extension on TranslationsJa {
 			'explore.detail.relatedTitles' => '関連作品',
 			'explore.detail.background' => '背景',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}件の結果', ), 
+			'requests.surprise' => 'おまかせ',
+			'requests.surpriseFound' => 'これはどうですか？',
+			'requests.rank' => ({required Object n}) => '現在${n}位',
+			'requests.topTen' => '今のトップ10',
+			'requests.more' => 'ほかにも見られている作品',
+			'requests.byGenre' => 'ジャンルを選ぶ',
+			'requests.allGenres' => 'すべてのジャンル',
+			'requests.comingSoon' => '近日公開',
+			'requests.inProgress' => '進行中',
+			'requests.notDone' => '実現しなかったリクエスト',
+			'requests.popular' => '人気',
+			'requests.bestRated' => '高評価',
+			'requests.newest' => '新着',
+			'requests.stepAsked' => 'リクエスト済み',
+			'requests.stepApproved' => '承認済み',
+			'requests.downloading' => ({required Object percent}) => 'ダウンロード中 ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'あと約${time}で完了',
+			'requests.outOn' => ({required Object date}) => '${date}公開',
 			'liveTv.title' => 'ライブTV',
 			'liveTv.guide' => '番組表',
 			'liveTv.noChannels' => 'チャンネルがありません',
@@ -4912,6 +4958,8 @@ extension on TranslationsJa {
 			'liveTv.editRule' => 'ルールを編集',
 			'liveTv.editRuleAction' => '編集',
 			'liveTv.recordingRuleUpdated' => '録画ルールを更新しました',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => '番組表の更新をリクエストしました',
 			'liveTv.guideReloadFailed' => '番組表を再読み込みできませんでした',
 			'liveTv.rulesProcessRequested' => '録画ルールの再評価をリクエストしました',
@@ -4930,8 +4978,6 @@ extension on TranslationsJa {
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product}から無効なライブTV再生データが返されました',
 			'liveTv.failedToStartChannel' => 'ライブチャンネルを開始できませんでした',
 			'liveTv.failedToBuildStreamUrl' => 'ストリームURLを生成できませんでした',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'チャンネルを再生できませんでした: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'チャンネルを切り替えられませんでした: ${reason}',
 			'collections.title' => 'コレクション',
@@ -5426,6 +5472,8 @@ extension on TranslationsJa {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => '使用キャッシュ',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'キャッシュ上限',
 			'performanceOverlay.speed' => '速度',
 			'performanceOverlay.player' => 'プレーヤー',
@@ -5444,8 +5492,6 @@ extension on TranslationsJa {
 			'externalPlayer.title' => '外部プレーヤー',
 			'externalPlayer.useExternalPlayer' => '外部プレーヤーを使用',
 			'externalPlayer.useExternalPlayerDescription' => '動画を別のアプリで開きます',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.selectPlayer' => 'プレーヤーを選択',
 			'externalPlayer.customPlayers' => 'カスタムプレーヤー',
 			'externalPlayer.systemDefault' => 'システム既定',

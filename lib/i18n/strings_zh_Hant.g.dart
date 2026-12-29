@@ -77,6 +77,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$licenses$zh_Hant licenses = _Translations$licenses$zh_Hant._(_root);
 	@override late final _Translations$navigation$zh_Hant navigation = _Translations$navigation$zh_Hant._(_root);
 	@override late final _Translations$explore$zh_Hant explore = _Translations$explore$zh_Hant._(_root);
+	@override late final _Translations$requests$zh_Hant requests = _Translations$requests$zh_Hant._(_root);
 	@override late final _Translations$liveTv$zh_Hant liveTv = _Translations$liveTv$zh_Hant._(_root);
 	@override late final _Translations$collections$zh_Hant collections = _Translations$collections$zh_Hant._(_root);
 	@override late final _Translations$playlists$zh_Hant playlists = _Translations$playlists$zh_Hant._(_root);
@@ -1593,6 +1594,33 @@ class _Translations$explore$zh_Hant extends Translations$explore$zh {
 	@override String totalResults({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 筆結果',
 	);
+}
+
+// Path: requests
+class _Translations$requests$zh_Hant extends Translations$requests$zh {
+	_Translations$requests$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => '給我驚喜';
+	@override String get surpriseFound => '這部如何？';
+	@override String rank({required Object n}) => '目前第 ${n} 名';
+	@override String get topTen => '目前十大熱門';
+	@override String get more => '大家還在看';
+	@override String get byGenre => '選擇類型';
+	@override String get allGenres => '所有類型';
+	@override String get comingSoon => '即將上映';
+	@override String get inProgress => '進行中';
+	@override String get notDone => '未能完成';
+	@override String get popular => '熱門';
+	@override String get bestRated => '評分最高';
+	@override String get newest => '最新';
+	@override String get stepAsked => '已請求';
+	@override String get stepApproved => '已核准';
+	@override String downloading({required Object percent}) => '正在下載 ${percent}%';
+	@override String readyIn({required Object time}) => '約 ${time}後就緒';
+	@override String outOn({required Object date}) => '${date} 上映';
 }
 
 // Path: liveTv
@@ -4841,6 +4869,24 @@ extension on TranslationsZhHant {
 			'explore.detail.relatedTitles' => '相關作品',
 			'explore.detail.background' => '背景介紹',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 筆結果', ), 
+			'requests.surprise' => '給我驚喜',
+			'requests.surpriseFound' => '這部如何？',
+			'requests.rank' => ({required Object n}) => '目前第 ${n} 名',
+			'requests.topTen' => '目前十大熱門',
+			'requests.more' => '大家還在看',
+			'requests.byGenre' => '選擇類型',
+			'requests.allGenres' => '所有類型',
+			'requests.comingSoon' => '即將上映',
+			'requests.inProgress' => '進行中',
+			'requests.notDone' => '未能完成',
+			'requests.popular' => '熱門',
+			'requests.bestRated' => '評分最高',
+			'requests.newest' => '最新',
+			'requests.stepAsked' => '已請求',
+			'requests.stepApproved' => '已核准',
+			'requests.downloading' => ({required Object percent}) => '正在下載 ${percent}%',
+			'requests.readyIn' => ({required Object time}) => '約 ${time}後就緒',
+			'requests.outOn' => ({required Object date}) => '${date} 上映',
 			'liveTv.title' => '直播電視',
 			'liveTv.guide' => '節目表指南',
 			'liveTv.noChannels' => '沒有可用的頻道',
@@ -4913,6 +4959,8 @@ extension on TranslationsZhHant {
 			'liveTv.editRule' => '編輯規則',
 			'liveTv.editRuleAction' => '編輯',
 			'liveTv.recordingRuleUpdated' => '錄製規則已更新',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => '已要求更新節目表指南',
 			'liveTv.guideReloadFailed' => '無法重新載入節目表指南',
 			'liveTv.rulesProcessRequested' => '已要求重新評估規則',
@@ -4931,8 +4979,6 @@ extension on TranslationsZhHant {
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} 傳回了無效的直播電視播放資料',
 			'liveTv.failedToStartChannel' => '無法啟動直播頻道',
 			'liveTv.failedToBuildStreamUrl' => '無法建立串流 URL',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.playbackStartFailed' => ({required Object reason}) => '無法開始播放此頻道：${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => '無法切換頻道：${reason}',
 			'collections.title' => '收藏集',
@@ -5427,6 +5473,8 @@ extension on TranslationsZhHant {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => '已用快取',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => '快取上限',
 			'performanceOverlay.speed' => '速度',
 			'performanceOverlay.player' => '播放器',
@@ -5445,8 +5493,6 @@ extension on TranslationsZhHant {
 			'externalPlayer.title' => '外部播放器',
 			'externalPlayer.useExternalPlayer' => '使用外部播放器',
 			'externalPlayer.useExternalPlayerDescription' => '在其他應用程式中開啟影片',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.selectPlayer' => '選擇播放器',
 			'externalPlayer.customPlayers' => '自訂播放器',
 			'externalPlayer.systemDefault' => '系統預設',

@@ -1738,7 +1738,7 @@ class _Translations$watchlist$pt_PT extends Translations$watchlist$en {
 }
 
 // Path: requests
-class _Translations$requests$pt_PT extends Translations$requests$en {
+class _Translations$requests$pt_PT extends Translations$requests$pt {
 	_Translations$requests$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPtPt _root; // ignore: unused_field
@@ -1759,6 +1759,24 @@ class _Translations$requests$pt_PT extends Translations$requests$en {
 	@override String cancelMessage({required Object title}) => '${title} deixa de estar pedido. Podes voltar a pedir quando quiseres.';
 	@override String get cancelled => 'Pedido cancelado';
 	@override String get cancelFailed => 'Não foi possível cancelar o pedido. Pode já ter sido aprovado.';
+	@override String get surprise => 'Surpreende-me';
+	@override String get surpriseFound => 'Que tal este?';
+	@override String rank({required Object n}) => 'N.º ${n} neste momento';
+	@override String get topTen => 'Top 10 do momento';
+	@override String get more => 'Mais do que se anda a ver';
+	@override String get byGenre => 'Escolhe um género';
+	@override String get allGenres => 'Todos os géneros';
+	@override String get comingSoon => 'Em breve';
+	@override String get inProgress => 'Em curso';
+	@override String get notDone => 'Não avançaram';
+	@override String get popular => 'Populares';
+	@override String get bestRated => 'Mais bem avaliados';
+	@override String get newest => 'Mais recentes';
+	@override String get stepAsked => 'Pedido';
+	@override String get stepApproved => 'Aprovado';
+	@override String downloading({required Object percent}) => 'A transferir, ${percent}%';
+	@override String readyIn({required Object time}) => 'pronto em cerca de ${time}';
+	@override String outOn({required Object date}) => 'Estreia a ${date}';
 }
 
 // Path: alerts
@@ -5316,6 +5334,24 @@ extension on TranslationsPtPt {
 			'requests.cancelMessage' => ({required Object title}) => '${title} deixa de estar pedido. Podes voltar a pedir quando quiseres.',
 			'requests.cancelled' => 'Pedido cancelado',
 			'requests.cancelFailed' => 'Não foi possível cancelar o pedido. Pode já ter sido aprovado.',
+			'requests.surprise' => 'Surpreende-me',
+			'requests.surpriseFound' => 'Que tal este?',
+			'requests.rank' => ({required Object n}) => 'N.º ${n} neste momento',
+			'requests.topTen' => 'Top 10 do momento',
+			'requests.more' => 'Mais do que se anda a ver',
+			'requests.byGenre' => 'Escolhe um género',
+			'requests.allGenres' => 'Todos os géneros',
+			'requests.comingSoon' => 'Em breve',
+			'requests.inProgress' => 'Em curso',
+			'requests.notDone' => 'Não avançaram',
+			'requests.popular' => 'Populares',
+			'requests.bestRated' => 'Mais bem avaliados',
+			'requests.newest' => 'Mais recentes',
+			'requests.stepAsked' => 'Pedido',
+			'requests.stepApproved' => 'Aprovado',
+			'requests.downloading' => ({required Object percent}) => 'A transferir, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'pronto em cerca de ${time}',
+			'requests.outOn' => ({required Object date}) => 'Estreia a ${date}',
 			'alerts.title' => 'Episódios novos',
 			'alerts.episode' => ({required Object code}) => 'Episódio novo: ${code}',
 			'alerts.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio novo', other: '${n} episódios novos', ), 
@@ -5774,6 +5810,8 @@ extension on TranslationsPtPt {
 			'downloads.backgroundWarning.bannerDegraded' => 'As transferências em segundo plano podem estar limitadas',
 			'downloads.backgroundWarning.bannerAction' => 'Detalhes',
 			'downloads.backgroundWarning.sheetTitle' => 'As transferências em segundo plano estão bloqueadas',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.sheetTitleDegraded' => 'As transferências em segundo plano podem estar limitadas',
 			'downloads.backgroundWarning.sheetIntro' => 'O Android está a impedir que o lgscobra.xyz faça transferências de forma fiável em segundo plano.',
 			'downloads.backgroundWarning.sheetIntroDegraded' => 'O seu dispositivo está a limitar quando o lgscobra.xyz pode fazer transferências em segundo plano.',
@@ -5792,8 +5830,6 @@ extension on TranslationsPtPt {
 			'downloads.backgroundWarning.statusTile' => 'Transferências em segundo plano',
 			'downloads.backgroundWarning.statusOk' => 'Execução em segundo plano permitida',
 			'downloads.backgroundWarning.statusBlocked' => 'Bloqueado pelas definições do sistema',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusDegraded' => 'Limitado pelas definições do sistema',
 			'downloads.backgroundWarning.statusUnknown' => 'Ainda não verificado',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Não foi possível abrir as definições do sistema neste dispositivo',
