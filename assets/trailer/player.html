@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+/* Fills the page like a 16:9 picture that is cropped, never stretched. */
+#stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: max(100vw, 177.78vh); height: max(100vh, 56.25vw); }
+#stage > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// Plays the first trailer that works. The app calls trailer.*, and hears
+// "ready", "playing", "ended" and "failed" back.
+const trailer = (() => {
+  const stage = document.getElementById('stage');
+  const patience = 12000;
+  let sources = [], muted = true, held = false, turn = 0, timer, screen, api;
+
+  const tell = event => {
+    const text = JSON.stringify({ event });
+    if (window.chrome && chrome.webview) chrome.webview.postMessage({ event });
+    else if (window.TrailerHost) TrailerHost.postMessage(text);
+  };
+
+  const youTubeApi = () => api ??= new Promise((done, fail) => {
+    window.onYouTubeIframeAPIReady = done;
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.onerror = () => { api = undefined; fail(); };
+    document.head.append(script);
+  });
+
+  function clear() {
+    clearTimeout(timer);
+    try { screen?.close(); } catch (_) {}
+    screen = undefined;
+    stage.replaceChildren();
+  }
+
+  function next() {
+    clear();
+    const mine = ++turn;
+    const source = sources.shift();
+    if (!source) return tell('failed');
+    const current = () => mine === turn;
+    const hooks = {
+      playing: () => {
+        if (!current()) return;
+        clearTimeout(timer);
+        if (held) return screen?.pause();
+        tell('playing');
+      },
+      ended: () => current() && tell('ended'),
+      failed: () => current() && next(),
+    };
+    timer = setTimeout(hooks.failed, patience);
+    if (source.youtube) showYouTube(source.youtube, current, hooks);
+    else showFile(source.file, hooks);
+  }
+
+  function showYouTube(videoId, current, hooks) {
+    youTubeApi().then(() => {
+      if (!current()) return;
+      const place = document.createElement('div');
+      stage.append(place);
+      const player = new YT.Player(place, {
+        host: 'https://www.youtube-nocookie.com',
+        videoId,
+        playerVars: {
+          autoplay: 1, mute: muted ? 1 : 0, controls: 0, disablekb: 1, fs: 0,
+          iv_load_policy: 3, playsinline: 1, rel: 0, origin: location.origin,
+        },
+        events: {
+          onReady: () => {
+            if (!current()) return;
+            screen.sound();
+            if (!held) player.playVideo();
+          },
+          onStateChange: ({ data }) => {
+            if (data === YT.PlayerState.PLAYING) hooks.playing();
+            if (data === YT.PlayerState.ENDED) hooks.ended();
+          },
+          onError: hooks.failed,
+        },
+      });
+      screen = {
+        sound: () => muted ? player.mute() : (player.unMute(), player.setVolume(100)),
+        pause: () => player.pauseVideo(),
+        play: () => player.playVideo(),
+        close: () => player.destroy(),
+      };
+    }, hooks.failed);
+  }
+
+  function showFile(url, hooks) {
+    const video = document.createElement('video');
+    Object.assign(video, { muted, playsInline: true, autoplay: !held, src: url });
+    video.onplaying = hooks.playing;
+    video.onended = hooks.ended;
+    video.onerror = hooks.failed;
+    // Sound without a picture is a format this browser only half knows.
+    video.onloadedmetadata = () => { if (!video.videoWidth) hooks.failed(); };
+    stage.append(video);
+    screen = {
+      sound: () => { video.muted = muted; },
+      pause: () => video.pause(),
+      play: () => video.play().catch(() => {}),
+      close: () => { video.onerror = null; video.removeAttribute('src'); video.load(); },
+    };
+  }
+
+  return {
+    load(list, quiet) { sources = list; muted = quiet; held = false; next(); },
+    sound(on) { muted = !on; screen?.sound(); },
+    pause() { held = true; clearTimeout(timer); screen?.pause(); },
+    play() { held = false; screen?.play(); },
+  };
+})();
+window.trailer = trailer;
+(window.chrome && chrome.webview) ? chrome.webview.postMessage({ event: 'ready' })
+  : window.TrailerHost && TrailerHost.postMessage('{"event":"ready"}');
+</script>
+</body>
+</html>

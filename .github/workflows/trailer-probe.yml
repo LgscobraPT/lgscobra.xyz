@@ -1,0 +1,54 @@
+name: Trailer probe
+on:
+  push:
+    branches: [claude/project-thread-i2wlj4]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-flutter-git
+      - run: flutter pub get --enforce-lockfile --no-example
+      - name: Install patched Flutter engine
+        shell: pwsh
+        run: |
+          flutter precache --windows
+          .\windows\tool\install-patched-engine.ps1
+      - name: Build
+        shell: pwsh
+        run: |
+          flutter build windows --release -t lib/dev/trailer_probe.dart 2>&1 | Tee-Object build.log
+          if ($LASTEXITCODE -ne 0) {
+            $e = (Select-String -Path build.log -Pattern 'error' | Select-Object -First 12 | ForEach-Object { $_.Line }) -join '%0A'
+            "::error title=build::$e"
+            exit 1
+          }
+      - name: Probe
+        shell: pwsh
+        run: |
+          $env:PROBE_LOG = "$PWD\probe.log"
+          curl.exe -sL -o sample.mp4 https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4
+          Start-Process python -ArgumentList '-m','http.server','8099' -WindowStyle Hidden
+          $env:PROBE_FILE = 'http://127.0.0.1:8099/sample.mp4'
+          $exe = Get-Item build\windows\x64\runner\Release\lgscobra.exe
+          $app = Start-Process $exe.FullName -WorkingDirectory $exe.DirectoryName -PassThru
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $marks = @()
+          foreach ($i in 1..17) {
+            Start-Sleep -Seconds 5
+            $area = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $shot = New-Object System.Drawing.Bitmap $area.Width, $area.Height
+            [System.Drawing.Graphics]::FromImage($shot).CopyFromScreen($area.Location, [System.Drawing.Point]::Empty, $area.Size)
+            $s = foreach ($y in 3..6) { foreach ($x in 3..7) { $shot.GetPixel($area.Width*$x/10, $area.Height*$y/10).Name.Substring(2) } }
+            $marks += "$($i*5)s " + ($s -join ' ')
+          }
+          $app.Refresh()
+          $text = (Get-Content probe.log) + "exited: $($app.HasExited) $($app.ExitCode)"
+          "::notice title=probe::$($text -join '%0A')"
+          "::notice title=pixels::$(($marks | Select-Object -First 9) -join '%0A')"
+          "::notice title=pixels2::$(($marks | Select-Object -Skip 9) -join '%0A')"
