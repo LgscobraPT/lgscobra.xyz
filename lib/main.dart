@@ -14,6 +14,7 @@ import 'package:window_manager/window_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+import 'smoke.dart';
 import 'alerts/background_check.dart';
 import 'alerts/system_notices.dart';
 import 'connection/connection.dart';
@@ -185,6 +186,7 @@ void main() {
   _registerTvosPlatformPlugins();
   _registerAppLicenses();
   _bootstrapApp();
+  unawaited(smoke());
 }
 
 void _bootstrapApp() {

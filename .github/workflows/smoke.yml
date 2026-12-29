@@ -1,0 +1,119 @@
+name: Smoke
+on:
+  push:
+    branches: [claude/project-thread-5wvoo6]
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@03ad4de0992f5dab5e18fcb136590ce7c4a0ac95 # v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          flutter-version: "3.47.1"
+      - name: Jellyfin
+        run: |
+          s="$PWD/media/shows/Dark (2017)/Season 01"; mkdir -p "$s"
+          cp smoke-episode.mkv "$s/Dark (2017) S01E01.mkv"; cp smoke-episode.mkv "$s/Dark (2017) S01E02.mkv"
+          docker run -d --name jf -p 8096:8096 -v "$PWD/media:/media" jellyfin/jellyfin:10.11.0
+          B=http://127.0.0.1:8096
+          for i in $(seq 60); do curl -sf $B/System/Info/Public | grep -q Version && break; sleep 2; done
+          sleep 5
+          J='Content-Type: application/json'
+          curl -sS -X POST $B/Startup/Configuration -H "$J" -d '{"UICulture":"en-US","MetadataCountryCode":"US","PreferredMetadataLanguage":"en"}'
+          curl -sS $B/Startup/User >/dev/null
+          curl -sS -X POST $B/Startup/User -H "$J" -d '{"Name":"tester","Password":"tester"}'
+          curl -sS -X POST $B/Startup/Complete
+          curl -sS -X POST $B/Users/AuthenticateByName -H "$J" -H 'Authorization: MediaBrowser Client="t", Device="t", DeviceId="t", Version="1"' -d '{"Username":"tester","Pw":"tester"}' > auth.json
+          T=$(jq -r .AccessToken auth.json); U=$(jq -r .User.Id auth.json); M=$(curl -s $B/System/Info/Public | jq -r .Id)
+          echo "TOKEN=$T" >> "$GITHUB_ENV"; echo "SMOKE=$T,$U,$M" >> "$GITHUB_ENV"
+          curl -sS -X POST "$B/Library/VirtualFolders?name=Shows&collectionType=tvshows&paths=%2Fmedia%2Fshows&refreshLibrary=true" -H "$J" -H "X-Emby-Token: $T" -d '{"LibraryOptions":{"EnableInternetProviders":false,"EnableRealtimeMonitor":false,"PathInfos":[{"Path":"/media/shows"}]}}'
+          sleep 20
+          echo "::notice title=android::server: $(curl -s -H "X-Emby-Token: $T" "$B/Items?recursive=true&includeItemTypes=Episode" | jq -c '[.Items[].Name]')"
+      - name: Build
+        run: |
+          flutter pub get --enforce-lockfile --no-example
+          flutter build apk --release --obfuscate --split-debug-info=debug-info --split-per-abi --target-platform android-x64 --dart-define=SMOKE=$SMOKE > build.log 2>&1 || {
+            echo "::error title=android::$(grep -E '^e: |error:|rror' build.log | head -12 | tr '\n' '|')"; exit 1; }
+          cp build/app/outputs/flutter-apk/app-x86_64-release.apk unsigned.apk
+          bt=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          keytool -genkeypair -keystore k.jks -storepass android -keypass android -alias a -keyalg RSA -dname CN=t -validity 100
+          $bt/zipalign -f -p 4 unsigned.apk app.apk
+          $bt/apksigner sign --ks k.jks --ks-pass pass:android app.apk
+          echo "::notice title=android::built"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          script: bash smoke-android.sh "$PWD/media/shows"
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-flutter-git
+      - run: flutter pub get --enforce-lockfile --no-example
+      - name: Install patched Flutter engine
+        shell: pwsh
+        run: |
+          flutter precache --windows
+          .\windows\tool\install-patched-engine.ps1
+      - name: Build
+        shell: pwsh
+        run: |
+          flutter build windows --release > build.log 2>&1
+          if ($LASTEXITCODE -ne 0) { $e = (Select-String -Path build.log -Pattern 'error' | Select-Object -First 10 | ForEach-Object Line) -join ' | '; "::error title=windows::$e"; exit 1 }
+          "::notice title=windows::built"
+      - name: Toast
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force C:\smoke | Out-Null
+          $exe = Get-Item build\windows\x64\runner\Release\lgscobra.exe
+          $app = Start-Process $exe.FullName -WorkingDirectory $exe.DirectoryName -PassThru
+          for ($i = 0; $i -lt 30 -and -not (Test-Path C:\smoke\log.txt); $i++) { Start-Sleep 2 }
+          Start-Sleep 3
+          "::notice title=windows::log: $((Get-Content C:\smoke\log.txt) -join ' | ')"
+          $null = [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]
+          $toasts = [Windows.UI.Notifications.ToastNotificationManager]::History.GetHistory('xyz.lgscobra.app')
+          "::notice title=windows::toasts: $($toasts.Count) $(($toasts | ForEach-Object { $_.Content.GetXml() }) -join ' ')"
+          $reg = Get-ItemProperty 'HKCU:\Software\Classes\CLSID\{8a4f1c0e-52b7-4e0b-9b51-6f3de7a90c24}\LocalServer32' -ErrorAction SilentlyContinue
+          "::notice title=windows::server: $($reg.'(default)')  name: $((Get-ItemProperty 'HKCU:\Software\Classes\AppUserModelId\xyz.lgscobra.app' -ErrorAction SilentlyContinue | Out-String) -replace '\s+', ' ')"
+          Add-Type -TypeDefinition @'
+          using System;
+          using System.Runtime.InteropServices;
+          [ComImport, Guid("53E31837-6600-4A81-9395-75CFFE746F94"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+          public interface ICallback { void Activate([MarshalAs(UnmanagedType.LPWStr)] string id, [MarshalAs(UnmanagedType.LPWStr)] string args, IntPtr data, uint count); }
+          public static class Press {
+            [DllImport("ole32.dll")] static extern int CoCreateInstance(ref Guid c, IntPtr o, uint ctx, ref Guid i, [MarshalAs(UnmanagedType.IUnknown)] out object r);
+            public static string Do(string args) {
+              var c = new Guid("8a4f1c0e-52b7-4e0b-9b51-6f3de7a90c24"); var i = new Guid("53E31837-6600-4A81-9395-75CFFE746F94"); object r;
+              int hr = CoCreateInstance(ref c, IntPtr.Zero, 4, ref i, out r);
+              if (hr != 0) return "CoCreateInstance " + hr.ToString("x");
+              try { ((ICallback)r).Activate("xyz.lgscobra.app", args, IntPtr.Zero, 0); return "ok"; } catch (Exception e) { return e.Message; }
+            }
+          }
+          '@
+          $launch = ([regex]'launch="([^"]*)"').Match(($toasts | Select-Object -First 1).Content.GetXml()).Groups[1].Value -replace '&amp;', '&'
+          "::notice title=windows::press while open: $([Press]::Do($launch))"
+          Start-Sleep 3
+          "::notice title=windows::log: $((Get-Content C:\smoke\log.txt) -join ' | ')"
+          Stop-Process $app -Force; Start-Sleep 2
+          "::notice title=windows::press while closed: $([Press]::Do($launch))"
+          Start-Sleep 12
+          "::notice title=windows::log: $((Get-Content C:\smoke\log.txt) -join ' | ')  processes: $((Get-Process lgscobra -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Id) '$($_.MainWindowTitle)'" }) -join ', ')"

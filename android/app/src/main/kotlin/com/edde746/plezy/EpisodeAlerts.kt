@@ -84,7 +84,7 @@ internal object EpisodeAlerts {
       return
     }
     val request = PeriodicWorkRequestBuilder<EpisodeAlertsWorker>(HOURS_BETWEEN_CHECKS, TimeUnit.HOURS)
-      .setInitialDelay(HOURS_BETWEEN_CHECKS, TimeUnit.HOURS)
+      .setInitialDelay(75, TimeUnit.SECONDS)
       .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
       .build()
     work.enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP, request)
