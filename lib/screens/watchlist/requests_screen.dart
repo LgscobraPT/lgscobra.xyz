@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 
 import '../../focus/focusable_button.dart';
 import '../../i18n/app_locale_utils.dart';
+import '../../i18n/server_names.dart';
 import '../../i18n/strings.g.dart';
 import '../../media/media_kind.dart';
 import '../../mixins/debounced_media_search.dart';
@@ -772,7 +773,7 @@ class _RequestsScreenState extends State<RequestsScreen>
                 if (genre != _genre) genre,
             ])
               choice(
-                genre.name,
+                serverNameInAppLanguage(genre.name),
                 Symbols.sell_rounded,
                 selected: genre == _genre,
                 onTap: () => _narrow(genre: genre),

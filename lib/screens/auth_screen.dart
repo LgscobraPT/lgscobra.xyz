@@ -12,6 +12,7 @@ import '../navigation/profile_session_screen.dart';
 import '../theme/aurora.dart';
 import '../theme/mono_tokens.dart';
 import '../utils/navigation_transitions.dart';
+import '../widgets/language_switch.dart';
 import '../widgets/poster_wall.dart';
 import 'profile/profile_switch_screen.dart';
 import 'profile/viewer_accounts.dart';
@@ -148,11 +149,12 @@ class _AuthScreenState extends State<AuthScreen> {
                 child: SingleChildScrollView(
                   padding: wide
                       ? EdgeInsets.symmetric(horizontal: (size.width * 0.075).clamp(48.0, 150.0), vertical: 32)
-                      : const EdgeInsets.fromLTRB(24, 32, 24, 32),
+                      : const EdgeInsets.fromLTRB(24, 56, 24, 32),
                   child: content,
                 ),
               ),
             ),
+            const LanguageSwitchCorner(),
           ],
         ),
       ),

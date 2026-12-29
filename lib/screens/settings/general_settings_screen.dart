@@ -9,10 +9,10 @@ import '../../i18n/strings.g.dart';
 import '../../navigation/navigation_tabs.dart';
 import '../../profiles/active_profile_provider.dart';
 import '../../services/settings_service.dart';
-import '../../services/settings_mutation_service.dart';
 import '../../utils/platform_detector.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/focusable_list_tile.dart';
+import '../../widgets/language_reveal.dart';
 import '../../widgets/setting_tile.dart';
 import '../../widgets/settings_page.dart';
 import '../../widgets/settings_section.dart';
@@ -105,7 +105,7 @@ class GeneralSettingsScreen extends StatelessWidget {
         if (picked != null) {
           final value = picked.value;
           if (context.mounted) {
-            await const SettingsMutationService().write(context, SettingsService.appLocale, value);
+            await LanguageReveal.switchTo(context, value);
           }
         }
       },

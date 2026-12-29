@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 
 import '../alerts/new_episodes_mark.dart';
 import '../focus/input_mode_tracker.dart';
+import '../i18n/server_names.dart';
 import '../i18n/strings.g.dart';
 import '../media/media_library.dart';
 import '../navigation/main_navigation_focus.dart';
@@ -34,6 +35,7 @@ import '../watch_together/watch_together.dart';
 import 'app_icon.dart';
 import 'app_menu.dart';
 import 'companion_remote/remote_session_dialog.dart';
+import 'language_switch.dart';
 import 'window_frame.dart';
 
 /// Desktop navigation: one bar across the top that is also the window's title
@@ -100,6 +102,10 @@ class _NavEntry {
 class TopNavigationBarState extends State<TopNavigationBar> implements MainNavigationFocus {
   static const _home = 'tab:discover';
   static const _more = 'more';
+  static const _language = 'language';
+
+  /// Below this width the logo gives its place to the language switch.
+  static const double _logoWidth = 620;
 
   final Map<String, FocusNode> _nodes = {};
   final Map<String, GlobalKey> _itemKeys = {};
@@ -131,7 +137,7 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
   }
 
   @override
-  void focusHomeItem() => _node(_order.isEmpty ? _home : _order.first).requestFocus();
+  void focusHomeItem() => _node(_order.firstWhere((key) => key != _language, orElse: () => _home)).requestFocus();
 
   @override
   void reloadLibraries() => unawaited(context.read<LibrariesProvider>().refresh());
@@ -256,7 +262,7 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
     const inlineLibraries = TopNavigationBar.maxInlineLibraries;
     _NavEntry libraryEntry(MediaLibrary library) => _NavEntry(
       key: 'library:${library.globalKey}',
-      label: library.title,
+      label: serverNameInAppLanguage(library.title),
       icon: ContentTypeHelper.getLibraryIcon(library.kind.id),
       selected: widget.selectedTab == NavigationTabId.libraries && widget.selectedLibraryKey == library.globalKey,
       onTap: () => widget.onLibrarySelected(library.globalKey),
@@ -285,7 +291,12 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
 
     final fullscreen = FullscreenStateManager().isFullscreen;
     final trailing = WindowFrame.enabled && !fullscreen ? WindowFrame.controlsWidth + 12 : 24.0;
-    final leading = Platform.isMacOS ? DesktopWindowPadding.macOSLeftCurrent + 12 : 28.0;
+    final roomy = MediaQuery.sizeOf(context).width >= _logoWidth;
+    final leading = Platform.isMacOS
+        ? DesktopWindowPadding.macOSLeftCurrent + 12
+        : roomy
+        ? 28.0
+        : 8.0;
 
     return ValueListenableBuilder<bool>(
       valueListenable: widget.scrolled,
@@ -315,8 +326,12 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
           padding: EdgeInsets.only(left: leading, right: trailing),
           child: Row(
             children: [
-              SvgPicture.asset('assets/lgscobra.svg', height: 34, excludeFromSemantics: true),
-              const SizedBox(width: 22),
+              if (roomy) ...[
+                SvgPicture.asset('assets/lgscobra.svg', height: 34, excludeFromSemantics: true),
+                const SizedBox(width: 16),
+              ],
+              LanguageSwitch(focusNode: _node(_language)),
+              SizedBox(width: roomy ? 16 : 4),
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, constraints) {
@@ -360,7 +375,7 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
                     Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const WatchTogetherScreen())),
                   ),
                 ),
-              const SizedBox(width: 8),
+              SizedBox(width: roomy ? 8 : 0),
               Focus(
                 focusNode: _node('user'),
                 onKeyEvent: (_, event) => _activate(event, () => _userKey.currentState?.showButtonMenu()),
@@ -412,7 +427,7 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
     final tk = tokens(context);
     _selectedKey = shown.where((entry) => entry.selected).firstOrNull?.key;
     if (_selectedKey == null && inMenu.any((entry) => entry.selected)) _selectedKey = _more;
-    _order = [for (final entry in shown) entry.key, if (inMenu.isNotEmpty) _more, ...trailingOrder];
+    _order = [_language, for (final entry in shown) entry.key, if (inMenu.isNotEmpty) _more, ...trailingOrder];
     _measureIndicator();
     // Scrolls only so that a font wider than measured is cut, not an error.
     return SingleChildScrollView(

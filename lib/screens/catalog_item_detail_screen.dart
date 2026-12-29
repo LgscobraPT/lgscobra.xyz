@@ -16,6 +16,7 @@ import '../focus/input_mode_tracker.dart';
 import '../focus/key_event_utils.dart';
 import '../focus/locked_hub_controller.dart';
 import '../i18n/app_locale_utils.dart';
+import '../i18n/server_names.dart';
 import '../i18n/strings.g.dart';
 import '../media/ids.dart';
 import '../media/media_hub.dart';
@@ -1586,7 +1587,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                                         if (item.genres?.isNotEmpty ?? false) ...[
                                           const SizedBox(height: 8),
                                           Text(
-                                            item.genres!.join(' • '),
+                                            item.genres!.map(serverNameInAppLanguage).join(' • '),
                                             style: theme.textTheme.bodySmall?.copyWith(
                                               color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                                             ),

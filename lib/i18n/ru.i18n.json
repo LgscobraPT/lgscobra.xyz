@@ -13,7 +13,8 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Трейлеры на страницах",
-    "autoplayTrailersHint": "Воспроизводить фрагмент или трейлер на изображении при открытии фильма, сериала или аниме"
+    "autoplayTrailersHint": "Воспроизводить фрагмент или трейлер на изображении при открытии фильма, сериала или аниме",
+    "switchLanguage": ""
   },
   "app": {
     "title": "lgscobra.xyz"

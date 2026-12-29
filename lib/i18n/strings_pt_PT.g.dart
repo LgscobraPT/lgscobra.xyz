@@ -124,6 +124,7 @@ class _Translations$cinema$pt_PT extends Translations$cinema$pt {
 	@override String get signInPage => 'Página de login';
 	@override String get autoplayTrailers => 'Trailers nas páginas dos títulos';
 	@override String get autoplayTrailersHint => 'Reproduzir um excerto ou o trailer na imagem ao abrir um filme, uma série ou um anime';
+	@override String get switchLanguage => 'Mudar entre inglês e português';
 }
 
 // Path: app
@@ -884,6 +885,7 @@ class _Translations$mediaMenu$pt_PT extends Translations$mediaMenu$pt {
 	@override String get deleteScopeUnverifiedNoFileInfo => 'O seu servidor não forneceu detalhes do ficheiro para este item, por isso o lgscobra.xyz não consegue verificar que ficheiros serão removidos. Pode eliminar mais do que o item acima.';
 	@override String get mediaDeletedSuccessfully => 'Item multimédia eliminado com sucesso';
 	@override String get mediaFailedToDelete => 'Falha ao eliminar o item multimédia';
+	@override String get mediaDeletionDisabledOnServer => 'A eliminação de multimédia está desativada neste servidor. Ative "Permitir a eliminação de multimédia" nas definições da Biblioteca do servidor.';
 	@override String get rate => 'Avaliar';
 	@override String get playFromBeginning => 'Reproduzir do início';
 	@override String get playVersion => 'Reproduzir versão...';
@@ -3770,6 +3772,7 @@ extension on TranslationsPtPt {
 			'cinema.signInPage' => 'Página de login',
 			'cinema.autoplayTrailers' => 'Trailers nas páginas dos títulos',
 			'cinema.autoplayTrailersHint' => 'Reproduzir um excerto ou o trailer na imagem ao abrir um filme, uma série ou um anime',
+			'cinema.switchLanguage' => 'Mudar entre inglês e português',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ícone da aplicação',
 			'appIcon.defaultIcon' => 'Predefinido',
@@ -4267,9 +4270,9 @@ extension on TranslationsPtPt {
 			'settings.scopeSyncOffsets' => 'Sincronização de áudio e legendas',
 			'settings.playerScopeOff' => 'Não guardar',
 			'settings.playerScopeGlobal' => 'Em todo o lado',
-			'settings.playerScopeLibrary' => 'Por biblioteca',
 			_ => null,
 		} ?? switch (path) {
+			'settings.playerScopeLibrary' => 'Por biblioteca',
 			'settings.playerScopeTitle' => 'Por série ou filme',
 			'settings.exportDialogTitle' => 'Exportar definições do lgscobra.xyz',
 			'themeEditor.builtIn' => 'Integrados',
@@ -4491,6 +4494,7 @@ extension on TranslationsPtPt {
 			'mediaMenu.deleteScopeUnverifiedNoFileInfo' => 'O seu servidor não forneceu detalhes do ficheiro para este item, por isso o lgscobra.xyz não consegue verificar que ficheiros serão removidos. Pode eliminar mais do que o item acima.',
 			'mediaMenu.mediaDeletedSuccessfully' => 'Item multimédia eliminado com sucesso',
 			'mediaMenu.mediaFailedToDelete' => 'Falha ao eliminar o item multimédia',
+			'mediaMenu.mediaDeletionDisabledOnServer' => 'A eliminação de multimédia está desativada neste servidor. Ative "Permitir a eliminação de multimédia" nas definições da Biblioteca do servidor.',
 			'mediaMenu.rate' => 'Avaliar',
 			'mediaMenu.playFromBeginning' => 'Reproduzir do início',
 			'mediaMenu.playVersion' => 'Reproduzir versão...',
@@ -4780,10 +4784,10 @@ extension on TranslationsPtPt {
 			'profiles.connectionDefault' => 'Predefinida',
 			'profiles.connectionAs' => ({required Object displayName}) => 'como ${displayName}',
 			'profiles.makeDefault' => 'Definir como predefinida',
-			'profiles.removeConnection' => 'Remover',
-			'profiles.profileRenamed' => 'Perfil renomeado.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.removeConnection' => 'Remover',
+			'profiles.profileRenamed' => 'Perfil renomeado.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Adicionar a ${displayName}',
 			'profiles.borrowExplain' => 'Use a ligação de outro perfil. Os perfis protegidos por PIN exigem o PIN.',
 			'profiles.borrowEmpty' => 'Nenhuma ligação disponível ainda.',
@@ -5294,10 +5298,10 @@ extension on TranslationsPtPt {
 			'watchlist.connectNeeded' => 'Para procurar além do servidor é preciso ativar os pedidos.',
 			'watchlist.importTitle' => 'Importar uma lista',
 			'watchlist.importIntro' => 'Traz de outro site o que queres ver. A lista de lá fica como está.',
-			'watchlist.fromFile' => 'De um ficheiro',
-			'watchlist.userName' => ({required Object site}) => 'O teu nome no ${site}, ou um link para o teu perfil',
 			_ => null,
 		} ?? switch (path) {
+			'watchlist.fromFile' => 'De um ficheiro',
+			'watchlist.userName' => ({required Object site}) => 'O teu nome no ${site}, ou um link para o teu perfil',
 			'watchlist.fileMessage' => 'Escolhe um ficheiro de texto do Bloco de notas com um nome por linha, uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.',
 			'watchlist.chooseFile' => 'Escolher ficheiro',
 			'watchlist.getList' => 'Obter a lista',
@@ -5808,10 +5812,10 @@ extension on TranslationsPtPt {
 			'downloads.syncRuleListCreated' => 'Regra de sincronização criada',
 			'downloads.backgroundWarning.bannerBlocked' => 'As transferências serão interrompidas ao sair da aplicação',
 			'downloads.backgroundWarning.bannerDegraded' => 'As transferências em segundo plano podem estar limitadas',
-			'downloads.backgroundWarning.bannerAction' => 'Detalhes',
-			'downloads.backgroundWarning.sheetTitle' => 'As transferências em segundo plano estão bloqueadas',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.bannerAction' => 'Detalhes',
+			'downloads.backgroundWarning.sheetTitle' => 'As transferências em segundo plano estão bloqueadas',
 			'downloads.backgroundWarning.sheetTitleDegraded' => 'As transferências em segundo plano podem estar limitadas',
 			'downloads.backgroundWarning.sheetIntro' => 'O Android está a impedir que o lgscobra.xyz faça transferências de forma fiável em segundo plano.',
 			'downloads.backgroundWarning.sheetIntroDegraded' => 'O seu dispositivo está a limitar quando o lgscobra.xyz pode fazer transferências em segundo plano.',

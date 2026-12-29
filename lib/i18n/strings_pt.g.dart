@@ -120,6 +120,7 @@ class Translations$cinema$pt extends Translations$cinema$en {
 	@override String get signInPage => 'Página de login';
 	@override String get autoplayTrailers => 'Trailers nas páginas dos títulos';
 	@override String get autoplayTrailersHint => 'Reproduzir um trecho ou o trailer na imagem ao abrir um filme, uma série ou um anime';
+	@override String get switchLanguage => 'Alternar entre inglês e português';
 }
 
 // Path: app
@@ -880,6 +881,7 @@ class Translations$mediaMenu$pt extends Translations$mediaMenu$en {
 	@override String get deleteScopeUnverifiedNoFileInfo => 'Seu servidor não forneceu detalhes do arquivo para este item, então o lgscobra.xyz não pode verificar quais arquivos serão removidos. Pode excluir mais do que o item acima.';
 	@override String get mediaDeletedSuccessfully => 'Item de mídia excluído com sucesso';
 	@override String get mediaFailedToDelete => 'Falha ao excluir item de mídia';
+	@override String get mediaDeletionDisabledOnServer => 'A exclusão de mídia está desativada neste servidor. Ative "Permitir exclusão de mídia" nas configurações de Biblioteca do servidor.';
 	@override String get rate => 'Avaliar';
 	@override String get playFromBeginning => 'Reproduzir do início';
 	@override String get playVersion => 'Reproduzir versão...';
@@ -3631,6 +3633,7 @@ extension on TranslationsPt {
 			'cinema.signInPage' => 'Página de login',
 			'cinema.autoplayTrailers' => 'Trailers nas páginas dos títulos',
 			'cinema.autoplayTrailersHint' => 'Reproduzir um trecho ou o trailer na imagem ao abrir um filme, uma série ou um anime',
+			'cinema.switchLanguage' => 'Alternar entre inglês e português',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ícone do app',
 			'appIcon.defaultIcon' => 'Padrão',
@@ -4128,9 +4131,9 @@ extension on TranslationsPt {
 			'settings.scopeSyncOffsets' => 'Sincronização de áudio e legendas',
 			'settings.playerScopeOff' => 'Não salvar',
 			'settings.playerScopeGlobal' => 'Em todos os lugares',
-			'settings.playerScopeLibrary' => 'Por biblioteca',
 			_ => null,
 		} ?? switch (path) {
+			'settings.playerScopeLibrary' => 'Por biblioteca',
 			'settings.playerScopeTitle' => 'Por série ou filme',
 			'settings.exportDialogTitle' => 'Exportar configurações do lgscobra.xyz',
 			'themeEditor.builtIn' => 'Integrados',
@@ -4352,6 +4355,7 @@ extension on TranslationsPt {
 			'mediaMenu.deleteScopeUnverifiedNoFileInfo' => 'Seu servidor não forneceu detalhes do arquivo para este item, então o lgscobra.xyz não pode verificar quais arquivos serão removidos. Pode excluir mais do que o item acima.',
 			'mediaMenu.mediaDeletedSuccessfully' => 'Item de mídia excluído com sucesso',
 			'mediaMenu.mediaFailedToDelete' => 'Falha ao excluir item de mídia',
+			'mediaMenu.mediaDeletionDisabledOnServer' => 'A exclusão de mídia está desativada neste servidor. Ative "Permitir exclusão de mídia" nas configurações de Biblioteca do servidor.',
 			'mediaMenu.rate' => 'Avaliar',
 			'mediaMenu.playFromBeginning' => 'Reproduzir do início',
 			'mediaMenu.playVersion' => 'Reproduzir versão...',
@@ -4641,10 +4645,10 @@ extension on TranslationsPt {
 			'profiles.removeConnection' => 'Remover',
 			'profiles.profileRenamed' => 'Perfil renomeado.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Adicionar a ${displayName}',
-			'profiles.borrowExplain' => 'Use a conexão de outro perfil. Perfis protegidos por PIN exigem PIN.',
-			'profiles.borrowEmpty' => 'Nenhuma conexão disponível ainda.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.borrowExplain' => 'Use a conexão de outro perfil. Perfis protegidos por PIN exigem PIN.',
+			'profiles.borrowEmpty' => 'Nenhuma conexão disponível ainda.',
 			'profiles.borrowEmptySubtitle' => 'Conecte Plex, Jellyfin ou Emby a outro perfil primeiro.',
 			'profiles.borrowLoadFailed' => 'Não foi possível carregar as conexões disponíveis. Tente novamente.',
 			'profiles.borrowFromProfile' => ({required Object displayName}) => 'De ${displayName}',
@@ -5155,10 +5159,10 @@ extension on TranslationsPt {
 			'liveTv.unknownError' => 'Erro desconhecido',
 			'liveTv.channelNumber' => ({required Object number}) => 'Canal ${number}',
 			'liveTv.unknownChannel' => 'Canal desconhecido',
-			'liveTv.live' => 'AO VIVO',
-			'liveTv.reloadGuide' => 'Recarregar Guia',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.live' => 'AO VIVO',
+			'liveTv.reloadGuide' => 'Recarregar Guia',
 			'liveTv.searchGuide' => 'Buscar no guia',
 			'liveTv.searchHint' => 'Buscar canais e programas',
 			'liveTv.searchNoResults' => ({required Object query}) => 'Nenhuma correspondência para "${query}"',
@@ -5669,10 +5673,10 @@ extension on TranslationsPt {
 			'companionRemote.pairing.hostAddressHint' => '192.168.1.100:48632',
 			'companionRemote.pairing.connecting' => 'Conectando...',
 			'companionRemote.pairing.searchingForDevices' => 'Procurando dispositivos...',
-			'companionRemote.pairing.noDevicesFound' => 'Nenhum dispositivo encontrado na sua rede',
-			'companionRemote.pairing.noDevicesHint' => 'Abra o lgscobra.xyz no desktop e use a mesma rede Wi-Fi',
 			_ => null,
 		} ?? switch (path) {
+			'companionRemote.pairing.noDevicesFound' => 'Nenhum dispositivo encontrado na sua rede',
+			'companionRemote.pairing.noDevicesHint' => 'Abra o lgscobra.xyz no desktop e use a mesma rede Wi-Fi',
 			'companionRemote.pairing.availableDevices' => 'Dispositivos disponíveis',
 			'companionRemote.pairing.manualConnection' => 'Conexão manual',
 			'companionRemote.pairing.cryptoInitFailed' => 'Não foi possível iniciar a conexão segura. Entre no Plex primeiro.',

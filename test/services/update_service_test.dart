@@ -62,6 +62,17 @@ void main() {
     expect(await check(github(release('2.28.0', digest: null))), isNull, reason: 'nothing to check the file with');
   });
 
+  test('offers a test build the finished version of the same number', () async {
+    Future<AppUpdate?> checkTestBuild(String released) => UpdateService.check(
+      client: github(release(released, digest: 'sha256:$digest')),
+      fileNameForTesting: 'lgscobra-setup.exe',
+      testBuild: true,
+    );
+    expect((await checkTestBuild('2.27.0'))?.version, '2.27.0');
+    expect((await checkTestBuild('2.28.0'))?.version, '2.28.0');
+    expect(await checkTestBuild('2.26.9'), isNull, reason: 'an older one');
+  });
+
   test('a failed check is not mistaken for being up to date', () async {
     await expectLater(check(github({'message': 'Not Found'}, status: 404)), throwsStateError);
   });

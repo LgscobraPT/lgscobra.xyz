@@ -69,6 +69,7 @@ import '../utils/resolution_label.dart';
 import '../utils/search_relevance.dart';
 import '../utils/track_label_builder.dart';
 import '../exceptions/media_server_exceptions.dart';
+import '../i18n/server_names.dart';
 import '../i18n/strings.g.dart';
 import '../utils/json_utils.dart';
 import '../utils/jellyfin_time.dart';

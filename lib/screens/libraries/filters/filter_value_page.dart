@@ -3,6 +3,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../focus/focusable_text_field.dart';
 import '../../../focus/input_mode_tracker.dart';
+import '../../../i18n/server_names.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../media/library_query.dart';
 import '../../../media/media_filter.dart';
@@ -88,7 +89,7 @@ class _FilterValuePageState extends State<FilterValuePage> {
   List<MediaFilterValue> get _visibleValues {
     if (_search.isEmpty) return widget.values;
     final needle = _search.toLowerCase();
-    return widget.values.where((value) => value.title.toLowerCase().contains(needle)).toList();
+    return widget.values.where((value) => serverNameInAppLanguage(value.title).toLowerCase().contains(needle)).toList();
   }
 
   LibraryFilterOperator get _operator => widget.clause?.op ?? LibraryFilterOperator.is_;
@@ -148,7 +149,7 @@ class _FilterValuePageState extends State<FilterValuePage> {
         return FocusableCheckboxListTile(
           value: selected.contains(id),
           onChanged: (_) => _toggle(value),
-          title: Text(value.title),
+          title: Text(serverNameInAppLanguage(value.title)),
         );
       },
     );

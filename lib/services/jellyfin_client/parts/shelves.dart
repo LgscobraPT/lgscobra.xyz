@@ -195,7 +195,7 @@ mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource, 
         }.toList(),
       );
       final scope = libraryIds.length == 1 ? 'library.${libraryIds.single}' : 'home';
-      MediaHub shelf(String suffix, String name, List<ShelfTitle> titles, {bool more = false}) {
+      MediaHub shelf(String suffix, String Function() name, List<ShelfTitle> titles, {bool more = false}) {
         final items = [
           for (final title in titles)
             if (rows[title.id] case final row?) ?_mapItem(row),
@@ -203,7 +203,8 @@ mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource, 
         return MediaHub(
           id: '$scope.$suffix',
           identifier: '$scope.$suffix',
-          title: name,
+          title: name(),
+          titleBuilder: name,
           type: 'mixed',
           items: items,
           size: items.length,
@@ -214,8 +215,9 @@ mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource, 
       }
 
       return [
-        shelf(kPopularShelf, isTrending ? t.cinema.popularNow : t.cinema.highlights, featured),
-        for (final (:genre, :titles, :more) in genres) shelf('genre-${genre.id}', genre.name, titles, more: more),
+        shelf(kPopularShelf, () => isTrending ? t.cinema.popularNow : t.cinema.highlights, featured),
+        for (final (:genre, :titles, :more) in genres)
+          shelf('genre-${genre.id}', () => serverNameInAppLanguage(genre.name), titles, more: more),
       ].where((hub) => hub.items.isNotEmpty).toList();
     } catch (error, stackTrace) {
       appLogger.w('Shelves of $libraryIds unavailable', error: error, stackTrace: stackTrace);

@@ -13,7 +13,8 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Előzetesek a címoldalakon",
-    "autoplayTrailersHint": "Részlet vagy előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor"
+    "autoplayTrailersHint": "Részlet vagy előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor",
+    "switchLanguage": ""
   },
   "app": {
     "title": "lgscobra.xyz"

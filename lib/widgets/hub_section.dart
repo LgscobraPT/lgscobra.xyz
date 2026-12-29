@@ -540,7 +540,7 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                     children: [
                       if (isTv) ...[AppIcon(widget.icon, fill: 1, size: 28), const SizedBox(width: 12)],
                       Flexible(
-                        child: Text(widget.hub.title, style: titleStyle, overflow: .ellipsis, maxLines: 1),
+                        child: Text(widget.hub.displayTitle, style: titleStyle, overflow: .ellipsis, maxLines: 1),
                       ),
                       if (widget.totalResults case final totalResults?) ...[
                         SizedBox(width: isTv ? 12 : 8),
