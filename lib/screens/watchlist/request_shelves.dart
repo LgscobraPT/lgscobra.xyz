@@ -94,7 +94,7 @@ class RequestShelf extends StatelessWidget {
   }
 }
 
-/// A row of titles to ask for. With [ranked] each stands beside its place.
+/// A row of titles to ask for.
 class TitleShelf extends StatelessWidget {
   const TitleShelf({
     super.key,
@@ -102,7 +102,6 @@ class TitleShelf extends StatelessWidget {
     required this.items,
     required this.onServer,
     this.noteOf,
-    this.ranked = false,
     this.onSeeAll,
     this.onNavigateLeft,
   });
@@ -111,7 +110,6 @@ class TitleShelf extends StatelessWidget {
   final List<CatalogItem> items;
   final bool Function(WatchlistEntry entry) onServer;
   final String? Function(CatalogItem item)? noteOf;
-  final bool ranked;
   final VoidCallback? onSeeAll;
   final VoidCallback? onNavigateLeft;
 
@@ -126,7 +124,7 @@ class TitleShelf extends StatelessWidget {
       onSeeAll: onSeeAll,
       itemBuilder: (context, index) {
         final entry = WatchlistEntry.fromCatalogItem(items[index]);
-        final card = SizedBox(
+        return SizedBox(
           width: width,
           child: WantedTitleCard(
             key: ValueKey(items[index].identityKey),
@@ -136,65 +134,7 @@ class TitleShelf extends StatelessWidget {
             onNavigateLeft: index == 0 ? onNavigateLeft : null,
           ),
         );
-        if (!ranked) return card;
-        return Row(
-          crossAxisAlignment: .start,
-          children: [
-            _Place(index + 1, height: width * 1.5),
-            card,
-          ],
-        );
       },
-    );
-  }
-}
-
-/// A big number that the poster beside it slightly covers.
-class _Place extends StatelessWidget {
-  const _Place(this.place, {required this.height});
-
-  final int place;
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    final tk = tokens(context);
-    final digits = '$place'.length;
-    return ExcludeSemantics(
-      child: SizedBox(
-        height: height,
-        width: height * (digits == 1 ? 0.40 : 0.74),
-        child: OverflowBox(
-          minWidth: 0,
-          minHeight: 0,
-          maxWidth: double.infinity,
-          maxHeight: double.infinity,
-          alignment: Alignment.bottomRight,
-          child: Transform.translate(
-            offset: Offset(height * 0.03, height * 0.09),
-            child: ShaderMask(
-              blendMode: BlendMode.srcIn,
-              shaderCallback: (bounds) => LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [tk.auroraLine.colors.last, tk.auroraColors.first],
-                stops: const [0.2, 0.9],
-              ).createShader(bounds),
-              child: Text(
-                '$place',
-                textScaler: TextScaler.noScaling,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: height * 0.74,
-                  height: 1,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: digits == 1 ? 0 : -height * 0.06,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

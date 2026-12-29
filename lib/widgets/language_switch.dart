@@ -144,6 +144,7 @@ class _LanguageSwitchState extends State<LanguageSwitch> {
                           child: DecoratedBox(
                             decoration: BoxDecoration(
                               gradient: tk.aurora,
+                              border: tk.auroraRim,
                               borderRadius: radius,
                               boxShadow: [BoxShadow(color: tk.auroraColors[1].withValues(alpha: 0.45), blurRadius: 10)],
                             ),

@@ -306,7 +306,7 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get darkTheme => 'Sötét';
 	@override String get oledTheme => 'OLED';
 	@override String get emberTheme => 'Parázs';
-	@override String get cobraTheme => 'Cobra Blue';
+	@override String get cobraTheme => 'Cobra Black';
 	@override String get glacierTheme => 'Gleccser';
 	@override String get forestTheme => 'Erdő';
 	@override String get plumTheme => 'Szilva';
@@ -3610,7 +3610,7 @@ extension on TranslationsHu {
 			'settings.darkTheme' => 'Sötét',
 			'settings.oledTheme' => 'OLED',
 			'settings.emberTheme' => 'Parázs',
-			'settings.cobraTheme' => 'Cobra Blue',
+			'settings.cobraTheme' => 'Cobra Black',
 			'settings.glacierTheme' => 'Gleccser',
 			'settings.forestTheme' => 'Erdő',
 			'settings.plumTheme' => 'Szilva',

@@ -23,6 +23,7 @@ import '../media/media_hub.dart';
 import '../media/media_item.dart';
 import '../media/media_item_merge.dart';
 import '../media/media_rating.dart';
+import '../media/media_server_client.dart';
 import '../media/primary_trailer.dart';
 import '../models/catalog/catalog_cast_member.dart';
 import '../models/catalog/catalog_item.dart';
@@ -57,6 +58,7 @@ import '../widgets/app_icon.dart';
 import '../widgets/backend_badge.dart';
 import '../widgets/cast_member_strip.dart';
 import '../widgets/collapsible_text.dart';
+import '../widgets/fading_picture.dart';
 import '../widgets/focusable_list_tile.dart';
 import '../widgets/home_stage.dart' show kBackdropFocus;
 import '../widgets/hub_section.dart';
@@ -169,32 +171,46 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
     if (mounted) setState(() {});
   }
 
-  /// Shows a piece of the title in the picture when the library has it.
-  void _previewTitle() {
-    if (_item.backdropUrl == null) return;
+  /// The copy in the library to show a piece of.
+  ({MediaItem item, MediaServerClient? client})? get _copyToShow {
     final manager = context.read<MultiServerProvider>().serverManager;
     for (final copy in _matches ?? const <MediaItem>[]) {
       final serverId = serverIdOrNull(copy.serverId);
       if (serverId == null || !manager.isClientOnline(serverId) || !hasTrailerStage(copy)) continue;
-      return _trailer.preview(copy, manager.getClient(serverId));
+      return (item: copy, client: manager.getClient(serverId));
     }
+    return null;
+  }
+
+  /// Shows a piece of the title in the picture when the library has it.
+  void _previewTitle() {
+    // Without a picture the page has no place for it.
+    if (_item.backdropUrl == null) return;
+    if (_copyToShow case final copy?) _trailer.preview(copy.item, copy.client);
   }
 
   /// Known once the detail load has had its say.
   void _offerTrailer() {
     final item = _item;
-    // Without a picture the page has no place for it.
     if (item.backdropUrl == null) return;
+    // The copy may have been found before there was a picture to put it in.
+    _previewTitle();
     _trailer.offer(
       youTubeTrailers([item.trailerUrl]),
-      search: () => searchTrailers(
-        kind: item.kind,
-        ids: item.ids,
-        seerr: context.read<CatalogSourcesProvider>().seerrSource,
-        anime: WatchlistEntry.fromCatalogItem(item).anime,
-        titles: {item.title, ?item.originalTitle}.toList(),
-        year: item.year,
-      ),
+      search: () async {
+        final copy = _copyToShow;
+        return [
+          ...await searchTrailers(
+            kind: item.kind,
+            ids: item.ids,
+            seerr: context.read<CatalogSourcesProvider>().seerrSource,
+            anime: WatchlistEntry.fromCatalogItem(item).anime,
+            titles: {item.title, ?item.originalTitle}.toList(),
+            year: item.year,
+          ),
+          if (copy != null) ...await pieceAsTrailer(copy.item, copy.client),
+        ];
+      },
     );
   }
 
@@ -1506,21 +1522,8 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                           left: 0,
                           right: 0,
                           height: backdropHeight,
-                          // Painted over the picture, not masked out of it: a
-                          // clip shows through the page from behind.
-                          child: DecoratedBox(
-                            position: DecorationPosition.foreground,
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: [
-                                  theme.scaffoldBackgroundColor.withValues(alpha: 0),
-                                  theme.scaffoldBackgroundColor,
-                                ],
-                                stops: const [0.3, 1.0],
-                              ),
-                            ),
+                          child: FadingPicture(
+                            color: theme.scaffoldBackgroundColor,
                             child: TrailerStage(
                               controller: _trailer,
                               scrollController: _scrollController,

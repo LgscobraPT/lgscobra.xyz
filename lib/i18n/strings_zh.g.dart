@@ -306,7 +306,7 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get darkTheme => '深色';
 	@override String get oledTheme => 'OLED';
 	@override String get emberTheme => '余烬';
-	@override String get cobraTheme => 'Cobra Blue';
+	@override String get cobraTheme => 'Cobra Black';
 	@override String get glacierTheme => '冰川';
 	@override String get forestTheme => '森林';
 	@override String get plumTheme => '梅子';
@@ -3598,7 +3598,7 @@ extension on TranslationsZh {
 			'settings.darkTheme' => '深色',
 			'settings.oledTheme' => 'OLED',
 			'settings.emberTheme' => '余烬',
-			'settings.cobraTheme' => 'Cobra Blue',
+			'settings.cobraTheme' => 'Cobra Black',
 			'settings.glacierTheme' => '冰川',
 			'settings.forestTheme' => '森林',
 			'settings.plumTheme' => '梅子',

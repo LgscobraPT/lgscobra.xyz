@@ -53,7 +53,7 @@ class CinemaSeats extends StatelessWidget {
             ? _SeatMetrics.medium
             : _SeatMetrics.large;
         return CustomPaint(
-          painter: _ScreenLight(tokens(context).auroraColors.last),
+          painter: _ScreenLight(tokens(context).auroraLight),
           child: Padding(
             padding: EdgeInsets.only(top: compact ? 18 : 30),
             child: Column(
@@ -157,7 +157,10 @@ class _ScreenLight extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [color.withValues(alpha: 0.38), color.withValues(alpha: 0)],
+          colors: [
+            color.withValues(alpha: color.a * 0.38),
+            color.withValues(alpha: 0),
+          ],
         ).createShader(reach),
     );
   }
@@ -428,7 +431,7 @@ class _Head extends StatelessWidget {
                   height: badge,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: tk.aurora,
+                    color: tk.auroraMark,
                     border: Border.all(color: tk.bg, width: 2),
                   ),
                   child: AppIcon(Symbols.crown_rounded, fill: 1, size: badge * 0.56, color: tk.onAurora),

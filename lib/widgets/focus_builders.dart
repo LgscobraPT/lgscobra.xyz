@@ -22,6 +22,7 @@ class FocusBuilders {
   /// - [padding]: Padding inside the chip
   /// - [backgroundColor]: Background color for the chip
   /// - [gradient]: Fill used in place of [backgroundColor]
+  /// - [border]: Line around the fill, inside [padding]
   /// - [borderRadius]: Border radius for the chip (defaults to 20)
   /// - [child]: The content to display inside the chip
   static Widget buildFocusableChip({
@@ -34,6 +35,7 @@ class FocusBuilders {
     required EdgeInsetsGeometry padding,
     required Color backgroundColor,
     Gradient? gradient,
+    BoxBorder? border,
     double borderRadius = 20,
     required Widget child,
   }) {
@@ -58,6 +60,7 @@ class FocusBuilders {
               decoration: BoxDecoration(
                 color: gradient == null ? backgroundColor : null,
                 gradient: gradient,
+                border: border,
                 borderRadius: BorderRadius.circular(borderRadius),
               ),
               child: child,

@@ -347,7 +347,7 @@ class _Details extends StatelessWidget {
       children: [
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-          decoration: BoxDecoration(gradient: tk.aurora, borderRadius: BorderRadius.circular(20)),
+          decoration: BoxDecoration(gradient: tk.aurora, border: tk.auroraRim, borderRadius: BorderRadius.circular(20)),
           child: Row(
             mainAxisSize: .min,
             children: [

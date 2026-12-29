@@ -166,6 +166,7 @@ class _FocusableTabChipState extends State<FocusableTabChip> with FocusableChipS
       padding: hasImage ? const EdgeInsets.all(8) : const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       backgroundColor: backgroundColor,
       gradient: lit ? tokens(context).aurora : null,
+      border: lit ? tokens(context).auroraRim : null,
       borderRadius: hasImage ? 12 : 20,
       child: hasImage
           ? Column(

@@ -521,7 +521,7 @@ class TitlePill extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: filled ? tk.aurora : null,
         borderRadius: BorderRadius.circular(WantedTitleCard._controlSize / 2),
-        border: filled ? null : Border.all(color: tk.outline),
+        border: filled ? tk.auroraRim : Border.all(color: tk.outline),
       ),
       child: Center(
         widthFactor: 1,

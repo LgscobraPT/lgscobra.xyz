@@ -266,7 +266,10 @@ class _HoursPage extends StatelessWidget {
                   shaderCallback: (bounds) => LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [tk.text, tk.auroraLine.colors.last],
+                    colors: [
+                      tk.text,
+                      tk.accentFills ? tk.auroraLine.colors.last : Color.lerp(tk.text, tk.accent, 0.35)!,
+                    ],
                   ).createShader(bounds),
                   child: Text(
                     number.format((amount * value).round()),

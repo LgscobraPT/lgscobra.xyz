@@ -306,7 +306,7 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get darkTheme => 'Тёмная';
 	@override String get oledTheme => 'OLED';
 	@override String get emberTheme => 'Уголёк';
-	@override String get cobraTheme => 'Cobra Blue';
+	@override String get cobraTheme => 'Cobra Black';
 	@override String get glacierTheme => 'Ледник';
 	@override String get forestTheme => 'Лес';
 	@override String get plumTheme => 'Слива';
@@ -3634,7 +3634,7 @@ extension on TranslationsRu {
 			'settings.darkTheme' => 'Тёмная',
 			'settings.oledTheme' => 'OLED',
 			'settings.emberTheme' => 'Уголёк',
-			'settings.cobraTheme' => 'Cobra Blue',
+			'settings.cobraTheme' => 'Cobra Black',
 			'settings.glacierTheme' => 'Ледник',
 			'settings.forestTheme' => 'Лес',
 			'settings.plumTheme' => 'Слива',

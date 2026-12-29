@@ -26,7 +26,7 @@ class NewEpisodesMark extends StatelessWidget {
       count: unseen,
       isLabelVisible: unseen > 0,
       offset: offset,
-      backgroundColor: tk.auroraColors.last,
+      backgroundColor: tk.auroraMark,
       textColor: tk.onAurora,
       child: child,
     );

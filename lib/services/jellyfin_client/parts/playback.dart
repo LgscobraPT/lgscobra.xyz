@@ -1,8 +1,19 @@
 part of '../../jellyfin_client.dart';
 
-/// Something to show of a title without asking anyone: where it plays from,
-/// and whether that is a trailer or the title itself.
-typedef PreviewStream = ({String url, Duration start, bool isTrailer});
+/// How the server hands over a glimpse of a title.
+enum PreviewKind {
+  /// A trailer file it keeps next to the title.
+  trailer,
+
+  /// The title itself, untouched.
+  original,
+
+  /// The title made small on the fly, which costs the server an encoding job.
+  encoded,
+}
+
+/// [kbps] is what playing it asks of the connection, where the server knows.
+typedef PreviewStream = ({String url, Duration start, PreviewKind kind, int? kbps});
 
 bool _canUseJellyfinStaticStreamFallback(Object error) {
   if (error is MediaServerAuthException) return false;
@@ -804,52 +815,75 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
     );
   }
 
-  /// What a preview of [item] should play: its trailer file when the server
-  /// has one, otherwise the title itself — from the resume point, or a tenth
-  /// of the way in, past the opening titles. A series previews its first
-  /// episode, which gives nothing away. Null when there is nothing to play.
+  /// What can show a glimpse of [item], in the order to try it: its trailer
+  /// file when the server has one, then the title itself from the resume point,
+  /// or a tenth of the way in, past the opening titles. A series shows its first
+  /// episode, which gives nothing away. Empty when there is nothing to play.
   ///
-  /// Always the original file, never a transcode: moving the mouse over a row
-  /// must not start encoding jobs on the server.
-  Future<PreviewStream?> resolvePreviewStream(MediaItem item) async {
+  /// Last comes a small version for when the original is too large for the
+  /// connection or the player can't read it. It is not for a mouse that moves
+  /// over a row: that must not start encoding jobs on the server. As a
+  /// transport stream it has its first picture soonest, but browsers need `mp4`
+  /// for its [smallContainer].
+  Future<List<PreviewStream>> resolvePreviewStreams(MediaItem item, {String smallContainer = 'ts'}) async {
     final isSeries = item.kind == MediaKind.show || item.kind == MediaKind.season;
+    Future<Map<String, dynamic>?> find(Map<String, dynamic> which) async => (await _safeFetchItemsArray('/Items', {
+      'userId': connection.userId,
+      'Fields': 'MediaSources',
+      ...which,
+    })).firstOrNull;
+    final episodes = {
+      'ParentId': item.id,
+      'IncludeItemTypes': 'Episode',
+      'Recursive': 'true',
+      'SortBy': 'ParentIndexNumber,IndexNumber,SortName',
+      'IsMissing': 'false',
+      'Limit': '1',
+    };
     // Asked together: a preview has no time for one answer after the other.
-    final (trailers, episodes) = await (
-      _http.get('/Items/${_segment(item.id)}/LocalTrailers', queryParameters: {'userId': connection.userId}),
-      isSeries
-          ? _safeFetchItemsArray('/Items', {
-              'userId': connection.userId,
-              'ParentId': item.id,
-              'IncludeItemTypes': 'Episode',
-              'Recursive': 'true',
-              'SortBy': 'ParentIndexNumber,IndexNumber',
-              'IsMissing': 'false',
-              'MinIndexNumber': '1',
-              'Limit': '1',
-            })
-          : Future.value(const <Map<String, dynamic>>[]),
+    final (trailers, found) = await (
+      _safeFetchItemsArray(paths.localTrailers(item.id), {'userId': connection.userId}),
+      find(isSeries ? {...episodes, 'MinIndexNumber': '1'} : {'Ids': item.id}),
     ).wait;
-    if (trailers.data case [final Map<String, dynamic> trailer, ...]) {
-      if (trailer['Id'] case final String id) {
-        return (url: buildDirectStreamUrl(id), start: Duration.zero, isTrailer: true);
-      }
-    }
-
-    var id = item.id;
-    var durationMs = item.durationMs;
-    var resumeMs = item.viewOffsetMs;
-    if (isSeries) {
-      final episode = episodes.where((row) => row['ParentIndexNumber'] != 0).firstOrNull ?? episodes.firstOrNull;
-      if (episode == null || episode['Id'] is! String) return null;
-      id = episode['Id'] as String;
-      durationMs = switch (episode['RunTimeTicks']) {
-        final num ticks => ticks ~/ 10000,
-        _ => null,
-      };
-      resumeMs = null;
-    }
-    final startMs = resumeMs != null && resumeMs > 0 ? resumeMs : (durationMs ?? 0) ~/ 10;
-    return (url: buildDirectStreamUrl(id), start: Duration(milliseconds: startMs), isTrailer: false);
+    // The files of some series don't say which episode they are.
+    final title = found ?? (isSeries ? await find(episodes) : null);
+    // The page of a film knows enough to go on without that answer.
+    final id = isSeries ? (title?['Id'] as String?) : item.id;
+    final durationMs = switch (title?['RunTimeTicks']) {
+      final num ticks => ticks ~/ 10000,
+      _ => isSeries ? null : item.durationMs,
+    };
+    final resumeMs = isSeries ? 0 : item.viewOffsetMs ?? 0;
+    final start = Duration(milliseconds: resumeMs > 0 ? resumeMs : (durationMs ?? 0) ~/ 10);
+    return [
+      if (trailers.firstOrNull?['Id'] case final String trailer)
+        (url: buildDirectStreamUrl(trailer), start: Duration.zero, kind: PreviewKind.trailer, kbps: null),
+      if (id != null) ...[
+        (
+          url: buildDirectStreamUrl(id),
+          start: start,
+          kind: PreviewKind.original,
+          kbps: switch (title?['MediaSources']) {
+            [{'Bitrate': final int bps}, ...] => bitrateKbpsFromBps(bps),
+            _ => null,
+          },
+        ),
+        (
+          url: buildJellyfinSmallStreamUrl(
+            baseUrl: connection.baseUrl,
+            accessToken: connection.accessToken,
+            tokenQueryParam: connection.dialect.tokenQueryParam,
+            deviceId: connection.deviceId,
+            itemId: id,
+            start: start,
+            container: smallContainer,
+          ),
+          start: Duration.zero,
+          kind: PreviewKind.encoded,
+          kbps: null,
+        ),
+      ],
+    ];
   }
 
   /// Audio sibling of [buildDirectStreamUrl]: `/Audio/{id}/stream` with the

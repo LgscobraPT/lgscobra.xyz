@@ -113,7 +113,7 @@ class _UpdateDialogState extends State<_UpdateDialog> {
                     width: 64,
                     height: 64,
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(shape: BoxShape.circle, gradient: tk.aurora),
+                    decoration: BoxDecoration(shape: BoxShape.circle, gradient: tk.aurora, border: tk.auroraRim),
                     child: AppIcon(Symbols.system_update_alt_rounded, fill: 1, size: 30, color: tk.onAurora),
                   ),
                 ),

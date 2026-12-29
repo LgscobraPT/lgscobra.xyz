@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../focus/input_mode_tracker.dart';
 import '../focus/key_event_utils.dart';
+import '../theme/aurora.dart';
 import '../theme/mono_motion.dart';
 import '../theme/mono_tokens.dart';
 import '../utils/platform_detector.dart';
@@ -123,6 +124,7 @@ class _ExpressiveButtonGroupState<T> extends State<ExpressiveButtonGroup<T>> {
   }
 
   Color _fillFor(bool selected, bool focused, bool hovered, ColorScheme cs, MonoTokens t) {
+    if (selected && !t.accentFills) return focused ? Color.lerp(t.auroraChosen, t.text, 0.18)! : t.auroraChosen;
     if (selected) return focused ? Color.lerp(cs.primary, cs.surface, 0.25)! : cs.primary;
     if (focused) return t.text.withValues(alpha: 0.18);
     if (hovered) return t.text.withValues(alpha: 0.12);
@@ -155,7 +157,7 @@ class _ExpressiveButtonGroupState<T> extends State<ExpressiveButtonGroup<T>> {
     // selection morph) on the expressive shape duration.
     final duration = (pressed || _releasedIndex == i) ? MonoMotion.press(context) : MonoMotion.shape(context);
 
-    final foreground = selected ? theme.colorScheme.onPrimary : t.text;
+    final foreground = selected && t.accentFills ? theme.colorScheme.onPrimary : t.text;
     final label = segment.label == null
         ? null
         : AnimatedDefaultTextStyle(
@@ -186,6 +188,7 @@ class _ExpressiveButtonGroupState<T> extends State<ExpressiveButtonGroup<T>> {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: _fillFor(selected, focused, _hoveredIndex == i, theme.colorScheme, t),
+        border: selected ? t.auroraRim : null,
         borderRadius: _radiiFor(i, selected, pressed, t),
       ),
       // Labels never wrap: a group where one segment breaks onto two lines

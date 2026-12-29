@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/providers/theme_provider.dart';
 import 'package:plezy/services/settings_service.dart' as settings;
+import 'package:plezy/theme/aurora.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/theme/mono_tokens.dart';
 
@@ -104,6 +105,37 @@ void main() {
     expect(monoTheme(MonoPalette.dark).colorScheme.onPrimary, MonoPalette.dark.bg);
     expect(monoTheme(MonoPalette.oled).colorScheme.onPrimary, MonoPalette.oled.bg);
     expect(monoTheme(MonoPalette.light).colorScheme.onPrimary, const Color(0xFFFFFFFF));
+  });
+
+  test('the default theme keeps its large fills black and lights only small marks', () {
+    const palette = MonoPalette.cobra;
+    final theme = monoTheme(palette);
+    final tokens = theme.extension<MonoTokens>()!;
+    for (final color in [palette.bg, palette.surface, ...tokens.auroraColors]) {
+      expect(color.computeLuminance(), lessThan(0.05), reason: '$color');
+      expect(color.b - color.r, lessThan(0.10), reason: '$color');
+    }
+    expect(theme.filledButtonTheme.style!.backgroundColor!.resolve(const {}), palette.text);
+    expect(tokens.action.colors, everyElement(palette.text));
+    expect(_contrast(tokens.onAction, palette.text), greaterThan(4.5));
+    expect(tokens.auroraRim, isNotNull);
+    expect(theme.colorScheme.primary, palette.accent);
+    expect(_contrast(tokens.onAurora, tokens.auroraMark), greaterThan(4.5));
+
+    // The other themes keep their colour in the fills.
+    final ember = monoTheme(MonoPalette.ember).extension<MonoTokens>()!;
+    expect(ember.action, ember.aurora);
+    expect(ember.auroraRim, isNull);
+  });
+
+  test('a custom theme started from the default keeps its black fills', () {
+    const red = Color(0xFFE05A5A);
+    final edited = MonoPalette.cobra.withColor(MonoPaletteSlot.accent, red);
+    final saved = MonoPalette.fromJson(edited.toJson());
+    expect(saved, edited);
+    expect(saved.accent, red);
+    expect(saved.accentFills, isFalse);
+    expect(MonoPalette.fromJson(MonoPalette.ember.toJson()), MonoPalette.ember);
   });
 
   test('a preset accent drives interactive colour while body text stays neutral', () {

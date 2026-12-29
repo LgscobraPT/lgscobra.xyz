@@ -647,7 +647,7 @@ class _DeckCardState extends State<_DeckCard> {
               color: widget.selected ? null : tk.text.withValues(alpha: _hovered ? 0.6 : 0.16),
               borderRadius: BorderRadius.circular(12),
               boxShadow: widget.selected
-                  ? [BoxShadow(color: tk.auroraColors[1].withValues(alpha: 0.45), blurRadius: 22)]
+                  ? [BoxShadow(color: tk.auroraLight.withValues(alpha: tk.auroraLight.a * 0.45), blurRadius: 22)]
                   : null,
             ),
             child: ClipRRect(

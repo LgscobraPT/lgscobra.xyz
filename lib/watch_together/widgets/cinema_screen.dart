@@ -84,7 +84,7 @@ class CinemaScreen extends StatelessWidget {
             // A lit screen in a dark room.
             boxShadow: [
               BoxShadow(
-                color: tk.auroraColors[1].withValues(alpha: 0.42),
+                color: tk.auroraLight.withValues(alpha: tk.auroraLight.a * 0.42),
                 blurRadius: compact ? 34 : 70,
                 spreadRadius: -6,
               ),
@@ -200,7 +200,7 @@ class StageLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = tokens(context);
     return DecoratedBox(
-      decoration: BoxDecoration(gradient: tk.aurora, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(gradient: tk.aurora, border: tk.auroraRim, borderRadius: BorderRadius.circular(20)),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
         child: IconTheme.merge(

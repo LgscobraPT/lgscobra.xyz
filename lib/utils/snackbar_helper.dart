@@ -61,8 +61,7 @@ double _desktopSnackBarWidth(BuildContext context) {
 }
 
 (Color?, Duration) _snackBarStyle(SnackBarType type) => switch (type) {
-  SnackBarType.info => (null, AppDurations.snackBarDefault),
-  SnackBarType.success => (const Color(0xFF123C86), AppDurations.snackBarDefault),
+  SnackBarType.info || SnackBarType.success => (null, AppDurations.snackBarDefault),
   SnackBarType.error => (Colors.red, AppDurations.snackBarLong),
 };
 

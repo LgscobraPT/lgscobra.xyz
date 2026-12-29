@@ -638,8 +638,8 @@ class Translations$settings$en {
 	/// en: 'Ember'
 	String get emberTheme => 'Ember';
 
-	/// en: 'Cobra Blue'
-	String get cobraTheme => 'Cobra Blue';
+	/// en: 'Cobra Black'
+	String get cobraTheme => 'Cobra Black';
 
 	/// en: 'Glacier'
 	String get glacierTheme => 'Glacier';
@@ -9098,7 +9098,7 @@ extension on Translations {
 			'settings.darkTheme' => 'Dark',
 			'settings.oledTheme' => 'OLED',
 			'settings.emberTheme' => 'Ember',
-			'settings.cobraTheme' => 'Cobra Blue',
+			'settings.cobraTheme' => 'Cobra Black',
 			'settings.glacierTheme' => 'Glacier',
 			'settings.forestTheme' => 'Forest',
 			'settings.plumTheme' => 'Plum',

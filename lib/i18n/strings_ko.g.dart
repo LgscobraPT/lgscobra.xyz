@@ -306,7 +306,7 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get darkTheme => '다크';
 	@override String get oledTheme => 'OLED';
 	@override String get emberTheme => '불씨';
-	@override String get cobraTheme => 'Cobra Blue';
+	@override String get cobraTheme => 'Cobra Black';
 	@override String get glacierTheme => '빙하';
 	@override String get forestTheme => '숲';
 	@override String get plumTheme => '자두';
@@ -3598,7 +3598,7 @@ extension on TranslationsKo {
 			'settings.darkTheme' => '다크',
 			'settings.oledTheme' => 'OLED',
 			'settings.emberTheme' => '불씨',
-			'settings.cobraTheme' => 'Cobra Blue',
+			'settings.cobraTheme' => 'Cobra Black',
 			'settings.glacierTheme' => '빙하',
 			'settings.forestTheme' => '숲',
 			'settings.plumTheme' => '자두',

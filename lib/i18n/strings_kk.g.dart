@@ -306,7 +306,7 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get darkTheme => 'Қараңғы';
 	@override String get oledTheme => 'OLED';
 	@override String get emberTheme => 'Шоқ';
-	@override String get cobraTheme => 'Cobra Blue';
+	@override String get cobraTheme => 'Cobra Black';
 	@override String get glacierTheme => 'Мұздық';
 	@override String get forestTheme => 'Орман';
 	@override String get plumTheme => 'Алхоры';
@@ -3610,7 +3610,7 @@ extension on TranslationsKk {
 			'settings.darkTheme' => 'Қараңғы',
 			'settings.oledTheme' => 'OLED',
 			'settings.emberTheme' => 'Шоқ',
-			'settings.cobraTheme' => 'Cobra Blue',
+			'settings.cobraTheme' => 'Cobra Black',
 			'settings.glacierTheme' => 'Мұздық',
 			'settings.forestTheme' => 'Орман',
 			'settings.plumTheme' => 'Алхоры',
