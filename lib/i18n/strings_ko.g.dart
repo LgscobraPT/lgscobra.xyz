@@ -76,6 +76,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$licenses$ko licenses = _Translations$licenses$ko._(_root);
 	@override late final _Translations$navigation$ko navigation = _Translations$navigation$ko._(_root);
 	@override late final _Translations$explore$ko explore = _Translations$explore$ko._(_root);
+	@override late final _Translations$requests$ko requests = _Translations$requests$ko._(_root);
 	@override late final _Translations$liveTv$ko liveTv = _Translations$liveTv$ko._(_root);
 	@override late final _Translations$collections$ko collections = _Translations$collections$ko._(_root);
 	@override late final _Translations$playlists$ko playlists = _Translations$playlists$ko._(_root);
@@ -1593,6 +1594,33 @@ class _Translations$explore$ko extends Translations$explore$en {
 	@override String totalResults({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '결과 ${n}개',
 	);
+}
+
+// Path: requests
+class _Translations$requests$ko extends Translations$requests$en {
+	_Translations$requests$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => '깜짝 추천';
+	@override String get surpriseFound => '이건 어때요?';
+	@override String rank({required Object n}) => '현재 ${n}위';
+	@override String get topTen => '지금 인기 TOP 10';
+	@override String get more => '사람들이 더 보고 있는 작품';
+	@override String get byGenre => '장르 선택';
+	@override String get allGenres => '모든 장르';
+	@override String get comingSoon => '공개 예정';
+	@override String get inProgress => '진행 중';
+	@override String get notDone => '처리되지 않음';
+	@override String get popular => '인기';
+	@override String get bestRated => '높은 평점';
+	@override String get newest => '최신';
+	@override String get stepAsked => '요청함';
+	@override String get stepApproved => '승인됨';
+	@override String downloading({required Object percent}) => '다운로드 중 ${percent}%';
+	@override String readyIn({required Object time}) => '약 ${time} 후 준비 완료';
+	@override String outOn({required Object date}) => '${date} 공개';
 }
 
 // Path: liveTv
@@ -4842,6 +4870,24 @@ extension on TranslationsKo {
 			'explore.detail.relatedTitles' => '관련 작품',
 			'explore.detail.background' => '배경',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '결과 ${n}개', ), 
+			'requests.surprise' => '깜짝 추천',
+			'requests.surpriseFound' => '이건 어때요?',
+			'requests.rank' => ({required Object n}) => '현재 ${n}위',
+			'requests.topTen' => '지금 인기 TOP 10',
+			'requests.more' => '사람들이 더 보고 있는 작품',
+			'requests.byGenre' => '장르 선택',
+			'requests.allGenres' => '모든 장르',
+			'requests.comingSoon' => '공개 예정',
+			'requests.inProgress' => '진행 중',
+			'requests.notDone' => '처리되지 않음',
+			'requests.popular' => '인기',
+			'requests.bestRated' => '높은 평점',
+			'requests.newest' => '최신',
+			'requests.stepAsked' => '요청함',
+			'requests.stepApproved' => '승인됨',
+			'requests.downloading' => ({required Object percent}) => '다운로드 중 ${percent}%',
+			'requests.readyIn' => ({required Object time}) => '약 ${time} 후 준비 완료',
+			'requests.outOn' => ({required Object date}) => '${date} 공개',
 			'liveTv.title' => '실시간 TV',
 			'liveTv.guide' => '편성표',
 			'liveTv.noChannels' => '사용 가능한 채널이 없습니다',
@@ -4913,6 +4959,8 @@ extension on TranslationsKo {
 			'liveTv.recordingsCount' => ({required Object count}) => '${count}개 예약됨',
 			'liveTv.editRule' => '규칙 편집',
 			'liveTv.editRuleAction' => '편집',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingRuleUpdated' => '녹화 규칙 업데이트됨',
 			'liveTv.guideReloadRequested' => '가이드 새로고침 요청됨',
 			'liveTv.guideReloadFailed' => '편성표를 새로고침할 수 없습니다',
@@ -4931,8 +4979,6 @@ extension on TranslationsKo {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product}에서 잘못된 실시간 TV 재생 데이터를 반환했습니다',
 			'liveTv.failedToStartChannel' => '실시간 채널을 시작할 수 없습니다',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.failedToBuildStreamUrl' => '스트림 URL을 생성할 수 없습니다',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => '채널을 시작하지 못했습니다: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => '채널을 전환하지 못했습니다: ${reason}',
@@ -5427,6 +5473,8 @@ extension on TranslationsKo {
 			'performanceOverlay.minLuma' => '최소 휘도',
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheUsed' => '사용 캐시',
 			'performanceOverlay.cacheLimit' => '캐시 제한',
 			'performanceOverlay.speed' => '속도',
@@ -5445,8 +5493,6 @@ extension on TranslationsKo {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures}개 실패)',
 			'externalPlayer.title' => '외부 플레이어',
 			'externalPlayer.useExternalPlayer' => '외부 플레이어 사용',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.useExternalPlayerDescription' => '동영상을 다른 앱에서 열기',
 			'externalPlayer.selectPlayer' => '플레이어 선택',
 			'externalPlayer.customPlayers' => '사용자 정의 플레이어',

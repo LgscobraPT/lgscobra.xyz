@@ -4267,6 +4267,60 @@ class Translations$requests$en {
 
 	/// en: 'The request could not be cancelled. It may have been approved already.'
 	String get cancelFailed => 'The request could not be cancelled. It may have been approved already.';
+
+	/// en: 'Surprise me'
+	String get surprise => 'Surprise me';
+
+	/// en: 'How about this one?'
+	String get surpriseFound => 'How about this one?';
+
+	/// en: '#${n} right now'
+	String rank({required Object n}) => '#${n} right now';
+
+	/// en: 'Top 10 right now'
+	String get topTen => 'Top 10 right now';
+
+	/// en: 'More people are watching'
+	String get more => 'More people are watching';
+
+	/// en: 'Pick a genre'
+	String get byGenre => 'Pick a genre';
+
+	/// en: 'All genres'
+	String get allGenres => 'All genres';
+
+	/// en: 'Coming soon'
+	String get comingSoon => 'Coming soon';
+
+	/// en: 'In progress'
+	String get inProgress => 'In progress';
+
+	/// en: 'Did not go through'
+	String get notDone => 'Did not go through';
+
+	/// en: 'Popular'
+	String get popular => 'Popular';
+
+	/// en: 'Best rated'
+	String get bestRated => 'Best rated';
+
+	/// en: 'Newest'
+	String get newest => 'Newest';
+
+	/// en: 'Asked for'
+	String get stepAsked => 'Asked for';
+
+	/// en: 'Approved'
+	String get stepApproved => 'Approved';
+
+	/// en: 'Downloading, ${percent}%'
+	String downloading({required Object percent}) => 'Downloading, ${percent}%';
+
+	/// en: 'ready in about ${time}'
+	String readyIn({required Object time}) => 'ready in about ${time}';
+
+	/// en: 'Out ${date}'
+	String outOn({required Object date}) => 'Out ${date}';
 }
 
 // Path: liveTv
@@ -10343,6 +10397,24 @@ extension on Translations {
 			'requests.cancelMessage' => ({required Object title}) => '${title} will no longer be asked for. You can ask again at any time.',
 			'requests.cancelled' => 'Request cancelled',
 			'requests.cancelFailed' => 'The request could not be cancelled. It may have been approved already.',
+			'requests.surprise' => 'Surprise me',
+			'requests.surpriseFound' => 'How about this one?',
+			'requests.rank' => ({required Object n}) => '#${n} right now',
+			'requests.topTen' => 'Top 10 right now',
+			'requests.more' => 'More people are watching',
+			'requests.byGenre' => 'Pick a genre',
+			'requests.allGenres' => 'All genres',
+			'requests.comingSoon' => 'Coming soon',
+			'requests.inProgress' => 'In progress',
+			'requests.notDone' => 'Did not go through',
+			'requests.popular' => 'Popular',
+			'requests.bestRated' => 'Best rated',
+			'requests.newest' => 'Newest',
+			'requests.stepAsked' => 'Asked for',
+			'requests.stepApproved' => 'Approved',
+			'requests.downloading' => ({required Object percent}) => 'Downloading, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'ready in about ${time}',
+			'requests.outOn' => ({required Object date}) => 'Out ${date}',
 			'liveTv.title' => 'Live TV',
 			'liveTv.guide' => 'Guide',
 			'liveTv.noChannels' => 'No channels available',
@@ -10800,6 +10872,8 @@ extension on Translations {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'Android has put lgscobra.xyz in a restricted standby state. Set its battery usage to "Unrestricted".',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'Download notifications are turned off, so progress and controls may be unavailable.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'Notifications are turned off. On Android 13 or newer, they are required for long background downloads.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'Data Saver is on, which blocks background downloads on mobile data. Downloads should still run on Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Downloads repeatedly stopped while lgscobra.xyz was in the background. Check lgscobra.xyz\'s battery or background usage settings.',
 			'downloads.backgroundWarning.openSettings' => 'Open settings',
@@ -10818,8 +10892,6 @@ extension on Translations {
 			'downloads.options' => 'Downloads options',
 			'downloads.groupings.library' => 'Library',
 			'downloads.groupings.collections' => 'Collections',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.unknownLibrary' => 'Unknown library',
 			'downloads.unknownShow' => 'Unknown Show',
 			'downloads.unknownSeason' => 'Unknown Season',

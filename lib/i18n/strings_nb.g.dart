@@ -76,6 +76,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$licenses$nb licenses = _Translations$licenses$nb._(_root);
 	@override late final _Translations$navigation$nb navigation = _Translations$navigation$nb._(_root);
 	@override late final _Translations$explore$nb explore = _Translations$explore$nb._(_root);
+	@override late final _Translations$requests$nb requests = _Translations$requests$nb._(_root);
 	@override late final _Translations$liveTv$nb liveTv = _Translations$liveTv$nb._(_root);
 	@override late final _Translations$collections$nb collections = _Translations$collections$nb._(_root);
 	@override late final _Translations$playlists$nb playlists = _Translations$playlists$nb._(_root);
@@ -1601,6 +1602,33 @@ class _Translations$explore$nb extends Translations$explore$en {
 		one: '${n} resultat',
 		other: '${n} resultater',
 	);
+}
+
+// Path: requests
+class _Translations$requests$nb extends Translations$requests$en {
+	_Translations$requests$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'Overrask meg';
+	@override String get surpriseFound => 'Hva med denne?';
+	@override String rank({required Object n}) => 'Nr. ${n} akkurat nå';
+	@override String get topTen => 'Topp 10 akkurat nå';
+	@override String get more => 'Mer som folk ser på';
+	@override String get byGenre => 'Velg en sjanger';
+	@override String get allGenres => 'Alle sjangre';
+	@override String get comingSoon => 'Kommer snart';
+	@override String get inProgress => 'Underveis';
+	@override String get notDone => 'Ble ikke noe av';
+	@override String get popular => 'Populært';
+	@override String get bestRated => 'Best vurdert';
+	@override String get newest => 'Nyeste';
+	@override String get stepAsked => 'Forespurt';
+	@override String get stepApproved => 'Godkjent';
+	@override String downloading({required Object percent}) => 'Laster ned, ${percent} %';
+	@override String readyIn({required Object time}) => 'klar om omtrent ${time}';
+	@override String outOn({required Object date}) => 'Kommer ${date}';
 }
 
 // Path: liveTv
@@ -4854,6 +4882,24 @@ extension on TranslationsNb {
 			'explore.detail.relatedTitles' => 'Relaterte titler',
 			'explore.detail.background' => 'Bakgrunn',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} resultat', other: '${n} resultater', ), 
+			'requests.surprise' => 'Overrask meg',
+			'requests.surpriseFound' => 'Hva med denne?',
+			'requests.rank' => ({required Object n}) => 'Nr. ${n} akkurat nå',
+			'requests.topTen' => 'Topp 10 akkurat nå',
+			'requests.more' => 'Mer som folk ser på',
+			'requests.byGenre' => 'Velg en sjanger',
+			'requests.allGenres' => 'Alle sjangre',
+			'requests.comingSoon' => 'Kommer snart',
+			'requests.inProgress' => 'Underveis',
+			'requests.notDone' => 'Ble ikke noe av',
+			'requests.popular' => 'Populært',
+			'requests.bestRated' => 'Best vurdert',
+			'requests.newest' => 'Nyeste',
+			'requests.stepAsked' => 'Forespurt',
+			'requests.stepApproved' => 'Godkjent',
+			'requests.downloading' => ({required Object percent}) => 'Laster ned, ${percent} %',
+			'requests.readyIn' => ({required Object time}) => 'klar om omtrent ${time}',
+			'requests.outOn' => ({required Object date}) => 'Kommer ${date}',
 			'liveTv.title' => 'Direkte-TV',
 			'liveTv.guide' => 'Programguide',
 			'liveTv.noChannels' => 'Ingen kanaler tilgjengelig',
@@ -4925,6 +4971,8 @@ extension on TranslationsNb {
 			'liveTv.recordingsCount' => ({required Object count}) => '${count} planlagt',
 			'liveTv.editRule' => 'Rediger regel',
 			'liveTv.editRuleAction' => 'Rediger',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingRuleUpdated' => 'Opptaksregel oppdatert',
 			'liveTv.guideReloadRequested' => 'Oppdatering av programguiden er forespurt',
 			'liveTv.guideReloadFailed' => 'Kunne ikke oppdatere programguiden',
@@ -4943,8 +4991,6 @@ extension on TranslationsNb {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} kl. ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} returnerte ugyldige avspillingsdata for direkte-TV',
 			'liveTv.failedToStartChannel' => 'Kunne ikke starte direktekanalen',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.failedToBuildStreamUrl' => 'Kunne ikke opprette strømme-URL-en',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Kunne ikke starte kanalen: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Kunne ikke bytte kanal: ${reason}',
@@ -5439,6 +5485,8 @@ extension on TranslationsNb {
 			'performanceOverlay.minLuma' => 'Min luma',
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheUsed' => 'Brukt hurtigbuffer',
 			'performanceOverlay.cacheLimit' => 'Grense for hurtigbuffer',
 			'performanceOverlay.speed' => 'Hastighet',
@@ -5457,8 +5505,6 @@ extension on TranslationsNb {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} mislyktes)',
 			'externalPlayer.title' => 'Ekstern spiller',
 			'externalPlayer.useExternalPlayer' => 'Bruk ekstern spiller',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.useExternalPlayerDescription' => 'Åpne videoer i en annen app',
 			'externalPlayer.selectPlayer' => 'Velg spiller',
 			'externalPlayer.customPlayers' => 'Egendefinerte spillere',

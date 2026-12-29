@@ -145,6 +145,11 @@ class SeerrMediaInfo {
   /// seasons in the request sheet).
   final List<SeerrRequest>? requests;
 
+  /// What Radarr or Sonarr is fetching for this title right now. Empty where
+  /// Seerr does not follow their queues.
+  final List<SeerrDownload>? downloadStatus;
+  final List<SeerrDownload>? downloadStatus4k;
+
   const SeerrMediaInfo({
     this.id,
     this.mediaType,
@@ -154,6 +159,8 @@ class SeerrMediaInfo {
     this.status4kCode,
     this.seasons,
     this.requests,
+    this.downloadStatus,
+    this.downloadStatus4k,
   });
 
   SeerrMediaStatus status(SeerrProduct product) => SeerrMediaStatus.resolve(statusCode, product);
@@ -161,6 +168,19 @@ class SeerrMediaInfo {
   SeerrMediaStatus status4k(SeerrProduct product) => SeerrMediaStatus.resolve(status4kCode, product);
 
   factory SeerrMediaInfo.fromJson(Map<String, dynamic> json) => _$SeerrMediaInfoFromJson(json);
+}
+
+/// A file on its way (`MediaInfo.downloadStatus[]`).
+@JsonSerializable(createToJson: false)
+class SeerrDownload {
+  /// In bytes.
+  final num? size;
+  final num? sizeLeft;
+  final String? estimatedCompletionTime;
+
+  const SeerrDownload({this.size, this.sizeLeft, this.estimatedCompletionTime});
+
+  factory SeerrDownload.fromJson(Map<String, dynamic> json) => _$SeerrDownloadFromJson(json);
 }
 
 /// Availability of one season (`MediaInfo.seasons[]`).

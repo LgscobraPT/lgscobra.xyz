@@ -62,7 +62,8 @@ Future<void> requestTitle(BuildContext context, WatchlistEntry entry) async {
     tmdbId: tmdbId,
     title: found?.title ?? entry.title,
   );
-  await desk.lookUp(entry, again: true);
+  final now = await desk.lookUp(entry, again: true);
+  if (standingOf(now?.serverState) == RequestStanding.requested) desk.noteAsked();
 }
 
 /// The page about a title that is not on the server.

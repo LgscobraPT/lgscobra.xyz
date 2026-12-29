@@ -76,6 +76,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$licenses$pt licenses = Translations$licenses$pt.internal(_root);
 	@override late final Translations$navigation$pt navigation = Translations$navigation$pt.internal(_root);
 	@override late final Translations$explore$pt explore = Translations$explore$pt.internal(_root);
+	@override late final Translations$requests$pt requests = Translations$requests$pt.internal(_root);
 	@override late final Translations$liveTv$pt liveTv = Translations$liveTv$pt.internal(_root);
 	@override late final Translations$collections$pt collections = Translations$collections$pt.internal(_root);
 	@override late final Translations$playlists$pt playlists = Translations$playlists$pt.internal(_root);
@@ -1658,6 +1659,33 @@ class Translations$explore$pt extends Translations$explore$en {
 		one: '${n} resultado',
 		other: '${n} resultados',
 	);
+}
+
+// Path: requests
+class Translations$requests$pt extends Translations$requests$en {
+	Translations$requests$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'Me surpreenda';
+	@override String get surpriseFound => 'Que tal este?';
+	@override String rank({required Object n}) => 'Nº ${n} no momento';
+	@override String get topTen => 'Top 10 do momento';
+	@override String get more => 'Mais do que estão assistindo';
+	@override String get byGenre => 'Escolha um gênero';
+	@override String get allGenres => 'Todos os gêneros';
+	@override String get comingSoon => 'Em breve';
+	@override String get inProgress => 'Em andamento';
+	@override String get notDone => 'Não avançaram';
+	@override String get popular => 'Populares';
+	@override String get bestRated => 'Mais bem avaliados';
+	@override String get newest => 'Mais recentes';
+	@override String get stepAsked => 'Pedido';
+	@override String get stepApproved => 'Aprovado';
+	@override String downloading({required Object percent}) => 'Baixando, ${percent}%';
+	@override String readyIn({required Object time}) => 'pronto em cerca de ${time}';
+	@override String outOn({required Object date}) => 'Estreia em ${date}';
 }
 
 // Path: liveTv
@@ -5077,6 +5105,24 @@ extension on TranslationsPt {
 			'explore.detail.relatedTitles' => 'Títulos relacionados',
 			'explore.detail.background' => 'Contexto',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} resultado', other: '${n} resultados', ), 
+			'requests.surprise' => 'Me surpreenda',
+			'requests.surpriseFound' => 'Que tal este?',
+			'requests.rank' => ({required Object n}) => 'Nº ${n} no momento',
+			'requests.topTen' => 'Top 10 do momento',
+			'requests.more' => 'Mais do que estão assistindo',
+			'requests.byGenre' => 'Escolha um gênero',
+			'requests.allGenres' => 'Todos os gêneros',
+			'requests.comingSoon' => 'Em breve',
+			'requests.inProgress' => 'Em andamento',
+			'requests.notDone' => 'Não avançaram',
+			'requests.popular' => 'Populares',
+			'requests.bestRated' => 'Mais bem avaliados',
+			'requests.newest' => 'Mais recentes',
+			'requests.stepAsked' => 'Pedido',
+			'requests.stepApproved' => 'Aprovado',
+			'requests.downloading' => ({required Object percent}) => 'Baixando, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'pronto em cerca de ${time}',
+			'requests.outOn' => ({required Object date}) => 'Estreia em ${date}',
 			'liveTv.title' => 'TV ao Vivo',
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
@@ -5092,6 +5138,8 @@ extension on TranslationsPt {
 			'liveTv.unknownChannel' => 'Canal desconhecido',
 			'liveTv.live' => 'AO VIVO',
 			'liveTv.reloadGuide' => 'Recarregar Guia',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.searchGuide' => 'Buscar no guia',
 			'liveTv.searchHint' => 'Buscar canais e programas',
 			'liveTv.searchNoResults' => ({required Object query}) => 'Nenhuma correspondência para "${query}"',
@@ -5110,8 +5158,6 @@ extension on TranslationsPt {
 			'liveTv.watchChannel' => 'Assistir ao canal',
 			'liveTv.favorites' => 'Favoritos',
 			'liveTv.reorderFavorites' => 'Reordenar favoritos',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.noFavoriteChannels' => 'Nenhum canal favorito',
 			'liveTv.noFavoriteChannelsHint' => 'Mostre todos os canais e mantenha um canal pressionado para adicioná-lo aos favoritos.',
 			'liveTv.showAllChannels' => 'Mostrar todos os canais',
@@ -5606,6 +5652,8 @@ extension on TranslationsPt {
 			'companionRemote.pairing.searchingForDevices' => 'Procurando dispositivos...',
 			'companionRemote.pairing.noDevicesFound' => 'Nenhum dispositivo encontrado na sua rede',
 			'companionRemote.pairing.noDevicesHint' => 'Abra o lgscobra.xyz no desktop e use a mesma rede Wi-Fi',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.pairing.availableDevices' => 'Dispositivos disponíveis',
 			'companionRemote.pairing.manualConnection' => 'Conexão manual',
 			'companionRemote.pairing.cryptoInitFailed' => 'Não foi possível iniciar a conexão segura. Entre no Plex primeiro.',
@@ -5624,8 +5672,6 @@ extension on TranslationsPt {
 			'companionRemote.remote.tabMore' => 'Mais',
 			'companionRemote.remote.menu' => 'Menu',
 			'companionRemote.remote.tabNavigation' => 'Navegação por abas',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.remote.tabDiscover' => 'Descobrir',
 			'companionRemote.remote.tabLibraries' => 'Bibliotecas',
 			'companionRemote.remote.tabSearch' => 'Buscar',

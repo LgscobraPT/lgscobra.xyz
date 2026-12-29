@@ -76,6 +76,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$licenses$nl licenses = _Translations$licenses$nl._(_root);
 	@override late final _Translations$navigation$nl navigation = _Translations$navigation$nl._(_root);
 	@override late final _Translations$explore$nl explore = _Translations$explore$nl._(_root);
+	@override late final _Translations$requests$nl requests = _Translations$requests$nl._(_root);
 	@override late final _Translations$liveTv$nl liveTv = _Translations$liveTv$nl._(_root);
 	@override late final _Translations$collections$nl collections = _Translations$collections$nl._(_root);
 	@override late final _Translations$playlists$nl playlists = _Translations$playlists$nl._(_root);
@@ -1601,6 +1602,33 @@ class _Translations$explore$nl extends Translations$explore$en {
 		one: '${n} resultaat',
 		other: '${n} resultaten',
 	);
+}
+
+// Path: requests
+class _Translations$requests$nl extends Translations$requests$en {
+	_Translations$requests$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'Verras me';
+	@override String get surpriseFound => 'Wat dacht je van deze?';
+	@override String rank({required Object n}) => 'Nr. ${n} op dit moment';
+	@override String get topTen => 'Top 10 van dit moment';
+	@override String get more => 'Wat er nog meer gekeken wordt';
+	@override String get byGenre => 'Kies een genre';
+	@override String get allGenres => 'Alle genres';
+	@override String get comingSoon => 'Binnenkort';
+	@override String get inProgress => 'Bezig';
+	@override String get notDone => 'Niet gelukt';
+	@override String get popular => 'Populair';
+	@override String get bestRated => 'Best beoordeeld';
+	@override String get newest => 'Nieuwste';
+	@override String get stepAsked => 'Aangevraagd';
+	@override String get stepApproved => 'Goedgekeurd';
+	@override String downloading({required Object percent}) => 'Downloaden, ${percent}%';
+	@override String readyIn({required Object time}) => 'klaar over ongeveer ${time}';
+	@override String outOn({required Object date}) => 'Vanaf ${date}';
 }
 
 // Path: liveTv
@@ -4854,6 +4882,24 @@ extension on TranslationsNl {
 			'explore.detail.relatedTitles' => 'Gerelateerde titels',
 			'explore.detail.background' => 'Achtergrond',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} resultaat', other: '${n} resultaten', ), 
+			'requests.surprise' => 'Verras me',
+			'requests.surpriseFound' => 'Wat dacht je van deze?',
+			'requests.rank' => ({required Object n}) => 'Nr. ${n} op dit moment',
+			'requests.topTen' => 'Top 10 van dit moment',
+			'requests.more' => 'Wat er nog meer gekeken wordt',
+			'requests.byGenre' => 'Kies een genre',
+			'requests.allGenres' => 'Alle genres',
+			'requests.comingSoon' => 'Binnenkort',
+			'requests.inProgress' => 'Bezig',
+			'requests.notDone' => 'Niet gelukt',
+			'requests.popular' => 'Populair',
+			'requests.bestRated' => 'Best beoordeeld',
+			'requests.newest' => 'Nieuwste',
+			'requests.stepAsked' => 'Aangevraagd',
+			'requests.stepApproved' => 'Goedgekeurd',
+			'requests.downloading' => ({required Object percent}) => 'Downloaden, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'klaar over ongeveer ${time}',
+			'requests.outOn' => ({required Object date}) => 'Vanaf ${date}',
 			'liveTv.title' => 'Live-tv',
 			'liveTv.guide' => 'Gids',
 			'liveTv.noChannels' => 'Geen zenders beschikbaar',
@@ -4925,6 +4971,8 @@ extension on TranslationsNl {
 			'liveTv.recordingsCount' => ({required Object count}) => '${count} gepland',
 			'liveTv.editRule' => 'Regel bewerken',
 			'liveTv.editRuleAction' => 'Bewerken',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingRuleUpdated' => 'Opnameregel bijgewerkt',
 			'liveTv.guideReloadRequested' => 'Vernieuwing van de gids aangevraagd',
 			'liveTv.guideReloadFailed' => 'Gids herladen mislukt',
@@ -4943,8 +4991,6 @@ extension on TranslationsNl {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} om ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} heeft ongeldige afspeelgegevens voor Live-tv geretourneerd',
 			'liveTv.failedToStartChannel' => 'Kon de livezender niet starten',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.failedToBuildStreamUrl' => 'Kon de stream-URL niet samenstellen',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Kon het kanaal niet starten: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Kon niet van kanaal wisselen: ${reason}',
@@ -5439,6 +5485,8 @@ extension on TranslationsNl {
 			'performanceOverlay.minLuma' => 'Min luma',
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheUsed' => 'Cache gebruikt',
 			'performanceOverlay.cacheLimit' => 'Cachelimiet',
 			'performanceOverlay.speed' => 'Snelheid',
@@ -5457,8 +5505,6 @@ extension on TranslationsNl {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} mislukt)',
 			'externalPlayer.title' => 'Externe speler',
 			'externalPlayer.useExternalPlayer' => 'Externe speler gebruiken',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.useExternalPlayerDescription' => 'Open video\'s in een andere app',
 			'externalPlayer.selectPlayer' => 'Speler selecteren',
 			'externalPlayer.customPlayers' => 'Aangepaste spelers',

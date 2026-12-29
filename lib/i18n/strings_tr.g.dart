@@ -76,6 +76,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$licenses$tr licenses = _Translations$licenses$tr._(_root);
 	@override late final _Translations$navigation$tr navigation = _Translations$navigation$tr._(_root);
 	@override late final _Translations$explore$tr explore = _Translations$explore$tr._(_root);
+	@override late final _Translations$requests$tr requests = _Translations$requests$tr._(_root);
 	@override late final _Translations$liveTv$tr liveTv = _Translations$liveTv$tr._(_root);
 	@override late final _Translations$collections$tr collections = _Translations$collections$tr._(_root);
 	@override late final _Translations$playlists$tr playlists = _Translations$playlists$tr._(_root);
@@ -1601,6 +1602,33 @@ class _Translations$explore$tr extends Translations$explore$en {
 		one: '${n} sonuç',
 		other: '${n} sonuç',
 	);
+}
+
+// Path: requests
+class _Translations$requests$tr extends Translations$requests$en {
+	_Translations$requests$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'Beni şaşırt';
+	@override String get surpriseFound => 'Buna ne dersin?';
+	@override String rank({required Object n}) => 'Şu anda ${n}. sırada';
+	@override String get topTen => 'Şu anın ilk 10\'u';
+	@override String get more => 'İzlenen diğer yapımlar';
+	@override String get byGenre => 'Bir tür seç';
+	@override String get allGenres => 'Tüm türler';
+	@override String get comingSoon => 'Yakında';
+	@override String get inProgress => 'Devam ediyor';
+	@override String get notDone => 'Gerçekleşmeyenler';
+	@override String get popular => 'Popüler';
+	@override String get bestRated => 'En yüksek puanlı';
+	@override String get newest => 'En yeni';
+	@override String get stepAsked => 'İstendi';
+	@override String get stepApproved => 'Onaylandı';
+	@override String downloading({required Object percent}) => 'İndiriliyor, %${percent}';
+	@override String readyIn({required Object time}) => 'yaklaşık ${time} içinde hazır';
+	@override String outOn({required Object date}) => 'Çıkış: ${date}';
 }
 
 // Path: liveTv
@@ -4854,6 +4882,24 @@ extension on TranslationsTr {
 			'explore.detail.relatedTitles' => 'İlgili yapımlar',
 			'explore.detail.background' => 'Arka plan',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} sonuç', other: '${n} sonuç', ), 
+			'requests.surprise' => 'Beni şaşırt',
+			'requests.surpriseFound' => 'Buna ne dersin?',
+			'requests.rank' => ({required Object n}) => 'Şu anda ${n}. sırada',
+			'requests.topTen' => 'Şu anın ilk 10\'u',
+			'requests.more' => 'İzlenen diğer yapımlar',
+			'requests.byGenre' => 'Bir tür seç',
+			'requests.allGenres' => 'Tüm türler',
+			'requests.comingSoon' => 'Yakında',
+			'requests.inProgress' => 'Devam ediyor',
+			'requests.notDone' => 'Gerçekleşmeyenler',
+			'requests.popular' => 'Popüler',
+			'requests.bestRated' => 'En yüksek puanlı',
+			'requests.newest' => 'En yeni',
+			'requests.stepAsked' => 'İstendi',
+			'requests.stepApproved' => 'Onaylandı',
+			'requests.downloading' => ({required Object percent}) => 'İndiriliyor, %${percent}',
+			'requests.readyIn' => ({required Object time}) => 'yaklaşık ${time} içinde hazır',
+			'requests.outOn' => ({required Object date}) => 'Çıkış: ${date}',
 			'liveTv.title' => 'Canlı TV',
 			'liveTv.guide' => 'Rehber',
 			'liveTv.noChannels' => 'Kullanılabilir kanal yok',
@@ -4925,6 +4971,8 @@ extension on TranslationsTr {
 			'liveTv.recordingsCount' => ({required Object count}) => '${count} planlandı',
 			'liveTv.editRule' => 'Kuralı düzenle',
 			'liveTv.editRuleAction' => 'Düzenle',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingRuleUpdated' => 'Kayıt kuralı güncellendi',
 			'liveTv.guideReloadRequested' => 'Rehber yenilemesi istendi',
 			'liveTv.guideReloadFailed' => 'Rehber yenilenemedi',
@@ -4943,8 +4991,6 @@ extension on TranslationsTr {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} saat ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} geçersiz Canlı TV oynatma verileri döndürdü',
 			'liveTv.failedToStartChannel' => 'Canlı kanal başlatılamadı',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.failedToBuildStreamUrl' => 'Akış URL\'si oluşturulamadı',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Kanal başlatılamadı: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Kanal değiştirilemedi: ${reason}',
@@ -5439,6 +5485,8 @@ extension on TranslationsTr {
 			'performanceOverlay.minLuma' => 'Min Luma',
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheUsed' => 'Kullanılan Önbellek',
 			'performanceOverlay.cacheLimit' => 'Önbellek Sınırı',
 			'performanceOverlay.speed' => 'Hız',
@@ -5457,8 +5505,6 @@ extension on TranslationsTr {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} başarısız)',
 			'externalPlayer.title' => 'Harici Oynatıcı',
 			'externalPlayer.useExternalPlayer' => 'Harici Oynatıcı Kullan',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.useExternalPlayerDescription' => 'Videoları başka bir uygulamada açın',
 			'externalPlayer.selectPlayer' => 'Oynatıcı Seç',
 			'externalPlayer.customPlayers' => 'Özel Oynatıcılar',

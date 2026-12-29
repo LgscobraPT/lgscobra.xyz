@@ -1736,7 +1736,7 @@ class _Translations$watchlist$pt_PT extends Translations$watchlist$en {
 }
 
 // Path: requests
-class _Translations$requests$pt_PT extends Translations$requests$en {
+class _Translations$requests$pt_PT extends Translations$requests$pt {
 	_Translations$requests$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPtPt _root; // ignore: unused_field
@@ -1757,6 +1757,24 @@ class _Translations$requests$pt_PT extends Translations$requests$en {
 	@override String cancelMessage({required Object title}) => '${title} deixa de estar pedido. Podes voltar a pedir quando quiseres.';
 	@override String get cancelled => 'Pedido cancelado';
 	@override String get cancelFailed => 'Não foi possível cancelar o pedido. Pode já ter sido aprovado.';
+	@override String get surprise => 'Surpreende-me';
+	@override String get surpriseFound => 'Que tal este?';
+	@override String rank({required Object n}) => 'N.º ${n} neste momento';
+	@override String get topTen => 'Top 10 do momento';
+	@override String get more => 'Mais do que se anda a ver';
+	@override String get byGenre => 'Escolhe um género';
+	@override String get allGenres => 'Todos os géneros';
+	@override String get comingSoon => 'Em breve';
+	@override String get inProgress => 'Em curso';
+	@override String get notDone => 'Não avançaram';
+	@override String get popular => 'Populares';
+	@override String get bestRated => 'Mais bem avaliados';
+	@override String get newest => 'Mais recentes';
+	@override String get stepAsked => 'Pedido';
+	@override String get stepApproved => 'Aprovado';
+	@override String downloading({required Object percent}) => 'A transferir, ${percent}%';
+	@override String readyIn({required Object time}) => 'pronto em cerca de ${time}';
+	@override String outOn({required Object date}) => 'Estreia a ${date}';
 }
 
 // Path: liveTv
@@ -5276,6 +5294,24 @@ extension on TranslationsPtPt {
 			'requests.cancelMessage' => ({required Object title}) => '${title} deixa de estar pedido. Podes voltar a pedir quando quiseres.',
 			'requests.cancelled' => 'Pedido cancelado',
 			'requests.cancelFailed' => 'Não foi possível cancelar o pedido. Pode já ter sido aprovado.',
+			'requests.surprise' => 'Surpreende-me',
+			'requests.surpriseFound' => 'Que tal este?',
+			'requests.rank' => ({required Object n}) => 'N.º ${n} neste momento',
+			'requests.topTen' => 'Top 10 do momento',
+			'requests.more' => 'Mais do que se anda a ver',
+			'requests.byGenre' => 'Escolhe um género',
+			'requests.allGenres' => 'Todos os géneros',
+			'requests.comingSoon' => 'Em breve',
+			'requests.inProgress' => 'Em curso',
+			'requests.notDone' => 'Não avançaram',
+			'requests.popular' => 'Populares',
+			'requests.bestRated' => 'Mais bem avaliados',
+			'requests.newest' => 'Mais recentes',
+			'requests.stepAsked' => 'Pedido',
+			'requests.stepApproved' => 'Aprovado',
+			'requests.downloading' => ({required Object percent}) => 'A transferir, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'pronto em cerca de ${time}',
+			'requests.outOn' => ({required Object date}) => 'Estreia a ${date}',
 			'liveTv.title' => 'TV em direto',
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
@@ -5734,6 +5770,8 @@ extension on TranslationsPtPt {
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'As notificações de transferência estão desativadas; por isso, o progresso e os controlos podem ficar indisponíveis.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'As notificações estão desativadas. No Android 13 ou mais recente, são necessárias para transferências longas em segundo plano.',
 			'downloads.backgroundWarning.reasonDataSaver' => 'A Poupança de dados está ativada e bloqueia as transferências em segundo plano com dados móveis. As transferências devem continuar a funcionar por Wi-Fi.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonOemUnknown' => 'As transferências foram interrompidas várias vezes enquanto o lgscobra.xyz estava em segundo plano. Verifique as definições de bateria ou de utilização em segundo plano do lgscobra.xyz.',
 			'downloads.backgroundWarning.openSettings' => 'Abrir definições',
 			'downloads.backgroundWarning.stillNotWorking' => 'Ajuda específica para o dispositivo',
@@ -5752,8 +5790,6 @@ extension on TranslationsPtPt {
 			'downloads.groupings.library' => 'Biblioteca',
 			'downloads.groupings.collections' => 'Coleções',
 			'downloads.unknownLibrary' => 'Biblioteca desconhecida',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.unknownShow' => 'Série desconhecida',
 			'downloads.unknownSeason' => 'Temporada desconhecida',
 			'downloads.unknownAlbum' => 'Álbum desconhecido',

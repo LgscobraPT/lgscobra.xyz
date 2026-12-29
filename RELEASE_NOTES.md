@@ -2,6 +2,13 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.40.0
+
+- The Requests page has come to life: popular titles you can ask for take turns on a large picture, followed by the top 10, genres to look through, what is popular, and what is coming soon with its date.
+- Surprise me picks a title for you when you have nothing in mind.
+- See at a glance how far each of your requests is, from asked for to on the server, and how much of it has been downloaded where the server can tell. What has arrived starts playing right from there.
+- Films, series and anime can be ordered by popular, best rated and newest, films and series also by genre.
+
 ## 2.37.0
 
 - Open a film, series or anime and its trailer plays in the big picture, on its page in the library and in Requests alike. Titles without a trailer keep their picture.

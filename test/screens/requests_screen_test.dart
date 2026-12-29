@@ -1,12 +1,19 @@
+import 'dart:io';
+
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/models/catalog/catalog_item.dart';
 import 'package:plezy/providers/seerr_account_provider.dart';
+import 'package:plezy/screens/watchlist/request_shelves.dart';
+import 'package:plezy/screens/watchlist/request_stage.dart';
 import 'package:plezy/screens/watchlist/requests_screen.dart';
 import 'package:plezy/services/seerr/seerr_auth_service.dart';
 import 'package:plezy/services/settings_service.dart';
@@ -15,9 +22,11 @@ import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/watchlist/library_titles.dart';
 import 'package:plezy/watchlist/request_desk.dart';
 import 'package:plezy/watchlist/watchlist.dart';
+import 'package:plezy/widgets/focusable_tab_chip.dart';
 import 'package:provider/provider.dart';
 
 import '../test_helpers/http_fixtures.dart';
+import '../test_helpers/io_fakes.dart';
 import '../test_helpers/prefs.dart';
 
 /// A server that already has one of the popular films.
@@ -37,7 +46,13 @@ void main() {
   late Watchlist list;
   late SeerrAccountProvider account;
 
-  Map<String, Object?> film(int id) => {'id': id, 'mediaType': 'movie', 'title': 'Film $id', 'overview': 'About $id'};
+  Map<String, Object?> film(int id) => {
+    'id': id,
+    'mediaType': 'movie',
+    'title': 'Film $id',
+    'overview': 'About $id',
+    'backdropPath': '/$id.jpg',
+  };
 
   Future<http.Response> answer(http.Request request) async {
     requests.add(request);
@@ -54,8 +69,36 @@ void main() {
       '/discover/trending' => jsonResponse({
         'page': page,
         'totalPages': 2,
-        'results': [for (var i = 0; i < 4; i++) film((page - 1) * 4 + i + 1)],
+        'results': [for (var i = 0; i < 12; i++) film((page - 1) * 12 + i + 1)],
       }),
+      '/discover/movies' => jsonResponse({
+        'page': page,
+        'totalPages': 1,
+        'results': [film(request.url.queryParameters['genre'] == '27' ? 61 : 60)],
+      }),
+      '/discover/tv' => jsonResponse({
+        'page': page,
+        'totalPages': 1,
+        'results': [
+          {'id': 80, 'name': 'Series 80', 'backdropPath': '/80.jpg'},
+        ],
+      }),
+      '/discover/movies/upcoming' => jsonResponse({
+        'page': 1,
+        'totalPages': 1,
+        'results': [
+          {...film(70), 'releaseDate': '2020-01-01'},
+          {...film(71), 'releaseDate': '2999-03-04'},
+        ],
+      }),
+      '/discover/genreslider/movie' => jsonResponse([
+        {
+          'id': 27,
+          'name': 'Horror',
+          'backdrops': ['/h.jpg'],
+        },
+        {'id': 'broken'},
+      ]),
       '/search' => jsonResponse({
         'page': 1,
         'totalPages': 1,
@@ -87,6 +130,20 @@ void main() {
               'type': 'movie',
               'media': {'id': 1, 'tmdbId': 7, 'status': 2},
             },
+          {
+            'id': 8,
+            'status': 2,
+            'type': 'movie',
+            'media': {
+              'id': 2,
+              'tmdbId': 6,
+              'status': 3,
+              'downloadStatus': [
+                {'size': 1000, 'sizeLeft': 250},
+                {'size': 1000, 'sizeLeft': 750},
+              ],
+            },
+          },
         ],
       }),
       '/request/9' => () {
@@ -100,6 +157,17 @@ void main() {
 
   // Outside the tests' own zones: what is shared by all of them would wait for
   // a clock that stopped with the first one.
+  setUpAll(initializeDateFormatting);
+
+  // Pictures are cached on the disk.
+  late Directory disk;
+  setUp(() {
+    final original = PathProviderPlatform.instance;
+    disk = Directory.systemTemp.createTempSync('requests_screen_test_');
+    PathProviderPlatform.instance = FakePathProvider(disk);
+    addTearDown(() => PathProviderPlatform.instance = original);
+  });
+
   setUp(() async {
     resetSharedPreferencesForTest();
     requests = [];
@@ -146,13 +214,96 @@ void main() {
     return desk;
   }
 
-  testWidgets('shows popular titles, loads more, and knows what the server has', (tester) async {
+  Future<void> choose(WidgetTester tester, String view) async {
+    final chip = find.widgetWithText(FocusableTabChip, view);
+    await tester.ensureVisible(chip);
+    await tester.tap(chip);
+    await settle(tester);
+  }
+
+  Future<void> scrollTo(WidgetTester tester, Finder finder) => tester.scrollUntilVisible(
+    finder,
+    300,
+    scrollable: find.descendant(of: find.byType(CustomScrollView), matching: find.byType(Scrollable)).first,
+  );
+
+  testWidgets('puts the most popular title that is not on the server on stage', (tester) async {
     await open(tester);
-    expect(find.text('Film 1'), findsOneWidget);
-    expect(find.text(t.watchlist.availableNow), findsOneWidget);
-    expect(find.text(t.seerr.request), findsWidgets);
-    await tester.scrollUntilVisible(find.text('Film 8'), 300, scrollable: find.byType(Scrollable).first);
+    final stage = find.byType(RequestStage);
+    expect(find.descendant(of: stage, matching: find.text('Film 2')), findsOneWidget);
+    expect(find.descendant(of: stage, matching: find.text(t.requests.rank(n: 2))), findsOneWidget);
+    expect(find.descendant(of: stage, matching: find.text(t.seerr.request)), findsOneWidget);
+  });
+
+  testWidgets('holds the title on stage while the mouse is on it', (tester) async {
+    await open(tester);
+    final stage = find.byType(RequestStage);
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    addTearDown(mouse.removePointer);
+    await mouse.addPointer(location: tester.getCenter(stage));
+    await tester.pump(const Duration(seconds: 12));
+    expect(find.descendant(of: stage, matching: find.text('Film 2')), findsOneWidget);
+    await mouse.moveTo(Offset.zero);
+    await tester.pump(const Duration(seconds: 12));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.descendant(of: stage, matching: find.text('Film 2')), findsNothing);
+  });
+
+  testWidgets('shows the most popular titles by place and what the server has', (tester) async {
+    await open(tester);
+    await scrollTo(tester, find.text(t.requests.topTen));
+    await settle(tester);
+    final shelf = find.widgetWithText(TitleShelf, t.requests.topTen);
+    expect(find.descendant(of: shelf, matching: find.text('Film 1')), findsOneWidget);
+    expect(find.descendant(of: shelf, matching: find.text('1')), findsOneWidget);
+    expect(find.descendant(of: shelf, matching: find.text(t.watchlist.availableNow)), findsOneWidget);
+  });
+
+  testWidgets('goes on with popular titles for as long as there are any', (tester) async {
+    await open(tester);
+    await scrollTo(tester, find.text('Film 12'));
+    await settle(tester);
+    await scrollTo(tester, find.text('Film 24'));
     expect(requests.where((request) => request.url.path.endsWith('/trending')), hasLength(2));
+  });
+
+  testWidgets('announces only what is still to come', (tester) async {
+    await open(tester);
+    await scrollTo(tester, find.text(t.requests.comingSoon));
+    await settle(tester);
+    expect(find.text('Film 71'), findsOneWidget);
+    expect(find.textContaining(t.requests.outOn(date: 'Mar 4')), findsOneWidget);
+    expect(find.text('Film 70'), findsNothing);
+  });
+
+  testWidgets('opens a genre, and the order can be changed', (tester) async {
+    await open(tester);
+    await scrollTo(tester, find.text('Horror'));
+    await tester.tap(find.text('Horror'));
+    await settle(tester);
+    expect(find.text('Film 61'), findsOneWidget);
+    expect(find.text('Film 60'), findsNothing);
+    await tester.tap(find.text(t.requests.bestRated));
+    await settle(tester);
+    final asked = requests.lastWhere((request) => request.url.path.endsWith('/discover/movies')).url.queryParameters;
+    expect(asked['genre'], '27');
+    expect(asked['sortBy'], 'vote_average.desc');
+    expect(asked['voteCountGte'], isNotNull);
+    await tester.ensureVisible(find.text(t.requests.allGenres));
+    await tester.tap(find.text(t.requests.allGenres));
+    await settle(tester);
+    expect(find.text('Film 60'), findsOneWidget);
+  });
+
+  testWidgets('draws a title nobody asked for', (tester) async {
+    await open(tester);
+    await tester.tap(find.text(t.requests.surprise).first);
+    for (var i = 0; i < 6; i++) {
+      await settle(tester);
+    }
+    expect(tester.takeException(), isNull);
+    expect(find.text(t.requests.surpriseFound), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
   });
 
   testWidgets('narrows a search down to anime', (tester) async {
@@ -162,9 +313,7 @@ void main() {
     await settle(tester);
     expect(find.text('Film 50'), findsOneWidget);
     expect(find.text('An anime'), findsOneWidget);
-    await tester.ensureVisible(find.text(t.watchlist.anime).first);
-    await tester.tap(find.text(t.watchlist.anime).first);
-    await settle(tester);
+    await choose(tester, t.watchlist.anime);
     expect(find.text('Film 50'), findsNothing);
     expect(find.text('A drama'), findsNothing);
     expect(find.text('An anime'), findsOneWidget);
@@ -172,11 +321,10 @@ void main() {
 
   testWidgets('shows how requests are going and takes a waiting one back', (tester) async {
     await open(tester);
-    await tester.ensureVisible(find.text(t.requests.mine));
-    await tester.tap(find.text(t.requests.mine));
-    await settle(tester);
+    await choose(tester, t.requests.mine);
     expect(find.text('Film 7'), findsOneWidget);
     expect(find.text(t.requests.waiting), findsOneWidget);
+    expect(find.text(t.requests.downloading(percent: 50)), findsOneWidget);
 
     await tester.tap(find.byTooltip(t.requests.cancel));
     await settle(tester);
@@ -185,7 +333,7 @@ void main() {
     await settle(tester);
     expect(requests.where((request) => request.method == 'DELETE'), hasLength(1));
     expect(find.text('Film 7'), findsNothing);
-    expect(find.text(t.requests.empty), findsOneWidget);
+    expect(find.text('Film 6'), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
   });
 
@@ -194,6 +342,6 @@ void main() {
     expect(find.text(t.watchlist.connectAction), findsOneWidget);
     await tester.runAsync(() => desk.connectWithPassword('right'));
     await settle(tester);
-    expect(find.text('Film 2'), findsOneWidget);
+    expect(find.text('Film 2'), findsWidgets);
   });
 }

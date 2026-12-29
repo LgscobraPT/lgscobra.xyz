@@ -1,10 +1,13 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../focus/focusable_button.dart';
+import '../../i18n/app_locale_utils.dart';
 import '../../i18n/strings.g.dart';
 import '../../media/media_kind.dart';
 import '../../mixins/debounced_media_search.dart';
@@ -12,10 +15,13 @@ import '../../mixins/refreshable.dart';
 import '../../mixins/tab_visibility_aware.dart';
 import '../../models/catalog/catalog_item.dart';
 import '../../navigation/main_screen_scope.dart';
+import '../../services/catalog/seerr_catalog_source.dart';
+import '../../services/seerr/seerr_client.dart';
 import '../../theme/aurora.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/dialogs.dart';
+import '../../utils/media_navigation_helper.dart';
 import '../../utils/platform_detector.dart';
 import '../../utils/snackbar_helper.dart';
 import '../../watchlist/library_titles.dart';
@@ -28,7 +34,13 @@ import '../../widgets/search_input_field.dart';
 import '../libraries/state_messages.dart';
 import 'add_titles_screen.dart';
 import 'request_flow.dart';
+import 'request_progress.dart';
+import 'request_shelves.dart';
+import 'request_stage.dart';
 import 'wanted_title.dart';
+
+/// Titles of one kind, of a genre or of all, in some order.
+typedef _Browse = ({BrowseKind kind, SeerrOrder order, CatalogGenre? genre});
 
 enum _View {
   all(BrowseKind.all),
@@ -58,6 +70,30 @@ class _Pages<T> {
   int _round = 0;
 
   bool get untouched => _next == 1 && !loading;
+
+  /// Puts what has changed since on top, without a sign of loading.
+  Future<void> renew() async {
+    if (loading) return;
+    final round = _round;
+    try {
+      final found = await _fetch(1);
+      if (round != _round) return;
+      final fresh = {for (final item in found.items) _keyOf(item)};
+      items = [
+        ...found.items,
+        if (found.more)
+          for (final item in items)
+            if (!fresh.contains(_keyOf(item))) item,
+      ];
+      if (untouched) {
+        _next = 2;
+        more = found.more;
+      }
+      failed = false;
+    } catch (error) {
+      appLogger.d('Requests: could not be renewed', error: error);
+    }
+  }
 
   /// Gets the next page, or the first one [again], which replaces everything.
   Future<void> load({bool again = false}) async {
@@ -109,8 +145,22 @@ class _RequestsScreenState extends State<RequestsScreen>
   final _chipFocus = {for (final view in _View.values) view: FocusNode(debugLabel: 'Requests:${view.name}')};
   final _scroll = ScrollController();
 
-  late Map<BrowseKind, _Pages<CatalogItem>> _browse = _newBrowse();
+  static const _placesShown = 10;
+  static const _stagedAtMost = 7;
+  static const _renewEvery = Duration(seconds: 30);
+
+  final _stage = GlobalKey<RequestStageState>();
+  final Map<_Browse, _Pages<CatalogItem>> _browse = {};
   late _Pages<TitleRequest> _mine = _newMine();
+  Map<MediaKind, List<CatalogGenre>> _genres = const {};
+
+  SeerrOrder _order = SeerrOrder.popular;
+  CatalogGenre? _genre;
+  bool _visible = true;
+  bool _drawing = false;
+  final Set<String> _drawn = {};
+  int _asked = 0;
+  Timer? _renewal;
 
   _View _view = _View.all;
   bool _connecting = true;
@@ -120,10 +170,26 @@ class _RequestsScreenState extends State<RequestsScreen>
   @override
   String get searchDebugLabel => 'Requests';
 
-  Map<BrowseKind, _Pages<CatalogItem>> _newBrowse() => {
-    for (final kind in BrowseKind.values)
-      kind: _Pages((page) => _desk.browse(kind, page: page), (item) => item.identityKey),
+  _Pages<CatalogItem> _titles(BrowseKind kind, {SeerrOrder order = SeerrOrder.popular, CatalogGenre? genre}) =>
+      _browse[(kind: kind, order: order, genre: genre)] ??= _Pages(
+        (page) => _desk.browse(kind, page: page, order: order, genre: genre?.id),
+        (item) => item.identityKey,
+      );
+
+  /// What the open view shows a grid of; null for the person's requests.
+  _Pages<CatalogItem>? get _shown => switch (_view.browse) {
+    null => null,
+    BrowseKind.all => _titles(BrowseKind.all),
+    final kind => _titles(kind, order: _order, genre: _genre),
   };
+
+  static const _shelves = [
+    BrowseKind.movies,
+    BrowseKind.shows,
+    BrowseKind.anime,
+    BrowseKind.comingMovies,
+    BrowseKind.comingShows,
+  ];
 
   _Pages<TitleRequest> _newMine() => _Pages((page) => _desk.ownRequests(page: page), (request) => request.id);
 
@@ -131,12 +197,15 @@ class _RequestsScreenState extends State<RequestsScreen>
   void initState() {
     super.initState();
     _desk.addListener(_deskChanged);
+    _asked = _desk.asked;
+    _renewal = Timer.periodic(_renewEvery, (_) => _renew());
     unawaited(_open());
   }
 
   @override
   void dispose() {
     _desk.removeListener(_deskChanged);
+    _renewal?.cancel();
     _scroll.dispose();
     for (final node in _chipFocus.values) {
       node.dispose();
@@ -154,11 +223,18 @@ class _RequestsScreenState extends State<RequestsScreen>
 
   /// Requests can also be turned on, or the account changed, on another page.
   void _deskChanged() {
+    if (!mounted) return;
     final connected = _desk.isConnected;
-    if (!mounted || connected == _connected) return;
+    if (_asked != _desk.asked) {
+      _asked = _desk.asked;
+      unawaited(_renewMine());
+    }
+    if (connected == _connected) return;
     setState(() {
       _connected = connected;
-      _browse = _newBrowse();
+      _browse.clear();
+      _genres = const {};
+      _genre = null;
       _mine = _newMine();
     });
     if (connected) _loadView();
@@ -179,12 +255,48 @@ class _RequestsScreenState extends State<RequestsScreen>
   /// What the open view needs: titles once, the person's requests every time.
   void _loadView({bool again = false}) {
     if (!_connected) return;
-    final kind = _view.browse;
-    if (kind == null) {
+    final shown = _shown;
+    if (shown == null) {
       unawaited(_load(_mine, again: true));
-    } else if (again || _browse[kind]!.untouched) {
-      unawaited(_load(_browse[kind]!, again: again));
+      return;
     }
+    void loadOnce(_Pages<Object?> pages) {
+      if (again || pages.untouched) unawaited(_load(pages, again: again));
+    }
+
+    loadOnce(shown);
+    unawaited(_loadGenres(again: again));
+    if (_view != _View.all) return;
+    for (final kind in _shelves) {
+      loadOnce(_titles(kind));
+    }
+    unawaited(_renewMine());
+  }
+
+  Future<void> _loadGenres({bool again = false}) async {
+    for (final kind in [MediaKind.movie, MediaKind.show]) {
+      if (!again && _genres.containsKey(kind)) continue;
+      try {
+        final genres = await _desk.genres(kind);
+        if (mounted && genres.isNotEmpty) setState(() => _genres = {..._genres, kind: genres});
+      } catch (error) {
+        appLogger.d('Requests: no genres', error: error);
+      }
+    }
+  }
+
+  Future<void> _renewMine() async {
+    if (!_connected) return;
+    await _mine.renew();
+    if (mounted) setState(() {});
+  }
+
+  /// Follows what is on its way for as long as someone may be looking.
+  void _renew() {
+    final state = WidgetsBinding.instance.lifecycleState;
+    if (!_visible || (state != null && state != AppLifecycleState.resumed)) return;
+    if (_view != _View.all && _view != _View.mine) return;
+    if (_mine.items.any((request) => isUnderWay(request.progress))) unawaited(_renewMine());
   }
 
   void _loadMore(_Pages<Object?> pages) {
@@ -196,9 +308,104 @@ class _RequestsScreenState extends State<RequestsScreen>
 
   void _show(_View view) {
     if (view == _view) return;
-    setState(() => _view = view);
+    setState(() {
+      _view = view;
+      _genre = null;
+      _order = SeerrOrder.popular;
+    });
+    _afterChange();
+  }
+
+  void _narrow({SeerrOrder? order, CatalogGenre? genre, bool anyGenre = false}) {
+    setState(() {
+      _order = order ?? _order;
+      _genre = anyGenre ? null : genre ?? _genre;
+    });
+    _afterChange();
+  }
+
+  void _openGenre(CatalogGenre genre) {
+    _show(_View.movies);
+    _narrow(genre: genre);
+  }
+
+  void _afterChange() {
     if (_scroll.hasClients) _scroll.jumpTo(0);
     _loadView();
+  }
+
+  bool _isOnServer(WatchlistEntry entry) =>
+      _library?.find(entry) != null || standingOf(_desk.known(entry)?.serverState) == RequestStanding.onServer;
+
+  /// Nothing that is on the server or was asked for already.
+  bool _isOpen(CatalogItem item) {
+    final entry = WatchlistEntry.fromCatalogItem(item);
+    return !_isOnServer(entry) && standingOf(_desk.known(entry)?.serverState) == RequestStanding.open;
+  }
+
+  /// Whether it was when the list was loaded. A title that is asked for from
+  /// the stage stays on it.
+  bool _wasOpen(CatalogItem item) =>
+      _library?.find(WatchlistEntry.fromCatalogItem(item)) == null &&
+      standingOf(item.serverState) == RequestStanding.open;
+
+  /// Picks a title nobody may have thought of.
+  Future<void> _surprise() async {
+    if (_drawing) return;
+    setState(() => _drawing = true);
+    if (searchController.text.isNotEmpty) searchController.clear();
+    if (_view != _View.all) _show(_View.all);
+    try {
+      // The stage may only be there with the next frame.
+      await WidgetsBinding.instance.endOfFrame;
+      if (_scroll.hasClients && _scroll.offset > 0) {
+        unawaited(_scroll.animateTo(0, duration: const Duration(milliseconds: 400), curve: Curves.easeOutCubic));
+      }
+      final found = await _stage.currentState?.spin(_draw) ?? false;
+      if (!found && mounted) showErrorSnackBar(context, t.requests.loadFailed);
+    } catch (error, stackTrace) {
+      appLogger.w('Requests: no surprise', error: error, stackTrace: stackTrace);
+      if (mounted) showErrorSnackBar(context, t.requests.loadFailed);
+    } finally {
+      if (mounted) setState(() => _drawing = false);
+    }
+  }
+
+  Future<CatalogItem?> _draw() async {
+    final random = Random();
+    const kinds = [BrowseKind.movies, BrowseKind.shows, BrowseKind.anime];
+    const orders = [SeerrOrder.popular, SeerrOrder.bestRated];
+    // Further down first, where the surprises are; a kind may have few pages.
+    for (final page in [1 + random.nextInt(6), 1]) {
+      final found = await _desk.browse(
+        kinds[random.nextInt(kinds.length)],
+        page: page,
+        order: orders[random.nextInt(orders.length)],
+      );
+      final open = [
+        for (final item in found.items)
+          if (item.backdropUrl != null && _isOpen(item) && !_drawn.contains(item.identityKey)) item,
+      ];
+      if (open.isEmpty) continue;
+      final item = open[random.nextInt(open.length)];
+      _drawn.add(item.identityKey);
+      return item;
+    }
+    return null;
+  }
+
+  Future<void> _play(LibraryTitle title) async {
+    try {
+      final items = await context.read<ServerTitles>().items([title.id]);
+      if (!mounted) return;
+      if (items.firstOrNull case final item?) {
+        await navigateToMediaItem(context, item, playDirectly: true);
+        return;
+      }
+    } catch (error, stackTrace) {
+      appLogger.w('Requests: a title could not be opened', error: error, stackTrace: stackTrace);
+    }
+    if (mounted) showErrorSnackBar(context, t.requests.loadFailed);
   }
 
   @override
@@ -223,12 +430,17 @@ class _RequestsScreenState extends State<RequestsScreen>
 
   @override
   void onTabShown() {
+    setState(() => _visible = true);
     unawaited(_loadLibrary());
-    if (_view == _View.mine) _loadView();
+    if (_view == _View.mine) {
+      _loadView();
+    } else {
+      unawaited(_renewMine());
+    }
   }
 
   @override
-  void onTabHidden() {}
+  void onTabHidden() => setState(() => _visible = false);
 
   @override
   void focusActiveTabIfReady() => _chipFocus[_view]!.requestFocus();
@@ -314,15 +526,43 @@ class _RequestsScreenState extends State<RequestsScreen>
     return Column(
       crossAxisAlignment: .start,
       children: [
-        Text(
-          t.requests.title,
-          style: TextStyle(
-            color: tk.text,
-            fontSize: 32,
-            height: 1.15,
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.6,
-          ),
+        Row(
+          children: [
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  t.requests.title,
+                  style: TextStyle(
+                    color: tk.text,
+                    fontSize: 32,
+                    height: 1.15,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.6,
+                  ),
+                ),
+              ),
+            ),
+            if (_connected) ...[
+              const SizedBox(width: 12),
+              FocusableButton(
+                onPressed: _drawing ? null : _surprise,
+                child: AuroraButton(
+                  height: 44,
+                  onPressed: _drawing ? null : _surprise,
+                  child: Row(
+                    mainAxisSize: .min,
+                    children: [
+                      const AppIcon(Symbols.casino_rounded, fill: 1, size: 22),
+                      const SizedBox(width: 8),
+                      Text(t.requests.surprise),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ],
         ),
         const SizedBox(height: 20),
         TabChipStrip(
@@ -366,17 +606,165 @@ class _RequestsScreenState extends State<RequestsScreen>
     final kind = _view.browse;
     if (kind == null) return _mineContent(gutter);
     if (searchController.text.trim().isNotEmpty) return _searchContent(gutter);
-    final pages = _browse[kind]!;
+    final pages = _shown!;
+    if (kind == BrowseKind.all) return _discover(gutter, pages);
     return [
-      if (pages.items.isNotEmpty) ...[
-        SliverPadding(
-          padding: EdgeInsets.fromLTRB(gutter, 12, gutter, 14),
-          sliver: SliverToBoxAdapter(child: WatchlistHeading(t.watchlist.trending)),
-        ),
-        _grid(pages.items, onNearEnd: () => _loadMore(pages)),
-      ],
+      SliverToBoxAdapter(child: _filters(gutter)),
+      if (pages.items.isNotEmpty) _grid(pages.items, onNearEnd: () => _loadMore(pages)),
+      if (pages.items.isEmpty && !pages.loading && !pages.failed)
+        _message(t.messages.noResultsFound, icon: Symbols.search_off_rounded),
       ?_pagesState(pages),
     ];
+  }
+
+  /// Something to look through for whoever has nothing in mind.
+  List<Widget> _discover(double gutter, _Pages<CatalogItem> trending) {
+    final titles = trending.items;
+    if (titles.isEmpty) return [?_pagesState(trending)];
+    final top = titles.take(_placesShown).toList();
+    final rest = titles.skip(_placesShown).toList();
+    final staged = [
+      for (final (index, item) in titles.take(20).indexed)
+        if (item.backdropUrl != null && _wasOpen(item)) (item: item, place: index + 1),
+    ].take(_stagedAtMost).toList();
+    final requests = [
+      for (final request in _mine.items)
+        if (isUnderWay(request.progress)) request,
+      for (final request in _mine.items)
+        if (!isUnderWay(request.progress)) request,
+    ].take(_placesShown).toList();
+    TitleShelf shelf(String title, List<CatalogItem> items, {_View? view, bool ranked = false, bool dated = false}) =>
+        TitleShelf(
+          title: title,
+          items: items,
+          onServer: _isOnServer,
+          ranked: ranked,
+          noteOf: dated ? _releaseNote : null,
+          onSeeAll: view == null ? null : () => _show(view),
+          onNavigateLeft: _toSidebar,
+        );
+    final today = DateTime.now();
+    final coming = [
+      for (final kind in const [BrowseKind.comingMovies, BrowseKind.comingShows])
+        for (final item in _titles(kind).items)
+          if (item.releaseDate?.isAfter(today) ?? false) item,
+    ]..sort((a, b) => a.releaseDate!.compareTo(b.releaseDate!));
+    final movies = _titles(BrowseKind.movies).items;
+    final shows = _titles(BrowseKind.shows).items;
+    final anime = _titles(BrowseKind.anime).items;
+    return [
+      // Always built, so that a title can be drawn from anywhere on the page.
+      SliverToBoxAdapter(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: gutter),
+          child: RequestStage(
+            key: _stage,
+            titles: staged,
+            active: _visible,
+            firstFocusNode: firstResultFocusNode,
+            onNavigateLeft: _toSidebar,
+            onNavigateUp: searchFocusNode.requestFocus,
+          ),
+        ),
+      ),
+      SliverList.list(
+        children: [
+          if (requests.isNotEmpty)
+            RequestShelf(
+              title: t.requests.mine,
+              height: RequestStripCard.heightOf(context),
+              count: requests.length,
+              onSeeAll: () => _show(_View.mine),
+              itemBuilder: (context, index) => RequestStripCard(
+                key: ValueKey(requests[index].id),
+                request: requests[index],
+                onNavigateLeft: index == 0 ? _toSidebar : null,
+              ),
+            ),
+          shelf(t.requests.topTen, top, ranked: true),
+          if (_genres[MediaKind.movie] case final genres?)
+            GenreShelf(genres: genres, onSelected: _openGenre, onNavigateLeft: _toSidebar),
+          if (movies.isNotEmpty) shelf(t.explore.rows.popularMovies, movies, view: _View.movies),
+          if (shows.isNotEmpty) shelf(t.explore.rows.popularShows, shows, view: _View.shows),
+          if (anime.isNotEmpty) shelf(t.explore.rows.popularAnime, anime, view: _View.anime),
+          if (coming.isNotEmpty) shelf(t.requests.comingSoon, coming, dated: true),
+        ],
+      ),
+      if (rest.isNotEmpty) ...[
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(gutter, 32, gutter, 14),
+          sliver: SliverToBoxAdapter(child: WatchlistHeading(t.requests.more)),
+        ),
+        _grid(rest, onNearEnd: () => _loadMore(trending), first: false),
+      ],
+      ?_pagesState(trending),
+    ];
+  }
+
+  static String _releaseNote(CatalogItem item) =>
+      t.requests.outOn(date: DateFormat.MMMd(LocaleSettings.currentLocale.intlLocaleName).format(item.releaseDate!));
+
+  Widget _filters(double gutter) {
+    final genres = switch (_view) {
+      _View.movies => _genres[MediaKind.movie],
+      _View.shows => _genres[MediaKind.show],
+      _ => null,
+    };
+    Widget choice(String label, IconData icon, {required bool selected, required VoidCallback onTap}) => Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Semantics(
+        selected: selected,
+        child: FocusableButton(
+          onPressed: onTap,
+          child: TitlePill(onTap: onTap, filled: selected, icon: icon, label: label),
+        ),
+      ),
+    );
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: EdgeInsets.fromLTRB(gutter, 2, gutter, 20),
+      child: Row(
+        children: [
+          for (final (order, label, icon) in [
+            (SeerrOrder.popular, t.requests.popular, Symbols.local_fire_department_rounded),
+            (SeerrOrder.bestRated, t.requests.bestRated, Symbols.star_rounded),
+            (SeerrOrder.newest, t.requests.newest, Symbols.new_releases_rounded),
+          ])
+            choice(
+              label,
+              icon,
+              selected: _order == order,
+              onTap: () => _narrow(order: order),
+            ),
+          if (genres != null) ...[
+            Container(
+              width: 1,
+              height: 22,
+              margin: const EdgeInsets.fromLTRB(6, 0, 14, 0),
+              color: tokens(context).outline,
+            ),
+            choice(
+              t.requests.allGenres,
+              Symbols.category_rounded,
+              selected: _genre == null,
+              onTap: () => _narrow(anyGenre: true),
+            ),
+            // The chosen one first, or it could be out of sight.
+            for (final genre in [
+              ?_genre,
+              for (final genre in genres)
+                if (genre != _genre) genre,
+            ])
+              choice(
+                genre.name,
+                Symbols.sell_rounded,
+                selected: genre == _genre,
+                onTap: () => _narrow(genre: genre),
+              ),
+          ],
+        ],
+      ),
+    );
   }
 
   List<Widget> _searchContent(double gutter) {
@@ -395,38 +783,66 @@ class _RequestsScreenState extends State<RequestsScreen>
     return [const SliverToBoxAdapter(child: SizedBox(height: 12)), _grid(found)];
   }
 
-  Widget _grid(List<CatalogItem> items, {VoidCallback? onNearEnd}) => WantedTitleGrid(
+  Widget _grid(List<CatalogItem> items, {VoidCallback? onNearEnd, bool first = true}) => WantedTitleGrid(
     entries: [for (final item in items) WatchlistEntry.fromCatalogItem(item)],
     onServer: (entry) => _library?.find(entry) != null,
-    firstFocusNode: firstResultFocusNode,
+    firstFocusNode: first ? firstResultFocusNode : null,
     onNavigateLeft: _toSidebar,
-    onNavigateUp: searchFocusNode.requestFocus,
+    onNavigateUp: first ? searchFocusNode.requestFocus : null,
     onNearEnd: onNearEnd,
   );
+
+  LibraryTitle? _libraryTitleOf(TitleRequest request) {
+    final known = _desk.known(request.entry);
+    return _library?.find(known == null ? request.entry : WatchlistEntry.fromCatalogItem(known));
+  }
 
   List<Widget> _mineContent(double gutter) {
     final requests = _mine.items;
     if (requests.isEmpty && !_mine.loading && !_mine.failed) {
       return [_message(t.requests.empty, subtitle: t.requests.emptyMessage, icon: Symbols.add_to_queue_rounded)];
     }
+    List<TitleRequest> having(bool Function(RequestProgress progress) test) => [
+      for (final request in requests)
+        if (test(request.progress)) request,
+    ];
+    final groups = [
+      (t.requests.inProgress, having(isUnderWay)),
+      (t.watchlist.onServer, having((progress) => progress == RequestProgress.onServer)),
+      (t.requests.notDone, having((progress) => !isUnderWay(progress) && progress != RequestProgress.onServer)),
+    ].where((group) => group.$2.isNotEmpty).toList();
     return [
-      SliverPadding(
-        padding: EdgeInsets.fromLTRB(gutter, 16, gutter, 0),
-        sliver: SliverList.builder(
-          itemCount: requests.length,
-          itemBuilder: (context, index) {
-            if (index == requests.length - 1) _loadMore(_mine);
-            final request = requests[index];
-            return _RequestRow(
-              key: ValueKey(request.id),
-              request: request,
-              onCancel: (title) => unawaited(_cancel(request, title)),
-              onNavigateLeft: _toSidebar,
-              onNavigateUp: index == 0 ? _chipFocus[_View.mine]!.requestFocus : null,
-            );
-          },
+      for (final (index, (title, requests)) in groups.indexed) ...[
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(gutter, index == 0 ? 24 : 28, gutter, 14),
+          sliver: SliverToBoxAdapter(
+            // Until all are loaded the number would be wrong.
+            child: WatchlistHeading(title, count: _mine.more ? null : requests.length),
+          ),
         ),
-      ),
+        SliverPadding(
+          padding: EdgeInsets.symmetric(horizontal: gutter),
+          sliver: SliverList.builder(
+            itemCount: requests.length,
+            itemBuilder: (context, row) {
+              if (index == groups.length - 1 && row == requests.length - 1) _loadMore(_mine);
+              final request = requests[row];
+              final title =
+                  request.progress == RequestProgress.onServer || request.progress == RequestProgress.partlyOnServer
+                  ? _libraryTitleOf(request)
+                  : null;
+              return RequestPanel(
+                key: ValueKey(request.id),
+                request: request,
+                onPlay: title == null ? null : () => unawaited(_play(title)),
+                onCancel: (title) => unawaited(_cancel(request, title)),
+                onNavigateLeft: _toSidebar,
+                onNavigateUp: index == 0 && row == 0 ? _chipFocus[_View.mine]!.requestFocus : null,
+              );
+            },
+          ),
+        ),
+      ],
       ?_pagesState(_mine),
     ];
   }
@@ -472,76 +888,4 @@ class _RequestsScreenState extends State<RequestsScreen>
       onAction: onAction,
     ),
   );
-}
-
-/// Something the person asked for and how it is going.
-class _RequestRow extends StatefulWidget {
-  const _RequestRow({super.key, required this.request, required this.onCancel, this.onNavigateLeft, this.onNavigateUp});
-
-  final TitleRequest request;
-  final ValueChanged<String> onCancel;
-  final VoidCallback? onNavigateLeft;
-  final VoidCallback? onNavigateUp;
-
-  @override
-  State<_RequestRow> createState() => _RequestRowState();
-}
-
-class _RequestRowState extends State<_RequestRow> {
-  bool _lookedUp = false;
-
-  @override
-  void initState() {
-    super.initState();
-    // Seerr lists requests by id alone.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) unawaited(_lookUp());
-    });
-  }
-
-  Future<void> _lookUp() async {
-    await context.read<RequestDesk>().lookUp(widget.request.entry);
-    if (mounted) setState(() => _lookedUp = true);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final request = widget.request;
-    final found = context.select<RequestDesk, CatalogItem?>((desk) => desk.known(request.entry));
-    final entry = found == null
-        ? request.entry.copyWith(title: _lookedUp ? t.common.unknown : '')
-        : WatchlistEntry.fromCatalogItem(found);
-    final (icon, label) = switch (request.progress) {
-      RequestProgress.waiting => (Symbols.schedule_rounded, t.requests.waiting),
-      RequestProgress.onItsWay => (Symbols.download_rounded, t.requests.onItsWay),
-      RequestProgress.partlyOnServer => (Symbols.download_rounded, t.requests.partlyOnServer),
-      RequestProgress.onServer => (Symbols.check_circle_rounded, t.watchlist.availableNow),
-      RequestProgress.declined => (Symbols.block_rounded, t.requests.declined),
-      RequestProgress.failed => (Symbols.error_rounded, t.requests.failed),
-    };
-    void cancel() => widget.onCancel(entry.title);
-    return WantedTitleRow(
-      entry: entry,
-      overview: found?.overview,
-      note: request.seasons.isEmpty ? null : t.requests.seasons(list: request.seasons.join(', ')),
-      onNavigateLeft: widget.onNavigateLeft,
-      onNavigateUp: widget.onNavigateUp,
-      actions: [
-        TitlePill(icon: icon, label: label),
-        if (request.progress == RequestProgress.waiting) ...[
-          const SizedBox(width: 8),
-          FocusableButton(
-            onPressed: cancel,
-            child: GlassButton(
-              round: true,
-              size: 36,
-              tooltip: t.requests.cancel,
-              onPressed: cancel,
-              child: AppIcon(Symbols.close_rounded, semanticLabel: t.requests.cancel),
-            ),
-          ),
-        ],
-      ],
-    );
-  }
 }
