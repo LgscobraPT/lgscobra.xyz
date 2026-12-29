@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/models/catalog/catalog_item.dart';
 import 'package:plezy/models/catalog/catalog_metadata.dart';
@@ -773,6 +774,31 @@ void main() {
       expect(detail.item.countries, ['US']);
       expect(detail.item.languages, ['en']);
       expect(detail.item.credits?.single.role, CatalogCreditRole.director);
+    });
+
+    test('fetchTrailerUrls also looks for English videos, trailers of any language first', () async {
+      await LocaleSettings.setLocaleRaw('pt');
+      addTearDown(() => LocaleSettings.setLocaleRaw('en'));
+      final source = _source(
+        MockClient(
+          (request) async => jsonResponse({
+            'id': 603,
+            'relatedVideos': request.url.queryParameters['language'] == 'en'
+                ? [
+                    {'site': 'YouTube', 'key': 'aqz-KE-bpKQ', 'type': 'Clip'},
+                    {'site': 'YouTube', 'key': 'm8e-FF8MsqU', 'type': 'Trailer'},
+                  ]
+                : [
+                    {'site': 'YouTube', 'key': 'dQw4w9WgXcQ', 'type': 'Teaser'},
+                  ],
+          }),
+        ),
+      );
+      expect(await source.fetchTrailerUrls(MediaKind.movie, 603), [
+        'https://www.youtube.com/watch?v=m8e-FF8MsqU',
+        'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+        'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+      ]);
     });
 
     test('fetchDetail keeps recommendations when the detail GET fails', () async {

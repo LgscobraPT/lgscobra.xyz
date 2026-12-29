@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../media/media_kind.dart';
 import '../../models/catalog/catalog_cast_member.dart';
 import '../../models/catalog/catalog_metadata.dart';
@@ -185,10 +186,17 @@ class SeerrCatalogSource implements CatalogSource {
     return details == null ? null : _toDetailCatalogItem(details, kind, await origin);
   }
 
-  /// Every trailer of one title, and its teasers after them.
+  /// Every trailer of one title, then what else gives an impression of it.
+  /// TMDB lists videos by language, and most films only have them in English.
   Future<List<String>> fetchTrailerUrls(MediaKind kind, int tmdbId) async {
-    final videos = (await _fetchDetails(kind, tmdbId))?.relatedVideos;
-    return [..._trailerUrls(videos), ..._trailerUrls(videos, type: 'teaser')];
+    final answers = await Future.wait([
+      _fetchDetails(kind, tmdbId),
+      if (LocaleSettings.currentLocale != AppLocale.en) _fetchDetails(kind, tmdbId, language: 'en'),
+    ]);
+    return {
+      for (final type in const ['trailer', 'teaser', 'clip', 'featurette'])
+        for (final details in answers) ..._trailerUrls(details?.relatedVideos, type: type),
+    }.toList();
   }
 
   /// Seerr requests key on TMDB ids, so any library item carrying one is in
@@ -245,9 +253,11 @@ class SeerrCatalogSource implements CatalogSource {
     tags: anime || m.isAnime ? const [CatalogTag(name: 'anime')] : null,
   );
 
-  Future<SeerrDetails?> _fetchDetails(MediaKind kind, int tmdbId) async {
+  Future<SeerrDetails?> _fetchDetails(MediaKind kind, int tmdbId, {String? language}) async {
     try {
-      return kind == MediaKind.movie ? await client.getMovie(tmdbId) : await client.getTv(tmdbId);
+      return kind == MediaKind.movie
+          ? await client.getMovie(tmdbId, language: language)
+          : await client.getTv(tmdbId, language: language);
     } catch (error) {
       appLogger.w('Seerr: detail load failed for tmdb:$tmdbId', error: error);
       return null;

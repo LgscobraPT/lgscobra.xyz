@@ -37,6 +37,33 @@ String buildJellyfinDirectStreamUrl({
   return '$baseUrl/$mediaSegment/$encodedItem/$streamPath?${_encodeQuery(params)}';
 }
 
+/// A small version of a video from [start] on, encoded while it plays. The
+/// server ends the job by itself once nobody is reading any more.
+String buildJellyfinSmallStreamUrl({
+  required String baseUrl,
+  required String accessToken,
+  required String tokenQueryParam,
+  required String deviceId,
+  required String itemId,
+  required Duration start,
+  required String container,
+}) {
+  final params = <String, String>{
+    'Static': 'false',
+    tokenQueryParam: accessToken,
+    'DeviceId': deviceId,
+    'PlaySessionId': 'clip-$itemId',
+    'VideoCodec': 'h264',
+    'VideoBitRate': '4000000',
+    'MaxWidth': '1280',
+    'AudioCodec': 'aac',
+    'AudioBitRate': '128000',
+    'MaxAudioChannels': '2',
+    'StartTimeTicks': '${start.inMicroseconds * 10}',
+  };
+  return '$baseUrl/Videos/${Uri.encodeComponent(itemId)}/stream.$container?${_encodeQuery(params)}';
+}
+
 String? _safeContainerExtension(String? container) {
   final value = container?.trim();
   if (value == null || value.isEmpty) return null;

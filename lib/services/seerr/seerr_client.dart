@@ -260,12 +260,13 @@ class SeerrClient {
 
   // ---------- Details ----------
 
-  Future<SeerrDetails> getMovie(int tmdbId) => _details('/movie/$tmdbId');
+  /// In the language of the app, unless another [language] is named.
+  Future<SeerrDetails> getMovie(int tmdbId, {String? language}) => _details('/movie/$tmdbId', language);
 
-  Future<SeerrDetails> getTv(int tmdbId) => _details('/tv/$tmdbId');
+  Future<SeerrDetails> getTv(int tmdbId, {String? language}) => _details('/tv/$tmdbId', language);
 
-  Future<SeerrDetails> _details(String path) async {
-    final data = await _request('GET', path, query: {'language': _language});
+  Future<SeerrDetails> _details(String path, String? language) async {
+    final data = await _request('GET', path, query: {'language': language ?? _language});
     return SeerrDetails.fromJson(data as Map<String, dynamic>);
   }
 
