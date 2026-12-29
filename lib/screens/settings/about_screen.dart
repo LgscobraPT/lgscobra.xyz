@@ -6,6 +6,7 @@ import '../../widgets/focusable_list_tile.dart';
 import '../../widgets/settings_section.dart';
 import '../../i18n/strings.g.dart';
 import '../../theme/mono_tokens.dart';
+import '../../services/update_service.dart';
 import '../../utils/app_version.dart';
 import 'licenses_screen.dart';
 
@@ -39,7 +40,11 @@ class AboutScreen extends StatelessWidget {
                         const SizedBox(height: 8),
                         Text(
                           // Blank while loading or when the platform can't report it; the line keeps its height.
-                          appVersion == null ? '' : t.about.versionLabel(version: appVersion),
+                          appVersion == null
+                              ? ''
+                              : t.about.versionLabel(
+                                  version: UpdateService.isTestBuild ? '$appVersion (test)' : appVersion,
+                                ),
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: tokens(context).textMuted),
                         ),
                         const SizedBox(height: 24),
