@@ -12,8 +12,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "作品ページの予告編",
-    "autoplayTrailersHint": "映画、シリーズ、アニメを開いたときに画像内で予告編を再生します",
-    "stopTrailer": "予告編を停止"
+    "autoplayTrailersHint": "映画、シリーズ、アニメを開いたときに画像内で予告編を再生します"
   },
   "app": {
     "title": "lgscobra.xyz"

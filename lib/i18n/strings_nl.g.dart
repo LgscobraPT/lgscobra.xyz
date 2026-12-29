@@ -105,7 +105,6 @@ class _Translations$cinema$nl extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Trailers op titelpagina\'s';
 	@override String get autoplayTrailersHint => 'Speel de trailer af in het beeld als je een film, serie of anime opent';
-	@override String get stopTrailer => 'Trailer stoppen';
 }
 
 // Path: app
@@ -3405,7 +3404,6 @@ extension on TranslationsNl {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Trailers op titelpagina\'s',
 			'cinema.autoplayTrailersHint' => 'Speel de trailer af in het beeld als je een film, serie of anime opent',
-			'cinema.stopTrailer' => 'Trailer stoppen',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'App-icoon',
 			'appIcon.defaultIcon' => 'Standaard',
@@ -3915,9 +3913,9 @@ extension on TranslationsNl {
 			'themeEditor.slots.text' => 'Tekst',
 			'themeEditor.slots.textMuted' => 'Secundaire tekst',
 			'themeEditor.slots.accent' => 'Accent',
+			'themeEditor.opacity' => 'Dekking',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => 'Dekking',
 			'themeEditor.hexHint' => '#RRGGBB of #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Uit andere thema\'s',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} van ${theme}',
@@ -4429,9 +4427,9 @@ extension on TranslationsNl {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Toevoegen aan ${displayName}: Plex, Jellyfin, Emby of een andere profielverbinding',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sessie verlopen voor ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Sessie verlopen voor ${count} servers',
+			'connections.accessDeniedOne' => ({required Object name}) => '${name} weigerde toegang voor dit account',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => '${name} weigerde toegang voor dit account',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servers weigerden toegang voor dit account',
 			'connections.signInAgain' => 'Opnieuw aanmelden',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product}-verbinding bewerken',
@@ -4943,9 +4941,9 @@ extension on TranslationsNl {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} om ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} heeft ongeldige afspeelgegevens voor Live-tv geretourneerd',
 			'liveTv.failedToStartChannel' => 'Kon de livezender niet starten',
+			'liveTv.failedToBuildStreamUrl' => 'Kon de stream-URL niet samenstellen',
 			_ => null,
 		} ?? switch (path) {
-			'liveTv.failedToBuildStreamUrl' => 'Kon de stream-URL niet samenstellen',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Kon het kanaal niet starten: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Kon niet van kanaal wisselen: ${reason}',
 			'collections.title' => 'Collecties',
@@ -5457,9 +5455,9 @@ extension on TranslationsNl {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} mislukt)',
 			'externalPlayer.title' => 'Externe speler',
 			'externalPlayer.useExternalPlayer' => 'Externe speler gebruiken',
+			'externalPlayer.useExternalPlayerDescription' => 'Open video\'s in een andere app',
 			_ => null,
 		} ?? switch (path) {
-			'externalPlayer.useExternalPlayerDescription' => 'Open video\'s in een andere app',
 			'externalPlayer.selectPlayer' => 'Speler selecteren',
 			'externalPlayer.customPlayers' => 'Aangepaste spelers',
 			'externalPlayer.systemDefault' => 'Systeemstandaard',

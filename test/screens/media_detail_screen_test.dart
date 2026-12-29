@@ -1898,7 +1898,7 @@ void main() {
       );
     }
 
-    testWidgets('plays the trailer the server knows, with stop and sound among the buttons', (tester) async {
+    testWidgets('plays the trailer the server knows, with only its sound among the buttons', (tester) async {
       final view = FakeTrailerView();
       TrailerView.debugCreate = () => view;
       addTearDown(() => TrailerView.debugCreate = null);
@@ -1929,7 +1929,8 @@ void main() {
       await tester.pump();
       expect(view.scripts.last, 'trailer.sound(true)');
 
-      await tester.tap(find.byTooltip(t.cinema.stopTrailer));
+      expect(find.byTooltip(t.tooltips.playTrailer), findsNothing);
+      view.tell('ended');
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
       expect(view.disposed, isTrue);

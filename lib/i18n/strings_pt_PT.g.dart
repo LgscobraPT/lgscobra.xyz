@@ -121,7 +121,6 @@ class _Translations$cinema$pt_PT extends Translations$cinema$pt {
 	@override String get signInPage => 'Página de login';
 	@override String get autoplayTrailers => 'Trailers nas páginas dos títulos';
 	@override String get autoplayTrailersHint => 'Reproduzir o trailer na imagem ao abrir um filme, uma série ou um anime';
-	@override String get stopTrailer => 'Parar trailer';
 }
 
 // Path: app
@@ -3711,7 +3710,6 @@ extension on TranslationsPtPt {
 			'cinema.signInPage' => 'Página de login',
 			'cinema.autoplayTrailers' => 'Trailers nas páginas dos títulos',
 			'cinema.autoplayTrailersHint' => 'Reproduzir o trailer na imagem ao abrir um filme, uma série ou um anime',
-			'cinema.stopTrailer' => 'Parar trailer',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ícone da aplicação',
 			'appIcon.defaultIcon' => 'Predefinido',
@@ -4210,9 +4208,9 @@ extension on TranslationsPtPt {
 			'settings.playerScopeOff' => 'Não guardar',
 			'settings.playerScopeGlobal' => 'Em todo o lado',
 			'settings.playerScopeLibrary' => 'Por biblioteca',
+			'settings.playerScopeTitle' => 'Por série ou filme',
 			_ => null,
 		} ?? switch (path) {
-			'settings.playerScopeTitle' => 'Por série ou filme',
 			'settings.exportDialogTitle' => 'Exportar definições do lgscobra.xyz',
 			'themeEditor.builtIn' => 'Integrados',
 			'themeEditor.presets' => 'Predefinidos',
@@ -4724,9 +4722,9 @@ extension on TranslationsPtPt {
 			'profiles.makeDefault' => 'Definir como predefinida',
 			'profiles.removeConnection' => 'Remover',
 			'profiles.profileRenamed' => 'Perfil renomeado.',
+			'profiles.borrowAddTo' => ({required Object displayName}) => 'Adicionar a ${displayName}',
 			_ => null,
 		} ?? switch (path) {
-			'profiles.borrowAddTo' => ({required Object displayName}) => 'Adicionar a ${displayName}',
 			'profiles.borrowExplain' => 'Use a ligação de outro perfil. Os perfis protegidos por PIN exigem o PIN.',
 			'profiles.borrowEmpty' => 'Nenhuma ligação disponível ainda.',
 			'profiles.borrowEmptySubtitle' => 'Primeiro, ligue o Plex, o Jellyfin ou o Emby a outro perfil.',
@@ -5238,9 +5236,9 @@ extension on TranslationsPtPt {
 			'watchlist.importIntro' => 'Traz de outro site o que queres ver. A lista de lá fica como está.',
 			'watchlist.fromFile' => 'De um ficheiro',
 			'watchlist.userName' => ({required Object site}) => 'O teu nome no ${site}, ou um link para o teu perfil',
+			'watchlist.fileMessage' => 'Escolhe um ficheiro de texto do Bloco de notas com um nome por linha, uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.',
 			_ => null,
 		} ?? switch (path) {
-			'watchlist.fileMessage' => 'Escolhe um ficheiro de texto do Bloco de notas com um nome por linha, uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.',
 			'watchlist.chooseFile' => 'Escolher ficheiro',
 			'watchlist.getList' => 'Obter a lista',
 			'watchlist.reading' => 'A ler a lista…',
@@ -5752,9 +5750,9 @@ extension on TranslationsPtPt {
 			'downloads.groupings.library' => 'Biblioteca',
 			'downloads.groupings.collections' => 'Coleções',
 			'downloads.unknownLibrary' => 'Biblioteca desconhecida',
+			'downloads.unknownShow' => 'Série desconhecida',
 			_ => null,
 		} ?? switch (path) {
-			'downloads.unknownShow' => 'Série desconhecida',
 			'downloads.unknownSeason' => 'Temporada desconhecida',
 			'downloads.unknownAlbum' => 'Álbum desconhecido',
 			'downloads.completedOfTotal' => ({required Object completed, required Object total}) => '${completed}/${total} concluídas',

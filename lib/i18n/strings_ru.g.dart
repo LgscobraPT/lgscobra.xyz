@@ -105,7 +105,6 @@ class _Translations$cinema$ru extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Трейлеры на страницах';
 	@override String get autoplayTrailersHint => 'Воспроизводить трейлер на изображении при открытии фильма, сериала или аниме';
-	@override String get stopTrailer => 'Остановить трейлер';
 }
 
 // Path: app
@@ -3429,7 +3428,6 @@ extension on TranslationsRu {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Трейлеры на страницах',
 			'cinema.autoplayTrailersHint' => 'Воспроизводить трейлер на изображении при открытии фильма, сериала или аниме',
-			'cinema.stopTrailer' => 'Остановить трейлер',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Значок приложения',
 			'appIcon.defaultIcon' => 'Стандартный',
@@ -3939,9 +3937,9 @@ extension on TranslationsRu {
 			'themeEditor.slots.text' => 'Текст',
 			'themeEditor.slots.textMuted' => 'Второстепенный текст',
 			'themeEditor.slots.accent' => 'Акцент',
+			'themeEditor.opacity' => 'Непрозрачность',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => 'Непрозрачность',
 			'themeEditor.hexHint' => '#RRGGBB или #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Из других тем',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} темы «${theme}»',
@@ -4453,9 +4451,9 @@ extension on TranslationsRu {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Добавить к ${displayName}: Plex, Jellyfin, Emby или подключение другого профиля',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Сессия истекла для ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Сессия истекла для ${count} серверов',
+			'connections.accessDeniedOne' => ({required Object name}) => '${name} отказал в доступе этой учётной записи',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => '${name} отказал в доступе этой учётной записи',
 			'connections.accessDeniedMany' => ({required Object count}) => 'Доступ для этой учётной записи запрещён на ${count} серверах',
 			'connections.signInAgain' => 'Войти снова',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Изменить подключение ${product}',
@@ -4967,9 +4965,9 @@ extension on TranslationsRu {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} в ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} вернул некорректные данные для воспроизведения ТВ в прямом эфире',
 			'liveTv.failedToStartChannel' => 'Не удалось запустить канал в прямом эфире',
+			'liveTv.failedToBuildStreamUrl' => 'Не удалось сформировать URL потока',
 			_ => null,
 		} ?? switch (path) {
-			'liveTv.failedToBuildStreamUrl' => 'Не удалось сформировать URL потока',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Не удалось запустить канал: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Не удалось переключить канал: ${reason}',
 			'collections.title' => 'Коллекции',
@@ -5481,9 +5479,9 @@ extension on TranslationsRu {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (ошибок: ${failures})',
 			'externalPlayer.title' => 'Внешний плеер',
 			'externalPlayer.useExternalPlayer' => 'Использовать внешний плеер',
+			'externalPlayer.useExternalPlayerDescription' => 'Открывать видео в другом приложении',
 			_ => null,
 		} ?? switch (path) {
-			'externalPlayer.useExternalPlayerDescription' => 'Открывать видео в другом приложении',
 			'externalPlayer.selectPlayer' => 'Выбрать плеер',
 			'externalPlayer.customPlayers' => 'Свои плееры',
 			'externalPlayer.systemDefault' => 'Системный по умолчанию',

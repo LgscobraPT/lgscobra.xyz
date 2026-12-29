@@ -105,7 +105,6 @@ class _Translations$cinema$fr extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Bandes-annonces sur les fiches';
 	@override String get autoplayTrailersHint => 'Lire la bande-annonce dans l\'image à l\'ouverture d\'un film, d\'une série ou d\'un anime';
-	@override String get stopTrailer => 'Arrêter la bande-annonce';
 }
 
 // Path: app
@@ -3405,7 +3404,6 @@ extension on TranslationsFr {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Bandes-annonces sur les fiches',
 			'cinema.autoplayTrailersHint' => 'Lire la bande-annonce dans l\'image à l\'ouverture d\'un film, d\'une série ou d\'un anime',
-			'cinema.stopTrailer' => 'Arrêter la bande-annonce',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Icône de l’application',
 			'appIcon.defaultIcon' => 'Par défaut',
@@ -3915,9 +3913,9 @@ extension on TranslationsFr {
 			'themeEditor.slots.text' => 'Texte',
 			'themeEditor.slots.textMuted' => 'Texte secondaire',
 			'themeEditor.slots.accent' => 'Accent',
+			'themeEditor.opacity' => 'Opacité',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => 'Opacité',
 			'themeEditor.hexHint' => '#RRGGBB ou #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Dans les autres thèmes',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} du thème ${theme}',
@@ -4429,9 +4427,9 @@ extension on TranslationsFr {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Ajouter à ${displayName} : Plex, Jellyfin, Emby ou une autre connexion de profil',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Session expirée pour ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Session expirée pour ${count} serveurs',
+			'connections.accessDeniedOne' => ({required Object name}) => '${name} a refusé l\'accès à ce compte',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => '${name} a refusé l\'accès à ce compte',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} serveurs ont refusé l\'accès à ce compte',
 			'connections.signInAgain' => 'Se reconnecter',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Modifier la connexion ${product}',
@@ -4943,9 +4941,9 @@ extension on TranslationsFr {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} à ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} a renvoyé des données de lecture de TV en direct non valides',
 			'liveTv.failedToStartChannel' => 'Impossible de lancer la chaîne en direct',
+			'liveTv.failedToBuildStreamUrl' => 'Impossible de générer l’URL du flux',
 			_ => null,
 		} ?? switch (path) {
-			'liveTv.failedToBuildStreamUrl' => 'Impossible de générer l’URL du flux',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Impossible de démarrer la chaîne : ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Impossible de changer de chaîne : ${reason}',
 			'collections.title' => 'Collections',
@@ -5457,9 +5455,9 @@ extension on TranslationsFr {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} échecs)',
 			'externalPlayer.title' => 'Lecteur externe',
 			'externalPlayer.useExternalPlayer' => 'Utiliser un lecteur externe',
+			'externalPlayer.useExternalPlayerDescription' => 'Ouvrir les vidéos dans une autre application',
 			_ => null,
 		} ?? switch (path) {
-			'externalPlayer.useExternalPlayerDescription' => 'Ouvrir les vidéos dans une autre application',
 			'externalPlayer.selectPlayer' => 'Sélectionner le lecteur',
 			'externalPlayer.customPlayers' => 'Lecteurs personnalisés',
 			'externalPlayer.systemDefault' => 'Par défaut du système',

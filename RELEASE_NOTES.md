@@ -2,6 +2,11 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.37.1
+
+- Trailers show nothing but the picture: the pause button YouTube puts in the middle at the start stays out of sight.
+- The stop button is gone. While a trailer plays, only its sound button stands next to the others.
+
 ## 2.37.0
 
 - Open a film, series or anime and its trailer plays in the big picture, on its page in the library and in Requests alike. Titles without a trailer keep their picture.

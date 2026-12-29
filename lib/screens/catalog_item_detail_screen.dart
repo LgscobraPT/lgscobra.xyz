@@ -729,9 +729,8 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
     if (mounted) showErrorSnackBar(context, t.explore.detail.linkUnavailable);
   }
 
-  /// Plays the trailer in the picture, or stops it there.
+  /// Plays the trailer in the picture.
   Future<void> _playTrailer() async {
-    if (_trailer.isActive) return _trailer.stop();
     if (!_trailer.canPlay) return _openTrailer();
     if (_scrollController.hasClients) _scrollController.jumpTo(0);
     await _trailer.play();
@@ -1608,15 +1607,11 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                                                     ),
                                                   ),
                                                 ),
-                                              if (_hasTrailer)
+                                              if (_hasTrailer && !_trailer.isPlaying)
                                                 FocusableAction(
                                                   debugLabel: 'catalog_trailer',
-                                                  icon: _trailer.isActive
-                                                      ? Symbols.stop_circle_rounded
-                                                      : Symbols.play_circle_rounded,
-                                                  tooltip: _trailer.isActive
-                                                      ? t.cinema.stopTrailer
-                                                      : t.explore.detail.watchTrailer,
+                                                  icon: Symbols.play_circle_rounded,
+                                                  tooltip: t.explore.detail.watchTrailer,
                                                   onPressed: () => unawaited(_playTrailer()),
                                                 ),
                                               if (_trailer.isPlaying)

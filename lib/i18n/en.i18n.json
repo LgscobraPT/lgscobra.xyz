@@ -12,8 +12,7 @@
     "postersFailed": "The server did not accept the change.",
     "signInPage": "Sign-in page",
     "autoplayTrailers": "Trailers on title pages",
-    "autoplayTrailersHint": "Play the trailer in the picture when you open a film, series or anime",
-    "stopTrailer": "Stop trailer"
+    "autoplayTrailersHint": "Play the trailer in the picture when you open a film, series or anime"
   },
   "app": {
     "title": "lgscobra.xyz"

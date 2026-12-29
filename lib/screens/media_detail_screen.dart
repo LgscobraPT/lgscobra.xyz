@@ -888,9 +888,8 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
 
   void _onTrailerChanged() => setStateIfMounted(() {});
 
-  /// Plays the trailer in the picture, or stops it there.
-  void _toggleTrailer() {
-    if (_trailer.isActive) return _trailer.stop();
+  /// Plays the trailer in the picture.
+  void _playTrailer() {
     if (!_trailer.canPlay) return _openTrailer();
     if (_scrollController.hasClients) _scrollController.jumpTo(0);
     unawaited(_trailer.play());

@@ -106,7 +106,6 @@ class _Translations$cinema$zh_Hant extends Translations$cinema$zh {
 	// Translations
 	@override String get autoplayTrailers => '作品頁面預告片';
 	@override String get autoplayTrailersHint => '開啟電影、影集或動漫時在畫面中播放預告片';
-	@override String get stopTrailer => '停止預告片';
 }
 
 // Path: app
@@ -3394,7 +3393,6 @@ extension on TranslationsZhHant {
 		return switch (path) {
 			'cinema.autoplayTrailers' => '作品頁面預告片',
 			'cinema.autoplayTrailersHint' => '開啟電影、影集或動漫時在畫面中播放預告片',
-			'cinema.stopTrailer' => '停止預告片',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => '應用程式圖示',
 			'appIcon.defaultIcon' => '預設',
@@ -3904,9 +3902,9 @@ extension on TranslationsZhHant {
 			'themeEditor.slots.text' => '文字',
 			'themeEditor.slots.textMuted' => '次要文字',
 			'themeEditor.slots.accent' => '強調色',
+			'themeEditor.opacity' => '不透明度',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => '不透明度',
 			'themeEditor.hexHint' => '#RRGGBB 或 #AARRGGBB',
 			'themeEditor.fromOtherThemes' => '來自其他主題',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} ${color}',
@@ -4418,9 +4416,9 @@ extension on TranslationsZhHant {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '新增至 ${displayName}：Plex、Jellyfin、Emby 或其他設定檔連線',
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} 的工作階段已過期',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} 個伺服器的工作階段已過期',
+			'connections.accessDeniedOne' => ({required Object name}) => '${name} 拒絕此帳戶存取',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => '${name} 拒絕此帳戶存取',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} 台伺服器拒絕此帳戶存取',
 			'connections.signInAgain' => '重新登入',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '編輯 ${product} 連線',
@@ -4932,9 +4930,9 @@ extension on TranslationsZhHant {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} 傳回了無效的直播電視播放資料',
 			'liveTv.failedToStartChannel' => '無法啟動直播頻道',
+			'liveTv.failedToBuildStreamUrl' => '無法建立串流 URL',
 			_ => null,
 		} ?? switch (path) {
-			'liveTv.failedToBuildStreamUrl' => '無法建立串流 URL',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => '無法開始播放此頻道：${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => '無法切換頻道：${reason}',
 			'collections.title' => '收藏集',
@@ -5446,9 +5444,9 @@ extension on TranslationsZhHant {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted}（${failures} 個失敗）',
 			'externalPlayer.title' => '外部播放器',
 			'externalPlayer.useExternalPlayer' => '使用外部播放器',
+			'externalPlayer.useExternalPlayerDescription' => '在其他應用程式中開啟影片',
 			_ => null,
 		} ?? switch (path) {
-			'externalPlayer.useExternalPlayerDescription' => '在其他應用程式中開啟影片',
 			'externalPlayer.selectPlayer' => '選擇播放器',
 			'externalPlayer.customPlayers' => '自訂播放器',
 			'externalPlayer.systemDefault' => '系統預設',

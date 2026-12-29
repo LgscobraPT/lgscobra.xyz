@@ -21,6 +21,10 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
 const trailer = (() => {
   const stage = document.getElementById('stage');
   const patience = 12000;
+  // YouTube puts the title and a pause button over the first seconds after
+  // every start. The app keeps its still picture up until they have gone.
+  const settling = 3500;
+  let shown = false, cover;
   let sources = [], muted = true, held = false, turn = 0, timer, screen, api;
 
   let problems = [];
@@ -38,8 +42,14 @@ const trailer = (() => {
     document.head.append(script);
   });
 
+  function hide() {
+    clearTimeout(cover);
+    shown = false;
+  }
+
   function clear() {
     clearTimeout(timer);
+    hide();
     try { screen?.close(); } catch (_) {}
     screen = undefined;
     stage.replaceChildren();
@@ -56,7 +66,15 @@ const trailer = (() => {
         if (!current()) return;
         clearTimeout(timer);
         if (held) return screen?.pause();
-        tell('playing');
+        if (shown) return;
+        // Silent until it can be seen.
+        clearTimeout(cover);
+        cover = setTimeout(() => {
+          if (!current() || held) return;
+          shown = true;
+          screen?.sound();
+          tell('playing');
+        }, source.youtube ? settling : 0);
       },
       ended: () => current() && tell('ended'),
       failed: why => {
@@ -79,7 +97,7 @@ const trailer = (() => {
         host: 'https://www.youtube-nocookie.com',
         videoId,
         playerVars: {
-          autoplay: 1, mute: muted ? 1 : 0, controls: 0, disablekb: 1, fs: 0,
+          autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0,
           iv_load_policy: 3, playsinline: 1, rel: 0, origin: location.origin,
         },
         events: {
@@ -96,7 +114,7 @@ const trailer = (() => {
         },
       });
       screen = {
-        sound: () => muted ? player.mute() : (player.unMute(), player.setVolume(100)),
+        sound: () => muted || !shown ? player.mute() : (player.unMute(), player.setVolume(100)),
         pause: () => player.pauseVideo(),
         play: () => player.playVideo(),
         close: () => player.destroy(),
@@ -106,7 +124,7 @@ const trailer = (() => {
 
   function showFile(url, hooks) {
     const video = document.createElement('video');
-    Object.assign(video, { muted, playsInline: true, autoplay: !held, src: url });
+    Object.assign(video, { muted: true, playsInline: true, autoplay: !held, src: url });
     video.onplaying = hooks.playing;
     video.onended = hooks.ended;
     video.onerror = () => hooks.failed(video.error?.message || 'not playable');
@@ -114,7 +132,7 @@ const trailer = (() => {
     video.onloadedmetadata = () => { if (!video.videoWidth) hooks.failed('no picture'); };
     stage.append(video);
     screen = {
-      sound: () => { video.muted = muted; },
+      sound: () => { video.muted = muted || !shown; },
       pause: () => video.pause(),
       play: () => video.play().catch(() => {}),
       close: () => { video.onerror = null; video.removeAttribute('src'); video.load(); },
@@ -125,8 +143,8 @@ const trailer = (() => {
     tell,
     load(list, quiet) { sources = list; problems = []; muted = quiet; held = false; next(); },
     sound(on) { muted = !on; screen?.sound(); },
-    pause() { held = true; clearTimeout(timer); screen?.pause(); },
-    play() { held = false; screen?.play(); },
+    pause() { held = true; clearTimeout(timer); hide(); screen?.pause(); },
+    play() { held = false; screen?.sound(); screen?.play(); },
   };
 })();
 window.trailer = trailer;

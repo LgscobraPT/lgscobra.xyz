@@ -172,7 +172,9 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
 
     // Plays the resolved trailer. Shared by the row's trailer button and the
     // ⋮ menu item so the trailer stays reachable when the row hides its button.
-    final VoidCallback? onPlayTrailer = primaryTrailer == null && !_trailer.canPlay ? null : _toggleTrailer;
+    final VoidCallback? onPlayTrailer = _trailer.isPlaying || (primaryTrailer == null && !_trailer.canPlay)
+        ? null
+        : _playTrailer;
 
     final gap = isTv ? 8.0 * tvScale : 12.0;
 
@@ -276,8 +278,8 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
             builder: (context, state) => iconActionButton(
               state,
               onPressed: onPlayTrailer,
-              icon: AppIcon(_trailer.isActive ? Symbols.stop_circle_rounded : Symbols.theaters_rounded, fill: 1),
-              tooltip: _trailer.isActive ? t.cinema.stopTrailer : t.tooltips.playTrailer,
+              icon: const AppIcon(Symbols.theaters_rounded, fill: 1),
+              tooltip: t.tooltips.playTrailer,
             ),
           );
 
