@@ -10,7 +10,10 @@
     "postersShow": "",
     "postersHint": "",
     "postersFailed": "",
-    "signInPage": ""
+    "signInPage": "",
+    "autoplayTrailers": "Zwiastuny na stronach tytułów",
+    "autoplayTrailersHint": "Odtwarzaj zwiastun na obrazie po otwarciu filmu, serialu lub anime",
+    "stopTrailer": "Zatrzymaj zwiastun"
   },
   "app": {
     "title": "lgscobra.xyz"

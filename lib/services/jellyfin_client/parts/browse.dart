@@ -277,6 +277,8 @@ const _detailFields =
     // Trickplay: Jellyfin's per-resolution sprite-sheet manifest. Emby 4.9.5
     // tolerates this unknown field selection and never populates the field.
     'Trickplay,'
+    // RemoteTrailers: YouTube links, played on the title's page.
+    'RemoteTrailers,'
     // ProviderIds carries Tmdb/Imdb/Tvdb keys — required for Trakt + the
     // unified tracker coordinator to scrobble MediaBrowser items without an
     // extra round-trip.

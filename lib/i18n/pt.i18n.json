@@ -10,7 +10,10 @@
     "postersShow": "Mostrar capas",
     "postersHint": "Visíveis para quem abre o app, antes de entrar",
     "postersFailed": "O servidor não aceitou a alteração.",
-    "signInPage": "Página de login"
+    "signInPage": "Página de login",
+    "autoplayTrailers": "Trailers nas páginas dos títulos",
+    "autoplayTrailersHint": "Reproduzir o trailer na imagem ao abrir um filme, uma série ou um anime",
+    "stopTrailer": "Parar trailer"
   },
   "app": {
     "title": "lgscobra.xyz"

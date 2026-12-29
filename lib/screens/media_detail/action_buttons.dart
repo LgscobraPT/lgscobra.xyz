@@ -172,10 +172,7 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
 
     // Plays the resolved trailer. Shared by the row's trailer button and the
     // ⋮ menu item so the trailer stays reachable when the row hides its button.
-    final VoidCallback? onPlayTrailer = primaryTrailer == null
-        ? null
-        : () =>
-              unawaited(navigateToVideoPlayer(context, metadata: primaryTrailer, isLaunchCurrent: () => _canUseDetail));
+    final VoidCallback? onPlayTrailer = primaryTrailer == null && !_trailer.canPlay ? null : _toggleTrailer;
 
     final gap = isTv ? 8.0 * tvScale : 12.0;
 
@@ -271,7 +268,7 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
           )
         : null;
 
-    final trailerAction = primaryTrailer == null
+    final trailerAction = onPlayTrailer == null
         ? null
         : FocusableAction(
             debugLabel: 'detail_trailer',
@@ -279,8 +276,21 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
             builder: (context, state) => iconActionButton(
               state,
               onPressed: onPlayTrailer,
-              icon: const AppIcon(Symbols.theaters_rounded, fill: 1),
-              tooltip: t.tooltips.playTrailer,
+              icon: AppIcon(_trailer.isActive ? Symbols.stop_circle_rounded : Symbols.theaters_rounded, fill: 1),
+              tooltip: _trailer.isActive ? t.cinema.stopTrailer : t.tooltips.playTrailer,
+            ),
+          );
+
+    final trailerSoundAction = !_trailer.isPlaying
+        ? null
+        : FocusableAction(
+            debugLabel: 'detail_trailer_sound',
+            onPressed: _trailer.toggleSound,
+            builder: (context, state) => iconActionButton(
+              state,
+              onPressed: _trailer.toggleSound,
+              icon: AppIcon(_trailer.hasSound ? Symbols.volume_up_rounded : Symbols.volume_off_rounded, fill: 1),
+              tooltip: _trailer.hasSound ? t.common.mute : t.videoControls.unmuteButton,
             ),
           );
 
@@ -370,6 +380,7 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
       playAction,
       ?versionAction,
       ?trailerAction,
+      ?trailerSoundAction,
       ?shuffleAction,
       ?downloadAction,
       watchedAction,
@@ -409,10 +420,22 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
         return compact;
       }
 
-      final medium = <FocusableAction>[playAction, ?versionAction, ?downloadAction, watchedAction, ?moreActionsAction];
+      // While a trailer plays, its sound is worth more than a download button.
+      final medium = <FocusableAction>[
+        playAction,
+        ?versionAction,
+        ?(trailerSoundAction ?? downloadAction),
+        watchedAction,
+        ?moreActionsAction,
+      ];
       if (!maxWidth.isFinite || estimatedRowWidth(medium) <= maxWidth) return medium;
 
-      final compact = <FocusableAction>[playAction, ?versionAction, watchedAction, ?moreActionsAction];
+      final compact = <FocusableAction>[
+        playAction,
+        ?versionAction,
+        trailerSoundAction ?? watchedAction,
+        ?moreActionsAction,
+      ];
       if (estimatedRowWidth(compact) <= maxWidth) return compact;
 
       return [playAction, ?versionAction, ?moreActionsAction];

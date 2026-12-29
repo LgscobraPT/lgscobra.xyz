@@ -195,6 +195,14 @@ if(TARGET os_media_controls_plugin)
   )
 endif()
 
+if(TARGET webview_windows_plugin)
+  # The same goes for its /await option.
+  target_compile_definitions(
+    webview_windows_plugin
+    PRIVATE _SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
+  )
+endif()
+
 
 # === Installation ===
 # Support files are copied into place next to the executable, so that it can

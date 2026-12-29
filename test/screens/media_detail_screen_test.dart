@@ -32,6 +32,7 @@ import 'package:plezy/navigation/profile_navigation_scope.dart';
 import 'package:plezy/services/plex_mappers.dart';
 
 import '../test_helpers/download_fixtures.dart';
+import '../test_helpers/fake_trailer_view.dart';
 import '../test_helpers/paged_fakes.dart';
 import 'package:plezy/services/download_manager_service.dart';
 import 'package:plezy/services/download_storage_service.dart';
@@ -41,6 +42,7 @@ import 'package:plezy/services/offline_watch_sync_service.dart';
 import 'package:plezy/services/plex_api_cache.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
+import 'package:plezy/trailers/trailer_view.dart';
 import 'package:plezy/utils/layout_constants.dart';
 import 'package:plezy/utils/media_server_http_client.dart';
 import 'package:plezy/utils/platform_detector.dart';
@@ -1895,6 +1897,44 @@ void main() {
         },
       );
     }
+
+    testWidgets('plays the trailer the server knows, with stop and sound among the buttons', (tester) async {
+      final view = FakeTrailerView();
+      TrailerView.debugCreate = () => view;
+      addTearDown(() => TrailerView.debugCreate = null);
+      final show = testMediaItem(
+        id: 'trailer_show',
+        serverId: 'server_1',
+        backend: MediaBackend.jellyfin,
+        kind: MediaKind.show,
+        title: 'Trailer Show',
+        raw: {
+          'RemoteTrailers': [
+            {'Url': 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'},
+          ],
+        },
+      );
+      await pumpPhoneDetail(tester, singleSeasonClient(show), show);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
+      expect(view.scripts.single, contains('dQw4w9WgXcQ'));
+
+      view.tell('playing');
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byKey(const Key('trailer')), findsOneWidget);
+      // An upright screen shows most of the picture's width.
+      expect(tester.getSize(find.byKey(const Key('trailer'))).aspectRatio, closeTo(16 / 9 / 1.25, 0.01));
+      await tester.tap(find.byTooltip(t.videoControls.unmuteButton));
+      await tester.pump();
+      expect(view.scripts.last, 'trailer.sound(true)');
+
+      await tester.tap(find.byTooltip(t.cinema.stopTrailer));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(view.disposed, isTrue);
+      expect(find.byTooltip(t.tooltips.playTrailer), findsOneWidget);
+    });
 
     testWidgets('phone hero title fallback uses the light theme foreground', (tester) async {
       // The hero scrim washes artwork toward the near-white light background;

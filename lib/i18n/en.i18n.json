@@ -10,7 +10,10 @@
     "postersShow": "Show posters",
     "postersHint": "Shown to everyone who opens the app, before signing in",
     "postersFailed": "The server did not accept the change.",
-    "signInPage": "Sign-in page"
+    "signInPage": "Sign-in page",
+    "autoplayTrailers": "Trailers on title pages",
+    "autoplayTrailersHint": "Play the trailer in the picture when you open a film, series or anime",
+    "stopTrailer": "Stop trailer"
   },
   "app": {
     "title": "lgscobra.xyz"

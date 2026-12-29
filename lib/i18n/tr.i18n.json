@@ -10,7 +10,10 @@
     "postersShow": "",
     "postersHint": "",
     "postersFailed": "",
-    "signInPage": ""
+    "signInPage": "",
+    "autoplayTrailers": "Sayfalarda fragmanlar",
+    "autoplayTrailersHint": "Bir film, dizi veya anime açıldığında fragmanı görselde oynat",
+    "stopTrailer": "Fragmanı durdur"
   },
   "app": {
     "title": "lgscobra.xyz"

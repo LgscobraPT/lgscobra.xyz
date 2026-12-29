@@ -10,7 +10,10 @@
     "postersShow": "",
     "postersHint": "",
     "postersFailed": "",
-    "signInPage": ""
+    "signInPage": "",
+    "autoplayTrailers": "작품 페이지 예고편",
+    "autoplayTrailersHint": "영화, 시리즈, 애니메이션을 열면 이미지에서 예고편을 재생합니다",
+    "stopTrailer": "예고편 중지"
   },
   "app": {
     "title": "lgscobra.xyz"

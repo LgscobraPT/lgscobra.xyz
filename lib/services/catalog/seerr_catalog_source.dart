@@ -139,6 +139,12 @@ class SeerrCatalogSource implements CatalogSource {
     return details == null ? null : _toDetailCatalogItem(details, kind, await origin);
   }
 
+  /// Every trailer of one title, and its teasers after them.
+  Future<List<String>> fetchTrailerUrls(MediaKind kind, int tmdbId) async {
+    final videos = (await _fetchDetails(kind, tmdbId))?.relatedVideos;
+    return [..._trailerUrls(videos), ..._trailerUrls(videos, type: 'teaser')];
+  }
+
   /// Seerr requests key on TMDB ids, so any library item carrying one is in
   /// scope; the watchlist action stays hidden regardless
   /// ([supportsWatchlist] is false).
@@ -237,7 +243,7 @@ class SeerrCatalogSource implements CatalogSource {
     votes: details.voteCount,
     genres: _names(details.genres),
     certification: _certification(details, kind),
-    trailerUrl: kind == MediaKind.movie ? _trailerUrl(details.relatedVideos) : null,
+    trailerUrl: _trailerUrls(details.relatedVideos).firstOrNull,
     airStatus: _airStatus(details.status, kind),
     episodeCount: kind == MediaKind.show ? _episodeCount(details) : null,
     network: kind == MediaKind.show ? _firstName(details.networks) : null,
@@ -396,16 +402,15 @@ class SeerrCatalogSource implements CatalogSource {
     return null;
   }
 
-  static String? _trailerUrl(List<SeerrRelatedVideo>? videos) {
-    if (videos == null) return null;
-    for (final video in videos) {
-      if (video.type?.toLowerCase() != 'trailer') continue;
-      if (_nonEmpty(video.url) case final String url) return url;
-      if (_nonEmpty(video.key) case final String key when video.site?.toLowerCase() == 'youtube') {
-        return youTubeTrailerUrl(key);
+  static Iterable<String> _trailerUrls(List<SeerrRelatedVideo>? videos, {String type = 'trailer'}) sync* {
+    for (final video in videos ?? const <SeerrRelatedVideo>[]) {
+      if (video.type?.toLowerCase() != type) continue;
+      if (_nonEmpty(video.url) case final String url) {
+        yield url;
+      } else if (_nonEmpty(video.key) case final String key when video.site?.toLowerCase() == 'youtube') {
+        if (youTubeTrailerUrl(key) case final String url) yield url;
       }
     }
-    return null;
   }
 
   static CatalogAirStatus? _airStatus(String? raw, MediaKind kind) {

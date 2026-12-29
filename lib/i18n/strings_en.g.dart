@@ -141,6 +141,15 @@ class Translations$cinema$en {
 
 	/// en: 'Sign-in page'
 	String get signInPage => 'Sign-in page';
+
+	/// en: 'Trailers on title pages'
+	String get autoplayTrailers => 'Trailers on title pages';
+
+	/// en: 'Play the trailer in the picture when you open a film, series or anime'
+	String get autoplayTrailersHint => 'Play the trailer in the picture when you open a film, series or anime';
+
+	/// en: 'Stop trailer'
+	String get stopTrailer => 'Stop trailer';
 }
 
 // Path: app
@@ -8766,6 +8775,9 @@ extension on Translations {
 			'cinema.postersHint' => 'Shown to everyone who opens the app, before signing in',
 			'cinema.postersFailed' => 'The server did not accept the change.',
 			'cinema.signInPage' => 'Sign-in page',
+			'cinema.autoplayTrailers' => 'Trailers on title pages',
+			'cinema.autoplayTrailersHint' => 'Play the trailer in the picture when you open a film, series or anime',
+			'cinema.stopTrailer' => 'Stop trailer',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'App icon',
 			'appIcon.defaultIcon' => 'Default',
@@ -9264,11 +9276,11 @@ extension on Translations {
 			'settings.playerScopeOff' => 'Don\'t save',
 			'settings.playerScopeGlobal' => 'Everywhere',
 			'settings.playerScopeLibrary' => 'Per library',
+			_ => null,
+		} ?? switch (path) {
 			'settings.playerScopeTitle' => 'Per show or movie',
 			'settings.exportDialogTitle' => 'Export lgscobra.xyz settings',
 			'themeEditor.builtIn' => 'Built-in',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.presets' => 'Presets',
 			'themeEditor.custom' => 'Custom',
 			'themeEditor.customEmpty' => 'Not created yet',
@@ -9778,11 +9790,11 @@ extension on Translations {
 			'profiles.connectionAs' => ({required Object displayName}) => 'as ${displayName}',
 			'profiles.makeDefault' => 'Make default',
 			'profiles.removeConnection' => 'Remove',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileRenamed' => 'Profile renamed.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Add to ${displayName}',
 			'profiles.borrowExplain' => 'Borrow another profile\'s connection. PIN-protected profiles require a PIN.',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.borrowEmpty' => 'Nothing to borrow yet.',
 			'profiles.borrowEmptySubtitle' => 'Connect Plex, Jellyfin, or Emby to another profile first.',
 			'profiles.borrowLoadFailed' => 'Available connections could not be loaded. Try again.',
@@ -10292,11 +10304,11 @@ extension on Translations {
 			'watchlist.importTitle' => 'Import a list',
 			'watchlist.importIntro' => 'Bring what you want to watch from another site. Your list there stays as it is.',
 			'watchlist.fromFile' => 'From a file',
+			_ => null,
+		} ?? switch (path) {
 			'watchlist.userName' => ({required Object site}) => 'Your ${site} name, or a link to your profile',
 			'watchlist.fileMessage' => 'Choose a text file from Notepad with one name on each line, a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.',
 			'watchlist.chooseFile' => 'Choose a file',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.getList' => 'Get the list',
 			'watchlist.reading' => 'Reading the list…',
 			'watchlist.listNotFound' => ({required Object site}) => 'No list was found under that name. Check the spelling, and that the list is public on ${site}.',
@@ -10806,11 +10818,11 @@ extension on Translations {
 			'downloads.options' => 'Downloads options',
 			'downloads.groupings.library' => 'Library',
 			'downloads.groupings.collections' => 'Collections',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownLibrary' => 'Unknown library',
 			'downloads.unknownShow' => 'Unknown Show',
 			'downloads.unknownSeason' => 'Unknown Season',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.unknownAlbum' => 'Unknown Album',
 			'downloads.completedOfTotal' => ({required Object completed, required Object total}) => '${completed}/${total} completed',
 			'downloads.errorFileNotFound' => 'File not found (404)',

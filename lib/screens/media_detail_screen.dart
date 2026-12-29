@@ -77,7 +77,10 @@ import '../utils/snackbar_helper.dart';
 import '../utils/video_player_navigation.dart';
 import '../widgets/app_bar_back_button.dart';
 import '../utils/desktop_window_padding.dart';
+import '../models/catalog/catalog_item.dart';
 import '../widgets/home_stage.dart' show kBackdropFocus;
+import '../trailers/trailer_finder.dart';
+import '../trailers/trailer_stage.dart';
 import '../widgets/horizontal_scroll_with_arrows.dart';
 import '../widgets/media_context_menu.dart';
 import '../widgets/watchlist_source_chooser.dart';
@@ -880,6 +883,51 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     }
   }
 
+  late final TrailerController _trailer = TrailerController(onUnavailable: _openTrailer)
+    ..addListener(_onTrailerChanged);
+
+  void _onTrailerChanged() => setStateIfMounted(() {});
+
+  /// Plays the trailer in the picture, or stops it there.
+  void _toggleTrailer() {
+    if (_trailer.isActive) return _trailer.stop();
+    if (!_trailer.canPlay) return _openTrailer();
+    if (_scrollController.hasClients) _scrollController.jumpTo(0);
+    unawaited(_trailer.play());
+  }
+
+  /// The trailer file of the server in the player, where the picture on the
+  /// page can't show it.
+  void _openTrailer() {
+    if (!_canUseDetail) return;
+    if (_getPrimaryTrailer() case final trailer?) {
+      unawaited(navigateToVideoPlayer(context, metadata: trailer, isLaunchCurrent: () => _canUseDetail));
+    } else {
+      showErrorSnackBar(context, t.explore.detail.trailerUnavailable);
+    }
+  }
+
+  void _offerTrailer() {
+    final item = _metadata;
+    final client = getServerBoundMediaClient(context);
+    if (widget.isOffline || client == null || !hasTrailerStage(item)) return;
+    final catalogSources = Provider.of<CatalogSourcesProvider?>(context, listen: false);
+    _trailer.offer(
+      libraryTrailers(item, _extras ?? const [], client),
+      search: () async {
+        final ids = await client.fetchExternalIds(item.id);
+        return searchTrailers(
+          kind: item.kind,
+          ids: CatalogItemIds(tmdb: ids.tmdb),
+          seerr: catalogSources?.seerrSource,
+          anime: isAnimeTitle(item),
+          titles: {?item.title, ?item.originalTitle}.toList(),
+          year: item.year,
+        );
+      },
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -1138,6 +1186,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     }
     _routeObserver?.unsubscribe(this);
     _tvDetailRouteAnimation?.removeStatusListener(_onTvDetailRouteStatus);
+    _trailer.dispose();
     _scrollController.dispose();
     _scrollOffset.dispose();
     _tvDetailFocusedEpisode.dispose();
@@ -1801,7 +1850,11 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
 
       // [_loadExtras] and [_loadRelatedHubs] short-circuit for non-Plex
       // backends; safe to call unconditionally.
-      unawaited(_loadExtras());
+      unawaited(
+        _loadExtras().then((_) {
+          if (_canUseDetail) _offerTrailer();
+        }),
+      );
       unawaited(_loadRelatedHubs());
     } catch (e) {
       // Fallback to passed metadata on error
@@ -4721,24 +4774,25 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                   builder: (context) {
                     final containerAspect = size.width / artHeight;
                     final heroArtPaths = metadata.heroArtCandidates(containerAspectRatio: containerAspect);
-                    if (heroArtPaths.isEmpty) return const PlaceholderContainer();
-
-                    return blurArtwork(
-                      CyclingMediaBackdrop(
-                        mediaKey: metadata.globalKey,
-                        imagePaths: metadata.heroRotationPaths(containerAspectRatio: containerAspect),
-                        fallbackImagePaths: heroArtPaths,
-                        client: _getArtworkMediaClient(context),
-                        localArtworkPathResolver: widget.isOffline
-                            ? (path) => _offlineArtworkCandidatePath(context, path)
-                            : null,
-                        allowNetwork: !widget.isOffline,
-                        width: size.width,
-                        height: artHeight,
-                        alignment: kBackdropFocus,
-                        fallbackColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-                      ),
-                    );
+                    final still = heroArtPaths.isEmpty
+                        ? const PlaceholderContainer()
+                        : blurArtwork(
+                            CyclingMediaBackdrop(
+                              mediaKey: metadata.globalKey,
+                              imagePaths: metadata.heroRotationPaths(containerAspectRatio: containerAspect),
+                              fallbackImagePaths: heroArtPaths,
+                              client: _getArtworkMediaClient(context),
+                              localArtworkPathResolver: widget.isOffline
+                                  ? (path) => _offlineArtworkCandidatePath(context, path)
+                                  : null,
+                              allowNetwork: !widget.isOffline,
+                              width: size.width,
+                              height: artHeight,
+                              alignment: kBackdropFocus,
+                              fallbackColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                            ),
+                          );
+                    return TrailerStage(controller: _trailer, scrollController: _scrollController, still: still);
                   },
                 ),
 
@@ -4760,7 +4814,11 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                     // The ramp spans the art box, not the hero, so on wide windows
                     // it keeps fading past the hero edge and the bottom of the frame
                     // dissolves behind the overview instead of being cut off.
-                    const scrimAlphas = [0.20, 0.234, 0.325, 0.453, 0.60, 0.747, 0.875, 0.985, 0.998, 1.0];
+                    // A trailer is there to be watched, so it is dimmed only
+                    // where the text stands.
+                    final scrimAlphas = _trailer.isPlaying
+                        ? const [0.0, 0.0, 0.03, 0.10, 0.24, 0.45, 0.72, 0.95, 0.99, 1.0]
+                        : const [0.20, 0.234, 0.325, 0.453, 0.60, 0.747, 0.875, 0.985, 0.998, 1.0];
                     const scrimXs = [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 0.9375, 1.0];
                     const solidStop = 0.94;
                     return RasterizedGradient(

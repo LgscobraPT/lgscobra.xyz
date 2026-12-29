@@ -10,7 +10,10 @@
     "postersShow": "",
     "postersHint": "",
     "postersFailed": "",
-    "signInPage": ""
+    "signInPage": "",
+    "autoplayTrailers": "Trailer nelle pagine dei titoli",
+    "autoplayTrailersHint": "Riproduci il trailer nell'immagine quando apri un film, una serie o un anime",
+    "stopTrailer": "Ferma trailer"
   },
   "app": {
     "title": "lgscobra.xyz"

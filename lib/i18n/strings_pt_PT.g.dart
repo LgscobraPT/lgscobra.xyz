@@ -119,6 +119,9 @@ class _Translations$cinema$pt_PT extends Translations$cinema$pt {
 	@override String get postersHint => 'Visíveis para quem abre a app, antes de iniciar sessão';
 	@override String get postersFailed => 'O servidor não aceitou a alteração.';
 	@override String get signInPage => 'Página de login';
+	@override String get autoplayTrailers => 'Trailers nas páginas dos títulos';
+	@override String get autoplayTrailersHint => 'Reproduzir o trailer na imagem ao abrir um filme, uma série ou um anime';
+	@override String get stopTrailer => 'Parar trailer';
 }
 
 // Path: app
@@ -3706,6 +3709,9 @@ extension on TranslationsPtPt {
 			'cinema.postersHint' => 'Visíveis para quem abre a app, antes de iniciar sessão',
 			'cinema.postersFailed' => 'O servidor não aceitou a alteração.',
 			'cinema.signInPage' => 'Página de login',
+			'cinema.autoplayTrailers' => 'Trailers nas páginas dos títulos',
+			'cinema.autoplayTrailersHint' => 'Reproduzir o trailer na imagem ao abrir um filme, uma série ou um anime',
+			'cinema.stopTrailer' => 'Parar trailer',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ícone da aplicação',
 			'appIcon.defaultIcon' => 'Predefinido',
@@ -4204,11 +4210,11 @@ extension on TranslationsPtPt {
 			'settings.playerScopeOff' => 'Não guardar',
 			'settings.playerScopeGlobal' => 'Em todo o lado',
 			'settings.playerScopeLibrary' => 'Por biblioteca',
+			_ => null,
+		} ?? switch (path) {
 			'settings.playerScopeTitle' => 'Por série ou filme',
 			'settings.exportDialogTitle' => 'Exportar definições do lgscobra.xyz',
 			'themeEditor.builtIn' => 'Integrados',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.presets' => 'Predefinidos',
 			'themeEditor.custom' => 'Personalizado',
 			'themeEditor.customEmpty' => 'Ainda não criado',
@@ -4718,11 +4724,11 @@ extension on TranslationsPtPt {
 			'profiles.makeDefault' => 'Definir como predefinida',
 			'profiles.removeConnection' => 'Remover',
 			'profiles.profileRenamed' => 'Perfil renomeado.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Adicionar a ${displayName}',
 			'profiles.borrowExplain' => 'Use a ligação de outro perfil. Os perfis protegidos por PIN exigem o PIN.',
 			'profiles.borrowEmpty' => 'Nenhuma ligação disponível ainda.',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.borrowEmptySubtitle' => 'Primeiro, ligue o Plex, o Jellyfin ou o Emby a outro perfil.',
 			'profiles.borrowLoadFailed' => 'Não foi possível carregar as ligações disponíveis. Tente novamente.',
 			'profiles.borrowFromProfile' => ({required Object displayName}) => 'De ${displayName}',
@@ -5232,11 +5238,11 @@ extension on TranslationsPtPt {
 			'watchlist.importIntro' => 'Traz de outro site o que queres ver. A lista de lá fica como está.',
 			'watchlist.fromFile' => 'De um ficheiro',
 			'watchlist.userName' => ({required Object site}) => 'O teu nome no ${site}, ou um link para o teu perfil',
+			_ => null,
+		} ?? switch (path) {
 			'watchlist.fileMessage' => 'Escolhe um ficheiro de texto do Bloco de notas com um nome por linha, uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.',
 			'watchlist.chooseFile' => 'Escolher ficheiro',
 			'watchlist.getList' => 'Obter a lista',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.reading' => 'A ler a lista…',
 			'watchlist.listNotFound' => ({required Object site}) => 'Não foi encontrada nenhuma lista com esse nome. Confirma se está bem escrito e se a lista é pública no ${site}.',
 			'watchlist.siteUnavailable' => ({required Object site}) => 'O ${site} não respondeu. Tenta mais tarde, ou importa um ficheiro exportado de lá.',
@@ -5746,11 +5752,11 @@ extension on TranslationsPtPt {
 			'downloads.groupings.library' => 'Biblioteca',
 			'downloads.groupings.collections' => 'Coleções',
 			'downloads.unknownLibrary' => 'Biblioteca desconhecida',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.unknownShow' => 'Série desconhecida',
 			'downloads.unknownSeason' => 'Temporada desconhecida',
 			'downloads.unknownAlbum' => 'Álbum desconhecido',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.completedOfTotal' => ({required Object completed, required Object total}) => '${completed}/${total} concluídas',
 			'downloads.errorFileNotFound' => 'Ficheiro não encontrado (404)',
 			'downloads.errorDownloadNotAllowed' => 'Transferência não permitida pelo servidor (403)',

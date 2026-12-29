@@ -10,7 +10,10 @@
     "postersShow": "",
     "postersHint": "",
     "postersFailed": "",
-    "signInPage": ""
+    "signInPage": "",
+    "autoplayTrailers": "Səhifələrdə treylerlər",
+    "autoplayTrailersHint": "Film, serial və ya anime açılanda treyleri şəkildə oynat",
+    "stopTrailer": "Treyleri dayandır"
   },
   "app": {
     "title": "lgscobra.xyz"
