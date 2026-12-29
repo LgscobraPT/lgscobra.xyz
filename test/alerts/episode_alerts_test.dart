@@ -156,4 +156,10 @@ void main() {
     expect(read.contains(const ServerEpisode(id: 'x', season: 2, number: 3)), isFalse);
     expect(read.contains(const ServerEpisode(id: 'nameless')), isTrue);
   });
+
+  test('an episode that gets its number later is not new again', () {
+    final numbers = EpisodeNumbers.of(const [ServerEpisode(id: 'a', season: 1, number: 1), ServerEpisode(id: 'b')]);
+    expect(numbers.contains(const ServerEpisode(id: 'b', season: 1, number: 2)), isTrue);
+    expect(numbers.contains(const ServerEpisode(id: 'c', season: 1, number: 3)), isFalse);
+  });
 }
