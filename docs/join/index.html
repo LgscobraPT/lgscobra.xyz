@@ -55,7 +55,7 @@
     const link = 'lgscobra://watch?code=' + code;
     byId('code').textContent = code.slice(0, 3) + '-' + code.slice(3);
     byId('open').href = link;
-    location.href = link;
+    addEventListener('load', () => { location.href = link; });
   } else {
     byId('text').textContent = t.none;
     byId('code').hidden = byId('open').hidden = true;
