@@ -13,7 +13,8 @@
     "postersFailed": "O servidor não aceitou a alteração.",
     "signInPage": "Página de login",
     "autoplayTrailers": "Trailers nas páginas dos títulos",
-    "autoplayTrailersHint": "Reproduzir um excerto ou o trailer na imagem ao abrir um filme, uma série ou um anime"
+    "autoplayTrailersHint": "Reproduzir um excerto ou o trailer na imagem ao abrir um filme, uma série ou um anime",
+    "switchLanguage": "Mudar entre inglês e português"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -782,7 +783,7 @@
     "deleteScopeUnverifiedNoFileInfo": "O seu servidor não forneceu detalhes do ficheiro para este item, por isso o lgscobra.xyz não consegue verificar que ficheiros serão removidos. Pode eliminar mais do que o item acima.",
     "mediaDeletedSuccessfully": "Item multimédia eliminado com sucesso",
     "mediaFailedToDelete": "Falha ao eliminar o item multimédia",
-    "mediaDeletionDisabledOnServer": "",
+    "mediaDeletionDisabledOnServer": "A eliminação de multimédia está desativada neste servidor. Ative \"Permitir a eliminação de multimédia\" nas definições da Biblioteca do servidor.",
     "rate": "Avaliar",
     "playFromBeginning": "Reproduzir do início",
     "playVersion": "Reproduzir versão..."

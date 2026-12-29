@@ -1528,7 +1528,7 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
       };
     }
 
-    return [hub.title, if (selection.isNotEmpty) selection].join(', ');
+    return [hub.displayTitle, if (selection.isNotEmpty) selection].join(', ');
   }
 
   Widget _buildHubHeader(
@@ -1561,7 +1561,7 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
                   children: [
                     Flexible(
                       child: Text(
-                        hub.title,
+                        hub.displayTitle,
                         maxLines: 1,
                         overflow: .ellipsis,
                         style: Theme.of(context).textTheme.titleMedium?.copyWith(

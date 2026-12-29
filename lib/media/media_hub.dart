@@ -1,3 +1,4 @@
+import '../i18n/server_names.dart';
 import 'media_item.dart';
 
 /// Last part of the id of the row of titles to feature (see [MediaHub.isPopularHub]).
@@ -13,7 +14,12 @@ class MediaHub {
   /// `home.continue`, `tv.recentlyadded`. Synthesized for Jellyfin.
   final String? identifier;
 
+  /// The name as it was when the row was fetched. Show [displayTitle] instead.
   final String title;
+
+  /// Writes the name anew for a row the app names itself: rows are kept longer
+  /// than the app keeps its language.
+  final String Function()? titleBuilder;
 
   /// Hub kind: `movie`, `show`, `mixed`, `clip`, etc. — drives UI rendering.
   final String type;
@@ -39,6 +45,7 @@ class MediaHub {
     required this.title,
     required this.type,
     required this.items,
+    this.titleBuilder,
     this.identifier,
     this.size = 0,
     this.more = false,
@@ -46,6 +53,9 @@ class MediaHub {
     this.serverId,
     this.serverName,
   });
+
+  /// The name in the language the app has now.
+  String get displayTitle => titleBuilder?.call() ?? serverNameInAppLanguage(title);
 
   /// True for hubs that represent the user's resumable Continue Watching row.
   bool get isContinueWatchingHub => _anySemanticKey(_isContinueWatchingKey);
@@ -70,6 +80,7 @@ class MediaHub {
       id: id,
       identifier: identifier,
       title: title,
+      titleBuilder: titleBuilder,
       type: type,
       items: items ?? this.items,
       size: size ?? this.size,

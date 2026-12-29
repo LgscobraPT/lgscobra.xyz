@@ -29,6 +29,7 @@ import '../../widgets/library_management_sheet.dart';
 import '../../services/media_list_playback_launcher.dart';
 import '../../services/storage_service.dart';
 import '../../mixins/refreshable.dart';
+import '../../i18n/server_names.dart';
 import '../../i18n/strings.g.dart';
 import 'library_server_label.dart';
 import 'state_messages.dart';
@@ -718,7 +719,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
     return AppMenuItem<String>(
       value: library.globalKey,
       icon: ContentTypeHelper.getLibraryIcon(library.kind.id),
-      label: library.title,
+      label: serverNameInAppLanguage(library.title),
       selected: isSelected,
       subtitleWidget: showServerName
           ? LibraryServerLabel(
@@ -812,7 +813,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
                   mainAxisSize: .min,
                   children: [
                     Text(
-                      selectedLibrary.title,
+                      serverNameInAppLanguage(selectedLibrary.title),
                       style: Theme.of(context).textTheme.titleMedium,
                       maxLines: 1,
                       softWrap: false,
@@ -832,7 +833,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
             else
               Flexible(
                 child: Text(
-                  selectedLibrary.title,
+                  serverNameInAppLanguage(selectedLibrary.title),
                   style: Theme.of(context).textTheme.titleLarge,
                   maxLines: 1,
                   softWrap: false,

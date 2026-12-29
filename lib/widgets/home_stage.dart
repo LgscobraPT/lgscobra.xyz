@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../i18n/server_names.dart';
 import '../i18n/strings.g.dart';
 import '../media/media_item.dart';
 import '../media/media_item_types.dart';
@@ -449,7 +450,7 @@ class MediaFacts extends StatelessWidget {
     final facts = [
       if (item.year != null) '${item.year}',
       if (item.durationMs != null && !item.isShow) formatDurationTextual(item.durationMs!),
-      ...?item.genres?.take(maxGenres),
+      ...?item.genres?.take(maxGenres).map(serverNameInAppLanguage),
     ];
     return Wrap(
       spacing: 12,

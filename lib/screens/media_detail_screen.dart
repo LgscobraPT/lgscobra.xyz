@@ -43,6 +43,7 @@ import '../media/paged_media_list_state.dart';
 import '../widgets/media_card.dart';
 import '../widgets/media_rating_badge.dart';
 import '../widgets/fitted_metadata_line.dart';
+import '../i18n/server_names.dart';
 import '../i18n/strings.g.dart';
 import '../theme/mono_tokens.dart';
 import '../widgets/cycling_media_backdrop.dart';
@@ -4181,7 +4182,8 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     final genres = metadata.genres ?? const <String>[];
     unawaited(
       OverlaySheetController.of(context).show<void>(
-        builder: (_) => MediaDetailsSheet(item: item, description: description, genres: genres),
+        builder: (_) =>
+            MediaDetailsSheet(item: item, description: description, genres: [...genres.map(serverNameInAppLanguage)]),
       ),
     );
   }
@@ -4927,7 +4929,9 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
             _buildFittedHeroChips(context, metadata, constraints.maxWidth, ratings: ratings, scoresOnly: true),
         ];
         // Genres render on their own line below the metadata chips.
-        final genreChips = [for (final genre in metadata.genres ?? const <String>[]) _buildMetadataChip(genre)];
+        final genreChips = [
+          for (final genre in metadata.genres ?? const <String>[]) _buildMetadataChip(serverNameInAppLanguage(genre)),
+        ];
 
         final showChips = chipsFit && chipRows.isNotEmpty;
         final chipBlockHeight = showChips ? chipRows.length * (chipHeight + rowGap) - rowGap : 0.0;

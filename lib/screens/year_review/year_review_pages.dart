@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../i18n/app_locale_utils.dart';
+import '../../i18n/server_names.dart';
 import '../../i18n/strings.g.dart';
 import '../../media/ids.dart';
 import '../../media/media_item.dart';
@@ -561,7 +562,7 @@ class _GenresPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _Rise(child: _Heading(t.yearReview.topGenre(genre: review.genres.first.name))),
+            _Rise(child: _Heading(t.yearReview.topGenre(genre: serverNameInAppLanguage(review.genres.first.name)))),
             const SizedBox(height: 32),
             for (final (i, genre) in review.genres.indexed)
               Padding(
@@ -575,7 +576,7 @@ class _GenresPage extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              genre.name,
+                              serverNameInAppLanguage(genre.name),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -629,7 +630,7 @@ class _SummaryPage extends StatelessWidget {
     final lists = [
       (t.yearReview.topFilms, [for (final film in review.topFilms) film.name]),
       (t.yearReview.topSeries, [for (final series in review.topSeries) series.name]),
-      (t.libraries.tabs.genres, [for (final genre in review.genres) genre.name]),
+      (t.libraries.tabs.genres, [for (final genre in review.genres) serverNameInAppLanguage(genre.name)]),
     ].where((list) => list.$2.isNotEmpty).toList();
     Widget list((String, List<String>) entry) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,

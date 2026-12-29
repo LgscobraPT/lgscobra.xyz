@@ -110,6 +110,7 @@ class ExploreProvider extends ChangeNotifier with DisposableChangeNotifierMixin 
                 id: 'explore:${source.id.name}:${row.name}',
                 identifier: 'explore.${row.name}',
                 title: rowTitle(row),
+                titleBuilder: () => rowTitle(row),
                 type: 'mixed',
                 items: [for (final item in page.items) item.toMediaItem()],
                 size: page.totalResults ?? page.items.length,

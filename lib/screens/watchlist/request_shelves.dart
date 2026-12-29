@@ -3,6 +3,7 @@ import 'package:material_symbols_icons/symbols.dart';
 
 import '../../focus/focusable_button.dart';
 import '../../focus/focusable_wrapper.dart';
+import '../../i18n/server_names.dart';
 import '../../i18n/strings.g.dart';
 import '../../models/catalog/catalog_item.dart';
 import '../../services/catalog/seerr_catalog_source.dart';
@@ -222,7 +223,7 @@ class GenreShelf extends StatelessWidget {
         return SizedBox(
           width: _width,
           child: FocusableWrapper(
-            semanticLabel: genre.name,
+            semanticLabel: serverNameInAppLanguage(genre.name),
             borderRadius: tk.radiusMd,
             onSelect: select,
             onNavigateLeft: index == 0 ? onNavigateLeft : null,
@@ -253,7 +254,7 @@ class GenreShelf extends StatelessWidget {
                       right: 14,
                       bottom: 12,
                       child: Text(
-                        genre.name,
+                        serverNameInAppLanguage(genre.name),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(color: tk.onAurora, fontSize: 17, height: 1.15, fontWeight: FontWeight.w800),

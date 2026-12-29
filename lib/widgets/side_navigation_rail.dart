@@ -34,6 +34,7 @@ import '../providers/multi_server_provider.dart';
 import '../services/fullscreen_state_manager.dart';
 import '../theme/mono_tokens.dart';
 import '../widgets/backend_badge.dart';
+import '../i18n/server_names.dart';
 import '../i18n/strings.g.dart';
 
 enum _LibraryNavSection { visible, hidden }
@@ -1568,7 +1569,7 @@ class SideNavigationRailState extends State<SideNavigationRail>
         mainAxisSize: .min,
         children: [
           Text(
-            library.title,
+            serverNameInAppLanguage(library.title),
             style: TextStyle(
               fontSize: 13,
               fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,

@@ -1960,9 +1960,9 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       includeNextUp: true,
       retry: _homeHubRetry,
       latestItemTypes: 'Movie,Series,Episode',
-      continueTitle: t.discover.continueWatching,
-      nextUpTitle: t.discover.nextUp,
-      recentTitle: t.discover.recentlyAdded,
+      continueTitle: () => t.discover.continueWatching,
+      nextUpTitle: () => t.discover.nextUp,
+      recentTitle: () => t.discover.recentlyAdded,
       diagnostics: diagnostics,
     );
   }
@@ -2005,9 +2005,9 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       includePlaybackHubs: includePlaybackHubs,
       includeNextUp: libraryKind == null || libraryKind == MediaKind.show,
       retry: _libraryHubRetry,
-      continueTitle: t.discover.continueWatchingIn(library: libraryName),
-      nextUpTitle: t.discover.nextUpIn(library: libraryName),
-      recentTitle: t.discover.recentlyAddedIn(library: libraryName),
+      continueTitle: () => t.discover.continueWatchingIn(library: serverNameInAppLanguage(libraryName)),
+      nextUpTitle: () => t.discover.nextUpIn(library: serverNameInAppLanguage(libraryName)),
+      recentTitle: () => t.discover.recentlyAddedIn(library: serverNameInAppLanguage(libraryName)),
       diagnostics: diagnostics,
     );
   }
@@ -2025,9 +2025,9 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     required bool includePlaybackHubs,
     required bool includeNextUp,
     required _HubRetryPolicy retry,
-    required String continueTitle,
-    required String nextUpTitle,
-    required String recentTitle,
+    required String Function() continueTitle,
+    required String Function() nextUpTitle,
+    required String Function() recentTitle,
     ({String id, String name})? library,
     String? latestItemTypes,
     HubFetchDiagnostics? diagnostics,
@@ -2047,7 +2047,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       diagnostics: diagnostics,
     );
 
-    MediaHub hub(String suffix, String title, String type, List<Map<String, dynamic>> items) =>
+    MediaHub hub(String suffix, String Function() title, String type, List<Map<String, dynamic>> items) =>
         JellyfinMappers.syntheticHub(
           mapItem: mapItem,
           identifier: '$idPrefix.$suffix',
@@ -2139,7 +2139,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
     MediaHub latestAlbumsHub(List<Map<String, dynamic>> items) => JellyfinMappers.syntheticHub(
       mapItem: mapItem,
       identifier: 'library.$libraryId.latestalbums',
-      title: t.discover.latestAlbumsIn(library: libraryName),
+      title: () => t.discover.latestAlbumsIn(library: serverNameInAppLanguage(libraryName)),
       type: 'album',
       items: items,
       previewLimit: limit,
@@ -2171,7 +2171,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       JellyfinMappers.syntheticHub(
         mapItem: mapItem,
         identifier: 'library.$libraryId.recentlyplayed',
-        title: t.discover.recentlyPlayedIn(library: libraryName),
+        title: () => t.discover.recentlyPlayedIn(library: serverNameInAppLanguage(libraryName)),
         type: 'track',
         items: results[1],
         previewLimit: limit,
@@ -2181,7 +2181,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       JellyfinMappers.syntheticHub(
         mapItem: mapItem,
         identifier: 'library.$libraryId.mostplayed',
-        title: t.discover.mostPlayedIn(library: libraryName),
+        title: () => t.discover.mostPlayedIn(library: serverNameInAppLanguage(libraryName)),
         type: 'track',
         items: results[2],
         previewLimit: limit,
@@ -2388,7 +2388,7 @@ mixin _JellyfinBrowseMethods on _JellyfinClientInternals {
       JellyfinMappers.syntheticHub(
         mapItem: _mapItem,
         identifier: 'item.$id.similar',
-        title: t.discover.moreLikeThis,
+        title: () => t.discover.moreLikeThis,
         type: 'mixed',
         items: _itemsArray(response.data),
         serverId: serverId,

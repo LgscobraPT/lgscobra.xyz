@@ -2,6 +2,13 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.40.0
+
+- A button in the top left corner switches the app between English and Portuguese, on the sign-in page, on "Who's watching?" and in the app. On phones it stands on Home.
+- The new language spreads over the page from the button, and going back to English draws it in again. You stay where you are: same page, same place in it.
+- Choosing a language in Settings, General does the same.
+- In Portuguese, the names of common libraries and genres are in Portuguese too, such as Filmes, Séries and Comédia, whatever language the server uses.
+
 ## 2.39.0
 
 - Discord can show what you are watching: the title with its poster, how far in you are and when it ends. Paused, it says where you stopped. For the app on computers.

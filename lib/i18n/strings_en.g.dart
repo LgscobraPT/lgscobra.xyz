@@ -152,6 +152,9 @@ class Translations$cinema$en {
 
 	/// en: 'Play a clip or the trailer in the picture when you open a film, series or anime'
 	String get autoplayTrailersHint => 'Play a clip or the trailer in the picture when you open a film, series or anime';
+
+	/// en: 'Switch between English and Portuguese'
+	String get switchLanguage => 'Switch between English and Portuguese';
 }
 
 // Path: app
@@ -8906,6 +8909,7 @@ extension on Translations {
 			'cinema.signInPage' => 'Sign-in page',
 			'cinema.autoplayTrailers' => 'Trailers on title pages',
 			'cinema.autoplayTrailersHint' => 'Play a clip or the trailer in the picture when you open a film, series or anime',
+			'cinema.switchLanguage' => 'Switch between English and Portuguese',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'App icon',
 			'appIcon.defaultIcon' => 'Default',
@@ -9403,9 +9407,9 @@ extension on Translations {
 			'settings.scopeSyncOffsets' => 'Audio & Subtitle Sync',
 			'settings.playerScopeOff' => 'Don\'t save',
 			'settings.playerScopeGlobal' => 'Everywhere',
-			'settings.playerScopeLibrary' => 'Per library',
 			_ => null,
 		} ?? switch (path) {
+			'settings.playerScopeLibrary' => 'Per library',
 			'settings.playerScopeTitle' => 'Per show or movie',
 			'settings.exportDialogTitle' => 'Export lgscobra.xyz settings',
 			'themeEditor.builtIn' => 'Built-in',
@@ -9917,9 +9921,9 @@ extension on Translations {
 			'profiles.connectionDefault' => 'Default',
 			'profiles.connectionAs' => ({required Object displayName}) => 'as ${displayName}',
 			'profiles.makeDefault' => 'Make default',
-			'profiles.removeConnection' => 'Remove',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.removeConnection' => 'Remove',
 			'profiles.profileRenamed' => 'Profile renamed.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Add to ${displayName}',
 			'profiles.borrowExplain' => 'Borrow another profile\'s connection. PIN-protected profiles require a PIN.',
@@ -10431,9 +10435,9 @@ extension on Translations {
 			'watchlist.connectNeeded' => 'Searching beyond the server needs requests to be turned on.',
 			'watchlist.importTitle' => 'Import a list',
 			'watchlist.importIntro' => 'Bring what you want to watch from another site. Your list there stays as it is.',
-			'watchlist.fromFile' => 'From a file',
 			_ => null,
 		} ?? switch (path) {
+			'watchlist.fromFile' => 'From a file',
 			'watchlist.userName' => ({required Object site}) => 'Your ${site} name, or a link to your profile',
 			'watchlist.fileMessage' => 'Choose a text file from Notepad with one name on each line, a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.',
 			'watchlist.chooseFile' => 'Choose a file',
@@ -10945,9 +10949,9 @@ extension on Translations {
 			'downloads.syncRuleListCreated' => 'Sync rule created',
 			'downloads.backgroundWarning.bannerBlocked' => 'Downloads will stop when you leave the app',
 			'downloads.backgroundWarning.bannerDegraded' => 'Background downloads may be limited',
-			'downloads.backgroundWarning.bannerAction' => 'Details',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.bannerAction' => 'Details',
 			'downloads.backgroundWarning.sheetTitle' => 'Background downloads are blocked',
 			'downloads.backgroundWarning.sheetTitleDegraded' => 'Background downloads may be limited',
 			'downloads.backgroundWarning.sheetIntro' => 'Android is preventing lgscobra.xyz from downloading reliably in the background.',

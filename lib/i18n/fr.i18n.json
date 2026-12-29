@@ -13,7 +13,8 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Bandes-annonces sur les fiches",
-    "autoplayTrailersHint": "Lire un extrait ou la bande-annonce dans l'image à l'ouverture d'un film, d'une série ou d'un anime"
+    "autoplayTrailersHint": "Lire un extrait ou la bande-annonce dans l'image à l'ouverture d'un film, d'une série ou d'un anime",
+    "switchLanguage": ""
   },
   "app": {
     "title": "lgscobra.xyz"

@@ -20,6 +20,7 @@ import '../../theme/aurora.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/navigation_transitions.dart';
 import '../../widgets/app_icon.dart';
+import '../../widgets/language_switch.dart';
 import 'pin_screen.dart';
 import 'profile_editor_screen.dart';
 import 'viewer_accounts.dart';
@@ -132,116 +133,129 @@ class _ProfileSwitchScreenState extends State<ProfileSwitchScreen> with MountedS
         onKeyEvent: (_, event) => handleBackKeyNavigation(context, event),
         child: Scaffold(
           body: AuroraBackground(
-            child: SafeArea(
-              child: Stack(
-                children: [
-                  if (!provider.isInitialized)
-                    const Center(child: CircularProgressIndicator())
-                  else
-                    Center(
-                      child: SingleChildScrollView(
-                        padding: EdgeInsets.symmetric(horizontal: compact ? 20 : 48, vertical: 32),
-                        child: Column(
-                          mainAxisSize: .min,
-                          children: [
-                            SvgPicture.asset(
-                              'assets/lgscobra.svg',
-                              height: compact ? 40 : 48,
-                              excludeFromSemantics: true,
-                            ),
-                            SizedBox(height: compact ? 20 : 26),
-                            Text(
-                              _managing ? t.profiles.manageProfiles : t.profiles.whoIsWatching,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: compact ? 28 : 42,
-                                fontWeight: .w700,
-                                letterSpacing: -0.8,
-                                color: tk.text,
-                              ),
-                            ),
-                            SizedBox(height: compact ? 32 : 48),
-                            ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 1080),
-                              child: Wrap(
-                                alignment: WrapAlignment.center,
-                                spacing: compact ? 20 : 34,
-                                runSpacing: compact ? 24 : 34,
-                                children: [
-                                  for (final (index, profile) in profiles.indexed)
-                                    _Entrance(
-                                      key: ValueKey(profile.id),
-                                      index: index,
-                                      child: _ProfileTile(
-                                        size: avatarSize,
-                                        label: profile.displayName,
-                                        focusNode: _focusNode(profile.id),
-                                        autofocus: index == 0,
-                                        active: !widget.requireSelection && profile.id == provider.activeId,
-                                        opening: _opening == profile.id,
-                                        faded: busy && _opening != profile.id,
-                                        onSelect: busy ? null : () => _managing ? _edit(profile) : _open(profile),
-                                        onLongPress: busy ? null : () => _edit(profile),
-                                        badge: _managing ? Symbols.edit_rounded : null,
-                                        child: ProfileAvatar(
-                                          profile: profile,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                SafeArea(
+                  child: Stack(
+                    children: [
+                      if (!provider.isInitialized)
+                        const Center(child: CircularProgressIndicator())
+                      else
+                        Center(
+                          child: SingleChildScrollView(
+                            padding: EdgeInsets.symmetric(horizontal: compact ? 20 : 48, vertical: 32),
+                            child: Column(
+                              mainAxisSize: .min,
+                              children: [
+                                SvgPicture.asset(
+                                  'assets/lgscobra.svg',
+                                  height: compact ? 40 : 48,
+                                  excludeFromSemantics: true,
+                                ),
+                                SizedBox(height: compact ? 20 : 26),
+                                Text(
+                                  _managing ? t.profiles.manageProfiles : t.profiles.whoIsWatching,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: compact ? 28 : 42,
+                                    fontWeight: .w700,
+                                    letterSpacing: -0.8,
+                                    color: tk.text,
+                                  ),
+                                ),
+                                SizedBox(height: compact ? 32 : 48),
+                                ConstrainedBox(
+                                  constraints: const BoxConstraints(maxWidth: 1080),
+                                  child: Wrap(
+                                    alignment: WrapAlignment.center,
+                                    spacing: compact ? 20 : 34,
+                                    runSpacing: compact ? 24 : 34,
+                                    children: [
+                                      for (final (index, profile) in profiles.indexed)
+                                        _Entrance(
+                                          key: ValueKey(profile.id),
+                                          index: index,
+                                          child: _ProfileTile(
+                                            size: avatarSize,
+                                            label: profile.displayName,
+                                            focusNode: _focusNode(profile.id),
+                                            autofocus: index == 0,
+                                            active: !widget.requireSelection && profile.id == provider.activeId,
+                                            opening: _opening == profile.id,
+                                            faded: busy && _opening != profile.id,
+                                            onSelect: busy ? null : () => _managing ? _edit(profile) : _open(profile),
+                                            onLongPress: busy ? null : () => _edit(profile),
+                                            badge: _managing ? Symbols.edit_rounded : null,
+                                            child: ProfileAvatar(
+                                              profile: profile,
+                                              size: avatarSize,
+                                              avatarUrl: provider.avatarUrlFor(profile.id),
+                                              showLockBadge: !_managing,
+                                            ),
+                                          ),
+                                        ),
+                                      _Entrance(
+                                        key: const ValueKey(_addId),
+                                        index: profiles.length,
+                                        child: _ProfileTile(
                                           size: avatarSize,
-                                          avatarUrl: provider.avatarUrlFor(profile.id),
-                                          showLockBadge: !_managing,
+                                          label: t.profiles.addProfile,
+                                          focusNode: _focusNode(_addId),
+                                          faded: busy,
+                                          onSelect: busy ? null : _add,
+                                          child: _AddPicture(size: avatarSize),
                                         ),
                                       ),
-                                    ),
-                                  _Entrance(
-                                    key: const ValueKey(_addId),
-                                    index: profiles.length,
-                                    child: _ProfileTile(
-                                      size: avatarSize,
-                                      label: t.profiles.addProfile,
-                                      focusNode: _focusNode(_addId),
-                                      faded: busy,
-                                      onSelect: busy ? null : _add,
-                                      child: _AddPicture(size: avatarSize),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(height: compact ? 36 : 56),
+                                AnimatedOpacity(
+                                  opacity: busy ? 0 : 1,
+                                  duration: tk.normal,
+                                  child: FocusableButton(
+                                    useBackgroundFocus: true,
+                                    onPressed: busy ? null : () => setState(() => _managing = !_managing),
+                                    child: GlassButton(
+                                      onPressed: busy ? null : () => setState(() => _managing = !_managing),
+                                      size: 44,
+                                      child: Text(_managing ? t.profiles.done : t.profiles.manageProfiles),
                                     ),
                                   ),
-                                ],
-                              ),
-                            ),
-                            SizedBox(height: compact ? 36 : 56),
-                            AnimatedOpacity(
-                              opacity: busy ? 0 : 1,
-                              duration: tk.normal,
-                              child: FocusableButton(
-                                useBackgroundFocus: true,
-                                onPressed: busy ? null : () => setState(() => _managing = !_managing),
-                                child: GlassButton(
-                                  onPressed: busy ? null : () => setState(() => _managing = !_managing),
-                                  size: 44,
-                                  child: Text(_managing ? t.profiles.done : t.profiles.manageProfiles),
                                 ),
-                              ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
-                      ),
-                    ),
-                  if (!widget.requireSelection)
-                    Positioned(
-                      top: 12,
-                      left: 12,
-                      child: FocusableButton(
-                        useBackgroundFocus: true,
-                        onPressed: busy ? null : _leave,
-                        child: GlassButton(
-                          onPressed: busy ? null : _leave,
-                          size: 44,
-                          round: true,
-                          tooltip: t.common.back,
-                          child: const AppIcon(Symbols.arrow_back_rounded, fill: 1),
+                      if (!widget.requireSelection)
+                        Positioned(
+                          top: 12,
+                          left: 12,
+                          child: FocusableButton(
+                            useBackgroundFocus: true,
+                            onPressed: busy ? null : _leave,
+                            child: GlassButton(
+                              onPressed: busy ? null : _leave,
+                              size: 44,
+                              round: true,
+                              tooltip: t.common.back,
+                              child: const AppIcon(Symbols.arrow_back_rounded, fill: 1),
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                ],
-              ),
+                      // Beside the back button; without one it has the corner.
+                      if (!widget.requireSelection)
+                        const Positioned(
+                          top: 12 + (44 - LanguageSwitch.height) / 2,
+                          left: 12 + 44 + 14,
+                          child: LanguageSwitch(),
+                        ),
+                    ],
+                  ),
+                ),
+                if (widget.requireSelection) const LanguageSwitchCorner(),
+              ],
             ),
           ),
         ),

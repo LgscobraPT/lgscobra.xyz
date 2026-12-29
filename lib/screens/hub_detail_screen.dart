@@ -345,9 +345,9 @@ class _HubDetailScreenState extends State<HubDetailScreen>
         _scheduleNextHubPageCheck();
       }
 
-      appLogger.d('Loaded ${items.length} items for hub: ${widget.hub.title}');
+      appLogger.d('Loaded ${items.length} items for hub: ${widget.hub.displayTitle}');
     } catch (e, stackTrace) {
-      final message = localizedLoadErrorMessage(e, stackTrace, context: widget.hub.title);
+      final message = localizedLoadErrorMessage(e, stackTrace, context: widget.hub.displayTitle);
       if (!mounted) return;
       setState(() {
         _errorMessage = message;
@@ -510,7 +510,7 @@ class _HubDetailScreenState extends State<HubDetailScreen>
               clipBehavior: Clip.none,
               slivers: [
                 CustomAppBar(
-                  title: Text(widget.hub.title),
+                  title: Text(widget.hub.displayTitle),
                   pinned: true,
                   actions: buildFocusableAppBarActions(),
                   onBackPressed: popFromAppBar,
@@ -607,7 +607,7 @@ class _HubDetailScreenState extends State<HubDetailScreen>
                     error: _pageLoadError,
                     onRetry: _retryHubContinuation,
                     retryFocusNode: _continuationRetryFocusNode,
-                    errorContext: widget.hub.title,
+                    errorContext: widget.hub.displayTitle,
                     onNavigateUp: () => _focusNodeForIndex(_filteredItems.length - 1).requestFocus(),
                     onBack: handleBackFromContent,
                   ),

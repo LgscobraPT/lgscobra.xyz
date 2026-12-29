@@ -416,8 +416,41 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     _innerPosition?.addListener(_onScrollChanged);
   }
 
+  late final StreamSubscription<AppLocale> _languageChanges;
+
+  @override
+  void initState() {
+    super.initState();
+    _languageChanges = LocaleSettings.getLocaleStream().listen((_) => unawaited(_renameOptions()));
+  }
+
+  /// The names of orders and filters are part of what was fetched, so a new
+  /// language fetches them again; the choice made and the titles stay.
+  Future<void> _renameOptions() async {
+    if (_sortOptions.isEmpty) return;
+    final generation = libraryLoadGeneration;
+    final library = widget.library;
+    final libraryGlobalKey = library.globalKey;
+    final client = context.tryGetMediaClientForServer(serverIdOrNull(library.serverId));
+    if (client == null) return;
+    if (library.backend.usesMediaBrowserApi) {
+      _loadMediaBrowserFiltersInBackground(generation, libraryGlobalKey, library);
+    }
+    try {
+      final sorts = await client.fetchSortOptions(library.id, libraryType: _sortOptionsLibraryType(_selectedGrouping));
+      if (!isCurrentLibraryLoad(generation, libraryGlobalKey)) return;
+      setState(() {
+        _sortOptions = sorts;
+        _selectedSort = sorts.where((sort) => sort.key == _selectedSort?.key).firstOrNull ?? _selectedSort;
+      });
+    } catch (e, st) {
+      appLogger.d('Sort options keep their old names', error: e, stackTrace: st);
+    }
+  }
+
   @override
   void dispose() {
+    unawaited(_languageChanges.cancel());
     disposePagination();
     _scrollActivityTimer?.cancel();
     _scrollIdleTimer?.cancel();

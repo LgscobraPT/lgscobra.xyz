@@ -13,7 +13,8 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Sahifalarda treylerlar",
-    "autoplayTrailersHint": "Film, serial yoki anime ochilganda rasmda parcha yoki treylerni ijro etish"
+    "autoplayTrailersHint": "Film, serial yoki anime ochilganda rasmda parcha yoki treylerni ijro etish",
+    "switchLanguage": ""
   },
   "app": {
     "title": "lgscobra.xyz"

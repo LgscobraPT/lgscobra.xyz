@@ -13,7 +13,8 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Беттердегі трейлерлер",
-    "autoplayTrailersHint": "Фильм, сериал немесе аниме ашылғанда үзіндіні немесе трейлерді суретте ойнату"
+    "autoplayTrailersHint": "Фильм, сериал немесе аниме ашылғанда үзіндіні немесе трейлерді суретте ойнату",
+    "switchLanguage": ""
   },
   "app": {
     "title": "lgscobra.xyz"

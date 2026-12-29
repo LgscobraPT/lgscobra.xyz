@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../i18n/server_names.dart';
 import '../../i18n/strings.g.dart';
 import '../../media/media_library.dart';
 import '../../utils/content_utils.dart';
@@ -58,7 +59,7 @@ class LibraryQuickPickerSheet extends StatelessWidget {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
       leading: AppIcon(ContentTypeHelper.getLibraryIcon(library.kind.id), fill: 1, size: 22, color: foregroundColor),
       title: Text(
-        library.title,
+        serverNameInAppLanguage(library.title),
         maxLines: 1,
         overflow: .ellipsis,
         style: TextStyle(fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400, color: foregroundColor),

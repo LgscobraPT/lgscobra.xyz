@@ -344,7 +344,7 @@ class JellyfinMappers {
   /// entries are dropped from the hub.
   static MediaHub syntheticHub({
     required String identifier,
-    required String title,
+    required String Function() title,
     required String type,
     required List<Map<String, dynamic>> items,
     required ServerId serverId,
@@ -357,7 +357,8 @@ class JellyfinMappers {
     return MediaHub(
       id: identifier,
       identifier: identifier,
-      title: title,
+      title: title(),
+      titleBuilder: title,
       type: type,
       items: mappedItems,
       size: mappedItems.length,

@@ -13,7 +13,8 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Trailer auf Titelseiten",
-    "autoplayTrailersHint": "Einen Ausschnitt oder Trailer im Bild abspielen, wenn du einen Film, eine Serie oder einen Anime öffnest"
+    "autoplayTrailersHint": "Einen Ausschnitt oder Trailer im Bild abspielen, wenn du einen Film, eine Serie oder einen Anime öffnest",
+    "switchLanguage": ""
   },
   "app": {
     "title": "lgscobra.xyz"

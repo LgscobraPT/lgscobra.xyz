@@ -15,7 +15,7 @@ List<TonightShelf> tonightShelves(DiscoverProvider? home) {
       item.serverId != null && !item.isCatalogItem && (item.isMovie || item.isShow || item.isEpisode);
   return [
     for (final (:name, :items) in [
-      for (final hub in home.hubs) (name: hub.title, items: hub.items),
+      for (final hub in home.hubs) (name: hub.displayTitle, items: hub.items),
       (name: t.discover.continueWatching, items: home.onDeck),
     ])
       if (items.where(watchable).toList() case final titles when titles.isNotEmpty) (name: name, items: titles),

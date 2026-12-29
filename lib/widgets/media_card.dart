@@ -36,6 +36,7 @@ import '../utils/media_navigation_helper.dart';
 import '../utils/snackbar_helper.dart';
 import '../theme/mono_tokens.dart';
 import 'hover_preview.dart';
+import '../i18n/server_names.dart';
 import '../i18n/strings.g.dart';
 import 'media_context_menu.dart';
 import 'media_card_list_layout.dart';
@@ -127,7 +128,7 @@ String _buildMediaMetadataLine(MediaItem item, {CatalogItem? catalogItem, bool c
   if (catalogItem != null) {
     final genres = catalogItem.genres;
     if (genres != null && genres.isNotEmpty) {
-      parts.add(genres.length == 1 ? genres.first : '${genres.first}, ${genres[1]}');
+      parts.add(genres.take(2).map(serverNameInAppLanguage).join(', '));
     }
   }
 
