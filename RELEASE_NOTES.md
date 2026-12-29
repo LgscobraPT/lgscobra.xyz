@@ -2,6 +2,12 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.41.0
+
+- The app is black now, with only a touch of blue: on the progress of a film, on stars and switches, and as a thin rim around what is selected. Main buttons are white, on every page, on computers and phones.
+- The default theme is called Cobra Black. The other themes keep their colours, and any of them can still be chosen in Settings, Appearance.
+- The top 10 on the Requests page has a new look: ten posters side by side, and the one you point at opens up.
+
 ## 2.40.0
 
 - A button in the top left corner switches the app between English and Portuguese, on the sign-in page, on "Who's watching?" and in the app. On phones it stands on Home.
