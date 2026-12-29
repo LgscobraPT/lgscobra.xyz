@@ -289,15 +289,13 @@ ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
     shape: const WidgetStatePropertyAll(StadiumBorder()),
   );
 
-  final quietButtonStyle = ButtonStyle(
-    mouseCursor: clickableCursor,
-    // Null leaves the accent Material gives them.
-    foregroundColor: c.accentFills
-        ? null
-        : WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.disabled) ? c.text.withValues(alpha: 0.38) : c.text,
-          ),
-  );
+  // Null leaves the accent Material gives them.
+  final quietInk = c.accentFills
+      ? null
+      : WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.disabled) ? c.text.withValues(alpha: 0.38) : c.text,
+        );
+  final quietButtonStyle = ButtonStyle(mouseCursor: clickableCursor, foregroundColor: quietInk, iconColor: quietInk);
 
   final base = ThemeData(
     platform: platform,
