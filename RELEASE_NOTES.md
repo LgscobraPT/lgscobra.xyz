@@ -2,6 +2,18 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.42.0
+
+- The button for the language shows the flags of the United Kingdom and Portugal. Point at it and the flag you would switch to flutters.
+- Switching the language has a new animation: the page ripples once like a flag in the wind, and the words change in its folds.
+- The top bar no longer turns into a black strip with a line under it when you scroll. The buttons now gather in a floating island of dark glass, the films and posters pass behind it, and they fade out softly before the top of the window. Back at the top of the page the island dissolves again.
+- Watchlist, Requests, Search and Settings pass behind the bar too. They used to be cut off right below it.
+- Coming back to Movies, Shows or Anime where you had left it halfway, the bar no longer lies see-through over the posters.
+- The menu behind your profile picture is all new. Press the picture and it grows into a card with your name, the other profiles, your year in review and the settings.
+- Pick someone else there and their picture flies up to the main place while the app changes over to them.
+- Logging out asks on the card itself, and your own profile can be edited straight from it.
+- The same card opens on computers, phones and televisions.
+
 ## 2.41.0
 
 - The app is black now, with only a touch of blue: on the progress of a film, on stars and switches, and as a thin rim around what is selected. Main buttons are white, on every page, on computers and phones.

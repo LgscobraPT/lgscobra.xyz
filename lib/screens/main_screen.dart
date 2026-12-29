@@ -34,6 +34,7 @@ import '../navigation/main_navigation_focus.dart';
 import '../navigation/navigation_tabs.dart';
 import '../theme/aurora.dart';
 import '../theme/page_transitions.dart';
+import '../widgets/top_bar_backdrop.dart';
 import '../widgets/top_navigation_bar.dart';
 import '../navigation/profile_navigation_scope.dart';
 import '../navigation/settings_shortcut.dart';
@@ -486,8 +487,9 @@ class _MainScreenState extends State<MainScreen>
   final GlobalKey _sideNavKey = GlobalKey();
   MainNavigationFocus? get _navigation => _sideNavKey.currentState as MainNavigationFocus?;
 
-  /// Whether the current section has scrolled away from its top.
-  final ValueNotifier<bool> _contentScrolled = ValueNotifier(false);
+  /// Whether each section has scrolled away from its top. One for each, since a
+  /// section stays where it was while another one shows.
+  final Map<NavigationTabId, PageMoved> _moved = {for (final tab in NavigationTabId.values) tab: PageMoved()};
 
   /// Measures the mobile navigation area (bottom bar or landscape rail) for
   /// the music mini-player.
@@ -1099,7 +1101,9 @@ class _MainScreenState extends State<MainScreen>
     // A replacement MainScreen may already have attached its session.
     _detachDeepLinks();
 
-    _contentScrolled.dispose();
+    for (final moved in _moved.values) {
+      moved.dispose();
+    }
     super.dispose();
   }
 
@@ -1243,7 +1247,13 @@ class _MainScreenState extends State<MainScreen>
   }
 
   List<Widget> _buildScreens(bool offline) {
-    return [for (final tab in _getVisibleTabs(offline)) _buildScreenSlot(tab.id)];
+    return [
+      for (final tab in _getVisibleTabs(offline))
+        NotificationListener<ViewportNotificationMixin>(
+          onNotification: _moved[tab.id]!.follow,
+          child: _buildScreenSlot(tab.id),
+        ),
+    ];
   }
 
   Widget _buildScreenSlot(NavigationTabId tab) {
@@ -2124,12 +2134,6 @@ class _MainScreenState extends State<MainScreen>
     return _handleBackKey(event);
   }
 
-  bool _trackContentScroll(ScrollNotification notification) {
-    if (notification.metrics.axis != Axis.vertical) return false;
-    _contentScrolled.value = notification.metrics.extentBefore > 24;
-    return false;
-  }
-
   /// Desktop: the section fills the window under a floating bar, which it
   /// clears through its top padding as it would a phone's status bar.
   Widget _buildTopNavigationShell(BuildContext context) {
@@ -2157,10 +2161,7 @@ class _MainScreenState extends State<MainScreen>
                 children: [
                   MediaQuery(
                     data: media.copyWith(padding: media.padding.copyWith(top: 0) + inset),
-                    child: NotificationListener<ScrollNotification>(
-                      onNotification: _trackContentScroll,
-                      child: FocusScope(node: _contentFocusScope, child: _buildTickerAwareStack()),
-                    ),
+                    child: FocusScope(node: _contentFocusScope, child: _buildTickerAwareStack()),
                   ),
                   Positioned(
                     top: 0,
@@ -2175,20 +2176,19 @@ class _MainScreenState extends State<MainScreen>
                           tabs: _getVisibleTabs(_isOffline),
                           selectedTab: _currentTab,
                           selectedLibraryKey: _selectedLibraryGlobalKey,
-                          scrolled: _contentScrolled,
+                          moved: _moved[_currentTab]!,
                           isOffline: _isOffline,
                           isReconnecting: _isReconnecting,
                           onReconnect: _triggerReconnect,
                           onRefresh: () =>
                               _onScreen<ManualRefreshable>(_currentTab, (screen) => screen.manualRefresh()),
                           onDestinationSelected: (tab) {
-                            _contentScrolled.value = false;
                             final restorePreviousFocus = tab == _currentTab;
                             _selectTab(tab);
                             _focusContent(restorePreviousFocus: restorePreviousFocus);
                           },
                           onLibrarySelected: (key) {
-                            _contentScrolled.value = false;
+                            if (key != _selectedLibraryGlobalKey) _moved[NavigationTabId.libraries]!.reset();
                             _selectLibrary(key);
                             _focusContent(restorePreviousFocus: false);
                           },

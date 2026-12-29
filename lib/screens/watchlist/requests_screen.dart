@@ -507,12 +507,19 @@ class _RequestsScreenState extends State<RequestsScreen>
     return Scaffold(
       backgroundColor: topNavigation ? Colors.transparent : null,
       body: SafeArea(
+        // The page passes behind the top bar, like the ones with a picture.
+        top: !topNavigation,
         child: CustomScrollView(
           controller: _scroll,
           primary: false,
           slivers: [
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(gutter, topNavigation ? 28 : 16, gutter, 0),
+              padding: EdgeInsets.fromLTRB(
+                gutter,
+                topNavigation ? MediaQuery.paddingOf(context).top + 28 : 16,
+                gutter,
+                0,
+              ),
               sliver: SliverToBoxAdapter(child: _header(context)),
             ),
             if (_connected && _view != _View.mine)

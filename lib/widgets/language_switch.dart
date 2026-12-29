@@ -7,12 +7,14 @@ import '../focus/input_mode_tracker.dart';
 import '../i18n/strings.g.dart';
 import '../theme/aurora.dart';
 import '../theme/mono_tokens.dart';
+import 'language_flag.dart';
 import 'language_reveal.dart';
 import 'window_frame.dart';
 
-/// The two languages of the app side by side, EN and PT. A press anywhere on it
-/// moves to the other one. In any further language, chosen in the settings,
-/// neither is lit and the half that was pressed counts.
+/// The two languages of the app side by side, as the flags of the United Kingdom
+/// and Portugal. A press anywhere on it moves to the other one. In any further
+/// language, chosen in the settings, neither is lit and the half that was
+/// pressed counts.
 class LanguageSwitch extends StatefulWidget {
   const LanguageSwitch({super.key, this.focusNode, this.onKeyEvent});
 
@@ -48,13 +50,48 @@ class LanguageSwitchCorner extends StatelessWidget {
 
 enum _Side { english, portuguese }
 
-class _LanguageSwitchState extends State<LanguageSwitch> {
+class _LanguageSwitchState extends State<LanguageSwitch> with TickerProviderStateMixin {
   static const _slide = Duration(milliseconds: 260);
+
+  /// One flutter for each flag: when it is pointed at, and when it is chosen.
+  late final Map<_Side, AnimationController> _wind = {
+    for (final side in _Side.values)
+      side: AnimationController(vsync: this, duration: const Duration(milliseconds: 1100)),
+  };
 
   /// Where the light is heading before the language itself has changed.
   _Side? _heading;
   bool _hovered = false;
   bool _focused = false;
+
+  @override
+  void dispose() {
+    for (final wind in _wind.values) {
+      wind.dispose();
+    }
+    super.dispose();
+  }
+
+  void _flutter(_Side side) {
+    if (MediaQuery.disableAnimationsOf(context)) return;
+    unawaited(
+      _wind[side]!.forward(from: 0).orCancel.catchError((Object _) {}, test: (error) => error is TickerCanceled),
+    );
+  }
+
+  void _hover(bool hovered) {
+    setState(() => _hovered = hovered);
+    if (!hovered || _heading != null) return;
+    // The one a press leads to.
+    switch (_sideOf(LocaleSettings.currentLocale)) {
+      case _Side.english:
+        _flutter(_Side.portuguese);
+      case _Side.portuguese:
+        _flutter(_Side.english);
+      case null:
+        _Side.values.forEach(_flutter);
+    }
+  }
 
   static _Side? _sideOf(AppLocale locale) => switch (locale) {
     AppLocale.en => _Side.english,
@@ -71,11 +108,16 @@ class _LanguageSwitchState extends State<LanguageSwitch> {
     };
     final still = MediaQuery.disableAnimationsOf(context);
     setState(() => _heading = target);
+    _flutter(target);
     try {
       // The button answers first; the page follows from it.
       if (!still) await Future<void>.delayed(_slide * 0.7);
       if (!mounted) return;
-      await LanguageReveal.switchTo(context, target == _Side.english ? AppLocale.en : AppLocale.ptPt);
+      await LanguageReveal.switchTo(
+        context,
+        target == _Side.english ? AppLocale.en : AppLocale.ptPt,
+        corners: const Radius.circular(LanguageSwitch.height / 2),
+      );
     } finally {
       if (mounted) setState(() => _heading = null);
     }
@@ -107,8 +149,8 @@ class _LanguageSwitchState extends State<LanguageSwitch> {
           onKeyEvent: (_, event) => _handleKey(event),
           child: MouseRegion(
             cursor: SystemMouseCursors.click,
-            onEnter: (_) => setState(() => _hovered = true),
-            onExit: (_) => setState(() => _hovered = false),
+            onEnter: (_) => _hover(true),
+            onExit: (_) => _hover(false),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTapUp: (details) => unawaited(
@@ -154,8 +196,8 @@ class _LanguageSwitchState extends State<LanguageSwitch> {
                       ),
                       Row(
                         children: [
-                          _name('EN', lit: side == _Side.english, duration: duration, tk: tk),
-                          _name('PT', lit: side == _Side.portuguese, duration: duration, tk: tk),
+                          _flag(_Side.english, side: side, duration: duration),
+                          _flag(_Side.portuguese, side: side, duration: duration),
                         ],
                       ),
                     ],
@@ -169,19 +211,18 @@ class _LanguageSwitchState extends State<LanguageSwitch> {
     );
   }
 
-  Widget _name(String name, {required bool lit, required Duration duration, required MonoTokens tk}) => Expanded(
+  Widget _flag(_Side which, {required _Side? side, required Duration duration}) => Expanded(
     child: Center(
-      child: AnimatedDefaultTextStyle(
+      child: _LitFlag(
+        flag: which == _Side.english ? LanguageFlag.unitedKingdom : LanguageFlag.portugal,
+        wind: _wind[which]!,
+        // The other one wakes a little under the mouse: that is where a press leads.
+        light: which == side || side == null
+            ? 1
+            : _hovered
+            ? 0.6
+            : 0,
         duration: duration,
-        style: DefaultTextStyle.of(context).style.copyWith(
-          fontSize: 12,
-          height: 1,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.4,
-          color: lit ? tk.onAurora : tk.text.withValues(alpha: 0.66),
-        ),
-        // It has to stay inside its half whatever the text size of the device.
-        child: Text(name, maxLines: 1, textScaler: TextScaler.noScaling),
       ),
     ),
   );
@@ -196,4 +237,29 @@ class _LanguageSwitchState extends State<LanguageSwitch> {
     if (event is KeyDownEvent) unawaited(_press(_Side.english));
     return KeyEventResult.handled;
   }
+}
+
+class _LitFlag extends ImplicitlyAnimatedWidget {
+  const _LitFlag({required this.flag, required this.wind, required this.light, required super.duration});
+
+  final LanguageFlag flag;
+  final Animation<double> wind;
+  final double light;
+
+  @override
+  ImplicitlyAnimatedWidgetState<_LitFlag> createState() => _LitFlagState();
+}
+
+class _LitFlagState extends ImplicitlyAnimatedWidgetState<_LitFlag> {
+  Tween<double>? _light;
+
+  @override
+  void forEachTween(TweenVisitor<dynamic> visitor) =>
+      _light = visitor(_light, widget.light, (value) => Tween<double>(begin: value as double)) as Tween<double>?;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    size: LanguageFlagPainter.size,
+    painter: LanguageFlagPainter(flag: widget.flag, wind: widget.wind, lit: _light!.animate(animation)),
+  );
 }

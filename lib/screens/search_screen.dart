@@ -605,12 +605,14 @@ class _SearchScreenState extends State<SearchScreen>
     return Scaffold(
       backgroundColor: topNavigation ? Colors.transparent : null,
       body: SafeArea(
+        // The page passes behind the top bar, like the ones with a picture.
+        top: !topNavigation,
         child: CustomScrollView(
           primary: false,
           slivers: [
             // The top bar already names the page.
             if (topNavigation)
-              const SliverToBoxAdapter(child: SizedBox(height: 28))
+              SliverToBoxAdapter(child: SizedBox(height: MediaQuery.paddingOf(context).top + 28))
             else
               DesktopSliverAppBar(title: Text(t.common.search), floating: true),
             SliverToBoxAdapter(

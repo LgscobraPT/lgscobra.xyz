@@ -812,6 +812,11 @@ class _FadeInNetworkImageState extends State<_FadeInNetworkImage> with SingleTic
     return _withArtworkDim(
       widget.artworkDim,
       (tint) => Image(
+        // A change of language looks the same picture up again. Once it has been
+        // dropped from memory that takes a while, and the one on screen has to
+        // stay up. Another picture starts afresh.
+        key: ValueKey(widget.image),
+        gaplessPlayback: true,
         image: widget.image,
         width: widget.width,
         height: widget.height,
@@ -825,7 +830,10 @@ class _FadeInNetworkImageState extends State<_FadeInNetworkImage> with SingleTic
         opacity: _opacity,
         errorBuilder: widget.errorBuilder,
         frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
-          if (wasSynchronouslyLoaded) return child;
+          if (wasSynchronouslyLoaded) {
+            _sawFirstFrame = true;
+            return child;
+          }
           if (frame == null && !_sawFirstFrame) {
             // Async load in progress: hide the image and show the placeholder
             // beneath until the first frame arrives. Mutating outside setState

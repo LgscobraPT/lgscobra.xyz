@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:cached_network_image_ce/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -54,6 +56,45 @@ void main() {
     expect(widgetCached.maxWidth, isNull);
     expect(widgetCached.maxHeight, sharedCached.maxHeight);
     expect(widgetCached.maxHeight, isNull);
+  });
+
+  testWidgets('a picture on screen stays up when the language changes after it was dropped from memory', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    const imageUrl = 'https://example.invalid/kept.jpg';
+    final cache = PaintingBinding.instance.imageCache;
+    addTearDown(cache.clear);
+
+    final recorder = ui.PictureRecorder();
+    Canvas(recorder).drawColor(Colors.white, BlendMode.src);
+    final picture = recorder.endRecording().toImageSync(320, 180);
+    final key = await MediaImageHelper.serverArtworkProvider(
+      imageUrl: imageUrl,
+      memWidth: 320,
+      memHeight: 180,
+    ).obtainKey(ImageConfiguration.empty);
+    cache.putIfAbsent(key, () => OneFrameImageStreamCompleter(SynchronousFuture(ImageInfo(image: picture))));
+
+    // Images look themselves up again for every language.
+    Widget page(String language) => Localizations(
+      locale: Locale(language),
+      delegates: const [DefaultWidgetsLocalizations.delegate, DefaultMaterialLocalizations.delegate],
+      child: const Center(child: OptimizedMediaImage.thumb(imagePath: imageUrl, width: 160, height: 90)),
+    );
+    RawImage shown() => tester.widget<RawImage>(find.byType(RawImage));
+
+    await tester.pumpWidget(page('en'));
+    expect(shown().image, isNotNull);
+
+    cache
+      ..clear()
+      ..clearLiveImages();
+    await tester.pumpWidget(page('pt'));
+    await tester.pump();
+    expect(shown().image, isNotNull);
+    expect(shown().opacity?.value ?? 1, 1);
   });
 
   testWidgets('supersampled artwork paints through the bicubic kernel (#1697)', (tester) async {
