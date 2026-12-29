@@ -12,8 +12,8 @@ import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/models/catalog/catalog_item.dart';
 import 'package:plezy/providers/seerr_account_provider.dart';
-import 'package:plezy/screens/watchlist/request_shelves.dart';
 import 'package:plezy/screens/watchlist/request_stage.dart';
+import 'package:plezy/screens/watchlist/request_top_ten.dart';
 import 'package:plezy/screens/watchlist/requests_screen.dart';
 import 'package:plezy/screens/watchlist/wanted_title.dart';
 import 'package:plezy/services/seerr/seerr_auth_service.dart';
@@ -188,8 +188,8 @@ void main() {
     }
   }
 
-  Future<RequestDesk> open(WidgetTester tester, {bool connected = true}) async {
-    tester.view.physicalSize = const Size(420, 900);
+  Future<RequestDesk> open(WidgetTester tester, {bool connected = true, Size size = const Size(420, 900)}) async {
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final desk = RequestDesk(account: account, list: list, jellyfin: () => null, url: 'https://requests.example.com');
@@ -250,14 +250,48 @@ void main() {
     expect(find.descendant(of: stage, matching: find.text('Film 2')), findsNothing);
   });
 
-  testWidgets('shows the most popular titles by place and what the server has', (tester) async {
+  testWidgets('opens one of the most popular titles at a time', (tester) async {
     await open(tester);
-    await scrollTo(tester, find.text(t.requests.topTen));
+    await scrollTo(tester, find.byType(RequestTopTen));
     await settle(tester);
-    final shelf = find.widgetWithText(TitleShelf, t.requests.topTen);
-    expect(find.descendant(of: shelf, matching: find.text('Film 1')), findsOneWidget);
-    expect(find.descendant(of: shelf, matching: find.text('1')), findsOneWidget);
-    expect(find.descendant(of: shelf, matching: find.text(t.watchlist.availableNow)), findsOneWidget);
+    final topTen = find.byType(RequestTopTen);
+    Finder within(Finder finder) => find.descendant(of: topTen, matching: finder);
+    // The first is open, and on the server already.
+    expect(within(find.text('About 1')), findsNothing);
+    expect(within(find.byType(RequestButton)), findsOneWidget);
+    expect(within(find.text(t.watchlist.availableNow)), findsOneWidget);
+    final closed = tester.getSize(within(find.byType(ClipRRect)).at(1)).width;
+
+    await tester.tap(within(find.text('Film 2')));
+    await settle(tester);
+    expect(within(find.text(t.watchlist.availableNow)), findsNothing);
+    expect(within(find.text(t.seerr.request)), findsOneWidget);
+    expect(tester.getSize(within(find.byType(ClipRRect)).at(0)).width, closed);
+    expect(tester.getSize(within(find.byType(ClipRRect)).at(1)).width, greaterThan(closed * 3));
+  });
+
+  testWidgets('shows all ten side by side in a window and follows the mouse', (tester) async {
+    await open(tester, size: const Size(1500, 1000));
+    await scrollTo(tester, find.byType(RequestTopTen));
+    await settle(tester);
+    final topTen = find.byType(RequestTopTen);
+    Finder slice(int place) => find.descendant(of: topTen, matching: find.byType(ClipRRect)).at(place - 1);
+    expect(tester.getRect(slice(10)).right, lessThanOrEqualTo(1500));
+    final end = tester.getRect(slice(10)).right;
+
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    addTearDown(mouse.removePointer);
+    await mouse.addPointer(location: tester.getCenter(slice(9)));
+    // Just passing by.
+    await tester.pump(const Duration(milliseconds: 40));
+    await mouse.moveTo(tester.getCenter(slice(6)));
+    await tester.pump(const Duration(milliseconds: 100));
+    for (var frame = 0; frame < 6; frame++) {
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(tester.getRect(slice(10)).right, closeTo(end, 0.01));
+    }
+    expect(tester.getSize(slice(6)).width, greaterThan(tester.getSize(slice(9)).width * 3));
+    expect(find.descendant(of: topTen, matching: find.text('About 6')), findsOneWidget);
   });
 
   testWidgets('fits a phone: the chosen view is in sight and the buttons share a line', (tester) async {
