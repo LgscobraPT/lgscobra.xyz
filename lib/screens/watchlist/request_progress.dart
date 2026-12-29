@@ -379,7 +379,7 @@ class RequestPanel extends StatelessWidget {
                             if (narrow || isUnderWay(request.progress))
                               Text(
                                 status,
-                                maxLines: 1,
+                                maxLines: narrow ? 2 : 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(color: tk.text, fontSize: 13, fontWeight: FontWeight.w600),
                               ),
