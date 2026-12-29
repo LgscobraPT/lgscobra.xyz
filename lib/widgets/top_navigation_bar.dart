@@ -467,7 +467,13 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
         child: AppMenuButton<String>(
           key: _moreKey,
           tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
-          icon: AppIcon(Symbols.more_horiz_rounded, color: selected ? tk.accent : null),
+          // The number of new episodes goes where the watchlist went.
+          icon: NewEpisodesMark(
+            tab: entries.any((entry) => entry.tab == NavigationTabId.watchlist)
+                ? NavigationTabId.watchlist
+                : NavigationTabId.libraries,
+            child: AppIcon(Symbols.more_horiz_rounded, color: selected ? tk.accent : null),
+          ),
           entriesBuilder: (_) => [
             for (final entry in entries)
               AppMenuItem<String>(value: entry.key, icon: entry.icon, label: entry.label, selected: entry.selected),

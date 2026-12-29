@@ -19,6 +19,13 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 - Surprise me picks a title for you when you have nothing in mind.
 - See at a glance how far each of your requests is, from asked for to on the server, and how much of it has been downloaded where the server can tell. What has arrived starts playing right from there.
 - Films, series and anime can be ordered by popular, best rated and newest, films and series also by genre.
+- In a narrower window the top bar keeps every page: what does not fit is in a "…" menu.
+- Escape goes back on every page.
+- Subtitles move up while the player's buttons show, so they are no longer covered.
+- When the server can't be reached, the app says so and offers to reconnect, instead of showing an empty Downloads page.
+- A space typed after the user name no longer makes the password fail.
+- Year in review is only offered once something was watched.
+- Settings no longer offer adding other servers, or crash reports that went nowhere.
 
 ## 2.37.0
 

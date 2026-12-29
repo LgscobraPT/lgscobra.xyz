@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:plezy/alerts/episode_alerts.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/media_backend.dart';
@@ -24,6 +25,14 @@ class _Profiles extends ChangeNotifier implements ActiveProfileProvider {
   };
 }
 
+class _Alerts extends ChangeNotifier implements EpisodeAlerts {
+  @override
+  int get unseen => 3;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 MediaLibrary _library(String title) => MediaLibrary(
   id: title,
   backend: MediaBackend.jellyfin,
@@ -39,7 +48,7 @@ void main() {
     resetSharedPreferencesForTest();
   });
 
-  Future<List<String>> pumpBar(WidgetTester tester, double width, {bool offline = false}) async {
+  Future<List<String>> pumpBar(WidgetTester tester, double width, {bool offline = false, EpisodeAlerts? alerts}) async {
     tester.view
       ..physicalSize = Size(width, 700)
       ..devicePixelRatio = 1;
@@ -63,6 +72,7 @@ void main() {
             ChangeNotifierProvider.value(value: hidden),
             ChangeNotifierProvider.value(value: party),
             ChangeNotifierProvider<ActiveProfileProvider>.value(value: profiles),
+            ChangeNotifierProvider<EpisodeAlerts?>.value(value: alerts),
           ],
           child: MaterialApp(
             theme: monoTheme(MonoPalette.cobra),
@@ -114,6 +124,18 @@ void main() {
       expect(picked, ['downloads']);
     });
   }
+
+  testWidgets('the number of new episodes shows once, also with the watchlist in the menu', (tester) async {
+    final alerts = _Alerts();
+    addTearDown(alerts.dispose);
+    await pumpBar(tester, 1900, alerts: alerts);
+    expect(find.text('3'), findsOneWidget);
+    expect(find.text('Watchlist'), findsOneWidget);
+
+    await pumpBar(tester, 700, alerts: alerts);
+    expect(find.text('Watchlist'), findsNothing);
+    expect(find.descendant(of: find.byTooltip('More'), matching: find.text('3')), findsOneWidget);
+  });
 
   testWidgets('without a server the bar offers no libraries', (tester) async {
     await pumpBar(tester, 1280, offline: true);
