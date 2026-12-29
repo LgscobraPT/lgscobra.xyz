@@ -38,6 +38,7 @@ import 'request_flow.dart';
 import 'request_progress.dart';
 import 'request_shelves.dart';
 import 'request_stage.dart';
+import 'request_top_ten.dart';
 import 'wanted_title.dart';
 
 /// Titles of one kind, of a genre or of all, in some order.
@@ -650,16 +651,14 @@ class _RequestsScreenState extends State<RequestsScreen>
       for (final request in _mine.items)
         if (!isUnderWay(request.progress)) request,
     ].take(_placesShown).toList();
-    TitleShelf shelf(String title, List<CatalogItem> items, {_View? view, bool ranked = false, bool dated = false}) =>
-        TitleShelf(
-          title: title,
-          items: items,
-          onServer: _isOnServer,
-          ranked: ranked,
-          noteOf: dated ? _releaseNote : null,
-          onSeeAll: view == null ? null : () => _show(view),
-          onNavigateLeft: _toSidebar,
-        );
+    TitleShelf shelf(String title, List<CatalogItem> items, {_View? view, bool dated = false}) => TitleShelf(
+      title: title,
+      items: items,
+      onServer: _isOnServer,
+      noteOf: dated ? _releaseNote : null,
+      onSeeAll: view == null ? null : () => _show(view),
+      onNavigateLeft: _toSidebar,
+    );
     final today = DateTime.now();
     final coming = [
       for (final kind in const [BrowseKind.comingMovies, BrowseKind.comingShows])
@@ -698,7 +697,7 @@ class _RequestsScreenState extends State<RequestsScreen>
                 onNavigateLeft: index == 0 ? _toSidebar : null,
               ),
             ),
-          shelf(t.requests.topTen, top, ranked: true),
+          RequestTopTen(title: t.requests.topTen, items: top, onServer: _isOnServer, onNavigateLeft: _toSidebar),
           if (_genres[MediaKind.movie] case final genres?)
             GenreShelf(genres: genres, onSelected: _openGenre, onNavigateLeft: _toSidebar),
           if (movies.isNotEmpty) shelf(t.explore.rows.popularMovies, movies, view: _View.movies),
