@@ -34,19 +34,12 @@ import '../providers/multi_server_provider.dart';
 import '../providers/watch_state_store.dart';
 import '../widgets/hub_section.dart';
 import '../widgets/language_switch.dart';
-import '../widgets/app_menu.dart';
 import '../widgets/clickable_cursor.dart';
 import '../widgets/loading_indicator_box.dart';
-import '../widgets/profile_switching_overlay.dart';
-import 'profile/profile_switch_screen.dart';
-import 'profile/profile_teardown.dart';
+import '../widgets/profile_menu.dart';
 import 'profile/viewer_accounts.dart';
 import 'year_review/year_review_invite.dart';
-import 'year_review/year_review_screen.dart';
 import '../profiles/active_profile_provider.dart';
-import '../profiles/profile.dart';
-import '../profiles/profile_activation.dart';
-import '../profiles/profile_avatar.dart';
 import '../services/settings_service.dart';
 import '../widgets/settings_builder.dart';
 import '../widgets/fitting_title_text.dart';
@@ -56,7 +49,6 @@ import '../mixins/refreshable.dart';
 import '../mixins/tab_visibility_aware.dart';
 import '../i18n/strings.g.dart';
 import '../utils/app_logger.dart';
-import '../utils/dialogs.dart';
 import '../utils/formatters.dart';
 import '../utils/hub_icons.dart';
 import '../utils/media_navigation_helper.dart';
@@ -101,7 +93,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   bool get _areHubsLoading => _discover.areHubsLoading;
   String? get _errorMessage => _discover.errorMessage == null ? null : t.errors.unableToLoad(context: t.discover.title);
 
-  bool _switchingProfile = false;
   final PageController _heroController = PageController();
   final ScrollController _scrollController = ScrollController();
   final ValueNotifier<int> _heroIndex = ValueNotifier<int>(0);
@@ -134,7 +125,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   late FocusNode _heroFocusNode;
   final _actionBarKey = GlobalKey<FocusableActionBarState>();
   final _serverActivitiesButtonKey = GlobalKey<ServerActivitiesButtonState>();
-  final _userMenuKey = GlobalKey<AppMenuButtonState<String>>();
+  final _userMenuKey = GlobalKey<ProfileMenuButtonState>();
 
   /// The TV error state's Retry action, focusable by the rail claim and the
   /// toolbar's Down handoff.
@@ -766,27 +757,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     return serverIds.length > 1;
   }
 
-  Future<void> _handleLogout() async {
-    final confirm = await showConfirmDialog(
-      context,
-      title: t.common.logout,
-      message: t.messages.logoutConfirm,
-      confirmText: t.common.logout,
-      isDestructive: true,
-    );
-
-    if (confirm && mounted) {
-      await logoutAllProfiles(context);
-    }
-  }
-
-  void _handleSwitchProfile(BuildContext context) {
-    Navigator.of(
-      context,
-      rootNavigator: true,
-    ).push(MaterialPageRoute(builder: (context) => const ProfileSwitchScreen()));
-  }
-
   void _handleOpenSettings(BuildContext context) {
     final mainScope = MainScreenFocusScope.of(context, listen: false);
     if (mainScope != null) {
@@ -797,98 +767,10 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     Navigator.push(context, buildSettingsRoute());
   }
 
-  /// Build the [FocusableAction] wrapping the user menu.
-  /// Pulls live state from [ActiveProfileProvider]; the menu reuses
-  /// [_userMenuItems] for the menu contents so d-pad and tap paths
-  /// stay in sync.
-  FocusableAction _buildUserMenuAction(BuildContext context) {
-    final activeProvider = context.watch<ActiveProfileProvider>();
-    final active = activeProvider.active;
-    final profiles = activeProvider.profiles;
-
-    return FocusableAction(
-      onPressed: _switchingProfile ? null : () => _userMenuKey.currentState?.showButtonMenu(focusFirstItem: true),
-      child: AppMenuButton<String>(
-        key: _userMenuKey,
-        enabled: !_switchingProfile,
-        icon: active != null
-            ? ProfileAvatar(profile: active, size: 32, avatarUrl: activeProvider.avatarUrlFor(active.id))
-            : const AppIcon(Symbols.account_circle_rounded, fill: 1, size: 32, color: Colors.white),
-        tooltip: t.profiles.sectionTitle,
-        adaptiveSheet: true,
-        anchorAlignment: AppMenuAnchorAlignment.end,
-        onSelected: (value) => unawaited(_handleUserMenuAction(context, value)),
-        entriesBuilder: (context) =>
-            _userMenuItems(context, activeProfile: active, profiles: profiles, activeProvider: activeProvider),
-      ),
-    );
-  }
-
-  List<AppMenuEntry<String>> _userMenuItems(
-    BuildContext context, {
-    required Profile? activeProfile,
-    required List<Profile> profiles,
-    required ActiveProfileProvider activeProvider,
-  }) {
-    final theme = Theme.of(context);
-    final switchable = profiles.where((p) => p.id != activeProfile?.id).toList();
-
-    return [
-      for (final p in switchable)
-        AppMenuItem<String>(
-          value: 'profile:${p.id}',
-          leading: ProfileAvatar(profile: p, size: 24, avatarUrl: activeProvider.avatarUrlFor(p.id)),
-          label: p.displayName,
-          trailing: p.isPinProtected
-              ? AppIcon(Symbols.lock_rounded, fill: 1, size: 14, color: theme.colorScheme.onSurfaceVariant)
-              : null,
-        ),
-      if (switchable.isNotEmpty) const AppMenuDivider(),
-      AppMenuItem<String>(value: 'manage_profiles', icon: Symbols.group_rounded, label: t.profiles.sectionTitle),
-      AppMenuItem<String>(value: 'year_review', icon: Symbols.auto_awesome_rounded, label: t.yearReview.title),
-      AppMenuItem<String>(value: 'settings', icon: Symbols.settings_rounded, label: t.common.settings),
-      AppMenuItem<String>(value: 'logout', icon: Symbols.logout_rounded, label: t.common.logout),
-    ];
-  }
-
-  Future<void> _handleUserMenuAction(BuildContext context, String value) async {
-    if (_switchingProfile) return;
-    if (value == 'logout') {
-      unawaited(_handleLogout());
-      return;
-    }
-    if (value == 'manage_profiles') {
-      _handleSwitchProfile(context);
-      return;
-    }
-    if (value == 'year_review') {
-      unawaited(openYearReview(context));
-      return;
-    }
-    if (value == 'settings') {
-      _handleOpenSettings(context);
-      return;
-    }
-    if (value.startsWith('profile:')) {
-      final id = value.substring('profile:'.length);
-      final active = context.read<ActiveProfileProvider>();
-      final target = active.profiles.where((p) => p.id == id).firstOrNull;
-      if (target == null) return;
-      await _switchProfileFromMenu(target);
-    }
-  }
-
-  Future<void> _switchProfileFromMenu(Profile profile) async {
-    if (_switchingProfile) return;
-    setState(() => _switchingProfile = true);
-    try {
-      await switchProfileFromUi(context, profile);
-    } finally {
-      if (mounted) {
-        setState(() => _switchingProfile = false);
-      }
-    }
-  }
+  FocusableAction _buildUserMenuAction(BuildContext context) => FocusableAction(
+    onPressed: () => unawaited(_userMenuKey.currentState?.open()),
+    child: ProfileMenuButton(key: _userMenuKey, onSettings: () => _handleOpenSettings(context)),
+  );
 
   Widget _buildOverlaidAppBar() {
     final colorScheme = Theme.of(context).colorScheme;
@@ -1194,7 +1076,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
           // Desktop keeps these actions in the navigation bar.
           if (!PlatformDetector.usesTopNavigation(context))
             Positioned(top: 0, left: 0, right: 0, child: ExcludeFocusTraversal(child: _buildOverlaidAppBar())),
-          if (_switchingProfile) const ProfileSwitchingOverlay(),
         ],
       ),
     );
@@ -1235,13 +1116,13 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   // Cached for the same reason: every provider notification (Continue
   // Watching refreshes on return from Detail or the player) rebuilds this
   // screen, and the toolbar was most of that rebuild. Its own content reads
-  // only the theme, translations and _switchingProfile; the providers and
-  // clock inside it rebuild themselves.
+  // only the theme and translations; the providers and clock inside it rebuild
+  // themselves.
   Widget? _tvToolbarOverlayWidget;
-  (ThemeData, Translations, bool)? _tvToolbarOverlayWidgetKey;
+  (ThemeData, Translations)? _tvToolbarOverlayWidgetKey;
 
   Widget _cachedTvToolbarOverlay() {
-    final key = (Theme.of(context), t, _switchingProfile);
+    final key = (Theme.of(context), t);
     if (_tvToolbarOverlayWidget != null && key == _tvToolbarOverlayWidgetKey) return _tvToolbarOverlayWidget!;
     _tvToolbarOverlayWidgetKey = key;
     return _tvToolbarOverlayWidget = TvToolbarOverlay(child: _buildOverlaidAppBar());
@@ -1289,7 +1170,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
               child: _cachedTvBrowseRail(browseHubs, showServerName: showServerNameOnHubs || hubsSpanMultipleServers),
             ),
           _cachedTvToolbarOverlay(),
-          if (_switchingProfile) const ProfileSwitchingOverlay(),
         ],
       ),
     );

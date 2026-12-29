@@ -9,6 +9,10 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 - The top bar no longer turns into a black strip with a line under it when you scroll. The buttons now gather in a floating island of dark glass, the films and posters pass behind it, and they fade out softly before the top of the window. Back at the top of the page the island dissolves again.
 - Watchlist, Requests, Search and Settings pass behind the bar too. They used to be cut off right below it.
 - Coming back to Movies, Shows or Anime where you had left it halfway, the bar no longer lies see-through over the posters.
+- The menu behind your profile picture is all new. Press the picture and it grows into a card with your name, the other profiles, your year in review and the settings.
+- Pick someone else there and their picture flies up to the main place while the app changes over to them.
+- Logging out asks on the card itself, and your own profile can be edited straight from it.
+- The same card opens on computers, phones and televisions.
 
 ## 2.41.0
 

@@ -20,14 +20,25 @@ class ProfileAvatar extends StatelessWidget {
   /// Falls back to [Profile.avatarThumbUrl] when null.
   final String? avatarUrl;
 
-  const ProfileAvatar({super.key, required this.profile, this.size = 40, this.showLockBadge = true, this.avatarUrl});
+  /// The size to decode the picture at, where the same picture is about to be
+  /// shown larger and has to be there at once.
+  final double? decodeSize;
+
+  const ProfileAvatar({
+    super.key,
+    required this.profile,
+    this.size = 40,
+    this.showLockBadge = true,
+    this.avatarUrl,
+    this.decodeSize,
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final p = profile;
     final lockBadgeSize = size * 0.34;
-    final memCacheSize = (size * MediaQuery.devicePixelRatioOf(context)).round();
+    final memCacheSize = ((decodeSize ?? size) * MediaQuery.devicePixelRatioOf(context)).round();
 
     return SizedBox(
       width: size,
@@ -68,17 +79,12 @@ class ProfileAvatar extends StatelessWidget {
     if (p == null) {
       return Container(color: theme.colorScheme.surfaceContainerHighest);
     }
-    // An empty override means "nothing derived", not "suppress the profile's
-    // own picture" — same absent-or-blank rule the thumb itself uses below.
-    final override = avatarUrl;
-    final thumb = override != null && override.isNotEmpty ? override : p.avatarThumbUrl;
-    if (thumb != null && thumb.isNotEmpty) {
+    final thumb = _thumbOf(p, avatarUrl);
+    if (thumb != null) {
       final builtin = BuiltinAvatar.parse(thumb);
       if (builtin != null) return BuiltinAvatarImage(avatar: builtin, size: size);
       return Image(
-        image:
-            ownPhoto(thumb) ??
-            MediaImageHelper.serverArtworkProvider(imageUrl: thumb, memWidth: memCacheSize, memHeight: memCacheSize),
+        image: _pictureAt(thumb, memCacheSize),
         fit: BoxFit.cover,
         // Portraits and posters keep the face, which sits in the upper part.
         alignment: const Alignment(0, -0.7),
@@ -90,6 +96,31 @@ class ProfileAvatar extends StatelessWidget {
       );
     }
     return _initialFallback(theme, p);
+  }
+
+  /// An empty override means "nothing derived", not "suppress the profile's own
+  /// picture": the same rule as for the thumb itself.
+  static String? _thumbOf(Profile profile, String? override) {
+    final thumb = override != null && override.isNotEmpty ? override : profile.avatarThumbUrl;
+    return thumb != null && thumb.isNotEmpty ? thumb : null;
+  }
+
+  static ImageProvider _pictureAt(String thumb, int pixels) =>
+      ownPhoto(thumb) ?? MediaImageHelper.serverArtworkProvider(imageUrl: thumb, memWidth: pixels, memHeight: pixels);
+
+  /// Loads the picture of [profile] ahead of a [ProfileAvatar] with the same
+  /// [decodeSize], which then has it from its first frame.
+  static Future<void> preload(
+    BuildContext context,
+    Profile profile, {
+    required String? avatarUrl,
+    required double decodeSize,
+  }) async {
+    final thumb = _thumbOf(profile, avatarUrl);
+    if (thumb == null || BuiltinAvatar.parse(thumb) != null) return;
+    final pixels = (decodeSize * MediaQuery.devicePixelRatioOf(context)).round();
+    // Without the picture the avatar shows the initial, as it always does.
+    await precacheImage(_pictureAt(thumb, pixels), context, onError: (_, _) {});
   }
 
   static const _photoScheme = 'data:image/png;base64,';
