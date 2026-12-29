@@ -27,7 +27,7 @@ print((int(m[1])+int(m[3]))//2,(int(m[2])+int(m[4]))//2) if m else print('none')
   say "$1: notification at $xy"
   [ "$xy" = none ] || adb shell input tap $xy
   sleep 12
-  say "$1: after the press: $(adb shell dumpsys activity activities | grep -E 'topResumedActivity|dat=lgscobra' | sort -u | tr '\n' ' ') $(adb shell dumpsys activity activities | grep -o 'Intent {[^}]*lgscobra:[^}]*}' | sort -u | head -3 | tr '\n' ' ')"
+  say "$1: after the press: $(adb logcat -d | grep "SMOKE link" | tail -3 | tr "\n" "|") $(adb shell pidof $pkg)"
   say "$1: left in the tray: $(notes)"
   adb logcat -c
 }
