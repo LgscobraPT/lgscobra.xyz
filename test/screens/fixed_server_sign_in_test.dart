@@ -36,8 +36,8 @@ void main() {
         }),
       );
 
-  Future<void> submit(WidgetTester tester) async {
-    await tester.enterText(find.byType(TextFormField).first, 'friend');
+  Future<void> submit(WidgetTester tester, {String name = 'friend'}) async {
+    await tester.enterText(find.byType(TextFormField).first, name);
     await tester.enterText(find.byType(TextFormField).last, 'secret');
     await tester.tap(find.text('Sign in'));
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
@@ -63,6 +63,14 @@ void main() {
     expect(login.url.toString(), 'https://lgscobra.xyz/streaming/Users/AuthenticateByName');
     expect(jsonDecode(login.body), containsPair('Username', 'friend'));
     expect(requests.map((r) => r.url.host).toSet(), {'lgscobra.xyz'});
+  });
+
+  testWidgets('a space the phone keyboard added after the name does not matter', (tester) async {
+    final requests = <http.Request>[];
+    await tester.pumpWidget(app(requests));
+    await tester.pumpAndSettle();
+    await submit(tester, name: 'friend ');
+    expect(jsonDecode(requests.singleWhere((r) => r.method == 'POST').body), containsPair('Username', 'friend'));
   });
 
   testWidgets('a server that was down at launch is retried on sign-in', (tester) async {

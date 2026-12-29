@@ -39,6 +39,7 @@ import '../widgets/loading_indicator_box.dart';
 import '../widgets/profile_switching_overlay.dart';
 import 'profile/profile_switch_screen.dart';
 import 'profile/profile_teardown.dart';
+import 'profile/viewer_accounts.dart';
 import 'year_review/year_review_invite.dart';
 import 'year_review/year_review_screen.dart';
 import '../profiles/active_profile_provider.dart';
@@ -1091,7 +1092,15 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                     child: Builder(
                       builder: (context) {
                         final profileId = context.select<ActiveProfileProvider, String?>((p) => p.activeId);
-                        return YearReviewInvite(key: ValueKey(profileId), profileId: profileId);
+                        return YearReviewInvite(
+                          key: ValueKey(profileId),
+                          profileId: profileId,
+                          hasWatched: () async {
+                            final account = accountOf(context.read<ActiveProfileProvider>());
+                            final client = account == null ? null : await clientFor(context, account);
+                            return await client?.hasWatchedAnything() ?? false;
+                          },
+                        );
                       },
                     ),
                   ),

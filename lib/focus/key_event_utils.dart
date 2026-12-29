@@ -128,6 +128,17 @@ KeyEventResult handleBackKeyNavigation<T>(BuildContext context, KeyEvent event, 
   });
 }
 
+/// Escape on a page where nothing has the focus, as after a mouse click: the
+/// page's own handlers sit below the focused scope and never hear the key, so
+/// the app's root goes back for them.
+KeyEventResult handleUnfocusedEscape(KeyEvent event) {
+  if (event.logicalKey != LogicalKeyboardKey.escape || !PlatformDetector.isDesktopOS()) return KeyEventResult.ignored;
+  final focused = FocusManager.instance.primaryFocus;
+  final context = focused is FocusScopeNode ? focused.context : null;
+  if (context == null || ModalRoute.of(context) is! PageRoute) return KeyEventResult.ignored;
+  return handleBackKeyNavigation(context, event);
+}
+
 /// Consumes all select-key events (down, repeat, up) so they don't reach
 /// platform-level handlers; fires [onActivate] on the initial KeyDown only.
 KeyEventResult handleOneShotSelect(KeyEvent event, VoidCallback onActivate) {

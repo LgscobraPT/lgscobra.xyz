@@ -113,6 +113,7 @@ class _Translations$cinema$pt_PT extends Translations$cinema$pt {
 	@override String get popularNow => 'Em alta em todo o mundo';
 	@override String get highlights => 'Destaques';
 	@override String get moreInfo => 'Mais informações';
+	@override String get serverAway => 'Não é possível ligar ao servidor neste momento. A app volta a ligar-se sozinha assim que puder.';
 	@override String get welcomeTitle => 'O que vamos ver hoje?';
 	@override String get welcomeSubtitle => 'Inicia sessão e continua de onde ficaste.';
 	@override String get postersTitle => 'Os teus filmes na página de login';
@@ -3740,6 +3741,7 @@ extension on TranslationsPtPt {
 			'cinema.popularNow' => 'Em alta em todo o mundo',
 			'cinema.highlights' => 'Destaques',
 			'cinema.moreInfo' => 'Mais informações',
+			'cinema.serverAway' => 'Não é possível ligar ao servidor neste momento. A app volta a ligar-se sozinha assim que puder.',
 			'cinema.welcomeTitle' => 'O que vamos ver hoje?',
 			'cinema.welcomeSubtitle' => 'Inicia sessão e continua de onde ficaste.',
 			'cinema.postersTitle' => 'Os teus filmes na página de login',
@@ -4248,9 +4250,9 @@ extension on TranslationsPtPt {
 			'settings.playerScopeOff' => 'Não guardar',
 			'settings.playerScopeGlobal' => 'Em todo o lado',
 			'settings.playerScopeLibrary' => 'Por biblioteca',
-			'settings.playerScopeTitle' => 'Por série ou filme',
 			_ => null,
 		} ?? switch (path) {
+			'settings.playerScopeTitle' => 'Por série ou filme',
 			'settings.exportDialogTitle' => 'Exportar definições do lgscobra.xyz',
 			'themeEditor.builtIn' => 'Integrados',
 			'themeEditor.presets' => 'Predefinidos',
@@ -4762,9 +4764,9 @@ extension on TranslationsPtPt {
 			'profiles.makeDefault' => 'Definir como predefinida',
 			'profiles.removeConnection' => 'Remover',
 			'profiles.profileRenamed' => 'Perfil renomeado.',
-			'profiles.borrowAddTo' => ({required Object displayName}) => 'Adicionar a ${displayName}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.borrowAddTo' => ({required Object displayName}) => 'Adicionar a ${displayName}',
 			'profiles.borrowExplain' => 'Use a ligação de outro perfil. Os perfis protegidos por PIN exigem o PIN.',
 			'profiles.borrowEmpty' => 'Nenhuma ligação disponível ainda.',
 			'profiles.borrowEmptySubtitle' => 'Primeiro, ligue o Plex, o Jellyfin ou o Emby a outro perfil.',
@@ -5276,9 +5278,9 @@ extension on TranslationsPtPt {
 			'watchlist.importIntro' => 'Traz de outro site o que queres ver. A lista de lá fica como está.',
 			'watchlist.fromFile' => 'De um ficheiro',
 			'watchlist.userName' => ({required Object site}) => 'O teu nome no ${site}, ou um link para o teu perfil',
-			'watchlist.fileMessage' => 'Escolhe um ficheiro de texto do Bloco de notas com um nome por linha, uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.',
 			_ => null,
 		} ?? switch (path) {
+			'watchlist.fileMessage' => 'Escolhe um ficheiro de texto do Bloco de notas com um nome por linha, uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.',
 			'watchlist.chooseFile' => 'Escolher ficheiro',
 			'watchlist.getList' => 'Obter a lista',
 			'watchlist.reading' => 'A ler a lista…',
@@ -5790,9 +5792,9 @@ extension on TranslationsPtPt {
 			'downloads.backgroundWarning.statusTile' => 'Transferências em segundo plano',
 			'downloads.backgroundWarning.statusOk' => 'Execução em segundo plano permitida',
 			'downloads.backgroundWarning.statusBlocked' => 'Bloqueado pelas definições do sistema',
-			'downloads.backgroundWarning.statusDegraded' => 'Limitado pelas definições do sistema',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.backgroundWarning.statusDegraded' => 'Limitado pelas definições do sistema',
 			'downloads.backgroundWarning.statusUnknown' => 'Ainda não verificado',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Não foi possível abrir as definições do sistema neste dispositivo',
 			'downloads.backgroundWarning.linkUnavailable' => 'Não foi possível abrir dontkillmyapp.com neste dispositivo',

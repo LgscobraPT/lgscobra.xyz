@@ -108,6 +108,7 @@ class Translations$cinema$pt extends Translations$cinema$en {
 	@override String get popularNow => 'Em alta no mundo todo';
 	@override String get highlights => 'Destaques';
 	@override String get moreInfo => 'Mais informações';
+	@override String get serverAway => 'Não é possível conectar ao servidor agora. O app se reconecta sozinho assim que puder.';
 	@override String get welcomeTitle => 'O que vamos ver hoje?';
 	@override String get welcomeSubtitle => 'Entre e continue de onde parou.';
 	@override String get postersTitle => 'Seus filmes na página de login';
@@ -3591,6 +3592,7 @@ extension on TranslationsPt {
 			'cinema.popularNow' => 'Em alta no mundo todo',
 			'cinema.highlights' => 'Destaques',
 			'cinema.moreInfo' => 'Mais informações',
+			'cinema.serverAway' => 'Não é possível conectar ao servidor agora. O app se reconecta sozinho assim que puder.',
 			'cinema.welcomeTitle' => 'O que vamos ver hoje?',
 			'cinema.welcomeSubtitle' => 'Entre e continue de onde parou.',
 			'cinema.postersTitle' => 'Seus filmes na página de login',
@@ -4099,9 +4101,9 @@ extension on TranslationsPt {
 			'settings.playerScopeOff' => 'Não salvar',
 			'settings.playerScopeGlobal' => 'Em todos os lugares',
 			'settings.playerScopeLibrary' => 'Por biblioteca',
-			'settings.playerScopeTitle' => 'Por série ou filme',
 			_ => null,
 		} ?? switch (path) {
+			'settings.playerScopeTitle' => 'Por série ou filme',
 			'settings.exportDialogTitle' => 'Exportar configurações do lgscobra.xyz',
 			'themeEditor.builtIn' => 'Integrados',
 			'themeEditor.presets' => 'Predefinidos',
@@ -4613,9 +4615,9 @@ extension on TranslationsPt {
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Adicionar a ${displayName}',
 			'profiles.borrowExplain' => 'Use a conexão de outro perfil. Perfis protegidos por PIN exigem PIN.',
 			'profiles.borrowEmpty' => 'Nenhuma conexão disponível ainda.',
-			'profiles.borrowEmptySubtitle' => 'Conecte Plex, Jellyfin ou Emby a outro perfil primeiro.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.borrowEmptySubtitle' => 'Conecte Plex, Jellyfin ou Emby a outro perfil primeiro.',
 			'profiles.borrowLoadFailed' => 'Não foi possível carregar as conexões disponíveis. Tente novamente.',
 			'profiles.borrowFromProfile' => ({required Object displayName}) => 'De ${displayName}',
 			'profiles.borrowConnectionBorrowed' => 'Conexão adicionada ao perfil.',
@@ -5127,9 +5129,9 @@ extension on TranslationsPt {
 			'liveTv.watchChannel' => 'Assistir ao canal',
 			'liveTv.favorites' => 'Favoritos',
 			'liveTv.reorderFavorites' => 'Reordenar favoritos',
-			'liveTv.noFavoriteChannels' => 'Nenhum canal favorito',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.noFavoriteChannels' => 'Nenhum canal favorito',
 			'liveTv.noFavoriteChannelsHint' => 'Mostre todos os canais e mantenha um canal pressionado para adicioná-lo aos favoritos.',
 			'liveTv.showAllChannels' => 'Mostrar todos os canais',
 			'liveTv.favoritesLoadFailed' => 'Não foi possível carregar os favoritos. Verifique sua conexão e tente novamente.',
@@ -5641,9 +5643,9 @@ extension on TranslationsPt {
 			'companionRemote.remote.tabMore' => 'Mais',
 			'companionRemote.remote.menu' => 'Menu',
 			'companionRemote.remote.tabNavigation' => 'Navegação por abas',
-			'companionRemote.remote.tabDiscover' => 'Descobrir',
 			_ => null,
 		} ?? switch (path) {
+			'companionRemote.remote.tabDiscover' => 'Descobrir',
 			'companionRemote.remote.tabLibraries' => 'Bibliotecas',
 			'companionRemote.remote.tabSearch' => 'Buscar',
 			'companionRemote.remote.tabDownloads' => 'Downloads',

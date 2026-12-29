@@ -69,6 +69,7 @@ import '../../utils/latest_async_write.dart';
 import 'icons.dart';
 import 'player_chrome_controller.dart';
 import 'playback_extras_loader.dart';
+import 'subtitle_lift.dart';
 import 'widgets/player_toast_indicator.dart';
 import 'widgets/transport_feedback_indicator.dart';
 import '../../utils/app_logger.dart';
@@ -925,6 +926,8 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
   // doesn't flash a second notice as the rate snaps back.
   DateTime? _suppressRateToastUntil;
 
+  late SubtitleLift _subtitleLift = SubtitleLift(widget.player);
+
   // PiP support
   bool _isPipSupported = false;
   final PipService _pipService = PipService();
@@ -994,6 +997,7 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
     bindEffect(SettingsService.skipIntroMode, (_) => _syncCurrentMarkerForCurrentPosition(), fireImmediately: false);
     bindEffect(SettingsService.skipCreditsMode, (_) => _syncCurrentMarkerForCurrentPosition(), fireImmediately: false);
     _releaseChromeListener = bindListenable(widget.chromeController, _onChromeChanged);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _liftSubtitles());
     bindListenable(_chromeScopeNode, _onChromeScopeFocusChanged);
     _releaseSyncOffsetsListener = bindListenable(PlayerSyncOffsets.of(widget.player), _onSyncOffsetsChanged);
     _configureChromeController();
@@ -1072,6 +1076,7 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.player != widget.player) {
       ++_subtitleVisibilityWriteGeneration;
+      _subtitleLift = SubtitleLift(widget.player);
       // Otherwise the accumulator keeps listening to the retired player and
       // never hears the new one move.
       _hiddenSeek.attachPlayheadJumps(widget.player.streams.playheadJump);

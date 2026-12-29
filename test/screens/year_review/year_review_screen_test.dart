@@ -110,4 +110,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('See it'), findsNothing);
   });
+
+  testWidgets('a profile that has watched nothing is not invited', (tester) async {
+    for (final hasWatched in [() async => false, () async => throw StateError('offline')]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: YearReviewInvite(
+              key: UniqueKey(),
+              profileId: 'p',
+              hasWatched: hasWatched,
+              now: DateTime(2026, 12, 28),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('See it'), findsNothing);
+    }
+  });
 }

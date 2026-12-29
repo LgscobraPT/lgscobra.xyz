@@ -16,6 +16,50 @@ void main() {
     BackKeyCoordinator.clear();
   });
 
+  group('Escape with nothing focused', () {
+    Future<NavigatorState> open(WidgetTester tester, Route<void> route) async {
+      PlatformDetector.debugSetIsDesktopOSOverride(true);
+      addTearDown(() => PlatformDetector.debugSetIsDesktopOSOverride(null));
+      await tester.pumpWidget(
+        MaterialApp(
+          navigatorObservers: [BackKeySuppressorObserver()],
+          builder: (_, child) =>
+              Focus(canRequestFocus: false, onKeyEvent: (_, event) => handleUnfocusedEscape(event), child: child!),
+          home: const Text('home'),
+        ),
+      );
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      unawaited(navigator.push(route));
+      await tester.pumpAndSettle();
+      return navigator;
+    }
+
+    testWidgets('goes back one page, and stays on the first', (tester) async {
+      await open(tester, MaterialPageRoute<void>(builder: (_) => const Text('page')));
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text('home'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text('home'), findsOneWidget);
+    });
+
+    testWidgets('leaves a dialog that must be answered', (tester) async {
+      final navigator = await open(tester, MaterialPageRoute<void>(builder: (_) => const Text('page')));
+      unawaited(
+        showDialog<void>(
+          context: navigator.context,
+          barrierDismissible: false,
+          builder: (_) => const Text('answer me'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text('answer me'), findsOneWidget);
+    });
+  });
+
   testWidgets('tvOS physical keyboard back runs on key down and suppresses key up', (tester) async {
     TvDetectionService.debugSetAppleTVOverride(true);
     var backs = 0;

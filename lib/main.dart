@@ -2052,7 +2052,12 @@ Widget rootShell(Widget? child) {
         child: ScaffoldMessenger(
           key: rootScaffoldMessengerKey,
           child: WindowFrame(
-            child: Scaffold(backgroundColor: Colors.transparent, body: child),
+            child: Focus(
+              canRequestFocus: false,
+              skipTraversal: true,
+              onKeyEvent: (_, event) => handleUnfocusedEscape(event),
+              child: Scaffold(backgroundColor: Colors.transparent, body: child),
+            ),
           ),
         ),
       ),

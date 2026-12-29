@@ -321,7 +321,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
         final connection = await auth.authenticateByName(
           baseUrl: endpoint.activeBaseUrl,
           baseUrls: endpoint.baseUrls,
-          username: _usernameController.text,
+          username: _usernameController.text.trim(),
           password: _passwordController.text,
           deviceId: deviceId,
           serverInfo: info,

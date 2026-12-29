@@ -5,10 +5,10 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../i18n/strings.g.dart';
-import '../../profiles/viewer_history.dart';
 import '../../services/base_shared_preferences_service.dart';
 import '../../theme/aurora.dart';
 import '../../theme/mono_tokens.dart';
+import '../../utils/app_logger.dart';
 import '../../utils/platform_detector.dart';
 import '../../widgets/app_icon.dart';
 import 'year_review_screen.dart';
@@ -23,9 +23,13 @@ int? yearToInviteTo(DateTime now) {
 /// Offers a profile its year in review on the home page, until it is opened
 /// or closed.
 class YearReviewInvite extends StatefulWidget {
-  const YearReviewInvite({super.key, required this.profileId, this.now});
+  const YearReviewInvite({super.key, required this.profileId, this.hasWatched, this.now});
 
   final String? profileId;
+
+  /// Asked before inviting: a profile that has watched nothing has nothing to
+  /// look back on.
+  final Future<bool> Function()? hasWatched;
   final DateTime? now;
 
   @override
@@ -34,6 +38,7 @@ class YearReviewInvite extends StatefulWidget {
 
 class _YearReviewInviteState extends State<YearReviewInvite> {
   SharedPreferencesWithCache? _prefs;
+  bool _hasWatched = false;
 
   String get _answeredKey => 'year_review_answered_${widget.profileId}';
 
@@ -45,7 +50,26 @@ class _YearReviewInviteState extends State<YearReviewInvite> {
 
   Future<void> _attach() async {
     final prefs = await BaseSharedPreferencesService.sharedCache();
-    if (mounted) setState(() => _prefs = prefs);
+    if (!mounted) return;
+    setState(() => _prefs = prefs);
+    if (_openYear == null) return;
+    var watched = true;
+    try {
+      watched = await widget.hasWatched?.call() ?? true;
+    } catch (error, stackTrace) {
+      appLogger.d('No year in review invitation', error: error, stackTrace: stackTrace);
+      watched = false;
+    }
+    if (mounted) setState(() => _hasWatched = watched);
+  }
+
+  /// The year still to invite to, or null when there is none or it was
+  /// answered.
+  int? get _openYear {
+    final year = yearToInviteTo(widget.now ?? DateTime.now());
+    final prefs = _prefs;
+    if (year == null || prefs == null || widget.profileId == null) return null;
+    return (prefs.getInt(_answeredKey) ?? 0) >= year ? null : year;
   }
 
   void _answer(int year) {
@@ -55,12 +79,8 @@ class _YearReviewInviteState extends State<YearReviewInvite> {
 
   @override
   Widget build(BuildContext context) {
-    final year = yearToInviteTo(widget.now ?? DateTime.now());
-    final prefs = _prefs;
-    if (year == null || prefs == null || widget.profileId == null) return const SizedBox.shrink();
-    if ((prefs.getInt(_answeredKey) ?? 0) >= year) return const SizedBox.shrink();
-    // A profile that has watched nothing has nothing to look back on.
-    if (ViewerHistory.active?.entries.isEmpty ?? false) return const SizedBox.shrink();
+    final year = _openYear;
+    if (year == null || !_hasWatched) return const SizedBox.shrink();
 
     final tk = tokens(context);
     final compact = MediaQuery.sizeOf(context).width < 600;
