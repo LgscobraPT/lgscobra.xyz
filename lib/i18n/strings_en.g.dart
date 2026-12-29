@@ -3178,6 +3178,18 @@ class Translations$profiles$en {
 	/// en: 'The Plex profile token resolved to an unexpected server'
 	String get tokenIdentityMismatch => 'The Plex profile token resolved to an unexpected server';
 
+	/// en: 'Good morning'
+	String get goodMorning => 'Good morning';
+
+	/// en: 'Good afternoon'
+	String get goodAfternoon => 'Good afternoon';
+
+	/// en: 'Good evening'
+	String get goodEvening => 'Good evening';
+
+	/// en: 'Phone remote'
+	String get phoneRemote => 'Phone remote';
+
 	/// en: 'Who's watching?'
 	String get whoIsWatching => 'Who\'s watching?';
 
@@ -9943,6 +9955,10 @@ extension on Translations {
 			'profiles.continueButton' => 'Continue',
 			'profiles.pinsDontMatch' => 'PINs don\'t match',
 			'profiles.tokenIdentityMismatch' => 'The Plex profile token resolved to an unexpected server',
+			'profiles.goodMorning' => 'Good morning',
+			'profiles.goodAfternoon' => 'Good afternoon',
+			'profiles.goodEvening' => 'Good evening',
+			'profiles.phoneRemote' => 'Phone remote',
 			'profiles.whoIsWatching' => 'Who\'s watching?',
 			'profiles.addProfile' => 'Add profile',
 			'profiles.manageProfiles' => 'Manage profiles',
@@ -10431,12 +10447,12 @@ extension on Translations {
 			'watchlist.connectTitle' => 'Turn on requests',
 			'watchlist.connectMessage' => ({required Object user}) => 'To ask for titles, confirm the password of ${user} once.',
 			'watchlist.connectAction' => 'Turn on',
+			_ => null,
+		} ?? switch (path) {
 			'watchlist.connectFailed' => 'Requests could not be reached. Try again.',
 			'watchlist.connectNeeded' => 'Searching beyond the server needs requests to be turned on.',
 			'watchlist.importTitle' => 'Import a list',
 			'watchlist.importIntro' => 'Bring what you want to watch from another site. Your list there stays as it is.',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.fromFile' => 'From a file',
 			'watchlist.userName' => ({required Object site}) => 'Your ${site} name, or a link to your profile',
 			'watchlist.fileMessage' => 'Choose a text file from Notepad with one name on each line, a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.',
@@ -10945,12 +10961,12 @@ extension on Translations {
 			'downloads.syncRuleSignInRequired' => 'Sign in required',
 			'downloads.syncRuleAccessDenied' => 'Access denied',
 			'downloads.syncRuleNotAvailableForProfile' => 'Not available for current profile',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.syncRuleUnknownServer' => 'Unknown server',
 			'downloads.syncRuleListCreated' => 'Sync rule created',
 			'downloads.backgroundWarning.bannerBlocked' => 'Downloads will stop when you leave the app',
 			'downloads.backgroundWarning.bannerDegraded' => 'Background downloads may be limited',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.bannerAction' => 'Details',
 			'downloads.backgroundWarning.sheetTitle' => 'Background downloads are blocked',
 			'downloads.backgroundWarning.sheetTitleDegraded' => 'Background downloads may be limited',

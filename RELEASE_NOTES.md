@@ -2,6 +2,13 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.42.0
+
+- The menu behind your profile picture is all new. Press the picture and it grows into a card with your name, the other profiles, your year in review and the settings.
+- Pick someone else there and their picture flies up to the main place while the app changes over to them.
+- Logging out asks on the card itself, and your own profile can be edited straight from it.
+- The same card opens on computers, phones and televisions.
+
 ## 2.41.0
 
 - The app is black now, with only a touch of blue: on the progress of a film, on stars and switches, and as a thin rim around what is selected. Main buttons are white, on every page, on computers and phones.

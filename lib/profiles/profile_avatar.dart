@@ -20,14 +20,25 @@ class ProfileAvatar extends StatelessWidget {
   /// Falls back to [Profile.avatarThumbUrl] when null.
   final String? avatarUrl;
 
-  const ProfileAvatar({super.key, required this.profile, this.size = 40, this.showLockBadge = true, this.avatarUrl});
+  /// The size to decode the picture at, where the same picture is about to be
+  /// shown larger and has to be there at once.
+  final double? decodeSize;
+
+  const ProfileAvatar({
+    super.key,
+    required this.profile,
+    this.size = 40,
+    this.showLockBadge = true,
+    this.avatarUrl,
+    this.decodeSize,
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final p = profile;
     final lockBadgeSize = size * 0.34;
-    final memCacheSize = (size * MediaQuery.devicePixelRatioOf(context)).round();
+    final memCacheSize = ((decodeSize ?? size) * MediaQuery.devicePixelRatioOf(context)).round();
 
     return SizedBox(
       width: size,

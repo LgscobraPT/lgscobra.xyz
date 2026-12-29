@@ -15,27 +15,18 @@ import '../i18n/strings.g.dart';
 import '../media/media_library.dart';
 import '../navigation/main_navigation_focus.dart';
 import '../navigation/navigation_tabs.dart';
-import '../profiles/active_profile_provider.dart';
-import '../profiles/profile_activation.dart';
-import '../profiles/profile_avatar.dart';
 import '../providers/hidden_libraries_provider.dart';
 import '../providers/libraries_provider.dart';
-import '../screens/companion_remote/mobile_remote_screen.dart';
-import '../screens/profile/profile_switch_screen.dart';
-import '../screens/profile/profile_teardown.dart';
-import '../screens/year_review/year_review_screen.dart';
 import '../services/fullscreen_state_manager.dart';
 import '../theme/aurora.dart';
 import '../theme/mono_tokens.dart';
 import '../utils/content_utils.dart';
 import '../utils/desktop_window_padding.dart';
-import '../utils/dialogs.dart';
-import '../utils/platform_detector.dart';
 import '../watch_together/watch_together.dart';
 import 'app_icon.dart';
 import 'app_menu.dart';
-import 'companion_remote/remote_session_dialog.dart';
 import 'language_switch.dart';
+import 'profile_menu.dart';
 import 'window_frame.dart';
 
 /// Desktop navigation: one bar across the top that is also the window's title
@@ -111,11 +102,9 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
   final Map<String, GlobalKey> _itemKeys = {};
   final GlobalKey _stripKey = GlobalKey();
   final GlobalKey<AppMenuButtonState<String>> _moreKey = GlobalKey();
-  final GlobalKey<AppMenuButtonState<String>> _userKey = GlobalKey();
   List<String> _order = const [];
   String? _selectedKey;
   Rect? _indicator;
-  bool _switchingProfile = false;
 
   FocusNode _node(String key) => _nodes.putIfAbsent(key, () => FocusNode(debugLabel: 'top_nav_$key'));
 
@@ -174,78 +163,6 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
     });
   }
 
-  Future<void> _handleUserMenu(String value) async {
-    switch (value) {
-      case 'manage_profiles':
-        unawaited(
-          Navigator.of(
-            context,
-            rootNavigator: true,
-          ).push(MaterialPageRoute<void>(builder: (_) => const ProfileSwitchScreen())),
-        );
-      case 'year_review':
-        unawaited(openYearReview(context));
-      case 'settings':
-        widget.onDestinationSelected(NavigationTabId.settings);
-      case 'refresh':
-        widget.onRefresh();
-      case 'fullscreen':
-        unawaited(FullscreenStateManager().toggleFullscreen());
-      case 'remote':
-        if (PlatformDetector.shouldActAsRemoteHost(context)) {
-          unawaited(RemoteSessionDialog.show(context));
-        } else {
-          unawaited(Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const MobileRemoteScreen())));
-        }
-      case 'logout':
-        final confirmed = await showConfirmDialog(
-          context,
-          title: t.common.logout,
-          message: t.messages.logoutConfirm,
-          confirmText: t.common.logout,
-          isDestructive: true,
-        );
-        if (confirmed && mounted) await logoutAllProfiles(context);
-      default:
-        final id = value.substring('profile:'.length);
-        final target = context.read<ActiveProfileProvider>().profiles.where((p) => p.id == id).firstOrNull;
-        if (target == null || _switchingProfile) return;
-        setState(() => _switchingProfile = true);
-        try {
-          await switchProfileFromUi(context, target);
-        } finally {
-          if (mounted) setState(() => _switchingProfile = false);
-        }
-    }
-  }
-
-  List<AppMenuEntry<String>> _userEntries(ActiveProfileProvider profiles) {
-    final others = profiles.profiles.where((p) => p.id != profiles.active?.id).toList();
-    final fullscreen = FullscreenStateManager().isFullscreen;
-    return [
-      for (final p in others)
-        AppMenuItem<String>(
-          value: 'profile:${p.id}',
-          leading: ProfileAvatar(profile: p, size: 24, avatarUrl: profiles.avatarUrlFor(p.id)),
-          label: p.displayName,
-        ),
-      if (others.isNotEmpty) const AppMenuDivider(),
-      AppMenuItem<String>(value: 'manage_profiles', icon: Symbols.group_rounded, label: t.profiles.sectionTitle),
-      if (!widget.isOffline)
-        AppMenuItem<String>(value: 'year_review', icon: Symbols.auto_awesome_rounded, label: t.yearReview.title),
-      AppMenuItem<String>(value: 'settings', icon: Symbols.settings_rounded, label: t.common.settings),
-      AppMenuItem<String>(value: 'remote', icon: Symbols.phone_android_rounded, label: t.companionRemote.title),
-      AppMenuItem<String>(value: 'refresh', icon: Symbols.refresh_rounded, label: t.common.refresh),
-      AppMenuItem<String>(
-        value: 'fullscreen',
-        icon: fullscreen ? Symbols.fullscreen_exit_rounded : Symbols.fullscreen_rounded,
-        label: fullscreen ? t.common.exitFullscreen : t.common.fullscreen,
-      ),
-      const AppMenuDivider(),
-      AppMenuItem<String>(value: 'logout', icon: Symbols.logout_rounded, label: t.common.logout),
-    ];
-  }
-
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
@@ -254,7 +171,6 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
       for (final library in context.watch<LibrariesProvider>().libraries)
         if (!widget.isOffline && !hidden.contains(library.globalKey)) library,
     ];
-    final profiles = context.watch<ActiveProfileProvider>();
     final watchTogether = context.watch<WatchTogetherProvider>();
     final tabIds = {for (final tab in widget.tabs) tab.id};
 
@@ -376,22 +292,11 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
                   ),
                 ),
               SizedBox(width: roomy ? 8 : 0),
-              Focus(
+              ProfileMenuButton(
                 focusNode: _node('user'),
-                onKeyEvent: (_, event) => _activate(event, () => _userKey.currentState?.showButtonMenu()),
-                child: AppMenuButton<String>(
-                  key: _userKey,
-                  enabled: !_switchingProfile,
-                  tooltip: t.profiles.sectionTitle,
-                  anchorAlignment: AppMenuAnchorAlignment.end,
-                  icon: ProfileAvatar(
-                    profile: profiles.active,
-                    size: 32,
-                    avatarUrl: profiles.active == null ? null : profiles.avatarUrlFor(profiles.active!.id),
-                  ),
-                  entriesBuilder: (_) => _userEntries(profiles),
-                  onSelected: (value) => unawaited(_handleUserMenu(value)),
-                ),
+                showYearReview: !widget.isOffline,
+                onSettings: () => widget.onDestinationSelected(NavigationTabId.settings),
+                onRefresh: widget.onRefresh,
               ),
             ],
           ),

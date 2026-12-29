@@ -1281,6 +1281,10 @@ class _Translations$profiles$pt_PT extends Translations$profiles$pt {
 	@override String get continueButton => 'Continuar';
 	@override String get pinsDontMatch => 'Os PINs não correspondem';
 	@override String get tokenIdentityMismatch => 'O token do perfil do Plex foi associado a um servidor inesperado';
+	@override String get goodMorning => 'Bom dia';
+	@override String get goodAfternoon => 'Boa tarde';
+	@override String get goodEvening => 'Boa noite';
+	@override String get phoneRemote => 'Comando';
 	@override String get whoIsWatching => 'Quem está a ver?';
 	@override String get addProfile => 'Adicionar perfil';
 	@override String get manageProfiles => 'Gerir perfis';
@@ -4806,6 +4810,10 @@ extension on TranslationsPtPt {
 			'profiles.continueButton' => 'Continuar',
 			'profiles.pinsDontMatch' => 'Os PINs não correspondem',
 			'profiles.tokenIdentityMismatch' => 'O token do perfil do Plex foi associado a um servidor inesperado',
+			'profiles.goodMorning' => 'Bom dia',
+			'profiles.goodAfternoon' => 'Boa tarde',
+			'profiles.goodEvening' => 'Boa noite',
+			'profiles.phoneRemote' => 'Comando',
 			'profiles.whoIsWatching' => 'Quem está a ver?',
 			'profiles.addProfile' => 'Adicionar perfil',
 			'profiles.manageProfiles' => 'Gerir perfis',
@@ -5294,12 +5302,12 @@ extension on TranslationsPtPt {
 			'watchlist.connectTitle' => 'Ativar pedidos',
 			'watchlist.connectMessage' => ({required Object user}) => 'Para pedires títulos, confirma uma vez a palavra-passe de ${user}.',
 			'watchlist.connectAction' => 'Ativar',
+			_ => null,
+		} ?? switch (path) {
 			'watchlist.connectFailed' => 'Não foi possível chegar aos pedidos. Tenta outra vez.',
 			'watchlist.connectNeeded' => 'Para procurar além do servidor é preciso ativar os pedidos.',
 			'watchlist.importTitle' => 'Importar uma lista',
 			'watchlist.importIntro' => 'Traz de outro site o que queres ver. A lista de lá fica como está.',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.fromFile' => 'De um ficheiro',
 			'watchlist.userName' => ({required Object site}) => 'O teu nome no ${site}, ou um link para o teu perfil',
 			'watchlist.fileMessage' => 'Escolhe um ficheiro de texto do Bloco de notas com um nome por linha, uma lista exportada do MyAnimeList, IMDb, Letterboxd ou Trakt, ou qualquer ficheiro CSV com uma coluna de títulos.',
@@ -5808,12 +5816,12 @@ extension on TranslationsPtPt {
 			'downloads.syncRuleSignInRequired' => 'É necessário iniciar sessão',
 			'downloads.syncRuleAccessDenied' => 'Acesso negado',
 			'downloads.syncRuleNotAvailableForProfile' => 'Indisponível para o perfil atual',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.syncRuleUnknownServer' => 'Servidor desconhecido',
 			'downloads.syncRuleListCreated' => 'Regra de sincronização criada',
 			'downloads.backgroundWarning.bannerBlocked' => 'As transferências serão interrompidas ao sair da aplicação',
 			'downloads.backgroundWarning.bannerDegraded' => 'As transferências em segundo plano podem estar limitadas',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.bannerAction' => 'Detalhes',
 			'downloads.backgroundWarning.sheetTitle' => 'As transferências em segundo plano estão bloqueadas',
 			'downloads.backgroundWarning.sheetTitleDegraded' => 'As transferências em segundo plano podem estar limitadas',

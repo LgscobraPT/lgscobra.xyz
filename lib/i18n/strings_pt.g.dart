@@ -1274,6 +1274,10 @@ class Translations$profiles$pt extends Translations$profiles$en {
 	@override String get continueButton => 'Continuar';
 	@override String get pinsDontMatch => 'Os PINs não correspondem';
 	@override String get tokenIdentityMismatch => 'O token do perfil do Plex foi associado a um servidor inesperado';
+	@override String get goodMorning => 'Bom dia';
+	@override String get goodAfternoon => 'Boa tarde';
+	@override String get goodEvening => 'Boa noite';
+	@override String get phoneRemote => 'Controle';
 	@override String get whoIsWatching => 'Quem está assistindo?';
 	@override String get addProfile => 'Adicionar perfil';
 	@override String get manageProfiles => 'Gerenciar perfis';
@@ -4664,6 +4668,10 @@ extension on TranslationsPt {
 			'profiles.continueButton' => 'Continuar',
 			'profiles.pinsDontMatch' => 'Os PINs não correspondem',
 			'profiles.tokenIdentityMismatch' => 'O token do perfil do Plex foi associado a um servidor inesperado',
+			'profiles.goodMorning' => 'Bom dia',
+			'profiles.goodAfternoon' => 'Boa tarde',
+			'profiles.goodEvening' => 'Boa noite',
+			'profiles.phoneRemote' => 'Controle',
 			'profiles.whoIsWatching' => 'Quem está assistindo?',
 			'profiles.addProfile' => 'Adicionar perfil',
 			'profiles.manageProfiles' => 'Gerenciar perfis',
@@ -5155,12 +5163,12 @@ extension on TranslationsPt {
 			'liveTv.noPrograms' => 'Nenhum dado de programação disponível',
 			'liveTv.liveStreamFailed' => 'Falha na transmissão ao vivo',
 			'liveTv.unknownProgram' => 'Programa desconhecido',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.unknownHub' => 'Desconhecido',
 			'liveTv.unknownError' => 'Erro desconhecido',
 			'liveTv.channelNumber' => ({required Object number}) => 'Canal ${number}',
 			'liveTv.unknownChannel' => 'Canal desconhecido',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.live' => 'AO VIVO',
 			'liveTv.reloadGuide' => 'Recarregar Guia',
 			'liveTv.searchGuide' => 'Buscar no guia',
@@ -5669,12 +5677,12 @@ extension on TranslationsPt {
 			'companionRemote.session.stopServer' => 'Parar servidor',
 			'companionRemote.session.minimize' => 'Minimizar',
 			'companionRemote.session.manualAddressHint' => 'Endereço de conexão manual:',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.pairing.discoveryDescription' => 'Dispositivos lgscobra.xyz com a mesma conta Plex aparecem aqui',
 			'companionRemote.pairing.hostAddressHint' => '192.168.1.100:48632',
 			'companionRemote.pairing.connecting' => 'Conectando...',
 			'companionRemote.pairing.searchingForDevices' => 'Procurando dispositivos...',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.pairing.noDevicesFound' => 'Nenhum dispositivo encontrado na sua rede',
 			'companionRemote.pairing.noDevicesHint' => 'Abra o lgscobra.xyz no desktop e use a mesma rede Wi-Fi',
 			'companionRemote.pairing.availableDevices' => 'Dispositivos disponíveis',
