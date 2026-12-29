@@ -1727,7 +1727,8 @@
     },
     "nothingNew": "Everything here is already on your list",
     "full": "Your watchlist is full",
-    "notRecognised": "Not recognised: ${names}. Check how they are written, or look for them under Add titles."
+    "notRecognised": "Not recognised: ${names}. Check how they are written, or look for them under Add titles.",
+    "guessedNames": "Only a part of these names fits, so check them:"
   },
   "requests": {
     "title": "Requests",

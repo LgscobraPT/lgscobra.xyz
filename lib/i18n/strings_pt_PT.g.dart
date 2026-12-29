@@ -1729,6 +1729,7 @@ class _Translations$watchlist$pt_PT extends Translations$watchlist$en {
 	@override String get nothingNew => 'Tudo isto já está na tua lista';
 	@override String get full => 'A tua lista está cheia';
 	@override String notRecognised({required Object names}) => 'Não reconhecidos: ${names}. Confirma como estão escritos, ou procura-os em Adicionar títulos.';
+	@override String get guessedNames => 'Destes nomes só uma parte coincide, por isso confirma-os:';
 }
 
 // Path: requests
@@ -5253,6 +5254,7 @@ extension on TranslationsPtPt {
 			'watchlist.nothingNew' => 'Tudo isto já está na tua lista',
 			'watchlist.full' => 'A tua lista está cheia',
 			'watchlist.notRecognised' => ({required Object names}) => 'Não reconhecidos: ${names}. Confirma como estão escritos, ou procura-os em Adicionar títulos.',
+			'watchlist.guessedNames' => 'Destes nomes só uma parte coincide, por isso confirma-os:',
 			'requests.title' => 'Pedidos',
 			'requests.mine' => 'Os meus pedidos',
 			'requests.empty' => 'Ainda não pediste nada',
@@ -5747,9 +5749,9 @@ extension on TranslationsPtPt {
 			'downloads.unknownShow' => 'Série desconhecida',
 			'downloads.unknownSeason' => 'Temporada desconhecida',
 			'downloads.unknownAlbum' => 'Álbum desconhecido',
-			'downloads.completedOfTotal' => ({required Object completed, required Object total}) => '${completed}/${total} concluídas',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.completedOfTotal' => ({required Object completed, required Object total}) => '${completed}/${total} concluídas',
 			'downloads.errorFileNotFound' => 'Ficheiro não encontrado (404)',
 			'downloads.errorDownloadNotAllowed' => 'Transferência não permitida pelo servidor (403)',
 			'downloads.errorDownloadFailed' => 'Falha na transferência',
