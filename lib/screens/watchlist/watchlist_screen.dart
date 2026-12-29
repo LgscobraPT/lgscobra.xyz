@@ -219,11 +219,18 @@ class _WatchlistScreenState extends State<WatchlistScreen>
     return Scaffold(
       backgroundColor: topNavigation ? Colors.transparent : null,
       body: SafeArea(
+        // The page passes behind the top bar, like the ones with a picture.
+        top: !topNavigation,
         child: CustomScrollView(
           primary: false,
           slivers: [
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(gutter, topNavigation ? 28 : 16, gutter, 0),
+              padding: EdgeInsets.fromLTRB(
+                gutter,
+                topNavigation ? MediaQuery.paddingOf(context).top + 28 : 16,
+                gutter,
+                0,
+              ),
               sliver: SliverToBoxAdapter(child: _header(context)),
             ),
             if (!_checked)

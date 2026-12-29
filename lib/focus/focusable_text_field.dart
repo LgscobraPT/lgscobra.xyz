@@ -1603,6 +1603,8 @@ class FocusableTextField extends _FocusableTextInputBase {
         focusNode: focusNode,
         enabled: enabled,
         decoration: decoration,
+        // Typing brings the field back into view, clear of a bar over the page.
+        scrollPadding: const EdgeInsets.all(20) + EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
         keyboardType: tvInput.keyboardType,
         textInputAction: textInputAction,
         inputFormatters: inputFormatters,

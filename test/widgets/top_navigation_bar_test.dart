@@ -85,7 +85,7 @@ void main() {
                   tabs: NavigationTab.getVisibleTabs(isOffline: offline),
                   selectedTab: offline ? NavigationTabId.downloads : NavigationTabId.discover,
                   selectedLibraryKey: null,
-                  scrolled: ValueNotifier(false),
+                  moved: ValueNotifier(false),
                   onDestinationSelected: (tab) => picked.add(tab.name),
                   onLibrarySelected: picked.add,
                   onNavigateToContent: () {},

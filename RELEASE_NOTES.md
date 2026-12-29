@@ -6,6 +6,9 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 
 - The button for the language shows the flags of the United Kingdom and Portugal. Point at it and the flag you would switch to flutters.
 - Switching the language has a new animation: the page ripples once like a flag in the wind, and the words change in its folds.
+- The top bar no longer turns into a black strip with a line under it when you scroll. The buttons now gather in a floating island of dark glass, the films and posters pass behind it, and they fade out softly before the top of the window. Back at the top of the page the island dissolves again.
+- Watchlist, Requests, Search and Settings pass behind the bar too. They used to be cut off right below it.
+- Coming back to Movies, Shows or Anime where you had left it halfway, the bar no longer lies see-through over the posters.
 
 ## 2.41.0
 
