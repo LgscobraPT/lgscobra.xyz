@@ -79,6 +79,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$explore$pt_PT explore = _Translations$explore$pt_PT._(_root);
 	@override late final _Translations$watchlist$pt_PT watchlist = _Translations$watchlist$pt_PT._(_root);
 	@override late final _Translations$requests$pt_PT requests = _Translations$requests$pt_PT._(_root);
+	@override late final _Translations$alerts$pt_PT alerts = _Translations$alerts$pt_PT._(_root);
 	@override late final _Translations$liveTv$pt_PT liveTv = _Translations$liveTv$pt_PT._(_root);
 	@override late final _Translations$collections$pt_PT collections = _Translations$collections$pt_PT._(_root);
 	@override late final _Translations$playlists$pt_PT playlists = _Translations$playlists$pt_PT._(_root);
@@ -1757,6 +1758,26 @@ class _Translations$requests$pt_PT extends Translations$requests$en {
 	@override String cancelMessage({required Object title}) => '${title} deixa de estar pedido. Podes voltar a pedir quando quiseres.';
 	@override String get cancelled => 'Pedido cancelado';
 	@override String get cancelFailed => 'Não foi possível cancelar o pedido. Pode já ter sido aprovado.';
+}
+
+// Path: alerts
+class _Translations$alerts$pt_PT extends Translations$alerts$en {
+	_Translations$alerts$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Episódios novos';
+	@override String episode({required Object code}) => 'Episódio novo: ${code}';
+	@override String episodes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} episódio novo',
+		other: '${n} episódios novos',
+	);
+	@override String get arrived => 'Já está no servidor';
+	@override String get several => 'Episódios novos na tua lista';
+	@override String get notifications => 'Notificações';
+	@override String get setting => 'Avisos de episódios novos';
+	@override String get settingDescription => 'Avisa quando uma série ou anime da tua lista tem um episódio novo';
 }
 
 // Path: liveTv
@@ -5276,6 +5297,14 @@ extension on TranslationsPtPt {
 			'requests.cancelMessage' => ({required Object title}) => '${title} deixa de estar pedido. Podes voltar a pedir quando quiseres.',
 			'requests.cancelled' => 'Pedido cancelado',
 			'requests.cancelFailed' => 'Não foi possível cancelar o pedido. Pode já ter sido aprovado.',
+			'alerts.title' => 'Episódios novos',
+			'alerts.episode' => ({required Object code}) => 'Episódio novo: ${code}',
+			'alerts.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio novo', other: '${n} episódios novos', ), 
+			'alerts.arrived' => 'Já está no servidor',
+			'alerts.several' => 'Episódios novos na tua lista',
+			'alerts.notifications' => 'Notificações',
+			'alerts.setting' => 'Avisos de episódios novos',
+			'alerts.settingDescription' => 'Avisa quando uma série ou anime da tua lista tem um episódio novo',
 			'liveTv.title' => 'TV em direto',
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
@@ -5744,6 +5773,8 @@ extension on TranslationsPtPt {
 			'downloads.backgroundWarning.statusTile' => 'Transferências em segundo plano',
 			'downloads.backgroundWarning.statusOk' => 'Execução em segundo plano permitida',
 			'downloads.backgroundWarning.statusBlocked' => 'Bloqueado pelas definições do sistema',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.statusDegraded' => 'Limitado pelas definições do sistema',
 			'downloads.backgroundWarning.statusUnknown' => 'Ainda não verificado',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Não foi possível abrir as definições do sistema neste dispositivo',
@@ -5752,8 +5783,6 @@ extension on TranslationsPtPt {
 			'downloads.groupings.library' => 'Biblioteca',
 			'downloads.groupings.collections' => 'Coleções',
 			'downloads.unknownLibrary' => 'Biblioteca desconhecida',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.unknownShow' => 'Série desconhecida',
 			'downloads.unknownSeason' => 'Temporada desconhecida',
 			'downloads.unknownAlbum' => 'Álbum desconhecido',

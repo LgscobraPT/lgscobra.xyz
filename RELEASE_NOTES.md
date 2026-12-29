@@ -2,6 +2,13 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.38.0
+
+- New episode alerts: the app tells you when a series or anime on your watchlist gets a new episode on the server, and when one you were waiting for arrives there.
+- The Watchlist button shows how many series have something new, and the page opens with a row of the new episodes, one press away from playing.
+- When the app is not in front, Windows shows a notification. Phones also look while the app is closed, about once an hour. Pressing a notification opens the series.
+- Settings, General has a switch to turn the alerts off.
+
 ## 2.37.0
 
 - Open a film, series or anime and its trailer plays in the big picture, on its page in the library and in Requests alike. Titles without a trailer keep their picture.

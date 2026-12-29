@@ -4,8 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
+import '../../alerts/episode_alerts.dart';
 import '../../focus/focusable_button.dart';
+import '../../focus/locked_hub_controller.dart';
 import '../../i18n/strings.g.dart';
+import '../../media/media_hub.dart';
 import '../../media/media_item.dart';
 import '../../media/media_kind.dart';
 import '../../mixins/refreshable.dart';
@@ -21,6 +24,7 @@ import '../../watchlist/watchlist_entry.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/focusable_media_card.dart';
 import '../../widgets/focusable_tab_chip.dart';
+import '../../widgets/hub_section.dart';
 import '../../widgets/loading_indicator_box.dart';
 import '../../widgets/media_card_sliver_layout.dart';
 import '../../widgets/settings_builder.dart';
@@ -45,12 +49,16 @@ class WatchlistScreen extends StatefulWidget {
 class _WatchlistScreenState extends State<WatchlistScreen>
     with Refreshable, ManualRefreshable, FullRefreshable, FocusableTab, TabVisibilityAware {
   late final Watchlist _list = context.read<Watchlist>();
+  late final EpisodeAlerts _alerts = context.read<EpisodeAlerts>();
   final _addFocus = FocusNode(debugLabel: 'Watchlist:Add');
   final _importFocus = FocusNode(debugLabel: 'Watchlist:Import');
   final _chipFocus = {for (final kind in _Kind.values) kind: FocusNode(debugLabel: 'Watchlist:${kind.name}')};
 
   _Kind _kind = _Kind.all;
+  final _newsKey = GlobalKey<HubSectionState>();
+  final _newsFocus = HubFocusMemory();
   bool _checked = false;
+  bool _visible = false;
   LibraryTitles? _library;
 
   /// Titles of the server by id, for the entries that are on it.
@@ -58,16 +66,51 @@ class _WatchlistScreenState extends State<WatchlistScreen>
   List<({WatchlistEntry entry, String? id})> _matches = const [];
   int _round = 0;
 
+  /// New episodes that are still to be watched.
+  List<MediaItem> _news = const [];
+
   @override
   void initState() {
     super.initState();
     _list.addListener(_match);
+    _alerts.addListener(_alertsChanged);
     unawaited(_load());
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Off while another tab or page covers this one.
+    final visible = TickerMode.valuesOf(context).enabled;
+    if (visible == _visible) return;
+    _visible = visible;
+    // After this frame: the navigation around this page listens too.
+    if (visible) WidgetsBinding.instance.addPostFrameCallback((_) => _seen());
+  }
+
+  void _seen() {
+    if (mounted && _visible) unawaited(_alerts.markSeen());
+  }
+
+  void _alertsChanged() {
+    unawaited(_loadNews());
+    _seen();
+  }
+
+  Future<void> _loadNews() async {
+    final ids = {for (final alert in _alerts.alerts) alert.episodeId}.toList();
+    try {
+      final items = await context.read<ServerTitles>().items(ids);
+      if (mounted) setState(() => _news = items.where((item) => !item.isWatched).toList());
+    } catch (_) {
+      // What was shown stays.
+    }
   }
 
   @override
   void dispose() {
     _list.removeListener(_match);
+    _alerts.removeListener(_alertsChanged);
     _addFocus.dispose();
     _importFocus.dispose();
     for (final node in _chipFocus.values) {
@@ -79,6 +122,7 @@ class _WatchlistScreenState extends State<WatchlistScreen>
   Future<void> _load({bool again = false}) async {
     unawaited(context.read<RequestDesk>().connect());
     unawaited(_list.sync(force: again));
+    unawaited(_loadNews());
     final library = await context.read<ServerTitles>().load(again: again);
     if (!mounted) return;
     _library = library;
@@ -207,6 +251,11 @@ class _WatchlistScreenState extends State<WatchlistScreen>
                     child: Text(t.watchlist.checkFailed, style: TextStyle(color: tokens(context).textMuted)),
                   ),
                 ),
+              if (_news.isNotEmpty && _kind == _Kind.all)
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(gutter, 20, gutter, 0),
+                  sliver: SliverToBoxAdapter(child: _newsRow()),
+                ),
               if (ready.isNotEmpty) ...[
                 _heading(gutter, t.watchlist.onServer, ready.length),
                 _readyGrid(gutter, ready),
@@ -324,6 +373,18 @@ class _WatchlistScreenState extends State<WatchlistScreen>
   static Widget _heading(double gutter, String text, int count) => SliverPadding(
     padding: EdgeInsets.fromLTRB(gutter, 28, gutter, 14),
     sliver: SliverToBoxAdapter(child: WatchlistHeading(text, count: count)),
+  );
+
+  Widget _newsRow() => HubSection(
+    key: _newsKey,
+    hub: MediaHub(id: 'watchlist.news', title: t.alerts.title, type: 'episode', items: _news, size: _news.length),
+    focusMemory: _newsFocus,
+    icon: Symbols.notifications_rounded,
+    inset: true,
+    onRefresh: (_) => unawaited(_loadNews()),
+    onNavigateUp: focusActiveTabIfReady,
+    onNavigateToSidebar: _toSidebar,
+    onBack: _toSidebar,
   );
 
   Widget _readyGrid(double gutter, List<MediaItem> items) => SettingValueBuilder<int>(

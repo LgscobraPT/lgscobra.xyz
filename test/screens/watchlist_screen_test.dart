@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:plezy/alerts/episode_alerts.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
@@ -53,6 +54,9 @@ void main() {
           providers: [
             ChangeNotifierProvider.value(value: list),
             ChangeNotifierProvider.value(value: desk),
+            ChangeNotifierProvider(
+              create: (_) => EpisodeAlerts(profileId: 'viewer-1', prefs: prefs),
+            ),
             Provider(create: (_) => ServerTitles(_Server.new)),
           ],
           child: MaterialApp(theme: monoTheme(MonoPalette.dark), home: const WatchlistScreen()),

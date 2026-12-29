@@ -24,6 +24,13 @@ void main() {
       expect(link.profile, 'Kids');
     });
 
+    test('reads the page of a title, as a notification links to it', () {
+      final sent = TitleLink(serverId: ServerId('abc123'), itemId: '42', profile: 'viewer-1');
+      final link = DeepLink.tryParse('${sent.toUri()}') as TitleLink;
+      expect((link.serverId, link.itemId, link.profile), ('abc123', '42', 'viewer-1'));
+      expect(DeepLink.tryParse('lgscobra://title?id=42'), isNull);
+    });
+
     test('reads the launcher shelf content id', () {
       final link = DeepLink.tryParse('lgscobra://play?content_id=plezy_abc123_42') as PlayLink;
       expect(link.target, ItemPlayTarget(serverId: ServerId('abc123'), itemId: '42'));
@@ -31,7 +38,9 @@ void main() {
     });
 
     test('reads a catalogue title and normalizes its ids', () {
-      final link = DeepLink.tryParse('lgscobra://play?type=Show&tvdb=81189&imdb=TT0903747&plex=5d9c086c46115600200aa2fe');
+      final link = DeepLink.tryParse(
+        'lgscobra://play?type=Show&tvdb=81189&imdb=TT0903747&plex=5d9c086c46115600200aa2fe',
+      );
       expect(
         (link! as PlayLink).target,
         const CatalogPlayTarget(

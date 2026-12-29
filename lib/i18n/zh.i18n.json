@@ -1750,6 +1750,19 @@
     "cancelled": "",
     "cancelFailed": ""
   },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
+  },
   "liveTv": {
     "title": "直播电视",
     "guide": "节目指南",
