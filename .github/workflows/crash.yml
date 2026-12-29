@@ -7,28 +7,29 @@ permissions:
   contents: read
 jobs:
   released:
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["2.41.0", "2.42.0"]
+        copy: [1, 2, 3]
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - name: Install 2.42.0
+      - name: Install
         shell: pwsh
         run: |
           $ProgressPreference = 'SilentlyContinue'
-          Invoke-WebRequest https://github.com/LgscobraPT/lgscobra.xyz/releases/download/v2.42.0/lgscobra-setup.exe -OutFile setup.exe
+          Invoke-WebRequest https://github.com/LgscobraPT/lgscobra.xyz/releases/download/v${{ matrix.version }}/lgscobra-setup.exe -OutFile setup.exe
           Start-Process .\setup.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
           .\tool\crash\dumps.ps1 -Prepare
           python -m pip install -q pillow
           Get-CimInstance Win32_VideoController | Format-List Name, CurrentHorizontalResolution, CurrentVerticalResolution, DriverVersion
       - name: Press
         shell: pwsh
-        run: python tool/crash/signin.py "$env:LOCALAPPDATA\Programs\lgscobra.xyz\lgscobra.exe" 68 34 1024 768
-      - name: Why
-        if: always()
-        shell: pwsh
-        run: python tool/crash/why.py "$env:LOCALAPPDATA\Programs\lgscobra.xyz\lgscobra.exe" 68 34 1024 768
+        run: python tool/crash/stress.py "$env:LOCALAPPDATA\Programs\lgscobra.xyz\lgscobra.exe" 68 34 200 8 1.6
       - name: Dumps
         if: always()
         shell: pwsh

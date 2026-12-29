@@ -18,6 +18,6 @@ $cdb = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.e
 "cdb: $cdb"
 $dump = Get-ChildItem $dir\*.dmp | Select-Object -First 1
 if ($cdb -and $dump) {
-  & $cdb.FullName -z $dump.FullName -y 'srv*C:\sym*https://msdl.microsoft.com/download/symbols' -c '.ecxr; kn 60; r; lm m flutter_windows; lm m lgscobra; ~*kn 14; q' 2>&1 | Select-Object -First 420
+  & $cdb.FullName -z $dump.FullName -y 'srv*C:\sym*https://msdl.microsoft.com/download/symbols' -c '.lastevent; .ecxr; r; kn 60; u @rip-50 L24; ub @$ra L12; lm m flutter_windows; lm m lgscobra; lm m app; ~*kn 14; q' 2>&1 | Select-Object -First 420
 }
 exit 0
