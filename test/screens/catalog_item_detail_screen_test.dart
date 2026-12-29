@@ -1077,7 +1077,7 @@ void main() {
     expect(find.byTooltip(t.explore.detail.watchTrailer), findsOneWidget);
   });
 
-  testWidgets('plays the trailer in the picture, with stop and sound among the buttons', (tester) async {
+  testWidgets('plays the trailer in the picture, with only its sound among the buttons', (tester) async {
     TvDetectionService.debugSetAppleTVOverride(false);
     tester.view.physicalSize = const Size(1600, 900);
     tester.view.devicePixelRatio = 1;
@@ -1112,7 +1112,8 @@ void main() {
     expect(view.scripts.last, 'trailer.sound(true)');
     expect(find.byTooltip(t.common.mute), findsOneWidget);
 
-    await tester.tap(find.byTooltip(t.cinema.stopTrailer));
+    expect(find.byTooltip(t.explore.detail.watchTrailer), findsNothing);
+    view.tell('ended');
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.byKey(const Key('trailer')), findsNothing);

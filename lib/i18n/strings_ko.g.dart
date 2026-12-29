@@ -104,8 +104,7 @@ class _Translations$cinema$ko extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => '작품 페이지 예고편';
-	@override String get autoplayTrailersHint => '영화, 시리즈, 애니메이션을 열면 이미지에서 예고편을 재생합니다';
-	@override String get stopTrailer => '예고편 중지';
+	@override String get autoplayTrailersHint => '영화, 시리즈, 애니메이션을 열면 이미지에서 일부 장면이나 예고편을 재생합니다';
 }
 
 // Path: app
@@ -3392,8 +3391,7 @@ extension on TranslationsKo {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => '작품 페이지 예고편',
-			'cinema.autoplayTrailersHint' => '영화, 시리즈, 애니메이션을 열면 이미지에서 예고편을 재생합니다',
-			'cinema.stopTrailer' => '예고편 중지',
+			'cinema.autoplayTrailersHint' => '영화, 시리즈, 애니메이션을 열면 이미지에서 일부 장면이나 예고편을 재생합니다',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => '앱 아이콘',
 			'appIcon.defaultIcon' => '기본',
@@ -3903,9 +3901,9 @@ extension on TranslationsKo {
 			'themeEditor.slots.text' => '텍스트',
 			'themeEditor.slots.textMuted' => '보조 텍스트',
 			'themeEditor.slots.accent' => '강조색',
+			'themeEditor.opacity' => '불투명도',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => '불투명도',
 			'themeEditor.hexHint' => '#RRGGBB 또는 #AARRGGBB',
 			'themeEditor.fromOtherThemes' => '다른 테마에서',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} ${color}',
@@ -4417,9 +4415,9 @@ extension on TranslationsKo {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '${displayName}에 추가: Plex, Jellyfin, Emby 또는 다른 프로필 연결',
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name}의 세션이 만료되었습니다',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count}개 서버의 세션이 만료되었습니다',
+			'connections.accessDeniedOne' => ({required Object name}) => '${name}에서 이 계정의 접근을 거부했습니다',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => '${name}에서 이 계정의 접근을 거부했습니다',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count}개 서버에서 이 계정의 접근을 거부했습니다',
 			'connections.signInAgain' => '다시 로그인',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} 연결 편집',
@@ -4931,9 +4929,9 @@ extension on TranslationsKo {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product}에서 잘못된 실시간 TV 재생 데이터를 반환했습니다',
 			'liveTv.failedToStartChannel' => '실시간 채널을 시작할 수 없습니다',
+			'liveTv.failedToBuildStreamUrl' => '스트림 URL을 생성할 수 없습니다',
 			_ => null,
 		} ?? switch (path) {
-			'liveTv.failedToBuildStreamUrl' => '스트림 URL을 생성할 수 없습니다',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => '채널을 시작하지 못했습니다: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => '채널을 전환하지 못했습니다: ${reason}',
 			'collections.title' => '컬렉션',
@@ -5445,9 +5443,9 @@ extension on TranslationsKo {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures}개 실패)',
 			'externalPlayer.title' => '외부 플레이어',
 			'externalPlayer.useExternalPlayer' => '외부 플레이어 사용',
+			'externalPlayer.useExternalPlayerDescription' => '동영상을 다른 앱에서 열기',
 			_ => null,
 		} ?? switch (path) {
-			'externalPlayer.useExternalPlayerDescription' => '동영상을 다른 앱에서 열기',
 			'externalPlayer.selectPlayer' => '플레이어 선택',
 			'externalPlayer.customPlayers' => '사용자 정의 플레이어',
 			'externalPlayer.systemDefault' => '시스템 기본값',

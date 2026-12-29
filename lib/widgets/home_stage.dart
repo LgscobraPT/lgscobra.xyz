@@ -46,7 +46,6 @@ class TitleStage extends StatelessWidget {
     required this.onSelected,
     this.active = true,
     this.blurArtwork,
-    this.artworkTop = 0,
     this.hidesSummaryOf,
   });
 
@@ -61,10 +60,6 @@ class TitleStage extends StatelessWidget {
   final bool active;
   final Widget Function(Widget artwork)? blurArtwork;
 
-  /// Where the picture starts, for a page whose own controls lie over the top
-  /// of the stage. The picture emerges from behind them instead of having
-  /// them drawn across its faces.
-  final double artworkTop;
   final bool Function(MediaItem item)? hidesSummaryOf;
 
   static const _compactWidth = 720.0;
@@ -164,10 +159,9 @@ class TitleStage extends StatelessWidget {
   /// stands at the right and dissolves into the page, rather than being blown
   /// up until heads leave the frame.
   Widget _buildArtwork(BuildContext context, MediaItem item, double width) {
-    final artHeight = height - artworkTop;
-    final art = math.min(width, math.max(artHeight * 16 / 9, width * 0.74));
+    final art = math.min(width, math.max(height * 16 / 9, width * 0.74));
     final tk = tokens(context);
-    final aspectRatio = art / artHeight;
+    final aspectRatio = art / height;
     final backdrop = CyclingMediaBackdrop(
       key: ValueKey(item.globalKey),
       mediaKey: item.globalKey,
@@ -176,23 +170,18 @@ class TitleStage extends StatelessWidget {
       client: clientFor(item),
       active: active,
       width: art,
-      height: artHeight,
+      height: height,
       alignment: kBackdropFocus,
       fallbackColor: Colors.transparent,
     );
     final fadesLeft = art < width;
     return ShaderMask(
       blendMode: BlendMode.dstIn,
-      shaderCallback: (bounds) => LinearGradient(
+      shaderCallback: (bounds) => const LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [
-          if (artworkTop > 0) Colors.transparent else Colors.black,
-          Colors.black,
-          Colors.black,
-          Colors.transparent,
-        ],
-        stops: [artworkTop / height, (artworkTop + 56) / height, 0.6, 1],
+        colors: [Colors.black, Colors.black, Colors.transparent],
+        stops: [0, 0.6, 1],
       ).createShader(bounds),
       child: Stack(
         fit: StackFit.expand,
@@ -201,7 +190,7 @@ class TitleStage extends StatelessWidget {
             alignment: Alignment.bottomRight,
             child: SizedBox(
               width: art,
-              height: artHeight,
+              height: height,
               child: _maybeFadeLeft(
                 fadesLeft,
                 AnimatedSwitcher(

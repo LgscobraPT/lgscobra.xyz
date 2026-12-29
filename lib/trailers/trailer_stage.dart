@@ -3,134 +3,249 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../media/media_item.dart';
+import '../media/media_server_client.dart';
 import '../navigation/profile_navigation_scope.dart';
 import '../services/settings_service.dart';
 import '../utils/app_logger.dart';
 import '../utils/platform_detector.dart';
+import 'title_clip.dart';
 import 'trailer_source.dart';
 import 'trailer_view.dart';
 
-/// Plays the trailer of one title page. The page shows it with a
+/// Moves the picture of one title page: with a piece of the title itself where
+/// the server has it, and with its trailer otherwise. The page shows it with a
 /// [TrailerStage] and steers it from its buttons.
 class TrailerController extends ChangeNotifier {
-  TrailerController({this.onUnavailable});
+  TrailerController({this.onUnavailable, this.expectsTrailer = false});
 
   /// Called when someone asked for the trailer and none of them plays.
   final VoidCallback? onUnavailable;
 
+  /// Whether the page most likely ends up with a trailer, so that the player
+  /// for it can start while the page is still finding out which.
+  final bool expectsTrailer;
+
   static bool get isSupported => TrailerView.isSupported && !PlatformDetector.isTV();
+
+  /// How much of a film its page shows.
+  static const clipLength = Duration(minutes: 1);
 
   /// One at a time, also while one page slides over another.
   static TrailerController? _current;
 
+  TitleClip? _clip;
   List<TrailerSource> _sources = const [];
   Future<List<TrailerSource>> Function()? _search;
+  bool _searched = false;
   TrailerView? _view;
+  Completer<void>? _ready;
   StreamSubscription<TrailerEvent>? _events;
   Timer? _delay;
+
+  /// Counts what was asked of the trailer player, so that late answers to an
+  /// earlier question are recognised.
+  int _turn = 0;
+  bool _arrived = false;
   bool _asked = false;
   bool _held = false;
   bool _playing = false;
   bool _offered = false;
+  bool _previewed = false;
+  bool _hadItsTurn = false;
   bool _unavailable = false;
   bool _disposed = false;
   bool _sound = false;
 
   TrailerView? get view => _view;
+  TitleClip? get clip => _clip;
 
-  /// Whether the moving picture is on screen.
-  bool get isPlaying => _playing;
+  /// Whether the page has come to rest. mpv's picture stands in the window
+  /// behind it and can't move along.
+  bool get arrived => _arrived;
+
+  bool get _clipPlaying {
+    final clip = _clip;
+    return _arrived && clip != null && clip.hasPicture.value && !clip.isOver;
+  }
+
+  /// Whether a moving picture is on screen.
+  bool get isPlaying => _playing || _clipPlaying;
+
+  /// Whether that is the trailer, rather than a piece of the title.
+  bool get isTrailerPlaying => _playing;
 
   /// Whether a trailer is on its way or playing.
   bool get isActive => _view != null;
   bool get hasSound => _sound;
 
   /// Whether a trailer button makes sense: something may still play.
-  bool get canPlay => isSupported && !_unavailable && (_sources.isNotEmpty || isActive);
+  bool get canPlay => isSupported && !_unavailable && _sources.isNotEmpty;
 
-  /// Hands over what is known about the title. The first time, the trailer
-  /// starts by itself after [delay], if the person wants that. [search] is
-  /// asked for more when none of [sources] plays.
+  static bool get _startsByItself => SettingsService.instanceOrNull?.read(SettingsService.autoplayTrailers) ?? false;
+
+  /// Shows a piece of [item] itself. It needs nothing but the server, so a page
+  /// asks for it the moment it opens; what [offer] brings is then kept for the
+  /// trailer button, or for when the piece doesn't play.
+  void preview(MediaItem item, MediaServerClient? client) {
+    if (_disposed || _previewed || _playing || _asked) return;
+    if (client == null || !TitleClip.isSupported || !_startsByItself) return;
+    _previewed = true;
+    // A trailer on its way would take longer; it still gets its turn should
+    // the piece not play.
+    _delay?.cancel();
+    _turn++;
+    if (_hadItsTurn) unawaited(_closeView());
+    _hadItsTurn = false;
+    _sound = SettingsService.instance.read(SettingsService.trailerSound);
+    _takeOver();
+    final clip = _clip = TitleClip(item, client, size: ClipSize.page, muted: !_sound, length: clipLength);
+    clip.addListener(_onClipChanged);
+    unawaited(clip.start());
+  }
+
+  void _onClipChanged() {
+    final clip = _clip;
+    if (clip == null) return;
+    if (clip.isStopped) {
+      _closeClip();
+      if (!clip.failed) {
+        _hadItsTurn = true;
+      } else if (_offered) {
+        _startByItself(Duration.zero);
+      }
+    }
+    notifyListeners();
+  }
+
+  /// Hands over what is known about the title's trailers. The first time, one
+  /// starts by itself after [delay], if the person wants that and nothing else
+  /// has. [search] is asked for more when none of [sources] plays.
   void offer(
     List<TrailerSource> sources, {
     Future<List<TrailerSource>> Function()? search,
-    Duration delay = const Duration(milliseconds: 700),
+    Duration delay = const Duration(milliseconds: 300),
   }) {
     if (_disposed || !isSupported) return;
     _sources = sources;
     _search = search ?? _search;
     if (_offered) return;
     _offered = true;
-    final settings = SettingsService.instanceOrNull;
-    if (settings == null || !settings.read(SettingsService.autoplayTrailers)) return;
-    _sound = settings.read(SettingsService.trailerSound);
+    if (_clip == null) _startByItself(delay);
+  }
+
+  void _startByItself(Duration delay) {
+    if (_hadItsTurn || !isSupported || !_startsByItself) return;
+    _hadItsTurn = true;
+    _sound = SettingsService.instance.read(SettingsService.trailerSound);
     _delay = Timer(delay, () => unawaited(_start()));
+  }
+
+  /// The page stands still from here on.
+  void arrive() {
+    if (_arrived || _disposed) return;
+    _arrived = true;
+    if (expectsTrailer && isSupported && _clip == null && !_unavailable && _startsByItself) _openView();
+    notifyListeners();
   }
 
   /// Plays from the beginning because someone pressed the button.
   Future<void> play() async {
+    _hadItsTurn = true;
     _asked = true;
     _sound = true;
     await _start();
   }
 
-  Future<void> _start() async {
-    _delay?.cancel();
-    await _close();
-    if (_disposed) return;
+  void _takeOver() {
     if (!identical(_current, this)) _current?.stop();
     _current = this;
+  }
+
+  Future<void> _start() async {
+    _delay?.cancel();
+    _closeClip();
+    if (_disposed) return;
+    _takeOver();
+    final turn = ++_turn;
+    bool current() => !_disposed && turn == _turn;
+    _playing = false;
+    _searched = false;
+    // The player gets going while the search is.
+    final ready = _openView();
+    if (ready == null) return _giveUp();
     var sources = _sources;
-    var searched = false;
-
-    Future<bool> searchMore() async {
-      final search = _search;
-      if (searched || search == null) return false;
-      searched = true;
-      final known = _sources.toSet();
-      final List<TrailerSource> more;
-      try {
-        more = await search();
-      } catch (error) {
-        appLogger.d('Trailer search failed', error: error);
-        return false;
-      }
-      sources = more.where((source) => !known.contains(source)).toList();
-      return sources.isNotEmpty;
-    }
-
-    if (sources.isEmpty && !await searchMore()) return _giveUp();
-    if (_disposed || _current != this || _view != null) return;
-    final view = _view = TrailerView.create();
-    if (view == null) return _giveUp();
-    bool current() => !_disposed && identical(_view, view);
-    _events = view.events.listen((event) async {
-      if (!current()) return;
-      switch (event) {
-        case TrailerEvent.ready:
-          await _run((view) => view.load(sources, muted: !_sound));
-          if (_held) await _run((view) => view.pause());
-        case TrailerEvent.playing:
-          if (_held) return;
-          // Keep what turned out to work, so the button is there to replay it.
-          if (_sources.isEmpty) _sources = sources;
-          _playing = true;
-          notifyListeners();
-        case TrailerEvent.ended:
-          stop();
-        case TrailerEvent.failed:
-          final more = await searchMore();
-          if (!current()) return;
-          if (!more) return _giveUp();
-          await _run((view) => view.load(sources, muted: !_sound));
-      }
-    });
-    notifyListeners();
+    if (sources.isEmpty) sources = await _searchMore();
+    if (!current()) return;
+    if (sources.isEmpty) return _giveUp();
     try {
-      await view.open();
+      await ready;
     } catch (error) {
       appLogger.w('No web view for trailers', error: error);
       if (current()) _giveUp();
+      return;
+    }
+    if (current()) await _load(sources);
+  }
+
+  /// Trailers that [_sources] doesn't have. Looks once for each start.
+  Future<List<TrailerSource>> _searchMore() async {
+    final search = _search;
+    if (_searched || search == null) return const [];
+    _searched = true;
+    final known = _sources.toSet();
+    try {
+      return (await search()).where((source) => !known.contains(source)).toList();
+    } catch (error) {
+      appLogger.d('Trailer search failed', error: error);
+      return const [];
+    }
+  }
+
+  Future<void> _load(List<TrailerSource> sources) async {
+    // Kept, so that the button is there to play them again.
+    if (_sources.isEmpty) _sources = sources;
+    await _run((view) => view.load(sources, muted: !_sound));
+    if (_held) await _run((view) => view.pause());
+  }
+
+  /// Opens the trailer player unless it is open. Completes when it is ready
+  /// for something to play, and is null where there is none.
+  Future<void>? _openView() {
+    if (_ready case final ready?) return ready.future;
+    final view = TrailerView.create();
+    if (view == null) return null;
+    _view = view;
+    final ready = _ready = Completer<void>();
+    ready.future.ignore();
+    _events = view.events.listen((event) => unawaited(_onEvent(view, ready, event)));
+    notifyListeners();
+    view.open().then<void>(
+      (_) {},
+      onError: (Object error) {
+        if (!ready.isCompleted) ready.completeError(error);
+      },
+    );
+    return ready.future;
+  }
+
+  Future<void> _onEvent(TrailerView view, Completer<void> ready, TrailerEvent event) async {
+    if (_disposed || !identical(_view, view)) return;
+    switch (event) {
+      case TrailerEvent.ready:
+        if (!ready.isCompleted) ready.complete();
+      case TrailerEvent.playing:
+        if (_held) return;
+        _playing = true;
+        notifyListeners();
+      case TrailerEvent.ended:
+        stop();
+      case TrailerEvent.failed:
+        final turn = _turn;
+        final more = await _searchMore();
+        if (_disposed || turn != _turn) return;
+        if (more.isEmpty) return _giveUp();
+        await _load(more);
     }
   }
 
@@ -145,15 +260,18 @@ class TrailerController extends ChangeNotifier {
   /// Back to the still picture.
   void stop() {
     _delay?.cancel();
+    _turn++;
     _asked = false;
     if (identical(_current, this)) _current = null;
-    unawaited(_close());
+    _closeClip();
+    unawaited(_closeView());
     if (!_disposed) notifyListeners();
   }
 
   void toggleSound() {
     _sound = !_sound;
     unawaited(SettingsService.instanceOrNull?.write(SettingsService.trailerSound, _sound) ?? Future.value());
+    unawaited(_clip?.setMuted(!_sound));
     unawaited(_run((view) => view.setSound(_sound)));
     notifyListeners();
   }
@@ -162,6 +280,7 @@ class TrailerController extends ChangeNotifier {
   void hold(bool held) {
     if (held == _held) return;
     _held = held;
+    unawaited(_clip?.hold(held));
     if (_view == null) return;
     if (held) _playing = false;
     unawaited(_run((view) => held ? view.pause() : view.play()));
@@ -178,9 +297,19 @@ class TrailerController extends ChangeNotifier {
     }
   }
 
-  Future<void> _close() async {
+  void _closeClip() {
+    final clip = _clip;
+    if (clip == null) return;
+    _clip = null;
+    _hadItsTurn = _hadItsTurn || !clip.failed;
+    clip.removeListener(_onClipChanged);
+    unawaited(clip.stop().whenComplete(clip.dispose));
+  }
+
+  Future<void> _closeView() async {
     final view = _view;
     _view = null;
+    _ready = null;
     _playing = false;
     if (view == null) return;
     unawaited(_events?.cancel());
@@ -213,12 +342,8 @@ class TrailerStage extends StatefulWidget {
 }
 
 class _TrailerStageState extends State<TrailerStage> with RouteAware, WidgetsBindingObserver {
-  static const _fade = Duration(milliseconds: 700);
-
-  /// How much of the sides an upright screen may lose to a larger picture.
-  static const _mostZoom = 1.25;
-
   RouteObserver<PageRoute<dynamic>>? _routes;
+  Animation<double>? _entrance;
   bool _scrolledAway = false;
   bool _hidden = false;
 
@@ -234,9 +359,22 @@ class _TrailerStageState extends State<TrailerStage> with RouteAware, WidgetsBin
     super.didChangeDependencies();
     final routes = ProfileNavigationScope.maybeOf(context)?.routeObserver;
     final route = ModalRoute.of(context);
+    if (route?.animation != _entrance || _entrance == null) {
+      _entrance?.removeStatusListener(_onEntrance);
+      _entrance = route?.animation?..addStatusListener(_onEntrance);
+      if (_entrance?.isCompleted ?? true) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) widget.controller.arrive();
+        });
+      }
+    }
     if (routes == _routes || route is! PageRoute) return;
     _routes?.unsubscribe(this);
     _routes = routes?..subscribe(this, route);
+  }
+
+  void _onEntrance(AnimationStatus status) {
+    if (status.isCompleted) widget.controller.arrive();
   }
 
   @override
@@ -251,6 +389,7 @@ class _TrailerStageState extends State<TrailerStage> with RouteAware, WidgetsBin
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     widget.scrollController.removeListener(_onScroll);
+    _entrance?.removeStatusListener(_onEntrance);
     _routes?.unsubscribe(this);
     super.dispose();
   }
@@ -258,6 +397,10 @@ class _TrailerStageState extends State<TrailerStage> with RouteAware, WidgetsBin
   /// Another page, such as the film itself, takes over.
   @override
   void didPushNext() => widget.controller.stop();
+
+  /// The page goes, and may fade on the way.
+  @override
+  void didPop() => widget.controller.stop();
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -280,20 +423,33 @@ class _TrailerStageState extends State<TrailerStage> with RouteAware, WidgetsBin
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.controller,
     builder: (context, _) {
-      final view = widget.controller.view;
-      final playing = widget.controller.isPlaying;
+      final controller = widget.controller;
+      final view = controller.view;
+      final clip = controller.arrived ? controller.clip : null;
+      final playing = controller.isPlaying;
       return Stack(
         fit: StackFit.expand,
         children: [
           if (view != null)
             // Neither the mouse nor a finger is for the web page.
             IgnorePointer(
-              child: ExcludeFocus(child: ExcludeSemantics(child: _picture(view))),
+              child: ExcludeFocus(
+                child: ExcludeSemantics(child: _picture(view, (_) => Builder(builder: view.build))),
+              ),
             ),
+          if (clip != null)
+            _picture(clip, (size) {
+              clip.box = size;
+              return _StandingStill(
+                scrollController: widget.scrollController,
+                child: ClipPicture(clip: clip),
+              );
+            }),
           AnimatedOpacity(
             opacity: playing ? 0 : 1,
-            // Back at once: the page behind is about to go.
-            duration: playing ? _fade : Duration.zero,
+            // Back at once when it is cut short: the page behind is about to
+            // go, or the picture is gone already.
+            duration: playing || (clip?.isOver ?? false) ? TitleClip.fade : Duration.zero,
             child: widget.still,
           ),
         ],
@@ -301,19 +457,15 @@ class _TrailerStageState extends State<TrailerStage> with RouteAware, WidgetsBin
     },
   );
 
-  /// An upright phone keeps the picture at the top instead of showing its
+  /// An upright screen keeps the picture at the top instead of showing its
   /// middle third.
-  Widget _picture(TrailerView view) => LayoutBuilder(
-    key: ObjectKey(view),
+  Widget _picture(Object key, Widget Function(Size size) build) => LayoutBuilder(
+    key: ObjectKey(key),
     builder: (context, constraints) {
-      final height = math.min(constraints.maxHeight, constraints.maxWidth * 9 / 16 * _mostZoom);
+      final height = math.min(constraints.maxHeight, constraints.maxWidth * 9 / 16);
       final picture = Align(
         alignment: Alignment.topCenter,
-        child: SizedBox(
-          width: constraints.maxWidth,
-          height: height,
-          child: Builder(builder: view.build),
-        ),
+        child: SizedBox(width: constraints.maxWidth, height: height, child: build(Size(constraints.maxWidth, height))),
       );
       final background = Theme.of(context).scaffoldBackgroundColor;
       final short = height < constraints.maxHeight;
@@ -343,5 +495,26 @@ class _TrailerStageState extends State<TrailerStage> with RouteAware, WidgetsBin
         ],
       );
     },
+  );
+}
+
+/// Keeps [child] where it is on the screen while the page scrolls: the page
+/// moves over mpv's picture, which could only follow a step behind.
+class _StandingStill extends StatelessWidget {
+  const _StandingStill({required this.scrollController, required this.child});
+
+  final ScrollController scrollController;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ClipRect(
+    child: AnimatedBuilder(
+      animation: scrollController,
+      child: child,
+      builder: (context, child) => Transform.translate(
+        offset: Offset(0, scrollController.hasClients ? scrollController.offset : 0),
+        child: child,
+      ),
+    ),
   );
 }

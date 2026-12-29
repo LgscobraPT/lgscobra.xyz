@@ -12,8 +12,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Trailers op titelpagina's",
-    "autoplayTrailersHint": "Speel de trailer af in het beeld als je een film, serie of anime opent",
-    "stopTrailer": "Trailer stoppen"
+    "autoplayTrailersHint": "Speel een fragment of de trailer af in het beeld als je een film, serie of anime opent"
   },
   "app": {
     "title": "lgscobra.xyz"

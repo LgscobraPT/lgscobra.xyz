@@ -147,11 +147,8 @@ class Translations$cinema$en {
 	/// en: 'Trailers on title pages'
 	String get autoplayTrailers => 'Trailers on title pages';
 
-	/// en: 'Play the trailer in the picture when you open a film, series or anime'
-	String get autoplayTrailersHint => 'Play the trailer in the picture when you open a film, series or anime';
-
-	/// en: 'Stop trailer'
-	String get stopTrailer => 'Stop trailer';
+	/// en: 'Play a clip or the trailer in the picture when you open a film, series or anime'
+	String get autoplayTrailersHint => 'Play a clip or the trailer in the picture when you open a film, series or anime';
 }
 
 // Path: app
@@ -8850,8 +8847,7 @@ extension on Translations {
 			'cinema.postersFailed' => 'The server did not accept the change.',
 			'cinema.signInPage' => 'Sign-in page',
 			'cinema.autoplayTrailers' => 'Trailers on title pages',
-			'cinema.autoplayTrailersHint' => 'Play the trailer in the picture when you open a film, series or anime',
-			'cinema.stopTrailer' => 'Stop trailer',
+			'cinema.autoplayTrailersHint' => 'Play a clip or the trailer in the picture when you open a film, series or anime',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'App icon',
 			'appIcon.defaultIcon' => 'Default',
@@ -9350,9 +9346,9 @@ extension on Translations {
 			'settings.playerScopeOff' => 'Don\'t save',
 			'settings.playerScopeGlobal' => 'Everywhere',
 			'settings.playerScopeLibrary' => 'Per library',
+			'settings.playerScopeTitle' => 'Per show or movie',
 			_ => null,
 		} ?? switch (path) {
-			'settings.playerScopeTitle' => 'Per show or movie',
 			'settings.exportDialogTitle' => 'Export lgscobra.xyz settings',
 			'themeEditor.builtIn' => 'Built-in',
 			'themeEditor.presets' => 'Presets',
@@ -9864,9 +9860,9 @@ extension on Translations {
 			'profiles.connectionAs' => ({required Object displayName}) => 'as ${displayName}',
 			'profiles.makeDefault' => 'Make default',
 			'profiles.removeConnection' => 'Remove',
+			'profiles.profileRenamed' => 'Profile renamed.',
 			_ => null,
 		} ?? switch (path) {
-			'profiles.profileRenamed' => 'Profile renamed.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Add to ${displayName}',
 			'profiles.borrowExplain' => 'Borrow another profile\'s connection. PIN-protected profiles require a PIN.',
 			'profiles.borrowEmpty' => 'Nothing to borrow yet.',
@@ -10378,9 +10374,9 @@ extension on Translations {
 			'watchlist.importTitle' => 'Import a list',
 			'watchlist.importIntro' => 'Bring what you want to watch from another site. Your list there stays as it is.',
 			'watchlist.fromFile' => 'From a file',
+			'watchlist.userName' => ({required Object site}) => 'Your ${site} name, or a link to your profile',
 			_ => null,
 		} ?? switch (path) {
-			'watchlist.userName' => ({required Object site}) => 'Your ${site} name, or a link to your profile',
 			'watchlist.fileMessage' => 'Choose a text file from Notepad with one name on each line, a list you exported from MyAnimeList, IMDb, Letterboxd or Trakt, or any CSV file with a title column.',
 			'watchlist.chooseFile' => 'Choose a file',
 			'watchlist.getList' => 'Get the list',
@@ -10892,9 +10888,9 @@ extension on Translations {
 			'downloads.backgroundWarning.dialogFixFirst' => 'Fix this first',
 			'downloads.backgroundWarning.statusTile' => 'Background downloads',
 			'downloads.backgroundWarning.statusOk' => 'Allowed to run in the background',
+			'downloads.backgroundWarning.statusBlocked' => 'Blocked by system settings',
 			_ => null,
 		} ?? switch (path) {
-			'downloads.backgroundWarning.statusBlocked' => 'Blocked by system settings',
 			'downloads.backgroundWarning.statusDegraded' => 'Limited by system settings',
 			'downloads.backgroundWarning.statusUnknown' => 'Not checked yet',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Couldn\'t open system settings on this device',

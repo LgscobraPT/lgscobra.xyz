@@ -104,8 +104,7 @@ class _Translations$cinema$bg extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Трейлъри на страниците';
-	@override String get autoplayTrailersHint => 'Пускай трейлъра в картината при отваряне на филм, сериал или аниме';
-	@override String get stopTrailer => 'Спри трейлъра';
+	@override String get autoplayTrailersHint => 'Пускай откъс или трейлър в картината при отваряне на филм, сериал или аниме';
 }
 
 // Path: app
@@ -3404,8 +3403,7 @@ extension on TranslationsBg {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Трейлъри на страниците',
-			'cinema.autoplayTrailersHint' => 'Пускай трейлъра в картината при отваряне на филм, сериал или аниме',
-			'cinema.stopTrailer' => 'Спри трейлъра',
+			'cinema.autoplayTrailersHint' => 'Пускай откъс или трейлър в картината при отваряне на филм, сериал или аниме',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Икона на приложението',
 			'appIcon.defaultIcon' => 'По подразбиране',
@@ -3915,9 +3913,9 @@ extension on TranslationsBg {
 			'themeEditor.slots.text' => 'Текст',
 			'themeEditor.slots.textMuted' => 'Вторичен текст',
 			'themeEditor.slots.accent' => 'Акцент',
+			'themeEditor.opacity' => 'Непрозрачност',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => 'Непрозрачност',
 			'themeEditor.hexHint' => '#RRGGBB или #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'От други теми',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} (${theme})',
@@ -4429,9 +4427,9 @@ extension on TranslationsBg {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Добави към ${displayName}: Plex, Jellyfin, Emby или връзка от друг профил',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Сесията за ${name} е изтекла',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Сесиите за ${count} сървъра са изтекли',
+			'connections.accessDeniedOne' => ({required Object name}) => '${name} отказа достъп за този профил',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => '${name} отказа достъп за този профил',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} сървъра отказаха достъп за този профил',
 			'connections.signInAgain' => 'Влез отново',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Редактирай връзката с ${product}',
@@ -4943,9 +4941,9 @@ extension on TranslationsBg {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} в ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} върна невалидни данни за възпроизвеждане на телевизия на живо',
 			'liveTv.failedToStartChannel' => 'Каналът на живо не можа да бъде пуснат',
+			'liveTv.failedToBuildStreamUrl' => 'URL за потока не можа да бъде създаден',
 			_ => null,
 		} ?? switch (path) {
-			'liveTv.failedToBuildStreamUrl' => 'URL за потока не можа да бъде създаден',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Каналът не можа да бъде стартиран: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Каналът не можа да бъде сменен: ${reason}',
 			'collections.title' => 'Колекции',
@@ -5457,9 +5455,9 @@ extension on TranslationsBg {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (неуспешни: ${failures})',
 			'externalPlayer.title' => 'Външен плеър',
 			'externalPlayer.useExternalPlayer' => 'Използвай външен плеър',
+			'externalPlayer.useExternalPlayerDescription' => 'Отваряй видеата в друго приложение',
 			_ => null,
 		} ?? switch (path) {
-			'externalPlayer.useExternalPlayerDescription' => 'Отваряй видеата в друго приложение',
 			'externalPlayer.selectPlayer' => 'Избери плейър',
 			'externalPlayer.customPlayers' => 'Потребителски плейъри',
 			'externalPlayer.systemDefault' => 'Системен по подразбиране',

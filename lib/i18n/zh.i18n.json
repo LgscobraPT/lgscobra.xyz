@@ -12,8 +12,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "作品页面预告片",
-    "autoplayTrailersHint": "打开电影、剧集或动漫时在画面中播放预告片",
-    "stopTrailer": "停止预告片"
+    "autoplayTrailersHint": "打开电影、剧集或动漫时在画面中播放片段或预告片"
   },
   "app": {
     "title": "lgscobra.xyz"

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 import '../../../media/ids.dart';
 
 import 'package:flutter/material.dart';
@@ -323,7 +322,6 @@ class _LibraryRecommendedTabState extends BaseLibraryTabState<MediaHub, LibraryR
               index: _stage.index,
               progress: _stage.progress,
               height: height,
-              artworkTop: math.max(0, reach - 48),
               active: widget.isActive,
               clientFor: (item) => context.tryGetMediaClientForServer(serverIdOrNull(widget.library.serverId)),
               hidesSummaryOf: (item) =>

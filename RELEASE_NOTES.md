@@ -7,13 +7,14 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 - Discord can show what you are watching: the title with its poster, how far in you are and when it ends. Paused, it says where you stopped. For the app on computers.
 - The app asks once whether you want that. The switch is in Settings, Services.
 - In a Watch Together room your Discord status has a button that brings friends straight into the room, on a computer or an Android phone. Lock the room and the button goes away.
-
-## 2.38.0
-
 - New episode alerts: the app tells you when a series or anime on your watchlist gets a new episode on the server, and when one you were waiting for arrives there.
 - The Watchlist button shows how many series have something new, and the page opens with a row of the new episodes, one press away from playing.
 - When the app is not in front, Windows shows a notification. Phones also look while the app is closed, about once an hour. Pressing a notification opens the series.
 - Settings, General has a switch to turn the alerts off.
+- Open a film, series or anime from the library on a computer and a piece of the title itself plays in the picture, straight from the server. It starts much sooner than a YouTube trailer, works for titles that have none, and simply goes on when you come from a poster that was already playing it. After a minute the picture comes back. The trailer is still there, behind its button.
+- Titles that are only in Requests still play their trailer. It starts sooner, and the pause button YouTube puts in the middle stays out of sight.
+- The stop button is gone. While something plays, only its sound button stands next to the others.
+- No more blue bar on top: the picture on Movies, Shows and Anime runs up behind the menu as it does on Home, and on the page of a title it fills the window to the top edge, also for films with black bars.
 
 ## 2.37.0
 

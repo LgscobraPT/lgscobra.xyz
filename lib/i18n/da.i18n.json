@@ -12,8 +12,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Trailere på titelsider",
-    "autoplayTrailersHint": "Afspil traileren i billedet, når du åbner en film, serie eller anime",
-    "stopTrailer": "Stop trailer"
+    "autoplayTrailersHint": "Afspil et klip eller en trailer i billedet, når du åbner en film, serie eller anime"
   },
   "app": {
     "title": "lgscobra.xyz"

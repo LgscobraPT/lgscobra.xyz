@@ -104,8 +104,7 @@ class _Translations$cinema$it extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Trailer nelle pagine dei titoli';
-	@override String get autoplayTrailersHint => 'Riproduci il trailer nell\'immagine quando apri un film, una serie o un anime';
-	@override String get stopTrailer => 'Ferma trailer';
+	@override String get autoplayTrailersHint => 'Riproduci una scena o il trailer nell\'immagine quando apri un film, una serie o un anime';
 }
 
 // Path: app
@@ -3404,8 +3403,7 @@ extension on TranslationsIt {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Trailer nelle pagine dei titoli',
-			'cinema.autoplayTrailersHint' => 'Riproduci il trailer nell\'immagine quando apri un film, una serie o un anime',
-			'cinema.stopTrailer' => 'Ferma trailer',
+			'cinema.autoplayTrailersHint' => 'Riproduci una scena o il trailer nell\'immagine quando apri un film, una serie o un anime',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Icona dell\'app',
 			'appIcon.defaultIcon' => 'Predefinita',
@@ -3915,9 +3913,9 @@ extension on TranslationsIt {
 			'themeEditor.slots.text' => 'Testo',
 			'themeEditor.slots.textMuted' => 'Testo secondario',
 			'themeEditor.slots.accent' => 'Accento',
+			'themeEditor.opacity' => 'Opacità',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => 'Opacità',
 			'themeEditor.hexHint' => '#RRGGBB o #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Da altri temi',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} ${theme}',
@@ -4429,9 +4427,9 @@ extension on TranslationsIt {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Aggiungi a ${displayName}: Plex, Jellyfin, Emby o la connessione di un altro profilo',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sessione scaduta per ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Sessione scaduta per ${count} server',
+			'connections.accessDeniedOne' => ({required Object name}) => '${name} ha negato l\'accesso a questo account',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => '${name} ha negato l\'accesso a questo account',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} server hanno negato l\'accesso a questo account',
 			'connections.signInAgain' => 'Accedi di nuovo',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Modifica connessione ${product}',
@@ -4943,9 +4941,9 @@ extension on TranslationsIt {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} alle ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} ha restituito dati di riproduzione della TV in diretta non validi',
 			'liveTv.failedToStartChannel' => 'Impossibile avviare il canale in diretta',
+			'liveTv.failedToBuildStreamUrl' => 'Impossibile creare l\'URL dello stream',
 			_ => null,
 		} ?? switch (path) {
-			'liveTv.failedToBuildStreamUrl' => 'Impossibile creare l\'URL dello stream',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Impossibile avviare il canale: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Impossibile cambiare canale: ${reason}',
 			'collections.title' => 'Raccolte',
@@ -5457,9 +5455,9 @@ extension on TranslationsIt {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} errori)',
 			'externalPlayer.title' => 'Lettore esterno',
 			'externalPlayer.useExternalPlayer' => 'Usa un lettore esterno',
+			'externalPlayer.useExternalPlayerDescription' => 'Apri i video in un\'altra app',
 			_ => null,
 		} ?? switch (path) {
-			'externalPlayer.useExternalPlayerDescription' => 'Apri i video in un\'altra app',
 			'externalPlayer.selectPlayer' => 'Seleziona il lettore',
 			'externalPlayer.customPlayers' => 'Lettori personalizzati',
 			'externalPlayer.systemDefault' => 'Predefinito di sistema',

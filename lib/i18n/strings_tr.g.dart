@@ -104,8 +104,7 @@ class _Translations$cinema$tr extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Sayfalarda fragmanlar';
-	@override String get autoplayTrailersHint => 'Bir film, dizi veya anime açıldığında fragmanı görselde oynat';
-	@override String get stopTrailer => 'Fragmanı durdur';
+	@override String get autoplayTrailersHint => 'Bir film, dizi veya anime açtığınızda resimde bir kesit veya fragman oynat';
 }
 
 // Path: app
@@ -3404,8 +3403,7 @@ extension on TranslationsTr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Sayfalarda fragmanlar',
-			'cinema.autoplayTrailersHint' => 'Bir film, dizi veya anime açıldığında fragmanı görselde oynat',
-			'cinema.stopTrailer' => 'Fragmanı durdur',
+			'cinema.autoplayTrailersHint' => 'Bir film, dizi veya anime açtığınızda resimde bir kesit veya fragman oynat',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Uygulama simgesi',
 			'appIcon.defaultIcon' => 'Varsayılan',
@@ -3915,9 +3913,9 @@ extension on TranslationsTr {
 			'themeEditor.slots.text' => 'Metin',
 			'themeEditor.slots.textMuted' => 'İkincil metin',
 			'themeEditor.slots.accent' => 'Vurgu',
+			'themeEditor.opacity' => 'Opaklık',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => 'Opaklık',
 			'themeEditor.hexHint' => '#RRGGBB veya #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Diğer temalardan',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} – ${color}',
@@ -4429,9 +4427,9 @@ extension on TranslationsTr {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '${displayName} profiline ekle: Plex, Jellyfin, Emby veya başka bir profil bağlantısı',
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} için oturum süresi doldu',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} sunucu için oturum süresi doldu',
+			'connections.accessDeniedOne' => ({required Object name}) => '${name} bu hesabın erişimini reddetti',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => '${name} bu hesabın erişimini reddetti',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} sunucu bu hesabın erişimini reddetti',
 			'connections.signInAgain' => 'Tekrar giriş yap',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} bağlantısını düzenle',
@@ -4943,9 +4941,9 @@ extension on TranslationsTr {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} saat ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} geçersiz Canlı TV oynatma verileri döndürdü',
 			'liveTv.failedToStartChannel' => 'Canlı kanal başlatılamadı',
+			'liveTv.failedToBuildStreamUrl' => 'Akış URL\'si oluşturulamadı',
 			_ => null,
 		} ?? switch (path) {
-			'liveTv.failedToBuildStreamUrl' => 'Akış URL\'si oluşturulamadı',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Kanal başlatılamadı: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Kanal değiştirilemedi: ${reason}',
 			'collections.title' => 'Koleksiyonlar',
@@ -5457,9 +5455,9 @@ extension on TranslationsTr {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} başarısız)',
 			'externalPlayer.title' => 'Harici Oynatıcı',
 			'externalPlayer.useExternalPlayer' => 'Harici Oynatıcı Kullan',
+			'externalPlayer.useExternalPlayerDescription' => 'Videoları başka bir uygulamada açın',
 			_ => null,
 		} ?? switch (path) {
-			'externalPlayer.useExternalPlayerDescription' => 'Videoları başka bir uygulamada açın',
 			'externalPlayer.selectPlayer' => 'Oynatıcı Seç',
 			'externalPlayer.customPlayers' => 'Özel Oynatıcılar',
 			'externalPlayer.systemDefault' => 'Sistem Varsayılanı',
