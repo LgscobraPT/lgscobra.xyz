@@ -15,6 +15,10 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 - Titles that are only in Requests still play their trailer. It starts sooner, and the pause button YouTube puts in the middle stays out of sight.
 - The stop button is gone. While something plays, only its sound button stands next to the others.
 - No more blue bar on top: the picture on Movies, Shows and Anime runs up behind the menu as it does on Home, and on the page of a title it fills the window to the top edge, also for films with black bars.
+- The Requests page has come to life: popular titles you can ask for take turns on a large picture, followed by the top 10, genres to look through, what is popular, and what is coming soon with its date.
+- Surprise me picks a title for you when you have nothing in mind.
+- See at a glance how far each of your requests is, from asked for to on the server, and how much of it has been downloaded where the server can tell. What has arrived starts playing right from there.
+- Films, series and anime can be ordered by popular, best rated and newest, films and series also by genre.
 
 ## 2.37.0
 

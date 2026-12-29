@@ -4266,6 +4266,60 @@ class Translations$requests$en {
 
 	/// en: 'The request could not be cancelled. It may have been approved already.'
 	String get cancelFailed => 'The request could not be cancelled. It may have been approved already.';
+
+	/// en: 'Surprise me'
+	String get surprise => 'Surprise me';
+
+	/// en: 'How about this one?'
+	String get surpriseFound => 'How about this one?';
+
+	/// en: '#${n} right now'
+	String rank({required Object n}) => '#${n} right now';
+
+	/// en: 'Top 10 right now'
+	String get topTen => 'Top 10 right now';
+
+	/// en: 'More people are watching'
+	String get more => 'More people are watching';
+
+	/// en: 'Pick a genre'
+	String get byGenre => 'Pick a genre';
+
+	/// en: 'All genres'
+	String get allGenres => 'All genres';
+
+	/// en: 'Coming soon'
+	String get comingSoon => 'Coming soon';
+
+	/// en: 'In progress'
+	String get inProgress => 'In progress';
+
+	/// en: 'Did not go through'
+	String get notDone => 'Did not go through';
+
+	/// en: 'Popular'
+	String get popular => 'Popular';
+
+	/// en: 'Best rated'
+	String get bestRated => 'Best rated';
+
+	/// en: 'Newest'
+	String get newest => 'Newest';
+
+	/// en: 'Asked for'
+	String get stepAsked => 'Asked for';
+
+	/// en: 'Approved'
+	String get stepApproved => 'Approved';
+
+	/// en: 'Downloading, ${percent}%'
+	String downloading({required Object percent}) => 'Downloading, ${percent}%';
+
+	/// en: 'ready in about ${time}'
+	String readyIn({required Object time}) => 'ready in about ${time}';
+
+	/// en: 'Out ${date}'
+	String outOn({required Object date}) => 'Out ${date}';
 }
 
 // Path: alerts
@@ -10413,6 +10467,24 @@ extension on Translations {
 			'requests.cancelMessage' => ({required Object title}) => '${title} will no longer be asked for. You can ask again at any time.',
 			'requests.cancelled' => 'Request cancelled',
 			'requests.cancelFailed' => 'The request could not be cancelled. It may have been approved already.',
+			'requests.surprise' => 'Surprise me',
+			'requests.surpriseFound' => 'How about this one?',
+			'requests.rank' => ({required Object n}) => '#${n} right now',
+			'requests.topTen' => 'Top 10 right now',
+			'requests.more' => 'More people are watching',
+			'requests.byGenre' => 'Pick a genre',
+			'requests.allGenres' => 'All genres',
+			'requests.comingSoon' => 'Coming soon',
+			'requests.inProgress' => 'In progress',
+			'requests.notDone' => 'Did not go through',
+			'requests.popular' => 'Popular',
+			'requests.bestRated' => 'Best rated',
+			'requests.newest' => 'Newest',
+			'requests.stepAsked' => 'Asked for',
+			'requests.stepApproved' => 'Approved',
+			'requests.downloading' => ({required Object percent}) => 'Downloading, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'ready in about ${time}',
+			'requests.outOn' => ({required Object date}) => 'Out ${date}',
 			'alerts.title' => 'New episodes',
 			'alerts.episode' => ({required Object code}) => 'New episode: ${code}',
 			'alerts.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} new episode', other: '${n} new episodes', ), 
@@ -10871,6 +10943,8 @@ extension on Translations {
 			'downloads.backgroundWarning.bannerDegraded' => 'Background downloads may be limited',
 			'downloads.backgroundWarning.bannerAction' => 'Details',
 			'downloads.backgroundWarning.sheetTitle' => 'Background downloads are blocked',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.sheetTitleDegraded' => 'Background downloads may be limited',
 			'downloads.backgroundWarning.sheetIntro' => 'Android is preventing lgscobra.xyz from downloading reliably in the background.',
 			'downloads.backgroundWarning.sheetIntroDegraded' => 'Your device is limiting when lgscobra.xyz can download in the background.',
@@ -10889,8 +10963,6 @@ extension on Translations {
 			'downloads.backgroundWarning.statusTile' => 'Background downloads',
 			'downloads.backgroundWarning.statusOk' => 'Allowed to run in the background',
 			'downloads.backgroundWarning.statusBlocked' => 'Blocked by system settings',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.statusDegraded' => 'Limited by system settings',
 			'downloads.backgroundWarning.statusUnknown' => 'Not checked yet',
 			'downloads.backgroundWarning.settingsUnavailable' => 'Couldn\'t open system settings on this device',

@@ -35,6 +35,7 @@ class WantedTitleCard extends StatefulWidget {
     super.key,
     required this.entry,
     this.onServer = false,
+    this.note,
     this.focusNode,
     this.onNavigateLeft,
     this.onNavigateUp,
@@ -42,6 +43,9 @@ class WantedTitleCard extends StatefulWidget {
 
   final WatchlistEntry entry;
   final bool onServer;
+
+  /// Takes the place of the year.
+  final String? note;
   final FocusNode? focusNode;
   final VoidCallback? onNavigateLeft;
   final VoidCallback? onNavigateUp;
@@ -98,11 +102,11 @@ class _WantedTitleCardState extends State<WantedTitleCard> {
             onSelect: () => openWantedTitle(context, entry),
             onNavigateLeft: widget.onNavigateLeft,
             onNavigateUp: widget.onNavigateUp,
-            child: _Hoverable(
+            child: WantedHover(
               onTap: () => openWantedTitle(context, entry),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(tk.radiusSm),
-                child: _Poster(entry: entry, url: posterUrl),
+                child: WantedPoster(entry: entry, url: posterUrl),
               ),
             ),
           ),
@@ -110,7 +114,7 @@ class _WantedTitleCardState extends State<WantedTitleCard> {
         const SizedBox(height: 10),
         SizedBox(
           height: MediaQuery.textScalerOf(context).scale(36),
-          child: _TitleLines(entry: entry, compact: true),
+          child: _TitleLines(entry: entry, note: widget.note, compact: true),
         ),
         const SizedBox(height: 8),
         SizedBox(
@@ -247,7 +251,7 @@ class WantedTitleRow extends StatelessWidget {
           child: SizedBox(
             width: posterWidth,
             height: posterWidth * 1.5,
-            child: _Poster(entry: entry, url: entry.posterUrl),
+            child: WantedPoster(entry: entry, url: entry.posterUrl),
           ),
         );
         if (narrow) {
@@ -257,7 +261,7 @@ class WantedTitleRow extends StatelessWidget {
               children: [
                 focusable(
                   radius: tk.radiusSm,
-                  child: _Hoverable(onTap: open, child: poster),
+                  child: WantedHover(onTap: open, child: poster),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -289,7 +293,7 @@ class WantedTitleRow extends StatelessWidget {
               Expanded(
                 child: focusable(
                   radius: tk.radiusMd,
-                  child: _Hoverable(
+                  child: WantedHover(
                     onTap: open,
                     fill: true,
                     child: Padding(
@@ -353,12 +357,15 @@ class _TitleLines extends StatelessWidget {
           style: TextStyle(color: tk.text, fontSize: compact ? 13 : 15, height: 1.3, fontWeight: FontWeight.w600),
         ),
         Text(
-          [if (entry.year case final year?) '$year', wantedKindLabel(entry)].join(' · '),
+          [
+            if (compact && note != null) note! else if (entry.year case final year?) '$year',
+            wantedKindLabel(entry),
+          ].join(' · '),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(color: tk.textMuted, fontSize: compact ? 12 : 13, height: 1.4),
         ),
-        if (note case final note?)
+        if (note case final note? when !compact)
           Text(
             note,
             maxLines: 1,
@@ -370,8 +377,9 @@ class _TitleLines extends StatelessWidget {
   }
 }
 
-class _Poster extends StatelessWidget {
-  const _Poster({required this.entry, required this.url});
+/// The poster of a title, or a mark for its kind.
+class WantedPoster extends StatelessWidget {
+  const WantedPoster({super.key, required this.entry, required this.url});
 
   final WatchlistEntry entry;
   final String? url;
@@ -448,9 +456,10 @@ class _RequestButtonState extends State<RequestButton> {
 
 /// Puts a title on the list, or takes it off.
 class WatchlistToggle extends StatelessWidget {
-  const WatchlistToggle({super.key, required this.entry});
+  const WatchlistToggle({super.key, required this.entry, this.size = WantedTitleCard._controlSize});
 
   final WatchlistEntry entry;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -465,7 +474,7 @@ class WatchlistToggle extends StatelessWidget {
       onPressed: toggle,
       child: GlassButton(
         round: true,
-        size: WantedTitleCard._controlSize,
+        size: size,
         tooltip: tooltip,
         onPressed: toggle,
         child: AppIcon(Symbols.bookmark_rounded, fill: listed ? 1 : 0, semanticLabel: tooltip),
@@ -546,13 +555,14 @@ class TitlePill extends StatelessWidget {
         ? content
         : Semantics(
             button: true,
-            child: _Hoverable(onTap: onTap, child: content),
+            child: WantedHover(onTap: onTap, child: content),
           );
   }
 }
 
-class _Hoverable extends StatefulWidget {
-  const _Hoverable({required this.child, required this.onTap, this.fill = false});
+/// Answers to the mouse: grows, or lights up where it would push others away.
+class WantedHover extends StatefulWidget {
+  const WantedHover({super.key, required this.child, required this.onTap, this.fill = false});
 
   final Widget child;
   final VoidCallback? onTap;
@@ -561,10 +571,10 @@ class _Hoverable extends StatefulWidget {
   final bool fill;
 
   @override
-  State<_Hoverable> createState() => _HoverableState();
+  State<WantedHover> createState() => _WantedHoverState();
 }
 
-class _HoverableState extends State<_Hoverable> {
+class _WantedHoverState extends State<WantedHover> {
   bool _hovered = false;
 
   @override
@@ -611,7 +621,7 @@ class WantedTitlePreview extends StatelessWidget {
             child: SizedBox(
               width: 44,
               height: 66,
-              child: _Poster(entry: entry, url: entry.posterUrl),
+              child: WantedPoster(entry: entry, url: entry.posterUrl),
             ),
           ),
           const SizedBox(width: 14),

@@ -36,14 +36,24 @@ RequestStanding standingOf(CatalogServerState? state) => switch (state) {
 };
 
 /// What [RequestDesk.browse] can be narrowed to.
-enum BrowseKind { all, movies, shows, anime }
+enum BrowseKind { all, movies, shows, anime, comingMovies, comingShows }
+
+/// A download that is running: how much of it is there, from 0 to 1, and when
+/// the rest will be, where that is known.
+typedef DownloadProgress = ({double done, DateTime? readyAt});
 
 /// How far something the person asked for has come.
 enum RequestProgress { waiting, onItsWay, partlyOnServer, onServer, declined, failed }
 
 /// Something the person asked for.
 class TitleRequest {
-  const TitleRequest({required this.id, required this.entry, required this.progress, this.seasons = const []});
+  const TitleRequest({
+    required this.id,
+    required this.entry,
+    required this.progress,
+    this.seasons = const [],
+    this.download,
+  });
 
   final int id;
 
@@ -51,6 +61,9 @@ class TitleRequest {
   final WatchlistEntry entry;
   final RequestProgress progress;
   final List<int> seasons;
+
+  /// Null while nothing is being downloaded, or nobody can tell.
+  final DownloadProgress? download;
 
   static TitleRequest? of(SeerrRequest request, SeerrProduct product) {
     final media = request.media;
@@ -75,7 +88,21 @@ class TitleRequest {
         SeerrRequestStatus.approved => RequestProgress.onItsWay,
       },
       seasons: [for (final season in request.seasons ?? const <SeerrRequestSeason>[]) season.seasonNumber]..sort(),
+      download: _download(request.is4k ?? false ? media.downloadStatus4k : media.downloadStatus),
     );
+  }
+
+  static DownloadProgress? _download(List<SeerrDownload>? files) {
+    var size = 0.0;
+    var left = 0.0;
+    DateTime? readyAt;
+    for (final file in files ?? const <SeerrDownload>[]) {
+      size += file.size ?? 0;
+      left += file.sizeLeft ?? 0;
+      final done = DateTime.tryParse(file.estimatedCompletionTime ?? '');
+      if (done != null && (readyAt == null || done.isAfter(readyAt))) readyAt = done;
+    }
+    return size <= 0 ? null : (done: (1 - left / size).clamp(0.0, 1.0), readyAt: readyAt);
   }
 }
 
@@ -250,17 +277,37 @@ class RequestDesk extends ChangeNotifier with DisposableChangeNotifierMixin {
 
   Future<List<CatalogItem>> trending() async => _remember((await source?.fetchRow(CatalogRowId.trending))?.items);
 
-  /// Popular titles, a page at a time.
-  Future<({List<CatalogItem> items, bool more})> browse(BrowseKind kind, {int page = 1}) async {
+  /// Popular titles, a page at a time. [genre], one of [genres], and [order]
+  /// are for films, series and anime; anime knows no genres.
+  Future<({List<CatalogItem> items, bool more})> browse(
+    BrowseKind kind, {
+    int page = 1,
+    int? genre,
+    SeerrOrder order = SeerrOrder.popular,
+  }) async {
     final source = this.source;
     if (source == null) return (items: const <CatalogItem>[], more: false);
     final found = await switch (kind) {
       BrowseKind.all => source.fetchRow(CatalogRowId.trending, page: page),
-      BrowseKind.movies => source.fetchRow(CatalogRowId.popularMovies, page: page),
-      BrowseKind.shows => source.fetchRow(CatalogRowId.popularShows, page: page),
-      BrowseKind.anime => source.fetchAnime(page: page),
+      BrowseKind.movies => source.fetchTitles(MediaKind.movie, page: page, genre: genre, order: order),
+      BrowseKind.shows => source.fetchTitles(MediaKind.show, page: page, genre: genre, order: order),
+      BrowseKind.anime => source.fetchAnime(page: page, order: order),
+      BrowseKind.comingMovies => source.fetchRow(CatalogRowId.upcomingMovies, page: page),
+      BrowseKind.comingShows => source.fetchRow(CatalogRowId.upcomingShows, page: page),
     };
     return (items: _remember(found.items), more: found.hasMore);
+  }
+
+  /// The genres of films or series.
+  Future<List<CatalogGenre>> genres(MediaKind kind) async => await source?.fetchGenres(kind) ?? const [];
+
+  /// Goes up with every title that was asked for through the app.
+  int get asked => _asked;
+  int _asked = 0;
+
+  void noteAsked() {
+    _asked++;
+    safeNotifyListeners();
   }
 
   /// What the person asked for, newest first.

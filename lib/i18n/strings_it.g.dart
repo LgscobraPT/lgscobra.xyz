@@ -76,6 +76,7 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$licenses$it licenses = _Translations$licenses$it._(_root);
 	@override late final _Translations$navigation$it navigation = _Translations$navigation$it._(_root);
 	@override late final _Translations$explore$it explore = _Translations$explore$it._(_root);
+	@override late final _Translations$requests$it requests = _Translations$requests$it._(_root);
 	@override late final _Translations$liveTv$it liveTv = _Translations$liveTv$it._(_root);
 	@override late final _Translations$collections$it collections = _Translations$collections$it._(_root);
 	@override late final _Translations$playlists$it playlists = _Translations$playlists$it._(_root);
@@ -1600,6 +1601,33 @@ class _Translations$explore$it extends Translations$explore$en {
 		one: '${n} risultato',
 		other: '${n} risultati',
 	);
+}
+
+// Path: requests
+class _Translations$requests$it extends Translations$requests$en {
+	_Translations$requests$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'Sorprendimi';
+	@override String get surpriseFound => 'Che ne dici di questo?';
+	@override String rank({required Object n}) => 'N. ${n} in questo momento';
+	@override String get topTen => 'Top 10 del momento';
+	@override String get more => 'Altro che si sta guardando';
+	@override String get byGenre => 'Scegli un genere';
+	@override String get allGenres => 'Tutti i generi';
+	@override String get comingSoon => 'Prossimamente';
+	@override String get inProgress => 'In corso';
+	@override String get notDone => 'Non andate a buon fine';
+	@override String get popular => 'Popolari';
+	@override String get bestRated => 'Più votati';
+	@override String get newest => 'Più recenti';
+	@override String get stepAsked => 'Richiesto';
+	@override String get stepApproved => 'Approvato';
+	@override String downloading({required Object percent}) => 'Download in corso, ${percent}%';
+	@override String readyIn({required Object time}) => 'pronto tra circa ${time}';
+	@override String outOn({required Object date}) => 'Uscita: ${date}';
 }
 
 // Path: liveTv
@@ -4852,6 +4880,24 @@ extension on TranslationsIt {
 			'explore.detail.relatedTitles' => 'Titoli correlati',
 			'explore.detail.background' => 'Contesto',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} risultato', other: '${n} risultati', ), 
+			'requests.surprise' => 'Sorprendimi',
+			'requests.surpriseFound' => 'Che ne dici di questo?',
+			'requests.rank' => ({required Object n}) => 'N. ${n} in questo momento',
+			'requests.topTen' => 'Top 10 del momento',
+			'requests.more' => 'Altro che si sta guardando',
+			'requests.byGenre' => 'Scegli un genere',
+			'requests.allGenres' => 'Tutti i generi',
+			'requests.comingSoon' => 'Prossimamente',
+			'requests.inProgress' => 'In corso',
+			'requests.notDone' => 'Non andate a buon fine',
+			'requests.popular' => 'Popolari',
+			'requests.bestRated' => 'Più votati',
+			'requests.newest' => 'Più recenti',
+			'requests.stepAsked' => 'Richiesto',
+			'requests.stepApproved' => 'Approvato',
+			'requests.downloading' => ({required Object percent}) => 'Download in corso, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'pronto tra circa ${time}',
+			'requests.outOn' => ({required Object date}) => 'Uscita: ${date}',
 			'liveTv.title' => 'TV in diretta',
 			'liveTv.guide' => 'Guida',
 			'liveTv.noChannels' => 'Nessun canale disponibile',
@@ -4924,6 +4970,8 @@ extension on TranslationsIt {
 			'liveTv.editRule' => 'Modifica regola',
 			'liveTv.editRuleAction' => 'Modifica',
 			'liveTv.recordingRuleUpdated' => 'Regola di registrazione aggiornata',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Aggiornamento della guida richiesto',
 			'liveTv.guideReloadFailed' => 'Impossibile aggiornare la guida',
 			'liveTv.rulesProcessRequested' => 'Rielaborazione delle regole richiesta',
@@ -4942,8 +4990,6 @@ extension on TranslationsIt {
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} ha restituito dati di riproduzione della TV in diretta non validi',
 			'liveTv.failedToStartChannel' => 'Impossibile avviare il canale in diretta',
 			'liveTv.failedToBuildStreamUrl' => 'Impossibile creare l\'URL dello stream',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Impossibile avviare il canale: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Impossibile cambiare canale: ${reason}',
 			'collections.title' => 'Raccolte',
@@ -5438,6 +5484,8 @@ extension on TranslationsIt {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Cache usata',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Limite cache',
 			'performanceOverlay.speed' => 'Velocità',
 			'performanceOverlay.player' => 'Lettore',
@@ -5456,8 +5504,6 @@ extension on TranslationsIt {
 			'externalPlayer.title' => 'Lettore esterno',
 			'externalPlayer.useExternalPlayer' => 'Usa un lettore esterno',
 			'externalPlayer.useExternalPlayerDescription' => 'Apri i video in un\'altra app',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.selectPlayer' => 'Seleziona il lettore',
 			'externalPlayer.customPlayers' => 'Lettori personalizzati',
 			'externalPlayer.systemDefault' => 'Predefinito di sistema',

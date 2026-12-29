@@ -16,6 +16,16 @@ import '../seerr/seerr_client.dart';
 import '../seerr/seerr_constants.dart';
 import 'catalog_source.dart';
 
+/// A genre titles can be narrowed to.
+class CatalogGenre {
+  const CatalogGenre({required this.id, required this.name, this.pictureUrl});
+
+  /// TMDB's id, which films and series do not share.
+  final int id;
+  final String name;
+  final String? pictureUrl;
+}
+
 /// [CatalogSource] backed by a Seerr instance's TMDB-based discover API.
 ///
 /// Wraps the catalog [SeerrClient] owned by `SeerrAccountProvider` (not owned
@@ -80,12 +90,48 @@ class SeerrCatalogSource implements CatalogSource {
     return _toPage(await results, await origin);
   }
 
-  /// Popular anime, series and films taking turns.
-  Future<CatalogPage> fetchAnime({int page = 1}) async {
+  /// Films or series, narrowed to a [genre] of [fetchGenres] and in [order].
+  Future<CatalogPage> fetchTitles(
+    MediaKind kind, {
+    int page = 1,
+    int? genre,
+    SeerrOrder order = SeerrOrder.popular,
+  }) async {
+    final results = kind == MediaKind.movie
+        ? client.getPopularMovies(page: page, genre: genre, order: order)
+        : client.getPopularTv(page: page, genre: genre, order: order);
+    final origin = _tmdbImageOrigin();
+    return _toPage(await results, await origin);
+  }
+
+  /// The genres of films or series, each with a picture.
+  Future<List<CatalogGenre>> fetchGenres(MediaKind kind) async {
+    final results = kind == MediaKind.movie ? client.getMovieGenres() : client.getTvGenres();
+    final origin = _tmdbImageOrigin();
+    final genres = await results;
+    final imageOrigin = await origin;
+    // The same title is popular in several genres; each gets its own picture.
+    final used = <String>{};
+    return [
+      for (final genre in genres)
+        CatalogGenre(
+          id: genre.id,
+          name: genre.name,
+          pictureUrl: _tmdbImageUrl(
+            imageOrigin,
+            genre.backdropPaths.where(used.add).firstOrNull ?? genre.backdropPaths.firstOrNull,
+            'w780',
+          ),
+        ),
+    ];
+  }
+
+  /// Anime in [order], series and films taking turns.
+  Future<CatalogPage> fetchAnime({int page = 1, SeerrOrder order = SeerrOrder.popular}) async {
     const keyword = SeerrConstants.animeKeywordId;
     final (series, films, origin) = await (
-      client.getPopularTv(page: page, keyword: keyword),
-      client.getPopularMovies(page: page, keyword: keyword),
+      client.getPopularTv(page: page, keyword: keyword, order: order),
+      client.getPopularMovies(page: page, keyword: keyword, order: order),
       _tmdbImageOrigin(),
     ).wait;
     final shows = _toPage(series, origin, anime: true).items;
