@@ -56,8 +56,10 @@ class EpisodeNumbers {
   }
 
   bool contains(ServerEpisode episode) {
+    // Also one that had no number yet when it was first listed.
+    if (_ids.contains(episode.id)) return true;
     final number = episode.number;
-    if (number == null) return _ids.contains(episode.id);
+    if (number == null) return false;
     final season = _seasons[episode.season ?? 1];
     if (season == null || !season.contains(number)) return false;
     final last = episode.lastNumber;
