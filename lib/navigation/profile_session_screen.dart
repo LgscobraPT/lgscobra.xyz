@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 
+import '../alerts/episode_alerts.dart';
+import '../alerts/episode_watcher.dart';
 import '../connection/connection_registry.dart';
 import '../focus/covered_route_focus_boundary.dart';
 import '../focus/key_event_utils.dart';
@@ -239,6 +241,10 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                 },
               ),
               ChangeNotifierProvider(
+                create: (context) =>
+                    EpisodeAlerts(profileId: activeId ?? '', prefs: context.read<StorageService>().prefs),
+              ),
+              ChangeNotifierProvider(
                 create: (context) {
                   final servers = context.read<MultiServerProvider>();
                   return RequestDesk(
@@ -372,11 +378,13 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
               ),
             ],
             child: WatchNoticeListener(
-              child: CoveredRouteFocusBoundary(
-                child: _ProfileSessionNavigator(
-                  isOfflineMode: widget.isOfflineMode,
-                  initialPromptHandled: initialPromptHandled,
-                  profileShellBuilder: widget.profileShellBuilder,
+              child: EpisodeWatcher(
+                child: CoveredRouteFocusBoundary(
+                  child: _ProfileSessionNavigator(
+                    isOfflineMode: widget.isOfflineMode,
+                    initialPromptHandled: initialPromptHandled,
+                    profileShellBuilder: widget.profileShellBuilder,
+                  ),
                 ),
               ),
             ),

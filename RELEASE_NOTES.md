@@ -2,6 +2,31 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.39.0
+
+- Discord can show what you are watching: the title with its poster, how far in you are and when it ends. Paused, it says where you stopped. For the app on computers.
+- The app asks once whether you want that. The switch is in Settings, Services.
+- In a Watch Together room your Discord status has a button that brings friends straight into the room, on a computer or an Android phone. Lock the room and the button goes away.
+- New episode alerts: the app tells you when a series or anime on your watchlist gets a new episode on the server, and when one you were waiting for arrives there.
+- The Watchlist button shows how many series have something new, and the page opens with a row of the new episodes, one press away from playing.
+- When the app is not in front, Windows shows a notification. Phones also look while the app is closed, about once an hour. Pressing a notification opens the series.
+- Settings, General has a switch to turn the alerts off.
+- Open a film, series or anime from the library on a computer and a piece of the title itself plays in the picture, straight from the server. It starts much sooner than a YouTube trailer, works for titles that have none, and simply goes on when you come from a poster that was already playing it. After a minute the picture comes back. The trailer is still there, behind its button.
+- Titles that are only in Requests still play their trailer. It starts sooner, and the pause button YouTube puts in the middle stays out of sight.
+- The stop button is gone. While something plays, only its sound button stands next to the others.
+- No more blue bar on top: the picture on Movies, Shows and Anime runs up behind the menu as it does on Home, and on the page of a title it fills the window to the top edge, also for films with black bars.
+- The Requests page has come to life: popular titles you can ask for take turns on a large picture, followed by the top 10, genres to look through, what is popular, and what is coming soon with its date.
+- Surprise me picks a title for you when you have nothing in mind.
+- See at a glance how far each of your requests is, from asked for to on the server, and how much of it has been downloaded where the server can tell. What has arrived starts playing right from there.
+- Films, series and anime can be ordered by popular, best rated and newest, films and series also by genre.
+- In a narrower window the top bar keeps every page: what does not fit is in a "…" menu.
+- Escape goes back on every page.
+- Subtitles move up while the player's buttons show, so they are no longer covered.
+- When the server can't be reached, the app says so and offers to reconnect, instead of showing an empty Downloads page.
+- A space typed after the user name no longer makes the password fail.
+- Year in review is only offered once something was watched.
+- Settings no longer offer adding other servers, or crash reports that went nowhere.
+
 ## 2.37.0
 
 - Open a film, series or anime and its trailer plays in the big picture, on its page in the library and in Requests alike. Titles without a trailer keep their picture.

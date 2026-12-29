@@ -3,6 +3,7 @@
     "popularNow": "",
     "highlights": "",
     "moreInfo": "",
+    "serverAway": "",
     "welcomeTitle": "",
     "welcomeSubtitle": "",
     "postersTitle": "",
@@ -12,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Trailere på titelsider",
-    "autoplayTrailersHint": "Afspil traileren i billedet, når du åbner en film, serie eller anime",
-    "stopTrailer": "Stop trailer"
+    "autoplayTrailersHint": "Afspil et klip eller en trailer i billedet, når du åbner en film, serie eller anime"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "Overrask mig",
+    "surpriseFound": "Hvad med denne?",
+    "rank": "Nr. ${n} lige nu",
+    "topTen": "Top 10 lige nu",
+    "more": "Mere, som folk ser",
+    "byGenre": "Vælg en genre",
+    "allGenres": "Alle genrer",
+    "comingSoon": "Kommer snart",
+    "inProgress": "I gang",
+    "notDone": "Blev ikke til noget",
+    "popular": "Populære",
+    "bestRated": "Bedst bedømt",
+    "newest": "Nyeste",
+    "stepAsked": "Ønsket",
+    "stepApproved": "Godkendt",
+    "downloading": "Henter, ${percent} %",
+    "readyIn": "klar om cirka ${time}",
+    "outOn": "Udkommer ${date}"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "Live TV",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
   },
   "yearReview": {
     "title": "",

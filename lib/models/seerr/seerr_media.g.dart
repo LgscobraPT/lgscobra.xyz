@@ -48,6 +48,19 @@ SeerrMediaInfo _$SeerrMediaInfoFromJson(Map<String, dynamic> json) =>
       requests: (json['requests'] as List<dynamic>?)
           ?.map((e) => SeerrRequest.fromJson(e as Map<String, dynamic>))
           .toList(),
+      downloadStatus: (json['downloadStatus'] as List<dynamic>?)
+          ?.map((e) => SeerrDownload.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      downloadStatus4k: (json['downloadStatus4k'] as List<dynamic>?)
+          ?.map((e) => SeerrDownload.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+SeerrDownload _$SeerrDownloadFromJson(Map<String, dynamic> json) =>
+    SeerrDownload(
+      size: json['size'] as num?,
+      sizeLeft: json['sizeLeft'] as num?,
+      estimatedCompletionTime: json['estimatedCompletionTime'] as String?,
     );
 
 SeerrSeasonInfo _$SeerrSeasonInfoFromJson(Map<String, dynamic> json) =>

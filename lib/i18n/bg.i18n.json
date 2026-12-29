@@ -3,6 +3,7 @@
     "popularNow": "",
     "highlights": "",
     "moreInfo": "",
+    "serverAway": "",
     "welcomeTitle": "",
     "welcomeSubtitle": "",
     "postersTitle": "",
@@ -12,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Трейлъри на страниците",
-    "autoplayTrailersHint": "Пускай трейлъра в картината при отваряне на филм, сериал или аниме",
-    "stopTrailer": "Спри трейлъра"
+    "autoplayTrailersHint": "Пускай откъс или трейлър в картината при отваряне на филм, сериал или аниме"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "Изненадай ме",
+    "surpriseFound": "Какво ще кажеш за това?",
+    "rank": "№ ${n} в момента",
+    "topTen": "Топ 10 в момента",
+    "more": "Какво още се гледа",
+    "byGenre": "Избери жанр",
+    "allGenres": "Всички жанрове",
+    "comingSoon": "Очаквайте скоро",
+    "inProgress": "В процес",
+    "notDone": "Не се получиха",
+    "popular": "Популярни",
+    "bestRated": "С най-висока оценка",
+    "newest": "Най-нови",
+    "stepAsked": "Поискано",
+    "stepApproved": "Одобрено",
+    "downloading": "Изтегляне, ${percent}%",
+    "readyIn": "готово след около ${time}",
+    "outOn": "Излиза на ${date}"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "Телевизия на живо",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
   },
   "yearReview": {
     "title": "",

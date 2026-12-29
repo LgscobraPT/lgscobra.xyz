@@ -3,6 +3,7 @@
     "popularNow": "",
     "highlights": "",
     "moreInfo": "",
+    "serverAway": "",
     "welcomeTitle": "",
     "welcomeSubtitle": "",
     "postersTitle": "",
@@ -12,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Трейлеры на страницах",
-    "autoplayTrailersHint": "Воспроизводить трейлер на изображении при открытии фильма, сериала или аниме",
-    "stopTrailer": "Остановить трейлер"
+    "autoplayTrailersHint": "Воспроизводить фрагмент или трейлер на изображении при открытии фильма, сериала или аниме"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1774,7 +1774,40 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "Удиви меня",
+    "surpriseFound": "Как насчёт этого?",
+    "rank": "№ ${n} сейчас",
+    "topTen": "Топ-10 сейчас",
+    "more": "Что ещё смотрят",
+    "byGenre": "Выберите жанр",
+    "allGenres": "Все жанры",
+    "comingSoon": "Скоро",
+    "inProgress": "В процессе",
+    "notDone": "Не получилось",
+    "popular": "Популярное",
+    "bestRated": "С высокой оценкой",
+    "newest": "Новинки",
+    "stepAsked": "Запрошено",
+    "stepApproved": "Одобрено",
+    "downloading": "Загрузка, ${percent}%",
+    "readyIn": "будет готово примерно через ${time}",
+    "outOn": "Выходит ${date}"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "ТВ в прямом эфире",
@@ -2784,6 +2817,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
   },
   "yearReview": {
     "title": "",

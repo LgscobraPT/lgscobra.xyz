@@ -1,7 +1,7 @@
 part of '../../jellyfin_client.dart';
 
 /// Rows picked from everything a library holds (see [ShelfSource]).
-mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource, LibraryTitlesSource {
+mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource, LibraryTitlesSource, EpisodeSource {
   static const _knownFor = Duration(hours: 2);
   static const _mostTitles = 6000;
   static const _idsPerRequest = 80;
@@ -98,6 +98,55 @@ mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource, 
       for (final id in ids)
         if (rows[id] case final row?) ?_mapItem(row),
     ];
+  }
+
+  @override
+  Future<Map<String, String>> fetchSeriesMarks(List<String> seriesIds) async {
+    final marks = <String, String>{};
+    for (var start = 0; start < seriesIds.length; start += _idsPerRequest) {
+      final rows = await _fetchRows('/Items', {
+        'userId': connection.userId,
+        'Ids': seriesIds.skip(start).take(_idsPerRequest).join(','),
+        // The count alone misses one episode replacing another. The date alone
+        // misses files older than the newest one: it is the file's own.
+        'Fields': 'RecursiveItemCount,DateLastMediaAdded',
+        'EnableImages': 'false',
+        'EnableTotalRecordCount': 'false',
+      });
+      for (final row in rows) {
+        if (row['Id'] case final String id) marks[id] = '${row['RecursiveItemCount']}/${row['DateLastMediaAdded']}';
+      }
+    }
+    return marks;
+  }
+
+  @override
+  Future<List<ServerEpisode>> fetchEpisodesOf(String seriesId) async {
+    final rows = await _fetchRows('/Shows/$seriesId/Episodes', {
+      'userId': connection.userId,
+      'isMissing': 'false',
+      'enableImages': 'false',
+      'enableUserData': 'false',
+    });
+    return [
+      for (final row in rows)
+        if (row case {'Id': final String id} when row['LocationType'] != 'Virtual')
+          ServerEpisode(
+            id: id,
+            season: (row['ParentIndexNumber'] as num?)?.toInt(),
+            number: (row['IndexNumber'] as num?)?.toInt(),
+            lastNumber: (row['IndexNumberEnd'] as num?)?.toInt(),
+          ),
+    ];
+  }
+
+  Future<List<Map<String, dynamic>>> _fetchRows(String path, Map<String, String> query) async {
+    final response = await _http.get(path, queryParameters: query, timeout: const Duration(seconds: 20));
+    throwIfHttpError(response);
+    final data = response.data;
+    final rows = data is Map<String, dynamic> ? data['Items'] : null;
+    if (rows is! List) throw const FormatException('The server sent no list');
+    return rows.whereType<Map<String, dynamic>>().toList();
   }
 
   Future<Map<String, Map<String, dynamic>>> _rowsById(List<String> ids) async {

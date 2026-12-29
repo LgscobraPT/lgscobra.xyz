@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io' show Platform;
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
@@ -9,6 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
+import '../alerts/new_episodes_mark.dart';
 import '../focus/input_mode_tracker.dart';
 import '../i18n/strings.g.dart';
 import '../media/media_library.dart';
@@ -78,16 +78,28 @@ class TopNavigationBar extends StatefulWidget {
 }
 
 class _NavEntry {
-  const _NavEntry({required this.key, required this.label, required this.selected, required this.onTap});
+  const _NavEntry({
+    required this.key,
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+    this.tab,
+  });
 
   final String key;
   final String label;
+
+  /// Shown where the entry stands in the menu instead of in the bar.
+  final IconData icon;
   final bool selected;
   final VoidCallback onTap;
+  final NavigationTabId? tab;
 }
 
 class TopNavigationBarState extends State<TopNavigationBar> implements MainNavigationFocus {
   static const _home = 'tab:discover';
+  static const _more = 'more';
 
   final Map<String, FocusNode> _nodes = {};
   final Map<String, GlobalKey> _itemKeys = {};
@@ -113,7 +125,10 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
   String? get lastFocusedKey => null;
 
   @override
-  void focusActiveItem({String? targetKey}) => _node(targetKey ?? _selectedKey ?? _home).requestFocus();
+  void focusActiveItem({String? targetKey}) {
+    final wanted = targetKey ?? _selectedKey ?? _home;
+    _node(_order.contains(wanted) || !_order.contains(_more) ? wanted : _more).requestFocus();
+  }
 
   @override
   void focusHomeItem() => _node(_order.isEmpty ? _home : _order.first).requestFocus();
@@ -231,48 +246,42 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
     final hidden = context.watch<HiddenLibrariesProvider>().hiddenLibraryKeys;
     final libraries = [
       for (final library in context.watch<LibrariesProvider>().libraries)
-        if (!hidden.contains(library.globalKey)) library,
+        if (!widget.isOffline && !hidden.contains(library.globalKey)) library,
     ];
     final profiles = context.watch<ActiveProfileProvider>();
     final watchTogether = context.watch<WatchTogetherProvider>();
-    final width = MediaQuery.sizeOf(context).width;
-    // Labels need roughly this much each before they would meet the actions.
-    final inlineCount = widget.isOffline
-        ? 0
-        : math.min(TopNavigationBar.maxInlineLibraries, math.max(0, ((width - 730) / 110).floor()));
-    final inline = libraries.take(inlineCount).toList();
-    final overflow = libraries.skip(inlineCount).toList();
     final tabIds = {for (final tab in widget.tabs) tab.id};
 
+    // Libraries beyond the first few always live in the menu.
+    const inlineLibraries = TopNavigationBar.maxInlineLibraries;
+    _NavEntry libraryEntry(MediaLibrary library) => _NavEntry(
+      key: 'library:${library.globalKey}',
+      label: library.title,
+      icon: ContentTypeHelper.getLibraryIcon(library.kind.id),
+      selected: widget.selectedTab == NavigationTabId.libraries && widget.selectedLibraryKey == library.globalKey,
+      onTap: () => widget.onLibrarySelected(library.globalKey),
+    );
     final entries = <_NavEntry>[
       for (final tab in widget.tabs)
-        if (tab.id == NavigationTabId.libraries) ...[
-          for (final library in inline)
-            _NavEntry(
-              key: 'library:${library.globalKey}',
-              label: library.title,
-              selected:
-                  widget.selectedTab == NavigationTabId.libraries && widget.selectedLibraryKey == library.globalKey,
-              onTap: () => widget.onLibrarySelected(library.globalKey),
-            ),
-        ] else if (tab.id != NavigationTabId.search && tab.id != NavigationTabId.settings)
+        if (tab.id == NavigationTabId.libraries)
+          ...libraries.take(inlineLibraries).map(libraryEntry)
+        else if (tab.id != NavigationTabId.search && tab.id != NavigationTabId.settings)
           _NavEntry(
             key: 'tab:${tab.id.name}',
+            tab: tab.id,
             label: tab.getLabel(),
+            icon: tab.icon,
             selected: widget.selectedTab == tab.id,
             onTap: () => widget.onDestinationSelected(tab.id),
           ),
     ];
-    _selectedKey = entries.where((entry) => entry.selected).firstOrNull?.key;
-    _order = [
-      for (final entry in entries) entry.key,
-      if (overflow.isNotEmpty) 'more',
+    final menuOnly = libraries.skip(inlineLibraries).map(libraryEntry).toList();
+    final trailingOrder = [
       if (widget.isOffline) 'reconnect',
       if (tabIds.contains(NavigationTabId.search)) 'search',
       if (!widget.isOffline) 'together',
       'user',
     ];
-    _measureIndicator();
 
     final fullscreen = FullscreenStateManager().isFullscreen;
     final trailing = WindowFrame.enabled && !fullscreen ? WindowFrame.controlsWidth + 12 : 24.0;
@@ -309,43 +318,19 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
               SvgPicture.asset('assets/lgscobra.svg', height: 34, excludeFromSemantics: true),
               const SizedBox(width: 22),
               Expanded(
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Stack(
-                    key: _stripKey,
-                    alignment: Alignment.centerLeft,
-                    children: [
-                      if (_indicator case final rect?)
-                        AnimatedPositioned(
-                          duration: tk.expressive,
-                          curve: Easing.emphasizedDecelerate,
-                          left: rect.left,
-                          top: rect.top,
-                          width: rect.width,
-                          height: rect.height,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              gradient: tk.aurora,
-                              borderRadius: BorderRadius.circular(rect.height / 2),
-                              boxShadow: [BoxShadow(color: tk.auroraColors[1].withValues(alpha: 0.4), blurRadius: 16)],
-                            ),
-                          ),
-                        ),
-                      Row(
-                        children: [
-                          for (final entry in entries)
-                            _NavLabel(
-                              key: _itemKeys.putIfAbsent(entry.key, GlobalKey.new),
-                              label: entry.label,
-                              selected: entry.selected,
-                              focusNode: _node(entry.key),
-                              onTap: entry.onTap,
-                            ),
-                          if (overflow.isNotEmpty) _buildMore(overflow),
-                        ],
-                      ),
-                    ],
-                  ),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final shown = _countThatFit(
+                      context,
+                      entries,
+                      constraints.maxWidth,
+                      menuNeeded: menuOnly.isNotEmpty,
+                    );
+                    return _buildStrip(context, entries.take(shown).toList(), [
+                      ...menuOnly,
+                      ...entries.skip(shown),
+                    ], trailingOrder);
+                  },
                 ),
               ),
               if (widget.isOffline)
@@ -400,24 +385,101 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
     );
   }
 
-  Widget _buildMore(List<MediaLibrary> overflow) {
-    return Focus(
-      focusNode: _node('more'),
-      onKeyEvent: (_, event) => _activate(event, () => _moreKey.currentState?.showButtonMenu()),
-      child: AppMenuButton<String>(
-        key: _moreKey,
-        tooltip: t.navigation.libraries,
-        icon: const AppIcon(Symbols.more_horiz_rounded),
-        entriesBuilder: (_) => [
-          for (final library in overflow)
-            AppMenuItem<String>(
-              value: library.globalKey,
-              icon: ContentTypeHelper.getLibraryIcon(library.kind.id),
-              label: library.title,
-              selected: widget.selectedLibraryKey == library.globalKey,
+  /// How many of [entries] fit side by side in [width]. The rest go to the
+  /// menu, which then needs its own room.
+  int _countThatFit(BuildContext context, List<_NavEntry> entries, double width, {required bool menuNeeded}) {
+    final painter = TextPainter(
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    );
+    final ends = <double>[];
+    var end = 0.0;
+    for (final entry in entries) {
+      painter
+        ..text = TextSpan(text: entry.label, style: _NavLabel.textStyle)
+        ..layout();
+      ends.add(end += painter.width.ceilToDouble() + _NavLabel.sidePadding);
+    }
+    painter.dispose();
+    if (!menuNeeded && end <= width) return entries.length;
+    return ends.where((end) => end <= width - _moreWidth).length;
+  }
+
+  static const double _moreWidth = 48;
+
+  Widget _buildStrip(BuildContext context, List<_NavEntry> shown, List<_NavEntry> inMenu, List<String> trailingOrder) {
+    final tk = tokens(context);
+    _selectedKey = shown.where((entry) => entry.selected).firstOrNull?.key;
+    if (_selectedKey == null && inMenu.any((entry) => entry.selected)) _selectedKey = _more;
+    _order = [for (final entry in shown) entry.key, if (inMenu.isNotEmpty) _more, ...trailingOrder];
+    _measureIndicator();
+    // Scrolls only so that a font wider than measured is cut, not an error.
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Stack(
+        key: _stripKey,
+        alignment: Alignment.centerLeft,
+        children: [
+          if (_indicator case final rect?)
+            AnimatedPositioned(
+              duration: tk.expressive,
+              curve: Easing.emphasizedDecelerate,
+              left: rect.left,
+              top: rect.top,
+              width: rect.width,
+              height: rect.height,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: tk.aurora,
+                  borderRadius: BorderRadius.circular(rect.height / 2),
+                  boxShadow: [BoxShadow(color: tk.auroraColors[1].withValues(alpha: 0.4), blurRadius: 16)],
+                ),
+              ),
             ),
+          Row(
+            children: [
+              for (final entry in shown)
+                _NavLabel(
+                  key: _itemKeys.putIfAbsent(entry.key, GlobalKey.new),
+                  label: entry.label,
+                  tab: entry.tab,
+                  selected: entry.selected,
+                  focusNode: _node(entry.key),
+                  onTap: entry.onTap,
+                ),
+              if (inMenu.isNotEmpty) _buildMore(context, inMenu),
+            ],
+          ),
         ],
-        onSelected: widget.onLibrarySelected,
+      ),
+    );
+  }
+
+  Widget _buildMore(BuildContext context, List<_NavEntry> entries) {
+    final tk = tokens(context);
+    final selected = entries.any((entry) => entry.selected);
+    return SizedBox(
+      width: _moreWidth,
+      child: Focus(
+        focusNode: _node(_more),
+        onKeyEvent: (_, event) => _activate(event, () => _moreKey.currentState?.showButtonMenu()),
+        child: AppMenuButton<String>(
+          key: _moreKey,
+          tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
+          // The number of new episodes goes where the watchlist went.
+          icon: NewEpisodesMark(
+            tab: entries.any((entry) => entry.tab == NavigationTabId.watchlist)
+                ? NavigationTabId.watchlist
+                : NavigationTabId.libraries,
+            child: AppIcon(Symbols.more_horiz_rounded, color: selected ? tk.accent : null),
+          ),
+          entriesBuilder: (_) => [
+            for (final entry in entries)
+              AppMenuItem<String>(value: entry.key, icon: entry.icon, label: entry.label, selected: entry.selected),
+          ],
+          onSelected: (key) => entries.where((entry) => entry.key == key).firstOrNull?.onTap(),
+        ),
       ),
     );
   }
@@ -441,9 +503,16 @@ class _NavLabel extends StatefulWidget {
     required this.selected,
     required this.focusNode,
     required this.onTap,
+    this.tab,
   });
 
+  static const textStyle = TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600);
+
+  /// What the pill adds to the width of its text: padding and ring.
+  static const double sidePadding = 36;
+
   final String label;
+  final NavigationTabId? tab;
   final bool selected;
   final FocusNode focusNode;
   final VoidCallback onTap;
@@ -489,8 +558,15 @@ class _NavLabelState extends State<_NavLabel> {
               ),
               child: AnimatedDefaultTextStyle(
                 duration: tk.normal,
-                style: TextStyle(color: color, fontSize: 14.5, fontWeight: FontWeight.w600),
-                child: Text(widget.label, maxLines: 1),
+                style: _NavLabel.textStyle.copyWith(color: color),
+                child: switch (widget.tab) {
+                  final tab? => NewEpisodesMark(
+                    tab: tab,
+                    offset: const Offset(13, -7),
+                    child: Text(widget.label, maxLines: 1),
+                  ),
+                  null => Text(widget.label, maxLines: 1),
+                },
               ),
             ),
           ),

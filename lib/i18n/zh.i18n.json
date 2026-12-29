@@ -3,6 +3,7 @@
     "popularNow": "",
     "highlights": "",
     "moreInfo": "",
+    "serverAway": "",
     "welcomeTitle": "",
     "welcomeSubtitle": "",
     "postersTitle": "",
@@ -12,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "作品页面预告片",
-    "autoplayTrailersHint": "打开电影、剧集或动漫时在画面中播放预告片",
-    "stopTrailer": "停止预告片"
+    "autoplayTrailersHint": "打开电影、剧集或动漫时在画面中播放片段或预告片"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "给我惊喜",
+    "surpriseFound": "这部怎么样？",
+    "rank": "当前第 ${n} 名",
+    "topTen": "当前十大热门",
+    "more": "大家还在看",
+    "byGenre": "选择类型",
+    "allGenres": "所有类型",
+    "comingSoon": "即将上映",
+    "inProgress": "进行中",
+    "notDone": "未能完成",
+    "popular": "热门",
+    "bestRated": "评分最高",
+    "newest": "最新",
+    "stepAsked": "已请求",
+    "stepApproved": "已批准",
+    "downloading": "正在下载 ${percent}%",
+    "readyIn": "约 ${time}后就绪",
+    "outOn": "${date} 上映"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "直播电视",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
   },
   "yearReview": {
     "title": "",

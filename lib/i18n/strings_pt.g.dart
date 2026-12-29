@@ -76,6 +76,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$licenses$pt licenses = Translations$licenses$pt.internal(_root);
 	@override late final Translations$navigation$pt navigation = Translations$navigation$pt.internal(_root);
 	@override late final Translations$explore$pt explore = Translations$explore$pt.internal(_root);
+	@override late final Translations$requests$pt requests = Translations$requests$pt.internal(_root);
 	@override late final Translations$liveTv$pt liveTv = Translations$liveTv$pt.internal(_root);
 	@override late final Translations$collections$pt collections = Translations$collections$pt.internal(_root);
 	@override late final Translations$playlists$pt playlists = Translations$playlists$pt.internal(_root);
@@ -94,6 +95,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$seerr$pt seerr = Translations$seerr$pt.internal(_root);
 	@override late final Translations$services$pt services = Translations$services$pt.internal(_root);
 	@override late final Translations$addServer$pt addServer = Translations$addServer$pt.internal(_root);
+	@override late final Translations$discord$pt discord = Translations$discord$pt.internal(_root);
 	@override late final Translations$yearReview$pt yearReview = Translations$yearReview$pt.internal(_root);
 }
 
@@ -107,6 +109,7 @@ class Translations$cinema$pt extends Translations$cinema$en {
 	@override String get popularNow => 'Em alta no mundo todo';
 	@override String get highlights => 'Destaques';
 	@override String get moreInfo => 'Mais informações';
+	@override String get serverAway => 'Não é possível conectar ao servidor agora. O app se reconecta sozinho assim que puder.';
 	@override String get welcomeTitle => 'O que vamos ver hoje?';
 	@override String get welcomeSubtitle => 'Entre e continue de onde parou.';
 	@override String get postersTitle => 'Seus filmes na página de login';
@@ -116,8 +119,7 @@ class Translations$cinema$pt extends Translations$cinema$en {
 	@override String get postersFailed => 'O servidor não aceitou a alteração.';
 	@override String get signInPage => 'Página de login';
 	@override String get autoplayTrailers => 'Trailers nas páginas dos títulos';
-	@override String get autoplayTrailersHint => 'Reproduzir o trailer na imagem ao abrir um filme, uma série ou um anime';
-	@override String get stopTrailer => 'Parar trailer';
+	@override String get autoplayTrailersHint => 'Reproduzir um trecho ou o trailer na imagem ao abrir um filme, uma série ou um anime';
 }
 
 // Path: app
@@ -1660,6 +1662,33 @@ class Translations$explore$pt extends Translations$explore$en {
 	);
 }
 
+// Path: requests
+class Translations$requests$pt extends Translations$requests$en {
+	Translations$requests$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'Me surpreenda';
+	@override String get surpriseFound => 'Que tal este?';
+	@override String rank({required Object n}) => 'Nº ${n} no momento';
+	@override String get topTen => 'Top 10 do momento';
+	@override String get more => 'Mais do que estão assistindo';
+	@override String get byGenre => 'Escolha um gênero';
+	@override String get allGenres => 'Todos os gêneros';
+	@override String get comingSoon => 'Em breve';
+	@override String get inProgress => 'Em andamento';
+	@override String get notDone => 'Não avançaram';
+	@override String get popular => 'Populares';
+	@override String get bestRated => 'Mais bem avaliados';
+	@override String get newest => 'Mais recentes';
+	@override String get stepAsked => 'Pedido';
+	@override String get stepApproved => 'Aprovado';
+	@override String downloading({required Object percent}) => 'Baixando, ${percent}%';
+	@override String readyIn({required Object time}) => 'pronto em cerca de ${time}';
+	@override String outOn({required Object date}) => 'Estreia em ${date}';
+}
+
 // Path: liveTv
 class Translations$liveTv$pt extends Translations$liveTv$en {
 	Translations$liveTv$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
@@ -2548,6 +2577,24 @@ class Translations$addServer$pt extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'O servidor redirecionou para outro host. Insira diretamente a URL final do ${product}.';
 	@override String get redirectInsecure => 'O servidor redirecionou de HTTPS para uma URL insegura';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'O servidor redirecionou para uma URL não compatível. Insira diretamente a URL final do ${product}.';
+}
+
+// Path: discord
+class Translations$discord$pt extends Translations$discord$en {
+	Translations$discord$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get browsing => 'A escolher o que ver';
+	@override String get inRoom => 'Ver juntos';
+	@override String get waitingForFriends => 'À espera que os amigos entrem';
+	@override String pausedAt({required Object time}) => 'Em pausa em ${time}';
+	@override String endsAt({required Object time}) => 'Termina às ${time}';
+	@override String get join => 'Entrar e ver juntos';
+	@override String get offerTitle => 'Mostrar no Discord o que está a ver?';
+	@override String get offer => 'Com a aplicação aberta, o seu estado no Discord mostra o título e a capa, em que ponto vai e a que horas termina. Numa sala de Ver juntos tem também um botão para entrar, para quem conseguir ver o seu estado. Pode mudar isto em qualquer altura nas Definições, em Serviços.';
+	@override String get offerAccept => 'Mostrar';
 }
 
 // Path: yearReview
@@ -3573,6 +3620,7 @@ extension on TranslationsPt {
 			'cinema.popularNow' => 'Em alta no mundo todo',
 			'cinema.highlights' => 'Destaques',
 			'cinema.moreInfo' => 'Mais informações',
+			'cinema.serverAway' => 'Não é possível conectar ao servidor agora. O app se reconecta sozinho assim que puder.',
 			'cinema.welcomeTitle' => 'O que vamos ver hoje?',
 			'cinema.welcomeSubtitle' => 'Entre e continue de onde parou.',
 			'cinema.postersTitle' => 'Seus filmes na página de login',
@@ -3582,8 +3630,7 @@ extension on TranslationsPt {
 			'cinema.postersFailed' => 'O servidor não aceitou a alteração.',
 			'cinema.signInPage' => 'Página de login',
 			'cinema.autoplayTrailers' => 'Trailers nas páginas dos títulos',
-			'cinema.autoplayTrailersHint' => 'Reproduzir o trailer na imagem ao abrir um filme, uma série ou um anime',
-			'cinema.stopTrailer' => 'Parar trailer',
+			'cinema.autoplayTrailersHint' => 'Reproduzir um trecho ou o trailer na imagem ao abrir um filme, uma série ou um anime',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ícone do app',
 			'appIcon.defaultIcon' => 'Padrão',
@@ -5077,6 +5124,24 @@ extension on TranslationsPt {
 			'explore.detail.relatedTitles' => 'Títulos relacionados',
 			'explore.detail.background' => 'Contexto',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} resultado', other: '${n} resultados', ), 
+			'requests.surprise' => 'Me surpreenda',
+			'requests.surpriseFound' => 'Que tal este?',
+			'requests.rank' => ({required Object n}) => 'Nº ${n} no momento',
+			'requests.topTen' => 'Top 10 do momento',
+			'requests.more' => 'Mais do que estão assistindo',
+			'requests.byGenre' => 'Escolha um gênero',
+			'requests.allGenres' => 'Todos os gêneros',
+			'requests.comingSoon' => 'Em breve',
+			'requests.inProgress' => 'Em andamento',
+			'requests.notDone' => 'Não avançaram',
+			'requests.popular' => 'Populares',
+			'requests.bestRated' => 'Mais bem avaliados',
+			'requests.newest' => 'Mais recentes',
+			'requests.stepAsked' => 'Pedido',
+			'requests.stepApproved' => 'Aprovado',
+			'requests.downloading' => ({required Object percent}) => 'Baixando, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'pronto em cerca de ${time}',
+			'requests.outOn' => ({required Object date}) => 'Estreia em ${date}',
 			'liveTv.title' => 'TV ao Vivo',
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
@@ -5092,6 +5157,8 @@ extension on TranslationsPt {
 			'liveTv.unknownChannel' => 'Canal desconhecido',
 			'liveTv.live' => 'AO VIVO',
 			'liveTv.reloadGuide' => 'Recarregar Guia',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.searchGuide' => 'Buscar no guia',
 			'liveTv.searchHint' => 'Buscar canais e programas',
 			'liveTv.searchNoResults' => ({required Object query}) => 'Nenhuma correspondência para "${query}"',
@@ -5110,8 +5177,6 @@ extension on TranslationsPt {
 			'liveTv.watchChannel' => 'Assistir ao canal',
 			'liveTv.favorites' => 'Favoritos',
 			'liveTv.reorderFavorites' => 'Reordenar favoritos',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.noFavoriteChannels' => 'Nenhum canal favorito',
 			'liveTv.noFavoriteChannelsHint' => 'Mostre todos os canais e mantenha um canal pressionado para adicioná-lo aos favoritos.',
 			'liveTv.showAllChannels' => 'Mostrar todos os canais',
@@ -5606,6 +5671,8 @@ extension on TranslationsPt {
 			'companionRemote.pairing.searchingForDevices' => 'Procurando dispositivos...',
 			'companionRemote.pairing.noDevicesFound' => 'Nenhum dispositivo encontrado na sua rede',
 			'companionRemote.pairing.noDevicesHint' => 'Abra o lgscobra.xyz no desktop e use a mesma rede Wi-Fi',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.pairing.availableDevices' => 'Dispositivos disponíveis',
 			'companionRemote.pairing.manualConnection' => 'Conexão manual',
 			'companionRemote.pairing.cryptoInitFailed' => 'Não foi possível iniciar a conexão segura. Entre no Plex primeiro.',
@@ -5624,8 +5691,6 @@ extension on TranslationsPt {
 			'companionRemote.remote.tabMore' => 'Mais',
 			'companionRemote.remote.menu' => 'Menu',
 			'companionRemote.remote.tabNavigation' => 'Navegação por abas',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.remote.tabDiscover' => 'Descobrir',
 			'companionRemote.remote.tabLibraries' => 'Bibliotecas',
 			'companionRemote.remote.tabSearch' => 'Buscar',
@@ -5982,6 +6047,15 @@ extension on TranslationsPt {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'O servidor redirecionou para outro host. Insira diretamente a URL final do ${product}.',
 			'addServer.redirectInsecure' => 'O servidor redirecionou de HTTPS para uma URL insegura',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'O servidor redirecionou para uma URL não compatível. Insira diretamente a URL final do ${product}.',
+			'discord.browsing' => 'A escolher o que ver',
+			'discord.inRoom' => 'Ver juntos',
+			'discord.waitingForFriends' => 'À espera que os amigos entrem',
+			'discord.pausedAt' => ({required Object time}) => 'Em pausa em ${time}',
+			'discord.endsAt' => ({required Object time}) => 'Termina às ${time}',
+			'discord.join' => 'Entrar e ver juntos',
+			'discord.offerTitle' => 'Mostrar no Discord o que está a ver?',
+			'discord.offer' => 'Com a aplicação aberta, o seu estado no Discord mostra o título e a capa, em que ponto vai e a que horas termina. Numa sala de Ver juntos tem também um botão para entrar, para quem conseguir ver o seu estado. Pode mudar isto em qualquer altura nas Definições, em Serviços.',
+			'discord.offerAccept' => 'Mostrar',
 			'yearReview.title' => 'Seu ano',
 			'yearReview.yours' => ({required Object year}) => 'Seu ${year}',
 			'yearReview.everything' => 'Tudo até agora',

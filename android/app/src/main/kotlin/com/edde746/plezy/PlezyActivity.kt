@@ -34,7 +34,6 @@ import com.edde746.plezy.exoplayer.ExoPlayerPlugin
 import com.edde746.plezy.mpv.MpvAudioPlayerPlugin
 import com.edde746.plezy.mpv.MpvPlayerPlugin
 import com.edde746.plezy.shared.AssistiveTechnologyMonitor
-import com.edde746.plezy.shared.DeviceQuirks
 import com.edde746.plezy.shared.ThemeHelper
 import com.edde746.plezy.watchnext.WatchNextPlugin
 import io.flutter.embedding.android.FlutterActivity
@@ -82,10 +81,6 @@ class PlezyActivity : FlutterActivity() {
         Thread(runnable, "plezy-exit-diagnostics").apply { isDaemon = true }
       }
     }
-
-    // Mirrors DevicePerformance._lowMemThresholdBytes (2252 MiB): nominal
-    // "2GB" devices report totalMem slightly above 2 GiB after carve-outs.
-    private const val LOW_MEM_THRESHOLD_BYTES = 2252L shl 20
 
     // Configuration bits only a fold/unfold or display switch flips (a
     // subset of the android:configChanges set that keeps this activity alive
@@ -135,6 +130,7 @@ class PlezyActivity : FlutterActivity() {
   private val userCertificateChannel = UserCertificateChannel()
   private val appIconChannel = AppIconChannel(this)
   private val updateChannel = UpdateChannel(this)
+  private val episodeAlertsChannel = EpisodeAlertsChannel(this)
   private val exitDiagnosticsRequested = AtomicBoolean(false)
 
   private inline fun logTextInputDiag(message: () -> String) {
@@ -479,13 +475,6 @@ class PlezyActivity : FlutterActivity() {
    * side — keep the two in sync. Evaluated here too because engine shell
    * args must be decided before Dart runs.
    */
-  private fun isLowRamClass(): Boolean {
-    val activityManager = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-    val memoryInfo = ActivityManager.MemoryInfo()
-    activityManager.getMemoryInfo(memoryInfo)
-    return !Process.is64Bit() || activityManager.isLowRamDevice || memoryInfo.totalMem <= LOW_MEM_THRESHOLD_BYTES
-  }
-
   /** User-assigned device name (Settings > About > Device name), or null. */
   private fun getDeviceName(): String? {
     // The name the user gave the device; also used by Cast/Nearby.
@@ -669,47 +658,16 @@ class PlezyActivity : FlutterActivity() {
 
   override fun getFlutterShellArgs(): FlutterShellArgs {
     val args = super.getFlutterShellArgs()
-    selectedFlutterRenderer = selectFlutterRenderer()
-    selectedFlutterRenderer.shellArgument?.let { args.add(it) }
+    selectedFlutterRenderer = FlutterEngineArguments.renderer(this)
     // FlutterLoader appends its own defaults after these args and the engine
     // keeps the last value of a flag. The manifest's OldGenHeapSize meta-data
     // suppresses the loader's old-gen default, so the value set here is the
     // one that sticks. Skia's resource cache threshold has no such opt-out;
     // Dart caps that cache over the flutter/skia channel (DevicePerformance).
-    if (isLowRamClass()) {
-      // The Dart old gen defaults to half of physical RAM, which drives LMK
-      // kills on 2GB boxes (#1349).
-      args.add("--old-gen-heap-size=256")
-      Log.i(
-        TAG,
-        "Low-RAM device: capped engine caches " +
-          "(renderer=${selectedFlutterRenderer.diagnosticName}, oldGen=256MB)"
-      )
-    } else {
-      args.add("--old-gen-heap-size=${defaultOldGenHeapSizeMegabytes()}")
-    }
+    val own = FlutterEngineArguments.of(this, selectedFlutterRenderer)
+    own.forEach(args::add)
+    Log.i(TAG, "Flutter engine: ${selectedFlutterRenderer.diagnosticName}, $own")
     return args
-  }
-
-  /** FlutterLoader's own default (half of physical RAM), which the manifest meta-data turns off. */
-  private fun defaultOldGenHeapSizeMegabytes(): Int {
-    val activityManager = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-    val memoryInfo = ActivityManager.MemoryInfo()
-    activityManager.getMemoryInfo(memoryInfo)
-    return (memoryInfo.totalMem / 1e6 / 2).toInt()
-  }
-
-  private fun selectFlutterRenderer(): FlutterRenderer {
-    val isAndroidTv = isAndroidTvDevice()
-    val vulkan11 = 0x401000 // FEATURE_VULKAN_HARDWARE_VERSION encodes 1.1.0 as 0x401000
-    return FlutterRendererPolicy.select(
-      isEWaste = DeviceQuirks.isEWaste,
-      manufacturer = Build.MANUFACTURER,
-      isAndroidTv = isAndroidTv,
-      sdkInt = Build.VERSION.SDK_INT,
-      supportsVulkan11 = packageManager.hasSystemFeature(PackageManager.FEATURE_VULKAN_HARDWARE_VERSION, vulkan11),
-      is64Bit = Process.is64Bit()
-    )
   }
 
   override fun getRenderMode(): RenderMode {
@@ -745,6 +703,7 @@ class PlezyActivity : FlutterActivity() {
 
   override fun onStop() {
     activityStarted = false
+    EpisodeAlertsWorker.appVisible = false
     if (isAndroidTvDevice()) flutterSurfaceReconnectPending = true
     appIconChannel.onStop()
     super.onStop()
@@ -753,6 +712,7 @@ class PlezyActivity : FlutterActivity() {
   override fun onStart() {
     super.onStart()
     activityStarted = true
+    EpisodeAlertsWorker.appVisible = true
     appIconChannel.onStart()
     tryReconnectFlutterSurface()
   }
@@ -979,6 +939,7 @@ class PlezyActivity : FlutterActivity() {
     userCertificateChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
     appIconChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
     updateChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
+    episodeAlertsChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
 
     // Splash screen theme: persist user's chosen theme for next launch (API 31+)
     MethodChannel(flutterEngine.dartExecutor.binaryMessenger, THEME_CHANNEL).setMethodCallHandler { call, result ->

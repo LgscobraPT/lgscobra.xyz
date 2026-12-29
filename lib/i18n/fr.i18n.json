@@ -3,6 +3,7 @@
     "popularNow": "",
     "highlights": "",
     "moreInfo": "",
+    "serverAway": "",
     "welcomeTitle": "",
     "welcomeSubtitle": "",
     "postersTitle": "",
@@ -12,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Bandes-annonces sur les fiches",
-    "autoplayTrailersHint": "Lire la bande-annonce dans l'image à l'ouverture d'un film, d'une série ou d'un anime",
-    "stopTrailer": "Arrêter la bande-annonce"
+    "autoplayTrailersHint": "Lire un extrait ou la bande-annonce dans l'image à l'ouverture d'un film, d'une série ou d'un anime"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "Surprenez-moi",
+    "surpriseFound": "Et pourquoi pas celui-ci ?",
+    "rank": "N° ${n} en ce moment",
+    "topTen": "Top 10 du moment",
+    "more": "Ce que l’on regarde aussi",
+    "byGenre": "Choisissez un genre",
+    "allGenres": "Tous les genres",
+    "comingSoon": "Prochainement",
+    "inProgress": "En cours",
+    "notDone": "Sans suite",
+    "popular": "Populaires",
+    "bestRated": "Les mieux notés",
+    "newest": "Les plus récents",
+    "stepAsked": "Demandé",
+    "stepApproved": "Approuvé",
+    "downloading": "Téléchargement, ${percent} %",
+    "readyIn": "prêt dans environ ${time}",
+    "outOn": "Sortie : ${date}"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "TV en direct",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
   },
   "yearReview": {
     "title": "",

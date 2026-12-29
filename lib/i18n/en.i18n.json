@@ -3,6 +3,7 @@
     "popularNow": "Popular around the world",
     "highlights": "Highlights",
     "moreInfo": "More info",
+    "serverAway": "The server can't be reached right now. The app reconnects by itself as soon as it can.",
     "welcomeTitle": "What are we watching tonight?",
     "welcomeSubtitle": "Sign in and pick up right where you left off.",
     "postersTitle": "Your films on the sign-in page",
@@ -12,8 +13,7 @@
     "postersFailed": "The server did not accept the change.",
     "signInPage": "Sign-in page",
     "autoplayTrailers": "Trailers on title pages",
-    "autoplayTrailersHint": "Play the trailer in the picture when you open a film, series or anime",
-    "stopTrailer": "Stop trailer"
+    "autoplayTrailersHint": "Play a clip or the trailer in the picture when you open a film, series or anime"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "Cancel request",
     "cancelMessage": "${title} will no longer be asked for. You can ask again at any time.",
     "cancelled": "Request cancelled",
-    "cancelFailed": "The request could not be cancelled. It may have been approved already."
+    "cancelFailed": "The request could not be cancelled. It may have been approved already.",
+    "surprise": "Surprise me",
+    "surpriseFound": "How about this one?",
+    "rank": "#${n} right now",
+    "topTen": "Top 10 right now",
+    "more": "More people are watching",
+    "byGenre": "Pick a genre",
+    "allGenres": "All genres",
+    "comingSoon": "Coming soon",
+    "inProgress": "In progress",
+    "notDone": "Did not go through",
+    "popular": "Popular",
+    "bestRated": "Best rated",
+    "newest": "Newest",
+    "stepAsked": "Asked for",
+    "stepApproved": "Approved",
+    "downloading": "Downloading, ${percent}%",
+    "readyIn": "ready in about ${time}",
+    "outOn": "Out ${date}"
+  },
+  "alerts": {
+    "title": "New episodes",
+    "episode": "New episode: ${code}",
+    "episodes": {
+      "one": "${n} new episode",
+      "other": "${n} new episodes"
+    },
+    "arrived": "Now on the server",
+    "several": "New episodes on your watchlist",
+    "notifications": "Notifications",
+    "setting": "New episode alerts",
+    "settingDescription": "Tells you when a series or anime on your watchlist gets a new episode"
   },
   "liveTv": {
     "title": "Live TV",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "Open as ${name}",
     "copy": "Copy",
     "copied": "Link copied"
+  },
+  "discord": {
+    "browsing": "Choosing what to watch",
+    "inRoom": "Watch Together",
+    "waitingForFriends": "Waiting for friends to join",
+    "pausedAt": "Paused at ${time}",
+    "endsAt": "Ends at ${time}",
+    "join": "Join Watch Together",
+    "offerTitle": "Show what you watch on Discord?",
+    "offer": "While the app is open, your Discord status shows the title and its poster, how far in you are and when it ends. In a Watch Together room it also has a button to join, for anyone who can see your status. You can change this at any time in Settings, under Services.",
+    "offerAccept": "Show it"
   },
   "yearReview": {
     "title": "Year in review",

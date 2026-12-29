@@ -76,6 +76,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$licenses$es licenses = _Translations$licenses$es._(_root);
 	@override late final _Translations$navigation$es navigation = _Translations$navigation$es._(_root);
 	@override late final _Translations$explore$es explore = _Translations$explore$es._(_root);
+	@override late final _Translations$requests$es requests = _Translations$requests$es._(_root);
 	@override late final _Translations$liveTv$es liveTv = _Translations$liveTv$es._(_root);
 	@override late final _Translations$collections$es collections = _Translations$collections$es._(_root);
 	@override late final _Translations$playlists$es playlists = _Translations$playlists$es._(_root);
@@ -104,8 +105,7 @@ class _Translations$cinema$es extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Tráileres en las fichas';
-	@override String get autoplayTrailersHint => 'Reproducir el tráiler en la imagen al abrir una película, serie o anime';
-	@override String get stopTrailer => 'Detener tráiler';
+	@override String get autoplayTrailersHint => 'Reproducir un fragmento o el tráiler en la imagen al abrir una película, serie o anime';
 }
 
 // Path: app
@@ -1601,6 +1601,33 @@ class _Translations$explore$es extends Translations$explore$en {
 		one: '${n} resultado',
 		other: '${n} resultados',
 	);
+}
+
+// Path: requests
+class _Translations$requests$es extends Translations$requests$en {
+	_Translations$requests$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'Sorpréndeme';
+	@override String get surpriseFound => '¿Qué tal este?';
+	@override String rank({required Object n}) => 'N.º ${n} ahora mismo';
+	@override String get topTen => 'Top 10 del momento';
+	@override String get more => 'Más de lo que se está viendo';
+	@override String get byGenre => 'Elige un género';
+	@override String get allGenres => 'Todos los géneros';
+	@override String get comingSoon => 'Próximamente';
+	@override String get inProgress => 'En curso';
+	@override String get notDone => 'No salieron adelante';
+	@override String get popular => 'Populares';
+	@override String get bestRated => 'Mejor valorados';
+	@override String get newest => 'Más recientes';
+	@override String get stepAsked => 'Pedido';
+	@override String get stepApproved => 'Aprobado';
+	@override String downloading({required Object percent}) => 'Descargando, ${percent} %';
+	@override String readyIn({required Object time}) => 'listo en unos ${time}';
+	@override String outOn({required Object date}) => 'Estreno: ${date}';
 }
 
 // Path: liveTv
@@ -3404,8 +3431,7 @@ extension on TranslationsEs {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Tráileres en las fichas',
-			'cinema.autoplayTrailersHint' => 'Reproducir el tráiler en la imagen al abrir una película, serie o anime',
-			'cinema.stopTrailer' => 'Detener tráiler',
+			'cinema.autoplayTrailersHint' => 'Reproducir un fragmento o el tráiler en la imagen al abrir una película, serie o anime',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Icono de la aplicación',
 			'appIcon.defaultIcon' => 'Predeterminado',
@@ -3915,9 +3941,9 @@ extension on TranslationsEs {
 			'themeEditor.slots.text' => 'Texto',
 			'themeEditor.slots.textMuted' => 'Texto secundario',
 			'themeEditor.slots.accent' => 'Acento',
+			'themeEditor.opacity' => 'Opacidad',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => 'Opacidad',
 			'themeEditor.hexHint' => '#RRGGBB o #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'De otros temas',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} de ${theme}',
@@ -4429,9 +4455,9 @@ extension on TranslationsEs {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Añadir a ${displayName}: Plex, Jellyfin, Emby u otra conexión de perfil',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sesión caducada para ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Sesión caducada para ${count} servidores',
+			'connections.accessDeniedOne' => ({required Object name}) => '${name} denegó el acceso a esta cuenta',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => '${name} denegó el acceso a esta cuenta',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servidores denegaron el acceso a esta cuenta',
 			'connections.signInAgain' => 'Iniciar sesión de nuevo',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Editar conexión de ${product}',
@@ -4854,6 +4880,24 @@ extension on TranslationsEs {
 			'explore.detail.relatedTitles' => 'Títulos relacionados',
 			'explore.detail.background' => 'Antecedentes',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} resultado', other: '${n} resultados', ), 
+			'requests.surprise' => 'Sorpréndeme',
+			'requests.surpriseFound' => '¿Qué tal este?',
+			'requests.rank' => ({required Object n}) => 'N.º ${n} ahora mismo',
+			'requests.topTen' => 'Top 10 del momento',
+			'requests.more' => 'Más de lo que se está viendo',
+			'requests.byGenre' => 'Elige un género',
+			'requests.allGenres' => 'Todos los géneros',
+			'requests.comingSoon' => 'Próximamente',
+			'requests.inProgress' => 'En curso',
+			'requests.notDone' => 'No salieron adelante',
+			'requests.popular' => 'Populares',
+			'requests.bestRated' => 'Mejor valorados',
+			'requests.newest' => 'Más recientes',
+			'requests.stepAsked' => 'Pedido',
+			'requests.stepApproved' => 'Aprobado',
+			'requests.downloading' => ({required Object percent}) => 'Descargando, ${percent} %',
+			'requests.readyIn' => ({required Object time}) => 'listo en unos ${time}',
+			'requests.outOn' => ({required Object date}) => 'Estreno: ${date}',
 			'liveTv.title' => 'TV en vivo',
 			'liveTv.guide' => 'Guía',
 			'liveTv.noChannels' => 'No hay canales disponibles',
@@ -4926,6 +4970,8 @@ extension on TranslationsEs {
 			'liveTv.editRule' => 'Editar regla',
 			'liveTv.editRuleAction' => 'Editar',
 			'liveTv.recordingRuleUpdated' => 'Regla de grabación actualizada',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Solicitada actualización de la guía',
 			'liveTv.guideReloadFailed' => 'No se pudo actualizar la guía',
 			'liveTv.rulesProcessRequested' => 'Solicitada reevaluación de reglas',
@@ -4943,8 +4989,6 @@ extension on TranslationsEs {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} a las ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} devolvió datos de reproducción de TV en vivo no válidos',
 			'liveTv.failedToStartChannel' => 'No se pudo iniciar el canal en vivo',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.failedToBuildStreamUrl' => 'No se pudo generar la URL de transmisión',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'No se pudo iniciar el canal: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'No se pudo cambiar de canal: ${reason}',
@@ -5440,6 +5484,8 @@ extension on TranslationsEs {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Caché usada',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Límite de caché',
 			'performanceOverlay.speed' => 'Velocidad',
 			'performanceOverlay.player' => 'Reproductor',
@@ -5457,8 +5503,6 @@ extension on TranslationsEs {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} con error)',
 			'externalPlayer.title' => 'Reproductor externo',
 			'externalPlayer.useExternalPlayer' => 'Usar reproductor externo',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.useExternalPlayerDescription' => 'Abrir videos en otra aplicación',
 			'externalPlayer.selectPlayer' => 'Seleccionar reproductor',
 			'externalPlayer.customPlayers' => 'Reproductores personalizados',

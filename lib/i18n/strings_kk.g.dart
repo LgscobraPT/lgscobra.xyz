@@ -76,6 +76,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$licenses$kk licenses = _Translations$licenses$kk._(_root);
 	@override late final _Translations$navigation$kk navigation = _Translations$navigation$kk._(_root);
 	@override late final _Translations$explore$kk explore = _Translations$explore$kk._(_root);
+	@override late final _Translations$requests$kk requests = _Translations$requests$kk._(_root);
 	@override late final _Translations$liveTv$kk liveTv = _Translations$liveTv$kk._(_root);
 	@override late final _Translations$collections$kk collections = _Translations$collections$kk._(_root);
 	@override late final _Translations$playlists$kk playlists = _Translations$playlists$kk._(_root);
@@ -104,8 +105,7 @@ class _Translations$cinema$kk extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Беттердегі трейлерлер';
-	@override String get autoplayTrailersHint => 'Фильм, сериал немесе аниме ашылғанда трейлерді суретте ойнату';
-	@override String get stopTrailer => 'Трейлерді тоқтату';
+	@override String get autoplayTrailersHint => 'Фильм, сериал немесе аниме ашылғанда үзіндіні немесе трейлерді суретте ойнату';
 }
 
 // Path: app
@@ -1601,6 +1601,33 @@ class _Translations$explore$kk extends Translations$explore$en {
 		one: '${n} нәтиже',
 		other: '${n} нәтиже',
 	);
+}
+
+// Path: requests
+class _Translations$requests$kk extends Translations$requests$en {
+	_Translations$requests$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'Мені таңғалдыр';
+	@override String get surpriseFound => 'Мынаған қалай қарайсың?';
+	@override String rank({required Object n}) => 'Қазір №${n}';
+	@override String get topTen => 'Қазіргі үздік 10';
+	@override String get more => 'Тағы не көріп жатыр';
+	@override String get byGenre => 'Жанр таңда';
+	@override String get allGenres => 'Барлық жанр';
+	@override String get comingSoon => 'Жақында';
+	@override String get inProgress => 'Орындалуда';
+	@override String get notDone => 'Іске аспағандар';
+	@override String get popular => 'Танымал';
+	@override String get bestRated => 'Ең жоғары бағаланған';
+	@override String get newest => 'Ең жаңа';
+	@override String get stepAsked => 'Сұралды';
+	@override String get stepApproved => 'Мақұлданды';
+	@override String downloading({required Object percent}) => 'Жүктелуде, ${percent}%';
+	@override String readyIn({required Object time}) => 'шамамен ${time} кейін дайын';
+	@override String outOn({required Object date}) => 'Шығады: ${date}';
 }
 
 // Path: liveTv
@@ -3404,8 +3431,7 @@ extension on TranslationsKk {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Беттердегі трейлерлер',
-			'cinema.autoplayTrailersHint' => 'Фильм, сериал немесе аниме ашылғанда трейлерді суретте ойнату',
-			'cinema.stopTrailer' => 'Трейлерді тоқтату',
+			'cinema.autoplayTrailersHint' => 'Фильм, сериал немесе аниме ашылғанда үзіндіні немесе трейлерді суретте ойнату',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Қолданба белгішесі',
 			'appIcon.defaultIcon' => 'Әдепкі',
@@ -3915,9 +3941,9 @@ extension on TranslationsKk {
 			'themeEditor.slots.text' => 'Мәтін',
 			'themeEditor.slots.textMuted' => 'Қосалқы мәтін',
 			'themeEditor.slots.accent' => 'Акцент',
+			'themeEditor.opacity' => 'Мөлдірлік',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => 'Мөлдірлік',
 			'themeEditor.hexHint' => '#RRGGBB немесе #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Басқа тақырыптардан',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme}: ${color}',
@@ -4429,9 +4455,9 @@ extension on TranslationsKk {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '${displayName} профиліне қосу: Plex, Jellyfin, Emby немесе басқа қосылым',
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} үшін сеанс мерзімі өтті',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} сервер үшін сеанс мерзімі өтті',
+			'connections.accessDeniedOne' => ({required Object name}) => '${name} бұл тіркелгіге кіруден бас тартты',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => '${name} бұл тіркелгіге кіруден бас тартты',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} сервер бұл тіркелгіге кіруден бас тартты',
 			'connections.signInAgain' => 'Қайтадан кіру',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} қосылымын өңдеу',
@@ -4854,6 +4880,24 @@ extension on TranslationsKk {
 			'explore.detail.relatedTitles' => 'Қатысты атаулар',
 			'explore.detail.background' => 'Фон',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n, one: '${n} нәтиже', other: '${n} нәтиже', ), 
+			'requests.surprise' => 'Мені таңғалдыр',
+			'requests.surpriseFound' => 'Мынаған қалай қарайсың?',
+			'requests.rank' => ({required Object n}) => 'Қазір №${n}',
+			'requests.topTen' => 'Қазіргі үздік 10',
+			'requests.more' => 'Тағы не көріп жатыр',
+			'requests.byGenre' => 'Жанр таңда',
+			'requests.allGenres' => 'Барлық жанр',
+			'requests.comingSoon' => 'Жақында',
+			'requests.inProgress' => 'Орындалуда',
+			'requests.notDone' => 'Іске аспағандар',
+			'requests.popular' => 'Танымал',
+			'requests.bestRated' => 'Ең жоғары бағаланған',
+			'requests.newest' => 'Ең жаңа',
+			'requests.stepAsked' => 'Сұралды',
+			'requests.stepApproved' => 'Мақұлданды',
+			'requests.downloading' => ({required Object percent}) => 'Жүктелуде, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'шамамен ${time} кейін дайын',
+			'requests.outOn' => ({required Object date}) => 'Шығады: ${date}',
 			'liveTv.title' => 'Тікелей TV',
 			'liveTv.guide' => 'Телебағдарлама',
 			'liveTv.noChannels' => 'Қолжетімді арналар жоқ',
@@ -4926,6 +4970,8 @@ extension on TranslationsKk {
 			'liveTv.editRule' => 'Ережені өңдеу',
 			'liveTv.editRuleAction' => 'Өңдеу',
 			'liveTv.recordingRuleUpdated' => 'Жазу ережесі жаңартылды',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Бағдарламаны жаңарту сұралды',
 			'liveTv.guideReloadFailed' => 'Телебағдарламаны жаңарту мүмкін болмады',
 			'liveTv.rulesProcessRequested' => 'Ережелерді қайта бағалау сұралды',
@@ -4943,8 +4989,6 @@ extension on TranslationsKk {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day}, ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} жарамсыз тікелей TV ойнату деректерін қайтарды',
 			'liveTv.failedToStartChannel' => 'Тікелей эфир арнасын іске қосу мүмкін болмады',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.failedToBuildStreamUrl' => 'Ағын URL-ін құру мүмкін болмады',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Арнаны іске қосу мүмкін болмады: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Арнаны ауыстыру мүмкін болмады: ${reason}',
@@ -5440,6 +5484,8 @@ extension on TranslationsKk {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Пайдаланылған кэш',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Кэш шегі',
 			'performanceOverlay.speed' => 'Жылдамдық',
 			'performanceOverlay.player' => 'Ойнатқыш',
@@ -5457,8 +5503,6 @@ extension on TranslationsKk {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} сәтсіз аяқталды)',
 			'externalPlayer.title' => 'Сыртқы ойнатқыш',
 			'externalPlayer.useExternalPlayer' => 'Сыртқы ойнатқышты пайдалану',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.useExternalPlayerDescription' => 'Видеоларды басқа қолданбада ашу',
 			'externalPlayer.selectPlayer' => 'Ойнатқышты таңдау',
 			'externalPlayer.customPlayers' => 'Арнайы ойнатқыштар',

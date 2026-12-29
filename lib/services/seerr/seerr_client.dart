@@ -6,6 +6,7 @@ import '../../i18n/app_locale_utils.dart';
 import '../../i18n/strings.g.dart';
 
 import '../../models/seerr/seerr_details.dart';
+import '../../models/seerr/seerr_genre.dart';
 import '../../models/seerr/seerr_media.dart';
 import '../../models/seerr/seerr_page.dart';
 import '../../models/seerr/seerr_public_settings.dart';
@@ -22,6 +23,9 @@ import 'seerr_http_client.dart';
 
 /// Supplies the profile's current Plex account token at silent-re-auth time,
 /// so plex-method sessions never store a token copy that could go stale.
+/// What `/discover/movies` and `/discover/tv` start with.
+enum SeerrOrder { popular, bestRated, newest }
+
 typedef SeerrPlexTokenSupplier = Future<String?> Function();
 
 /// Authenticated Seerr API client, scoped to one [SeerrSession].
@@ -139,13 +143,64 @@ class SeerrClient {
   /// titles *originally made* in that language (#1763). The display language
   /// here comes from the instance/user locale, which already wins over the
   /// query value, so omitting it costs nothing.
-  Future<SeerrPage<SeerrMedia>> getPopularMovies({int page = 1, int? keyword}) =>
-      _mediaPage('/discover/movies', page, 'movie', localized: false, keyword: keyword);
+  Future<SeerrPage<SeerrMedia>> getPopularMovies({
+    int page = 1,
+    int? keyword,
+    int? genre,
+    SeerrOrder order = SeerrOrder.popular,
+  }) => _mediaPage(
+    '/discover/movies',
+    page,
+    'movie',
+    localized: false,
+    keyword: keyword,
+    filters: _filters(genre, order, date: 'primary_release_date', until: 'primaryReleaseDateLte'),
+  );
 
   /// `/discover/tv` — popular series. Unlocalized for the same reason as
   /// [getPopularMovies].
-  Future<SeerrPage<SeerrMedia>> getPopularTv({int page = 1, int? keyword}) =>
-      _mediaPage('/discover/tv', page, 'tv', localized: false, keyword: keyword);
+  Future<SeerrPage<SeerrMedia>> getPopularTv({
+    int page = 1,
+    int? keyword,
+    int? genre,
+    SeerrOrder order = SeerrOrder.popular,
+  }) => _mediaPage(
+    '/discover/tv',
+    page,
+    'tv',
+    localized: false,
+    keyword: keyword,
+    filters: _filters(genre, order, date: 'first_air_date', until: 'firstAirDateLte'),
+  );
+
+  /// TMDB puts titles that hardly anyone has rated, or that are not out yet,
+  /// on top of any order but the popular one.
+  static Map<String, Object> _filters(int? genre, SeerrOrder order, {required String date, required String until}) => {
+    if (genre != null) 'genre': '$genre',
+    ...switch (order) {
+      SeerrOrder.popular => const {},
+      SeerrOrder.bestRated => const {'sortBy': 'vote_average.desc', 'voteCountGte': '300'},
+      SeerrOrder.newest => {
+        'sortBy': '$date.desc',
+        until: DateTime.now().toIso8601String().substring(0, 10),
+        'voteCountGte': '10',
+      },
+    },
+  };
+
+  /// `/discover/genreslider/...` — every genre with pictures of its titles.
+  Future<List<SeerrGenre>> getMovieGenres() => _genres('/discover/genreslider/movie');
+
+  Future<List<SeerrGenre>> getTvGenres() => _genres('/discover/genreslider/tv');
+
+  Future<List<SeerrGenre>> _genres(String path) async {
+    final data = await _request('GET', path, query: {'language': _language});
+    return [
+      if (data is List)
+        for (final item in data)
+          if (item is Map<String, dynamic>) ?SeerrGenre.fromJson(item),
+    ];
+  }
 
   Future<SeerrPage<SeerrMedia>> getUpcomingMovies({int page = 1}) =>
       _mediaPage('/discover/movies/upcoming', page, 'movie');
@@ -180,11 +235,17 @@ class SeerrClient {
     String? coerceMediaType, {
     bool localized = true,
     int? keyword,
+    Map<String, Object> filters = const {},
   }) async {
     final data = await _request(
       'GET',
       path,
-      query: {'page': page, if (localized) 'language': _language, if (keyword != null) 'keywords': '$keyword'},
+      query: {
+        'page': page,
+        if (localized) 'language': _language,
+        if (keyword != null) 'keywords': '$keyword',
+        ...filters,
+      },
     );
     return _parseMediaPage(data, coerceMediaType);
   }

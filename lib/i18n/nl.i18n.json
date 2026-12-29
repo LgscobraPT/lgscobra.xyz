@@ -3,6 +3,7 @@
     "popularNow": "",
     "highlights": "",
     "moreInfo": "",
+    "serverAway": "",
     "welcomeTitle": "",
     "welcomeSubtitle": "",
     "postersTitle": "",
@@ -12,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Trailers op titelpagina's",
-    "autoplayTrailersHint": "Speel de trailer af in het beeld als je een film, serie of anime opent",
-    "stopTrailer": "Trailer stoppen"
+    "autoplayTrailersHint": "Speel een fragment of de trailer af in het beeld als je een film, serie of anime opent"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "Verras me",
+    "surpriseFound": "Wat dacht je van deze?",
+    "rank": "Nr. ${n} op dit moment",
+    "topTen": "Top 10 van dit moment",
+    "more": "Wat er nog meer gekeken wordt",
+    "byGenre": "Kies een genre",
+    "allGenres": "Alle genres",
+    "comingSoon": "Binnenkort",
+    "inProgress": "Bezig",
+    "notDone": "Niet gelukt",
+    "popular": "Populair",
+    "bestRated": "Best beoordeeld",
+    "newest": "Nieuwste",
+    "stepAsked": "Aangevraagd",
+    "stepApproved": "Goedgekeurd",
+    "downloading": "Downloaden, ${percent}%",
+    "readyIn": "klaar over ongeveer ${time}",
+    "outOn": "Vanaf ${date}"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "Live-tv",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
   },
   "yearReview": {
     "title": "",

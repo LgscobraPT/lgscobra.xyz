@@ -16,6 +16,7 @@ const _expectedDomains = <String>{
   'wikimedia.org',
   'github.com',
   'githubusercontent.com',
+  'lgscobrapt.github.io',
   'image.tmdb.org',
 };
 // Reached only through a redirect from a listed domain, so no source literal

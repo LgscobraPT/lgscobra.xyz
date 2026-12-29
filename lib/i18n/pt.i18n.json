@@ -3,6 +3,7 @@
     "popularNow": "Em alta no mundo todo",
     "highlights": "Destaques",
     "moreInfo": "Mais informações",
+    "serverAway": "Não é possível conectar ao servidor agora. O app se reconecta sozinho assim que puder.",
     "welcomeTitle": "O que vamos ver hoje?",
     "welcomeSubtitle": "Entre e continue de onde parou.",
     "postersTitle": "Seus filmes na página de login",
@@ -12,8 +13,7 @@
     "postersFailed": "O servidor não aceitou a alteração.",
     "signInPage": "Página de login",
     "autoplayTrailers": "Trailers nas páginas dos títulos",
-    "autoplayTrailersHint": "Reproduzir o trailer na imagem ao abrir um filme, uma série ou um anime",
-    "stopTrailer": "Parar trailer"
+    "autoplayTrailersHint": "Reproduzir um trecho ou o trailer na imagem ao abrir um filme, uma série ou um anime"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "Me surpreenda",
+    "surpriseFound": "Que tal este?",
+    "rank": "Nº ${n} no momento",
+    "topTen": "Top 10 do momento",
+    "more": "Mais do que estão assistindo",
+    "byGenre": "Escolha um gênero",
+    "allGenres": "Todos os gêneros",
+    "comingSoon": "Em breve",
+    "inProgress": "Em andamento",
+    "notDone": "Não avançaram",
+    "popular": "Populares",
+    "bestRated": "Mais bem avaliados",
+    "newest": "Mais recentes",
+    "stepAsked": "Pedido",
+    "stepApproved": "Aprovado",
+    "downloading": "Baixando, ${percent}%",
+    "readyIn": "pronto em cerca de ${time}",
+    "outOn": "Estreia em ${date}"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "TV ao Vivo",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "A escolher o que ver",
+    "inRoom": "Ver juntos",
+    "waitingForFriends": "À espera que os amigos entrem",
+    "pausedAt": "Em pausa em ${time}",
+    "endsAt": "Termina às ${time}",
+    "join": "Entrar e ver juntos",
+    "offerTitle": "Mostrar no Discord o que está a ver?",
+    "offer": "Com a aplicação aberta, o seu estado no Discord mostra o título e a capa, em que ponto vai e a que horas termina. Numa sala de Ver juntos tem também um botão para entrar, para quem conseguir ver o seu estado. Pode mudar isto em qualquer altura nas Definições, em Serviços.",
+    "offerAccept": "Mostrar"
   },
   "yearReview": {
     "title": "Seu ano",

@@ -76,6 +76,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$licenses$hu licenses = _Translations$licenses$hu._(_root);
 	@override late final _Translations$navigation$hu navigation = _Translations$navigation$hu._(_root);
 	@override late final _Translations$explore$hu explore = _Translations$explore$hu._(_root);
+	@override late final _Translations$requests$hu requests = _Translations$requests$hu._(_root);
 	@override late final _Translations$liveTv$hu liveTv = _Translations$liveTv$hu._(_root);
 	@override late final _Translations$collections$hu collections = _Translations$collections$hu._(_root);
 	@override late final _Translations$playlists$hu playlists = _Translations$playlists$hu._(_root);
@@ -104,8 +105,7 @@ class _Translations$cinema$hu extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Előzetesek a címoldalakon';
-	@override String get autoplayTrailersHint => 'Az előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor';
-	@override String get stopTrailer => 'Előzetes leállítása';
+	@override String get autoplayTrailersHint => 'Részlet vagy előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor';
 }
 
 // Path: app
@@ -1601,6 +1601,33 @@ class _Translations$explore$hu extends Translations$explore$en {
 		one: '${n} találat',
 		other: '${n} találat',
 	);
+}
+
+// Path: requests
+class _Translations$requests$hu extends Translations$requests$en {
+	_Translations$requests$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'Lepj meg';
+	@override String get surpriseFound => 'Mit szólsz ehhez?';
+	@override String rank({required Object n}) => '${n}. helyezett most';
+	@override String get topTen => 'A legnézettebb 10 most';
+	@override String get more => 'Amit még néznek';
+	@override String get byGenre => 'Válassz műfajt';
+	@override String get allGenres => 'Minden műfaj';
+	@override String get comingSoon => 'Hamarosan';
+	@override String get inProgress => 'Folyamatban';
+	@override String get notDone => 'Nem sikerült';
+	@override String get popular => 'Népszerű';
+	@override String get bestRated => 'Legjobbra értékelt';
+	@override String get newest => 'Legújabb';
+	@override String get stepAsked => 'Kérve';
+	@override String get stepApproved => 'Jóváhagyva';
+	@override String downloading({required Object percent}) => 'Letöltés, ${percent}%';
+	@override String readyIn({required Object time}) => 'kész körülbelül ${time} múlva';
+	@override String outOn({required Object date}) => 'Megjelenik: ${date}';
 }
 
 // Path: liveTv
@@ -3404,8 +3431,7 @@ extension on TranslationsHu {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Előzetesek a címoldalakon',
-			'cinema.autoplayTrailersHint' => 'Az előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor',
-			'cinema.stopTrailer' => 'Előzetes leállítása',
+			'cinema.autoplayTrailersHint' => 'Részlet vagy előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Alkalmazásikon',
 			'appIcon.defaultIcon' => 'Alapértelmezett',
@@ -3915,9 +3941,9 @@ extension on TranslationsHu {
 			'themeEditor.slots.text' => 'Szöveg',
 			'themeEditor.slots.textMuted' => 'Másodlagos szöveg',
 			'themeEditor.slots.accent' => 'Kiemelőszín',
+			'themeEditor.opacity' => 'Átlátszatlanság',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => 'Átlátszatlanság',
 			'themeEditor.hexHint' => '#RRGGBB vagy #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Más témákból',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} – ${color}',
@@ -4429,9 +4455,9 @@ extension on TranslationsHu {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Hozzáadás a következőhöz (${displayName}): Plex, Jellyfin, Emby vagy más profilkapcsolat',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'A(z) ${name} munkamenete lejárt',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} szerver munkamenete lejárt',
+			'connections.accessDeniedOne' => ({required Object name}) => 'A(z) ${name} megtagadta a hozzáférést ettől a fióktól',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => 'A(z) ${name} megtagadta a hozzáférést ettől a fióktól',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} szerver megtagadta a hozzáférést ettől a fióktól',
 			'connections.signInAgain' => 'Bejelentkezés újra',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'A(z) ${product} kapcsolat szerkesztése',
@@ -4854,6 +4880,24 @@ extension on TranslationsHu {
 			'explore.detail.relatedTitles' => 'Kapcsolódó címek',
 			'explore.detail.background' => 'Háttér',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} találat', other: '${n} találat', ), 
+			'requests.surprise' => 'Lepj meg',
+			'requests.surpriseFound' => 'Mit szólsz ehhez?',
+			'requests.rank' => ({required Object n}) => '${n}. helyezett most',
+			'requests.topTen' => 'A legnézettebb 10 most',
+			'requests.more' => 'Amit még néznek',
+			'requests.byGenre' => 'Válassz műfajt',
+			'requests.allGenres' => 'Minden műfaj',
+			'requests.comingSoon' => 'Hamarosan',
+			'requests.inProgress' => 'Folyamatban',
+			'requests.notDone' => 'Nem sikerült',
+			'requests.popular' => 'Népszerű',
+			'requests.bestRated' => 'Legjobbra értékelt',
+			'requests.newest' => 'Legújabb',
+			'requests.stepAsked' => 'Kérve',
+			'requests.stepApproved' => 'Jóváhagyva',
+			'requests.downloading' => ({required Object percent}) => 'Letöltés, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'kész körülbelül ${time} múlva',
+			'requests.outOn' => ({required Object date}) => 'Megjelenik: ${date}',
 			'liveTv.title' => 'Élő TV',
 			'liveTv.guide' => 'Műsorújság',
 			'liveTv.noChannels' => 'Nincsenek elérhető csatornák',
@@ -4926,6 +4970,8 @@ extension on TranslationsHu {
 			'liveTv.editRule' => 'Szabály szerkesztése',
 			'liveTv.editRuleAction' => 'Szerkesztés',
 			'liveTv.recordingRuleUpdated' => 'Felvételi szabály frissítve',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Műsorújság frissítése kérve',
 			'liveTv.guideReloadFailed' => 'Nem sikerült frissíteni a műsorújságot',
 			'liveTv.rulesProcessRequested' => 'Szabályok újraértékelése kérve',
@@ -4943,8 +4989,6 @@ extension on TranslationsHu {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day}, ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => 'A(z) ${product} érvénytelen Élő TV-lejátszási adatokat adott vissza',
 			'liveTv.failedToStartChannel' => 'Nem sikerült elindítani az élő csatornát',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.failedToBuildStreamUrl' => 'Nem sikerült összeállítani a stream URL-címét',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Nem sikerült elindítani a csatornát: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Nem sikerült csatornát váltani: ${reason}',
@@ -5440,6 +5484,8 @@ extension on TranslationsHu {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Használt gyorsítótár',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Gyorsítótár korlátja',
 			'performanceOverlay.speed' => 'Sebesség',
 			'performanceOverlay.player' => 'Lejátszó',
@@ -5457,8 +5503,6 @@ extension on TranslationsHu {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} sikertelen)',
 			'externalPlayer.title' => 'Külső lejátszó',
 			'externalPlayer.useExternalPlayer' => 'Külső lejátszó használata',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.useExternalPlayerDescription' => 'Videók megnyitása egy másik alkalmazásban',
 			'externalPlayer.selectPlayer' => 'Lejátszó kiválasztása',
 			'externalPlayer.customPlayers' => 'Egyéni lejátszók',

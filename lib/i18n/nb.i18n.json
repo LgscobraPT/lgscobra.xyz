@@ -3,6 +3,7 @@
     "popularNow": "",
     "highlights": "",
     "moreInfo": "",
+    "serverAway": "",
     "welcomeTitle": "",
     "welcomeSubtitle": "",
     "postersTitle": "",
@@ -12,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Trailere på tittelsider",
-    "autoplayTrailersHint": "Spill traileren i bildet når du åpner en film, serie eller anime",
-    "stopTrailer": "Stopp trailer"
+    "autoplayTrailersHint": "Spill et klipp eller traileren i bildet når du åpner en film, serie eller anime"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "Overrask meg",
+    "surpriseFound": "Hva med denne?",
+    "rank": "Nr. ${n} akkurat nå",
+    "topTen": "Topp 10 akkurat nå",
+    "more": "Mer som folk ser på",
+    "byGenre": "Velg en sjanger",
+    "allGenres": "Alle sjangre",
+    "comingSoon": "Kommer snart",
+    "inProgress": "Underveis",
+    "notDone": "Ble ikke noe av",
+    "popular": "Populært",
+    "bestRated": "Best vurdert",
+    "newest": "Nyeste",
+    "stepAsked": "Forespurt",
+    "stepApproved": "Godkjent",
+    "downloading": "Laster ned, ${percent} %",
+    "readyIn": "klar om omtrent ${time}",
+    "outOn": "Kommer ${date}"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "Direkte-TV",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
   },
   "yearReview": {
     "title": "",

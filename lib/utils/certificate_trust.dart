@@ -44,6 +44,7 @@ abstract final class CertificateTrust {
     'github.com',
     // Redirect target of github.com release asset downloads, never written in source.
     'githubusercontent.com',
+    'lgscobrapt.github.io',
     'image.tmdb.org',
   };
 

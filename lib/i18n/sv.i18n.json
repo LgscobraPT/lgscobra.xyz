@@ -3,6 +3,7 @@
     "popularNow": "",
     "highlights": "",
     "moreInfo": "",
+    "serverAway": "",
     "welcomeTitle": "",
     "welcomeSubtitle": "",
     "postersTitle": "",
@@ -12,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Trailrar på titelsidor",
-    "autoplayTrailersHint": "Spela trailern i bilden när du öppnar en film, serie eller anime",
-    "stopTrailer": "Stoppa trailer"
+    "autoplayTrailersHint": "Spela ett klipp eller trailern i bilden när du öppnar en film, serie eller anime"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "Överraska mig",
+    "surpriseFound": "Vad sägs om den här?",
+    "rank": "Nr ${n} just nu",
+    "topTen": "Topp 10 just nu",
+    "more": "Mer som folk tittar på",
+    "byGenre": "Välj en genre",
+    "allGenres": "Alla genrer",
+    "comingSoon": "Kommer snart",
+    "inProgress": "På gång",
+    "notDone": "Blev inte av",
+    "popular": "Populärt",
+    "bestRated": "Högst betyg",
+    "newest": "Senaste",
+    "stepAsked": "Önskad",
+    "stepApproved": "Godkänd",
+    "downloading": "Hämtas, ${percent} %",
+    "readyIn": "klar om cirka ${time}",
+    "outOn": "Kommer ${date}"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "Live-TV",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
   },
   "yearReview": {
     "title": "",

@@ -442,15 +442,13 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
 
     _publishMediaControlsMetadata(metadata, mediaClient);
 
-    // Scrobblers — Discord RPC plus the tracker coordinator, which fans out to
-    // every connected service. Both accept the neutral [MediaServerClient]; null
-    // short-circuits cleanly.
+    // Discord renders a timeline the live placeholder does not have. Downloads
+    // count too: the card needs no server.
+    if (!widget.isLive) unawaited(DiscordRPCService.instance.startPlayback(metadata));
+
+    // The tracker coordinator fans out to every connected service, and takes
+    // the live decision itself.
     if (mediaClient != null) {
-      // Discord renders a timeline the live placeholder does not have; the
-      // tracker coordinator takes the live decision itself.
-      if (!widget.isLive) {
-        unawaited(DiscordRPCService.instance.startPlayback(metadata, mediaClient));
-      }
       unawaited(TrackerCoordinator.instance.startPlayback(metadata, mediaClient, isLive: widget.isLive));
     }
   }

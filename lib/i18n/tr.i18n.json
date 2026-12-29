@@ -3,6 +3,7 @@
     "popularNow": "",
     "highlights": "",
     "moreInfo": "",
+    "serverAway": "",
     "welcomeTitle": "",
     "welcomeSubtitle": "",
     "postersTitle": "",
@@ -12,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Sayfalarda fragmanlar",
-    "autoplayTrailersHint": "Bir film, dizi veya anime açıldığında fragmanı görselde oynat",
-    "stopTrailer": "Fragmanı durdur"
+    "autoplayTrailersHint": "Bir film, dizi veya anime açtığınızda resimde bir kesit veya fragman oynat"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "Beni şaşırt",
+    "surpriseFound": "Buna ne dersin?",
+    "rank": "Şu anda ${n}. sırada",
+    "topTen": "Şu anın ilk 10'u",
+    "more": "İzlenen diğer yapımlar",
+    "byGenre": "Bir tür seç",
+    "allGenres": "Tüm türler",
+    "comingSoon": "Yakında",
+    "inProgress": "Devam ediyor",
+    "notDone": "Gerçekleşmeyenler",
+    "popular": "Popüler",
+    "bestRated": "En yüksek puanlı",
+    "newest": "En yeni",
+    "stepAsked": "İstendi",
+    "stepApproved": "Onaylandı",
+    "downloading": "İndiriliyor, %${percent}",
+    "readyIn": "yaklaşık ${time} içinde hazır",
+    "outOn": "Çıkış: ${date}"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "Canlı TV",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
   },
   "yearReview": {
     "title": "",

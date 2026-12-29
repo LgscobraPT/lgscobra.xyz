@@ -5,12 +5,16 @@ import '../media/media_server_client.dart';
 import '../media/primary_trailer.dart';
 import '../models/catalog/catalog_item.dart';
 import '../services/catalog/seerr_catalog_source.dart';
+import '../services/connectivity_probe.dart';
 import '../services/jellyfin_client.dart';
 import '../utils/app_logger.dart';
+import '../utils/connectivity_link_type.dart';
 import '../utils/media_server_http_client.dart';
 import '../utils/trailer_urls.dart';
 import '../watchlist/list_sites.dart';
+import 'title_clip.dart';
 import 'trailer_source.dart';
+import 'trailer_stage.dart';
 
 /// The YouTube videos among [urls], each once.
 List<TrailerSource> youTubeTrailers(Iterable<String?> urls) => {
@@ -31,6 +35,18 @@ List<TrailerSource> libraryTrailers(MediaItem item, List<MediaItem> extras, Medi
           if (link case {'Url': final String url}) url,
       ]),
   ];
+}
+
+/// A piece of [item] itself for the trailer player, on devices where the app's
+/// own player can't show it in a page. Whole films are large, so not over a
+/// mobile connection.
+Future<TrailerSource?> pieceAsTrailer(MediaItem item, MediaServerClient client) async {
+  if (TitleClip.isSupported || client is! JellyfinClient) return null;
+  if ((await ConnectivityProbe.check()).isCellularOnly) return null;
+  final piece = await client.resolvePreviewStream(item);
+  return piece == null || piece.isTrailer
+      ? null
+      : FileTrailer(piece.url, start: piece.start, length: TrailerController.clipLength);
 }
 
 /// Asks elsewhere for trailers of a title that has none that play: the request

@@ -280,12 +280,26 @@ extension _PlexVideoControlsVisibilityMethods on _PlexVideoControlsState {
     }
   }
 
+  /// The buttons and the title above them take this much of the bottom edge.
+  static const double _desktopControlsHeight = 180;
+  static const double _mobileControlsHeight = 90;
+
+  void _liftSubtitles() {
+    if (!mounted) return;
+    final height = MediaQuery.sizeOf(context).height;
+    if (height <= 0) return;
+    final mobile = PlatformDetector.isMobile(context) && !PlatformDetector.isTV();
+    final covered = mobile ? _mobileControlsHeight : _desktopControlsHeight;
+    _subtitleLift.keepFree(_showControls ? covered / height : 0);
+  }
+
   void _onChromeChanged() {
     if (!mounted) return;
     final controlsVisible = widget.chromeController.controlsVisible;
     final visibilityChanged = controlsVisible != _lastControlsVisible;
     final focusPlayPause = widget.chromeController.takePlayPauseFocus();
     _lastControlsVisible = controlsVisible;
+    if (visibilityChanged) _liftSubtitles();
 
     if (visibilityChanged && !controlsVisible) {
       _desktopControlsKey.currentState?.hideContentStrip();

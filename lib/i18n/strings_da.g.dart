@@ -76,6 +76,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$licenses$da licenses = _Translations$licenses$da._(_root);
 	@override late final _Translations$navigation$da navigation = _Translations$navigation$da._(_root);
 	@override late final _Translations$explore$da explore = _Translations$explore$da._(_root);
+	@override late final _Translations$requests$da requests = _Translations$requests$da._(_root);
 	@override late final _Translations$liveTv$da liveTv = _Translations$liveTv$da._(_root);
 	@override late final _Translations$collections$da collections = _Translations$collections$da._(_root);
 	@override late final _Translations$playlists$da playlists = _Translations$playlists$da._(_root);
@@ -104,8 +105,7 @@ class _Translations$cinema$da extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Trailere på titelsider';
-	@override String get autoplayTrailersHint => 'Afspil traileren i billedet, når du åbner en film, serie eller anime';
-	@override String get stopTrailer => 'Stop trailer';
+	@override String get autoplayTrailersHint => 'Afspil et klip eller en trailer i billedet, når du åbner en film, serie eller anime';
 }
 
 // Path: app
@@ -1601,6 +1601,33 @@ class _Translations$explore$da extends Translations$explore$en {
 		one: '${n} resultat',
 		other: '${n} resultater',
 	);
+}
+
+// Path: requests
+class _Translations$requests$da extends Translations$requests$en {
+	_Translations$requests$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'Overrask mig';
+	@override String get surpriseFound => 'Hvad med denne?';
+	@override String rank({required Object n}) => 'Nr. ${n} lige nu';
+	@override String get topTen => 'Top 10 lige nu';
+	@override String get more => 'Mere, som folk ser';
+	@override String get byGenre => 'Vælg en genre';
+	@override String get allGenres => 'Alle genrer';
+	@override String get comingSoon => 'Kommer snart';
+	@override String get inProgress => 'I gang';
+	@override String get notDone => 'Blev ikke til noget';
+	@override String get popular => 'Populære';
+	@override String get bestRated => 'Bedst bedømt';
+	@override String get newest => 'Nyeste';
+	@override String get stepAsked => 'Ønsket';
+	@override String get stepApproved => 'Godkendt';
+	@override String downloading({required Object percent}) => 'Henter, ${percent} %';
+	@override String readyIn({required Object time}) => 'klar om cirka ${time}';
+	@override String outOn({required Object date}) => 'Udkommer ${date}';
 }
 
 // Path: liveTv
@@ -3404,8 +3431,7 @@ extension on TranslationsDa {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Trailere på titelsider',
-			'cinema.autoplayTrailersHint' => 'Afspil traileren i billedet, når du åbner en film, serie eller anime',
-			'cinema.stopTrailer' => 'Stop trailer',
+			'cinema.autoplayTrailersHint' => 'Afspil et klip eller en trailer i billedet, når du åbner en film, serie eller anime',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Appikon',
 			'appIcon.defaultIcon' => 'Standard',
@@ -3915,9 +3941,9 @@ extension on TranslationsDa {
 			'themeEditor.slots.text' => 'Tekst',
 			'themeEditor.slots.textMuted' => 'Sekundær tekst',
 			'themeEditor.slots.accent' => 'Accentfarve',
+			'themeEditor.opacity' => 'Opacitet',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => 'Opacitet',
 			'themeEditor.hexHint' => '#RRGGBB eller #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Fra andre temaer',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} (${theme})',
@@ -4429,9 +4455,9 @@ extension on TranslationsDa {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Føj til ${displayName}: Plex, Jellyfin, Emby eller en anden profilforbindelse',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sessionen er udløbet for ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Sessionerne er udløbet for ${count} servere',
+			'connections.accessDeniedOne' => ({required Object name}) => '${name} nægtede adgang for denne konto',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => '${name} nægtede adgang for denne konto',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servere nægtede adgang for denne konto',
 			'connections.signInAgain' => 'Log ind igen',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Rediger ${product}-forbindelse',
@@ -4854,6 +4880,24 @@ extension on TranslationsDa {
 			'explore.detail.relatedTitles' => 'Relaterede titler',
 			'explore.detail.background' => 'Baggrund',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} resultat', other: '${n} resultater', ), 
+			'requests.surprise' => 'Overrask mig',
+			'requests.surpriseFound' => 'Hvad med denne?',
+			'requests.rank' => ({required Object n}) => 'Nr. ${n} lige nu',
+			'requests.topTen' => 'Top 10 lige nu',
+			'requests.more' => 'Mere, som folk ser',
+			'requests.byGenre' => 'Vælg en genre',
+			'requests.allGenres' => 'Alle genrer',
+			'requests.comingSoon' => 'Kommer snart',
+			'requests.inProgress' => 'I gang',
+			'requests.notDone' => 'Blev ikke til noget',
+			'requests.popular' => 'Populære',
+			'requests.bestRated' => 'Bedst bedømt',
+			'requests.newest' => 'Nyeste',
+			'requests.stepAsked' => 'Ønsket',
+			'requests.stepApproved' => 'Godkendt',
+			'requests.downloading' => ({required Object percent}) => 'Henter, ${percent} %',
+			'requests.readyIn' => ({required Object time}) => 'klar om cirka ${time}',
+			'requests.outOn' => ({required Object date}) => 'Udkommer ${date}',
 			'liveTv.title' => 'Live TV',
 			'liveTv.guide' => 'Guide',
 			'liveTv.noChannels' => 'Ingen kanaler tilgængelige',
@@ -4926,6 +4970,8 @@ extension on TranslationsDa {
 			'liveTv.editRule' => 'Rediger regel',
 			'liveTv.editRuleAction' => 'Rediger',
 			'liveTv.recordingRuleUpdated' => 'Optagelsesregel opdateret',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Der er anmodet om en opdatering af guiden',
 			'liveTv.guideReloadFailed' => 'Kunne ikke opdatere guiden',
 			'liveTv.rulesProcessRequested' => 'Der er anmodet om en ny evaluering af reglerne',
@@ -4943,8 +4989,6 @@ extension on TranslationsDa {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} kl. ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} returnerede ugyldige afspilningsdata for Live TV',
 			'liveTv.failedToStartChannel' => 'Kunne ikke starte livekanalen',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.failedToBuildStreamUrl' => 'Kunne ikke oprette stream-URL\'en',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Kunne ikke starte kanalen: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Kunne ikke skifte kanal: ${reason}',
@@ -5440,6 +5484,8 @@ extension on TranslationsDa {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Brugt cache',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Cachegrænse',
 			'performanceOverlay.speed' => 'Hastighed',
 			'performanceOverlay.player' => 'Afspiller',
@@ -5457,8 +5503,6 @@ extension on TranslationsDa {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} mislykkedes)',
 			'externalPlayer.title' => 'Ekstern afspiller',
 			'externalPlayer.useExternalPlayer' => 'Brug ekstern afspiller',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.useExternalPlayerDescription' => 'Åbn videoer i en anden app',
 			'externalPlayer.selectPlayer' => 'Vælg afspiller',
 			'externalPlayer.customPlayers' => 'Brugerdefinerede afspillere',

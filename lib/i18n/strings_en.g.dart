@@ -79,6 +79,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$explore$en explore = Translations$explore$en.internal(_root);
 	late final Translations$watchlist$en watchlist = Translations$watchlist$en.internal(_root);
 	late final Translations$requests$en requests = Translations$requests$en.internal(_root);
+	late final Translations$alerts$en alerts = Translations$alerts$en.internal(_root);
 	late final Translations$liveTv$en liveTv = Translations$liveTv$en.internal(_root);
 	late final Translations$collections$en collections = Translations$collections$en.internal(_root);
 	late final Translations$playlists$en playlists = Translations$playlists$en.internal(_root);
@@ -98,6 +99,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$services$en services = Translations$services$en.internal(_root);
 	late final Translations$addServer$en addServer = Translations$addServer$en.internal(_root);
 	late final Translations$deepLinks$en deepLinks = Translations$deepLinks$en.internal(_root);
+	late final Translations$discord$en discord = Translations$discord$en.internal(_root);
 	late final Translations$yearReview$en yearReview = Translations$yearReview$en.internal(_root);
 }
 
@@ -117,6 +119,9 @@ class Translations$cinema$en {
 
 	/// en: 'More info'
 	String get moreInfo => 'More info';
+
+	/// en: 'The server can't be reached right now. The app reconnects by itself as soon as it can.'
+	String get serverAway => 'The server can\'t be reached right now. The app reconnects by itself as soon as it can.';
 
 	/// en: 'What are we watching tonight?'
 	String get welcomeTitle => 'What are we watching tonight?';
@@ -145,11 +150,8 @@ class Translations$cinema$en {
 	/// en: 'Trailers on title pages'
 	String get autoplayTrailers => 'Trailers on title pages';
 
-	/// en: 'Play the trailer in the picture when you open a film, series or anime'
-	String get autoplayTrailersHint => 'Play the trailer in the picture when you open a film, series or anime';
-
-	/// en: 'Stop trailer'
-	String get stopTrailer => 'Stop trailer';
+	/// en: 'Play a clip or the trailer in the picture when you open a film, series or anime'
+	String get autoplayTrailersHint => 'Play a clip or the trailer in the picture when you open a film, series or anime';
 }
 
 // Path: app
@@ -4267,6 +4269,96 @@ class Translations$requests$en {
 
 	/// en: 'The request could not be cancelled. It may have been approved already.'
 	String get cancelFailed => 'The request could not be cancelled. It may have been approved already.';
+
+	/// en: 'Surprise me'
+	String get surprise => 'Surprise me';
+
+	/// en: 'How about this one?'
+	String get surpriseFound => 'How about this one?';
+
+	/// en: '#${n} right now'
+	String rank({required Object n}) => '#${n} right now';
+
+	/// en: 'Top 10 right now'
+	String get topTen => 'Top 10 right now';
+
+	/// en: 'More people are watching'
+	String get more => 'More people are watching';
+
+	/// en: 'Pick a genre'
+	String get byGenre => 'Pick a genre';
+
+	/// en: 'All genres'
+	String get allGenres => 'All genres';
+
+	/// en: 'Coming soon'
+	String get comingSoon => 'Coming soon';
+
+	/// en: 'In progress'
+	String get inProgress => 'In progress';
+
+	/// en: 'Did not go through'
+	String get notDone => 'Did not go through';
+
+	/// en: 'Popular'
+	String get popular => 'Popular';
+
+	/// en: 'Best rated'
+	String get bestRated => 'Best rated';
+
+	/// en: 'Newest'
+	String get newest => 'Newest';
+
+	/// en: 'Asked for'
+	String get stepAsked => 'Asked for';
+
+	/// en: 'Approved'
+	String get stepApproved => 'Approved';
+
+	/// en: 'Downloading, ${percent}%'
+	String downloading({required Object percent}) => 'Downloading, ${percent}%';
+
+	/// en: 'ready in about ${time}'
+	String readyIn({required Object time}) => 'ready in about ${time}';
+
+	/// en: 'Out ${date}'
+	String outOn({required Object date}) => 'Out ${date}';
+}
+
+// Path: alerts
+class Translations$alerts$en {
+	Translations$alerts$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'New episodes'
+	String get title => 'New episodes';
+
+	/// en: 'New episode: ${code}'
+	String episode({required Object code}) => 'New episode: ${code}';
+
+	/// en: '(one) {${n} new episode} (other) {${n} new episodes}'
+	String episodes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} new episode',
+		other: '${n} new episodes',
+	);
+
+	/// en: 'Now on the server'
+	String get arrived => 'Now on the server';
+
+	/// en: 'New episodes on your watchlist'
+	String get several => 'New episodes on your watchlist';
+
+	/// en: 'Notifications'
+	String get notifications => 'Notifications';
+
+	/// en: 'New episode alerts'
+	String get setting => 'New episode alerts';
+
+	/// en: 'Tells you when a series or anime on your watchlist gets a new episode'
+	String get settingDescription => 'Tells you when a series or anime on your watchlist gets a new episode';
 }
 
 // Path: liveTv
@@ -6641,6 +6733,42 @@ class Translations$deepLinks$en {
 	String get copied => 'Link copied';
 }
 
+// Path: discord
+class Translations$discord$en {
+	Translations$discord$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Choosing what to watch'
+	String get browsing => 'Choosing what to watch';
+
+	/// en: 'Watch Together'
+	String get inRoom => 'Watch Together';
+
+	/// en: 'Waiting for friends to join'
+	String get waitingForFriends => 'Waiting for friends to join';
+
+	/// en: 'Paused at ${time}'
+	String pausedAt({required Object time}) => 'Paused at ${time}';
+
+	/// en: 'Ends at ${time}'
+	String endsAt({required Object time}) => 'Ends at ${time}';
+
+	/// en: 'Join Watch Together'
+	String get join => 'Join Watch Together';
+
+	/// en: 'Show what you watch on Discord?'
+	String get offerTitle => 'Show what you watch on Discord?';
+
+	/// en: 'While the app is open, your Discord status shows the title and its poster, how far in you are and when it ends. In a Watch Together room it also has a button to join, for anyone who can see your status. You can change this at any time in Settings, under Services.'
+	String get offer => 'While the app is open, your Discord status shows the title and its poster, how far in you are and when it ends. In a Watch Together room it also has a button to join, for anyone who can see your status. You can change this at any time in Settings, under Services.';
+
+	/// en: 'Show it'
+	String get offerAccept => 'Show it';
+}
+
 // Path: yearReview
 class Translations$yearReview$en {
 	Translations$yearReview$en.internal(this._root);
@@ -8767,6 +8895,7 @@ extension on Translations {
 			'cinema.popularNow' => 'Popular around the world',
 			'cinema.highlights' => 'Highlights',
 			'cinema.moreInfo' => 'More info',
+			'cinema.serverAway' => 'The server can\'t be reached right now. The app reconnects by itself as soon as it can.',
 			'cinema.welcomeTitle' => 'What are we watching tonight?',
 			'cinema.welcomeSubtitle' => 'Sign in and pick up right where you left off.',
 			'cinema.postersTitle' => 'Your films on the sign-in page',
@@ -8776,8 +8905,7 @@ extension on Translations {
 			'cinema.postersFailed' => 'The server did not accept the change.',
 			'cinema.signInPage' => 'Sign-in page',
 			'cinema.autoplayTrailers' => 'Trailers on title pages',
-			'cinema.autoplayTrailersHint' => 'Play the trailer in the picture when you open a film, series or anime',
-			'cinema.stopTrailer' => 'Stop trailer',
+			'cinema.autoplayTrailersHint' => 'Play a clip or the trailer in the picture when you open a film, series or anime',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'App icon',
 			'appIcon.defaultIcon' => 'Default',
@@ -10343,6 +10471,32 @@ extension on Translations {
 			'requests.cancelMessage' => ({required Object title}) => '${title} will no longer be asked for. You can ask again at any time.',
 			'requests.cancelled' => 'Request cancelled',
 			'requests.cancelFailed' => 'The request could not be cancelled. It may have been approved already.',
+			'requests.surprise' => 'Surprise me',
+			'requests.surpriseFound' => 'How about this one?',
+			'requests.rank' => ({required Object n}) => '#${n} right now',
+			'requests.topTen' => 'Top 10 right now',
+			'requests.more' => 'More people are watching',
+			'requests.byGenre' => 'Pick a genre',
+			'requests.allGenres' => 'All genres',
+			'requests.comingSoon' => 'Coming soon',
+			'requests.inProgress' => 'In progress',
+			'requests.notDone' => 'Did not go through',
+			'requests.popular' => 'Popular',
+			'requests.bestRated' => 'Best rated',
+			'requests.newest' => 'Newest',
+			'requests.stepAsked' => 'Asked for',
+			'requests.stepApproved' => 'Approved',
+			'requests.downloading' => ({required Object percent}) => 'Downloading, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'ready in about ${time}',
+			'requests.outOn' => ({required Object date}) => 'Out ${date}',
+			'alerts.title' => 'New episodes',
+			'alerts.episode' => ({required Object code}) => 'New episode: ${code}',
+			'alerts.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} new episode', other: '${n} new episodes', ), 
+			'alerts.arrived' => 'Now on the server',
+			'alerts.several' => 'New episodes on your watchlist',
+			'alerts.notifications' => 'Notifications',
+			'alerts.setting' => 'New episode alerts',
+			'alerts.settingDescription' => 'Tells you when a series or anime on your watchlist gets a new episode',
 			'liveTv.title' => 'Live TV',
 			'liveTv.guide' => 'Guide',
 			'liveTv.noChannels' => 'No channels available',
@@ -10792,6 +10946,8 @@ extension on Translations {
 			'downloads.backgroundWarning.bannerBlocked' => 'Downloads will stop when you leave the app',
 			'downloads.backgroundWarning.bannerDegraded' => 'Background downloads may be limited',
 			'downloads.backgroundWarning.bannerAction' => 'Details',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.sheetTitle' => 'Background downloads are blocked',
 			'downloads.backgroundWarning.sheetTitleDegraded' => 'Background downloads may be limited',
 			'downloads.backgroundWarning.sheetIntro' => 'Android is preventing lgscobra.xyz from downloading reliably in the background.',
@@ -10818,8 +10974,6 @@ extension on Translations {
 			'downloads.options' => 'Downloads options',
 			'downloads.groupings.library' => 'Library',
 			'downloads.groupings.collections' => 'Collections',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.unknownLibrary' => 'Unknown library',
 			'downloads.unknownShow' => 'Unknown Show',
 			'downloads.unknownSeason' => 'Unknown Season',
@@ -11265,6 +11419,15 @@ extension on Translations {
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Open as ${name}',
 			'deepLinks.copy' => 'Copy',
 			'deepLinks.copied' => 'Link copied',
+			'discord.browsing' => 'Choosing what to watch',
+			'discord.inRoom' => 'Watch Together',
+			'discord.waitingForFriends' => 'Waiting for friends to join',
+			'discord.pausedAt' => ({required Object time}) => 'Paused at ${time}',
+			'discord.endsAt' => ({required Object time}) => 'Ends at ${time}',
+			'discord.join' => 'Join Watch Together',
+			'discord.offerTitle' => 'Show what you watch on Discord?',
+			'discord.offer' => 'While the app is open, your Discord status shows the title and its poster, how far in you are and when it ends. In a Watch Together room it also has a button to join, for anyone who can see your status. You can change this at any time in Settings, under Services.',
+			'discord.offerAccept' => 'Show it',
 			'yearReview.title' => 'Year in review',
 			'yearReview.yours' => ({required Object year}) => 'Your ${year}',
 			'yearReview.everything' => 'Everything so far',

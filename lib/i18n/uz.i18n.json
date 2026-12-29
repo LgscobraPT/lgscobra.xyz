@@ -3,6 +3,7 @@
     "popularNow": "",
     "highlights": "",
     "moreInfo": "",
+    "serverAway": "",
     "welcomeTitle": "",
     "welcomeSubtitle": "",
     "postersTitle": "",
@@ -12,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Sahifalarda treylerlar",
-    "autoplayTrailersHint": "Film, serial yoki anime ochilganda treylerni rasmda ijro etish",
-    "stopTrailer": "Treylerni toʻxtatish"
+    "autoplayTrailersHint": "Film, serial yoki anime ochilganda rasmda parcha yoki treylerni ijro etish"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "Meni hayratlantir",
+    "surpriseFound": "Bunisi qanday?",
+    "rank": "Hozir №${n}",
+    "topTen": "Hozirgi eng yaxshi 10 ta",
+    "more": "Yana nimalar koʻrilmoqda",
+    "byGenre": "Janr tanlang",
+    "allGenres": "Barcha janrlar",
+    "comingSoon": "Tez orada",
+    "inProgress": "Jarayonda",
+    "notDone": "Amalga oshmaganlar",
+    "popular": "Ommabop",
+    "bestRated": "Eng yuqori baholangan",
+    "newest": "Eng yangi",
+    "stepAsked": "Soʻralgan",
+    "stepApproved": "Tasdiqlangan",
+    "downloading": "Yuklanmoqda, ${percent}%",
+    "readyIn": "taxminan ${time} ichida tayyor",
+    "outOn": "Chiqadi: ${date}"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "Jonli TV",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
   },
   "yearReview": {
     "title": "",

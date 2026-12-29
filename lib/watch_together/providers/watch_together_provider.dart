@@ -17,6 +17,7 @@ import '../models/watch_copy.dart';
 import '../models/watch_notice.dart';
 import '../services/library_resolver.dart';
 import '../services/media_descriptor.dart';
+import '../../services/discord_rpc_service.dart';
 import '../services/movie_night.dart';
 import '../services/player_adapter.dart';
 import '../services/recent_rooms_service.dart';
@@ -745,8 +746,15 @@ class WatchTogetherProvider extends ChangeNotifier {
     }
     if (next.media != null || next.connection == owp.Connection.ended) _planned = null;
     _updateVote();
+    _updateStatus();
     _openChoice();
     notifyListeners();
+  }
+
+  /// Friends can come in from the Discord status while the room is open.
+  void _updateStatus() {
+    final room = this.room;
+    DiscordRPCService.instance.setRoom(room == null ? null : (code: room.locked ? null : room.code));
   }
 
   /// A vote is for a room that has nothing on.
@@ -864,6 +872,7 @@ class WatchTogetherProvider extends ChangeNotifier {
     // The last state stays readable (the end reason) until the next party.
     _state = party.state;
     _updateVote();
+    if (!isInSession || _disposed) DiscordRPCService.instance.setRoom(null);
     await party.close();
     notifyListeners();
   }

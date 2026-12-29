@@ -51,6 +51,8 @@ import '../models/transcode_quality_preset.dart';
 import '../media/media_source_info.dart';
 import '../media/media_sort.dart';
 import '../media/media_version.dart';
+import '../alerts/episode_alerts.dart';
+import '../alerts/episode_numbers.dart';
 import '../watchlist/library_titles.dart';
 import '../media/year_review.dart';
 import '../utils/app_logger.dart';

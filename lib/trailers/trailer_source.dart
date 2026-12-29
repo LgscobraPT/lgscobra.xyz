@@ -2,7 +2,7 @@
 sealed class TrailerSource {
   const TrailerSource();
 
-  Map<String, String> toJson();
+  Map<String, Object> toJson();
 }
 
 /// A video on YouTube, shown in YouTube's own embedded player.
@@ -12,7 +12,7 @@ class YouTubeTrailer extends TrailerSource {
   final String videoId;
 
   @override
-  Map<String, String> toJson() => {'youtube': videoId};
+  Map<String, Object> toJson() => {'youtube': videoId};
 
   @override
   bool operator ==(Object other) => other is YouTubeTrailer && other.videoId == videoId;
@@ -21,14 +21,21 @@ class YouTubeTrailer extends TrailerSource {
   int get hashCode => videoId.hashCode;
 }
 
-/// A trailer the server keeps next to the title.
+/// A file on the server: a trailer it keeps next to the title, or a piece of
+/// the title itself, [length] long from [start] on.
 class FileTrailer extends TrailerSource {
-  const FileTrailer(this.url);
+  const FileTrailer(this.url, {this.start = Duration.zero, this.length});
 
   final String url;
+  final Duration start;
+  final Duration? length;
 
   @override
-  Map<String, String> toJson() => {'file': url};
+  Map<String, Object> toJson() => {
+    'file': url,
+    if (start > Duration.zero) 'start': start.inSeconds,
+    if (length case final length?) 'length': length.inSeconds,
+  };
 
   @override
   bool operator ==(Object other) => other is FileTrailer && other.url == url;

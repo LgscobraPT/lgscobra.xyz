@@ -3,6 +3,7 @@
     "popularNow": "",
     "highlights": "",
     "moreInfo": "",
+    "serverAway": "",
     "welcomeTitle": "",
     "welcomeSubtitle": "",
     "postersTitle": "",
@@ -12,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Tráileres en las fichas",
-    "autoplayTrailersHint": "Reproducir el tráiler en la imagen al abrir una película, serie o anime",
-    "stopTrailer": "Detener tráiler"
+    "autoplayTrailersHint": "Reproducir un fragmento o el tráiler en la imagen al abrir una película, serie o anime"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "Sorpréndeme",
+    "surpriseFound": "¿Qué tal este?",
+    "rank": "N.º ${n} ahora mismo",
+    "topTen": "Top 10 del momento",
+    "more": "Más de lo que se está viendo",
+    "byGenre": "Elige un género",
+    "allGenres": "Todos los géneros",
+    "comingSoon": "Próximamente",
+    "inProgress": "En curso",
+    "notDone": "No salieron adelante",
+    "popular": "Populares",
+    "bestRated": "Mejor valorados",
+    "newest": "Más recientes",
+    "stepAsked": "Pedido",
+    "stepApproved": "Aprobado",
+    "downloading": "Descargando, ${percent} %",
+    "readyIn": "listo en unos ${time}",
+    "outOn": "Estreno: ${date}"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "TV en vivo",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
   },
   "yearReview": {
     "title": "",

@@ -79,6 +79,7 @@ import '../widgets/app_bar_back_button.dart';
 import '../utils/desktop_window_padding.dart';
 import '../models/catalog/catalog_item.dart';
 import '../widgets/home_stage.dart' show kBackdropFocus;
+import '../trailers/title_clip.dart';
 import '../trailers/trailer_finder.dart';
 import '../trailers/trailer_stage.dart';
 import '../widgets/horizontal_scroll_with_arrows.dart';
@@ -883,14 +884,16 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     }
   }
 
-  late final TrailerController _trailer = TrailerController(onUnavailable: _openTrailer)
-    ..addListener(_onTrailerChanged);
+  late final TrailerController _trailer = TrailerController(
+    onUnavailable: _openTrailer,
+    // Elsewhere the title itself plays.
+    expectsTrailer: !TitleClip.isSupported,
+  )..addListener(_onTrailerChanged);
 
   void _onTrailerChanged() => setStateIfMounted(() {});
 
-  /// Plays the trailer in the picture, or stops it there.
-  void _toggleTrailer() {
-    if (_trailer.isActive) return _trailer.stop();
+  /// Plays the trailer in the picture.
+  void _playTrailer() {
     if (!_trailer.canPlay) return _openTrailer();
     if (_scrollController.hasClients) _scrollController.jumpTo(0);
     unawaited(_trailer.play());
@@ -907,6 +910,13 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     }
   }
 
+  /// Shows a piece of the title in the picture, without waiting for anything
+  /// else the page loads.
+  void _previewTitle() {
+    if (widget.isOffline || !hasTrailerStage(_metadata)) return;
+    _trailer.preview(_metadata, getServerBoundMediaClient(context));
+  }
+
   void _offerTrailer() {
     final item = _metadata;
     final client = getServerBoundMediaClient(context);
@@ -916,14 +926,17 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
       libraryTrailers(item, _extras ?? const [], client),
       search: () async {
         final ids = await client.fetchExternalIds(item.id);
-        return searchTrailers(
-          kind: item.kind,
-          ids: CatalogItemIds(tmdb: ids.tmdb),
-          seerr: catalogSources?.seerrSource,
-          anime: isAnimeTitle(item),
-          titles: {?item.title, ?item.originalTitle}.toList(),
-          year: item.year,
-        );
+        return [
+          ...await searchTrailers(
+            kind: item.kind,
+            ids: CatalogItemIds(tmdb: ids.tmdb),
+            seerr: catalogSources?.seerrSource,
+            anime: isAnimeTitle(item),
+            titles: {?item.title, ?item.originalTitle}.toList(),
+            year: item.year,
+          ),
+          ?await pieceAsTrailer(item, client),
+        ];
       },
     );
   }
@@ -944,6 +957,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     _infoRowsFocusNode = FocusNode(debugLabel: 'info_rows');
     _libraryContentSubscription = LibraryContentNotifier().stream.listen(_onLibraryContentChanged);
     _loadFullMetadata();
+    _previewTitle();
     unawaited(_listenForPlaybackVersionChanges());
     _initWatchlistState();
     _initCommunityRatings();
@@ -3757,7 +3771,9 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                     SliverPadding(padding: .only(bottom: MediaQuery.paddingOf(context).bottom)),
                   ],
                 ),
-                if (PlatformDetector.usesTopNavigation(context))
+                // Where there is no picture. Over one it would colour its top.
+                if (PlatformDetector.usesTopNavigation(context) &&
+                    metadata.heroArtCandidates(containerAspectRatio: 16 / 9).isEmpty)
                   const Positioned.fill(child: AuroraGlow(strength: 0.7)),
                 // Sticky top bar with fading background
                 Positioned(
@@ -4815,9 +4831,9 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                     // it keeps fading past the hero edge and the bottom of the frame
                     // dissolves behind the overview instead of being cut off.
                     // A trailer is there to be watched, so it is dimmed only
-                    // where the text stands.
+                    // where the text and the window buttons stand.
                     final scrimAlphas = _trailer.isPlaying
-                        ? const [0.0, 0.0, 0.03, 0.10, 0.24, 0.45, 0.72, 0.95, 0.99, 1.0]
+                        ? const [0.35, 0.04, 0.03, 0.10, 0.24, 0.45, 0.72, 0.95, 0.99, 1.0]
                         : const [0.20, 0.234, 0.325, 0.453, 0.60, 0.747, 0.875, 0.985, 0.998, 1.0];
                     const scrimXs = [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 0.9375, 1.0];
                     const solidStop = 0.94;

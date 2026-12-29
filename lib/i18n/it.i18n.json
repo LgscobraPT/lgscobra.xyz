@@ -3,6 +3,7 @@
     "popularNow": "",
     "highlights": "",
     "moreInfo": "",
+    "serverAway": "",
     "welcomeTitle": "",
     "welcomeSubtitle": "",
     "postersTitle": "",
@@ -12,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Trailer nelle pagine dei titoli",
-    "autoplayTrailersHint": "Riproduci il trailer nell'immagine quando apri un film, una serie o un anime",
-    "stopTrailer": "Ferma trailer"
+    "autoplayTrailersHint": "Riproduci una scena o il trailer nell'immagine quando apri un film, una serie o un anime"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "Sorprendimi",
+    "surpriseFound": "Che ne dici di questo?",
+    "rank": "N. ${n} in questo momento",
+    "topTen": "Top 10 del momento",
+    "more": "Altro che si sta guardando",
+    "byGenre": "Scegli un genere",
+    "allGenres": "Tutti i generi",
+    "comingSoon": "Prossimamente",
+    "inProgress": "In corso",
+    "notDone": "Non andate a buon fine",
+    "popular": "Popolari",
+    "bestRated": "Più votati",
+    "newest": "Più recenti",
+    "stepAsked": "Richiesto",
+    "stepApproved": "Approvato",
+    "downloading": "Download in corso, ${percent}%",
+    "readyIn": "pronto tra circa ${time}",
+    "outOn": "Uscita: ${date}"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "TV in diretta",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
   },
   "yearReview": {
     "title": "",

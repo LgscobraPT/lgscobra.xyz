@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:io' show Directory, Platform, ProcessInfo;
-import 'dart:ui' show AppExitResponse;
+import 'dart:ui' show AppExitResponse, DartPluginRegistrant;
 import 'package:flutter/foundation.dart';
 // ignore: depend_on_referenced_packages
 import 'package:shared_preferences_foundation/shared_preferences_foundation.dart';
@@ -14,6 +14,9 @@ import 'package:window_manager/window_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+import 'app_config.dart';
+import 'alerts/background_check.dart';
+import 'alerts/system_notices.dart';
 import 'connection/connection.dart';
 import 'connection/connection_bootstrap.dart';
 import 'connection/connection_registry.dart';
@@ -113,7 +116,7 @@ import 'utils/dialogs.dart';
 import 'widgets/dialog_action_button.dart';
 import 'widgets/startup_failure_view.dart';
 
-const bool _enableSentry = bool.fromEnvironment('ENABLE_SENTRY', defaultValue: false);
+const bool _enableSentry = crashReportsAvailable;
 const String _sentryDsn = '';
 const String gitCommit = String.fromEnvironment('GIT_COMMIT');
 const String _sentryEnvironment = String.fromEnvironment('SENTRY_ENVIRONMENT');
@@ -148,6 +151,21 @@ void _registerTvosPlatformPlugins() {
   // in_app_purchase needs no entry here: `InAppPurchase.instance` registers
   // its StoreKit platform on first use (tvOS reports iOS), which
   // SupporterService reaches only in SUPPORTER_MODE=iap builds.
+}
+
+/// Started by Android's EpisodeAlertsWorker, by this name, while the app is
+/// closed. No screen, and only the plugins that worker adds.
+@pragma('vm:entry-point')
+Future<void> checkEpisodesInBackground() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  DartPluginRegistrant.ensureInitialized();
+  try {
+    await BackgroundCheck.run();
+  } catch (error, stackTrace) {
+    appLogger.w('Episode check in the background failed', error: error, stackTrace: stackTrace);
+  } finally {
+    await SystemNotices.finishBackgroundCheck();
+  }
 }
 
 void main() {
@@ -1057,6 +1075,8 @@ void _startNonessentialInitialization(SettingsService settings) {
       await FullscreenStateManager().enterFullscreen();
     }
   });
+
+  bestEffort('Notifications', SystemNotices.start);
 
   bestEffort('Gamepad', () {
     GamepadService.instance.start();
@@ -2033,7 +2053,12 @@ Widget rootShell(Widget? child) {
         child: ScaffoldMessenger(
           key: rootScaffoldMessengerKey,
           child: WindowFrame(
-            child: Scaffold(backgroundColor: Colors.transparent, body: child),
+            child: Focus(
+              canRequestFocus: false,
+              skipTraversal: true,
+              onKeyEvent: (_, event) => handleUnclaimedEscape(event),
+              child: Scaffold(backgroundColor: Colors.transparent, body: child),
+            ),
           ),
         ),
       ),

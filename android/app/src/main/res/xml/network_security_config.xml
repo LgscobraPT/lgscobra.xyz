@@ -54,6 +54,8 @@
         <!-- release-assets.githubusercontent.com: where github.com redirects
              release downloads. -->
         <domain includeSubdomains="true">githubusercontent.com</domain>
+        <!-- The invite page of Watch Together rooms (docs/join/). -->
+        <domain includeSubdomains="true">lgscobrapt.github.io</domain>
         <!-- TMDB artwork (lib/services/catalog/seerr_catalog_source.dart:163). -->
         <domain includeSubdomains="true">image.tmdb.org</domain>
         <trust-anchors>

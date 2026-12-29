@@ -79,6 +79,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$explore$pt_PT explore = _Translations$explore$pt_PT._(_root);
 	@override late final _Translations$watchlist$pt_PT watchlist = _Translations$watchlist$pt_PT._(_root);
 	@override late final _Translations$requests$pt_PT requests = _Translations$requests$pt_PT._(_root);
+	@override late final _Translations$alerts$pt_PT alerts = _Translations$alerts$pt_PT._(_root);
 	@override late final _Translations$liveTv$pt_PT liveTv = _Translations$liveTv$pt_PT._(_root);
 	@override late final _Translations$collections$pt_PT collections = _Translations$collections$pt_PT._(_root);
 	@override late final _Translations$playlists$pt_PT playlists = _Translations$playlists$pt_PT._(_root);
@@ -98,6 +99,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$services$pt_PT services = _Translations$services$pt_PT._(_root);
 	@override late final _Translations$addServer$pt_PT addServer = _Translations$addServer$pt_PT._(_root);
 	@override late final _Translations$deepLinks$pt_PT deepLinks = _Translations$deepLinks$pt_PT._(_root);
+	@override late final _Translations$discord$pt_PT discord = _Translations$discord$pt_PT._(_root);
 	@override late final _Translations$yearReview$pt_PT yearReview = _Translations$yearReview$pt_PT._(_root);
 }
 
@@ -111,6 +113,7 @@ class _Translations$cinema$pt_PT extends Translations$cinema$pt {
 	@override String get popularNow => 'Em alta em todo o mundo';
 	@override String get highlights => 'Destaques';
 	@override String get moreInfo => 'Mais informações';
+	@override String get serverAway => 'Não é possível ligar ao servidor neste momento. A app volta a ligar-se sozinha assim que puder.';
 	@override String get welcomeTitle => 'O que vamos ver hoje?';
 	@override String get welcomeSubtitle => 'Inicia sessão e continua de onde ficaste.';
 	@override String get postersTitle => 'Os teus filmes na página de login';
@@ -120,8 +123,7 @@ class _Translations$cinema$pt_PT extends Translations$cinema$pt {
 	@override String get postersFailed => 'O servidor não aceitou a alteração.';
 	@override String get signInPage => 'Página de login';
 	@override String get autoplayTrailers => 'Trailers nas páginas dos títulos';
-	@override String get autoplayTrailersHint => 'Reproduzir o trailer na imagem ao abrir um filme, uma série ou um anime';
-	@override String get stopTrailer => 'Parar trailer';
+	@override String get autoplayTrailersHint => 'Reproduzir um excerto ou o trailer na imagem ao abrir um filme, uma série ou um anime';
 }
 
 // Path: app
@@ -1736,7 +1738,7 @@ class _Translations$watchlist$pt_PT extends Translations$watchlist$en {
 }
 
 // Path: requests
-class _Translations$requests$pt_PT extends Translations$requests$en {
+class _Translations$requests$pt_PT extends Translations$requests$pt {
 	_Translations$requests$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPtPt _root; // ignore: unused_field
@@ -1757,6 +1759,44 @@ class _Translations$requests$pt_PT extends Translations$requests$en {
 	@override String cancelMessage({required Object title}) => '${title} deixa de estar pedido. Podes voltar a pedir quando quiseres.';
 	@override String get cancelled => 'Pedido cancelado';
 	@override String get cancelFailed => 'Não foi possível cancelar o pedido. Pode já ter sido aprovado.';
+	@override String get surprise => 'Surpreende-me';
+	@override String get surpriseFound => 'Que tal este?';
+	@override String rank({required Object n}) => 'N.º ${n} neste momento';
+	@override String get topTen => 'Top 10 do momento';
+	@override String get more => 'Mais do que se anda a ver';
+	@override String get byGenre => 'Escolhe um género';
+	@override String get allGenres => 'Todos os géneros';
+	@override String get comingSoon => 'Em breve';
+	@override String get inProgress => 'Em curso';
+	@override String get notDone => 'Não avançaram';
+	@override String get popular => 'Populares';
+	@override String get bestRated => 'Mais bem avaliados';
+	@override String get newest => 'Mais recentes';
+	@override String get stepAsked => 'Pedido';
+	@override String get stepApproved => 'Aprovado';
+	@override String downloading({required Object percent}) => 'A transferir, ${percent}%';
+	@override String readyIn({required Object time}) => 'pronto em cerca de ${time}';
+	@override String outOn({required Object date}) => 'Estreia a ${date}';
+}
+
+// Path: alerts
+class _Translations$alerts$pt_PT extends Translations$alerts$en {
+	_Translations$alerts$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Episódios novos';
+	@override String episode({required Object code}) => 'Episódio novo: ${code}';
+	@override String episodes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} episódio novo',
+		other: '${n} episódios novos',
+	);
+	@override String get arrived => 'Já está no servidor';
+	@override String get several => 'Episódios novos na tua lista';
+	@override String get notifications => 'Notificações';
+	@override String get setting => 'Avisos de episódios novos';
+	@override String get settingDescription => 'Avisa quando uma série ou anime da tua lista tem um episódio novo';
 }
 
 // Path: liveTv
@@ -2675,6 +2715,24 @@ class _Translations$deepLinks$pt_PT extends Translations$deepLinks$en {
 	@override String openAsProfile({required Object name}) => 'Abrir como ${name}';
 	@override String get copy => 'Copiar';
 	@override String get copied => 'Link copiado';
+}
+
+// Path: discord
+class _Translations$discord$pt_PT extends Translations$discord$pt {
+	_Translations$discord$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get browsing => 'A escolher o que ver';
+	@override String get inRoom => 'Ver juntos';
+	@override String get waitingForFriends => 'À espera que os amigos entrem';
+	@override String pausedAt({required Object time}) => 'Em pausa em ${time}';
+	@override String endsAt({required Object time}) => 'Termina às ${time}';
+	@override String get join => 'Entrar e ver juntos';
+	@override String get offerTitle => 'Mostrar no Discord o que está a ver?';
+	@override String get offer => 'Com a aplicação aberta, o seu estado no Discord mostra o título e a capa, em que ponto vai e a que horas termina. Numa sala de Ver juntos tem também um botão para entrar, para quem conseguir ver o seu estado. Pode mudar isto em qualquer altura nas Definições, em Serviços.';
+	@override String get offerAccept => 'Mostrar';
 }
 
 // Path: yearReview
@@ -3701,6 +3759,7 @@ extension on TranslationsPtPt {
 			'cinema.popularNow' => 'Em alta em todo o mundo',
 			'cinema.highlights' => 'Destaques',
 			'cinema.moreInfo' => 'Mais informações',
+			'cinema.serverAway' => 'Não é possível ligar ao servidor neste momento. A app volta a ligar-se sozinha assim que puder.',
 			'cinema.welcomeTitle' => 'O que vamos ver hoje?',
 			'cinema.welcomeSubtitle' => 'Inicia sessão e continua de onde ficaste.',
 			'cinema.postersTitle' => 'Os teus filmes na página de login',
@@ -3710,8 +3769,7 @@ extension on TranslationsPtPt {
 			'cinema.postersFailed' => 'O servidor não aceitou a alteração.',
 			'cinema.signInPage' => 'Página de login',
 			'cinema.autoplayTrailers' => 'Trailers nas páginas dos títulos',
-			'cinema.autoplayTrailersHint' => 'Reproduzir o trailer na imagem ao abrir um filme, uma série ou um anime',
-			'cinema.stopTrailer' => 'Parar trailer',
+			'cinema.autoplayTrailersHint' => 'Reproduzir um excerto ou o trailer na imagem ao abrir um filme, uma série ou um anime',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ícone da aplicação',
 			'appIcon.defaultIcon' => 'Predefinido',
@@ -5276,6 +5334,32 @@ extension on TranslationsPtPt {
 			'requests.cancelMessage' => ({required Object title}) => '${title} deixa de estar pedido. Podes voltar a pedir quando quiseres.',
 			'requests.cancelled' => 'Pedido cancelado',
 			'requests.cancelFailed' => 'Não foi possível cancelar o pedido. Pode já ter sido aprovado.',
+			'requests.surprise' => 'Surpreende-me',
+			'requests.surpriseFound' => 'Que tal este?',
+			'requests.rank' => ({required Object n}) => 'N.º ${n} neste momento',
+			'requests.topTen' => 'Top 10 do momento',
+			'requests.more' => 'Mais do que se anda a ver',
+			'requests.byGenre' => 'Escolhe um género',
+			'requests.allGenres' => 'Todos os géneros',
+			'requests.comingSoon' => 'Em breve',
+			'requests.inProgress' => 'Em curso',
+			'requests.notDone' => 'Não avançaram',
+			'requests.popular' => 'Populares',
+			'requests.bestRated' => 'Mais bem avaliados',
+			'requests.newest' => 'Mais recentes',
+			'requests.stepAsked' => 'Pedido',
+			'requests.stepApproved' => 'Aprovado',
+			'requests.downloading' => ({required Object percent}) => 'A transferir, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'pronto em cerca de ${time}',
+			'requests.outOn' => ({required Object date}) => 'Estreia a ${date}',
+			'alerts.title' => 'Episódios novos',
+			'alerts.episode' => ({required Object code}) => 'Episódio novo: ${code}',
+			'alerts.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio novo', other: '${n} episódios novos', ), 
+			'alerts.arrived' => 'Já está no servidor',
+			'alerts.several' => 'Episódios novos na tua lista',
+			'alerts.notifications' => 'Notificações',
+			'alerts.setting' => 'Avisos de episódios novos',
+			'alerts.settingDescription' => 'Avisa quando uma série ou anime da tua lista tem um episódio novo',
 			'liveTv.title' => 'TV em direto',
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
@@ -5726,6 +5810,8 @@ extension on TranslationsPtPt {
 			'downloads.backgroundWarning.bannerDegraded' => 'As transferências em segundo plano podem estar limitadas',
 			'downloads.backgroundWarning.bannerAction' => 'Detalhes',
 			'downloads.backgroundWarning.sheetTitle' => 'As transferências em segundo plano estão bloqueadas',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.sheetTitleDegraded' => 'As transferências em segundo plano podem estar limitadas',
 			'downloads.backgroundWarning.sheetIntro' => 'O Android está a impedir que o lgscobra.xyz faça transferências de forma fiável em segundo plano.',
 			'downloads.backgroundWarning.sheetIntroDegraded' => 'O seu dispositivo está a limitar quando o lgscobra.xyz pode fazer transferências em segundo plano.',
@@ -5752,8 +5838,6 @@ extension on TranslationsPtPt {
 			'downloads.groupings.library' => 'Biblioteca',
 			'downloads.groupings.collections' => 'Coleções',
 			'downloads.unknownLibrary' => 'Biblioteca desconhecida',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.unknownShow' => 'Série desconhecida',
 			'downloads.unknownSeason' => 'Temporada desconhecida',
 			'downloads.unknownAlbum' => 'Álbum desconhecido',
@@ -6198,6 +6282,15 @@ extension on TranslationsPtPt {
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Abrir como ${name}',
 			'deepLinks.copy' => 'Copiar',
 			'deepLinks.copied' => 'Link copiado',
+			'discord.browsing' => 'A escolher o que ver',
+			'discord.inRoom' => 'Ver juntos',
+			'discord.waitingForFriends' => 'À espera que os amigos entrem',
+			'discord.pausedAt' => ({required Object time}) => 'Em pausa em ${time}',
+			'discord.endsAt' => ({required Object time}) => 'Termina às ${time}',
+			'discord.join' => 'Entrar e ver juntos',
+			'discord.offerTitle' => 'Mostrar no Discord o que está a ver?',
+			'discord.offer' => 'Com a aplicação aberta, o seu estado no Discord mostra o título e a capa, em que ponto vai e a que horas termina. Numa sala de Ver juntos tem também um botão para entrar, para quem conseguir ver o seu estado. Pode mudar isto em qualquer altura nas Definições, em Serviços.',
+			'discord.offerAccept' => 'Mostrar',
 			'yearReview.title' => 'O teu ano',
 			'yearReview.yours' => ({required Object year}) => 'O teu ${year}',
 			'yearReview.everything' => 'Tudo até agora',

@@ -3,6 +3,7 @@
     "popularNow": "",
     "highlights": "",
     "moreInfo": "",
+    "serverAway": "",
     "welcomeTitle": "",
     "welcomeSubtitle": "",
     "postersTitle": "",
@@ -12,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Trailer auf Titelseiten",
-    "autoplayTrailersHint": "Den Trailer im Bild abspielen, wenn du einen Film, eine Serie oder einen Anime öffnest",
-    "stopTrailer": "Trailer stoppen"
+    "autoplayTrailersHint": "Einen Ausschnitt oder Trailer im Bild abspielen, wenn du einen Film, eine Serie oder einen Anime öffnest"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "Überrasch mich",
+    "surpriseFound": "Wie wäre es damit?",
+    "rank": "Platz ${n} im Moment",
+    "topTen": "Top 10 im Moment",
+    "more": "Was gerade noch geschaut wird",
+    "byGenre": "Genre auswählen",
+    "allGenres": "Alle Genres",
+    "comingSoon": "Demnächst",
+    "inProgress": "In Arbeit",
+    "notDone": "Nicht geklappt",
+    "popular": "Beliebt",
+    "bestRated": "Am besten bewertet",
+    "newest": "Neueste",
+    "stepAsked": "Angefragt",
+    "stepApproved": "Genehmigt",
+    "downloading": "Wird geladen, ${percent} %",
+    "readyIn": "fertig in etwa ${time}",
+    "outOn": "Ab ${date}"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "Live-TV",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
   },
   "yearReview": {
     "title": "",

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:plezy/widgets/app_icon.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../alerts/new_episodes_mark.dart';
 import '../i18n/strings.g.dart';
 import '../utils/platform_detector.dart';
 
@@ -33,8 +34,8 @@ class NavigationTab {
       softWrap: false,
       overflow: TextOverflow.ellipsis,
       child: NavigationDestination(
-        icon: AppIcon(icon, fill: 1),
-        selectedIcon: AppIcon(icon, fill: 1),
+        icon: NewEpisodesMark(tab: id, child: AppIcon(icon, fill: 1)),
+        selectedIcon: NewEpisodesMark(tab: id, child: AppIcon(icon, fill: 1)),
         label: getLabel(),
       ),
     );

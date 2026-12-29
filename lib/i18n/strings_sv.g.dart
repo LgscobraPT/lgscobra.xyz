@@ -76,6 +76,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$licenses$sv licenses = _Translations$licenses$sv._(_root);
 	@override late final _Translations$navigation$sv navigation = _Translations$navigation$sv._(_root);
 	@override late final _Translations$explore$sv explore = _Translations$explore$sv._(_root);
+	@override late final _Translations$requests$sv requests = _Translations$requests$sv._(_root);
 	@override late final _Translations$liveTv$sv liveTv = _Translations$liveTv$sv._(_root);
 	@override late final _Translations$collections$sv collections = _Translations$collections$sv._(_root);
 	@override late final _Translations$playlists$sv playlists = _Translations$playlists$sv._(_root);
@@ -104,8 +105,7 @@ class _Translations$cinema$sv extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Trailrar på titelsidor';
-	@override String get autoplayTrailersHint => 'Spela trailern i bilden när du öppnar en film, serie eller anime';
-	@override String get stopTrailer => 'Stoppa trailer';
+	@override String get autoplayTrailersHint => 'Spela ett klipp eller trailern i bilden när du öppnar en film, serie eller anime';
 }
 
 // Path: app
@@ -1601,6 +1601,33 @@ class _Translations$explore$sv extends Translations$explore$en {
 		one: '${n} resultat',
 		other: '${n} resultat',
 	);
+}
+
+// Path: requests
+class _Translations$requests$sv extends Translations$requests$en {
+	_Translations$requests$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'Överraska mig';
+	@override String get surpriseFound => 'Vad sägs om den här?';
+	@override String rank({required Object n}) => 'Nr ${n} just nu';
+	@override String get topTen => 'Topp 10 just nu';
+	@override String get more => 'Mer som folk tittar på';
+	@override String get byGenre => 'Välj en genre';
+	@override String get allGenres => 'Alla genrer';
+	@override String get comingSoon => 'Kommer snart';
+	@override String get inProgress => 'På gång';
+	@override String get notDone => 'Blev inte av';
+	@override String get popular => 'Populärt';
+	@override String get bestRated => 'Högst betyg';
+	@override String get newest => 'Senaste';
+	@override String get stepAsked => 'Önskad';
+	@override String get stepApproved => 'Godkänd';
+	@override String downloading({required Object percent}) => 'Hämtas, ${percent} %';
+	@override String readyIn({required Object time}) => 'klar om cirka ${time}';
+	@override String outOn({required Object date}) => 'Kommer ${date}';
 }
 
 // Path: liveTv
@@ -3404,8 +3431,7 @@ extension on TranslationsSv {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Trailrar på titelsidor',
-			'cinema.autoplayTrailersHint' => 'Spela trailern i bilden när du öppnar en film, serie eller anime',
-			'cinema.stopTrailer' => 'Stoppa trailer',
+			'cinema.autoplayTrailersHint' => 'Spela ett klipp eller trailern i bilden när du öppnar en film, serie eller anime',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Appikon',
 			'appIcon.defaultIcon' => 'Standard',
@@ -3915,9 +3941,9 @@ extension on TranslationsSv {
 			'themeEditor.slots.text' => 'Text',
 			'themeEditor.slots.textMuted' => 'Sekundär text',
 			'themeEditor.slots.accent' => 'Accentfärg',
+			'themeEditor.opacity' => 'Opacitet',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => 'Opacitet',
 			'themeEditor.hexHint' => '#RRGGBB eller #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Från andra teman',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} (${theme})',
@@ -4429,9 +4455,9 @@ extension on TranslationsSv {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Lägg till för ${displayName}: Plex, Jellyfin, Emby eller en annan profilanslutning',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sessionen har gått ut för ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Sessionen har gått ut för ${count} servrar',
+			'connections.accessDeniedOne' => ({required Object name}) => '${name} nekade åtkomst för det här kontot',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => '${name} nekade åtkomst för det här kontot',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servrar nekade åtkomst för det här kontot',
 			'connections.signInAgain' => 'Logga in igen',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Redigera ${product}-anslutning',
@@ -4854,6 +4880,24 @@ extension on TranslationsSv {
 			'explore.detail.relatedTitles' => 'Relaterade titlar',
 			'explore.detail.background' => 'Bakgrund',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} resultat', other: '${n} resultat', ), 
+			'requests.surprise' => 'Överraska mig',
+			'requests.surpriseFound' => 'Vad sägs om den här?',
+			'requests.rank' => ({required Object n}) => 'Nr ${n} just nu',
+			'requests.topTen' => 'Topp 10 just nu',
+			'requests.more' => 'Mer som folk tittar på',
+			'requests.byGenre' => 'Välj en genre',
+			'requests.allGenres' => 'Alla genrer',
+			'requests.comingSoon' => 'Kommer snart',
+			'requests.inProgress' => 'På gång',
+			'requests.notDone' => 'Blev inte av',
+			'requests.popular' => 'Populärt',
+			'requests.bestRated' => 'Högst betyg',
+			'requests.newest' => 'Senaste',
+			'requests.stepAsked' => 'Önskad',
+			'requests.stepApproved' => 'Godkänd',
+			'requests.downloading' => ({required Object percent}) => 'Hämtas, ${percent} %',
+			'requests.readyIn' => ({required Object time}) => 'klar om cirka ${time}',
+			'requests.outOn' => ({required Object date}) => 'Kommer ${date}',
 			'liveTv.title' => 'Live-TV',
 			'liveTv.guide' => 'Programguide',
 			'liveTv.noChannels' => 'Inga kanaler tillgängliga',
@@ -4926,6 +4970,8 @@ extension on TranslationsSv {
 			'liveTv.editRule' => 'Redigera regel',
 			'liveTv.editRuleAction' => 'Redigera',
 			'liveTv.recordingRuleUpdated' => 'Inspelningsregel uppdaterad',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Uppdatering av programguiden har begärts',
 			'liveTv.guideReloadFailed' => 'Programguiden kunde inte uppdateras',
 			'liveTv.rulesProcessRequested' => 'Ny regelutvärdering har begärts',
@@ -4943,8 +4989,6 @@ extension on TranslationsSv {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} kl. ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} returnerade ogiltiga uppspelningsdata för Live-TV',
 			'liveTv.failedToStartChannel' => 'Kunde inte starta livekanalen',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.failedToBuildStreamUrl' => 'Kunde inte skapa strömmens URL',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Det gick inte att starta kanalen: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Det gick inte att byta kanal: ${reason}',
@@ -5440,6 +5484,8 @@ extension on TranslationsSv {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Använt cacheminne',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Cachegräns',
 			'performanceOverlay.speed' => 'Hastighet',
 			'performanceOverlay.player' => 'Spelare',
@@ -5457,8 +5503,6 @@ extension on TranslationsSv {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} misslyckades)',
 			'externalPlayer.title' => 'Extern spelare',
 			'externalPlayer.useExternalPlayer' => 'Använd extern spelare',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.useExternalPlayerDescription' => 'Öppna videor i en annan app',
 			'externalPlayer.selectPlayer' => 'Välj spelare',
 			'externalPlayer.customPlayers' => 'Anpassade spelare',

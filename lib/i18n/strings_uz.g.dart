@@ -76,6 +76,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$licenses$uz licenses = _Translations$licenses$uz._(_root);
 	@override late final _Translations$navigation$uz navigation = _Translations$navigation$uz._(_root);
 	@override late final _Translations$explore$uz explore = _Translations$explore$uz._(_root);
+	@override late final _Translations$requests$uz requests = _Translations$requests$uz._(_root);
 	@override late final _Translations$liveTv$uz liveTv = _Translations$liveTv$uz._(_root);
 	@override late final _Translations$collections$uz collections = _Translations$collections$uz._(_root);
 	@override late final _Translations$playlists$uz playlists = _Translations$playlists$uz._(_root);
@@ -104,8 +105,7 @@ class _Translations$cinema$uz extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Sahifalarda treylerlar';
-	@override String get autoplayTrailersHint => 'Film, serial yoki anime ochilganda treylerni rasmda ijro etish';
-	@override String get stopTrailer => 'Treylerni toʻxtatish';
+	@override String get autoplayTrailersHint => 'Film, serial yoki anime ochilganda rasmda parcha yoki treylerni ijro etish';
 }
 
 // Path: app
@@ -1601,6 +1601,33 @@ class _Translations$explore$uz extends Translations$explore$en {
 		one: '${n} ta natija',
 		other: '${n} ta natija',
 	);
+}
+
+// Path: requests
+class _Translations$requests$uz extends Translations$requests$en {
+	_Translations$requests$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'Meni hayratlantir';
+	@override String get surpriseFound => 'Bunisi qanday?';
+	@override String rank({required Object n}) => 'Hozir №${n}';
+	@override String get topTen => 'Hozirgi eng yaxshi 10 ta';
+	@override String get more => 'Yana nimalar koʻrilmoqda';
+	@override String get byGenre => 'Janr tanlang';
+	@override String get allGenres => 'Barcha janrlar';
+	@override String get comingSoon => 'Tez orada';
+	@override String get inProgress => 'Jarayonda';
+	@override String get notDone => 'Amalga oshmaganlar';
+	@override String get popular => 'Ommabop';
+	@override String get bestRated => 'Eng yuqori baholangan';
+	@override String get newest => 'Eng yangi';
+	@override String get stepAsked => 'Soʻralgan';
+	@override String get stepApproved => 'Tasdiqlangan';
+	@override String downloading({required Object percent}) => 'Yuklanmoqda, ${percent}%';
+	@override String readyIn({required Object time}) => 'taxminan ${time} ichida tayyor';
+	@override String outOn({required Object date}) => 'Chiqadi: ${date}';
 }
 
 // Path: liveTv
@@ -3404,8 +3431,7 @@ extension on TranslationsUz {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Sahifalarda treylerlar',
-			'cinema.autoplayTrailersHint' => 'Film, serial yoki anime ochilganda treylerni rasmda ijro etish',
-			'cinema.stopTrailer' => 'Treylerni toʻxtatish',
+			'cinema.autoplayTrailersHint' => 'Film, serial yoki anime ochilganda rasmda parcha yoki treylerni ijro etish',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ilova belgisi',
 			'appIcon.defaultIcon' => 'Standart',
@@ -3915,9 +3941,9 @@ extension on TranslationsUz {
 			'themeEditor.slots.text' => 'Matn',
 			'themeEditor.slots.textMuted' => 'Ikkilamchi matn',
 			'themeEditor.slots.accent' => 'Urgʻu rangi',
+			'themeEditor.opacity' => 'Noshaffoflik',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => 'Noshaffoflik',
 			'themeEditor.hexHint' => '#RRGGBB yoki #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Boshqa mavzulardan',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} — ${color}',
@@ -4429,9 +4455,9 @@ extension on TranslationsUz {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '${displayName} profiliga qoʻshish: Plex, Jellyfin, Emby yoki boshqa ulanish',
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} uchun seans vaqti tugadi',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} server uchun seans vaqti tugadi',
+			'connections.accessDeniedOne' => ({required Object name}) => '${name} ushbu hisobga kirishni rad etdi',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => '${name} ushbu hisobga kirishni rad etdi',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} ta server ushbu hisobga kirishni rad etdi',
 			'connections.signInAgain' => 'Qaytadan kirish',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} ulanishini tahrirlash',
@@ -4854,6 +4880,24 @@ extension on TranslationsUz {
 			'explore.detail.relatedTitles' => 'Bogʻliq nomlar',
 			'explore.detail.background' => 'Orqa fon',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n, one: '${n} ta natija', other: '${n} ta natija', ), 
+			'requests.surprise' => 'Meni hayratlantir',
+			'requests.surpriseFound' => 'Bunisi qanday?',
+			'requests.rank' => ({required Object n}) => 'Hozir №${n}',
+			'requests.topTen' => 'Hozirgi eng yaxshi 10 ta',
+			'requests.more' => 'Yana nimalar koʻrilmoqda',
+			'requests.byGenre' => 'Janr tanlang',
+			'requests.allGenres' => 'Barcha janrlar',
+			'requests.comingSoon' => 'Tez orada',
+			'requests.inProgress' => 'Jarayonda',
+			'requests.notDone' => 'Amalga oshmaganlar',
+			'requests.popular' => 'Ommabop',
+			'requests.bestRated' => 'Eng yuqori baholangan',
+			'requests.newest' => 'Eng yangi',
+			'requests.stepAsked' => 'Soʻralgan',
+			'requests.stepApproved' => 'Tasdiqlangan',
+			'requests.downloading' => ({required Object percent}) => 'Yuklanmoqda, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'taxminan ${time} ichida tayyor',
+			'requests.outOn' => ({required Object date}) => 'Chiqadi: ${date}',
 			'liveTv.title' => 'Jonli TV',
 			'liveTv.guide' => 'Dasturlar jadvali',
 			'liveTv.noChannels' => 'Mavjud kanallar yoʻq',
@@ -4926,6 +4970,8 @@ extension on TranslationsUz {
 			'liveTv.editRule' => 'Qoidani tahrirlash',
 			'liveTv.editRuleAction' => 'Tahrirlash',
 			'liveTv.recordingRuleUpdated' => 'Yozib olish qoidasi yangilandi',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Jadvalni yangilash soʻraldi',
 			'liveTv.guideReloadFailed' => 'Dasturlar jadvalini yangilab boʻlmadi',
 			'liveTv.rulesProcessRequested' => 'Qoidalarni qayta baholash soʻraldi',
@@ -4943,8 +4989,6 @@ extension on TranslationsUz {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day}, soat ${time} da',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} Jonli TV ijrosi uchun notoʻgʻri maʼlumot qaytardi',
 			'liveTv.failedToStartChannel' => 'Jonli kanalni boshlab boʻlmadi',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.failedToBuildStreamUrl' => 'Oqim URL-ini tuzib boʻlmadi',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Kanalni ishga tushirib boʻlmadi: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Kanalni almashtirib boʻlmadi: ${reason}',
@@ -5440,6 +5484,8 @@ extension on TranslationsUz {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Foydalanilgan kesh',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Kesh chegarasi',
 			'performanceOverlay.speed' => 'Tezlik',
 			'performanceOverlay.player' => 'Pleyer',
@@ -5457,8 +5503,6 @@ extension on TranslationsUz {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} ta muvaffaqiyatsiz)',
 			'externalPlayer.title' => 'Tashqi pleyer',
 			'externalPlayer.useExternalPlayer' => 'Tashqi pleyerdan foydalanish',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.useExternalPlayerDescription' => 'Videolarni boshqa ilovada ochish',
 			'externalPlayer.selectPlayer' => 'Pleyerni tanlash',
 			'externalPlayer.customPlayers' => 'Maxsus pleyerlar',

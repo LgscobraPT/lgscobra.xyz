@@ -76,6 +76,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$licenses$ru licenses = _Translations$licenses$ru._(_root);
 	@override late final _Translations$navigation$ru navigation = _Translations$navigation$ru._(_root);
 	@override late final _Translations$explore$ru explore = _Translations$explore$ru._(_root);
+	@override late final _Translations$requests$ru requests = _Translations$requests$ru._(_root);
 	@override late final _Translations$liveTv$ru liveTv = _Translations$liveTv$ru._(_root);
 	@override late final _Translations$collections$ru collections = _Translations$collections$ru._(_root);
 	@override late final _Translations$playlists$ru playlists = _Translations$playlists$ru._(_root);
@@ -104,8 +105,7 @@ class _Translations$cinema$ru extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Трейлеры на страницах';
-	@override String get autoplayTrailersHint => 'Воспроизводить трейлер на изображении при открытии фильма, сериала или аниме';
-	@override String get stopTrailer => 'Остановить трейлер';
+	@override String get autoplayTrailersHint => 'Воспроизводить фрагмент или трейлер на изображении при открытии фильма, сериала или аниме';
 }
 
 // Path: app
@@ -1617,6 +1617,33 @@ class _Translations$explore$ru extends Translations$explore$en {
 		many: '${n} результатов',
 		other: '${n} результатов',
 	);
+}
+
+// Path: requests
+class _Translations$requests$ru extends Translations$requests$en {
+	_Translations$requests$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'Удиви меня';
+	@override String get surpriseFound => 'Как насчёт этого?';
+	@override String rank({required Object n}) => '№ ${n} сейчас';
+	@override String get topTen => 'Топ-10 сейчас';
+	@override String get more => 'Что ещё смотрят';
+	@override String get byGenre => 'Выберите жанр';
+	@override String get allGenres => 'Все жанры';
+	@override String get comingSoon => 'Скоро';
+	@override String get inProgress => 'В процессе';
+	@override String get notDone => 'Не получилось';
+	@override String get popular => 'Популярное';
+	@override String get bestRated => 'С высокой оценкой';
+	@override String get newest => 'Новинки';
+	@override String get stepAsked => 'Запрошено';
+	@override String get stepApproved => 'Одобрено';
+	@override String downloading({required Object percent}) => 'Загрузка, ${percent}%';
+	@override String readyIn({required Object time}) => 'будет готово примерно через ${time}';
+	@override String outOn({required Object date}) => 'Выходит ${date}';
 }
 
 // Path: liveTv
@@ -3428,8 +3455,7 @@ extension on TranslationsRu {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Трейлеры на страницах',
-			'cinema.autoplayTrailersHint' => 'Воспроизводить трейлер на изображении при открытии фильма, сериала или аниме',
-			'cinema.stopTrailer' => 'Остановить трейлер',
+			'cinema.autoplayTrailersHint' => 'Воспроизводить фрагмент или трейлер на изображении при открытии фильма, сериала или аниме',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Значок приложения',
 			'appIcon.defaultIcon' => 'Стандартный',
@@ -3939,9 +3965,9 @@ extension on TranslationsRu {
 			'themeEditor.slots.text' => 'Текст',
 			'themeEditor.slots.textMuted' => 'Второстепенный текст',
 			'themeEditor.slots.accent' => 'Акцент',
+			'themeEditor.opacity' => 'Непрозрачность',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => 'Непрозрачность',
 			'themeEditor.hexHint' => '#RRGGBB или #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Из других тем',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} темы «${theme}»',
@@ -4453,9 +4479,9 @@ extension on TranslationsRu {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Добавить к ${displayName}: Plex, Jellyfin, Emby или подключение другого профиля',
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Сессия истекла для ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Сессия истекла для ${count} серверов',
+			'connections.accessDeniedOne' => ({required Object name}) => '${name} отказал в доступе этой учётной записи',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => '${name} отказал в доступе этой учётной записи',
 			'connections.accessDeniedMany' => ({required Object count}) => 'Доступ для этой учётной записи запрещён на ${count} серверах',
 			'connections.signInAgain' => 'Войти снова',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Изменить подключение ${product}',
@@ -4878,6 +4904,24 @@ extension on TranslationsRu {
 			'explore.detail.relatedTitles' => 'Связанные названия',
 			'explore.detail.background' => 'Фон',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} результат', few: '${n} результата', many: '${n} результатов', other: '${n} результатов', ), 
+			'requests.surprise' => 'Удиви меня',
+			'requests.surpriseFound' => 'Как насчёт этого?',
+			'requests.rank' => ({required Object n}) => '№ ${n} сейчас',
+			'requests.topTen' => 'Топ-10 сейчас',
+			'requests.more' => 'Что ещё смотрят',
+			'requests.byGenre' => 'Выберите жанр',
+			'requests.allGenres' => 'Все жанры',
+			'requests.comingSoon' => 'Скоро',
+			'requests.inProgress' => 'В процессе',
+			'requests.notDone' => 'Не получилось',
+			'requests.popular' => 'Популярное',
+			'requests.bestRated' => 'С высокой оценкой',
+			'requests.newest' => 'Новинки',
+			'requests.stepAsked' => 'Запрошено',
+			'requests.stepApproved' => 'Одобрено',
+			'requests.downloading' => ({required Object percent}) => 'Загрузка, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'будет готово примерно через ${time}',
+			'requests.outOn' => ({required Object date}) => 'Выходит ${date}',
 			'liveTv.title' => 'ТВ в прямом эфире',
 			'liveTv.guide' => 'Программа',
 			'liveTv.noChannels' => 'Нет доступных каналов',
@@ -4950,6 +4994,8 @@ extension on TranslationsRu {
 			'liveTv.editRule' => 'Изменить правило',
 			'liveTv.editRuleAction' => 'Изменить',
 			'liveTv.recordingRuleUpdated' => 'Правило записи обновлено',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Запрошено обновление гайда',
 			'liveTv.guideReloadFailed' => 'Не удалось обновить программу',
 			'liveTv.rulesProcessRequested' => 'Запрошен пересчёт правил',
@@ -4967,8 +5013,6 @@ extension on TranslationsRu {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} в ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} вернул некорректные данные для воспроизведения ТВ в прямом эфире',
 			'liveTv.failedToStartChannel' => 'Не удалось запустить канал в прямом эфире',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.failedToBuildStreamUrl' => 'Не удалось сформировать URL потока',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Не удалось запустить канал: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Не удалось переключить канал: ${reason}',
@@ -5464,6 +5508,8 @@ extension on TranslationsRu {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Кэш использован',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Лимит кэша',
 			'performanceOverlay.speed' => 'Скорость',
 			'performanceOverlay.player' => 'Плеер',
@@ -5481,8 +5527,6 @@ extension on TranslationsRu {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (ошибок: ${failures})',
 			'externalPlayer.title' => 'Внешний плеер',
 			'externalPlayer.useExternalPlayer' => 'Использовать внешний плеер',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.useExternalPlayerDescription' => 'Открывать видео в другом приложении',
 			'externalPlayer.selectPlayer' => 'Выбрать плеер',
 			'externalPlayer.customPlayers' => 'Свои плееры',

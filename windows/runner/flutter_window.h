@@ -7,12 +7,18 @@
 #include <flutter/standard_method_codec.h>
 
 #include <memory>
+#include <string>
 
 #include "win32_window.h"
 
 class FlutterWindow : public Win32Window {
  public:
-  explicit FlutterWindow(const flutter::DartProject& project);
+  // Marks a WM_COPYDATA message that carries an lgscobra:// link (UTF-8).
+  static constexpr ULONG_PTR kLinkMessage = 0x4C47534C;
+  static constexpr size_t kMaxLinkLength = 2048;
+
+  // [link] is the lgscobra:// link the app was opened with, or empty.
+  FlutterWindow(const flutter::DartProject& project, std::string link);
   virtual ~FlutterWindow();
 
  protected:
@@ -27,6 +33,11 @@ class FlutterWindow : public Win32Window {
 
   std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>> window_channel_;
 
+  // Links reach Dart as on Android and Apple: the one that opened the app when
+  // Dart asks for it, later ones as they come.
+  std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>> link_channel_;
+  std::string initial_link_;
+
   // Fullscreen state tracking for monitor-aware native fullscreen.
   // Maximize state lives inside `placement_before_fullscreen_.showCmd`.
   bool is_fullscreen_ = false;
@@ -35,6 +46,7 @@ class FlutterWindow : public Win32Window {
   LONG_PTR ex_style_before_fullscreen_ = 0;
 
   void RegisterWindowChannel();
+  void RegisterLinkChannel();
   void SetNativeFullScreen(bool fullscreen);
   void NotifyFullScreenChanged();
 };

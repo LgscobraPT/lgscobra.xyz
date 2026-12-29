@@ -74,7 +74,10 @@ final class _Joining extends _Attempt {
 /// it, or join one by its code. In a room: its screen, the people before it,
 /// and its options.
 class WatchTogetherScreen extends StatefulWidget {
-  const WatchTogetherScreen({super.key});
+  const WatchTogetherScreen({super.key, this.joinCode});
+
+  /// The room to go straight into, from an invite link.
+  final String? joinCode;
 
   @override
   State<WatchTogetherScreen> createState() => _WatchTogetherScreenState();
@@ -85,6 +88,16 @@ class _WatchTogetherScreenState extends State<WatchTogetherScreen> with MountedS
   String? _error;
   String? _codeError;
   bool _everyoneControls = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final code = widget.joinCode;
+    if (code == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && context.read<WatchTogetherProvider>().roomCode != code) _joinInvited(code);
+    });
+  }
 
   Future<void> _run(_Attempt attempt, Future<void> Function(WatchTogetherProvider provider) action) async {
     if (_attempt != null) return;
@@ -116,6 +129,8 @@ class _WatchTogetherScreenState extends State<WatchTogetherScreen> with MountedS
   );
 
   void _join(String code) => unawaited(_run(_Joining(code, typed: true), (provider) => provider.joinRoom(code)));
+
+  void _joinInvited(String code) => unawaited(_run(_Joining(code), (provider) => provider.joinRoom(code)));
 
   /// A recent code joins its room, or makes the room again when it ended.
   void _joinRecent(String code) => unawaited(_run(_Joining(code), (provider) => provider.joinRoom(code, create: true)));

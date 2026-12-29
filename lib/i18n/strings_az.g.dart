@@ -76,6 +76,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$licenses$az licenses = _Translations$licenses$az._(_root);
 	@override late final _Translations$navigation$az navigation = _Translations$navigation$az._(_root);
 	@override late final _Translations$explore$az explore = _Translations$explore$az._(_root);
+	@override late final _Translations$requests$az requests = _Translations$requests$az._(_root);
 	@override late final _Translations$liveTv$az liveTv = _Translations$liveTv$az._(_root);
 	@override late final _Translations$collections$az collections = _Translations$collections$az._(_root);
 	@override late final _Translations$playlists$az playlists = _Translations$playlists$az._(_root);
@@ -104,8 +105,7 @@ class _Translations$cinema$az extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Səhifələrdə treylerlər';
-	@override String get autoplayTrailersHint => 'Film, serial və ya anime açılanda treyleri şəkildə oynat';
-	@override String get stopTrailer => 'Treyleri dayandır';
+	@override String get autoplayTrailersHint => 'Film, serial və ya anime açılanda şəkildə bir parça və ya treyler oynat';
 }
 
 // Path: app
@@ -1601,6 +1601,33 @@ class _Translations$explore$az extends Translations$explore$en {
 		one: '${n} nəticə',
 		other: '${n} nəticə',
 	);
+}
+
+// Path: requests
+class _Translations$requests$az extends Translations$requests$en {
+	_Translations$requests$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get surprise => 'Məni təəccübləndir';
+	@override String get surpriseFound => 'Bəs buna nə deyirsən?';
+	@override String rank({required Object n}) => 'Hazırda №${n}';
+	@override String get topTen => 'Hazırda ilk 10';
+	@override String get more => 'Daha nələrə baxılır';
+	@override String get byGenre => 'Janr seç';
+	@override String get allGenres => 'Bütün janrlar';
+	@override String get comingSoon => 'Tezliklə';
+	@override String get inProgress => 'Davam edir';
+	@override String get notDone => 'Alınmayanlar';
+	@override String get popular => 'Populyar';
+	@override String get bestRated => 'Ən yüksək qiymətli';
+	@override String get newest => 'Ən yeni';
+	@override String get stepAsked => 'İstənilib';
+	@override String get stepApproved => 'Təsdiqlənib';
+	@override String downloading({required Object percent}) => 'Yüklənir, ${percent}%';
+	@override String readyIn({required Object time}) => 'təxminən ${time} sonra hazır olacaq';
+	@override String outOn({required Object date}) => 'Çıxış: ${date}';
 }
 
 // Path: liveTv
@@ -3404,8 +3431,7 @@ extension on TranslationsAz {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Səhifələrdə treylerlər',
-			'cinema.autoplayTrailersHint' => 'Film, serial və ya anime açılanda treyleri şəkildə oynat',
-			'cinema.stopTrailer' => 'Treyleri dayandır',
+			'cinema.autoplayTrailersHint' => 'Film, serial və ya anime açılanda şəkildə bir parça və ya treyler oynat',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Tətbiq ikonu',
 			'appIcon.defaultIcon' => 'Defolt',
@@ -3915,9 +3941,9 @@ extension on TranslationsAz {
 			'themeEditor.slots.text' => 'Mətn',
 			'themeEditor.slots.textMuted' => 'Köməkçi mətn',
 			'themeEditor.slots.accent' => 'Vurğu',
+			'themeEditor.opacity' => 'Şəffaflıq',
 			_ => null,
 		} ?? switch (path) {
-			'themeEditor.opacity' => 'Şəffaflıq',
 			'themeEditor.hexHint' => '#RRGGBB və ya #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Digər mövzulardan',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme}: ${color}',
@@ -4429,9 +4455,9 @@ extension on TranslationsAz {
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '${displayName} profilinə əlavə et: Plex, Jellyfin, Emby və ya başqa profil qoşulması',
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} üçün seansın vaxtı bitdi',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} server üçün seansın vaxtı bitdi',
+			'connections.accessDeniedOne' => ({required Object name}) => '${name} bu hesaba girişi rədd etdi',
 			_ => null,
 		} ?? switch (path) {
-			'connections.accessDeniedOne' => ({required Object name}) => '${name} bu hesaba girişi rədd etdi',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} server bu hesaba girişi rədd etdi',
 			'connections.signInAgain' => 'Yenidən daxil ol',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} qoşulmasını düzəliş et',
@@ -4854,6 +4880,24 @@ extension on TranslationsAz {
 			'explore.detail.relatedTitles' => 'Əlaqəli başlıqlar',
 			'explore.detail.background' => 'Arxa fon',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('az'))(n, one: '${n} nəticə', other: '${n} nəticə', ), 
+			'requests.surprise' => 'Məni təəccübləndir',
+			'requests.surpriseFound' => 'Bəs buna nə deyirsən?',
+			'requests.rank' => ({required Object n}) => 'Hazırda №${n}',
+			'requests.topTen' => 'Hazırda ilk 10',
+			'requests.more' => 'Daha nələrə baxılır',
+			'requests.byGenre' => 'Janr seç',
+			'requests.allGenres' => 'Bütün janrlar',
+			'requests.comingSoon' => 'Tezliklə',
+			'requests.inProgress' => 'Davam edir',
+			'requests.notDone' => 'Alınmayanlar',
+			'requests.popular' => 'Populyar',
+			'requests.bestRated' => 'Ən yüksək qiymətli',
+			'requests.newest' => 'Ən yeni',
+			'requests.stepAsked' => 'İstənilib',
+			'requests.stepApproved' => 'Təsdiqlənib',
+			'requests.downloading' => ({required Object percent}) => 'Yüklənir, ${percent}%',
+			'requests.readyIn' => ({required Object time}) => 'təxminən ${time} sonra hazır olacaq',
+			'requests.outOn' => ({required Object date}) => 'Çıxış: ${date}',
 			'liveTv.title' => 'Canlı TV',
 			'liveTv.guide' => 'Bələdçi',
 			'liveTv.noChannels' => 'Əlçatan kanal yoxdur',
@@ -4926,6 +4970,8 @@ extension on TranslationsAz {
 			'liveTv.editRule' => 'Qaydanı dəyişdir',
 			'liveTv.editRuleAction' => 'Düzəliş et',
 			'liveTv.recordingRuleUpdated' => 'Yazma qaydası yeniləndi',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Bələdçi yenilənməsi tələb olundu',
 			'liveTv.guideReloadFailed' => 'Bələdçi yenilənmədi',
 			'liveTv.rulesProcessRequested' => 'Qaydaların yenidən qiymətləndirilməsi tələb olundu',
@@ -4943,8 +4989,6 @@ extension on TranslationsAz {
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day}, saat ${time}',
 			'liveTv.invalidPlaybackData' => ({required Object product}) => '${product} etibarsız Canlı TV oynatma məlumatı qaytardı',
 			'liveTv.failedToStartChannel' => 'Canlı kanalı başlatmaq olmadı',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.failedToBuildStreamUrl' => 'Yayım URL-i yaratmaq olmadı',
 			'liveTv.playbackStartFailed' => ({required Object reason}) => 'Kanal başladıla bilmədi: ${reason}',
 			'liveTv.channelSwitchFailed' => ({required Object reason}) => 'Kanal dəyişdirilə bilmədi: ${reason}',
@@ -5440,6 +5484,8 @@ extension on TranslationsAz {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'İstifadə olunan keş',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Keş limiti',
 			'performanceOverlay.speed' => 'Sürət',
 			'performanceOverlay.player' => 'Oynadıcı',
@@ -5457,8 +5503,6 @@ extension on TranslationsAz {
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} uğursuz)',
 			'externalPlayer.title' => 'Xarici oynadıcı',
 			'externalPlayer.useExternalPlayer' => 'Xarici oynadıcı istifadə et',
-			_ => null,
-		} ?? switch (path) {
 			'externalPlayer.useExternalPlayerDescription' => 'Videoları başqa tətbiqdə açın',
 			'externalPlayer.selectPlayer' => 'Oynadıcı seç',
 			'externalPlayer.customPlayers' => 'Xüsusi oynadıcılar',

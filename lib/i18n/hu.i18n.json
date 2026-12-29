@@ -3,6 +3,7 @@
     "popularNow": "",
     "highlights": "",
     "moreInfo": "",
+    "serverAway": "",
     "welcomeTitle": "",
     "welcomeSubtitle": "",
     "postersTitle": "",
@@ -12,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Előzetesek a címoldalakon",
-    "autoplayTrailersHint": "Az előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor",
-    "stopTrailer": "Előzetes leállítása"
+    "autoplayTrailersHint": "Részlet vagy előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "Lepj meg",
+    "surpriseFound": "Mit szólsz ehhez?",
+    "rank": "${n}. helyezett most",
+    "topTen": "A legnézettebb 10 most",
+    "more": "Amit még néznek",
+    "byGenre": "Válassz műfajt",
+    "allGenres": "Minden műfaj",
+    "comingSoon": "Hamarosan",
+    "inProgress": "Folyamatban",
+    "notDone": "Nem sikerült",
+    "popular": "Népszerű",
+    "bestRated": "Legjobbra értékelt",
+    "newest": "Legújabb",
+    "stepAsked": "Kérve",
+    "stepApproved": "Jóváhagyva",
+    "downloading": "Letöltés, ${percent}%",
+    "readyIn": "kész körülbelül ${time} múlva",
+    "outOn": "Megjelenik: ${date}"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "Élő TV",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
   },
   "yearReview": {
     "title": "",

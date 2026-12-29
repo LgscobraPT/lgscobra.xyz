@@ -3,6 +3,7 @@
     "popularNow": "",
     "highlights": "",
     "moreInfo": "",
+    "serverAway": "",
     "welcomeTitle": "",
     "welcomeSubtitle": "",
     "postersTitle": "",
@@ -12,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "作品頁面預告片",
-    "autoplayTrailersHint": "開啟電影、影集或動漫時在畫面中播放預告片",
-    "stopTrailer": "停止預告片"
+    "autoplayTrailersHint": "開啟電影、影集或動漫時，在畫面中播放片段或預告片"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1748,7 +1748,38 @@
     "cancel": "",
     "cancelMessage": "",
     "cancelled": "",
-    "cancelFailed": ""
+    "cancelFailed": "",
+    "surprise": "給我驚喜",
+    "surpriseFound": "這部如何？",
+    "rank": "目前第 ${n} 名",
+    "topTen": "目前十大熱門",
+    "more": "大家還在看",
+    "byGenre": "選擇類型",
+    "allGenres": "所有類型",
+    "comingSoon": "即將上映",
+    "inProgress": "進行中",
+    "notDone": "未能完成",
+    "popular": "熱門",
+    "bestRated": "評分最高",
+    "newest": "最新",
+    "stepAsked": "已請求",
+    "stepApproved": "已核准",
+    "downloading": "正在下載 ${percent}%",
+    "readyIn": "約 ${time}後就緒",
+    "outOn": "${date} 上映"
+  },
+  "alerts": {
+    "title": "",
+    "episode": "",
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "arrived": "",
+    "several": "",
+    "notifications": "",
+    "setting": "",
+    "settingDescription": ""
   },
   "liveTv": {
     "title": "直播電視",
@@ -2752,6 +2783,17 @@
     "openAsProfile": "",
     "copy": "",
     "copied": ""
+  },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
   },
   "yearReview": {
     "title": "",

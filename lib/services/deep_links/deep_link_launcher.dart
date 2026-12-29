@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../i18n/strings.g.dart';
@@ -13,11 +13,13 @@ import '../../models/livetv_channel.dart';
 import '../../providers/catalog_sources_provider.dart';
 import '../../providers/download_provider.dart';
 import '../../providers/multi_server_provider.dart';
+import '../../utils/media_navigation_helper.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/global_key_utils.dart';
 import '../../utils/live_tv_player_navigation.dart';
 import '../../utils/snackbar_helper.dart';
 import '../../utils/video_player_navigation.dart';
+import '../../watch_together/screens/watch_together_screen.dart';
 import '../catalog/plex_catalog_source.dart';
 import '../data_aggregation_service.dart';
 import '../media_list_playback_launcher.dart';
@@ -37,7 +39,41 @@ Future<void> launchDeepLink(BuildContext context, DeepLink link, {required bool 
       await _launchPlayLink(context, link, isOffline: isOffline);
     case LiveLink():
       await _launchLiveLink(context, link, isOffline: isOffline);
+    case WatchLink(:final code):
+      // Completes when the page closes.
+      unawaited(
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => WatchTogetherScreen(joinCode: code))),
+      );
+    case TitleLink():
+      await _launchTitleLink(context, link, isOffline: isOffline);
   }
+}
+
+Future<void> _launchTitleLink(BuildContext context, TitleLink link, {required bool isOffline}) async {
+  final servers = context.read<MultiServerProvider>();
+  final online = await waitForServers(
+    servers,
+    () => servers.isServerOnline(link.serverId) && servers.getClientForServer(link.serverId) != null,
+    timeout: isOffline ? Duration.zero : deepLinkServerWait,
+  );
+  if (!online) {
+    showMainSnackBar(t.deepLinks.serverUnavailable);
+    return;
+  }
+  final MediaItem? item;
+  try {
+    item = await servers.getClientForServer(link.serverId)!.fetchItem(link.itemId);
+  } catch (error, stackTrace) {
+    appLogger.w('Title link: ${link.itemId} could not be fetched', error: error, stackTrace: stackTrace);
+    showMainSnackBar(t.deepLinks.serverUnavailable);
+    return;
+  }
+  if (!context.mounted) return;
+  if (item == null) {
+    showMainSnackBar(t.deepLinks.notFound);
+    return;
+  }
+  await navigateToMediaItemDetails(context, item);
 }
 
 Future<void> _launchPlayLink(BuildContext context, PlayLink link, {required bool isOffline}) async {
