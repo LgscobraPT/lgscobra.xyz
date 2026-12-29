@@ -1,0 +1,31 @@
+# Temporary, for finding a crash. Not for main.
+name: Crash
+on:
+  push:
+    branches: [claude/project-thread-2n8sca]
+permissions:
+  contents: read
+jobs:
+  released:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install 2.42.0
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          Invoke-WebRequest https://github.com/LgscobraPT/lgscobra.xyz/releases/download/v2.42.0/lgscobra-setup.exe -OutFile setup.exe
+          Start-Process .\setup.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+          .\tool\crash\dumps.ps1 -Prepare
+          python -m pip install -q pillow
+          Get-CimInstance Win32_VideoController | Format-List Name, CurrentHorizontalResolution, CurrentVerticalResolution, DriverVersion
+      - name: Press
+        shell: pwsh
+        run: python tool/crash/signin.py "$env:LOCALAPPDATA\Programs\lgscobra.xyz\lgscobra.exe" 68 34 1024 768
+      - name: Dumps
+        if: always()
+        shell: pwsh
+        run: .\tool\crash\dumps.ps1
