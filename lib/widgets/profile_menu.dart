@@ -71,6 +71,30 @@ class ProfileMenuButtonState extends State<ProfileMenuButton> {
   bool _focused = false;
   bool _open = false;
 
+  /// The people whose pictures are loaded for the card.
+  List<Profile>? _loaded;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final profiles = context.watch<ActiveProfileProvider>();
+    if (identical(_loaded, profiles.profiles)) return;
+    _loaded = profiles.profiles;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      for (final profile in profiles.profiles) {
+        unawaited(
+          ProfileAvatar.preload(
+            context,
+            profile,
+            avatarUrl: profiles.avatarUrlFor(profile.id),
+            decodeSize: _ProfileCardState.pictureSize,
+          ),
+        );
+      }
+    });
+  }
+
   Future<void> open() async {
     final navigator = Navigator.of(context, rootNavigator: true);
     final box = _picture.currentContext?.findRenderObject();

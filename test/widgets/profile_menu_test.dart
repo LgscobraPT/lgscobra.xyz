@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
@@ -93,6 +94,11 @@ Future<void> _frames(WidgetTester tester, int tenths) async {
   }
 }
 
+/// One clear pixel.
+final _clearPixel = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+);
+
 void main() {
   setUp(() {
     LocaleSettings.setLocaleSync(AppLocale.en);
@@ -183,6 +189,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(card, findsNothing);
     expect(OverlaySheetController.openSheetCount.value, 0);
+  });
+
+  testWidgets('loads the other pictures before the card opens', (tester) async {
+    final photo = ProfileAvatar.encodePhoto(_clearPixel);
+    final rui = Profile.local(id: 'Rui', displayName: 'Rui', avatarThumbUrl: photo, createdAt: DateTime(2026));
+    await pumpButton(tester, _Profiles([_profile('Ana'), rui]));
+    await tester.pump();
+    expect(imageCache.statusForKey(ProfileAvatar.ownPhoto(photo)!).tracked, isTrue);
+    expect(find.text('Rui'), findsNothing);
   });
 
   testWidgets('starts at the picture on a television, which enlarges the app', (tester) async {
