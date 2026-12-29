@@ -15,6 +15,7 @@ import 'package:plezy/providers/seerr_account_provider.dart';
 import 'package:plezy/screens/watchlist/request_shelves.dart';
 import 'package:plezy/screens/watchlist/request_stage.dart';
 import 'package:plezy/screens/watchlist/requests_screen.dart';
+import 'package:plezy/screens/watchlist/wanted_title.dart';
 import 'package:plezy/services/seerr/seerr_auth_service.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/services/storage_service.dart';
@@ -257,6 +258,18 @@ void main() {
     expect(find.descendant(of: shelf, matching: find.text('Film 1')), findsOneWidget);
     expect(find.descendant(of: shelf, matching: find.text('1')), findsOneWidget);
     expect(find.descendant(of: shelf, matching: find.text(t.watchlist.availableNow)), findsOneWidget);
+  });
+
+  testWidgets('fits a phone: the chosen view is in sight and the buttons share a line', (tester) async {
+    await open(tester);
+    final stage = find.byType(RequestStage);
+    double middle(Finder finder) => tester.getCenter(find.descendant(of: stage, matching: finder)).dy;
+    expect(middle(find.byType(WatchlistToggle)), middle(find.text(t.cinema.moreInfo)));
+    await tester.tap(find.text(t.common.viewAll).first);
+    await settle(tester);
+    final chip = tester.getRect(find.widgetWithText(FocusableTabChip, t.requests.mine));
+    expect(chip.left, greaterThanOrEqualTo(0));
+    expect(chip.right, lessThanOrEqualTo(420));
   });
 
   testWidgets('goes on with popular titles for as long as there are any', (tester) async {

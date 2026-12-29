@@ -314,6 +314,22 @@ class _RequestsScreenState extends State<RequestsScreen>
       _order = SeerrOrder.popular;
     });
     _afterChange();
+    // The chips may not all fit, and the chosen one says where the person is.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final chip = _chipFocus[view]!.context;
+      if (!mounted || chip == null) return;
+      final strip = Scrollable.maybeOf(chip, axis: Axis.horizontal);
+      final box = chip.findRenderObject();
+      if (strip == null || box == null) return;
+      unawaited(
+        strip.position.ensureVisible(
+          box,
+          alignment: 0.5,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOutCubic,
+        ),
+      );
+    });
   }
 
   void _narrow({SeerrOrder? order, CatalogGenre? genre, bool anyGenre = false}) {

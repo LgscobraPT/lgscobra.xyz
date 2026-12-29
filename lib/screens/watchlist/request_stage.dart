@@ -439,40 +439,64 @@ class _Actions extends StatelessWidget {
     final size = compact ? 44.0 : 50.0;
     void request() => unawaited(requestTitle(context, entry));
     void open() => unawaited(openWantedTitle(context, entry));
-    return Wrap(
-      spacing: 12,
-      runSpacing: 10,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        if (standing == RequestStanding.open)
-          FocusableButton(
+    Widget fitted(Widget child) => FittedBox(fit: BoxFit.scaleDown, child: child);
+    final ask = standing == RequestStanding.open
+        ? FocusableButton(
             focusNode: firstFocusNode,
             onPressed: enabled ? request : null,
             onNavigateLeft: onNavigateLeft,
             onNavigateUp: onNavigateUp,
             child: AuroraButton(
               height: size,
+              expand: compact,
               onPressed: enabled ? request : null,
-              child: Row(
-                mainAxisSize: .min,
-                children: [
-                  const AppIcon(Symbols.add_rounded, size: 24),
-                  const SizedBox(width: 6),
-                  Text(t.seerr.request),
-                ],
+              child: fitted(
+                Row(
+                  mainAxisSize: .min,
+                  children: [
+                    const AppIcon(Symbols.add_rounded, size: 24),
+                    const SizedBox(width: 6),
+                    Text(t.seerr.request),
+                  ],
+                ),
               ),
             ),
           )
-        else
-          RequestButton(entry: entry),
-        FocusableButton(
-          focusNode: standing == RequestStanding.open ? null : firstFocusNode,
-          onPressed: enabled ? open : null,
-          onNavigateUp: onNavigateUp,
-          child: GlassButton(size: size, onPressed: enabled ? open : null, child: Text(t.cinema.moreInfo, maxLines: 1)),
-        ),
-        WatchlistToggle(entry: entry, size: size),
-      ],
+        : RequestButton(entry: entry, expand: compact);
+    final more = FocusableButton(
+      focusNode: standing == RequestStanding.open ? null : firstFocusNode,
+      onPressed: enabled ? open : null,
+      onNavigateUp: onNavigateUp,
+      child: GlassButton(
+        size: size,
+        expand: compact,
+        onPressed: enabled ? open : null,
+        child: fitted(Text(t.cinema.moreInfo, maxLines: 1)),
+      ),
+    );
+    final listed = WatchlistToggle(entry: entry, size: size);
+    if (!compact) {
+      return Row(
+        mainAxisSize: .min,
+        spacing: 12,
+        children: [
+          Flexible(child: ask),
+          Flexible(child: more),
+          listed,
+        ],
+      );
+    }
+    // On one line, however long the words are in the person's language.
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 420),
+      child: Row(
+        spacing: 10,
+        children: [
+          Expanded(child: ask),
+          Expanded(child: more),
+          listed,
+        ],
+      ),
     );
   }
 }
