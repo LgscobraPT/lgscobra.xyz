@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -11,28 +12,30 @@ import '../theme/aurora.dart';
 import '../theme/mono_tokens.dart';
 import '../utils/app_logger.dart';
 
-/// Changes the app's language in place: the page stays where it is, and the new
-/// language spreads over it from the button that was pressed.
+/// Changes the app's language in place: the page stays where it is, and flutters
+/// once like the flag that was pressed. The language changes in the folds.
 ///
-/// A picture of the page in the old language lies on top while the page below
-/// is rebuilt in the new one; then a circle opens in the picture. Back to the
-/// base language the picture closes into the button instead.
+/// Pictures of the page in the old and in the new language hang as one piece of
+/// cloth over the page itself, which is rebuilt below. What both have in common
+/// runs through; only the words are different when the wave has passed.
 class LanguageReveal extends StatefulWidget {
   const LanguageReveal({super.key, required this.child});
 
   final Widget child;
 
-  static const Duration duration = Duration(milliseconds: 820);
+  static const Duration duration = Duration(milliseconds: 1150);
 
-  /// Switches to [locale], starting from the middle of the widget [context]
-  /// belongs to. Does nothing while another switch is under way.
-  static Future<void> switchTo(BuildContext context, AppLocale locale) async {
+  /// Switches to [locale]. The wave starts on the side of the page where the
+  /// widget [context] belongs to is. With [corners] that widget, rounded by
+  /// them, stays in front of the cloth and goes on moving by itself. Does
+  /// nothing while another switch is under way.
+  static Future<void> switchTo(BuildContext context, AppLocale locale, {Radius? corners}) async {
     if (locale == LocaleSettings.currentLocale) return;
     final host = context.findAncestorStateOfType<_LanguageRevealState>();
     if (host == null) return _apply(context, locale);
     final box = context.findRenderObject();
-    final origin = box is RenderBox && box.hasSize ? box.localToGlobal(box.size.center(Offset.zero)) : null;
-    await host._switchTo(locale, origin: origin);
+    final origin = box is RenderBox && box.hasSize ? box.localToGlobal(Offset.zero) & box.size : null;
+    await host._switchTo(locale, origin: origin, corners: corners);
   }
 
   static Future<void> _apply(BuildContext context, AppLocale locale) async {
@@ -60,57 +63,74 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
   final GlobalKey _pageKey = GlobalKey();
   late final AnimationController _progress = AnimationController(vsync: this, duration: LanguageReveal.duration);
   ui.Image? _before;
-  Offset _origin = Offset.zero;
-  bool _closing = false;
+  ui.Image? _after;
+  bool _fromRight = false;
+  RRect? _inFront;
   bool _switching = false;
 
   @override
   void dispose() {
     _progress.dispose();
     _before?.dispose();
+    _after?.dispose();
     super.dispose();
   }
 
-  Future<void> _switchTo(AppLocale locale, {Offset? origin}) async {
+  Future<void> _switchTo(AppLocale locale, {Rect? origin, Radius? corners}) async {
     if (_switching) return;
     _switching = true;
     try {
-      if (!MediaQuery.disableAnimationsOf(context)) await _takePicture(origin);
-      if (!mounted) return;
-      _closing = locale == AppLocale.en;
+      if (!MediaQuery.disableAnimationsOf(context)) {
+        WidgetsBinding.instance.scheduleFrame();
+        await WidgetsBinding.instance.endOfFrame;
+        if (!mounted) return;
+        final before = _takePicture();
+        if (before != null) {
+          setState(() {
+            _before = before;
+            _fromRight = origin != null && origin.center.dx > MediaQuery.sizeOf(context).width / 2;
+            _inFront = origin == null || corners == null ? null : RRect.fromRectAndRadius(_onPage(origin), corners);
+          });
+        }
+      }
       await LanguageReveal._apply(context, locale);
       if (_before == null) return;
       // The rebuild is one long frame. The motion starts after it.
       await WidgetsBinding.instance.endOfFrame;
-      if (mounted) await _progress.forward(from: 0).orCancel;
+      if (!mounted) return;
+      final after = _takePicture();
+      if (after == null) return;
+      setState(() => _after = after);
+      await _progress.forward(from: 0).orCancel;
     } on TickerCanceled {
       // The app closed halfway.
     } finally {
       _switching = false;
       if (mounted) {
-        final before = _before;
-        setState(() => _before = null);
+        final pictures = [_before, _after];
+        setState(() => _before = _after = null);
         _progress.value = 0;
-        before?.dispose();
+        for (final picture in pictures) {
+          picture?.dispose();
+        }
       }
     }
   }
 
-  Future<void> _takePicture(Offset? origin) async {
-    final ratio = MediaQuery.devicePixelRatioOf(context);
-    WidgetsBinding.instance.scheduleFrame();
-    await WidgetsBinding.instance.endOfFrame;
+  Rect _onPage(Rect global) {
     final page = _pageKey.currentContext?.findRenderObject();
-    if (!mounted || page is! RenderRepaintBoundary || !page.hasSize) return;
+    return page is RenderBox ? page.globalToLocal(global.topLeft) & global.size : global;
+  }
+
+  ui.Image? _takePicture() {
+    final page = _pageKey.currentContext?.findRenderObject();
+    if (page is! RenderRepaintBoundary || !page.hasSize) return null;
     try {
-      final picture = page.toImageSync(pixelRatio: ratio);
-      setState(() {
-        _before = picture;
-        _origin = origin == null ? Offset.zero : page.globalToLocal(origin);
-      });
+      return page.toImageSync(pixelRatio: MediaQuery.devicePixelRatioOf(context));
     } catch (error, stackTrace) {
       // The language still changes, only without the motion.
       appLogger.w('No picture for the language switch', error: error, stackTrace: stackTrace);
+      return null;
     }
   }
 
@@ -125,12 +145,13 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
           IgnorePointer(
             child: RepaintBoundary(
               child: CustomPaint(
-                painter: LanguageRevealPainter(
+                painter: LanguageWavePainter(
                   before: before,
-                  origin: _origin,
+                  after: _after,
                   progress: _progress,
-                  closing: _closing,
-                  glow: tokens(context).auroraLine.colors.last,
+                  fromRight: _fromRight,
+                  inFront: _inFront,
+                  sheen: Color.lerp(tokens(context).auroraLine.colors.last, Colors.white, 0.6)!,
                 ),
               ),
             ),
@@ -140,88 +161,170 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
   }
 }
 
-/// The old page with a growing hole in it, or drawn together to a point when
-/// [closing], with a line of light along the edge.
+/// The page as cloth: a wave runs over it from one side, [before] ahead of it
+/// and [after] behind it.
+///
+/// A mesh lies over the page. Its points stay where they are and only look up
+/// the picture a little beside themselves, so the cloth never leaves the edges
+/// of the window bare.
 @visibleForTesting
-class LanguageRevealPainter extends CustomPainter {
-  LanguageRevealPainter({
+class LanguageWavePainter extends CustomPainter {
+  LanguageWavePainter({
     required this.before,
-    required this.origin,
+    required this.after,
     required this.progress,
-    required this.closing,
-    required this.glow,
+    required this.fromRight,
+    required this.inFront,
+    required this.sheen,
   }) : super(repaint: progress);
 
   final ui.Image before;
-  final Offset origin;
+
+  /// Null until the page has been rebuilt; [before] lies still until then.
+  final ui.Image? after;
   final Animation<double> progress;
-  final bool closing;
-  final Color glow;
+  final bool fromRight;
 
-  static const _motion = Cubic(0.55, 0.05, 0.2, 1);
+  /// Left open, so that what is there on the page itself shows.
+  final RRect? inFront;
 
-  /// From [origin] to the corner furthest away, with room for the light.
-  double _reach(Size size) {
-    final dx = math.max(origin.dx, size.width - origin.dx);
-    final dy = math.max(origin.dy, size.height - origin.dy);
-    return math.sqrt(dx * dx + dy * dy);
+  /// The light on the folds.
+  final Color sheen;
+
+  static const _motion = Cubic(0.35, 0.1, 0.45, 1);
+
+  /// Folds in the wave. An odd number puts its middle, where the language
+  /// changes, in the shade.
+  static const _folds = 3;
+
+  /// The cloth is pinned where [inFront] is, and hangs free further away. So
+  /// the pictures of it stay hidden behind it.
+  double _slack(double x, double y, double cell) {
+    final pin = inFront?.outerRect.inflate(cell);
+    if (pin == null) return 1;
+    final dx = math.max(0.0, math.max(pin.left - x, x - pin.right));
+    final dy = math.max(0.0, math.max(pin.top - y, y - pin.bottom));
+    return Curves.easeInOut.transform((math.sqrt(dx * dx + dy * dy) / 90).clamp(0.0, 1.0));
   }
 
   @override
   void paint(Canvas canvas, Size size) {
+    final after = this.after;
     final page = Offset.zero & size;
-    final at = _motion.transform(progress.value);
-    final radius = _reach(size) * (closing ? 1 - at : at);
-    final circle = Path()..addOval(Rect.fromCircle(center: origin, radius: radius));
+    final cloth = Path()..addRect(page);
+    if (inFront case final inFront?) {
+      cloth
+        ..addRRect(inFront)
+        ..fillType = PathFillType.evenOdd;
+    }
+    canvas.clipPath(cloth);
+    if (after == null || progress.value == 0) {
+      canvas.drawImageRect(
+        before,
+        Offset.zero & Size(before.width.toDouble(), before.height.toDouble()),
+        page,
+        Paint()..filterQuality = FilterQuality.none,
+      );
+      return;
+    }
 
-    canvas.save();
-    canvas.clipPath(
-      closing
-          ? circle
-          : (Path()
-              ..addRect(page)
-              ..addPath(circle, Offset.zero)
-              ..fillType = PathFillType.evenOdd),
-    );
-    canvas.drawImageRect(
-      before,
-      Offset.zero & Size(before.width.toDouble(), before.height.toDouble()),
-      page,
-      Paint()..filterQuality = FilterQuality.none,
-    );
-    canvas.restore();
+    // Leaning a little, as cloth held at its top corner does.
+    const lean = 0.34;
+    final norm = 1 / math.sqrt(1 + lean * lean);
+    final length = (size.width + size.height * lean) * norm;
+    final wave = (length * 0.72).clamp(340.0, 1300.0);
+    final front = _motion.transform(progress.value) * (length + wave);
+    final rise = (size.shortestSide * 0.019).clamp(8.0, 18.0);
 
-    if (radius <= 0) return;
-    // Lit on the way, gone at both ends.
-    final light = math.sin(math.pi * progress.value).clamp(0.0, 1.0);
-    if (light == 0) return;
-    // A bright line with light around it, longer on the side of the new page.
-    // One gradient: a blurred line this large is slow, and comes out wrong on
-    // some graphics drivers.
-    const ahead = 46.0;
-    const behind = 170.0;
-    const line = 1.6;
-    final (inside, outside) = closing ? (ahead, behind) : (behind, ahead);
-    double stop(double at) => (at / (radius + outside)).clamp(0.0, 1.0);
-    canvas.drawRect(
-      page,
-      Paint()
-        ..shader = ui.Gradient.radial(
-          origin,
-          radius + outside,
-          [
-            glow.withValues(alpha: 0),
-            glow.withValues(alpha: 0.30 * light),
-            glow.withValues(alpha: 0.95 * light),
-            glow.withValues(alpha: 0.30 * light),
-            glow.withValues(alpha: 0),
-          ],
-          [stop(radius - inside), stop(radius - line), stop(radius), stop(radius + line), 1],
-        ),
-    );
+    // Fine enough for a fold, and no finer: the points move on every frame.
+    final cell = math.max(wave / _folds / 14, math.sqrt(size.width * size.height / 9000));
+    final columns = (size.width / cell).ceil();
+    final rows = (size.height / cell).ceil();
+    final count = (columns + 1) * (rows + 1);
+    final points = Float32List(count * 2);
+    final looks = Float32List(count * 2);
+    final fade = Int32List(count);
+    final light = Int32List(count);
+    final sheenRgb = sheen.toARGB32() & 0xFFFFFF;
+
+    var i = 0;
+    for (var row = 0; row <= rows; row++) {
+      final y = size.height * row / rows;
+      for (var column = 0; column <= columns; column++, i++) {
+        final x = size.width * column / columns;
+        final along = ((fromRight ? size.width - x : x) + y * lean) * norm;
+        final at = ((front - along) / wave).clamp(0.0, 1.0);
+        points[i * 2] = x;
+        points[i * 2 + 1] = y;
+        looks[i * 2] = x;
+        looks[i * 2 + 1] = y;
+        fade[i] = at < 0.5 ? 0x00FFFFFF : 0xFFFFFFFF;
+        // Most of the page lies still at any moment.
+        if (at <= 0 || at >= 1) continue;
+
+        final arch = math.sin(math.pi * at);
+        final swell = arch * arch;
+        final phase = 2 * math.pi * _folds * at;
+        final height = math.sin(phase) * swell * rise * _slack(x, y, cell);
+        looks[i * 2] += (fromRight ? -height : height) * 0.45;
+        looks[i * 2 + 1] += height;
+
+        final shown = Curves.easeInOut.transform(((at - 0.45) / 0.10).clamp(0.0, 1.0));
+        fade[i] = (shown * 255).round() << 24 | 0xFFFFFF;
+        final slope = math.cos(phase) * swell;
+        light[i] = slope > 0 ? (slope * 0.17 * 255).round() << 24 | sheenRgb : (-slope * 0.42 * 255).round() << 24;
+      }
+    }
+
+    final corners = Uint16List(columns * rows * 6);
+    var c = 0;
+    for (var row = 0; row < rows; row++) {
+      for (var column = 0; column < columns; column++) {
+        final a = row * (columns + 1) + column;
+        final b = a + columns + 1;
+        corners
+          ..[c++] = a
+          ..[c++] = a + 1
+          ..[c++] = b
+          ..[c++] = a + 1
+          ..[c++] = b + 1
+          ..[c++] = b;
+      }
+    }
+
+    void lay({ui.Image? picture, Int32List? colors}) {
+      final paint = Paint();
+      if (picture != null) {
+        paint.shader = ui.ImageShader(
+          picture,
+          TileMode.clamp,
+          TileMode.clamp,
+          Matrix4.diagonal3Values(size.width / picture.width, size.height / picture.height, 1).storage,
+          filterQuality: FilterQuality.low,
+        );
+      }
+      final mesh = ui.Vertices.raw(
+        VertexMode.triangles,
+        points,
+        textureCoordinates: picture == null ? null : looks,
+        colors: colors,
+        indices: corners,
+      );
+      canvas.drawVertices(mesh, picture == null ? BlendMode.dst : BlendMode.modulate, paint);
+      mesh.dispose();
+      paint.shader?.dispose();
+    }
+
+    lay(picture: before);
+    lay(picture: after, colors: fade);
+    lay(colors: light);
   }
 
   @override
-  bool shouldRepaint(LanguageRevealPainter old) =>
-      old.before != before || old.origin != origin || old.closing != closing || old.glow != glow;
+  bool shouldRepaint(LanguageWavePainter old) =>
+      old.before != before ||
+      old.after != after ||
+      old.fromRight != fromRight ||
+      old.inFront != inFront ||
+      old.sheen != sheen;
 }

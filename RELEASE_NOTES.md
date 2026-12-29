@@ -2,6 +2,11 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.42.0
+
+- The button for the language shows the flags of the United Kingdom and Portugal. Point at it and the flag you would switch to flutters.
+- Switching the language has a new animation: the page ripples once like a flag in the wind, and the words change in its folds.
+
 ## 2.41.0
 
 - The app is black now, with only a touch of blue: on the progress of a film, on stars and switches, and as a thin rim around what is selected. Main buttons are white, on every page, on computers and phones.

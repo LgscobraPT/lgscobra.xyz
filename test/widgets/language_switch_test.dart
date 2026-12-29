@@ -1,9 +1,12 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
+import 'package:plezy/widgets/language_flag.dart';
 import 'package:plezy/widgets/language_reveal.dart';
 import 'package:plezy/widgets/language_switch.dart';
 
@@ -15,6 +18,12 @@ class _Greeting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(t.cinema.moreInfo);
+}
+
+ui.Image _sheet(Color color) {
+  final recorder = ui.PictureRecorder();
+  Canvas(recorder).drawColor(color, BlendMode.src);
+  return recorder.endRecording().toImageSync(400, 300);
 }
 
 void main() {
@@ -63,7 +72,7 @@ void main() {
     ),
   );
 
-  Finder reveal() => find.byWidgetPredicate((w) => w is CustomPaint && w.painter is LanguageRevealPainter);
+  Finder reveal() => find.byWidgetPredicate((w) => w is CustomPaint && w.painter is LanguageWavePainter);
 
   testWidgets('a press changes the language in place, and another changes it back', (tester) async {
     await pump(tester);
@@ -73,7 +82,7 @@ void main() {
     await pass(tester, frames: 12);
     expect(LocaleSettings.currentLocale, AppLocale.ptPt);
     expect(find.text(portuguese), findsOneWidget);
-    expect(reveal(), findsOneWidget, reason: 'the old page lies on top while the new one spreads');
+    expect(reveal(), findsOneWidget, reason: 'pictures of the page flutter over the page itself');
 
     await pass(tester);
     expect(reveal(), findsNothing);
@@ -129,5 +138,72 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await pass(tester);
     expect(LocaleSettings.currentLocale, AppLocale.ptPt);
+  });
+
+  testWidgets('the wave leaves the new page behind it and keeps off the button', (tester) async {
+    const before = Color(0xFFFF0000), after = Color(0xFF00FF00);
+    const button = Rect.fromLTWH(20, 20, 72, 30);
+    final (old, fresh) = (_sheet(before), _sheet(after));
+
+    Future<Color Function(double x, double y)> paintAt(double progress, {bool fromRight = false}) async {
+      final recorder = ui.PictureRecorder();
+      LanguageWavePainter(
+        before: old,
+        after: fresh,
+        progress: AlwaysStoppedAnimation(progress),
+        fromRight: fromRight,
+        inFront: RRect.fromRectAndRadius(button, const Radius.circular(15)),
+        sheen: Colors.white,
+      ).paint(Canvas(recorder), const Size(400, 300));
+      final image = recorder.endRecording().toImageSync(400, 300);
+      final pixels = (await tester.runAsync(() async => (await image.toByteData())!))!;
+      return (x, y) {
+        final at = (y.toInt() * 400 + x.toInt()) * 4;
+        return Color.fromARGB(
+          pixels.getUint8(at + 3),
+          pixels.getUint8(at),
+          pixels.getUint8(at + 1),
+          pixels.getUint8(at + 2),
+        );
+      };
+    }
+
+    final start = await paintAt(0);
+    expect([start(5, 5), start(200, 150), start(395, 295)], everyElement(before));
+
+    final halfway = await paintAt(0.5);
+    expect(halfway(3, 150).g, greaterThan(halfway(3, 150).r));
+    expect(halfway(396, 280).r, greaterThan(halfway(396, 280).g));
+
+    final other = await paintAt(0.5, fromRight: true);
+    expect(other(396, 150).g, greaterThan(other(396, 150).r));
+
+    final end = await paintAt(1);
+    expect([end(5, 5), end(200, 150), end(395, 295)], everyElement(after));
+
+    for (final painted in [start, halfway, end]) {
+      expect(painted(button.center.dx, button.center.dy).a, 0, reason: 'the button itself shows');
+    }
+  });
+
+  testWidgets('pointing at it makes a flag flutter once', (tester) async {
+    await pump(tester);
+    final mouse = await tester.createGesture(kind: ui.PointerDeviceKind.mouse);
+    await mouse.addPointer(location: Offset.zero);
+    addTearDown(mouse.removePointer);
+    await mouse.moveTo(tester.getCenter(find.byType(LanguageSwitch)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    double wind(LanguageFlag flag) => tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((paint) => paint.painter)
+        .whereType<LanguageFlagPainter>()
+        .singleWhere((painter) => painter.flag == flag)
+        .wind
+        .value;
+    expect(wind(LanguageFlag.portugal), inExclusiveRange(0, 1));
+    expect(wind(LanguageFlag.unitedKingdom), 0);
+    await tester.pumpAndSettle();
   });
 }
