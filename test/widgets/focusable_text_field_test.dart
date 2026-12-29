@@ -2090,6 +2090,42 @@ void main() {
     expect(controller.text, 'a\n');
     expect(find.byType(Dialog), findsNothing);
   });
+
+  testWidgets('typing brings the field back below a bar that lies over the page', (tester) async {
+    final controller = TextEditingController();
+    final scroll = ScrollController();
+    addTearDown(controller.dispose);
+    addTearDown(scroll.dispose);
+    const barHeight = 68.0;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(padding: EdgeInsets.only(top: barHeight)),
+          child: Scaffold(
+            body: SingleChildScrollView(
+              controller: scroll,
+              child: Column(
+                children: [
+                  const SizedBox(height: 100),
+                  FocusableTextField(controller: controller),
+                  const SizedBox(height: 2000),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.showKeyboard(find.byType(TextField));
+    scroll.jumpTo(400);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.byType(TextField)).dy, lessThan(0));
+
+    tester.testTextInput.enterText('a');
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.byType(TextField)).dy, greaterThanOrEqualTo(barHeight));
+  });
 }
 
 Future<void> _setTvSurfaceSize(WidgetTester tester) async {

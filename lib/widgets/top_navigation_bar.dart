@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io' show Platform;
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
@@ -36,6 +37,7 @@ import 'app_icon.dart';
 import 'app_menu.dart';
 import 'companion_remote/remote_session_dialog.dart';
 import 'language_switch.dart';
+import 'top_bar_backdrop.dart';
 import 'window_frame.dart';
 
 /// Desktop navigation: one bar across the top that is also the window's title
@@ -46,7 +48,7 @@ class TopNavigationBar extends StatefulWidget {
     required this.tabs,
     required this.selectedTab,
     required this.selectedLibraryKey,
-    required this.scrolled,
+    required this.moved,
     required this.onDestinationSelected,
     required this.onLibrarySelected,
     required this.onNavigateToContent,
@@ -65,8 +67,8 @@ class TopNavigationBar extends StatefulWidget {
   final NavigationTabId selectedTab;
   final String? selectedLibraryKey;
 
-  /// Whether the page below has moved from its top, which fills the bar in.
-  final ValueListenable<bool> scrolled;
+  /// Whether the page below has moved from its top, for [TopBarBackdrop].
+  final ValueListenable<bool> moved;
   final ValueChanged<NavigationTabId> onDestinationSelected;
   final ValueChanged<String> onLibrarySelected;
   final VoidCallback onNavigateToContent;
@@ -248,7 +250,6 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
 
   @override
   Widget build(BuildContext context) {
-    final tk = tokens(context);
     final hidden = context.watch<HiddenLibrariesProvider>().hiddenLibraryKeys;
     final libraries = [
       for (final library in context.watch<LibrariesProvider>().libraries)
@@ -296,28 +297,14 @@ class TopNavigationBarState extends State<TopNavigationBar> implements MainNavig
         ? DesktopWindowPadding.macOSLeftCurrent + 12
         : roomy
         ? 28.0
-        : 8.0;
+        : 14.0;
 
-    return ValueListenableBuilder<bool>(
-      valueListenable: widget.scrolled,
-      builder: (context, scrolled, child) => AnimatedContainer(
-        duration: tk.slow,
-        height: TopNavigationBar.height,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              tk.bg.withValues(alpha: scrolled ? 0.98 : 0.72),
-              tk.bg.withValues(alpha: scrolled ? 0.92 : 0),
-            ],
-          ),
-          border: Border(
-            bottom: BorderSide(color: tk.outline.withValues(alpha: scrolled ? tk.outline.a : 0)),
-          ),
-        ),
-        child: child,
-      ),
+    return TopBarBackdrop(
+      moved: widget.moved,
+      height: TopNavigationBar.height,
+      start: math.max(4, leading - 16),
+      // Its round end runs around the picture of the profile.
+      end: trailing - 2,
       child: Focus(
         canRequestFocus: false,
         skipTraversal: true,
