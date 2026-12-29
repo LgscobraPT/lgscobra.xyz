@@ -28,5 +28,5 @@ const _palette = <Color>[
   Color(0xFF1B2230), // ink
   Color(0xFF1F3A5C), // steel blue
   Color(0xFF343A46), // slate
-  Color(0xFF232C5A), // indigo night
+  Color(0xFF1D2C50), // night blue
 ];

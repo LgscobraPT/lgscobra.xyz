@@ -306,7 +306,7 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get darkTheme => 'Donker';
 	@override String get oledTheme => 'OLED';
 	@override String get emberTheme => 'Sintel';
-	@override String get cobraTheme => 'Cobra Blue';
+	@override String get cobraTheme => 'Cobra Black';
 	@override String get glacierTheme => 'Gletsjer';
 	@override String get forestTheme => 'Woud';
 	@override String get plumTheme => 'Pruim';
@@ -3610,7 +3610,7 @@ extension on TranslationsNl {
 			'settings.darkTheme' => 'Donker',
 			'settings.oledTheme' => 'OLED',
 			'settings.emberTheme' => 'Sintel',
-			'settings.cobraTheme' => 'Cobra Blue',
+			'settings.cobraTheme' => 'Cobra Black',
 			'settings.glacierTheme' => 'Gletsjer',
 			'settings.forestTheme' => 'Woud',
 			'settings.plumTheme' => 'Pruim',

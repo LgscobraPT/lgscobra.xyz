@@ -306,7 +306,7 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get darkTheme => 'Toʻq';
 	@override String get oledTheme => 'OLED';
 	@override String get emberTheme => 'Choʻgʻ';
-	@override String get cobraTheme => 'Cobra Blue';
+	@override String get cobraTheme => 'Cobra Black';
 	@override String get glacierTheme => 'Muzlik';
 	@override String get forestTheme => 'Oʻrmon';
 	@override String get plumTheme => 'Olxoʻri';
@@ -3610,7 +3610,7 @@ extension on TranslationsUz {
 			'settings.darkTheme' => 'Toʻq',
 			'settings.oledTheme' => 'OLED',
 			'settings.emberTheme' => 'Choʻgʻ',
-			'settings.cobraTheme' => 'Cobra Blue',
+			'settings.cobraTheme' => 'Cobra Black',
 			'settings.glacierTheme' => 'Muzlik',
 			'settings.forestTheme' => 'Oʻrmon',
 			'settings.plumTheme' => 'Olxoʻri',

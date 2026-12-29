@@ -42,6 +42,10 @@ extension Aurora on MonoTokens {
   /// the colour of the theme. Takes [onAurora] on it.
   Color get auroraMark => _isMonochrome ? accent : _shade(0.44);
 
+  /// What is chosen among neighbours that are grey themselves, where [aurora]
+  /// would not tell it apart. Takes [onAurora] on it.
+  Color get auroraChosen => Color.alphaBlend(accent.withValues(alpha: 0.20), surface);
+
   /// The rim that sets a black [aurora] apart from a black page. Null where
   /// the fill shows by itself.
   Border? get auroraRim => _isMonochrome || accentFills ? null : Border.all(color: accent.withValues(alpha: 0.34));
@@ -172,11 +176,9 @@ class _AuroraButtonState extends State<AuroraButton> {
                     color: t.auroraLight.withValues(
                       alpha: !enabled
                           ? 0
-                          : _hovered
-                          ? 0.55
                           : t.accentFills
-                          ? 0.28
-                          : 0,
+                          ? (_hovered ? 0.55 : 0.28)
+                          : (_hovered ? 0.32 : 0),
                     ),
                     blurRadius: _hovered ? 30 : 18,
                     offset: const Offset(0, 6),

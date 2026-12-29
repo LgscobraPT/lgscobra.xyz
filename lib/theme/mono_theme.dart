@@ -400,9 +400,10 @@ ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
       // track) to the same color as surface cards, which makes the inactive
       // track invisible inside grouped-list items.
       inactiveTrackColor: c.text.withValues(alpha: 0.12),
-      trackHeight: 16,
-      trackGap: 6,
-      thumbSize: const WidgetStatePropertyAll(Size(4, 20)),
+      // A thick track is a fill like any other.
+      trackHeight: c.accentFills ? 16 : 5,
+      trackGap: c.accentFills ? 6 : 4,
+      thumbSize: WidgetStatePropertyAll(Size(4, c.accentFills ? 20 : 16)),
       thumbShape: const HandleThumbShape(),
       trackShape: const GappedTrackShape(),
       tickMarkShape: const RoundSliderTickMarkShape(tickMarkRadius: 2),

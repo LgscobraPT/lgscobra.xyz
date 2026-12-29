@@ -307,7 +307,7 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get darkTheme => '深色';
 	@override String get oledTheme => 'OLED 純黑';
 	@override String get emberTheme => '餘燼';
-	@override String get cobraTheme => 'Cobra Blue';
+	@override String get cobraTheme => 'Cobra Black';
 	@override String get glacierTheme => '冰河';
 	@override String get forestTheme => '森林';
 	@override String get plumTheme => '李子';
@@ -3599,7 +3599,7 @@ extension on TranslationsZhHant {
 			'settings.darkTheme' => '深色',
 			'settings.oledTheme' => 'OLED 純黑',
 			'settings.emberTheme' => '餘燼',
-			'settings.cobraTheme' => 'Cobra Blue',
+			'settings.cobraTheme' => 'Cobra Black',
 			'settings.glacierTheme' => '冰河',
 			'settings.forestTheme' => '森林',
 			'settings.plumTheme' => '李子',
