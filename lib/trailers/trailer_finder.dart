@@ -38,19 +38,21 @@ List<TrailerSource> libraryTrailers(MediaItem item, List<MediaItem> extras, Medi
 }
 
 /// A piece of [item] itself for the trailer player, on devices where the app's
-/// own player can't show it in a page. Whole films are large, so not over a
-/// mobile connection.
-Future<TrailerSource?> pieceAsTrailer(MediaItem item, MediaServerClient client) async {
-  if (TitleClip.isSupported || client is! JellyfinClient) return null;
-  if ((await ConnectivityProbe.check()).isCellularOnly) return null;
-  final piece = await client.resolvePreviewStream(item);
-  return piece == null || piece.isTrailer
-      ? null
-      : FileTrailer(piece.url, start: piece.start, length: TrailerController.clipLength);
+/// own player can't show it in a page: as it is, and made small for browsers
+/// that can't read it. Whole films are large, so not over a mobile connection.
+Future<List<TrailerSource>> pieceAsTrailer(MediaItem item, MediaServerClient? client) async {
+  if (TitleClip.isSupported || client is! JellyfinClient) return const [];
+  if ((await ConnectivityProbe.check()).isCellularOnly) return const [];
+  return [
+    for (final piece in await client.resolvePreviewStreams(item, smallContainer: 'mp4'))
+      if (piece.kind != PreviewKind.trailer)
+        FileTrailer(piece.url, start: piece.start, length: TrailerController.clipLength),
+  ];
 }
 
 /// Asks elsewhere for trailers of a title that has none that play: the request
-/// service, which knows what TMDB has, and AniList for anime.
+/// service, which knows what TMDB has, and AniList for anime. All of them,
+/// because many a video may not be played outside YouTube.
 Future<List<TrailerSource>> searchTrailers({
   required MediaKind kind,
   required CatalogItemIds ids,
@@ -59,22 +61,26 @@ Future<List<TrailerSource>> searchTrailers({
   required List<String> titles,
   int? year,
 }) async {
-  if (seerr != null) {
-    if (ids.tmdb case final tmdbId?) {
-      final found = youTubeTrailers(await seerr.fetchTrailerUrls(kind, tmdbId));
-      if (found.isNotEmpty) return found;
-    }
-  }
-  if (!anime) return const [];
+  final (known, own) = await (
+    switch ((seerr, ids.tmdb)) {
+      (final seerr?, final tmdbId?) => seerr.fetchTrailerUrls(kind, tmdbId),
+      _ => Future.value(const <String>[]),
+    },
+    anime ? _findOnAniList(ids, titles, year) : Future<TrailerSource?>.value(),
+  ).wait;
+  return {...youTubeTrailers(known), ?own}.toList();
+}
+
+Future<TrailerSource?> _findOnAniList(CatalogItemIds ids, List<String> titles, int? year) async {
   for (final title in titles) {
     try {
       final answer = await askAniList(httpClient.inner, _aniListTrailer, {'id': ids.anilist, 'title': title});
-      if (readAniListTrailer(answer, year: year) case final trailer?) return [trailer];
+      if (readAniListTrailer(answer, year: year) case final trailer?) return trailer;
     } on ListSiteException {
       appLogger.d('AniList has no trailer to offer');
     }
   }
-  return const [];
+  return null;
 }
 
 const _aniListTrailer = r'''

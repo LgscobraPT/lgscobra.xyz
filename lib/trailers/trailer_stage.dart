@@ -114,6 +114,13 @@ class TrailerController extends ChangeNotifier {
       } else if (_offered) {
         _startByItself(Duration.zero);
       }
+    } else if (clip.hasPicture.value && _hadItsTurn && _view != null) {
+      // The piece was there before the trailer.
+      _turn++;
+      unawaited(_closeView());
+    } else if (clip.isStruggling && _offered) {
+      // The trailer may be sooner. Whichever is first stays.
+      _startByItself(Duration.zero);
     }
     notifyListeners();
   }
@@ -131,7 +138,7 @@ class TrailerController extends ChangeNotifier {
     _search = search ?? _search;
     if (_offered) return;
     _offered = true;
-    if (_clip == null) _startByItself(delay);
+    if (_clip?.isStruggling ?? true) _startByItself(delay);
   }
 
   void _startByItself(Duration delay) {
@@ -154,6 +161,7 @@ class TrailerController extends ChangeNotifier {
     _hadItsTurn = true;
     _asked = true;
     _sound = true;
+    _closeClip();
     await _start();
   }
 
@@ -164,7 +172,6 @@ class TrailerController extends ChangeNotifier {
 
   Future<void> _start() async {
     _delay?.cancel();
-    _closeClip();
     if (_disposed) return;
     _takeOver();
     final turn = ++_turn;
@@ -236,6 +243,7 @@ class TrailerController extends ChangeNotifier {
         if (!ready.isCompleted) ready.complete();
       case TrailerEvent.playing:
         if (_held) return;
+        _closeClip();
         _playing = true;
         notifyListeners();
       case TrailerEvent.ended:
@@ -253,6 +261,12 @@ class TrailerController extends ChangeNotifier {
     if (_disposed) return;
     final asked = _asked;
     _unavailable = true;
+    if (_clip != null) {
+      // The piece may still come.
+      _turn++;
+      unawaited(_closeView());
+      return notifyListeners();
+    }
     stop();
     if (asked) onUnavailable?.call();
   }

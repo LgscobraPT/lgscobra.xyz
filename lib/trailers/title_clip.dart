@@ -58,6 +58,22 @@ class TitleClip extends ChangeNotifier {
   /// How long to wait for a picture before leaving the still up for good.
   static const _patience = Duration(seconds: 8);
 
+  /// The same while there is something else to try.
+  static const _haste = Duration(seconds: 4);
+
+  /// The same for what the server has to encode first.
+  static const _encoding = Duration(seconds: 12);
+
+  /// A picture that takes longer than this may be the first of many stops.
+  static const _swift = Duration(seconds: 2);
+
+  /// Playing for less than this doesn't count as having been shown.
+  static const _glimpse = Duration(seconds: 15);
+
+  /// The lightest original that was too heavy for the connection. Those like it
+  /// aren't tried again in this session.
+  static int? _tooHeavy;
+
   /// Longer than this without new pictures looks broken.
   static const _stall = Duration(milliseconds: 2500);
 
@@ -75,10 +91,20 @@ class TitleClip extends ChangeNotifier {
   final ValueNotifier<bool> hasPicture = ValueNotifier(false);
   Player? player;
   final List<StreamSubscription<void>> _subscriptions = [];
+  List<PreviewStream> _known = const [];
+  List<PreviewStream> _toTry = const [];
+  PreviewStream? _stream;
+  Duration? _began;
+
+  /// Counts the streams tried, so that late news of an earlier one is
+  /// recognised.
+  int _turn = 0;
+  int _stalls = 0;
+  bool _struggling = false;
   Timer? _timeout;
   Timer? _stalled;
+  Timer? _swiftness;
   Future<void>? _stopping;
-  String? _url;
   Size? _box;
   double? _frameAspect;
   bool _held = false;
@@ -89,6 +115,10 @@ class TitleClip extends ChangeNotifier {
   /// Whether the still is on its way back.
   bool get isOver => _over;
   bool get isStopped => _stopping != null;
+
+  /// Whether the title itself doesn't play as it is, so that it takes the
+  /// server a while to come up with something that does.
+  bool get isStruggling => _struggling;
 
   /// Whether it ended without ever having shown something.
   bool get failed => _failed;
@@ -117,6 +147,7 @@ class TitleClip extends ChangeNotifier {
   static void debugReset() {
     _previous = Future.value();
     _current = null;
+    _tooHeavy = null;
     _ClipSources._known.clear();
     _ClipEngine._ready = null;
     _ClipEngine._player = null;
@@ -137,60 +168,143 @@ class TitleClip extends ChangeNotifier {
     _current = this;
     try {
       final engine = _ClipEngine.acquire();
-      final source = await _ClipSources.of(_item, client);
+      _known = await _ClipSources.of(_item, client);
+      _toTry = _known.where(_isWorthTrying).toList();
       final player = await engine;
       if (_stopping != null) return;
-      if (source == null) return await _fail();
       this.player = player;
-      _url = source.url;
       _subscriptions
-        ..add(
-          player.streams.playbackRestart.listen((_) => unawaited(_showPicture(player, isTrailer: source.isTrailer))),
-        )
+        ..add(player.streams.playbackRestart.listen((_) => unawaited(_showPicture(player))))
         ..add(
           player.streams.completed.listen((completed) {
-            if (completed) unawaited(_finish());
+            // A file without a picture is over before it has shown anything.
+            if (completed) unawaited(hasPicture.value ? _finish() : _giveUp('no picture in it', broken: true));
           }),
         )
+        ..add(player.streams.error.listen(_onError))
         ..add(player.streams.buffering.listen(_onBuffering));
-      _timeout = Timer(_patience, () => unawaited(_fail()));
       await Future.wait([_applySound(player), _ClipEngine.suit(player, size)]);
-      if (_stopping != null) return;
-      _tell();
-      if (_ClipEngine.unpark(source.url)) {
-        // The title was playing on its poster a moment ago, and goes on here.
-        if (!_held) await player.play();
-        return await _showPicture(player, isTrailer: source.isTrailer);
-      }
-      await player.open(Media(source.url, start: source.start), play: !_held);
+      await _tryNext();
     } catch (error, stackTrace) {
       appLogger.d('Clip unavailable', error: error, stackTrace: stackTrace);
       await _fail();
     }
   }
 
-  Future<void> _showPicture(Player player, {required bool isTrailer}) async {
-    if (_stopping != null || hasPicture.value || _frameAspect != null) return;
+  bool _isWorthTrying(PreviewStream stream) => switch (stream.kind) {
+    PreviewKind.trailer => true,
+    PreviewKind.original => (stream.kbps ?? 0) < (_tooHeavy ?? double.infinity),
+    // Nobody has asked a card for more than a glance.
+    PreviewKind.encoded => size == ClipSize.page,
+  };
+
+  /// Plays the first of what is left to try.
+  Future<void> _tryNext() async {
+    final player = this.player;
+    if (_stopping != null || player == null) return;
+    if (_toTry.isEmpty) {
+      // Next time may be different.
+      _ClipSources.forget(_item);
+      return _fail();
+    }
+    final stream = _stream = _toTry.removeAt(0);
+    final turn = ++_turn;
+    _timeout?.cancel();
+    _stalled?.cancel();
+    _swiftness?.cancel();
+    _swiftness = Timer(_swift, () {});
+    _stalls = 0;
+    _frameAspect = null;
+    _began = null;
+    _struggling = stream.kind == PreviewKind.encoded;
+    final patience = _struggling ? _encoding : (_toTry.isEmpty ? _patience : _haste);
+    _timeout = Timer(patience, () => unawaited(_giveUp('no picture in time')));
+    _tell();
+    if (_ClipEngine.unpark(stream.url)) {
+      // The title was playing on its poster a moment ago, and goes on here.
+      if (!_held) await player.play();
+      return _showPicture(player);
+    }
+    try {
+      await player.open(Media(stream.url, start: stream.start), play: !_held);
+    } catch (error) {
+      if (turn == _turn) await _giveUp('$error', broken: true);
+    }
+  }
+
+  /// Goes on with something else than what is playing now.
+  Future<void> _giveUp(String why, {bool broken = false}) async {
+    final (player, stream) = (this.player, _stream);
+    if (_stopping != null || _over || player == null || stream == null) return;
+    final turn = ++_turn;
+    _timeout?.cancel();
+    _stalled?.cancel();
+    appLogger.i('Clip of "${_item.title}" (${stream.kind.name}, ${stream.kbps ?? '?'} kbps) gave up: $why');
+    if (broken) {
+      _known.remove(stream);
+    } else if (stream.kind == PreviewKind.original) {
+      await _weigh(player, stream);
+    }
+    if (hasPicture.value) {
+      // The still comes back over it in the meantime.
+      _over = true;
+      _tell();
+      await Future<void>.delayed(fade);
+      if (_stopping != null) return;
+      _over = false;
+      hasPicture.value = false;
+    }
+    if (turn == _turn) await _tryNext();
+  }
+
+  /// Whether the connection is what holds [stream] up, rather than a disk that
+  /// had to wake up. It is remembered as too heavy then.
+  Future<bool> _weigh(Player player, PreviewStream stream) async {
+    final kbps = stream.kbps;
+    if (kbps == null) return false;
+    try {
+      final bytes = double.tryParse(await player.getProperty('cache-speed') ?? '') ?? 0;
+      if (bytes <= 0 || bytes * 8 / 1000 >= kbps) return false;
+      _tooHeavy = math.min(_tooHeavy ?? kbps, kbps);
+      return true;
+    } catch (error) {
+      appLogger.d('Clip: speed unknown', error: error);
+      return false;
+    }
+  }
+
+  void _onError(PlayerError error) => unawaited(_giveUp(error.message, broken: true));
+
+  Future<void> _showPicture(Player player) async {
+    if (_stopping != null || _over || hasPicture.value || _frameAspect != null) return;
+    final turn = _turn;
     _timeout?.cancel();
     _frameAspect = 0;
+    final stream = _stream;
+    final late = !(_swiftness?.isActive ?? true);
+    // Better a small version now than this one with a stop every few seconds.
+    if (late && stream?.kind == PreviewKind.original && _toTry.isNotEmpty && await _weigh(player, stream!)) {
+      if (turn == _turn) await _giveUp('too heavy for the connection');
+      return;
+    }
     try {
       _frameAspect = double.tryParse(await player.getProperty('video-params/aspect') ?? '') ?? 0;
       await _applyZoom();
     } catch (error) {
       appLogger.d('Clip shape unknown', error: error);
     }
-    if (_stopping != null) return;
-    if (length case final length? when !isTrailer) {
-      final end = player.currentPosition + length;
+    if (_stopping != null || turn != _turn) return;
+    final began = _began = player.currentPosition;
+    if (length case final length? when stream?.kind != PreviewKind.trailer) {
       _subscriptions.add(
         player.streams.position.listen((position) {
-          if (position >= end) unawaited(_finish());
+          if (turn == _turn && position >= began + length) unawaited(_finish());
         }),
       );
     }
     // The decoder is ready a little before its first picture is on screen.
     _timeout = Timer(const Duration(milliseconds: 80), () {
-      if (_stopping != null) return;
+      if (_stopping != null || turn != _turn) return;
       hasPicture.value = true;
       _tell();
     });
@@ -198,7 +312,13 @@ class TitleClip extends ChangeNotifier {
 
   void _onBuffering(bool buffering) {
     _stalled?.cancel();
-    if (buffering && hasPicture.value) _stalled = Timer(_stall, () => unawaited(_finish()));
+    if (!buffering || !hasPicture.value) return;
+    // Stopping once can happen. A second time, it is going to go on like that.
+    _stalled = Timer(_stalls++ == 0 ? _stall : _stall ~/ 5, () {
+      final (player, began) = (this.player, _began);
+      final shown = player == null || began == null ? Duration.zero : player.currentPosition - began;
+      unawaited(shown < _glimpse ? _giveUp('the connection does not keep up') : _finish());
+    });
   }
 
   /// Without sound there is no audio track to fetch and decode either.
@@ -255,8 +375,9 @@ class TitleClip extends ChangeNotifier {
   Future<void> _stop() async {
     _timeout?.cancel();
     _stalled?.cancel();
+    _swiftness?.cancel();
     final player = this.player;
-    final url = _url;
+    final url = _stream?.url;
     final hadPicture = hasPicture.value;
     this.player = null;
     if (!_disposed) hasPicture.value = false;
@@ -355,15 +476,19 @@ class _RenderVideoWindow extends RenderBox {
 /// What each title plays, asked for once and kept while people browse.
 abstract final class _ClipSources {
   static const _limit = 60;
-  static final Map<String, Future<PreviewStream?>> _known = {};
+  static final Map<String, Future<List<PreviewStream>>> _known = {};
 
-  static Future<PreviewStream?> of(MediaItem item, JellyfinClient client) {
-    // Where to start moves along with what has been watched.
-    final key = '${item.globalKey}@${item.viewOffsetMs}';
+  /// Where to start moves along with what has been watched.
+  static String _keyOf(MediaItem item) => '${item.globalKey}@${item.viewOffsetMs}';
+
+  static void forget(MediaItem item) => _known.remove(_keyOf(item));
+
+  static Future<List<PreviewStream>> of(MediaItem item, JellyfinClient client) {
+    final key = _keyOf(item);
     final known = _known.remove(key);
     if (known != null) return _known[key] = known;
     if (_known.length >= _limit) _known.remove(_known.keys.first);
-    final source = client.resolvePreviewStream(item);
+    final source = client.resolvePreviewStreams(item);
     source.then<void>((_) {}, onError: (Object _) => _known.remove(key));
     return _known[key] = source;
   }

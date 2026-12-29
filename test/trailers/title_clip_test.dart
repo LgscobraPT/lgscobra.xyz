@@ -28,8 +28,12 @@ void main() {
   late List<String> sent;
   late List<FakeTrailerView> views;
   late JellyfinClient client;
+  late List<Map<String, Object>> localTrailers;
+  late String speed;
 
   setUp(() async {
+    localTrailers = [];
+    speed = '0';
     resetSharedPreferencesForTest();
     SettingsService.resetForTesting();
     await SettingsService.getInstance();
@@ -41,7 +45,25 @@ void main() {
     };
     client = testJellyfinClient(
       httpClient: MockClient(
-        (_) async => http.Response(jsonEncode([]), 200, headers: {'content-type': 'application/json'}),
+        (request) async => http.Response(
+          jsonEncode(
+            request.url.path.endsWith('LocalTrailers')
+                ? localTrailers
+                : {
+                    'Items': [
+                      {
+                        'Id': request.url.queryParameters['Ids'],
+                        'RunTimeTicks': 100 * 60 * 10000000,
+                        'MediaSources': [
+                          {'Bitrate': 80000000},
+                        ],
+                      },
+                    ],
+                  },
+          ),
+          200,
+          headers: {'content-type': 'application/json'},
+        ),
       ),
     );
     sent = [];
@@ -53,7 +75,7 @@ void main() {
           case 'initialize':
             return true;
           case 'getProperty':
-            return '1.7778';
+            return (arguments as Map)['name'] == 'cache-speed' ? speed : '1.7778';
           case 'command':
             final args = (arguments as Map)['args'] as List;
             if (args.first == 'loadfile') {
@@ -78,9 +100,9 @@ void main() {
     TvDetectionService.debugSetAppleTVOverride(null);
   });
 
-  Future<void> tell(String name) => messenger.handlePlatformMessage(
+  Future<void> tell(String name, [Map<String, Object>? data]) => messenger.handlePlatformMessage(
     _events.name,
-    const StandardMethodCodec().encodeSuccessEnvelope({'type': 'event', 'name': name, 'data': null}),
+    const StandardMethodCodec().encodeSuccessEnvelope({'type': 'event', 'name': name, 'data': data}),
     (_) {},
   );
 
@@ -126,6 +148,11 @@ void main() {
     }
   }
 
+  List<String> opened() => [
+    for (final line in sent)
+      if (line.startsWith('open')) line,
+  ];
+
   final film = testMediaItem(id: 'film', title: 'Film', durationMs: 100 * 60 * 1000);
   const trailer = YouTubeTrailer('m8e-FF8MsqU');
 
@@ -166,12 +193,88 @@ void main() {
     await settle(tester);
     expect(views, isEmpty);
 
-    // No picture in time.
-    await tester.pump(const Duration(seconds: 9));
+    // No picture in time: a small version is on its way, and so is the trailer.
+    await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
+    expect(opened(), hasLength(2));
+    expect(opened().last, allOf(contains('/Videos/film/stream.ts'), contains('StartTimeTicks=6000000000')));
     expect(views.single.scripts, ['trailer.load([{"youtube":"m8e-FF8MsqU"}], true)']);
+
+    views.single.tell('playing');
+    await tester.pumpAndSettle();
+    expect(controller.clip, isNull);
+    expect(controller.isTrailerPlaying, isTrue);
     await leave(tester, controller);
   });
+
+  testWidgets('a film that is too heavy for the connection plays small', (tester) async {
+    TitleClip.debugReset();
+    speed = '5000000';
+    final controller = TrailerController();
+    controller.preview(film, client);
+    controller.offer(const [trailer]);
+    await show(tester, controller);
+    await settle(tester);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    await tell('playback-restart');
+    await settle(tester);
+    expect(controller.isPlaying, isTrue);
+    expect(controller.isTrailerPlaying, isFalse);
+    expect(views.single.disposed, isTrue, reason: 'the piece was first');
+    controller.stop();
+    await tester.pump(const Duration(seconds: 2));
+
+    // The next one like it doesn't wait for what won't come.
+    sent.clear();
+    final next = TrailerController();
+    next.preview(testMediaItem(id: 'next', title: 'Next'), client);
+    await show(tester, next);
+    await settle(tester);
+    expect(opened().single, contains('/Videos/next/stream.ts'));
+    controller.dispose();
+    await leave(tester, next);
+  });
+
+  testWidgets('a film that comes in too slowly to go on plays small right away', (tester) async {
+    TitleClip.debugReset();
+    speed = '5000000';
+    final controller = TrailerController();
+    controller.preview(film, client);
+    await show(tester, controller);
+    await settle(tester);
+    await tester.pump(const Duration(seconds: 3));
+    await tell('playback-restart');
+    await settle(tester);
+    expect(controller.isPlaying, isFalse);
+    expect(opened().last, contains('/Videos/film/stream.ts'));
+    await tell('playback-restart');
+    await settle(tester);
+    expect(controller.isPlaying, isTrue);
+    await leave(tester, controller);
+  });
+
+  for (final (what, reason) in const [('does not play', 'error'), ('holds no picture', 'eof')]) {
+    testWidgets('a trailer file that $what makes way for the film', (tester) async {
+      TitleClip.debugReset();
+      localTrailers = [
+        {'Id': 'broken'},
+      ];
+      final controller = TrailerController();
+      controller.preview(film, client);
+      await show(tester, controller);
+      await settle(tester);
+      expect(opened().single, contains('/Videos/broken/stream'));
+
+      await tell('end-file', {'reason': reason});
+      await settle(tester);
+      expect(opened().last, contains('/Videos/film/stream?'));
+      await tell('playback-restart');
+      await settle(tester);
+      expect(controller.isPlaying, isTrue);
+      await leave(tester, controller);
+    });
+  }
 
   testWidgets('goes on with what the poster was playing', (tester) async {
     TitleClip.debugReset();
