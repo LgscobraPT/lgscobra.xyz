@@ -1727,7 +1727,8 @@
     },
     "nothingNew": "Tudo isto já está na tua lista",
     "full": "A tua lista está cheia",
-    "notRecognised": "Não reconhecidos: ${names}. Confirma como estão escritos, ou procura-os em Adicionar títulos."
+    "notRecognised": "Não reconhecidos: ${names}. Confirma como estão escritos, ou procura-os em Adicionar títulos.",
+    "guessedNames": "Destes nomes só uma parte coincide, por isso confirma-os:"
   },
   "requests": {
     "title": "Pedidos",

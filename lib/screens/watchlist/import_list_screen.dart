@@ -48,6 +48,9 @@ class _ImportListScreenState extends State<ImportListScreen> {
   /// How far a list of names is, and the names nothing was found for.
   String? _progress;
   List<String> _unknown = const [];
+
+  /// Names of which only a part fits, with what they were taken for.
+  List<({String name, WatchlistEntry title})> _guessed = const [];
   String? _error;
   List<ImportedTitle>? _titles;
   LibraryTitles? _library;
@@ -76,6 +79,7 @@ class _ImportListScreenState extends State<ImportListScreen> {
       _titles = null;
       _progress = null;
       _unknown = const [];
+      _guessed = const [];
     });
   }
 
@@ -108,7 +112,10 @@ class _ImportListScreenState extends State<ImportListScreen> {
 
     show(0);
     final found = await NameFinder(search: connected ? desk.search : null, onProgress: show).find(names);
-    if (mounted && round == _round) _unknown = found.unknown;
+    if (mounted && round == _round) {
+      _unknown = found.unknown;
+      _guessed = found.guessed;
+    }
     return found.titles;
   }
 
@@ -121,6 +128,7 @@ class _ImportListScreenState extends State<ImportListScreen> {
       _titles = null;
       _progress = null;
       _unknown = const [];
+      _guessed = const [];
     });
     String? error;
     List<ImportedTitle>? titles;
@@ -357,6 +365,15 @@ class _ImportListScreenState extends State<ImportListScreen> {
             ].join('  ·  '),
             style: TextStyle(color: tk.textMuted, fontSize: 14),
           ),
+        ],
+        if (_guessed.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          Text(t.watchlist.guessedNames, style: TextStyle(color: tk.textMuted, fontSize: 14, height: 1.45)),
+          for (final guess in _guessed)
+            Text(
+              '${guess.name}  →  ${guess.title.title}',
+              style: TextStyle(color: tk.text, fontSize: 14, height: 1.45),
+            ),
         ],
         if (_unknown.isNotEmpty) ...[
           const SizedBox(height: 14),

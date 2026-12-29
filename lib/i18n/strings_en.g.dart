@@ -4201,6 +4201,9 @@ class Translations$watchlist$en {
 
 	/// en: 'Not recognised: ${names}. Check how they are written, or look for them under Add titles.'
 	String notRecognised({required Object names}) => 'Not recognised: ${names}. Check how they are written, or look for them under Add titles.';
+
+	/// en: 'Only a part of these names fits, so check them:'
+	String get guessedNames => 'Only a part of these names fits, so check them:';
 }
 
 // Path: requests
@@ -10312,6 +10315,7 @@ extension on Translations {
 			'watchlist.nothingNew' => 'Everything here is already on your list',
 			'watchlist.full' => 'Your watchlist is full',
 			'watchlist.notRecognised' => ({required Object names}) => 'Not recognised: ${names}. Check how they are written, or look for them under Add titles.',
+			'watchlist.guessedNames' => 'Only a part of these names fits, so check them:',
 			'requests.title' => 'Requests',
 			'requests.mine' => 'My requests',
 			'requests.empty' => 'You have not asked for anything yet',
@@ -10805,9 +10809,9 @@ extension on Translations {
 			'downloads.unknownLibrary' => 'Unknown library',
 			'downloads.unknownShow' => 'Unknown Show',
 			'downloads.unknownSeason' => 'Unknown Season',
-			'downloads.unknownAlbum' => 'Unknown Album',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.unknownAlbum' => 'Unknown Album',
 			'downloads.completedOfTotal' => ({required Object completed, required Object total}) => '${completed}/${total} completed',
 			'downloads.errorFileNotFound' => 'File not found (404)',
 			'downloads.errorDownloadNotAllowed' => 'Download not allowed by the server (403)',

@@ -131,6 +131,36 @@ Future<Object?> askAniList(
       continue;
     }
     if (response.statusCode != 200) _failed(response.statusCode);
-    return jsonDecode(utf8.decode(response.bodyBytes));
+    try {
+      return jsonDecode(utf8.decode(response.bodyBytes));
+    } on FormatException {
+      throw const ListSiteException(ListSiteProblem.unavailable);
+    }
   }
+}
+
+/// What the search box of MyAnimeList suggests for [name], the best first.
+Future<List<Map<String, dynamic>>> searchMyAnimeList(http.Client client, String name) async {
+  const mostSuggestions = 6;
+  final Object? json;
+  try {
+    final response = await client
+        .get(
+          Uri.https('myanimelist.net', '/search/prefix.json', {'type': 'anime', 'keyword': name, 'v': '1'}),
+          headers: _headers,
+        )
+        .timeout(_timeout);
+    if (response.statusCode != 200) throw const ListSiteException(ListSiteProblem.unavailable);
+    json = jsonDecode(utf8.decode(response.bodyBytes));
+  } on ListSiteException {
+    rethrow;
+  } catch (_) {
+    throw const ListSiteException(ListSiteProblem.unavailable);
+  }
+  return [
+    if (json case {'categories': final List<dynamic> categories})
+      for (final category in categories.whereType<Map<String, dynamic>>())
+        for (final item in (category['items'] as List? ?? const []).whereType<Map<String, dynamic>>())
+          if (item['id'] is int) item,
+  ].take(mostSuggestions).toList();
 }

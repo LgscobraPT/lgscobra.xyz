@@ -2,6 +2,12 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.35.0
+
+- Importing a Notepad file finds far more names, and long lists no longer stop after the first few. About 200 names take under half a minute.
+- It understands typos ("atack on titan"), short names ("aot", "dbz"), names without spaces ("chainsawman"), and seasons, scores or remarks behind a name.
+- Names of which only a part fits are shown with what they were taken for, so you can check them before adding.
+
 ## 2.34.1
 
 - The page of a title from Requests shows its picture much larger, whole where the window has room, with faces in view.

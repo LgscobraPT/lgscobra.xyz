@@ -158,6 +158,23 @@ List<ImportedTitle> readMyAnimeListPage(Object? json) => [
           ),
 ];
 
+/// One title as the search box of MyAnimeList suggests it.
+WatchlistEntry? readMyAnimeListSuggestion(Map<String, dynamic> item) {
+  final about = item['payload'];
+  final title = _text(item['name']);
+  if (title == null || about is! Map) return null;
+  final kind = _animeKind(_text(about['media_type']));
+  if (kind == null) return null;
+  return WatchlistEntry(
+    kind: kind,
+    title: title,
+    year: _number(about['start_year']),
+    ids: CatalogItemIds(mal: _number(item['id'])),
+    posterUrl: _malPoster(_text(item['image_url'])),
+    anime: true,
+  );
+}
+
 /// Dates there end in a year of two digits.
 int? _malYear(Object? date) {
   final match = RegExp(r'^\d{2}-\d{2}-(\d{2}|\d{4})$').firstMatch('$date');
