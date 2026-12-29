@@ -9,7 +9,6 @@ import 'package:window_manager/window_manager.dart';
 import '../i18n/strings.g.dart';
 import '../services/deep_links/deep_link_service.dart';
 import '../utils/app_logger.dart';
-import '../smoke.dart';
 import '../utils/platform_detector.dart';
 
 /// Notifications of the system, for when nobody is looking at the app.
@@ -53,7 +52,6 @@ class SystemNotices {
   }
 
   static void _open(String? link) {
-    smokeLog('opened $link');
     if (link == null || link.isEmpty) return;
     unawaited(() async {
       if (await windowManager.isMinimized()) await windowManager.restore();

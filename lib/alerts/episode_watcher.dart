@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 
 import '../media/library_change_event.dart';
 import '../media/media_kind.dart';
-import '../navigation/profile_navigation_scope.dart';
 import '../profiles/active_profile_provider.dart';
 import '../providers/multi_server_provider.dart';
 import '../screens/video_player_screen.dart';

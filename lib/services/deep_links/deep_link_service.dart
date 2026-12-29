@@ -114,7 +114,6 @@ class DeepLinkService {
 
   /// Accepts [url] from any source.
   void receive(String url) {
-    print('SMOKE link $url');
     // A link the platform sent while Dart was starting can arrive twice:
     // replayed on the channel and again as the launch link.
     if (url == _lastUrl && _sinceLastUrl.elapsed < duplicateWindow) return;
