@@ -37,6 +37,10 @@ class AppUpdate {
 
 /// Finds new releases of the app on GitHub and installs them.
 abstract final class UpdateService {
+  /// Set for builds of other branches than main. They carry the number of the
+  /// version they lead up to, and may lack what it ended up with.
+  static const isTestBuild = bool.fromEnvironment('TEST_BUILD');
+
   static const repository = 'LgscobraPT/lgscobra.xyz';
 
   /// Where someone without the app gets it.
@@ -55,12 +59,13 @@ abstract final class UpdateService {
 
   static bool get isSupported => _fileName != null;
 
-  /// The newest release, if it is newer than this app and has a file for this
-  /// device. Throws when GitHub cannot be asked, which is not the same as
+  /// The newest release, if it is newer than this app, or the finished version
+  /// of this test build, and has a file for this device. Throws when GitHub cannot be asked, which is not the same as
   /// being up to date.
   static Future<AppUpdate?> check({
     MediaServerHttpClient? client,
     @visibleForTesting String? fileNameForTesting,
+    @visibleForTesting bool testBuild = isTestBuild,
   }) async {
     final fileName = fileNameForTesting ?? _fileName;
     if (fileName == null) return null;
@@ -75,7 +80,8 @@ abstract final class UpdateService {
 
     final release = response.data as Map<String, dynamic>;
     final version = (release['tag_name'] as String).replaceFirst(RegExp('^v'), '');
-    if (!isNewer(version, than: current)) return null;
+    final finished = testBuild && !isNewer(current, than: version);
+    if (!finished && !isNewer(version, than: current)) return null;
 
     // A release can be out before every device's file is in it.
     for (final asset in (release['assets'] as List).cast<Map<String, dynamic>>()) {

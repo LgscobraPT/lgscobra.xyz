@@ -31,7 +31,9 @@ jobs:
           .\windows\tool\install-patched-engine.ps1
 
       - name: Build
-        run: flutter build windows --release --split-debug-info=debug-info
+        run: >-
+          flutter build windows --release --split-debug-info=debug-info
+          --dart-define=TEST_BUILD=${{ github.ref != 'refs/heads/main' }}
 
       - name: Build installer
         shell: pwsh
@@ -115,6 +117,7 @@ jobs:
         run: >-
           flutter build apk --release --obfuscate --split-debug-info=debug-info
           --split-per-abi --target-platform android-arm,android-arm64
+          --dart-define=TEST_BUILD=${{ github.ref != 'refs/heads/main' }}
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
