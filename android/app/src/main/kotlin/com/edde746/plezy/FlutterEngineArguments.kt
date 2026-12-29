@@ -30,8 +30,7 @@ internal object FlutterEngineArguments {
     is64Bit = Process.is64Bit()
   )
 
-  fun of(context: Context, renderer: FlutterRenderer = renderer(context)): List<String> =
-    listOfNotNull(renderer.shellArgument, "--old-gen-heap-size=${oldGenHeapSizeMegabytes(context)}")
+  fun of(context: Context, renderer: FlutterRenderer = renderer(context)): List<String> = listOfNotNull(renderer.shellArgument, "--old-gen-heap-size=${oldGenHeapSizeMegabytes(context)}")
 
   fun isLowRamClass(context: Context): Boolean = !Process.is64Bit() ||
     activityManager(context).isLowRamDevice ||
@@ -46,9 +45,7 @@ internal object FlutterEngineArguments {
     (totalMemory(context) / 1e6 / 2).toInt()
   }
 
-  private fun activityManager(context: Context) =
-    context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+  private fun activityManager(context: Context) = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
 
-  private fun totalMemory(context: Context): Long =
-    ActivityManager.MemoryInfo().also(activityManager(context)::getMemoryInfo).totalMem
+  private fun totalMemory(context: Context): Long = ActivityManager.MemoryInfo().also(activityManager(context)::getMemoryInfo).totalMem
 }
