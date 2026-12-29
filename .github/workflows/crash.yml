@@ -25,6 +25,10 @@ jobs:
       - name: Press
         shell: pwsh
         run: python tool/crash/signin.py "$env:LOCALAPPDATA\Programs\lgscobra.xyz\lgscobra.exe" 68 34 1024 768
+      - name: Why
+        if: always()
+        shell: pwsh
+        run: python tool/crash/why.py "$env:LOCALAPPDATA\Programs\lgscobra.xyz\lgscobra.exe" 68 34 1024 768
       - name: Dumps
         if: always()
         shell: pwsh

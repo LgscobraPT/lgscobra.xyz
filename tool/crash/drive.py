@@ -51,7 +51,8 @@ def key(vk):
 class App:
     def __init__(self, exe):
         import os
-        self.p = subprocess.Popen([exe], cwd=os.path.dirname(exe))
+        self.out = open('app-output.txt', 'ab')
+        self.p = subprocess.Popen([exe], cwd=os.path.dirname(exe), stdout=self.out, stderr=self.out, creationflags=0x04000000)
         self.h = None
 
     def window(self):
@@ -105,3 +106,8 @@ def press_many(app, x, y, gaps, what):
             return False
     say(f'{what}: alive after {len(gaps)} presses')
     return True
+
+
+def output():
+    print('--- app output')
+    print(open('app-output.txt', 'rb').read().decode('utf-8', 'replace')[-6000:], flush=True)

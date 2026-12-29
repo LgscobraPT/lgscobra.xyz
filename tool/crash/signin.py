@@ -12,5 +12,6 @@ shot('after-two')
 ok = ok and press_many(app, x, y, [2.0] * 20 + [1.4] * 20 + [0.5] * 20, 'many')
 shot('end')
 say('RESULT', 'alive' if ok else 'crashed', app.code())
+output()
 if app.code() is None:
     app.p.kill()
