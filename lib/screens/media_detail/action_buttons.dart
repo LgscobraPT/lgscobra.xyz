@@ -172,7 +172,7 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
 
     // Plays the resolved trailer. Shared by the row's trailer button and the
     // ⋮ menu item so the trailer stays reachable when the row hides its button.
-    final VoidCallback? onPlayTrailer = _trailer.isPlaying || (primaryTrailer == null && !_trailer.canPlay)
+    final VoidCallback? onPlayTrailer = _trailer.isTrailerPlaying || (primaryTrailer == null && !_trailer.canPlay)
         ? null
         : _playTrailer;
 

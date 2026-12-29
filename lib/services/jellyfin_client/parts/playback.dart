@@ -1,5 +1,9 @@
 part of '../../jellyfin_client.dart';
 
+/// Something to show of a title without asking anyone: where it plays from,
+/// and whether that is a trailer or the title itself.
+typedef PreviewStream = ({String url, Duration start, bool isTrailer});
+
 bool _canUseJellyfinStaticStreamFallback(Object error) {
   if (error is MediaServerAuthException) return false;
   if (error is MediaServerHttpException) {
@@ -800,14 +804,14 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
     );
   }
 
-  /// What a hover preview of [item] should play: its trailer when the server
+  /// What a preview of [item] should play: its trailer file when the server
   /// has one, otherwise the title itself — from the resume point, or a tenth
   /// of the way in, past the opening titles. A series previews its first
   /// episode, which gives nothing away. Null when there is nothing to play.
   ///
   /// Always the original file, never a transcode: moving the mouse over a row
   /// must not start encoding jobs on the server.
-  Future<({String url, Duration start})?> resolvePreviewStream(MediaItem item) async {
+  Future<PreviewStream?> resolvePreviewStream(MediaItem item) async {
     final isSeries = item.kind == MediaKind.show || item.kind == MediaKind.season;
     // Asked together: a preview has no time for one answer after the other.
     final (trailers, episodes) = await (
@@ -826,7 +830,9 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
           : Future.value(const <Map<String, dynamic>>[]),
     ).wait;
     if (trailers.data case [final Map<String, dynamic> trailer, ...]) {
-      if (trailer['Id'] case final String id) return (url: buildDirectStreamUrl(id), start: Duration.zero);
+      if (trailer['Id'] case final String id) {
+        return (url: buildDirectStreamUrl(id), start: Duration.zero, isTrailer: true);
+      }
     }
 
     var id = item.id;
@@ -843,7 +849,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
       resumeMs = null;
     }
     final startMs = resumeMs != null && resumeMs > 0 ? resumeMs : (durationMs ?? 0) ~/ 10;
-    return (url: buildDirectStreamUrl(id), start: Duration(milliseconds: startMs));
+    return (url: buildDirectStreamUrl(id), start: Duration(milliseconds: startMs), isTrailer: false);
   }
 
   /// Audio sibling of [buildDirectStreamUrl]: `/Audio/{id}/stream` with the

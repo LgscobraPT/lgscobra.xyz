@@ -1924,7 +1924,7 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(find.byKey(const Key('trailer')), findsOneWidget);
       // An upright screen shows most of the picture's width.
-      expect(tester.getSize(find.byKey(const Key('trailer'))).aspectRatio, closeTo(16 / 9 / 1.25, 0.01));
+      expect(tester.getSize(find.byKey(const Key('trailer'))).aspectRatio, closeTo(16 / 9, 0.01));
       await tester.tap(find.byTooltip(t.videoControls.unmuteButton));
       await tester.pump();
       expect(view.scripts.last, 'trailer.sound(true)');

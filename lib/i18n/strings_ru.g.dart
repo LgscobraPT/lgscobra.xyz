@@ -104,7 +104,7 @@ class _Translations$cinema$ru extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Трейлеры на страницах';
-	@override String get autoplayTrailersHint => 'Воспроизводить трейлер на изображении при открытии фильма, сериала или аниме';
+	@override String get autoplayTrailersHint => 'Воспроизводить фрагмент или трейлер на изображении при открытии фильма, сериала или аниме';
 }
 
 // Path: app
@@ -3427,7 +3427,7 @@ extension on TranslationsRu {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Трейлеры на страницах',
-			'cinema.autoplayTrailersHint' => 'Воспроизводить трейлер на изображении при открытии фильма, сериала или аниме',
+			'cinema.autoplayTrailersHint' => 'Воспроизводить фрагмент или трейлер на изображении при открытии фильма, сериала или аниме',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Значок приложения',
 			'appIcon.defaultIcon' => 'Стандартный',

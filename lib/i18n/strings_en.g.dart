@@ -145,8 +145,8 @@ class Translations$cinema$en {
 	/// en: 'Trailers on title pages'
 	String get autoplayTrailers => 'Trailers on title pages';
 
-	/// en: 'Play the trailer in the picture when you open a film, series or anime'
-	String get autoplayTrailersHint => 'Play the trailer in the picture when you open a film, series or anime';
+	/// en: 'Play a clip or the trailer in the picture when you open a film, series or anime'
+	String get autoplayTrailersHint => 'Play a clip or the trailer in the picture when you open a film, series or anime';
 }
 
 // Path: app
@@ -8773,7 +8773,7 @@ extension on Translations {
 			'cinema.postersFailed' => 'The server did not accept the change.',
 			'cinema.signInPage' => 'Sign-in page',
 			'cinema.autoplayTrailers' => 'Trailers on title pages',
-			'cinema.autoplayTrailersHint' => 'Play the trailer in the picture when you open a film, series or anime',
+			'cinema.autoplayTrailersHint' => 'Play a clip or the trailer in the picture when you open a film, series or anime',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'App icon',
 			'appIcon.defaultIcon' => 'Default',

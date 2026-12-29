@@ -116,7 +116,7 @@ class Translations$cinema$pt extends Translations$cinema$en {
 	@override String get postersFailed => 'O servidor não aceitou a alteração.';
 	@override String get signInPage => 'Página de login';
 	@override String get autoplayTrailers => 'Trailers nas páginas dos títulos';
-	@override String get autoplayTrailersHint => 'Reproduzir o trailer na imagem ao abrir um filme, uma série ou um anime';
+	@override String get autoplayTrailersHint => 'Reproduzir um trecho ou o trailer na imagem ao abrir um filme, uma série ou um anime';
 }
 
 // Path: app
@@ -3581,7 +3581,7 @@ extension on TranslationsPt {
 			'cinema.postersFailed' => 'O servidor não aceitou a alteração.',
 			'cinema.signInPage' => 'Página de login',
 			'cinema.autoplayTrailers' => 'Trailers nas páginas dos títulos',
-			'cinema.autoplayTrailersHint' => 'Reproduzir o trailer na imagem ao abrir um filme, uma série ou um anime',
+			'cinema.autoplayTrailersHint' => 'Reproduzir um trecho ou o trailer na imagem ao abrir um filme, uma série ou um anime',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ícone do app',
 			'appIcon.defaultIcon' => 'Padrão',

@@ -104,7 +104,7 @@ class Translations$cinema$zh extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => '作品页面预告片';
-	@override String get autoplayTrailersHint => '打开电影、剧集或动漫时在画面中播放预告片';
+	@override String get autoplayTrailersHint => '打开电影、剧集或动漫时在画面中播放片段或预告片';
 }
 
 // Path: app
@@ -3391,7 +3391,7 @@ extension on TranslationsZh {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => '作品页面预告片',
-			'cinema.autoplayTrailersHint' => '打开电影、剧集或动漫时在画面中播放预告片',
+			'cinema.autoplayTrailersHint' => '打开电影、剧集或动漫时在画面中播放片段或预告片',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => '应用图标',
 			'appIcon.defaultIcon' => '默认',

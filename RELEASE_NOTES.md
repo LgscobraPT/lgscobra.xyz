@@ -4,8 +4,10 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 
 ## 2.37.1
 
-- Trailers show nothing but the picture: the pause button YouTube puts in the middle at the start stays out of sight.
-- The stop button is gone. While a trailer plays, only its sound button stands next to the others.
+- Open a film, series or anime from the library on a computer and a piece of the title itself plays in the picture, straight from the server. It starts much sooner than a YouTube trailer, works for titles that have none, and simply goes on when you come from a poster that was already playing it. After a minute the picture comes back. The trailer is still there, behind its button.
+- Titles that are only in Requests still play their trailer. It starts sooner, and the pause button YouTube puts in the middle stays out of sight.
+- The stop button is gone. While something plays, only its sound button stands next to the others.
+- No more blue bar on top: the picture on Movies, Shows and Anime runs up behind the menu as it does on Home, and on the page of a title it fills the window to the top edge, also for films with black bars.
 
 ## 2.37.0
 

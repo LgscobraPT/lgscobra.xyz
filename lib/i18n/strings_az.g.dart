@@ -104,7 +104,7 @@ class _Translations$cinema$az extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Səhifələrdə treylerlər';
-	@override String get autoplayTrailersHint => 'Film, serial və ya anime açılanda treyleri şəkildə oynat';
+	@override String get autoplayTrailersHint => 'Film, serial və ya anime açılanda şəkildə bir parça və ya treyler oynat';
 }
 
 // Path: app
@@ -3403,7 +3403,7 @@ extension on TranslationsAz {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Səhifələrdə treylerlər',
-			'cinema.autoplayTrailersHint' => 'Film, serial və ya anime açılanda treyleri şəkildə oynat',
+			'cinema.autoplayTrailersHint' => 'Film, serial və ya anime açılanda şəkildə bir parça və ya treyler oynat',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Tətbiq ikonu',
 			'appIcon.defaultIcon' => 'Defolt',

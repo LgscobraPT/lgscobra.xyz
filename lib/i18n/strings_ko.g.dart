@@ -104,7 +104,7 @@ class _Translations$cinema$ko extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => '작품 페이지 예고편';
-	@override String get autoplayTrailersHint => '영화, 시리즈, 애니메이션을 열면 이미지에서 예고편을 재생합니다';
+	@override String get autoplayTrailersHint => '영화, 시리즈, 애니메이션을 열면 이미지에서 일부 장면이나 예고편을 재생합니다';
 }
 
 // Path: app
@@ -3391,7 +3391,7 @@ extension on TranslationsKo {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => '작품 페이지 예고편',
-			'cinema.autoplayTrailersHint' => '영화, 시리즈, 애니메이션을 열면 이미지에서 예고편을 재생합니다',
+			'cinema.autoplayTrailersHint' => '영화, 시리즈, 애니메이션을 열면 이미지에서 일부 장면이나 예고편을 재생합니다',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => '앱 아이콘',
 			'appIcon.defaultIcon' => '기본',

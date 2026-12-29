@@ -104,7 +104,7 @@ class _Translations$cinema$pl extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Zwiastuny na stronach tytułów';
-	@override String get autoplayTrailersHint => 'Odtwarzaj zwiastun na obrazie po otwarciu filmu, serialu lub anime';
+	@override String get autoplayTrailersHint => 'Odtwarzaj fragment lub zwiastun na obrazie po otwarciu filmu, serialu lub anime';
 }
 
 // Path: app
@@ -3427,7 +3427,7 @@ extension on TranslationsPl {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Zwiastuny na stronach tytułów',
-			'cinema.autoplayTrailersHint' => 'Odtwarzaj zwiastun na obrazie po otwarciu filmu, serialu lub anime',
+			'cinema.autoplayTrailersHint' => 'Odtwarzaj fragment lub zwiastun na obrazie po otwarciu filmu, serialu lub anime',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ikona aplikacji',
 			'appIcon.defaultIcon' => 'Domyślna',

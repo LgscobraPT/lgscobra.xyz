@@ -104,7 +104,7 @@ class _Translations$cinema$fr extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Bandes-annonces sur les fiches';
-	@override String get autoplayTrailersHint => 'Lire la bande-annonce dans l\'image à l\'ouverture d\'un film, d\'une série ou d\'un anime';
+	@override String get autoplayTrailersHint => 'Lire un extrait ou la bande-annonce dans l\'image à l\'ouverture d\'un film, d\'une série ou d\'un anime';
 }
 
 // Path: app
@@ -3403,7 +3403,7 @@ extension on TranslationsFr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Bandes-annonces sur les fiches',
-			'cinema.autoplayTrailersHint' => 'Lire la bande-annonce dans l\'image à l\'ouverture d\'un film, d\'une série ou d\'un anime',
+			'cinema.autoplayTrailersHint' => 'Lire un extrait ou la bande-annonce dans l\'image à l\'ouverture d\'un film, d\'une série ou d\'un anime',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Icône de l’application',
 			'appIcon.defaultIcon' => 'Par défaut',

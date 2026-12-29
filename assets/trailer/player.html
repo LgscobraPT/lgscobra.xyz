@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
 <style>
 html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
-/* Fills the page like a 16:9 picture that is cropped, never stretched. */
+/* A picture that is cropped, never stretched. */
 #stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: max(100vw, 177.78vh); height: max(100vh, 56.25vw); }
+  width: 100vw; height: 100vh; }
+/* A 16:9 frame large enough for a cinema picture (2.39:1) in it to fill the
+   page. Trailers of films come with black bars, which stay outside. */
+#stage.frame { width: max(100vw, 239vh); height: max(56.25vw, 134.44vh); }
 #stage > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
 </style>
 </head>
@@ -20,7 +25,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
 // the last one with what went wrong.
 const trailer = (() => {
   const stage = document.getElementById('stage');
-  const patience = 12000;
+  const patience = 8000;
   // YouTube puts the title and a pause button over the first seconds after
   // every start. The app keeps its still picture up until they have gone.
   const settling = 3500;
@@ -38,7 +43,7 @@ const trailer = (() => {
     window.onYouTubeIframeAPIReady = done;
     const script = document.createElement('script');
     script.src = 'https://www.youtube.com/iframe_api';
-    script.onerror = () => { api = undefined; fail(); };
+    script.onerror = () => { api = undefined; script.remove(); fail(); };
     document.head.append(script);
   });
 
@@ -85,12 +90,13 @@ const trailer = (() => {
     };
     timer = setTimeout(() => hooks.failed('no picture in time'), patience);
     if (source.youtube) showYouTube(source.youtube, current, hooks);
-    else showFile(source.file, hooks);
+    else showFile(source, current, hooks);
   }
 
   function showYouTube(videoId, current, hooks) {
     youTubeApi().then(() => {
       if (!current()) return;
+      stage.className = 'frame';
       const place = document.createElement('div');
       stage.append(place);
       const player = new YT.Player(place, {
@@ -122,14 +128,20 @@ const trailer = (() => {
     }, () => hooks.failed('YouTube not reachable'));
   }
 
-  function showFile(url, hooks) {
+  function showFile({ file, start = 0, length }, current, hooks) {
     const video = document.createElement('video');
-    Object.assign(video, { muted: true, playsInline: true, autoplay: !held, src: url });
+    const src = start ? `${file}#t=${start}` : file;
+    Object.assign(video, { muted: true, playsInline: true, autoplay: !held, src });
     video.onplaying = hooks.playing;
+    if (length) video.ontimeupdate = () => { if (video.currentTime > start + length) hooks.ended(); };
     video.onended = hooks.ended;
     video.onerror = () => hooks.failed(video.error?.message || 'not playable');
     // Sound without a picture is a format this browser only half knows.
-    video.onloadedmetadata = () => { if (!video.videoWidth) hooks.failed('no picture'); };
+    video.onloadedmetadata = () => {
+      if (!video.videoWidth) return hooks.failed('no picture');
+      const shape = video.videoWidth / video.videoHeight;
+      if (current()) stage.className = shape > 1.7 && shape < 1.86 ? 'frame' : '';
+    };
     stage.append(video);
     screen = {
       sound: () => { video.muted = muted || !shown; },
@@ -141,6 +153,7 @@ const trailer = (() => {
 
   return {
     tell,
+    prepare() { youTubeApi().catch(() => {}); },
     load(list, quiet) { sources = list; problems = []; muted = quiet; held = false; next(); },
     sound(on) { muted = !on; screen?.sound(); },
     pause() { held = true; clearTimeout(timer); hide(); screen?.pause(); },
@@ -149,6 +162,8 @@ const trailer = (() => {
 })();
 window.trailer = trailer;
 trailer.tell('ready');
+// Mostly it will be YouTube, whose player takes a while to arrive.
+trailer.prepare();
 </script>
 </body>
 </html>

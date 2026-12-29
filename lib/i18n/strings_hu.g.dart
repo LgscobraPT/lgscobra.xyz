@@ -104,7 +104,7 @@ class _Translations$cinema$hu extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Előzetesek a címoldalakon';
-	@override String get autoplayTrailersHint => 'Az előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor';
+	@override String get autoplayTrailersHint => 'Részlet vagy előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor';
 }
 
 // Path: app
@@ -3403,7 +3403,7 @@ extension on TranslationsHu {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Előzetesek a címoldalakon',
-			'cinema.autoplayTrailersHint' => 'Az előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor',
+			'cinema.autoplayTrailersHint' => 'Részlet vagy előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Alkalmazásikon',
 			'appIcon.defaultIcon' => 'Alapértelmezett',

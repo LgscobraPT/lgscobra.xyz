@@ -10,14 +10,9 @@ import '../i18n/strings.g.dart';
 import '../media/media_item.dart';
 import '../media/media_item_types.dart';
 import '../media/media_server_client.dart';
-import '../mpv/models.dart';
-import '../mpv/player/player.dart';
-import '../mpv/player/player_native.dart';
-import '../mpv/video.dart';
-import '../services/jellyfin_client.dart';
 import '../theme/aurora.dart';
 import '../theme/mono_tokens.dart';
-import '../utils/app_logger.dart';
+import '../trailers/title_clip.dart';
 import '../media/catalog_item_ref.dart';
 import '../utils/media_image_helper.dart';
 import '../utils/media_navigation_helper.dart';
@@ -383,7 +378,7 @@ class _HoverPreviewRegionState extends State<HoverPreviewRegion> with SingleTick
     final item = widget.item;
     if (place == null || item == null) return;
     _prepareArt();
-    _PreviewPlayback.prepare(item, context.getMediaClientForItemOrNull(item));
+    TitleClip.prepare(item, context.getMediaClientForItemOrNull(item));
   }
 
   void _prepareArt() {
@@ -775,7 +770,12 @@ class _PreviewCardState extends State<_PreviewCard> with SingleTickerProviderSta
     duration: const Duration(milliseconds: 320),
   );
   late final Animation<double> _stillOpacity = _still.drive(CurveTween(curve: Curves.easeOut));
-  late final _PreviewPlayback _playback = _PreviewPlayback(widget.handle.item, widget.handle.client);
+  late final TitleClip _playback = TitleClip(
+    widget.handle.item,
+    widget.handle.client,
+    size: ClipSize.card,
+    muted: HoverPreview._muted,
+  );
 
   /// The picture sits in the window at fixed coordinates, so it is only shown
   /// once the card has stopped growing.
@@ -802,7 +802,7 @@ class _PreviewCardState extends State<_PreviewCard> with SingleTickerProviderSta
   }
 
   void _syncStill() {
-    if (_settled && _playback.hasPicture.value) {
+    if (_settled && _playback.hasPicture.value && !_playback.isOver) {
       unawaited(_still.reverse());
     } else {
       _still.value = 1;
@@ -810,6 +810,11 @@ class _PreviewCardState extends State<_PreviewCard> with SingleTickerProviderSta
   }
 
   void leave() => unawaited(_playback.stop());
+
+  void _toggleMuted() {
+    HoverPreview._muted = !HoverPreview._muted;
+    unawaited(_playback.setMuted(HoverPreview._muted));
+  }
 
   void _run(VoidCallback action) {
     widget.handle.close();
@@ -916,16 +921,12 @@ class _PreviewCardState extends State<_PreviewCard> with SingleTickerProviderSta
 
   Widget _buildPicture(double width, double height) {
     return ListenableBuilder(
-      listenable: Listenable.merge([_playback, widget.handle.settled]),
+      listenable: widget.handle.settled,
       builder: (context, _) {
-        final player = _settled ? _playback.player : null;
         return Stack(
           fit: StackFit.expand,
           children: [
-            if (player != null) ...[
-              Video(player: player, hasFirstFrame: _playback.hasPicture, backgroundColor: Colors.transparent),
-              if (_playback.hasPicture.value) const _VideoWindow(),
-            ],
+            if (_settled) ClipPicture(clip: _playback),
             FadeTransition(
               opacity: _stillOpacity,
               child: OptimizedMediaImage(
@@ -1016,7 +1017,7 @@ class _PreviewCardState extends State<_PreviewCard> with SingleTickerProviderSta
                               size: 38,
                               round: true,
                               tooltip: t.common.mute,
-                              onPressed: () => unawaited(_playback.toggleMuted()),
+                              onPressed: () => _toggleMuted(),
                               child: AppIcon(
                                 _playback.muted ? Symbols.volume_off_rounded : Symbols.volume_up_rounded,
                                 fill: 1,
@@ -1070,241 +1071,4 @@ class _RenderTouchableWhileOpen extends RenderProxyBox {
   @override
   bool hitTest(BoxHitTestResult result, {required Offset position}) =>
       !handle.isClosed && super.hitTest(result, position: position);
-}
-
-/// Opens a hole in the interface: mpv draws in the window behind it.
-class _VideoWindow extends LeafRenderObjectWidget {
-  const _VideoWindow();
-
-  @override
-  RenderObject createRenderObject(BuildContext context) => _RenderVideoWindow();
-}
-
-class _RenderVideoWindow extends RenderBox {
-  @override
-  bool get sizedByParent => true;
-
-  @override
-  Size computeDryLayout(BoxConstraints constraints) => constraints.biggest;
-
-  @override
-  void paint(PaintingContext context, Offset offset) {
-    context.setWillChangeHint();
-    context.canvas.drawRect(offset & size, Paint()..blendMode = BlendMode.clear);
-  }
-}
-
-/// What each title plays, asked for once and kept while people browse.
-abstract final class _PreviewSources {
-  static const _limit = 60;
-  static final Map<String, Future<({String url, Duration start})?>> _known = {};
-
-  static Future<({String url, Duration start})?> of(MediaItem item, JellyfinClient client) {
-    // Where to start moves along with what has been watched.
-    final key = '${item.globalKey}@${item.viewOffsetMs}';
-    final known = _known.remove(key);
-    if (known != null) return _known[key] = known;
-    if (_known.length >= _limit) _known.remove(_known.keys.first);
-    final source = client.resolvePreviewStream(item);
-    source.then<void>((_) {}, onError: (Object _) => _known.remove(key));
-    return _known[key] = source;
-  }
-}
-
-/// The mpv player behind the previews.
-///
-/// Starting one takes longer than anything else about a preview, so it starts
-/// while the mouse is still resting on the poster and stays for the next one.
-abstract final class _PreviewEngine {
-  static const _idle = Duration(seconds: 45);
-
-  static Player? _player;
-  static Future<Player>? _ready;
-  static Future<void> _closing = Future.value();
-  static Timer? _retirement;
-
-  static Future<Player> acquire() {
-    _retirement?.cancel();
-    return _ready ??= _start();
-  }
-
-  /// Gives the player back; it goes if nobody asks for it again soon.
-  static void release() {
-    _retirement?.cancel();
-    if (_ready != null) _retirement = Timer(_idle, () => unawaited(close()));
-  }
-
-  static bool owns(PlayerNative player) => identical(player, _player);
-
-  static Future<Player> _start() async {
-    await _closing;
-    PlayerNative.beforeVideoCore = _PreviewPlayback._yieldTo;
-    final player = _player = Player();
-    try {
-      await player.setProperty('hwdec', 'auto-safe');
-    } catch (_) {
-      _ready = null;
-      _player = null;
-      _closing = _dispose(player);
-      rethrow;
-    }
-    await Future.wait([
-      for (final MapEntry(:key, :value) in const {
-        'sid': 'no',
-        'panscan': '1.0',
-        // The nearest key frame will do, and it is there much sooner.
-        'hr-seek': 'no',
-        // A small picture needs none of the film's own finesse.
-        'scale': 'bilinear',
-        'cscale': 'bilinear',
-        'dscale': 'bilinear',
-        'deband': 'no',
-        'vd-lavc-fast': 'yes',
-        'vd-lavc-skiploopfilter': 'nonref',
-        'demuxer-lavf-analyzeduration': '1',
-        // Small buffers: a glance at a poster should not pull down a film.
-        'demuxer-max-bytes': '24MiB',
-        'demuxer-max-back-bytes': '1MiB',
-        'demuxer-readahead-secs': '6',
-      }.entries)
-        player.setProperty(key, value).catchError((Object error) {
-          appLogger.d('Hover preview: $key not applied', error: error);
-        }),
-    ]);
-    return player;
-  }
-
-  static Future<void> close() {
-    _retirement?.cancel();
-    final ready = _ready;
-    if (ready == null) return _closing;
-    _ready = null;
-    return _closing = ready.then<void>((player) {
-      if (identical(_player, player)) _player = null;
-      return _dispose(player);
-    }, onError: (Object _) {});
-  }
-
-  static Future<void> _dispose(Player player) => player.dispose().catchError((Object error) {
-    appLogger.w('Hover preview player did not close cleanly', error: error);
-  });
-}
-
-/// One preview's turn at the shared player.
-class _PreviewPlayback extends ChangeNotifier {
-  _PreviewPlayback(this._item, this._client);
-
-  /// Ends of the previews before this one.
-  static Future<void> _previous = Future.value();
-  static _PreviewPlayback? _current;
-
-  /// How long to wait for a picture before leaving the still up for good.
-  static const _patience = Duration(seconds: 8);
-
-  final MediaItem _item;
-  final MediaServerClient? _client;
-  final ValueNotifier<bool> hasPicture = ValueNotifier(false);
-  Player? player;
-  StreamSubscription<void>? _firstPicture;
-  StreamSubscription<bool>? _finished;
-  Timer? _timeout;
-  Future<void>? _stopping;
-  bool _disposed = false;
-
-  bool get muted => HoverPreview._muted;
-
-  /// Fetches what a preview of [item] needs before anyone asks to see it.
-  static void prepare(MediaItem item, MediaServerClient? client) {
-    if (client is! JellyfinClient) return;
-    unawaited(_PreviewSources.of(item, client).then<void>((_) {}, onError: (Object _) {}));
-    unawaited(_PreviewEngine.acquire().then<void>((_) {}, onError: (Object _) {}));
-    if (_current == null) _PreviewEngine.release();
-  }
-
-  /// The native side holds one video player: a film takes it from here.
-  static Future<void> _yieldTo(PlayerNative newcomer) async {
-    if (_PreviewEngine.owns(newcomer)) return;
-    await _current?.stop();
-    await _previous;
-    await _PreviewEngine.close();
-  }
-
-  Future<void> start() async {
-    final client = _client;
-    if (client is! JellyfinClient) return;
-    await _previous;
-    if (_stopping != null) return;
-    _current = this;
-    try {
-      final engine = _PreviewEngine.acquire();
-      final source = await _PreviewSources.of(_item, client);
-      final player = await engine;
-      if (_stopping != null) return;
-      if (source == null) return await stop();
-      this.player = player;
-      _firstPicture = player.streams.playbackRestart.listen((_) {
-        if (_stopping != null || hasPicture.value) return;
-        _timeout?.cancel();
-        // The decoder is ready a little before its first picture is on screen.
-        _timeout = Timer(const Duration(milliseconds: 80), () {
-          if (_stopping != null) return;
-          hasPicture.value = true;
-          notifyListeners();
-        });
-      });
-      _finished = player.streams.completed.listen((completed) {
-        if (completed) unawaited(stop());
-      });
-      _timeout = Timer(_patience, () => unawaited(stop()));
-      await _applySound(player);
-      if (_stopping != null) return;
-      notifyListeners();
-      await player.open(Media(source.url, start: source.start));
-    } catch (error, stackTrace) {
-      appLogger.d('Hover preview unavailable', error: error, stackTrace: stackTrace);
-      await stop();
-    }
-  }
-
-  /// Without sound there is no audio track to fetch and decode either.
-  Future<void> _applySound(Player player) async {
-    await player.setProperty('mute', muted ? 'yes' : 'no');
-    await player.setProperty('aid', muted ? 'no' : 'auto');
-  }
-
-  Future<void> toggleMuted() async {
-    HoverPreview._muted = !HoverPreview._muted;
-    notifyListeners();
-    final player = this.player;
-    if (player != null) await _applySound(player);
-  }
-
-  Future<void> stop() => _stopping ??= _stop();
-
-  Future<void> _stop() async {
-    _timeout?.cancel();
-    final player = this.player;
-    this.player = null;
-    hasPicture.value = false;
-    if (!_disposed) notifyListeners();
-    unawaited(_firstPicture?.cancel());
-    unawaited(_finished?.cancel());
-    if (!identical(_current, this)) return;
-    _current = null;
-    if (player != null) {
-      final done = player.stop().catchError((Object error) {
-        appLogger.d('Hover preview did not stop cleanly', error: error);
-      });
-      _previous = done;
-      await done;
-    }
-    if (_current == null) _PreviewEngine.release();
-  }
-
-  @override
-  void dispose() {
-    _disposed = true;
-    hasPicture.dispose();
-    super.dispose();
-  }
 }

@@ -104,7 +104,7 @@ class _Translations$cinema$sv extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Trailrar på titelsidor';
-	@override String get autoplayTrailersHint => 'Spela trailern i bilden när du öppnar en film, serie eller anime';
+	@override String get autoplayTrailersHint => 'Spela ett klipp eller trailern i bilden när du öppnar en film, serie eller anime';
 }
 
 // Path: app
@@ -3403,7 +3403,7 @@ extension on TranslationsSv {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Trailrar på titelsidor',
-			'cinema.autoplayTrailersHint' => 'Spela trailern i bilden när du öppnar en film, serie eller anime',
+			'cinema.autoplayTrailersHint' => 'Spela ett klipp eller trailern i bilden när du öppnar en film, serie eller anime',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Appikon',
 			'appIcon.defaultIcon' => 'Standard',

@@ -104,7 +104,7 @@ class _Translations$cinema$it extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Trailer nelle pagine dei titoli';
-	@override String get autoplayTrailersHint => 'Riproduci il trailer nell\'immagine quando apri un film, una serie o un anime';
+	@override String get autoplayTrailersHint => 'Riproduci una scena o il trailer nell\'immagine quando apri un film, una serie o un anime';
 }
 
 // Path: app
@@ -3403,7 +3403,7 @@ extension on TranslationsIt {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Trailer nelle pagine dei titoli',
-			'cinema.autoplayTrailersHint' => 'Riproduci il trailer nell\'immagine quando apri un film, una serie o un anime',
+			'cinema.autoplayTrailersHint' => 'Riproduci una scena o il trailer nell\'immagine quando apri un film, una serie o un anime',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Icona dell\'app',
 			'appIcon.defaultIcon' => 'Predefinita',

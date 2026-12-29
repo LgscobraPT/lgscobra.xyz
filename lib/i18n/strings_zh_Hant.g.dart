@@ -105,7 +105,7 @@ class _Translations$cinema$zh_Hant extends Translations$cinema$zh {
 
 	// Translations
 	@override String get autoplayTrailers => '作品頁面預告片';
-	@override String get autoplayTrailersHint => '開啟電影、影集或動漫時在畫面中播放預告片';
+	@override String get autoplayTrailersHint => '開啟電影、影集或動漫時，在畫面中播放片段或預告片';
 }
 
 // Path: app
@@ -3392,7 +3392,7 @@ extension on TranslationsZhHant {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => '作品頁面預告片',
-			'cinema.autoplayTrailersHint' => '開啟電影、影集或動漫時在畫面中播放預告片',
+			'cinema.autoplayTrailersHint' => '開啟電影、影集或動漫時，在畫面中播放片段或預告片',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => '應用程式圖示',
 			'appIcon.defaultIcon' => '預設',

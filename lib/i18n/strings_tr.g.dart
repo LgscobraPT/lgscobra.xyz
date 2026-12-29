@@ -104,7 +104,7 @@ class _Translations$cinema$tr extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Sayfalarda fragmanlar';
-	@override String get autoplayTrailersHint => 'Bir film, dizi veya anime açıldığında fragmanı görselde oynat';
+	@override String get autoplayTrailersHint => 'Bir film, dizi veya anime açtığınızda resimde bir kesit veya fragman oynat';
 }
 
 // Path: app
@@ -3403,7 +3403,7 @@ extension on TranslationsTr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Sayfalarda fragmanlar',
-			'cinema.autoplayTrailersHint' => 'Bir film, dizi veya anime açıldığında fragmanı görselde oynat',
+			'cinema.autoplayTrailersHint' => 'Bir film, dizi veya anime açtığınızda resimde bir kesit veya fragman oynat',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Uygulama simgesi',
 			'appIcon.defaultIcon' => 'Varsayılan',

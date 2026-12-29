@@ -158,12 +158,25 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
   /// label spent a whole hub row — header, scroll row, one card — on it.
   List<({CatalogRelationType type, CatalogItem item})> _relationEntries = const [];
 
-  late final TrailerController _trailer = TrailerController(onUnavailable: () => unawaited(_openTrailer()))
-    ..addListener(_onTrailerChanged);
+  late final TrailerController _trailer = TrailerController(
+    onUnavailable: () => unawaited(_openTrailer()),
+    expectsTrailer: true,
+  )..addListener(_onTrailerChanged);
 
   void _onTrailerChanged() {
     // ignore: no-empty-block - the state lives in the controller
     if (mounted) setState(() {});
+  }
+
+  /// Shows a piece of the title in the picture when the library has it.
+  void _previewTitle() {
+    if (_item.backdropUrl == null) return;
+    final manager = context.read<MultiServerProvider>().serverManager;
+    for (final copy in _matches ?? const <MediaItem>[]) {
+      final serverId = serverIdOrNull(copy.serverId);
+      if (serverId == null || !manager.isClientOnline(serverId) || !hasTrailerStage(copy)) continue;
+      return _trailer.preview(copy, manager.getClient(serverId));
+    }
   }
 
   /// Known once the detail load has had its say.
@@ -293,6 +306,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
         ),
     ];
     setState(() => _matches = merged);
+    _previewTitle();
     unawaited(_resolveLibraryTrailer());
     // A merge re-sorts, and SettingsGroup shapes its cards by list index, so
     // the tile holding the focused node can be rebuilt from scratch and drop
@@ -1491,14 +1505,21 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                           left: 0,
                           right: 0,
                           height: backdropHeight,
-                          child: ShaderMask(
-                            shaderCallback: (rect) => LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [Colors.black, Colors.black.withValues(alpha: 0.0)],
-                              stops: const [0.3, 1.0],
-                            ).createShader(rect),
-                            blendMode: BlendMode.dstIn,
+                          // Painted over the picture, not masked out of it: a
+                          // clip shows through the page from behind.
+                          child: DecoratedBox(
+                            position: DecorationPosition.foreground,
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [
+                                  theme.scaffoldBackgroundColor.withValues(alpha: 0),
+                                  theme.scaffoldBackgroundColor,
+                                ],
+                                stops: const [0.3, 1.0],
+                              ),
+                            ),
                             child: TrailerStage(
                               controller: _trailer,
                               scrollController: _scrollController,
@@ -1607,7 +1628,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                                                     ),
                                                   ),
                                                 ),
-                                              if (_hasTrailer && !_trailer.isPlaying)
+                                              if (_hasTrailer && !_trailer.isTrailerPlaying)
                                                 FocusableAction(
                                                   debugLabel: 'catalog_trailer',
                                                   icon: Symbols.play_circle_rounded,

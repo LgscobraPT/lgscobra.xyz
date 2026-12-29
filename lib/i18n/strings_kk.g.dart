@@ -104,7 +104,7 @@ class _Translations$cinema$kk extends Translations$cinema$en {
 
 	// Translations
 	@override String get autoplayTrailers => 'Беттердегі трейлерлер';
-	@override String get autoplayTrailersHint => 'Фильм, сериал немесе аниме ашылғанда трейлерді суретте ойнату';
+	@override String get autoplayTrailersHint => 'Фильм, сериал немесе аниме ашылғанда үзіндіні немесе трейлерді суретте ойнату';
 }
 
 // Path: app
@@ -3403,7 +3403,7 @@ extension on TranslationsKk {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Беттердегі трейлерлер',
-			'cinema.autoplayTrailersHint' => 'Фильм, сериал немесе аниме ашылғанда трейлерді суретте ойнату',
+			'cinema.autoplayTrailersHint' => 'Фильм, сериал немесе аниме ашылғанда үзіндіні немесе трейлерді суретте ойнату',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Қолданба белгішесі',
 			'appIcon.defaultIcon' => 'Әдепкі',
