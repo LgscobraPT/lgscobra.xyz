@@ -31,7 +31,7 @@ mixin _JellyfinYearReviewMethods on _JellyfinClientInternals, _JellyfinViewerMet
   /// Whether there is anything to look back on, without reading all of it.
   Future<bool> hasWatchedAnything() async {
     final history = ViewerHistory.active;
-    if (history != null) return history.entries.isNotEmpty;
+    if (history != null) return history.entries.values.any((title) => title.played);
     final response = await _http.get(
       '/Items',
       queryParameters: {..._diaryQuery, 'Filters': 'IsPlayed', 'Limit': '1'},

@@ -14,6 +14,7 @@ import 'package:window_manager/window_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
+import 'app_config.dart';
 import 'alerts/background_check.dart';
 import 'alerts/system_notices.dart';
 import 'connection/connection.dart';
@@ -115,7 +116,7 @@ import 'utils/dialogs.dart';
 import 'widgets/dialog_action_button.dart';
 import 'widgets/startup_failure_view.dart';
 
-const bool _enableSentry = bool.fromEnvironment('ENABLE_SENTRY', defaultValue: false);
+const bool _enableSentry = crashReportsAvailable;
 const String _sentryDsn = '';
 const String gitCommit = String.fromEnvironment('GIT_COMMIT');
 const String _sentryEnvironment = String.fromEnvironment('SENTRY_ENVIRONMENT');
@@ -2055,7 +2056,7 @@ Widget rootShell(Widget? child) {
             child: Focus(
               canRequestFocus: false,
               skipTraversal: true,
-              onKeyEvent: (_, event) => handleUnfocusedEscape(event),
+              onKeyEvent: (_, event) => handleUnclaimedEscape(event),
               child: Scaffold(backgroundColor: Colors.transparent, body: child),
             ),
           ),

@@ -16,7 +16,7 @@ void main() {
     BackKeyCoordinator.clear();
   });
 
-  group('Escape with nothing focused', () {
+  group('Escape that no page took', () {
     Future<NavigatorState> open(WidgetTester tester, Route<void> route) async {
       PlatformDetector.debugSetIsDesktopOSOverride(true);
       addTearDown(() => PlatformDetector.debugSetIsDesktopOSOverride(null));
@@ -24,7 +24,7 @@ void main() {
         MaterialApp(
           navigatorObservers: [BackKeySuppressorObserver()],
           builder: (_, child) =>
-              Focus(canRequestFocus: false, onKeyEvent: (_, event) => handleUnfocusedEscape(event), child: child!),
+              Focus(canRequestFocus: false, onKeyEvent: (_, event) => handleUnclaimedEscape(event), child: child!),
           home: const Text('home'),
         ),
       );
@@ -39,6 +39,18 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await tester.pumpAndSettle();
       expect(find.text('home'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text('home'), findsOneWidget);
+    });
+
+    testWidgets('leaves a text field first, then the page', (tester) async {
+      await open(tester, MaterialPageRoute<void>(builder: (_) => const Scaffold(body: TextField(autofocus: true))));
+      expect(isTextEditingFocused(), isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField), findsOneWidget);
+      expect(isTextEditingFocused(), isFalse);
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await tester.pumpAndSettle();
       expect(find.text('home'), findsOneWidget);

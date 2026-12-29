@@ -9,6 +9,8 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../app_config.dart';
+import '../../services/discord_rpc_service.dart';
 import '../../focus/focus_memory_tracker.dart';
 import '../../focus/focusable_text_field.dart';
 import '../../focus/input_mode_tracker.dart';
@@ -50,10 +52,8 @@ import '../../widgets/settings_builder.dart';
 import '../../widgets/settings_section.dart';
 import '../../widgets/system_bottom_inset.dart';
 import '../../profiles/active_profile_provider.dart';
-import '../../profiles/profile.dart';
 import '../../watch_together/services/watch_party_relays.dart';
 import 'about_screen.dart';
-import 'add_connection_screen.dart';
 import 'account_preferences_screen.dart';
 import 'appearance_settings_screen.dart';
 import 'general_settings_screen.dart';
@@ -337,7 +337,12 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
             if (info.isConnected(context)) info.displayName,
           if (seerr.isConnected) t.services.names.seerr,
         ];
-        final subtitle = connectedNames.isEmpty ? t.settings.servicesDescription : connectedNames.join(' · ');
+        final offered = [
+          for (final info in TrackerServiceInfo.all) info.displayName,
+          t.services.names.seerr,
+          if (DiscordRPCService.isAvailable) 'Discord',
+        ];
+        final subtitle = (connectedNames.isEmpty ? offered : connectedNames).join(' · ');
         return SettingNavigationTile(
           focusNode: _focusTracker.get(_kServices),
           icon: Symbols.sync_rounded,
@@ -350,27 +355,9 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
   }
 
   Widget _buildConnectionsSection(BuildContext context) {
-    final active = context.select<ActiveProfileProvider, Profile?>((p) => p.active);
-    final subtitle = active == null
-        ? t.connections.addConnectionSubtitleNoProfile
-        : t.connections.addConnectionSubtitleScoped(displayName: active.displayName);
-
     return SettingsGroup(
       title: t.connections.sectionTitle,
       children: [
-        // Connections are managed per-profile (via the Profiles section
-        // and each profile's detail screen). The shortcut here just opens
-        // the picker scoped to the active profile so users can add a Plex
-        // account, Jellyfin server, or borrow from another profile.
-        SettingNavigationTile(
-          icon: Symbols.add_link_rounded,
-          title: t.connections.addConnection,
-          subtitle: subtitle,
-          onTap: () {
-            final active = context.read<ActiveProfileProvider>().active;
-            Navigator.push(context, MaterialPageRoute(builder: (_) => AddConnectionScreen(targetProfile: active)));
-          },
-        ),
         _buildProfilesTile(context),
         SettingNavigationTile(
           icon: Symbols.auto_awesome_rounded,
@@ -564,13 +551,14 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
           subtitle: t.settings.watchTogetherRelayDescription,
           onTap: () => _showRelayUrlDialog(),
         ),
-        SettingSwitchTile(
-          focusNode: _focusTracker.get(_kCrashReporting),
-          pref: settings.SettingsService.crashReporting,
-          icon: Symbols.monitoring_rounded,
-          title: t.settings.crashReporting,
-          subtitle: t.settings.crashReportingDescription,
-        ),
+        if (crashReportsAvailable)
+          SettingSwitchTile(
+            focusNode: _focusTracker.get(_kCrashReporting),
+            pref: settings.SettingsService.crashReporting,
+            icon: Symbols.monitoring_rounded,
+            title: t.settings.crashReporting,
+            subtitle: t.settings.crashReportingDescription,
+          ),
         SettingSwitchTile(
           focusNode: _focusTracker.get(_kDebugLogging),
           pref: settings.SettingsService.enableDebugLogging,

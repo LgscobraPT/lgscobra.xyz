@@ -2,6 +2,9 @@
 /// address; change this value to point a build at another server.
 const String fixedServerUrl = String.fromEnvironment('SERVER_URL', defaultValue: 'https://lgscobra.xyz/streaming');
 
+/// Whether crash reports can be sent at all. Off: they would go to nobody.
+const bool crashReportsAvailable = bool.fromEnvironment('ENABLE_SENTRY');
+
 /// The Jellyseerr that takes requests for titles the server does not have.
 const String fixedRequestsUrl = String.fromEnvironment('REQUESTS_URL', defaultValue: 'https://requests.lgscobra.xyz');
 
