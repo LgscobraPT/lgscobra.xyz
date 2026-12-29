@@ -34,6 +34,7 @@ import 'package:plezy/services/seerr/seerr_auth_service.dart';
 import 'package:plezy/services/seerr/seerr_constants.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
+import 'package:plezy/trailers/trailer_view.dart';
 import 'package:plezy/utils/external_url.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/widgets/overlay_sheet.dart';
@@ -43,6 +44,7 @@ import 'package:plezy/widgets/media_card.dart';
 import 'package:plezy/widgets/optimized_media_image.dart';
 import 'package:provider/provider.dart';
 
+import '../test_helpers/fake_trailer_view.dart';
 import '../test_helpers/library_lookup.dart';
 import '../test_helpers/media_items.dart';
 import '../test_helpers/multi_server_fixtures.dart';
@@ -1072,6 +1074,49 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.byTooltip(t.explore.detail.watchTrailer), findsOneWidget);
+  });
+
+  testWidgets('plays the trailer in the picture, with stop and sound among the buttons', (tester) async {
+    TvDetectionService.debugSetAppleTVOverride(false);
+    tester.view.physicalSize = const Size(1600, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final view = FakeTrailerView();
+    TrailerView.debugCreate = () => view;
+    addTearDown(() => TrailerView.debugCreate = null);
+    const item = CatalogItem(
+      source: CatalogSourceId.trakt,
+      kind: MediaKind.show,
+      title: 'Trailer Series',
+      backdropUrl: 'https://example.com/backdrop.jpg',
+      trailerUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+      ids: CatalogItemIds(tmdb: 1),
+    );
+    await _pumpDetail(
+      tester,
+      _FakeCatalogSource(detail: const CatalogDetail(item: item)),
+      item: item,
+      settle: false,
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(view.scripts.single, contains('dQw4w9WgXcQ'));
+
+    view.tell('playing');
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byKey(const Key('trailer')), findsOneWidget);
+    await tester.tap(find.byTooltip(t.videoControls.unmuteButton));
+    await tester.pump();
+    expect(view.scripts.last, 'trailer.sound(true)');
+    expect(find.byTooltip(t.common.mute), findsOneWidget);
+
+    await tester.tap(find.byTooltip(t.cinema.stopTrailer));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byKey(const Key('trailer')), findsNothing);
+    expect(view.disposed, isTrue);
     expect(find.byTooltip(t.explore.detail.watchTrailer), findsOneWidget);
   });
 

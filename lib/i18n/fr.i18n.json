@@ -10,7 +10,10 @@
     "postersShow": "",
     "postersHint": "",
     "postersFailed": "",
-    "signInPage": ""
+    "signInPage": "",
+    "autoplayTrailers": "Bandes-annonces sur les fiches",
+    "autoplayTrailersHint": "Lire la bande-annonce dans l'image à l'ouverture d'un film, d'une série ou d'un anime",
+    "stopTrailer": "Arrêter la bande-annonce"
   },
   "app": {
     "title": "lgscobra.xyz"

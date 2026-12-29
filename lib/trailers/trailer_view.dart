@@ -105,10 +105,8 @@ class _WindowsTrailerView extends TrailerView {
   }
 
   @override
-  Widget build(BuildContext context) => win.Webview(
-    _controller,
-    permissionRequested: (_, _, _) => win.WebviewPermissionDecision.deny,
-  );
+  Widget build(BuildContext context) =>
+      win.Webview(_controller, permissionRequested: (_, _, _) => win.WebviewPermissionDecision.deny);
 
   @override
   Future<void> run(String script) => _controller.executeScript(script);

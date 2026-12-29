@@ -115,6 +115,9 @@ class Translations$cinema$pt extends Translations$cinema$en {
 	@override String get postersHint => 'Visíveis para quem abre o app, antes de entrar';
 	@override String get postersFailed => 'O servidor não aceitou a alteração.';
 	@override String get signInPage => 'Página de login';
+	@override String get autoplayTrailers => 'Trailers nas páginas dos títulos';
+	@override String get autoplayTrailersHint => 'Reproduzir o trailer na imagem ao abrir um filme, uma série ou um anime';
+	@override String get stopTrailer => 'Parar trailer';
 }
 
 // Path: app
@@ -3578,6 +3581,9 @@ extension on TranslationsPt {
 			'cinema.postersHint' => 'Visíveis para quem abre o app, antes de entrar',
 			'cinema.postersFailed' => 'O servidor não aceitou a alteração.',
 			'cinema.signInPage' => 'Página de login',
+			'cinema.autoplayTrailers' => 'Trailers nas páginas dos títulos',
+			'cinema.autoplayTrailersHint' => 'Reproduzir o trailer na imagem ao abrir um filme, uma série ou um anime',
+			'cinema.stopTrailer' => 'Parar trailer',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ícone do app',
 			'appIcon.defaultIcon' => 'Padrão',
@@ -4076,11 +4082,11 @@ extension on TranslationsPt {
 			'settings.playerScopeOff' => 'Não salvar',
 			'settings.playerScopeGlobal' => 'Em todos os lugares',
 			'settings.playerScopeLibrary' => 'Por biblioteca',
+			_ => null,
+		} ?? switch (path) {
 			'settings.playerScopeTitle' => 'Por série ou filme',
 			'settings.exportDialogTitle' => 'Exportar configurações do lgscobra.xyz',
 			'themeEditor.builtIn' => 'Integrados',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.presets' => 'Predefinidos',
 			'themeEditor.custom' => 'Personalizado',
 			'themeEditor.customEmpty' => 'Ainda não criado',
@@ -4590,11 +4596,11 @@ extension on TranslationsPt {
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Adicionar a ${displayName}',
 			'profiles.borrowExplain' => 'Use a conexão de outro perfil. Perfis protegidos por PIN exigem PIN.',
 			'profiles.borrowEmpty' => 'Nenhuma conexão disponível ainda.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowEmptySubtitle' => 'Conecte Plex, Jellyfin ou Emby a outro perfil primeiro.',
 			'profiles.borrowLoadFailed' => 'Não foi possível carregar as conexões disponíveis. Tente novamente.',
 			'profiles.borrowFromProfile' => ({required Object displayName}) => 'De ${displayName}',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.borrowConnectionBorrowed' => 'Conexão adicionada ao perfil.',
 			'profiles.borrowFailed' => 'Não foi possível adicionar a conexão.',
 			'profiles.incorrectPinTryAgain' => 'PIN incorreto. Tente novamente.',
@@ -5104,11 +5110,11 @@ extension on TranslationsPt {
 			'liveTv.watchChannel' => 'Assistir ao canal',
 			'liveTv.favorites' => 'Favoritos',
 			'liveTv.reorderFavorites' => 'Reordenar favoritos',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.noFavoriteChannels' => 'Nenhum canal favorito',
 			'liveTv.noFavoriteChannelsHint' => 'Mostre todos os canais e mantenha um canal pressionado para adicioná-lo aos favoritos.',
 			'liveTv.showAllChannels' => 'Mostrar todos os canais',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.favoritesLoadFailed' => 'Não foi possível carregar os favoritos. Verifique sua conexão e tente novamente.',
 			'liveTv.favoritesUpdateFailed' => 'Não foi possível atualizar os favoritos. Verifique sua conexão e tente novamente.',
 			'liveTv.joinSession' => 'Entrar na sessão em andamento',
@@ -5618,11 +5624,11 @@ extension on TranslationsPt {
 			'companionRemote.remote.tabMore' => 'Mais',
 			'companionRemote.remote.menu' => 'Menu',
 			'companionRemote.remote.tabNavigation' => 'Navegação por abas',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.remote.tabDiscover' => 'Descobrir',
 			'companionRemote.remote.tabLibraries' => 'Bibliotecas',
 			'companionRemote.remote.tabSearch' => 'Buscar',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.remote.tabDownloads' => 'Downloads',
 			'companionRemote.remote.tabSettings' => 'Configurações',
 			'companionRemote.remote.previous' => 'Anterior',

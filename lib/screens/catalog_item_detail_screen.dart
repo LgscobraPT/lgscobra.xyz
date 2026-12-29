@@ -65,6 +65,8 @@ import '../widgets/seerr_request_sheet.dart';
 import '../widgets/settings_section.dart';
 import '../widgets/stat_chip.dart';
 import '../theme/aurora.dart';
+import '../trailers/trailer_finder.dart';
+import '../trailers/trailer_stage.dart';
 
 const double _minBackdropHeight = 320;
 
@@ -156,6 +158,32 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
   /// label spent a whole hub row — header, scroll row, one card — on it.
   List<({CatalogRelationType type, CatalogItem item})> _relationEntries = const [];
 
+  late final TrailerController _trailer = TrailerController(onUnavailable: () => unawaited(_openTrailer()))
+    ..addListener(_onTrailerChanged);
+
+  void _onTrailerChanged() {
+    // ignore: no-empty-block - the state lives in the controller
+    if (mounted) setState(() {});
+  }
+
+  /// Known once the detail load has had its say.
+  void _offerTrailer() {
+    final item = _item;
+    // Without a picture the page has no place for it.
+    if (item.backdropUrl == null) return;
+    _trailer.offer(
+      youTubeTrailers([item.trailerUrl]),
+      search: () => searchTrailers(
+        kind: item.kind,
+        ids: item.ids,
+        seerr: context.read<CatalogSourcesProvider>().seerrSource,
+        anime: WatchlistEntry.fromCatalogItem(item).anime,
+        titles: {item.title, ?item.originalTitle}.toList(),
+        year: item.year,
+      ),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -194,6 +222,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
     for (final node in _relationFocusNodes) {
       node.dispose();
     }
+    _trailer.dispose();
     _scrollController.dispose();
     super.dispose();
   }
@@ -388,6 +417,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
       }
     }
     if (!mounted) return;
+    _offerTrailer();
     _communityRatingsSubscription = context.read<CatalogSourcesProvider>().communityRatingsForCatalogItem(_item).listen(
       (ratings) {
         if (mounted) setState(() => _communityRatings = ratings);
@@ -415,7 +445,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
     return uri != null && uri.hasScheme ? uri : null;
   }
 
-  bool get _hasTrailer => _libraryTrailer != null || _externalTrailerUri != null;
+  bool get _hasTrailer => _trailer.canPlay || _libraryTrailer != null || _externalTrailerUri != null;
 
   /// The Seerr source when the signed-in user may request this kind. Read
   /// live rather than captured in initState: the account provider adopts
@@ -699,9 +729,18 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
     if (mounted) showErrorSnackBar(context, t.explore.detail.linkUnavailable);
   }
 
+  /// Plays the trailer in the picture, or stops it there.
+  Future<void> _playTrailer() async {
+    if (_trailer.isActive) return _trailer.stop();
+    if (!_trailer.canPlay) return _openTrailer();
+    if (_scrollController.hasClients) _scrollController.jumpTo(0);
+    await _trailer.play();
+  }
+
   /// A library copy's trailer plays in the player; otherwise the provider's
   /// link goes to another app, and a refusal says so instead of doing nothing.
-  Future<void> _playTrailer() async {
+  Future<void> _openTrailer() async {
+    if (!mounted) return;
     if (_libraryTrailer case final trailer?) {
       await navigateToVideoPlayer(context, metadata: trailer, isLaunchCurrent: () => mounted);
       return;
@@ -1461,13 +1500,17 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                               stops: const [0.3, 1.0],
                             ).createShader(rect),
                             blendMode: BlendMode.dstIn,
-                            child: OptimizedMediaImage.thumb(
-                              imagePath: backdropUrl,
-                              width: double.infinity,
-                              height: backdropHeight,
-                              fit: BoxFit.cover,
-                              alignment: kBackdropFocus,
-                              fallbackIcon: null,
+                            child: TrailerStage(
+                              controller: _trailer,
+                              scrollController: _scrollController,
+                              still: OptimizedMediaImage.thumb(
+                                imagePath: backdropUrl,
+                                width: double.infinity,
+                                height: backdropHeight,
+                                fit: BoxFit.cover,
+                                alignment: kBackdropFocus,
+                                fallbackIcon: null,
+                              ),
                             ),
                           ),
                         ),
@@ -1568,9 +1611,24 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                                               if (_hasTrailer)
                                                 FocusableAction(
                                                   debugLabel: 'catalog_trailer',
-                                                  icon: Symbols.play_circle_rounded,
-                                                  tooltip: t.explore.detail.watchTrailer,
+                                                  icon: _trailer.isActive
+                                                      ? Symbols.stop_circle_rounded
+                                                      : Symbols.play_circle_rounded,
+                                                  tooltip: _trailer.isActive
+                                                      ? t.cinema.stopTrailer
+                                                      : t.explore.detail.watchTrailer,
                                                   onPressed: () => unawaited(_playTrailer()),
+                                                ),
+                                              if (_trailer.isPlaying)
+                                                FocusableAction(
+                                                  debugLabel: 'catalog_trailer_sound',
+                                                  icon: _trailer.hasSound
+                                                      ? Symbols.volume_up_rounded
+                                                      : Symbols.volume_off_rounded,
+                                                  tooltip: _trailer.hasSound
+                                                      ? t.common.mute
+                                                      : t.videoControls.unmuteButton,
+                                                  onPressed: _trailer.toggleSound,
                                                 ),
                                             ],
                                           ),

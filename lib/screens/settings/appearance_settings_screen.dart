@@ -11,6 +11,7 @@ import '../../services/settings_service.dart' hide ThemeMode;
 import '../../focus/focusable_slider.dart';
 import '../../services/device_performance.dart';
 import '../../utils/platform_detector.dart';
+import '../../trailers/trailer_stage.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/overlay_sheet.dart';
 import '../../widgets/setting_tile.dart';
@@ -117,6 +118,13 @@ class AppearanceSettingsScreen extends StatelessWidget {
               ),
             _continueWatchingActionSelector(),
             _episodeActionSelector(),
+            if (TrailerController.isSupported)
+              SettingSwitchTile(
+                pref: SettingsService.autoplayTrailers,
+                icon: Symbols.theaters_rounded,
+                title: t.cinema.autoplayTrailers,
+                subtitle: t.cinema.autoplayTrailersHint,
+              ),
             SettingSwitchTile(
               pref: SettingsService.useGlobalHubs,
               icon: Symbols.home_rounded,

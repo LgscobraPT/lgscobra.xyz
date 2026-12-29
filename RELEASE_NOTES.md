@@ -2,6 +2,12 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.36.0
+
+- Open a film, series or anime and its trailer plays in the big picture, on its page in the library and in Requests alike. Titles without a trailer keep their picture.
+- It starts without sound. The sound and stop buttons stand next to the others, and the app remembers whether you want sound.
+- Settings, Appearance has a switch for people who would rather start trailers themselves.
+
 ## 2.35.0
 
 - Importing a Notepad file finds far more names, and long lists no longer stop after the first few. About 200 names take under half a minute.

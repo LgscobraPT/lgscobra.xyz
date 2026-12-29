@@ -10,7 +10,10 @@
     "postersShow": "",
     "postersHint": "",
     "postersFailed": "",
-    "signInPage": ""
+    "signInPage": "",
+    "autoplayTrailers": "Trailers op titelpagina's",
+    "autoplayTrailersHint": "Speel de trailer af in het beeld als je een film, serie of anime opent",
+    "stopTrailer": "Trailer stoppen"
   },
   "app": {
     "title": "lgscobra.xyz"

@@ -10,7 +10,10 @@
     "postersShow": "",
     "postersHint": "",
     "postersFailed": "",
-    "signInPage": ""
+    "signInPage": "",
+    "autoplayTrailers": "Беттердегі трейлерлер",
+    "autoplayTrailersHint": "Фильм, сериал немесе аниме ашылғанда трейлерді суретте ойнату",
+    "stopTrailer": "Трейлерді тоқтату"
   },
   "app": {
     "title": "lgscobra.xyz"
