@@ -29,6 +29,13 @@ Source: "..\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignore
 Name: "{group}\lgscobra.xyz"; Filename: "{app}\lgscobra.exe"
 Name: "{autodesktop}\lgscobra.xyz"; Filename: "{app}\lgscobra.exe"; Tasks: desktopicon
 
+[Registry]
+; lgscobra:// links, such as an invite to a Watch Together room.
+Root: HKCU; Subkey: "Software\Classes\lgscobra"; ValueType: string; ValueData: "URL:lgscobra.xyz"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\lgscobra"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
+Root: HKCU; Subkey: "Software\Classes\lgscobra\DefaultIcon"; ValueType: string; ValueData: "{app}\lgscobra.exe,0"
+Root: HKCU; Subkey: "Software\Classes\lgscobra\shell\open\command"; ValueType: string; ValueData: """{app}\lgscobra.exe"" ""%1"""
+
 [Run]
 Filename: "{app}\lgscobra.exe"; Description: "{cm:LaunchProgram,lgscobra.xyz}"; Flags: nowait postinstall skipifsilent
 Filename: "{app}\lgscobra.exe"; Flags: nowait skipifnotsilent; Check: Relaunch

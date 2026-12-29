@@ -2753,6 +2753,17 @@
     "copy": "Copy",
     "copied": "Link copied"
   },
+  "discord": {
+    "browsing": "Choosing what to watch",
+    "inRoom": "Watch Together",
+    "waitingForFriends": "Waiting for friends to join",
+    "pausedAt": "Paused at ${time}",
+    "endsAt": "Ends at ${time}",
+    "join": "Join Watch Together",
+    "offerTitle": "Show what you watch on Discord?",
+    "offer": "While the app is open, your Discord status shows the title and its poster, how far in you are and when it ends. In a Watch Together room it also has a button to join, for anyone who can see your status. You can change this at any time in Settings, under Services.",
+    "offerAccept": "Show it"
+  },
   "yearReview": {
     "title": "Year in review",
     "yours": "Your ${year}",

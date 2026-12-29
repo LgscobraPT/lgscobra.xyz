@@ -94,6 +94,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$seerr$pt seerr = Translations$seerr$pt.internal(_root);
 	@override late final Translations$services$pt services = Translations$services$pt.internal(_root);
 	@override late final Translations$addServer$pt addServer = Translations$addServer$pt.internal(_root);
+	@override late final Translations$discord$pt discord = Translations$discord$pt.internal(_root);
 	@override late final Translations$yearReview$pt yearReview = Translations$yearReview$pt.internal(_root);
 }
 
@@ -2548,6 +2549,24 @@ class Translations$addServer$pt extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'O servidor redirecionou para outro host. Insira diretamente a URL final do ${product}.';
 	@override String get redirectInsecure => 'O servidor redirecionou de HTTPS para uma URL insegura';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'O servidor redirecionou para uma URL não compatível. Insira diretamente a URL final do ${product}.';
+}
+
+// Path: discord
+class Translations$discord$pt extends Translations$discord$en {
+	Translations$discord$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get browsing => 'A escolher o que ver';
+	@override String get inRoom => 'Ver juntos';
+	@override String get waitingForFriends => 'À espera que os amigos entrem';
+	@override String pausedAt({required Object time}) => 'Em pausa em ${time}';
+	@override String endsAt({required Object time}) => 'Termina às ${time}';
+	@override String get join => 'Entrar e ver juntos';
+	@override String get offerTitle => 'Mostrar no Discord o que está a ver?';
+	@override String get offer => 'Com a aplicação aberta, o seu estado no Discord mostra o título e a capa, em que ponto vai e a que horas termina. Numa sala de Ver juntos tem também um botão para entrar, para quem conseguir ver o seu estado. Pode mudar isto em qualquer altura nas Definições, em Serviços.';
+	@override String get offerAccept => 'Mostrar';
 }
 
 // Path: yearReview
@@ -5982,6 +6001,15 @@ extension on TranslationsPt {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'O servidor redirecionou para outro host. Insira diretamente a URL final do ${product}.',
 			'addServer.redirectInsecure' => 'O servidor redirecionou de HTTPS para uma URL insegura',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'O servidor redirecionou para uma URL não compatível. Insira diretamente a URL final do ${product}.',
+			'discord.browsing' => 'A escolher o que ver',
+			'discord.inRoom' => 'Ver juntos',
+			'discord.waitingForFriends' => 'À espera que os amigos entrem',
+			'discord.pausedAt' => ({required Object time}) => 'Em pausa em ${time}',
+			'discord.endsAt' => ({required Object time}) => 'Termina às ${time}',
+			'discord.join' => 'Entrar e ver juntos',
+			'discord.offerTitle' => 'Mostrar no Discord o que está a ver?',
+			'discord.offer' => 'Com a aplicação aberta, o seu estado no Discord mostra o título e a capa, em que ponto vai e a que horas termina. Numa sala de Ver juntos tem também um botão para entrar, para quem conseguir ver o seu estado. Pode mudar isto em qualquer altura nas Definições, em Serviços.',
+			'discord.offerAccept' => 'Mostrar',
 			'yearReview.title' => 'Seu ano',
 			'yearReview.yours' => ({required Object year}) => 'Seu ${year}',
 			'yearReview.everything' => 'Tudo até agora',

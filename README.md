@@ -14,10 +14,12 @@ the Plezy project. Main changes:
 - Works with one Jellyfin server, set in `lib/app_config.dart`. Plex, Emby and
   other servers cannot be added.
 - New name, icon, sign-in screen and default theme. All themes are free.
-- Plezy's own services are disconnected: crash reports, log uploads, Discord,
-  and sign-in for Trakt, MyAnimeList, AniList, Simkl and MDBList.
+- Plezy's own services are disconnected: crash reports, log uploads, and
+  sign-in for Trakt, MyAnimeList, AniList, Simkl and MDBList.
 - Updates come from the [releases](../../releases) of this repository. The app
   asks at launch before it installs one.
+- The Discord status uses this app's own Discord application, takes pictures
+  straight from the server and is off until the person turns it on.
 - "Popular around the world" is worked out on the device from the most read
   Wikipedia articles. Nothing about the library is sent.
 

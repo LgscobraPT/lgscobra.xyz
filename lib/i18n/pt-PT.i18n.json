@@ -2753,6 +2753,17 @@
     "copy": "Copiar",
     "copied": "Link copiado"
   },
+  "discord": {
+    "browsing": "A escolher o que ver",
+    "inRoom": "Ver juntos",
+    "waitingForFriends": "À espera que os amigos entrem",
+    "pausedAt": "Em pausa em ${time}",
+    "endsAt": "Termina às ${time}",
+    "join": "Entrar e ver juntos",
+    "offerTitle": "Mostrar no Discord o que está a ver?",
+    "offer": "Com a aplicação aberta, o seu estado no Discord mostra o título e a capa, em que ponto vai e a que horas termina. Numa sala de Ver juntos tem também um botão para entrar, para quem conseguir ver o seu estado. Pode mudar isto em qualquer altura nas Definições, em Serviços.",
+    "offerAccept": "Mostrar"
+  },
   "yearReview": {
     "title": "O teu ano",
     "yours": "O teu ${year}",

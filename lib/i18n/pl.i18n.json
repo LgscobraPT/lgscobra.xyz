@@ -2785,6 +2785,17 @@
     "copy": "",
     "copied": ""
   },
+  "discord": {
+    "browsing": "",
+    "inRoom": "",
+    "waitingForFriends": "",
+    "pausedAt": "",
+    "endsAt": "",
+    "join": "",
+    "offerTitle": "",
+    "offer": "",
+    "offerAccept": ""
+  },
   "yearReview": {
     "title": "",
     "yours": "",

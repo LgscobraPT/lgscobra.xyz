@@ -1,66 +1,54 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:dart_discord_presence/dart_discord_presence.dart';
 import 'package:flutter/foundation.dart';
 
+import '../app_config.dart';
+import '../i18n/strings.g.dart';
 import '../media/media_item.dart';
 import '../media/media_kind.dart';
-import '../media/media_server_client.dart';
 import '../media/playback_timeline.dart';
 import '../utils/app_logger.dart';
-import '../utils/media_image_helper.dart';
+import '../utils/formatters.dart';
 import '../utils/platform_detector.dart';
-import '../utils/media_server_http_client.dart';
-import 'plezy_server.dart';
+import 'base_shared_preferences_service.dart';
 import 'settings_service.dart';
 
-const Duration _defaultPosterCacheTtl = Duration(hours: 3);
-const Duration _maxPosterCacheTtl = Duration(days: 365);
+final _serverImage = RegExp(r'/Items/([^/?#]+)/Images/([A-Za-z]+)');
 
-DateTime posterCacheExpiryFromResponse(Object? responseData, {required DateTime receivedAt}) {
-  final expiresIn = switch (responseData) {
-    {'expiresIn': final int seconds} => seconds,
-    _ => null,
-  };
-  if (expiresIn == null) {
-    return receivedAt.add(_defaultPosterCacheTtl);
-  }
-  if (expiresIn <= 0) {
-    return receivedAt;
-  }
-  if (expiresIn > _maxPosterCacheTtl.inSeconds) {
-    return receivedAt.add(_defaultPosterCacheTtl);
-  }
-  try {
-    return receivedAt.add(Duration(seconds: expiresIn));
-  } on RangeError {
-    return receivedAt.add(_defaultPosterCacheTtl);
-  }
+/// Where Discord fetches the picture at [path], or null when it is not one of
+/// the server's. The server hands pictures out to anyone who knows the id.
+/// Everyone who sees the status can read this address, so it is built anew
+/// rather than taken from [path], which can carry the viewer's token.
+@visibleForTesting
+String? discordPictureUrl(String? path) {
+  final match = path == null ? null : _serverImage.firstMatch(path);
+  if (match == null) return null;
+  return '$fixedServerUrl/Items/${match[1]}/Images/${match[2]}?maxHeight=768&quality=85&format=Jpg';
 }
 
-class _CachedUrl {
-  final String url;
-  final DateTime expiresAt;
-
-  _CachedUrl(this.url, this.expiresAt);
-
-  bool get isExpired => DateTime.now().isAfter(expiresAt);
-}
+/// The room friends can join from the status. [code] is null while the room
+/// takes nobody in.
+typedef DiscordWatchRoom = ({String? code});
 
 /// Service that manages Discord Rich Presence integration.
 ///
 /// Desktop only (Windows, macOS, Linux). Shows a "Watching" activity for
-/// video and a "Listening" activity for music tracks. Gracefully handles
-/// Discord not running.
+/// video, also while it is paused or nothing is on yet, and a "Listening"
+/// activity for music tracks. Gracefully handles Discord not running.
 class DiscordRPCService {
-  static const String _applicationId = '1453773470306402439';
-  static const String _posterUploadUrl = '$plezyServerBaseUrl/posters';
-  static const int _maxPosterUploadBytes = 5 * 1024 * 1024;
+  static const _offeredKey = 'discord_status_offered';
 
-  /// Cache of thumbnail paths to hosted poster URLs. Keyed by
-  /// `<backendId>:<thumbPath>` so the same path on different backends doesn't
-  /// collide.
-  static final Map<String, _CachedUrl> _posterUrlCache = {};
+  /// Discord cuts off longer lines and refuses the card.
+  static const _maxLineLength = 128;
+
+  /// How far the card may be off before it is corrected: seeks, and waiting
+  /// for the server.
+  static const _maxDrift = Duration(seconds: 5);
+
+  /// Discord takes five updates in twenty seconds.
+  static const _correctionInterval = Duration(seconds: 4);
 
   static DiscordRPCService? _instance;
   static DiscordRPCService? _testingInstance;
@@ -80,14 +68,17 @@ class DiscordRPCService {
   bool get isEnabled => _isEnabled;
   bool get isConnected => _isConnected;
   MediaItem? _currentMetadata;
-  MediaServerClient? _currentClient;
-  String? _cachedThumbnailUrl;
   DateTime? _playbackStartTime;
   final PlaybackTimeline _timeline = PlaybackTimeline();
   double _playbackSpeed = 1.0;
-  int _playbackRevision = 0;
   Timer? _reconnectTimer;
+  Timer? _correctionTimer;
   DateTime? _lastPresenceUpdate;
+  DiscordWatchRoom? _room;
+
+  /// What the card says: when the title ends or, paused, where it stands.
+  DateTime? _publishedEnd;
+  Duration? _publishedPosition;
   StreamSubscription<void>? _readySubscription;
   StreamSubscription<void>? _disconnectedSubscription;
   StreamSubscription<dynamic>? _errorSubscription;
@@ -101,15 +92,17 @@ class DiscordRPCService {
 
   final DiscordRPC Function() _rpcFactory;
 
-  /// Off: the Discord application and poster upload belong to Plezy.
-  static const bool _hasOwnDiscordApplication = false;
+  static bool get isAvailable =>
+      discordApplicationId.isNotEmpty && PlatformDetector.isDesktopOS() && DiscordRPC.isAvailable;
 
-  static bool get isAvailable {
-    if (!_hasOwnDiscordApplication) return false;
-    if (!PlatformDetector.isDesktopOS()) {
-      return false;
-    }
-    return DiscordRPC.isAvailable;
+  /// Whether this person is still to be asked about showing their status;
+  /// asking counts, whatever the answer.
+  static Future<bool> claimOffer() async {
+    if (!isAvailable) return false;
+    final prefs = await BaseSharedPreferencesService.sharedCache();
+    if (prefs.getBool(_offeredKey) ?? false) return false;
+    await prefs.setBool(_offeredKey, true);
+    return !(await SettingsService.getInstance()).read(SettingsService.enableDiscordRPC);
   }
 
   /// Initialize the service. Call once at app startup (main.dart).
@@ -137,91 +130,94 @@ class DiscordRPCService {
 
     if (enabled) {
       await _connect();
-      // Restore presence if we have active playback
-      if (_currentMetadata != null) {
-        await _updatePresence();
-      }
     } else {
       _disconnect();
     }
   }
 
-  /// Start showing presence for media playback. Works for any backend —
-  /// thumbnail upload uses the neutral [MediaServerClient.thumbnailUrl] /
-  /// [MediaServerClient.streamHeaders] surface.
-  Future<void> startPlayback(MediaItem metadata, MediaServerClient client) async {
-    final revision = ++_playbackRevision;
+  /// Start showing presence for media playback.
+  Future<void> startPlayback(MediaItem metadata) async {
     _currentMetadata = metadata;
-    _currentClient = client;
-    _playbackStartTime = DateTime.now();
+    _playbackStartTime = clock.now();
     _timeline.reset(duration: metadata.durationMs != null ? Duration(milliseconds: metadata.durationMs!) : null);
-    _cachedThumbnailUrl = null;
     _playbackSpeed = 1.0;
-
-    if (_isEnabled && _isConnected) {
-      unawaited(_uploadThumbnailAndUpdatePresence(revision, metadata, client));
-    }
+    // After the caller's turn: a session that binds paused says so in it.
+    await Future<void>.value();
+    if (identical(_currentMetadata, metadata)) await _updatePresence();
   }
 
   /// Update current playback position (for progress bar)
   void updatePosition(Duration position) {
-    final isSeek = _timeline.updatePosition(position);
+    _timeline.updatePosition(position);
+    if (_isConnected && _currentMetadata != null && _hasDrifted) _correct();
+  }
 
-    if (_isEnabled && _isConnected && _playbackStartTime != null && isSeek) {
-      final now = DateTime.now();
-      if (_lastPresenceUpdate == null || now.difference(_lastPresenceUpdate!) > const Duration(seconds: 1)) {
-        _lastPresenceUpdate = now;
-        _updatePresence();
-      }
+  bool get _hasDrifted {
+    if (_playbackStartTime == null) {
+      final published = _publishedPosition;
+      return published != null && (_timeline.position - published).abs() > _maxDrift;
     }
+    final published = _publishedEnd;
+    final end = _endsAt();
+    return published != null && end != null && end.difference(published).abs() > _maxDrift;
+  }
+
+  void _correct() {
+    if (_correctionTimer?.isActive ?? false) return;
+    final last = _lastPresenceUpdate;
+    final since = last == null ? _correctionInterval : clock.now().difference(last);
+    if (since >= _correctionInterval) {
+      unawaited(_updatePresence());
+      return;
+    }
+    _correctionTimer = Timer(_correctionInterval - since, () {
+      if (_currentMetadata != null && _hasDrifted) unawaited(_updatePresence());
+    });
+  }
+
+  /// The Watch Together room this person is in, or null outside one.
+  void setRoom(DiscordWatchRoom? room) {
+    if (_room == room) return;
+    _room = room;
+    unawaited(_updatePresence());
   }
 
   /// Update current playback speed (for accurate remaining time calculation)
   void updatePlaybackSpeed(double speed) {
     if (_playbackSpeed == speed) return;
     _playbackSpeed = speed;
-    if (_isEnabled && _isConnected && _playbackStartTime != null) {
-      _updatePresence();
-    }
+    if (_playbackStartTime != null) unawaited(_updatePresence());
   }
 
   /// Resume playback (restore timestamp)
   Future<void> resumePlayback() async {
     if (_currentMetadata == null) return;
 
-    _playbackStartTime = DateTime.now();
-
-    if (_isEnabled && _isConnected) {
-      await _updatePresence();
-    }
+    _playbackStartTime = clock.now();
+    await _updatePresence();
   }
 
-  /// Pause - clear timestamp. The card is withdrawn while paused (see
-  /// [_updatePresence]) and re-posted on resume.
+  /// Pause - clear timestamp. A video's card then says where it stands; a
+  /// track's is withdrawn (see [_updatePresence]).
   Future<void> pausePlayback() async {
+    if (_currentMetadata == null) return;
     _playbackStartTime = null;
-
-    if (_isEnabled && _isConnected) {
-      await _updatePresence();
-    }
+    await _updatePresence();
   }
 
   Future<void> stopPlayback() async {
-    _playbackRevision++;
+    if (_currentMetadata == null) return;
     _currentMetadata = null;
-    _currentClient = null;
     _playbackStartTime = null;
-    _cachedThumbnailUrl = null;
     _playbackSpeed = 1.0;
-
-    if (_isEnabled && _isConnected) {
-      await clearPresence();
-    }
+    await _updatePresence();
   }
 
-  Future<void> clearPresence() async {
+  Future<void> _clearPresence() async {
+    _publishedEnd = null;
+    _publishedPosition = null;
     try {
-      unawaited(_rpc?.clearPresence());
+      await _rpc?.clearPresence();
     } catch (e) {
       appLogger.d('Failed to clear Discord presence', error: e);
     }
@@ -256,12 +252,7 @@ class DiscordRPCService {
         // presence on the successor's behalf.
         if (!identical(_rpc, rpc)) return;
 
-        // Update presence if we have active playback
-        final metadata = _currentMetadata;
-        final client = _currentClient;
-        if (metadata != null && client != null) {
-          await _uploadThumbnailAndUpdatePresence(_playbackRevision, metadata, client);
-        }
+        await _updatePresence();
       });
 
       _disconnectedSubscription = rpc.onDisconnected.listen((_) {
@@ -278,7 +269,7 @@ class DiscordRPCService {
         appLogger.w('Discord RPC error: $error');
       });
 
-      await rpc.initialize(_applicationId);
+      await rpc.initialize(discordApplicationId);
     } catch (e) {
       appLogger.w('Failed to initialize Discord RPC', error: e);
       // Only clean up when this attempt's client is still current. A stale
@@ -305,6 +296,7 @@ class DiscordRPCService {
     final rpc = _rpc;
     _rpc = null;
     _isConnected = false;
+    _correctionTimer?.cancel();
 
     unawaited(_readySubscription?.cancel());
     unawaited(_disconnectedSubscription?.cancel());
@@ -332,168 +324,90 @@ class DiscordRPCService {
     });
   }
 
-  Future<void> _uploadThumbnailAndUpdatePresence(int revision, MediaItem metadata, MediaServerClient client) async {
-    final thumbnailUrl = await _uploadThumbnail(metadata, client);
-    if (revision != _playbackRevision || !identical(_currentMetadata, metadata) || !identical(_currentClient, client)) {
-      return;
-    }
-    _cachedThumbnailUrl = thumbnailUrl;
-    await _updatePresence();
-  }
-
-  Future<String?> _uploadThumbnail(MediaItem metadata, MediaServerClient client) async {
-    try {
-      final thumbPath = _presenceThumbPath(metadata);
-      if (thumbPath == null || thumbPath.isEmpty) return null;
-
-      final cacheKey = '${client.backend.id}:$thumbPath';
-      final cached = _posterUrlCache[cacheKey];
-      if (cached != null && !cached.isExpired) {
-        appLogger.d('Using cached poster URL for: $cacheKey');
-        return cached.url;
-      }
-
-      final imageUrl = _buildTranscodedThumbnailUrl(metadata, client, thumbPath);
-      if (imageUrl.isEmpty) return null;
-
-      final imageBytes = await httpClient.getBytes(
-        imageUrl,
-        headers: client.streamHeaders,
-        timeout: const Duration(seconds: 10),
-      );
-      if (imageBytes.isEmpty) return null;
-      if (imageBytes.length > _maxPosterUploadBytes) {
-        appLogger.d('Discord poster upload skipped: transcoded image is ${imageBytes.length} bytes');
-        return null;
-      }
-
-      final uploadResponse = await httpClient.post(
-        _posterUploadUrl,
-        body: imageBytes,
-        headers: {'Content-Type': 'application/octet-stream'},
-        timeout: const Duration(seconds: 15),
-      );
-
-      final responseData = uploadResponse.data;
-      final uploadedUrl = switch (responseData) {
-        {'url': final String url} when uploadResponse.statusCode >= 200 && uploadResponse.statusCode < 300 => url,
-        _ => null,
-      };
-      final hostedUrl = _absolutePosterUrl(uploadedUrl);
-      if (hostedUrl != null) {
-        final receivedAt = DateTime.now();
-        final expiresAt = posterCacheExpiryFromResponse(responseData, receivedAt: receivedAt);
-        if (expiresAt.isAfter(receivedAt)) {
-          _posterUrlCache[cacheKey] = _CachedUrl(hostedUrl, expiresAt);
-          appLogger.d('Uploaded and cached thumbnail until $expiresAt: $hostedUrl');
-        } else {
-          appLogger.d('Uploaded thumbnail without caching expired URL: $hostedUrl');
-        }
-        return hostedUrl;
-      }
-    } catch (e) {
-      appLogger.d('Failed to upload thumbnail to Plezy poster host', error: e);
-    }
-    return null;
-  }
-
-  /// The image Discord shows: series poster for episodes (falling back to the
-  /// episode thumb), album art for tracks — never the artist portrait Plex
-  /// puts in `grandparentThumb` — and the item's own poster otherwise.
-  String? _presenceThumbPath(MediaItem metadata) {
-    if (metadata.kind == MediaKind.track) return metadata.thumbPath;
-    return metadata.grandparentThumbPath ?? metadata.thumbPath;
-  }
-
-  String _buildTranscodedThumbnailUrl(MediaItem metadata, MediaServerClient client, String thumbPath) {
-    final (double maxWidth, double maxHeight, ImageType imageType) = switch (metadata.kind) {
-      MediaKind.track => (512, 512, ImageType.square),
-      MediaKind.episode when metadata.grandparentThumbPath == null => (960, 540, ImageType.thumb),
-      _ => (512, 768, ImageType.poster),
-    };
-    return MediaImageHelper.getOptimizedImageUrl(
-      client: client,
-      thumbPath: thumbPath,
-      maxWidth: maxWidth,
-      maxHeight: maxHeight,
-      // Discord renders this, not us: ask for exactly the pixels it wants.
-      pixelRatio: 1,
-      imageType: imageType,
-    );
-  }
-
-  String? _absolutePosterUrl(String? url) {
-    if (url == null || url.isEmpty) return null;
-    final uri = Uri.tryParse(url);
-    if (uri == null) return null;
-    if (uri.hasScheme && (uri.scheme == 'http' || uri.scheme == 'https')) {
-      return url;
-    }
-    if (uri.hasScheme || uri.hasAuthority || !url.startsWith('/posters/')) {
-      return null;
-    }
-    return Uri.parse(_posterUploadUrl).resolve(url).toString();
-  }
-
   Future<void> _updatePresence() async {
-    if (_rpc == null || !_isConnected || _currentMetadata == null) return;
+    final rpc = _rpc;
+    if (rpc == null || !_isConnected) return;
 
-    // No card while paused. Discord runs an "elapsed" counter from the
-    // activity's creation when no timestamps are sent, so a paused card
-    // reads as still playing — and a paused session can sit for hours.
-    // Same convention as Spotify's integration: gone on pause, back on
-    // resume.
-    if (_playbackStartTime == null) {
-      await clearPresence();
+    final metadata = _currentMetadata;
+    final paused = _playbackStartTime == null;
+    // No card for paused music. Discord runs an "elapsed" counter from the
+    // activity's creation when no timestamps are sent, so a Listening card
+    // reads as still playing, and a paused session can sit in the mini-player
+    // for hours. A paused video says that it is paused.
+    if (metadata != null && metadata.kind == MediaKind.track && paused) {
+      await _clearPresence();
       return;
     }
 
+    final end = _endsAt();
+    _lastPresenceUpdate = clock.now();
+    _publishedEnd = metadata == null || paused ? null : end;
+    _publishedPosition = metadata != null && paused ? _timeline.position : null;
     try {
-      final metadata = _currentMetadata!;
-      final details = _buildDetails(metadata);
-      final state = _buildState(metadata);
-
-      await _rpc!.setPresence(
-        DiscordPresence(
-          type: metadata.kind == MediaKind.track ? DiscordActivityType.listening : DiscordActivityType.watching,
-          details: details,
-          state: state,
-          timestamps: _buildTimestamps(),
-          statusDisplayType: DiscordStatusDisplayType.details,
-          largeAsset: _cachedThumbnailUrl != null
-              ? DiscordAsset(url: _cachedThumbnailUrl!, text: _buildLargeImageText(metadata))
-              : null,
-        ),
-      );
+      await rpc.setPresence(metadata == null ? _idlePresence() : _titlePresence(metadata, end));
     } catch (e) {
       appLogger.d('Failed to update Discord presence', error: e);
     }
   }
 
-  /// Build timestamps for Discord progress bar
-  DiscordTimestamps? _buildTimestamps() {
-    // When paused, don't show timestamps (progress bar would be inaccurate)
-    if (_playbackStartTime == null) return null;
+  /// The app is open and nothing is on.
+  DiscordPresence _idlePresence() => DiscordPresence(
+    type: DiscordActivityType.watching,
+    details: _line(_room == null ? t.discord.browsing : t.discord.inRoom),
+    state: _room?.code == null ? null : _line(t.discord.waitingForFriends),
+    statusDisplayType: DiscordStatusDisplayType.name,
+    buttons: _buttons(),
+  );
 
+  DiscordPresence _titlePresence(MediaItem metadata, DateTime? end) {
+    final picture = discordPictureUrl(_presenceThumbPath(metadata));
+    final track = metadata.kind == MediaKind.track;
+    return DiscordPresence(
+      type: track ? DiscordActivityType.listening : DiscordActivityType.watching,
+      details: _line(_buildDetails(metadata)),
+      state: _buildState(metadata, end),
+      timestamps: _buildTimestamps(end),
+      statusDisplayType: DiscordStatusDisplayType.details,
+      largeAsset: picture == null ? null : DiscordAsset(url: picture, text: _line(_buildLargeImageText(metadata))),
+      buttons: track ? null : _buttons(),
+    );
+  }
+
+  /// Only other people see buttons on a card, never its owner.
+  List<DiscordButton>? _buttons() {
+    final code = _room?.code;
+    return code == null ? null : [DiscordButton(label: t.discord.join, url: '$roomInvitePageUrl#$code')];
+  }
+
+  /// [text] as Discord takes it: 2 to 128 characters, else null.
+  static String? _line(String? text, {int max = _maxLineLength}) {
+    final trimmed = text?.trim() ?? '';
+    if (trimmed.isEmpty) return null;
+    if (trimmed.length <= max) return trimmed.padRight(2, '\u200b');
+    return '${String.fromCharCodes(trimmed.runes.take(max ~/ 2 - 1))}…';
+  }
+
+  /// The image Discord shows: series poster for episodes (falling back to the
+  /// episode thumb), album art for tracks — never the artist portrait — and
+  /// the item's own poster otherwise.
+  String? _presenceThumbPath(MediaItem metadata) {
+    if (metadata.kind == MediaKind.track) return metadata.thumbPath;
+    return metadata.grandparentThumbPath ?? metadata.thumbPath;
+  }
+
+  /// When what is on will be over at this speed; null for an unknown length.
+  DateTime? _endsAt() {
     final duration = _timeline.duration;
-    if (duration != null) {
-      final now = DateTime.now();
+    if (duration == null || duration <= Duration.zero) return null;
+    return clock.now().add((duration - _timeline.position) * (1 / _playbackSpeed));
+  }
 
-      // Calculate remaining time accounting for playback speed
-      final remainingDuration = duration - _timeline.position;
-      final adjustedRemaining = Duration(microseconds: (remainingDuration.inMicroseconds / _playbackSpeed).round());
-
-      // Calculate total adjusted duration for progress bar
-      final adjustedTotal = Duration(microseconds: (duration.inMicroseconds / _playbackSpeed).round());
-
-      final effectiveEnd = now.add(adjustedRemaining);
-      final effectiveStart = effectiveEnd.subtract(adjustedTotal);
-
-      return DiscordTimestamps.range(effectiveStart, effectiveEnd);
-    }
-
-    // Fallback: just show elapsed time
-    return DiscordTimestamps.started(_playbackStartTime!);
+  /// Timestamps for Discord's progress bar.
+  DiscordTimestamps? _buildTimestamps(DateTime? end) {
+    final started = _playbackStartTime;
+    if (started == null) return null;
+    if (end == null) return DiscordTimestamps.started(started);
+    return DiscordTimestamps.range(end.subtract(_timeline.duration! * (1 / _playbackSpeed)), end);
   }
 
   /// Build the main "details" line (first line of presence)
@@ -512,29 +426,31 @@ class DiscordRPCService {
     }
   }
 
-  /// Build the "state" line (second line of presence)
-  String? _buildState(MediaItem metadata) {
-    switch (metadata.kind) {
-      case MediaKind.episode:
-        // Format: "S1 E5 - Episode Title"
-        final season = metadata.parentIndex;
-        final episode = metadata.index;
-        if (season != null && episode != null) {
-          return 'S$season E$episode - ${metadata.title ?? ''}';
-        }
-        return metadata.title;
+  /// The second line: the artist of a track; for a video the episode, and
+  /// when it ends or where it is paused.
+  String? _buildState(MediaItem metadata, DateTime? end) {
+    // Same artist the OS media session shows: the performing artist, album
+    // artist as fallback.
+    if (metadata.kind == MediaKind.track) return _line(metadata.trackArtistTitle);
+    final time = _playbackStartTime == null
+        ? t.discord.pausedAt(time: formatDurationTimestamp(_timeline.position))
+        : end == null
+        ? null
+        : t.discord.endsAt(time: formatClockTime(end, is24Hour: PlatformDispatcher.instance.alwaysUse24HourFormat));
+    final episode = metadata.kind == MediaKind.episode ? _episodeLabel(metadata) : null;
+    if (time == null) return _line(episode);
+    // A long episode title gives way to the time.
+    final label = _line(episode, max: _maxLineLength - time.length - 3);
+    return _line(label == null ? time : '$label · $time');
+  }
 
-      case MediaKind.movie:
-        return metadata.studio;
-
-      case MediaKind.track:
-        // Same artist the OS media session shows: the performing artist,
-        // album artist as fallback.
-        return metadata.trackArtistTitle;
-
-      default:
-        return null;
-    }
+  /// "S1 E5 - Episode Title"
+  String? _episodeLabel(MediaItem metadata) {
+    final season = metadata.parentIndex;
+    final episode = metadata.index;
+    if (season == null || episode == null) return metadata.title;
+    final title = metadata.title;
+    return title == null || title.isEmpty ? 'S$season E$episode' : 'S$season E$episode - $title';
   }
 
   /// Hover text for the large image: the album for a track, the series or

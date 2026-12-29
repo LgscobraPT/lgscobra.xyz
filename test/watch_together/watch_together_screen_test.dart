@@ -17,6 +17,7 @@ import 'package:plezy/watch_together/services/watch_party_relays.dart';
 import 'package:plezy/watch_together/widgets/cinema_seats.dart';
 import 'package:plezy/watch_together/widgets/room_code_field.dart';
 import 'package:plezy/watch_together/widgets/room_remote.dart';
+import 'package:plezy/watch_together/widgets/watch_labels.dart';
 import 'package:plezy/watch_together/widgets/watch_panel.dart';
 import 'package:plezy/watch_together/widgets/watch_room_sections.dart';
 
@@ -40,9 +41,14 @@ void _screenTest(String description, Future<void> Function(WidgetTester tester, 
 
 /// Pushes the Watch Together screen for [provider] over a home page, with a
 /// tap.
-Future<void> _openScreen(WidgetTester tester, WatchTogetherProvider provider) async {
+Future<void> _openScreen(WidgetTester tester, WatchTogetherProvider provider, {String? joinCode}) async {
   await tester.pumpWidget(const SizedBox.shrink());
-  await tester.pumpWidget(watchTestApp(provider, home: const WatchTestLauncher(screen: WatchTogetherScreen())));
+  await tester.pumpWidget(
+    watchTestApp(
+      provider,
+      home: WatchTestLauncher(screen: WatchTogetherScreen(joinCode: joinCode)),
+    ),
+  );
   await tester.tap(find.text(WatchTestLauncher.label));
   await settleWatchFrames(tester);
 }
@@ -274,6 +280,23 @@ void main() {
       await _openScreen(tester, host);
       expect(find.text(t.watchTogether.chooseEpisode), findsOneWidget);
       expect(find.text(t.watchTogether.startForEveryone), findsNothing);
+    });
+
+    _screenTest('an invite link goes straight into its room, or says why it cannot', (tester, world) async {
+      final host = world.host();
+      await world.settle(host.createRoom());
+      final guest = world.guest();
+      await _openScreen(tester, guest, joinCode: FakeOwpRelay.code);
+      await world.until(() => guest.isConnected, 'the guest is in');
+      await tester.pump();
+      expect(_code(FakeOwpRelay.code), findsOneWidget);
+      expect(host.participantCount, 2);
+
+      final late = world.guest(name: 'Cleo');
+      await _openScreen(tester, late, joinCode: 'ABC234');
+      await world.until(() => !late.isInSession, 'the room is refused');
+      await settleWatchFrames(tester);
+      expect(find.text(watchErrorText(owp.ErrorCode.roomNotFound)), findsOneWidget);
     });
 
     _screenTest('recent rooms of this relay are listed; a tile joins its room, makes it again, or says why it cannot', (

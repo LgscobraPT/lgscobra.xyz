@@ -35,7 +35,7 @@ class DeepLinkSession {
 /// Receives `plezy://` links from the platform and hands each to its owner.
 ///
 /// The native side (Android `DeepLinkPlugin`, the shared Apple
-/// `DeepLinkPlugin`) keeps a link until this service accepts it, so a link
+/// `DeepLinkPlugin`, windows/runner/flutter_window.cpp) keeps a link until this service accepts it, so a link
 /// that launched the app waits for [fetchInitialLink].
 ///
 /// One link is pending at a time; a newer link replaces it. A link that
@@ -63,8 +63,8 @@ class DeepLinkService {
 
   static final DeepLinkService instance = DeepLinkService._(
     const MethodChannel('com.plezy/deep_link'),
-    // Windows and Linux register no URL scheme yet.
-    Platform.isAndroid || Platform.isIOS || Platform.isMacOS,
+    // Linux registers no URL scheme yet.
+    Platform.isWindows || Platform.isAndroid || Platform.isIOS || Platform.isMacOS,
   );
 
   final MethodChannel _channel;

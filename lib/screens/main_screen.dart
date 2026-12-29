@@ -70,6 +70,7 @@ import '../widgets/navigation_label_fit.dart';
 import '../widgets/mobile_navigation_rail.dart';
 import '../widgets/vertical_bar_shell.dart';
 import '../widgets/side_navigation_rail.dart';
+import '../widgets/discord_status_offer.dart';
 import '../widgets/sign_in_posters_tile.dart';
 import '../focus/covered_route_focus_boundary.dart';
 import '../focus/dpad_navigator.dart';
@@ -778,6 +779,7 @@ class _MainScreenState extends State<MainScreen>
     await syncViewerProfiles(context);
     if (!mounted || _isShowingProfileSelection || VideoPlayerScreenState.activeGlobalKey != null) return;
     await offerSignInPosters(context);
+    if (mounted) await offerDiscordStatus(context);
   }
 
   /// Resume queued downloads for servers the last resume didn't cover,

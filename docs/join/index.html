@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Watch Together on lgscobra.xyz</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px;
+    font: 16px/1.5 "Segoe UI", system-ui, sans-serif; color: #e8eefc; text-align: center;
+    background: radial-gradient(90% 60% at 50% 0, #12306b 0, #0a1730 45%, #050912 100%) #050912;
+  }
+  main { width: 100%; max-width: 420px; }
+  h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; text-wrap: balance; }
+  p { margin: 0 0 24px; color: #a9b8d8; }
+  .code { font: 600 34px/1 ui-monospace, Consolas, monospace; letter-spacing: .14em; margin: 0 0 24px; color: #7fd4ff; }
+  a { display: block; padding: 14px 20px; border-radius: 12px; color: #cfe0ff; text-decoration: none; }
+  a:focus-visible { outline: 2px solid #7fd4ff; outline-offset: 3px; }
+  .main { background: #2f7bff; color: #fff; font-weight: 600; }
+  .main:hover { background: #4a8dff; }
+  .more { margin-top: 8px; }
+  .more:hover { color: #fff; }
+  [hidden] { display: none; }
+</style>
+<main>
+  <h1 id="title">You're invited to watch together</h1>
+  <p id="text">The app opens in a moment. If it doesn't, press the button or type this code in Watch Together.</p>
+  <div class="code" id="code"></div>
+  <a class="main" id="open">Open in the app</a>
+  <a class="more" id="get" href="https://github.com/LgscobraPT/lgscobra.xyz/releases/latest">I don't have the app yet</a>
+</main>
+<script>
+  const words = {
+    pt: {
+      title: 'Convite para ver em conjunto',
+      text: 'A aplicação abre dentro de momentos. Se não abrir, carregue no botão ou escreva este código em Ver juntos.',
+      open: 'Abrir na aplicação',
+      get: 'Ainda não tenho a aplicação',
+      none: 'Este convite não está completo. Peça um novo a quem o enviou.',
+    },
+    en: { none: "This invite isn't complete. Ask your friend for a new one." },
+  };
+  const portuguese = (navigator.language || '').toLowerCase().startsWith('pt');
+  const t = portuguese ? words.pt : words.en;
+  if (portuguese) document.documentElement.lang = 'pt';
+  const byId = (id) => document.getElementById(id);
+  for (const id of ['title', 'text', 'open', 'get']) if (t[id]) byId(id).textContent = t[id];
+
+  // Only a room code ever makes it into the link.
+  const code = location.hash.slice(1).replace('-', '').toUpperCase();
+  if (/^[A-Z0-9]{6}$/.test(code)) {
+    const link = 'lgscobra://watch?code=' + code;
+    byId('code').textContent = code.slice(0, 3) + '-' + code.slice(3);
+    byId('open').href = link;
+    location.href = link;
+  } else {
+    byId('text').textContent = t.none;
+    byId('code').hidden = byId('open').hidden = true;
+  }
+</script>
+</html>

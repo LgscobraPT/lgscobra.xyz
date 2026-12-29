@@ -59,6 +59,12 @@ jobs:
           if ($app.HasExited) { throw "The app closed with exit code $($app.ExitCode)" }
           "Window title: $($app.MainWindowTitle)"
 
+          # An invite link goes to the running copy instead of opening another.
+          Start-Process 'lgscobra://watch?code=K7MQ2X'
+          Start-Sleep -Seconds 8
+          $copies = @(Get-Process lgscobra -ErrorAction SilentlyContinue)
+          if ($copies.Count -ne 1 -or $copies[0].Id -ne $app.Id) { throw "The link left $($copies.Count) copies running" }
+
           # As the app updates itself: over the running copy, which must come back as a new process.
           # Not -Wait: that also waits for the reopened app, which stays open.
           "Updating over process $($app.Id)"
@@ -121,7 +127,8 @@ jobs:
   release:
     needs: [windows, android]
     # Trouble on one side does not hold back the other.
-    if: ${{ !cancelled() && needs.windows.result == 'success' }}
+    # A run on another branch only builds and tests.
+    if: ${{ !cancelled() && needs.windows.result == 'success' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -2,6 +2,12 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.39.0
+
+- Discord can show what you are watching: the title with its poster, how far in you are and when it ends. Paused, it says where you stopped. For the app on computers.
+- The app asks once whether you want that. The switch is in Settings, Services.
+- In a Watch Together room your Discord status has a button that brings friends straight into the room, on a computer or an Android phone. Lock the room and the button goes away.
+
 ## 2.37.0
 
 - Open a film, series or anime and its trailer plays in the big picture, on its page in the library and in Requests alike. Titles without a trailer keep their picture.

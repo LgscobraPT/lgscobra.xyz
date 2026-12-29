@@ -2,9 +2,32 @@
 #include <flutter/flutter_view_controller.h>
 #include <windows.h>
 
+#include <cstring>
+#include <string>
+
 #include "flutter_window.h"
 #include "mpv/display_mode_manager.h"
 #include "utils.h"
+
+// The lgscobra:// link this launch is for, or an empty string.
+static std::string LinkFromCommandLine() {
+  for (const std::string& argument : GetCommandLineArguments()) {
+    if (argument.size() <= FlutterWindow::kMaxLinkLength && _strnicmp(argument.c_str(), "lgscobra:", 9) == 0) {
+      return argument;
+    }
+  }
+  return std::string();
+}
+
+// Hands [link] to the running app in [window].
+static void SendLink(HWND window, const std::string& link) {
+  COPYDATASTRUCT data{};
+  data.dwData = FlutterWindow::kLinkMessage;
+  data.cbData = static_cast<DWORD>(link.size());
+  data.lpData = const_cast<char*>(link.data());
+  DWORD_PTR result = 0;
+  SendMessageTimeout(window, WM_COPYDATA, 0, reinterpret_cast<LPARAM>(&data), SMTO_ABORTIFHUNG, 5000, &result);
+}
 
 int APIENTRY
 wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev, _In_ wchar_t* command_line, _In_ int show_command) {
@@ -16,12 +39,16 @@ wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev, _In_ wchar_t* command
   // created. (On a stock engine the flag is a no-op and compositing breaks.)
   ::SetEnvironmentVariableW(L"FLUTTER_WINDOWS_DCOMP", L"1");
 
+  const std::string link = LinkFromCommandLine();
+
   HANDLE mutex = CreateMutex(nullptr, TRUE, L"xyz.lgscobra.SingleInstance");
   if (GetLastError() == ERROR_ALREADY_EXISTS) {
     HWND existing = FindWindow(L"FLUTTER_RUNNER_WIN32_WINDOW", L"lgscobra.xyz");
     if (existing && IsWindowVisible(existing)) {
-      ShowWindow(existing, SW_RESTORE);
+      // Restoring a maximized or fullscreen window would shrink it.
+      if (IsIconic(existing)) ShowWindow(existing, SW_RESTORE);
       SetForegroundWindow(existing);
+      if (!link.empty()) SendLink(existing, link);
       CloseHandle(mutex);
       return EXIT_SUCCESS;
     }
@@ -64,7 +91,7 @@ wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev, _In_ wchar_t* command
 
   project.set_dart_entrypoint_arguments(std::move(command_line_arguments));
 
-  FlutterWindow window(project);
+  FlutterWindow window(project, link);
   Win32Window::Point origin(10, 10);
   Win32Window::Size size(1280, 720);
   if (!window.Create(L"lgscobra.xyz", origin, size)) {

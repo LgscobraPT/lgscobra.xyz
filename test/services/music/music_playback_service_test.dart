@@ -1887,7 +1887,7 @@ void main() {
       unawaited(rpcService.dispose());
     });
 
-    test('a session publishes Listening, withdraws on pause, returns on resume, and clears on stop', () async {
+    test('a session publishes Listening, withdraws on pause, returns on resume, and gives way on stop', () async {
       await h.playTracks([t1, t2]);
 
       var presence = rpc.presences.last;
@@ -1918,7 +1918,9 @@ void main() {
       // stops, so no playing=false reaches the service — the teardown itself
       // must clear presence or the last track sticks to the profile.
       await h.service.stop();
-      expect(rpc.clearPresenceCalls, 2);
+      await pumpEventQueue();
+      expect(rpc.presences.last.type, DiscordActivityType.watching, reason: 'back to the open app');
+      expect(rpc.presences.last.timestamps, isNull);
     });
 
     test('a queue that plays out withdraws the card', () async {

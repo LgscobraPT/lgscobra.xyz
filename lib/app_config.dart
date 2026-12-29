@@ -4,3 +4,11 @@ const String fixedServerUrl = String.fromEnvironment('SERVER_URL', defaultValue:
 
 /// The Jellyseerr that takes requests for titles the server does not have.
 const String fixedRequestsUrl = String.fromEnvironment('REQUESTS_URL', defaultValue: 'https://requests.lgscobra.xyz');
+
+/// The Discord application whose name and icon stand on the status. Not a
+/// secret. Without one the Discord status is off.
+const String discordApplicationId = String.fromEnvironment('DISCORD_APP_ID', defaultValue: '1587337899576402025');
+
+/// The page (docs/join/) that opens a Watch Together room in the app; the
+/// room's code follows as the fragment. Discord only links to web addresses.
+const String roomInvitePageUrl = 'https://lgscobrapt.github.io/lgscobra.xyz/join/';

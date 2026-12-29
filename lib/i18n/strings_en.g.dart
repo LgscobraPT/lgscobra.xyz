@@ -98,6 +98,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$services$en services = Translations$services$en.internal(_root);
 	late final Translations$addServer$en addServer = Translations$addServer$en.internal(_root);
 	late final Translations$deepLinks$en deepLinks = Translations$deepLinks$en.internal(_root);
+	late final Translations$discord$en discord = Translations$discord$en.internal(_root);
 	late final Translations$yearReview$en yearReview = Translations$yearReview$en.internal(_root);
 }
 
@@ -6641,6 +6642,42 @@ class Translations$deepLinks$en {
 	String get copied => 'Link copied';
 }
 
+// Path: discord
+class Translations$discord$en {
+	Translations$discord$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Choosing what to watch'
+	String get browsing => 'Choosing what to watch';
+
+	/// en: 'Watch Together'
+	String get inRoom => 'Watch Together';
+
+	/// en: 'Waiting for friends to join'
+	String get waitingForFriends => 'Waiting for friends to join';
+
+	/// en: 'Paused at ${time}'
+	String pausedAt({required Object time}) => 'Paused at ${time}';
+
+	/// en: 'Ends at ${time}'
+	String endsAt({required Object time}) => 'Ends at ${time}';
+
+	/// en: 'Join Watch Together'
+	String get join => 'Join Watch Together';
+
+	/// en: 'Show what you watch on Discord?'
+	String get offerTitle => 'Show what you watch on Discord?';
+
+	/// en: 'While the app is open, your Discord status shows the title and its poster, how far in you are and when it ends. In a Watch Together room it also has a button to join, for anyone who can see your status. You can change this at any time in Settings, under Services.'
+	String get offer => 'While the app is open, your Discord status shows the title and its poster, how far in you are and when it ends. In a Watch Together room it also has a button to join, for anyone who can see your status. You can change this at any time in Settings, under Services.';
+
+	/// en: 'Show it'
+	String get offerAccept => 'Show it';
+}
+
 // Path: yearReview
 class Translations$yearReview$en {
 	Translations$yearReview$en.internal(this._root);
@@ -11265,6 +11302,15 @@ extension on Translations {
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Open as ${name}',
 			'deepLinks.copy' => 'Copy',
 			'deepLinks.copied' => 'Link copied',
+			'discord.browsing' => 'Choosing what to watch',
+			'discord.inRoom' => 'Watch Together',
+			'discord.waitingForFriends' => 'Waiting for friends to join',
+			'discord.pausedAt' => ({required Object time}) => 'Paused at ${time}',
+			'discord.endsAt' => ({required Object time}) => 'Ends at ${time}',
+			'discord.join' => 'Join Watch Together',
+			'discord.offerTitle' => 'Show what you watch on Discord?',
+			'discord.offer' => 'While the app is open, your Discord status shows the title and its poster, how far in you are and when it ends. In a Watch Together room it also has a button to join, for anyone who can see your status. You can change this at any time in Settings, under Services.',
+			'discord.offerAccept' => 'Show it',
 			'yearReview.title' => 'Year in review',
 			'yearReview.yours' => ({required Object year}) => 'Your ${year}',
 			'yearReview.everything' => 'Everything so far',

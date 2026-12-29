@@ -98,6 +98,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$services$pt_PT services = _Translations$services$pt_PT._(_root);
 	@override late final _Translations$addServer$pt_PT addServer = _Translations$addServer$pt_PT._(_root);
 	@override late final _Translations$deepLinks$pt_PT deepLinks = _Translations$deepLinks$pt_PT._(_root);
+	@override late final _Translations$discord$pt_PT discord = _Translations$discord$pt_PT._(_root);
 	@override late final _Translations$yearReview$pt_PT yearReview = _Translations$yearReview$pt_PT._(_root);
 }
 
@@ -2675,6 +2676,24 @@ class _Translations$deepLinks$pt_PT extends Translations$deepLinks$en {
 	@override String openAsProfile({required Object name}) => 'Abrir como ${name}';
 	@override String get copy => 'Copiar';
 	@override String get copied => 'Link copiado';
+}
+
+// Path: discord
+class _Translations$discord$pt_PT extends Translations$discord$pt {
+	_Translations$discord$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get browsing => 'A escolher o que ver';
+	@override String get inRoom => 'Ver juntos';
+	@override String get waitingForFriends => 'À espera que os amigos entrem';
+	@override String pausedAt({required Object time}) => 'Em pausa em ${time}';
+	@override String endsAt({required Object time}) => 'Termina às ${time}';
+	@override String get join => 'Entrar e ver juntos';
+	@override String get offerTitle => 'Mostrar no Discord o que está a ver?';
+	@override String get offer => 'Com a aplicação aberta, o seu estado no Discord mostra o título e a capa, em que ponto vai e a que horas termina. Numa sala de Ver juntos tem também um botão para entrar, para quem conseguir ver o seu estado. Pode mudar isto em qualquer altura nas Definições, em Serviços.';
+	@override String get offerAccept => 'Mostrar';
 }
 
 // Path: yearReview
@@ -6198,6 +6217,15 @@ extension on TranslationsPtPt {
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Abrir como ${name}',
 			'deepLinks.copy' => 'Copiar',
 			'deepLinks.copied' => 'Link copiado',
+			'discord.browsing' => 'A escolher o que ver',
+			'discord.inRoom' => 'Ver juntos',
+			'discord.waitingForFriends' => 'À espera que os amigos entrem',
+			'discord.pausedAt' => ({required Object time}) => 'Em pausa em ${time}',
+			'discord.endsAt' => ({required Object time}) => 'Termina às ${time}',
+			'discord.join' => 'Entrar e ver juntos',
+			'discord.offerTitle' => 'Mostrar no Discord o que está a ver?',
+			'discord.offer' => 'Com a aplicação aberta, o seu estado no Discord mostra o título e a capa, em que ponto vai e a que horas termina. Numa sala de Ver juntos tem também um botão para entrar, para quem conseguir ver o seu estado. Pode mudar isto em qualquer altura nas Definições, em Serviços.',
+			'discord.offerAccept' => 'Mostrar',
 			'yearReview.title' => 'O teu ano',
 			'yearReview.yours' => ({required Object year}) => 'O teu ${year}',
 			'yearReview.everything' => 'Tudo até agora',

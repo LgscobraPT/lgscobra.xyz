@@ -3,6 +3,7 @@
 #include <flutter_windows.h>
 
 #include <optional>
+#include <utility>
 
 #include "flutter/generated_plugin_registrant.h"
 #include "mpv/display_mode_manager.h"
@@ -138,7 +139,8 @@ static void DebounceSaveWindowPlacement(HWND hwnd) {
   g_saveTimerId = SetTimer(nullptr, 0, 500, SaveTimerProc);
 }
 
-FlutterWindow::FlutterWindow(const flutter::DartProject& project) : project_(project) {}
+FlutterWindow::FlutterWindow(const flutter::DartProject& project, std::string link)
+    : project_(project), initial_link_(std::move(link)) {}
 
 FlutterWindow::~FlutterWindow() {
   // Clear the controller before destroying its child HWND can re-enter the
@@ -172,6 +174,7 @@ bool FlutterWindow::OnCreate() {
       flutter_controller_->engine()->GetRegistrarForPlugin("MpvAudioPlayerPlugin"));
 
   RegisterWindowChannel();
+  RegisterLinkChannel();
 
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
@@ -205,6 +208,7 @@ void FlutterWindow::OnDestroy() {
   }
 
   window_channel_ = nullptr;
+  link_channel_ = nullptr;
 
   if (flutter_controller_) {
     flutter_controller_ = nullptr;
@@ -233,6 +237,20 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message, WPARAM const wparam
                              ::GetSystemMetricsForDpi(SM_CXPADDEDBORDER, dpi);
     }
     return 0;
+  }
+
+  // A second launch hands its link over (main.cpp). Any program can send this
+  // message; Dart only acts on links it understands.
+  if (message == WM_COPYDATA) {
+    const auto* data = reinterpret_cast<const COPYDATASTRUCT*>(lparam);
+    if (data != nullptr && data->dwData == kLinkMessage) {
+      if (!link_channel_ || data->lpData == nullptr || data->cbData == 0 || data->cbData > kMaxLinkLength) return FALSE;
+      const std::string link(static_cast<const char*>(data->lpData), data->cbData);
+      link_channel_->InvokeMethod(
+          "onLink", std::make_unique<flutter::EncodableValue>(flutter::EncodableMap{
+                        {flutter::EncodableValue("url"), flutter::EncodableValue(link)}}));
+      return TRUE;
+    }
   }
 
   // Give Flutter, including plugins, an opportunity to handle window messages.
@@ -313,6 +331,21 @@ void FlutterWindow::RegisterWindowChannel() {
     } else {
       result->NotImplemented();
     }
+  });
+}
+
+void FlutterWindow::RegisterLinkChannel() {
+  link_channel_ = std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+      flutter_controller_->engine()->messenger(), "com.plezy/deep_link", &flutter::StandardMethodCodec::GetInstance());
+  link_channel_->SetMethodCallHandler([this](
+                                          const flutter::MethodCall<flutter::EncodableValue>& call,
+                                          std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result) {
+    if (call.method_name() != "getInitialLink") {
+      result->NotImplemented();
+      return;
+    }
+    const std::string link = std::exchange(initial_link_, std::string());
+    result->Success(link.empty() ? flutter::EncodableValue() : flutter::EncodableValue(link));
   });
 }
 
