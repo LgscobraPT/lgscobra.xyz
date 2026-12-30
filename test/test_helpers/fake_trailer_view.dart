@@ -6,6 +6,12 @@ class FakeTrailerView extends TrailerView {
   final List<String> scripts = [];
   bool disposed = false;
 
+  /// What there is to see on the screen; null where that can't be told.
+  bool? picture;
+
+  @override
+  Future<bool?> hasPicture() async => picture;
+
   @override
   Future<void> open() async => receive({'event': 'ready'});
 

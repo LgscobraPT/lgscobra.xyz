@@ -9,6 +9,8 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 - The button in the top left corner is gone, which leaves more room for the names in the top bar.
 - The sign-in page has the same two flags below its form.
 - New on the Requests page: a pile of cards to go through. Drag one to the right to request it, to the left to skip it.
+- Fixed: on Windows, the first title you opened that isn't on the server showed an empty black area instead of its trailer.
+- The picture of a title stays until its trailer really shows something, and a trailer that stays black makes way for the next one.
 
 ## 2.42.1
 
