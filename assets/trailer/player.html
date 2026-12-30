@@ -21,15 +21,16 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
 <div id="stage"></div>
 <script>
 // Plays the first trailer that works. The app calls trailer.*, and hears
-// "ready", "playing", "ended" and "failed" back,
-// the last one with what went wrong.
+// "ready", "playing", "ended" and "failed" back, the last one with what went
+// wrong. After "playing" it looks whether there is a picture, and answers with
+// show() or skip().
 const trailer = (() => {
   const stage = document.getElementById('stage');
   const patience = 8000;
   // YouTube puts the title and a pause button over the first seconds after
   // every start. The app keeps its still picture up until they have gone.
   const settling = 3500;
-  let shown = false, cover;
+  let shown = false, told = false, cover, giveUp;
   let sources = [], muted = true, held = false, turn = 0, timer, screen, api;
 
   let problems = [];
@@ -49,7 +50,7 @@ const trailer = (() => {
 
   function hide() {
     clearTimeout(cover);
-    shown = false;
+    shown = told = false;
   }
 
   function clear() {
@@ -71,13 +72,11 @@ const trailer = (() => {
         if (!current()) return;
         clearTimeout(timer);
         if (held) return screen?.pause();
-        if (shown) return;
-        // Silent until it can be seen.
+        if (told) return;
         clearTimeout(cover);
         cover = setTimeout(() => {
           if (!current() || held) return;
-          shown = true;
-          screen?.sound();
+          told = true;
           tell('playing');
         }, source.youtube ? settling : 0);
       },
@@ -88,6 +87,7 @@ const trailer = (() => {
         next();
       },
     };
+    giveUp = hooks.failed;
     timer = setTimeout(() => hooks.failed('no picture in time'), patience);
     if (source.youtube) showYouTube(source.youtube, current, hooks);
     else showFile(source, current, hooks);
@@ -155,6 +155,9 @@ const trailer = (() => {
     tell,
     prepare() { youTubeApi().catch(() => {}); },
     load(list, quiet) { sources = list; problems = []; muted = quiet; held = false; next(); },
+    // Silent until it can be seen.
+    show() { shown = true; screen?.sound(); },
+    skip(why) { giveUp?.(why); },
     sound(on) { muted = !on; screen?.sound(); },
     pause() { held = true; clearTimeout(timer); hide(); screen?.pause(); },
     play() { held = false; screen?.sound(); screen?.play(); },
