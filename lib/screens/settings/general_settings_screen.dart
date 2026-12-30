@@ -7,9 +7,11 @@ import 'package:provider/provider.dart';
 import '../../i18n/app_locale_utils.dart';
 import '../../i18n/strings.g.dart';
 import '../../navigation/navigation_tabs.dart';
+import '../../people/people_board.dart';
 import '../../profiles/active_profile_provider.dart';
 import '../../services/settings_service.dart';
 import '../../utils/platform_detector.dart';
+import '../people/public_profile_switch.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/focusable_list_tile.dart';
 import '../../widgets/language_reveal.dart';
@@ -66,6 +68,9 @@ class GeneralSettingsScreen extends StatelessWidget {
             ),
           ],
         ),
+
+        if (context.watch<PeopleBoard?>()?.me != null)
+          SettingsGroup(title: t.people.title, children: const [PublicProfileSwitch()]),
 
         if (administratorClient(context) != null)
           SettingsGroup(title: t.cinema.signInPage, children: const [SignInPostersTile()]),

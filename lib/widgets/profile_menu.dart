@@ -14,11 +14,17 @@ import '../focus/focusable_wrapper.dart';
 import '../focus/input_mode_tracker.dart';
 import '../focus/key_event_utils.dart';
 import '../i18n/strings.g.dart';
+import '../people/people.dart';
+import '../people/people_board.dart';
 import '../profiles/active_profile_provider.dart';
 import '../profiles/profile.dart';
 import '../profiles/profile_activation.dart';
 import '../profiles/profile_avatar.dart';
 import '../screens/companion_remote/mobile_remote_screen.dart';
+import '../screens/people/people_screen.dart';
+import '../screens/people/person_face.dart';
+import '../screens/people/person_screen.dart';
+import '../screens/people/person_status.dart';
 import '../screens/profile/profile_editor_screen.dart';
 import '../screens/profile/profile_switch_screen.dart';
 import '../screens/profile/profile_teardown.dart';
@@ -35,6 +41,7 @@ import 'growing_card.dart';
 import 'language_choice.dart';
 import 'language_flag.dart';
 import 'overlay_sheet.dart';
+import 'sign_in_posters_tile.dart' show administratorClient;
 import 'window_frame.dart';
 
 /// The active profile's picture. A press opens the profile card, which grows
@@ -65,7 +72,7 @@ class ProfileMenuButton extends StatefulWidget {
   State<ProfileMenuButton> createState() => ProfileMenuButtonState();
 }
 
-enum _Choice { edit, add, manage, yearReview, settings, remote, refresh, fullscreen, logout }
+enum _Choice { edit, add, manage, people, page, yearReview, settings, remote, refresh, fullscreen, logout }
 
 class ProfileMenuButtonState extends State<ProfileMenuButton> {
   final _picture = GlobalKey();
@@ -106,6 +113,8 @@ class ProfileMenuButtonState extends State<ProfileMenuButton> {
     final page = navigator.overlay?.context.findRenderObject();
     final anchor = MatrixUtils.transformRect(box.getTransformTo(page), Offset.zero & box.size);
     setState(() => _open = true);
+    final board = context.read<PeopleBoard?>();
+    if (board != null && board.isAvailable != false) unawaited(board.refresh());
     // Players and notices that float above the pages step aside meanwhile.
     OverlaySheetController.openSheetCount.value++;
     final _Choice? choice;
@@ -113,6 +122,10 @@ class ProfileMenuButtonState extends State<ProfileMenuButton> {
       choice = await navigator.push(
         _ProfileCardRoute(
           anchor: anchor,
+          // The card is on a page of its own, out of reach of what the open
+          // profile provides.
+          people: board,
+          runsServer: board != null && administratorClient(context) != null,
           showYearReview: widget.showYearReview,
           onComputer: widget.onRefresh != null,
           still: MediaQuery.disableAnimationsOf(context),
@@ -136,6 +149,10 @@ class ProfileMenuButtonState extends State<ProfileMenuButton> {
         unawaited(navigator.push(fadeRoute<void>(const ProfileEditorScreen())));
       case _Choice.manage:
         unawaited(navigator.push(MaterialPageRoute<void>(builder: (_) => const ProfileSwitchScreen())));
+      case _Choice.people:
+        unawaited(openPeople(context));
+      case _Choice.page:
+        unawaited(openOwnPage(context));
       case _Choice.yearReview:
         unawaited(openYearReview(context));
       case _Choice.settings:
@@ -224,6 +241,8 @@ class ProfileMenuButtonState extends State<ProfileMenuButton> {
 class _ProfileCardRoute extends PopupRoute<_Choice> {
   _ProfileCardRoute({
     required this.anchor,
+    required this.people,
+    required this.runsServer,
     required this.showYearReview,
     required this.onComputer,
     required this.still,
@@ -231,6 +250,8 @@ class _ProfileCardRoute extends PopupRoute<_Choice> {
   });
 
   final Rect anchor;
+  final PeopleBoard? people;
+  final bool runsServer;
   final bool showYearReview;
   final bool onComputer;
 
@@ -253,14 +274,22 @@ class _ProfileCardRoute extends PopupRoute<_Choice> {
   Duration get reverseTransitionDuration => still ? Duration.zero : const Duration(milliseconds: 260);
 
   @override
-  Widget buildPage(BuildContext context, Animation<double> animation, Animation<double> _) =>
-      _ProfileCard(animation: animation, anchor: anchor, showYearReview: showYearReview, onComputer: onComputer);
+  Widget buildPage(BuildContext context, Animation<double> animation, Animation<double> _) => _ProfileCard(
+    animation: animation,
+    anchor: anchor,
+    people: people,
+    runsServer: runsServer,
+    showYearReview: showYearReview,
+    onComputer: onComputer,
+  );
 }
 
 class _ProfileCard extends StatefulWidget {
   const _ProfileCard({
     required this.animation,
     required this.anchor,
+    required this.people,
+    required this.runsServer,
     required this.showYearReview,
     required this.onComputer,
   });
@@ -269,6 +298,10 @@ class _ProfileCard extends StatefulWidget {
 
   /// The picture the card grows out of, on the screen.
   final Rect anchor;
+  final PeopleBoard? people;
+
+  /// Whoever does can turn the public profiles on.
+  final bool runsServer;
   final bool showYearReview;
   final bool onComputer;
 
@@ -479,7 +512,11 @@ class _ProfileCardState extends State<_ProfileCard> with SingleTickerProviderSta
               const SizedBox(height: 22),
               _Rise(growth: widget.animation, order: 1, child: _buildPeople(context, profiles, width - 2 * _padding)),
               const SizedBox(height: 20),
-              _Rise(growth: widget.animation, order: 2, child: _buildPlaces(context)),
+              _Rise(
+                growth: widget.animation,
+                order: 2,
+                child: Column(children: [_buildFriends(context), _buildPlaces(context)]),
+              ),
               const SizedBox(height: 10),
               _Rise(growth: widget.animation, order: 3, child: const LanguageChoice()),
               const SizedBox(height: 10),
@@ -677,6 +714,47 @@ class _ProfileCardState extends State<_ProfileCard> with SingleTickerProviderSta
             ),
           ),
       ],
+    );
+  }
+
+  /// The way to everyone else and to the own page, once the server has them.
+  Widget _buildFriends(BuildContext context) {
+    final board = widget.people;
+    if (board == null) return const SizedBox.shrink();
+    return ListenableBuilder(
+      listenable: board,
+      builder: (context, _) {
+        final ready = board.people != null;
+        // Before that, only for whoever can turn them on.
+        if (!ready && !(widget.runsServer && board.isAvailable == false)) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Row(
+            children: [
+              Expanded(
+                child: _Tile(
+                  icon: Symbols.group_rounded,
+                  label: t.people.title,
+                  turn: 0.06,
+                  beside: _FacesWatching(board: board),
+                  onTap: () => _choose(_Choice.people),
+                ),
+              ),
+              if (ready) ...[
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _Tile(
+                    icon: Symbols.account_circle_rounded,
+                    label: t.people.profile,
+                    turn: 0.06,
+                    onTap: () => _choose(_Choice.page),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -995,7 +1073,14 @@ class _AddPicture extends StatelessWidget {
 
 /// A page the card leads to.
 class _Tile extends StatelessWidget {
-  const _Tile({required this.icon, required this.label, required this.onTap, required this.turn, this.lead = false});
+  const _Tile({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    required this.turn,
+    this.lead = false,
+    this.beside,
+  });
 
   static const double _radius = 22;
 
@@ -1006,6 +1091,9 @@ class _Tile extends StatelessWidget {
 
   /// The one with the theme's own fill.
   final bool lead;
+
+  /// In the corner across from the icon.
+  final Widget? beside;
 
   @override
   Widget build(BuildContext context) {
@@ -1032,7 +1120,13 @@ class _Tile extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            LivelyIcon(icon, lit: lit, turn: turn, size: 26, color: ink),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                LivelyIcon(icon, lit: lit, turn: turn, size: 26, color: ink),
+                ?beside,
+              ],
+            ),
             const SizedBox(height: 22),
             Text(
               label,
@@ -1042,6 +1136,38 @@ class _Tile extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Those who are watching right now, one over the other.
+class _FacesWatching extends StatelessWidget {
+  const _FacesWatching({required this.board});
+
+  final PeopleBoard board;
+
+  static const double _size = 28;
+  static const double _step = 19;
+  static const int _most = 3;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Person> faces = board.watching.take(_most).toList();
+    if (faces.isEmpty) return const SizedBox.shrink();
+    return SizedBox(
+      width: _size + (faces.length - 1) * _step,
+      height: 26,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          for (final (i, person) in faces.indexed.toList().reversed)
+            Positioned(
+              left: i * _step,
+              top: -1,
+              child: PersonFace(person: person, size: _size, progress: progressOf(person, board)),
+            ),
+        ],
       ),
     );
   }

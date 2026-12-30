@@ -11,6 +11,8 @@ import '../focus/covered_route_focus_boundary.dart';
 import '../focus/key_event_utils.dart';
 import '../media/ids.dart';
 import '../media/media_server_client.dart';
+import '../people/people_board.dart';
+import '../people/public_profile_teller.dart';
 import '../profiles/active_profile_provider.dart';
 import '../profiles/plex_home_service.dart';
 import '../profiles/profile_connection_registry.dart';
@@ -252,6 +254,18 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                 },
               ),
               ChangeNotifierProvider(
+                // Tells the server which profile is open, whatever page shows.
+                lazy: false,
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  return PeopleBoard(
+                    profileId: activeId ?? '',
+                    source: () => _jellyfinOf(servers),
+                    store: () => _jellyfinOf(servers),
+                  );
+                },
+              ),
+              ChangeNotifierProvider(
                 create: (context) =>
                     EpisodeAlerts(profileId: activeId ?? '', prefs: context.read<StorageService>().prefs),
               ),
@@ -390,11 +404,13 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
             ],
             child: WatchNoticeListener(
               child: EpisodeWatcher(
-                child: CoveredRouteFocusBoundary(
-                  child: _ProfileSessionNavigator(
-                    isOfflineMode: widget.isOfflineMode,
-                    initialPromptHandled: initialPromptHandled,
-                    profileShellBuilder: widget.profileShellBuilder,
+                child: PublicProfileTeller(
+                  child: CoveredRouteFocusBoundary(
+                    child: _ProfileSessionNavigator(
+                      isOfflineMode: widget.isOfflineMode,
+                      initialPromptHandled: initialPromptHandled,
+                      profileShellBuilder: widget.profileShellBuilder,
+                    ),
                   ),
                 ),
               ),

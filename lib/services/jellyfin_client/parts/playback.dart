@@ -1265,6 +1265,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
   }) async {
     if (_reportsToViewer(liveStreamId)) {
       ViewerHistory.active!.report(itemId, position: position, duration: duration);
+      _tellPeople(itemId, position: position, isPaused: isPaused);
       return _pingPlaySession(playSessionId);
     }
     await _postPlayingState(
@@ -1302,6 +1303,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
     final viewer = _reportsToViewer(liveStreamId) ? ViewerHistory.active : null;
     if (viewer != null) {
       viewer.report(itemId, position: position, duration: duration);
+      _tellPeople(null);
       unawaited(viewer.flush());
     }
     final response = await _http.post(

@@ -41,7 +41,7 @@ mixin _JellyfinYearReviewMethods on _JellyfinClientInternals, _JellyfinViewerMet
     return _JellyfinViewerMethods._viewerItems(response.data).isNotEmpty;
   }
 
-  /// Items by id, for showing the titles a review names.
+  /// Items by id, for showing the titles a review or a profile names.
   Future<Map<String, MediaItem>> fetchTitles(List<String> ids) async {
     if (ids.isEmpty) return const {};
     final rows = await _rowsById(ids);

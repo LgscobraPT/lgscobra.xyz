@@ -15,3 +15,10 @@ const String discordApplicationId = String.fromEnvironment('DISCORD_APP_ID', def
 /// The page (docs/join/) that opens a Watch Together room in the app; the
 /// room's code follows as the fragment. Discord only links to web addresses.
 const String roomInvitePageUrl = 'https://lgscobrapt.github.io/lgscobra.xyz/join/';
+
+/// The list the server installs its add-on from (jellyfin-addon/), kept in
+/// docs/addon/. With it the accounts of the server see each other's profile.
+const String peopleAddOnListUrl = String.fromEnvironment(
+  'ADDON_LIST_URL',
+  defaultValue: 'https://lgscobrapt.github.io/lgscobra.xyz/addon/manifest.json',
+);

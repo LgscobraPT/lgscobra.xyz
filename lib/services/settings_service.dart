@@ -663,6 +663,11 @@ class SettingsService extends BaseSharedPreferencesService {
   static const swipeOnMobileData = BoolPref('swipe_on_mobile_data');
   static const swipeKnown = BoolPref('swipe_known');
   static const swipeShown = StringListPref('swipe_shown');
+
+  /// Profiles that were told on this device that others can see them: in
+  /// passing, and on the page with everyone, where it stays until answered.
+  static const publicProfileTold = StringListPref('public_profile_told');
+  static const publicProfileNoticed = StringListPref('public_profile_noticed');
   static const episodeAlerts = BoolPref('new_episode_alerts', defaultValue: true);
   static const useGlobalHubs = BoolPref('use_global_hubs', defaultValue: true);
   static const showServerNameOnHubs = BoolPref('show_server_name_on_hubs');

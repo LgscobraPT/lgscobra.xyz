@@ -106,6 +106,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$timePick$en timePick = Translations$timePick$en.internal(_root);
 	late final Translations$swipe$en swipe = Translations$swipe$en.internal(_root);
 	late final Translations$finishLine$en finishLine = Translations$finishLine$en.internal(_root);
+	late final Translations$people$en people = Translations$people$en.internal(_root);
 }
 
 // Path: cinema
@@ -7224,6 +7225,180 @@ class Translations$finishLine$en {
 	String get settingDescription => 'Show on a series\' page when you finish it and how long that takes';
 }
 
+// Path: people
+class Translations$people$en {
+	Translations$people$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Friends'
+	String get title => 'Friends';
+
+	/// en: 'My profile'
+	String get profile => 'My profile';
+
+	/// en: 'You'
+	String get you => 'You';
+
+	/// en: 'Watching now'
+	String get watchingNow => 'Watching now';
+
+	/// en: 'Everyone'
+	String get everyone => 'Everyone';
+
+	/// en: 'Nobody else is watching right now.'
+	String get nobodyWatching => 'Nobody else is watching right now.';
+
+	/// en: 'Open ${name}'s profile'
+	String open({required Object name}) => 'Open ${name}\'s profile';
+
+	/// en: 'On ${name}'s account'
+	String onAccount({required Object name}) => 'On ${name}\'s account';
+
+	/// en: 'Listening to ${title}'
+	String listening({required Object title}) => 'Listening to ${title}';
+
+	/// en: 'Watching something'
+	String get watchingSomething => 'Watching something';
+
+	/// en: 'Paused'
+	String get paused => 'Paused';
+
+	/// en: 'In the app'
+	String get online => 'In the app';
+
+	/// en: 'Watched ${title}'
+	String watched({required Object title}) => 'Watched ${title}';
+
+	/// en: 'Stopped in ${title}'
+	String stopped({required Object title}) => 'Stopped in ${title}';
+
+	/// en: '${time} ago'
+	String ago({required Object time}) => '${time} ago';
+
+	/// en: 'just now'
+	String get justNow => 'just now';
+
+	/// en: 'Last here ${when}'
+	String seen({required Object when}) => 'Last here ${when}';
+
+	/// en: 'Nothing watched yet'
+	String get never => 'Nothing watched yet';
+
+	/// en: 'Private profile'
+	String get private => 'Private profile';
+
+	/// en: '${name} keeps what they watch to themselves.'
+	String privateHint({required Object name}) => '${name} keeps what they watch to themselves.';
+
+	/// en: 'Public profile'
+	String get publicProfile => 'Public profile';
+
+	/// en: 'Everyone on this server sees what you watch, your hours and your badges.'
+	String get publicOn => 'Everyone on this server sees what you watch, your hours and your badges.';
+
+	/// en: 'Others only see your name and picture.'
+	String get publicOff => 'Others only see your name and picture.';
+
+	/// en: 'That could not be saved, so nothing has changed. Try again.'
+	String get publicFailed => 'That could not be saved, so nothing has changed. Try again.';
+
+	/// en: 'Everyone on this server can now see what you watch. You can turn it off here.'
+	String get notice => 'Everyone on this server can now see what you watch. You can turn it off here.';
+
+	/// en: 'Your profile is public now. Turn it off in Friends.'
+	String get noticeShort => 'Your profile is public now. Turn it off in Friends.';
+
+	/// en: 'Watching since ${date}'
+	String since({required Object date}) => 'Watching since ${date}';
+
+	/// en: 'watched in total'
+	String get inTotal => 'watched in total';
+
+	/// en: 'in the last 7 days'
+	String get thisWeek => 'in the last 7 days';
+
+	/// en: 'films'
+	String get films => 'films';
+
+	/// en: 'episodes'
+	String get episodes => 'episodes';
+
+	/// en: 'Series'
+	String get series => 'Series';
+
+	/// en: '${seen} of ${total} episodes'
+	String episodesSeen({required Object seen, required Object total}) => '${seen} of ${total} episodes';
+
+	/// en: 'All ${total} episodes watched'
+	String allSeen({required Object total}) => 'All ${total} episodes watched';
+
+	/// en: 'Recently watched'
+	String get recent => 'Recently watched';
+
+	/// en: 'You both watched'
+	String get both => 'You both watched';
+
+	/// en: 'Favourites'
+	String get favorites => 'Favourites';
+
+	/// en: 'Last 12 months'
+	String get months => 'Last 12 months';
+
+	/// en: 'Watches most'
+	String get genres => 'Watches most';
+
+	/// en: 'Go to ${title}'
+	String seeTitle({required Object title}) => 'Go to ${title}';
+
+	/// en: 'Nothing here yet'
+	String get emptyProfile => 'Nothing here yet';
+
+	/// en: 'What ${name} watches shows up here.'
+	String emptyProfileHint({required Object name}) => 'What ${name} watches shows up here.';
+
+	/// en: 'This could not be loaded.'
+	String get failed => 'This could not be loaded.';
+
+	/// en: 'This person is no longer on the server.'
+	String get gone => 'This person is no longer on the server.';
+
+	/// en: 'Profiles are not turned on yet'
+	String get notReady => 'Profiles are not turned on yet';
+
+	/// en: 'Whoever runs the server can turn them on from this page.'
+	String get notReadyHint => 'Whoever runs the server can turn them on from this page.';
+
+	/// en: 'Your server needs a small add-on so that accounts can see each other. It only reads what people watch and changes nothing in your library.'
+	String get setUpHint => 'Your server needs a small add-on so that accounts can see each other. It only reads what people watch and changes nothing in your library.';
+
+	/// en: 'Turn on'
+	String get setUp => 'Turn on';
+
+	/// en: 'Turn on profiles?'
+	String get setUpQuestion => 'Turn on profiles?';
+
+	/// en: 'Jellyfin installs the add-on and restarts. Anything playing stops for about a minute.'
+	String get setUpWarning => 'Jellyfin installs the add-on and restarts. Anything playing stops for about a minute.';
+
+	/// en: 'Installing the add-on'
+	String get installing => 'Installing the add-on';
+
+	/// en: 'Waiting for Jellyfin to come back'
+	String get restarting => 'Waiting for Jellyfin to come back';
+
+	/// en: 'The add-on could not be installed. Check that your server can reach the internet and try again.'
+	String get setUpFailed => 'The add-on could not be installed. Check that your server can reach the internet and try again.';
+
+	/// en: 'Jellyfin has not come back yet. Look at the server, then try again.'
+	String get setUpLate => 'Jellyfin has not come back yet. Look at the server, then try again.';
+
+	/// en: 'Profiles are on'
+	String get setUpDone => 'Profiles are on';
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$en {
 	Translations$appIcon$names$en.internal(this._root);
@@ -11978,6 +12153,61 @@ extension on Translations {
 			'finishLine.usualPace' => 'Back to my own pace',
 			'finishLine.setting' => 'When you finish a series',
 			'finishLine.settingDescription' => 'Show on a series\' page when you finish it and how long that takes',
+			'people.title' => 'Friends',
+			'people.profile' => 'My profile',
+			'people.you' => 'You',
+			'people.watchingNow' => 'Watching now',
+			'people.everyone' => 'Everyone',
+			'people.nobodyWatching' => 'Nobody else is watching right now.',
+			'people.open' => ({required Object name}) => 'Open ${name}\'s profile',
+			'people.onAccount' => ({required Object name}) => 'On ${name}\'s account',
+			'people.listening' => ({required Object title}) => 'Listening to ${title}',
+			'people.watchingSomething' => 'Watching something',
+			'people.paused' => 'Paused',
+			'people.online' => 'In the app',
+			'people.watched' => ({required Object title}) => 'Watched ${title}',
+			'people.stopped' => ({required Object title}) => 'Stopped in ${title}',
+			'people.ago' => ({required Object time}) => '${time} ago',
+			'people.justNow' => 'just now',
+			'people.seen' => ({required Object when}) => 'Last here ${when}',
+			'people.never' => 'Nothing watched yet',
+			'people.private' => 'Private profile',
+			'people.privateHint' => ({required Object name}) => '${name} keeps what they watch to themselves.',
+			'people.publicProfile' => 'Public profile',
+			'people.publicOn' => 'Everyone on this server sees what you watch, your hours and your badges.',
+			'people.publicOff' => 'Others only see your name and picture.',
+			'people.publicFailed' => 'That could not be saved, so nothing has changed. Try again.',
+			'people.notice' => 'Everyone on this server can now see what you watch. You can turn it off here.',
+			'people.noticeShort' => 'Your profile is public now. Turn it off in Friends.',
+			'people.since' => ({required Object date}) => 'Watching since ${date}',
+			'people.inTotal' => 'watched in total',
+			'people.thisWeek' => 'in the last 7 days',
+			'people.films' => 'films',
+			'people.episodes' => 'episodes',
+			'people.series' => 'Series',
+			'people.episodesSeen' => ({required Object seen, required Object total}) => '${seen} of ${total} episodes',
+			'people.allSeen' => ({required Object total}) => 'All ${total} episodes watched',
+			'people.recent' => 'Recently watched',
+			'people.both' => 'You both watched',
+			'people.favorites' => 'Favourites',
+			'people.months' => 'Last 12 months',
+			'people.genres' => 'Watches most',
+			'people.seeTitle' => ({required Object title}) => 'Go to ${title}',
+			'people.emptyProfile' => 'Nothing here yet',
+			'people.emptyProfileHint' => ({required Object name}) => 'What ${name} watches shows up here.',
+			'people.failed' => 'This could not be loaded.',
+			'people.gone' => 'This person is no longer on the server.',
+			'people.notReady' => 'Profiles are not turned on yet',
+			'people.notReadyHint' => 'Whoever runs the server can turn them on from this page.',
+			'people.setUpHint' => 'Your server needs a small add-on so that accounts can see each other. It only reads what people watch and changes nothing in your library.',
+			'people.setUp' => 'Turn on',
+			'people.setUpQuestion' => 'Turn on profiles?',
+			'people.setUpWarning' => 'Jellyfin installs the add-on and restarts. Anything playing stops for about a minute.',
+			'people.installing' => 'Installing the add-on',
+			'people.restarting' => 'Waiting for Jellyfin to come back',
+			'people.setUpFailed' => 'The add-on could not be installed. Check that your server can reach the internet and try again.',
+			'people.setUpLate' => 'Jellyfin has not come back yet. Look at the server, then try again.',
+			'people.setUpDone' => 'Profiles are on',
 			_ => null,
 		};
 	}

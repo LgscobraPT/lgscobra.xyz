@@ -10,6 +10,7 @@ import '../../database/download_collection_operations.dart';
 import '../../database/download_operations.dart';
 import '../../i18n/strings.g.dart';
 import '../../profiles/active_profile_binder.dart';
+import '../../people/people_board.dart';
 import '../../profiles/active_profile_provider.dart';
 import '../../profiles/plex_home_service.dart';
 import '../../profiles/profile.dart';
@@ -243,6 +244,7 @@ Future<void> _forgetViewerOnServer(SessionTeardownScope scope, Profile profile, 
     await client.writeViewerRow(ViewerHistory.rowIdFor(profile.id), const {});
     await client.writeViewerRow(Watchlist.rowIdFor(profile.id), const {});
     await client.writeViewerRow(SeriesPaces.rowIdFor(profile.id), const {});
+    await client.writeViewerRow(PeopleBoard.rowIdFor(profile.id), const {});
   } catch (error, stackTrace) {
     appLogger.w('Removed profile not reported to the server yet', error: error, stackTrace: stackTrace);
   }
