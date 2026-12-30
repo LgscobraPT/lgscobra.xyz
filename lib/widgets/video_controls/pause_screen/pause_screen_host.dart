@@ -128,7 +128,9 @@ class _PauseScreenHostState extends State<PauseScreenHost> with SingleTickerProv
 
   void _onChromeChanged() {
     // Without a place of its own the cast comes and goes with the buttons.
-    if (mounted && _layout != null && _layout!.arrangement != PauseArrangement.aside) setState(() {});
+    if (!mounted || _layout == null || _layout!.arrangement == PauseArrangement.aside) return;
+    _movePicture();
+    setState(() {});
   }
 
   /// The buttons stay as long as the picture stands aside, and as long as
@@ -217,7 +219,9 @@ class _PauseScreenHostState extends State<PauseScreenHost> with SingleTickerProv
     final aside = layout != null && layout.arrangement == PauseArrangement.aside;
     _screen.aside.value = aside ? _travel.value : 0;
     if (!aside || _size.isEmpty || _travel.value == 0) {
-      _shift.moveTo(PictureShift.whole);
+      // Below the picture is where the cast stands now.
+      final below = layout?.arrangement == PauseArrangement.below && widget.chrome.controlsVisible;
+      _shift.moveTo(PictureShift.whole, subtitlesInside: below && _screen.isOpen);
       return;
     }
     final place = _place(layout);

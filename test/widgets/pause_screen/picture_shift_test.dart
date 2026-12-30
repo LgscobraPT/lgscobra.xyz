@@ -57,6 +57,18 @@ void main() {
     expect(player.properties['sub-scale-with-window'], 'yes');
   });
 
+  test('keeps the subtitles inside a picture that stays', () async {
+    shift.moveTo(PictureShift.whole, subtitlesInside: true);
+    await pumpEventQueue();
+    expect(player.writes, ['sub-use-margins', 'sub-scale-with-window']);
+    expect(player.properties['sub-use-margins'], 'no');
+
+    shift.moveTo(PictureShift.whole);
+    await pumpEventQueue();
+    expect(player.properties['sub-use-margins'], 'yes');
+    expect(player.properties['sub-scale-with-window'], 'yes');
+  });
+
   test('skips steps it has no time for', () async {
     for (var step = 1; step <= 50; step++) {
       shift.moveTo(Rect.fromLTRB(step / 100, 0, 1, 1));

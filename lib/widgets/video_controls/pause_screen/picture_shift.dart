@@ -24,6 +24,8 @@ class PictureShift {
   final Map<String, String> _subtitlesBefore = {};
   Rect _wanted = whole;
   Rect _applied = whole;
+  bool _wantedInside = false;
+  bool _appliedInside = false;
   bool _busy = false;
 
   /// The shape the picture is shown in, or null while there is none.
@@ -41,29 +43,37 @@ class PictureShift {
   /// Puts the picture into [place], in shares of the window (0 to 1). [whole]
   /// gives it the window back. Only the latest place counts: a slow computer
   /// skips steps instead of falling behind.
-  void moveTo(Rect place) {
+  ///
+  /// Subtitles stay inside a picture that moves, and with [subtitlesInside]
+  /// also inside one that doesn't.
+  void moveTo(Rect place, {bool subtitlesInside = false}) {
     _wanted = place;
+    _wantedInside = subtitlesInside || place != whole;
     if (!_busy) unawaited(_apply());
   }
 
   Future<void> _apply() async {
     _busy = true;
     try {
-      while (_wanted != _applied) {
-        final place = _wanted;
-        final leaving = _applied == whole;
-        final sides = [place.left, place.top, 1 - place.right, 1 - place.bottom];
-        await Future.wait([
-          for (final (index, side) in _margins.indexed)
-            _player.setProperty('video-margin-ratio-$side', sides[index].clamp(0, 1).toStringAsFixed(5)),
-        ]);
-        _applied = place;
-        if (leaving) await _takeSubtitlesAlong();
-        if (place == whole) await _putSubtitlesBack();
+      while (_wanted != _applied || _wantedInside != _appliedInside) {
+        final (place, inside) = (_wanted, _wantedInside);
+        if (place != _applied) {
+          final sides = [place.left, place.top, 1 - place.right, 1 - place.bottom];
+          await Future.wait([
+            for (final (index, side) in _margins.indexed)
+              _player.setProperty('video-margin-ratio-$side', sides[index].clamp(0, 1).toStringAsFixed(5)),
+          ]);
+          _applied = place;
+        }
+        if (inside != _appliedInside) {
+          await (inside ? _takeSubtitlesAlong() : _putSubtitlesBack());
+          _appliedInside = inside;
+        }
       }
     } catch (error) {
       appLogger.d('The picture stays where it is', error: error);
       _applied = _wanted;
+      _appliedInside = _wantedInside;
     } finally {
       _busy = false;
     }

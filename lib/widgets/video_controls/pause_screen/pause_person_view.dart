@@ -124,8 +124,10 @@ class _PausePersonViewState extends State<PausePersonView> {
   String? get _born {
     final born = _details.birthDate;
     if (born == null) return null;
-    final date = DateFormat.yMMMMd(LocaleSettings.currentLocale.intlLocaleName).format(born);
-    final age = _details.deathDate == null ? _details.ageOn(DateTime.now()) : null;
+    final locale = LocaleSettings.currentLocale.intlLocaleName;
+    final date = (widget.touch ? DateFormat.yMMMd(locale) : DateFormat.yMMMMd(locale)).format(born);
+    // A phone has no room for both.
+    final age = _details.deathDate == null && !widget.touch ? _details.ageOn(DateTime.now()) : null;
     return '${t.discover.person.born}: ${age == null ? date : t.discover.person.dateWithAge(date: date, age: age)}';
   }
 
@@ -172,7 +174,9 @@ class _PausePersonViewState extends State<PausePersonView> {
                   AnimatedSize(
                     duration: const Duration(milliseconds: 200),
                     alignment: Alignment.topLeft,
-                    child: _born == null ? const SizedBox(width: double.infinity) : _line(_born!),
+                    child: _born == null
+                        ? const SizedBox(width: double.infinity)
+                        : FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: _line(_born!)),
                   ),
                 ],
               ),
