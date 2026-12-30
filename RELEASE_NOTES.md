@@ -6,6 +6,8 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 
 - "How much time do you have?" on Home has a new look. In place of the grey boxes there is one evening, from now on, with pictures of titles from your server standing where each of them ends.
 - Point at a picture and it lights up, with its name and the time it ends. A click opens the page you know, with that title already on it. On a phone, slide along the line and let go.
+- The "Yes or no?" pile on the Requests page lets you choose: everything, or only movies, TV shows or anime, and one or more genres of those. The app remembers it.
+- With genres chosen, a card marked "Something different" comes along now and then.
 
 ## 2.47.1
 
