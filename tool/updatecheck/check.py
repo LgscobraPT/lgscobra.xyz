@@ -210,10 +210,15 @@ app = open_app()
 time.sleep(4)
 look('asks')
 if what == 'locked':
-    # Setup may not touch one of the files: the update breaks off in the middle.
-    target = os.path.join(home, 'data', 'icudtl.dat')
-    say(subprocess.run(['icacls', target, '/deny', '*S-1-1-0:(D,WD,AD,WA)'], capture_output=True, text=True).stdout.strip())
-    say(subprocess.run(['icacls', os.path.dirname(target), '/deny', '*S-1-1-0:(DC)'], capture_output=True, text=True).stdout.strip())
+    # Another program has one of the files open and lets nobody change it.
+    target = os.path.join(home, 'data', 'flutter_assets', 'NOTICES.Z')
+    holder = subprocess.Popen([sys.executable, '-c', f"""
+import ctypes, time
+k = ctypes.windll.kernel32
+k.CreateFileW.restype = ctypes.c_void_p
+print(k.CreateFileW({target!r}, 0x80000000, 1, None, 3, 0, None), flush=True)
+time.sleep(600)"""], stdout=subprocess.PIPE, text=True)
+    say('held', holder.stdout.readline().strip())
 first = app.p.pid
 say('process', first, 'window', app.window())
 threads = [threading.Thread(target=watch), threading.Thread(target=film)]
@@ -266,8 +271,11 @@ u.GetWindowThreadProcessId(h, ctypes.byref(pid))
 say('first process', first, 'now', now, 'in front', pid.value, 'tries', len(tries))
 strange = sorted({text for at, text in events if text.startswith('SHOWN') and at > pressed and 'FLUTTER_RUNNER' not in text})
 if what == 'locked':
-    for path in (target, os.path.dirname(target)):
-        subprocess.run(['icacls', path, '/remove:d', '*S-1-1-0'], capture_output=True)
+    say('holder still there', holder.poll() is None)
+    holder.kill()
+if what == 'opened':
+    time.sleep(20)
+    say('copies later', copies())
 expected = os.path.join(setups, TO)
 wrong = None
 if os.path.isdir(expected):

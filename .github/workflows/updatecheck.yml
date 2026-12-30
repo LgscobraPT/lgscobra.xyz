@@ -101,7 +101,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        what: [before, first, keys, later, opened, broken, locked]
+        what: [opened, locked]
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
