@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/widgets/video_controls/pause_screen/pause_extras.dart';
+import 'package:plezy/widgets/video_controls/pause_screen/pause_time.dart';
+import 'package:plezy/widgets/video_controls/widgets/skip_marker_button.dart';
 
 import '../../test_helpers/pause_screen_run.dart';
 import '../../test_helpers/server_limit_harness.dart';
@@ -83,6 +85,15 @@ void main() {
         await pause.settle();
         expect(pause.run.pauseWrites.last, 'no');
         expect(left, findsNothing);
+
+        // An intro can be skipped from above the time.
+        await pause.goTo(20);
+        await press(Symbols.pause_rounded, pauses: true);
+        await pause.settle();
+        expect(
+          tester.getRect(find.byType(SkipMarkerButton)).bottom,
+          lessThan(tester.getRect(find.byType(PauseTime)).top),
+        );
       },
     );
   });

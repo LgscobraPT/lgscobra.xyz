@@ -302,12 +302,14 @@ extension _PlexVideoControlsVisibilityMethods on _PlexVideoControlsState {
 
   void _liftSubtitles() {
     if (!mounted) return;
-    final height = MediaQuery.sizeOf(context).height;
+    final Size(:width, :height) = MediaQuery.sizeOf(context);
     if (height <= 0) return;
     final mobile = PlatformDetector.isMobile(context) && !PlatformDetector.isTV();
-    final covered = mobile ? _mobileControlsHeight : _desktopControlsHeight;
-    final more = widget.pauseScreen?.covered.value ?? 0;
-    _subtitleLift.keepFree(_showControls ? (covered + more) / height : 0);
+    // An upright phone has the pause screen below the picture, and keeps them
+    // inside of that.
+    final pause = mobile && width < height ? 0.0 : widget.pauseScreen?.covered.value ?? 0;
+    final covered = math.max(mobile ? _mobileControlsHeight : _desktopControlsHeight, pause + 16);
+    _subtitleLift.keepFree(_showControls ? covered / height : 0);
   }
 
   void _onChromeChanged() {
