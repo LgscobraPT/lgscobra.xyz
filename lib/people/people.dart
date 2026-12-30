@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 
+import '../profiles/avatar_gallery.dart';
 import '../profiles/builtin_avatar.dart';
+import '../profiles/famous_faces.dart';
 import '../profiles/profile.dart';
 import '../services/jellyfin_mappers.dart';
 import '../utils/json_utils.dart';
@@ -68,10 +70,14 @@ class Person {
     if (json['Photo'] case final String tag) {
       return '$baseUrl/Lgscobra/People/${Uri.encodeComponent(id)}/Photo?tag=${Uri.encodeQueryComponent(tag)}';
     }
-    // Anyone can write an address into their profile. Only the server's own
-    // are opened, or it would tell a stranger who is looking.
+    // Anyone can write an address into their profile. Only the server's own and
+    // those of the characters the app offers are opened, or it would tell a
+    // stranger who is looking.
     if (json['Avatar'] case final String avatar
-        when BuiltinAvatar.parse(avatar) != null || avatar.startsWith('$baseUrl/')) {
+        when BuiltinAvatar.parse(avatar) != null ||
+            avatar.startsWith('$baseUrl/') ||
+            avatar.startsWith(AvatarGallery.charactersFrom) ||
+            avatar.startsWith(FamousFaces.from)) {
       return avatar;
     }
     return jellyfinUserImageUrl(baseUrl: baseUrl, userId: id, tag: json['AccountPicture'] as String?);

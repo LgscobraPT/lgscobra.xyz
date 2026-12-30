@@ -1234,9 +1234,18 @@ FutureOr<SentryEvent?> _beforeSend(SentryEvent event, Hint _) {
 /// them here loads nothing until a reader runs.
 void _registerAppLicenses() {
   _registerShaderLicenses();
+  _registerAvatarLicense();
   // iOS covers iPhone, iPad, and Apple TV; mpv-build links SpatialAudioBridge
   // into libmpv there and not on macOS.
   if (Platform.isIOS) _registerSpatialAudioLicenses();
+}
+
+/// The drawn profile pictures in assets/avatars.
+void _registerAvatarLicense() {
+  LicenseRegistry.addLicense(() async* {
+    final notice = await rootBundle.loadString('assets/licenses/FluentEmoji.txt');
+    yield LicenseEntryWithLineBreaks(const ['Fluent Emoji'], notice);
+  });
 }
 
 /// Notices for the SpatialAudioBridge core compiled into libmpv, verbatim from

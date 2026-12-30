@@ -1312,8 +1312,16 @@ class Translations$profiles$pt extends Translations$profiles$en {
 	@override String get pickOwnPhoto => 'Usar uma foto minha';
 	@override String get photoCharacters => 'Personagens';
 	@override String get photoTitles => 'Filmes e séries';
-	@override String get photoSymbols => 'Símbolos';
-	@override String get photosUnavailable => 'Não foi possível carregar as imagens do servidor.';
+	@override String get photoActors => 'Atores';
+	@override String get photoDrawings => 'Desenhos';
+	@override String get photoFromFilms => 'Dos filmes';
+	@override String get photoFromSeries => 'Das séries';
+	@override String get photoFromAnimation => 'Da animação';
+	@override String get photoHeroes => 'Heróis e monstros';
+	@override String get photoAnimals => 'Animais';
+	@override String get photoFaces => 'Caras';
+	@override String get photoThings => 'Cinema, comida e outras coisas';
+	@override String get photosUnavailable => 'Não foi possível carregar estas imagens.';
 	@override String get photoUnreadable => 'Não foi possível ler esse arquivo como foto.';
 	@override String get saveFailed => 'Não foi possível salvar o perfil.';
 	@override String deleteViewerMessage({required Object displayName}) => 'Excluir ${displayName} e tudo o que já assistiu?';
@@ -5184,8 +5192,16 @@ extension on TranslationsPt {
 			'profiles.pickOwnPhoto' => 'Usar uma foto minha',
 			'profiles.photoCharacters' => 'Personagens',
 			'profiles.photoTitles' => 'Filmes e séries',
-			'profiles.photoSymbols' => 'Símbolos',
-			'profiles.photosUnavailable' => 'Não foi possível carregar as imagens do servidor.',
+			'profiles.photoActors' => 'Atores',
+			'profiles.photoDrawings' => 'Desenhos',
+			'profiles.photoFromFilms' => 'Dos filmes',
+			'profiles.photoFromSeries' => 'Das séries',
+			'profiles.photoFromAnimation' => 'Da animação',
+			'profiles.photoHeroes' => 'Heróis e monstros',
+			'profiles.photoAnimals' => 'Animais',
+			'profiles.photoFaces' => 'Caras',
+			'profiles.photoThings' => 'Cinema, comida e outras coisas',
+			'profiles.photosUnavailable' => 'Não foi possível carregar estas imagens.',
 			'profiles.photoUnreadable' => 'Não foi possível ler esse arquivo como foto.',
 			'profiles.saveFailed' => 'Não foi possível salvar o perfil.',
 			'profiles.deleteViewerMessage' => ({required Object displayName}) => 'Excluir ${displayName} e tudo o que já assistiu?',
@@ -5649,6 +5665,8 @@ extension on TranslationsPt {
 			'requests.popular' => 'Populares',
 			'requests.bestRated' => 'Mais bem avaliados',
 			'requests.newest' => 'Mais recentes',
+			_ => null,
+		} ?? switch (path) {
 			'requests.stepAsked' => 'Pedido',
 			'requests.stepApproved' => 'Aprovado',
 			'requests.downloading' => ({required Object percent}) => 'Baixando, ${percent}%',
@@ -5657,8 +5675,6 @@ extension on TranslationsPt {
 			'requests.pile' => 'Sim ou não?',
 			'requests.pileHint' => 'Arraste uma carta para a direita para pedir, para a esquerda para pular. Toque nela para saber mais.',
 			'requests.pass' => 'Pular',
-			_ => null,
-		} ?? switch (path) {
 			'requests.takeBack' => 'Desfazer',
 			'requests.picks' => 'Suas escolhas',
 			'requests.picksEmpty' => 'O que você pedir aparece aqui',
@@ -6163,6 +6179,8 @@ extension on TranslationsPt {
 			'shaders.noShaderDescription' => 'Sem aprimoramento de vídeo',
 			'shaders.nvscalerDescription' => 'Dimensionamento de imagem da NVIDIA para vídeos mais nítidos',
 			'shaders.artcnnVariantNeutral' => 'Neutro',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.artcnnVariantDenoise' => 'Redução de ruído',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Redução de ruído + nitidez',
 			'shaders.qualityFast' => 'Rápido',
@@ -6171,8 +6189,6 @@ extension on TranslationsPt {
 			'shaders.importShader' => 'Importar Shader',
 			'shaders.customShaderDescription' => 'Shader GLSL personalizado',
 			'shaders.shaderImported' => 'Shader importado',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.shaderImportFailed' => 'Falha ao importar shader',
 			'shaders.deleteShader' => 'Excluir Shader',
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Excluir "${name}"?',
@@ -6677,6 +6693,8 @@ extension on TranslationsPt {
 			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, cerca de ${time}',
 			'finishLine.habit' => ({required Object pace}) => 'Você assiste a cerca de ${pace}',
 			'finishLine.habitBefore' => ({required Object pace}) => 'Você assistia a cerca de ${pace}',
+			_ => null,
+		} ?? switch (path) {
 			'finishLine.habitOthers' => ({required Object pace}) => 'De outras séries, você assiste a cerca de ${pace}',
 			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} por dia', other: '${n} por dia', ), 
 			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} por semana', other: '${n} por semana', ), 
@@ -6685,8 +6703,6 @@ extension on TranslationsPt {
 			'finishLine.next' => ({required Object day}) => 'Os próximos: ${day}',
 			'finishLine.noPace' => 'Escolha um ritmo para saber quando termina',
 			'finishLine.setPace' => 'Escolher ritmo',
-			_ => null,
-		} ?? switch (path) {
 			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} dia por semana', other: '${n} dias por semana', ), 
 			'finishLine.episodesPerDay' => 'Episódios por dia',
 			'finishLine.fewer' => 'Um episódio a menos',

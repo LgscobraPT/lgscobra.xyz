@@ -147,6 +147,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/licenses/SpatialAudioBridge.txt
+    - assets/licenses/FluentEmoji.txt
     - assets/lgscobra.png
     - assets/lgscobra.svg
     - assets/plezy_adaptive_foreground.svg
@@ -171,6 +172,8 @@ flutter:
     - assets/rating_icons/
     # Drawn by scripts/codegen/draw_badges.py.
     - assets/badges/
+    # Fluent Emoji, brought in by scripts/codegen/import_avatars.py.
+    - assets/avatars/
     # App icon picker thumbnails; scripts/codegen/generate_app_icons.py renders them from
     # assets/app_icons/source, which stays out of the bundle.
     - assets/app_icons/previews/

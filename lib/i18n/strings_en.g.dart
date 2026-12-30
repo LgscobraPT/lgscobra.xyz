@@ -3260,11 +3260,35 @@ class Translations$profiles$en {
 	/// en: 'Films and series'
 	String get photoTitles => 'Films and series';
 
-	/// en: 'Symbols'
-	String get photoSymbols => 'Symbols';
+	/// en: 'Actors'
+	String get photoActors => 'Actors';
 
-	/// en: 'The server's pictures could not be loaded.'
-	String get photosUnavailable => 'The server\'s pictures could not be loaded.';
+	/// en: 'Drawings'
+	String get photoDrawings => 'Drawings';
+
+	/// en: 'From films'
+	String get photoFromFilms => 'From films';
+
+	/// en: 'From series'
+	String get photoFromSeries => 'From series';
+
+	/// en: 'From animated films and series'
+	String get photoFromAnimation => 'From animated films and series';
+
+	/// en: 'Heroes and monsters'
+	String get photoHeroes => 'Heroes and monsters';
+
+	/// en: 'Animals'
+	String get photoAnimals => 'Animals';
+
+	/// en: 'Faces'
+	String get photoFaces => 'Faces';
+
+	/// en: 'Films, food and other things'
+	String get photoThings => 'Films, food and other things';
+
+	/// en: 'These pictures could not be loaded.'
+	String get photosUnavailable => 'These pictures could not be loaded.';
 
 	/// en: 'That file could not be read as a photo.'
 	String get photoUnreadable => 'That file could not be read as a photo.';
@@ -10891,8 +10915,16 @@ extension on Translations {
 			'profiles.pickOwnPhoto' => 'Use my own photo',
 			'profiles.photoCharacters' => 'Characters',
 			'profiles.photoTitles' => 'Films and series',
-			'profiles.photoSymbols' => 'Symbols',
-			'profiles.photosUnavailable' => 'The server\'s pictures could not be loaded.',
+			'profiles.photoActors' => 'Actors',
+			'profiles.photoDrawings' => 'Drawings',
+			'profiles.photoFromFilms' => 'From films',
+			'profiles.photoFromSeries' => 'From series',
+			'profiles.photoFromAnimation' => 'From animated films and series',
+			'profiles.photoHeroes' => 'Heroes and monsters',
+			'profiles.photoAnimals' => 'Animals',
+			'profiles.photoFaces' => 'Faces',
+			'profiles.photoThings' => 'Films, food and other things',
+			'profiles.photosUnavailable' => 'These pictures could not be loaded.',
 			'profiles.photoUnreadable' => 'That file could not be read as a photo.',
 			'profiles.saveFailed' => 'The profile could not be saved.',
 			'profiles.deleteViewerMessage' => ({required Object displayName}) => 'Delete ${displayName} and everything it has watched?',
@@ -11353,6 +11385,8 @@ extension on Translations {
 			'watchlist.import' => 'Import a list',
 			'watchlist.anime' => 'Anime',
 			'watchlist.onServer' => 'Ready to watch',
+			_ => null,
+		} ?? switch (path) {
 			'watchlist.notOnServer' => 'Not on the server yet',
 			'watchlist.availableNow' => 'On the server',
 			'watchlist.empty' => 'Your list is empty',
@@ -11361,8 +11395,6 @@ extension on Translations {
 			'watchlist.checkFailed' => 'The server could not be checked, so what is already on it is not marked.',
 			'watchlist.searchHint' => 'Search any film, series or anime',
 			'watchlist.trending' => 'Popular right now',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.searchFailed' => 'The search did not work. Try again.',
 			'watchlist.alreadyRequested' => 'Someone already asked for this one.',
 			'watchlist.requestNotAllowed' => 'Your account is not allowed to ask for titles.',
@@ -11867,6 +11899,8 @@ extension on Translations {
 			'downloads.keepSynced' => 'Keep synced',
 			'downloads.downloadOnce' => 'Download once',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Keep ${count} unwatched',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Edit sync rule',
 			'downloads.removeSyncRule' => 'Remove sync rule',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => 'Stop syncing "${title}"? Downloaded episodes will be kept.',
@@ -11875,8 +11909,6 @@ extension on Translations {
 			'downloads.deleteSyncRuleDownloadsDescription' => 'Downloads used by another sync rule or profile will be kept.',
 			'downloads.syncRuleCreated' => ({required Object count}) => 'Sync rule created — keeping ${count} unwatched episodes',
 			'downloads.syncRuleUpdated' => 'Sync rule updated',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.syncRuleRemoved' => 'Sync rule removed',
 			'downloads.syncRuleAndDownloadsRemoved' => 'Sync rule and associated downloads removed',
 			'downloads.syncRuleCleanupBusy' => 'Sync rules are currently updating. Try again in a moment.',
@@ -12381,6 +12413,8 @@ extension on Translations {
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Open as ${name}',
 			'deepLinks.copy' => 'Copy',
 			'deepLinks.copied' => 'Link copied',
+			_ => null,
+		} ?? switch (path) {
 			'discord.browsing' => 'Choosing what to watch',
 			'discord.inRoom' => 'Watch Together',
 			'discord.waitingForFriends' => 'Waiting for friends to join',
@@ -12389,8 +12423,6 @@ extension on Translations {
 			'discord.join' => 'Join Watch Together',
 			'discord.offerTitle' => 'Show what you watch on Discord?',
 			'discord.offer' => 'While the app is open, your Discord status shows the title and its poster, how far in you are and when it ends. In a Watch Together room it also has a button to join, for anyone who can see your status. You can change this at any time in Settings, under Services.',
-			_ => null,
-		} ?? switch (path) {
 			'discord.offerAccept' => 'Show it',
 			'yearReview.title' => 'Year in review',
 			'yearReview.yours' => ({required Object year}) => 'Your ${year}',

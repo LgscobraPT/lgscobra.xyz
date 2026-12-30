@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/people/people.dart';
+import 'package:plezy/profiles/avatar_gallery.dart';
+import 'package:plezy/profiles/famous_faces.dart';
 import 'package:plezy/utils/formatters.dart';
 
 const _base = 'https://media.test';
@@ -53,6 +55,10 @@ void main() {
     expect(person({'Avatar': 'https://elsewhere.test/me.png'}).picture, isNull);
     expect(person({'Avatar': '$_base.elsewhere.test/me.png'}).picture, isNull);
     expect(person({'Avatar': '$_base/me.png'}).picture, '$_base/me.png');
+    const character = '${AvatarGallery.charactersFrom}large/b1.png';
+    expect(person({'Avatar': character}).picture, character);
+    expect(person({'Avatar': FamousFaces.films.first.value}).picture, FamousFaces.films.first.value);
+    expect(person({'Avatar': 'https://s4.anilist.co/file/anilistcdn/user/me.png'}).picture, isNull);
     expect(person({'Photo': 'a b'}).picture, '$_base/Lgscobra/People/a1/Photo?tag=a+b');
   });
 
