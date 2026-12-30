@@ -2915,5 +2915,52 @@
     "shortest": "いちばん短い作品は${time}です。",
     "giveTime": "${time}にする",
     "failed": "作品を読み込めませんでした。"
+  },
+  "finishLine": {
+    "when": {
+      "on": "${date}",
+      "today": "今日",
+      "tomorrow": "明日"
+    },
+    "finish": "${when}に見終わります",
+    "finishIfStarted": "今始めると、${when}に見終わります",
+    "finishIfResumed": "今再開すると、${when}に見終わります",
+    "catchUp": "${when}に最新話に追いつきます",
+    "catchUpIfStarted": "今始めると、${when}に最新話に追いつきます",
+    "catchUpIfResumed": "今再開すると、${when}に最新話に追いつきます",
+    "finished": "${when}に見終わりました",
+    "caughtUp": "最新話まで見ました",
+    "left": {
+      "one": "",
+      "other": "残り${n}話"
+    },
+    "about": "${episodes}、約${time}",
+    "habit": "およそ${pace}のペースです",
+    "habitBefore": "以前はおよそ${pace}のペースでした",
+    "habitOthers": "ほかのシリーズはおよそ${pace}のペースです",
+    "perDay": {
+      "one": "",
+      "other": "1日${n}話"
+    },
+    "perWeek": {
+      "one": "",
+      "other": "週${n}話"
+    },
+    "tonight": "今日：${episodes}、${time}",
+    "doneToday": "今日の分は終わりました",
+    "next": "次回：${day}",
+    "noPace": "ペースを決めると、見終わる日がわかります",
+    "setPace": "ペースを決める",
+    "daysPerWeek": {
+      "one": "",
+      "other": "週${n}日"
+    },
+    "episodesPerDay": "1日の話数",
+    "fewer": "1話減らす",
+    "more": "1話増やす",
+    "days": "見る曜日",
+    "usualPace": "自分のペースに戻す",
+    "setting": "シリーズを見終わる日",
+    "settingDescription": "シリーズのページに、見終わる日と残り時間を表示します"
   }
 }

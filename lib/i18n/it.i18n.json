@@ -2915,5 +2915,52 @@
     "shortest": "Il più breve dura ${time}.",
     "giveTime": "Imposta ${time}",
     "failed": "Impossibile caricare i titoli."
+  },
+  "finishLine": {
+    "when": {
+      "on": "il ${date}",
+      "today": "oggi",
+      "tomorrow": "domani"
+    },
+    "finish": "Finisci ${when}",
+    "finishIfStarted": "Se inizi ora, finisci ${when}",
+    "finishIfResumed": "Se la riprendi ora, finisci ${when}",
+    "catchUp": "Sei in pari ${when}",
+    "catchUpIfStarted": "Se inizi ora, sei in pari ${when}",
+    "catchUpIfResumed": "Se la riprendi ora, sei in pari ${when}",
+    "finished": "L'hai finita ${when}",
+    "caughtUp": "Sei in pari",
+    "left": {
+      "one": "Manca ${n} episodio",
+      "other": "Mancano ${n} episodi"
+    },
+    "about": "${episodes}, circa ${time}",
+    "habit": "Ne guardi circa ${pace}",
+    "habitBefore": "Ne guardavi circa ${pace}",
+    "habitOthers": "Delle altre serie ne guardi circa ${pace}",
+    "perDay": {
+      "one": "${n} al giorno",
+      "other": "${n} al giorno"
+    },
+    "perWeek": {
+      "one": "${n} a settimana",
+      "other": "${n} a settimana"
+    },
+    "tonight": "Oggi: ${episodes}, ${time}",
+    "doneToday": "Per oggi basta così",
+    "next": "I prossimi: ${day}",
+    "noPace": "Scegli un ritmo per sapere quando finisci",
+    "setPace": "Scegli un ritmo",
+    "daysPerWeek": {
+      "one": "${n} giorno a settimana",
+      "other": "${n} giorni a settimana"
+    },
+    "episodesPerDay": "Episodi al giorno",
+    "fewer": "Un episodio in meno",
+    "more": "Un episodio in più",
+    "days": "In questi giorni",
+    "usualPace": "Torna al mio ritmo",
+    "setting": "Quando finisci una serie",
+    "settingDescription": "Mostra nella pagina della serie quando la finisci e quanto manca"
   }
 }

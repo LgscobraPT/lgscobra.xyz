@@ -15,6 +15,7 @@ import '../profiles/active_profile_provider.dart';
 import '../profiles/plex_home_service.dart';
 import '../profiles/profile_connection_registry.dart';
 import '../profiles/profile_selection_policy.dart';
+import '../profiles/series_paces.dart';
 import '../providers/catalog_sources_provider.dart';
 import '../providers/companion_remote_provider.dart';
 import '../providers/discover_provider.dart';
@@ -234,6 +235,16 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                 create: (context) {
                   final servers = context.read<MultiServerProvider>();
                   return Watchlist(
+                    profileId: activeId ?? '',
+                    prefs: context.read<StorageService>().prefs,
+                    store: () => _jellyfinOf(servers),
+                  );
+                },
+              ),
+              ChangeNotifierProvider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  return SeriesPaces(
                     profileId: activeId ?? '',
                     prefs: context.read<StorageService>().prefs,
                     store: () => _jellyfinOf(servers),

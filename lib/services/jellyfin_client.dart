@@ -54,6 +54,7 @@ import '../media/media_version.dart';
 import '../alerts/episode_alerts.dart';
 import '../alerts/episode_numbers.dart';
 import '../watchlist/library_titles.dart';
+import '../media/finish_line.dart';
 import '../media/time_pick.dart';
 import '../media/year_review.dart';
 import '../utils/app_logger.dart';
@@ -103,6 +104,7 @@ import '../utils/codec_utils.dart';
 part 'jellyfin_client/parts/viewer_profiles.dart';
 part 'jellyfin_client/parts/vote_board.dart';
 part 'jellyfin_client/parts/shelves.dart';
+part 'jellyfin_client/parts/series_progress.dart';
 part 'jellyfin_client/parts/time_pick.dart';
 part 'jellyfin_client/parts/year_review.dart';
 part 'jellyfin_client/parts/account_preferences.dart';
@@ -294,6 +296,7 @@ class JellyfinClient
         _JellyfinShelfMethods,
         _JellyfinYearReviewMethods,
         _JellyfinTimePickMethods,
+        _JellyfinSeriesProgressMethods,
         _JellyfinAccountPreferencesMethods,
         _JellyfinBrowseMethods,
         _JellyfinMusicMethods,

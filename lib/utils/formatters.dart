@@ -67,6 +67,14 @@ String formatDurationTextual(int milliseconds, {bool abbreviated = true}) {
   );
 }
 
+/// Formats a duration in whole hours, however many (e.g., "64 hours").
+String formatHours(Duration duration) => prettyDuration(
+  Duration(hours: (duration.inMinutes / 60).round()),
+  locale: _getDurationLocale(),
+  upperTersity: DurationTersity.hour,
+  tersity: DurationTersity.hour,
+);
+
 /// Formats a duration in human-readable textual format with seconds (e.g., "1h 23m 45s").
 /// Uses localized unit names based on the current app locale.
 /// Shows hours, minutes, and seconds.

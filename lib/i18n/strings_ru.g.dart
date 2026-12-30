@@ -98,6 +98,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$ru addServer = _Translations$addServer$ru._(_root);
 	@override late final _Translations$pauseScreen$ru pauseScreen = _Translations$pauseScreen$ru._(_root);
 	@override late final _Translations$timePick$ru timePick = _Translations$timePick$ru._(_root);
+	@override late final _Translations$finishLine$ru finishLine = _Translations$finishLine$ru._(_root);
 }
 
 // Path: cinema
@@ -2603,6 +2604,64 @@ class _Translations$timePick$ru extends Translations$timePick$en {
 	@override String get failed => 'Не удалось загрузить названия.';
 }
 
+// Path: finishLine
+class _Translations$finishLine$ru extends Translations$finishLine$en {
+	_Translations$finishLine$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$finishLine$when$ru when = _Translations$finishLine$when$ru._(_root);
+	@override String finish({required Object when}) => 'Вы закончите ${when}';
+	@override String finishIfStarted({required Object when}) => 'Начните сейчас и закончите ${when}';
+	@override String finishIfResumed({required Object when}) => 'Вернитесь сейчас и закончите ${when}';
+	@override String catchUp({required Object when}) => 'Вы всё догоните ${when}';
+	@override String catchUpIfStarted({required Object when}) => 'Начните сейчас и всё догоните ${when}';
+	@override String catchUpIfResumed({required Object when}) => 'Вернитесь сейчас и всё догоните ${when}';
+	@override String finished({required Object when}) => 'Вы закончили ${when}';
+	@override String get caughtUp => 'Вы всё посмотрели';
+	@override String left({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: 'Остался ${n} эпизод',
+		few: 'Осталось ${n} эпизода',
+		many: 'Осталось ${n} эпизодов',
+		other: 'Осталось ${n} эпизода',
+	);
+	@override String about({required Object episodes, required Object time}) => '${episodes}, примерно ${time}';
+	@override String habit({required Object pace}) => 'Вы смотрите примерно ${pace}';
+	@override String habitBefore({required Object pace}) => 'Раньше вы смотрели примерно ${pace}';
+	@override String habitOthers({required Object pace}) => 'Другие сериалы: примерно ${pace}';
+	@override String perDay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} в день',
+		few: '${n} в день',
+		many: '${n} в день',
+		other: '${n} в день',
+	);
+	@override String perWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} в неделю',
+		few: '${n} в неделю',
+		many: '${n} в неделю',
+		other: '${n} в неделю',
+	);
+	@override String tonight({required Object episodes, required Object time}) => 'Сегодня: ${episodes}, ${time}';
+	@override String get doneToday => 'На сегодня всё';
+	@override String next({required Object day}) => 'Следующие: ${day}';
+	@override String get noPace => 'Выберите темп, чтобы узнать, когда закончите';
+	@override String get setPace => 'Выбрать темп';
+	@override String daysPerWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} день в неделю',
+		few: '${n} дня в неделю',
+		many: '${n} дней в неделю',
+		other: '${n} дня в неделю',
+	);
+	@override String get episodesPerDay => 'Эпизодов в день';
+	@override String get fewer => 'На эпизод меньше';
+	@override String get more => 'На эпизод больше';
+	@override String get days => 'В эти дни';
+	@override String get usualPace => 'Вернуться к моему темпу';
+	@override String get setting => 'Когда вы закончите сериал';
+	@override String get settingDescription => 'Показывать на странице сериала, когда вы его закончите и сколько это займёт';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$ru extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -3555,6 +3614,18 @@ class _Translations$timePick$moods$ru extends Translations$timePick$moods$en {
 	@override String get otherWorld => 'в другой мир';
 	@override String get family => 'семейного кино';
 	@override String get trueStory => 'реальной истории';
+}
+
+// Path: finishLine.when
+class _Translations$finishLine$when$ru extends Translations$finishLine$when$en {
+	_Translations$finishLine$when$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String on({required Object date}) => '${date}';
+	@override String get today => 'сегодня';
+	@override String get tomorrow => 'завтра';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -5954,6 +6025,37 @@ extension on TranslationsRu {
 			'timePick.shortest' => ({required Object time}) => 'Самое короткое длится ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Поставить ${time}',
 			'timePick.failed' => 'Не удалось загрузить названия.',
+			'finishLine.when.on' => ({required Object date}) => '${date}',
+			'finishLine.when.today' => 'сегодня',
+			'finishLine.when.tomorrow' => 'завтра',
+			'finishLine.finish' => ({required Object when}) => 'Вы закончите ${when}',
+			'finishLine.finishIfStarted' => ({required Object when}) => 'Начните сейчас и закончите ${when}',
+			'finishLine.finishIfResumed' => ({required Object when}) => 'Вернитесь сейчас и закончите ${when}',
+			'finishLine.catchUp' => ({required Object when}) => 'Вы всё догоните ${when}',
+			'finishLine.catchUpIfStarted' => ({required Object when}) => 'Начните сейчас и всё догоните ${when}',
+			'finishLine.catchUpIfResumed' => ({required Object when}) => 'Вернитесь сейчас и всё догоните ${when}',
+			'finishLine.finished' => ({required Object when}) => 'Вы закончили ${when}',
+			'finishLine.caughtUp' => 'Вы всё посмотрели',
+			'finishLine.left' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Остался ${n} эпизод', few: 'Осталось ${n} эпизода', many: 'Осталось ${n} эпизодов', other: 'Осталось ${n} эпизода', ), 
+			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, примерно ${time}',
+			'finishLine.habit' => ({required Object pace}) => 'Вы смотрите примерно ${pace}',
+			'finishLine.habitBefore' => ({required Object pace}) => 'Раньше вы смотрели примерно ${pace}',
+			'finishLine.habitOthers' => ({required Object pace}) => 'Другие сериалы: примерно ${pace}',
+			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} в день', few: '${n} в день', many: '${n} в день', other: '${n} в день', ), 
+			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} в неделю', few: '${n} в неделю', many: '${n} в неделю', other: '${n} в неделю', ), 
+			'finishLine.tonight' => ({required Object episodes, required Object time}) => 'Сегодня: ${episodes}, ${time}',
+			'finishLine.doneToday' => 'На сегодня всё',
+			'finishLine.next' => ({required Object day}) => 'Следующие: ${day}',
+			'finishLine.noPace' => 'Выберите темп, чтобы узнать, когда закончите',
+			'finishLine.setPace' => 'Выбрать темп',
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} день в неделю', few: '${n} дня в неделю', many: '${n} дней в неделю', other: '${n} дня в неделю', ), 
+			'finishLine.episodesPerDay' => 'Эпизодов в день',
+			'finishLine.fewer' => 'На эпизод меньше',
+			'finishLine.more' => 'На эпизод больше',
+			'finishLine.days' => 'В эти дни',
+			'finishLine.usualPace' => 'Вернуться к моему темпу',
+			'finishLine.setting' => 'Когда вы закончите сериал',
+			'finishLine.settingDescription' => 'Показывать на странице сериала, когда вы его закончите и сколько это займёт',
 			_ => null,
 		};
 	}

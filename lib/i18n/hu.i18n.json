@@ -2915,5 +2915,52 @@
     "shortest": "A legrövidebb ${time}.",
     "giveTime": "Legyen ${time}",
     "failed": "A címeket nem sikerült betölteni."
+  },
+  "finishLine": {
+    "when": {
+      "on": "${date}",
+      "today": "ma",
+      "tomorrow": "holnap"
+    },
+    "finish": "Befejezed: ${when}",
+    "finishIfStarted": "Ha most elkezded, befejezed: ${when}",
+    "finishIfResumed": "Ha most folytatod, befejezed: ${when}",
+    "catchUp": "Utoléred: ${when}",
+    "catchUpIfStarted": "Ha most elkezded, utoléred: ${when}",
+    "catchUpIfResumed": "Ha most folytatod, utoléred: ${when}",
+    "finished": "Befejezted: ${when}",
+    "caughtUp": "Mindent megnéztél eddig",
+    "left": {
+      "one": "Még ${n} epizód",
+      "other": "Még ${n} epizód"
+    },
+    "about": "${episodes}, körülbelül ${time}",
+    "habit": "Körülbelül ennyit nézel: ${pace}",
+    "habitBefore": "Körülbelül ennyit néztél: ${pace}",
+    "habitOthers": "Más sorozatokból körülbelül: ${pace}",
+    "perDay": {
+      "one": "napi ${n}",
+      "other": "napi ${n}"
+    },
+    "perWeek": {
+      "one": "heti ${n}",
+      "other": "heti ${n}"
+    },
+    "tonight": "Ma: ${episodes}, ${time}",
+    "doneToday": "Mára kész",
+    "next": "A következők: ${day}",
+    "noPace": "Válassz tempót, hogy lásd, mikor fejezed be",
+    "setPace": "Tempó választása",
+    "daysPerWeek": {
+      "one": "heti ${n} nap",
+      "other": "heti ${n} nap"
+    },
+    "episodesPerDay": "Epizód naponta",
+    "fewer": "Eggyel kevesebb epizód",
+    "more": "Eggyel több epizód",
+    "days": "Ezeken a napokon",
+    "usualPace": "Vissza a saját tempómhoz",
+    "setting": "Mikor fejezel be egy sorozatot",
+    "settingDescription": "Mutassa a sorozat oldalán, mikor fejezed be és mennyi idő van hátra"
   }
 }

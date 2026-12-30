@@ -98,6 +98,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$hu addServer = _Translations$addServer$hu._(_root);
 	@override late final _Translations$pauseScreen$hu pauseScreen = _Translations$pauseScreen$hu._(_root);
 	@override late final _Translations$timePick$hu timePick = _Translations$timePick$hu._(_root);
+	@override late final _Translations$finishLine$hu finishLine = _Translations$finishLine$hu._(_root);
 }
 
 // Path: cinema
@@ -2581,6 +2582,56 @@ class _Translations$timePick$hu extends Translations$timePick$en {
 	@override String get failed => 'A címeket nem sikerült betölteni.';
 }
 
+// Path: finishLine
+class _Translations$finishLine$hu extends Translations$finishLine$en {
+	_Translations$finishLine$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$finishLine$when$hu when = _Translations$finishLine$when$hu._(_root);
+	@override String finish({required Object when}) => 'Befejezed: ${when}';
+	@override String finishIfStarted({required Object when}) => 'Ha most elkezded, befejezed: ${when}';
+	@override String finishIfResumed({required Object when}) => 'Ha most folytatod, befejezed: ${when}';
+	@override String catchUp({required Object when}) => 'Utoléred: ${when}';
+	@override String catchUpIfStarted({required Object when}) => 'Ha most elkezded, utoléred: ${when}';
+	@override String catchUpIfResumed({required Object when}) => 'Ha most folytatod, utoléred: ${when}';
+	@override String finished({required Object when}) => 'Befejezted: ${when}';
+	@override String get caughtUp => 'Mindent megnéztél eddig';
+	@override String left({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: 'Még ${n} epizód',
+		other: 'Még ${n} epizód',
+	);
+	@override String about({required Object episodes, required Object time}) => '${episodes}, körülbelül ${time}';
+	@override String habit({required Object pace}) => 'Körülbelül ennyit nézel: ${pace}';
+	@override String habitBefore({required Object pace}) => 'Körülbelül ennyit néztél: ${pace}';
+	@override String habitOthers({required Object pace}) => 'Más sorozatokból körülbelül: ${pace}';
+	@override String perDay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: 'napi ${n}',
+		other: 'napi ${n}',
+	);
+	@override String perWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: 'heti ${n}',
+		other: 'heti ${n}',
+	);
+	@override String tonight({required Object episodes, required Object time}) => 'Ma: ${episodes}, ${time}';
+	@override String get doneToday => 'Mára kész';
+	@override String next({required Object day}) => 'A következők: ${day}';
+	@override String get noPace => 'Válassz tempót, hogy lásd, mikor fejezed be';
+	@override String get setPace => 'Tempó választása';
+	@override String daysPerWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: 'heti ${n} nap',
+		other: 'heti ${n} nap',
+	);
+	@override String get episodesPerDay => 'Epizód naponta';
+	@override String get fewer => 'Eggyel kevesebb epizód';
+	@override String get more => 'Eggyel több epizód';
+	@override String get days => 'Ezeken a napokon';
+	@override String get usualPace => 'Vissza a saját tempómhoz';
+	@override String get setting => 'Mikor fejezel be egy sorozatot';
+	@override String get settingDescription => 'Mutassa a sorozat oldalán, mikor fejezed be és mennyi idő van hátra';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$hu extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -3529,6 +3580,18 @@ class _Translations$timePick$moods$hu extends Translations$timePick$moods$en {
 	@override String get otherWorld => 'egy másik világ';
 	@override String get family => 'egy családi film';
 	@override String get trueStory => 'egy igaz történet';
+}
+
+// Path: finishLine.when
+class _Translations$finishLine$when$hu extends Translations$finishLine$when$en {
+	_Translations$finishLine$when$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String on({required Object date}) => '${date}';
+	@override String get today => 'ma';
+	@override String get tomorrow => 'holnap';
 }
 
 /// The flat map containing all translations for locale <hu>.
@@ -5928,6 +5991,37 @@ extension on TranslationsHu {
 			'timePick.shortest' => ({required Object time}) => 'A legrövidebb ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Legyen ${time}',
 			'timePick.failed' => 'A címeket nem sikerült betölteni.',
+			'finishLine.when.on' => ({required Object date}) => '${date}',
+			'finishLine.when.today' => 'ma',
+			'finishLine.when.tomorrow' => 'holnap',
+			'finishLine.finish' => ({required Object when}) => 'Befejezed: ${when}',
+			'finishLine.finishIfStarted' => ({required Object when}) => 'Ha most elkezded, befejezed: ${when}',
+			'finishLine.finishIfResumed' => ({required Object when}) => 'Ha most folytatod, befejezed: ${when}',
+			'finishLine.catchUp' => ({required Object when}) => 'Utoléred: ${when}',
+			'finishLine.catchUpIfStarted' => ({required Object when}) => 'Ha most elkezded, utoléred: ${when}',
+			'finishLine.catchUpIfResumed' => ({required Object when}) => 'Ha most folytatod, utoléred: ${when}',
+			'finishLine.finished' => ({required Object when}) => 'Befejezted: ${when}',
+			'finishLine.caughtUp' => 'Mindent megnéztél eddig',
+			'finishLine.left' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'Még ${n} epizód', other: 'Még ${n} epizód', ), 
+			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, körülbelül ${time}',
+			'finishLine.habit' => ({required Object pace}) => 'Körülbelül ennyit nézel: ${pace}',
+			'finishLine.habitBefore' => ({required Object pace}) => 'Körülbelül ennyit néztél: ${pace}',
+			'finishLine.habitOthers' => ({required Object pace}) => 'Más sorozatokból körülbelül: ${pace}',
+			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'napi ${n}', other: 'napi ${n}', ), 
+			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'heti ${n}', other: 'heti ${n}', ), 
+			'finishLine.tonight' => ({required Object episodes, required Object time}) => 'Ma: ${episodes}, ${time}',
+			'finishLine.doneToday' => 'Mára kész',
+			'finishLine.next' => ({required Object day}) => 'A következők: ${day}',
+			'finishLine.noPace' => 'Válassz tempót, hogy lásd, mikor fejezed be',
+			'finishLine.setPace' => 'Tempó választása',
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'heti ${n} nap', other: 'heti ${n} nap', ), 
+			'finishLine.episodesPerDay' => 'Epizód naponta',
+			'finishLine.fewer' => 'Eggyel kevesebb epizód',
+			'finishLine.more' => 'Eggyel több epizód',
+			'finishLine.days' => 'Ezeken a napokon',
+			'finishLine.usualPace' => 'Vissza a saját tempómhoz',
+			'finishLine.setting' => 'Mikor fejezel be egy sorozatot',
+			'finishLine.settingDescription' => 'Mutassa a sorozat oldalán, mikor fejezed be és mennyi idő van hátra',
 			_ => null,
 		};
 	}

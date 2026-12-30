@@ -2915,5 +2915,52 @@
     "shortest": "De kortste duurt ${time}.",
     "giveTime": "Maak er ${time} van",
     "failed": "De titels konden niet worden geladen."
+  },
+  "finishLine": {
+    "when": {
+      "on": "op ${date}",
+      "today": "vandaag",
+      "tomorrow": "morgen"
+    },
+    "finish": "Je bent ${when} klaar",
+    "finishIfStarted": "Begin nu en je bent ${when} klaar",
+    "finishIfResumed": "Ga nu verder en je bent ${when} klaar",
+    "catchUp": "Je bent ${when} bij",
+    "catchUpIfStarted": "Begin nu en je bent ${when} bij",
+    "catchUpIfResumed": "Ga nu verder en je bent ${when} bij",
+    "finished": "Je was ${when} klaar",
+    "caughtUp": "Je bent helemaal bij",
+    "left": {
+      "one": "Nog ${n} aflevering",
+      "other": "Nog ${n} afleveringen"
+    },
+    "about": "${episodes}, ongeveer ${time}",
+    "habit": "Je kijkt er ongeveer ${pace}",
+    "habitBefore": "Je keek er ongeveer ${pace}",
+    "habitOthers": "Van andere series kijk je er ongeveer ${pace}",
+    "perDay": {
+      "one": "${n} per dag",
+      "other": "${n} per dag"
+    },
+    "perWeek": {
+      "one": "${n} per week",
+      "other": "${n} per week"
+    },
+    "tonight": "Vandaag: ${episodes}, ${time}",
+    "doneToday": "Klaar voor vandaag",
+    "next": "De volgende: ${day}",
+    "noPace": "Kies een tempo om te zien wanneer je klaar bent",
+    "setPace": "Tempo kiezen",
+    "daysPerWeek": {
+      "one": "${n} dag per week",
+      "other": "${n} dagen per week"
+    },
+    "episodesPerDay": "Afleveringen per dag",
+    "fewer": "Eén aflevering minder",
+    "more": "Eén aflevering meer",
+    "days": "Op deze dagen",
+    "usualPace": "Terug naar mijn eigen tempo",
+    "setting": "Wanneer je een serie uit hebt",
+    "settingDescription": "Toon op de pagina van een serie wanneer je klaar bent en hoelang dat duurt"
   }
 }

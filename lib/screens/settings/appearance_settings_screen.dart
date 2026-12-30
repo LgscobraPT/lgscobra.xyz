@@ -126,6 +126,12 @@ class AppearanceSettingsScreen extends StatelessWidget {
                 subtitle: t.cinema.autoplayTrailersHint,
               ),
             SettingSwitchTile(
+              pref: SettingsService.showFinishLine,
+              icon: Symbols.sports_score_rounded,
+              title: t.finishLine.setting,
+              subtitle: t.finishLine.settingDescription,
+            ),
+            SettingSwitchTile(
               pref: SettingsService.useGlobalHubs,
               icon: Symbols.home_rounded,
               title: t.settings.useGlobalHubs,

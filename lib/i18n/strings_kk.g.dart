@@ -98,6 +98,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$kk addServer = _Translations$addServer$kk._(_root);
 	@override late final _Translations$pauseScreen$kk pauseScreen = _Translations$pauseScreen$kk._(_root);
 	@override late final _Translations$timePick$kk timePick = _Translations$timePick$kk._(_root);
+	@override late final _Translations$finishLine$kk finishLine = _Translations$finishLine$kk._(_root);
 }
 
 // Path: cinema
@@ -2581,6 +2582,56 @@ class _Translations$timePick$kk extends Translations$timePick$en {
 	@override String get failed => 'Атауларды жүктеу мүмкін болмады.';
 }
 
+// Path: finishLine
+class _Translations$finishLine$kk extends Translations$finishLine$en {
+	_Translations$finishLine$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$finishLine$when$kk when = _Translations$finishLine$when$kk._(_root);
+	@override String finish({required Object when}) => 'Аяқтайсың: ${when}';
+	@override String finishIfStarted({required Object when}) => 'Қазір бастасаң, аяқтайсың: ${when}';
+	@override String finishIfResumed({required Object when}) => 'Қазір жалғастырсаң, аяқтайсың: ${when}';
+	@override String catchUp({required Object when}) => 'Қуып жетесің: ${when}';
+	@override String catchUpIfStarted({required Object when}) => 'Қазір бастасаң, қуып жетесің: ${when}';
+	@override String catchUpIfResumed({required Object when}) => 'Қазір жалғастырсаң, қуып жетесің: ${when}';
+	@override String finished({required Object when}) => 'Аяқтадың: ${when}';
+	@override String get caughtUp => 'Бәрін көріп болдың';
+	@override String left({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n,
+		one: '${n} бөлім қалды',
+		other: '${n} бөлім қалды',
+	);
+	@override String about({required Object episodes, required Object time}) => '${episodes}, шамамен ${time}';
+	@override String habit({required Object pace}) => 'Шамамен ${pace} көресің';
+	@override String habitBefore({required Object pace}) => 'Шамамен ${pace} көретінсің';
+	@override String habitOthers({required Object pace}) => 'Басқа сериалдардан шамамен ${pace} көресің';
+	@override String perDay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n,
+		one: 'күніне ${n}',
+		other: 'күніне ${n}',
+	);
+	@override String perWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n,
+		one: 'аптасына ${n}',
+		other: 'аптасына ${n}',
+	);
+	@override String tonight({required Object episodes, required Object time}) => 'Бүгін: ${episodes}, ${time}';
+	@override String get doneToday => 'Бүгінге жетеді';
+	@override String next({required Object day}) => 'Келесілері: ${day}';
+	@override String get noPace => 'Қашан аяқтайтыныңды көру үшін қарқын таңда';
+	@override String get setPace => 'Қарқын таңдау';
+	@override String daysPerWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n,
+		one: 'аптасына ${n} күн',
+		other: 'аптасына ${n} күн',
+	);
+	@override String get episodesPerDay => 'Күніне бөлім';
+	@override String get fewer => 'Бір бөлім аз';
+	@override String get more => 'Бір бөлім көп';
+	@override String get days => 'Осы күндері';
+	@override String get usualPace => 'Өз қарқыныма оралу';
+	@override String get setting => 'Сериалды қашан аяқтайсың';
+	@override String get settingDescription => 'Сериал бетінде оны қашан аяқтайтыныңды және қанша қалғанын көрсету';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$kk extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -3529,6 +3580,18 @@ class _Translations$timePick$moods$kk extends Translations$timePick$moods$en {
 	@override String get otherWorld => 'басқа әлемге кеткім';
 	@override String get family => 'отбасылық фильм көргім';
 	@override String get trueStory => 'шынайы оқиға көргім';
+}
+
+// Path: finishLine.when
+class _Translations$finishLine$when$kk extends Translations$finishLine$when$en {
+	_Translations$finishLine$when$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String on({required Object date}) => '${date}';
+	@override String get today => 'бүгін';
+	@override String get tomorrow => 'ертең';
 }
 
 /// The flat map containing all translations for locale <kk>.
@@ -5928,6 +5991,37 @@ extension on TranslationsKk {
 			'timePick.shortest' => ({required Object time}) => 'Ең қысқасы ${time} созылады.',
 			'timePick.giveTime' => ({required Object time}) => '${time} ету',
 			'timePick.failed' => 'Атауларды жүктеу мүмкін болмады.',
+			'finishLine.when.on' => ({required Object date}) => '${date}',
+			'finishLine.when.today' => 'бүгін',
+			'finishLine.when.tomorrow' => 'ертең',
+			'finishLine.finish' => ({required Object when}) => 'Аяқтайсың: ${when}',
+			'finishLine.finishIfStarted' => ({required Object when}) => 'Қазір бастасаң, аяқтайсың: ${when}',
+			'finishLine.finishIfResumed' => ({required Object when}) => 'Қазір жалғастырсаң, аяқтайсың: ${when}',
+			'finishLine.catchUp' => ({required Object when}) => 'Қуып жетесің: ${when}',
+			'finishLine.catchUpIfStarted' => ({required Object when}) => 'Қазір бастасаң, қуып жетесің: ${when}',
+			'finishLine.catchUpIfResumed' => ({required Object when}) => 'Қазір жалғастырсаң, қуып жетесің: ${when}',
+			'finishLine.finished' => ({required Object when}) => 'Аяқтадың: ${when}',
+			'finishLine.caughtUp' => 'Бәрін көріп болдың',
+			'finishLine.left' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n, one: '${n} бөлім қалды', other: '${n} бөлім қалды', ), 
+			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, шамамен ${time}',
+			'finishLine.habit' => ({required Object pace}) => 'Шамамен ${pace} көресің',
+			'finishLine.habitBefore' => ({required Object pace}) => 'Шамамен ${pace} көретінсің',
+			'finishLine.habitOthers' => ({required Object pace}) => 'Басқа сериалдардан шамамен ${pace} көресің',
+			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n, one: 'күніне ${n}', other: 'күніне ${n}', ), 
+			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n, one: 'аптасына ${n}', other: 'аптасына ${n}', ), 
+			'finishLine.tonight' => ({required Object episodes, required Object time}) => 'Бүгін: ${episodes}, ${time}',
+			'finishLine.doneToday' => 'Бүгінге жетеді',
+			'finishLine.next' => ({required Object day}) => 'Келесілері: ${day}',
+			'finishLine.noPace' => 'Қашан аяқтайтыныңды көру үшін қарқын таңда',
+			'finishLine.setPace' => 'Қарқын таңдау',
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n, one: 'аптасына ${n} күн', other: 'аптасына ${n} күн', ), 
+			'finishLine.episodesPerDay' => 'Күніне бөлім',
+			'finishLine.fewer' => 'Бір бөлім аз',
+			'finishLine.more' => 'Бір бөлім көп',
+			'finishLine.days' => 'Осы күндері',
+			'finishLine.usualPace' => 'Өз қарқыныма оралу',
+			'finishLine.setting' => 'Сериалды қашан аяқтайсың',
+			'finishLine.settingDescription' => 'Сериал бетінде оны қашан аяқтайтыныңды және қанша қалғанын көрсету',
 			_ => null,
 		};
 	}

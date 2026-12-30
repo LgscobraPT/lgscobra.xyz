@@ -2915,5 +2915,52 @@
     "shortest": "最短的一部要${time}。",
     "giveTime": "改為${time}",
     "failed": "無法載入影片。"
+  },
+  "finishLine": {
+    "when": {
+      "on": "${date}",
+      "today": "今天",
+      "tomorrow": "明天"
+    },
+    "finish": "你將在${when}看完",
+    "finishIfStarted": "現在開始，${when}就能看完",
+    "finishIfResumed": "現在繼續，${when}就能看完",
+    "catchUp": "你將在${when}追上進度",
+    "catchUpIfStarted": "現在開始，${when}就能追上進度",
+    "catchUpIfResumed": "現在繼續，${when}就能追上進度",
+    "finished": "你在${when}看完了",
+    "caughtUp": "已追到最新",
+    "left": {
+      "one": "",
+      "other": "還剩 ${n} 集"
+    },
+    "about": "${episodes}，約 ${time}",
+    "habit": "你大約${pace}",
+    "habitBefore": "你之前大約${pace}",
+    "habitOthers": "其他影集你大約${pace}",
+    "perDay": {
+      "one": "",
+      "other": "每天 ${n} 集"
+    },
+    "perWeek": {
+      "one": "",
+      "other": "每週 ${n} 集"
+    },
+    "tonight": "今天：${episodes}，${time}",
+    "doneToday": "今天的看完了",
+    "next": "下次：${day}",
+    "noPace": "設定節奏，看看什麼時候能看完",
+    "setPace": "設定節奏",
+    "daysPerWeek": {
+      "one": "",
+      "other": "每週 ${n} 天"
+    },
+    "episodesPerDay": "每天集數",
+    "fewer": "減少一集",
+    "more": "增加一集",
+    "days": "在這些日子",
+    "usualPace": "恢復我自己的節奏",
+    "setting": "何時看完一部影集",
+    "settingDescription": "在影集頁面顯示何時看完以及還需多久"
   }
 }
