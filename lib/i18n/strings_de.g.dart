@@ -98,6 +98,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$de addServer = _Translations$addServer$de._(_root);
 	@override late final _Translations$pauseScreen$de pauseScreen = _Translations$pauseScreen$de._(_root);
 	@override late final _Translations$timePick$de timePick = _Translations$timePick$de._(_root);
+	@override late final _Translations$swipe$de swipe = _Translations$swipe$de._(_root);
 }
 
 // Path: cinema
@@ -2579,6 +2580,26 @@ class _Translations$timePick$de extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'Der kürzeste Titel dauert ${time}.';
 	@override String giveTime({required Object time}) => 'Auf ${time} stellen';
 	@override String get failed => 'Die Titel konnten nicht geladen werden.';
+}
+
+// Path: swipe
+class _Translations$swipe$de extends Translations$swipe$en {
+	_Translations$swipe$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Wischen und entdecken';
+	@override String get homeHint => 'Jedes Wischen zeigt ein Stück eines anderen Titels';
+	@override String get everything => 'Alle';
+	@override String get next => 'Nach oben wischen für den nächsten';
+	@override String get picturesOnly => 'Nur Bilder, um mobile Daten zu sparen.';
+	@override String get playAnyway => 'Ausschnitte abspielen';
+	@override String get mobileData => 'Ausschnitte über mobile Daten';
+	@override String get mobileDataHint => 'Beim Wischen durch die Titel ohne WLAN. Ein Ausschnitt braucht etwa 5 MB.';
+	@override String get nothing => 'Hier gibt es noch nichts zu entdecken.';
+	@override String get soundOn => 'Ton einschalten';
+	@override String get soundOff => 'Ton ausschalten';
 }
 
 // Path: appIcon.names
@@ -5928,6 +5949,17 @@ extension on TranslationsDe {
 			'timePick.shortest' => ({required Object time}) => 'Der kürzeste Titel dauert ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Auf ${time} stellen',
 			'timePick.failed' => 'Die Titel konnten nicht geladen werden.',
+			'swipe.title' => 'Wischen und entdecken',
+			'swipe.homeHint' => 'Jedes Wischen zeigt ein Stück eines anderen Titels',
+			'swipe.everything' => 'Alle',
+			'swipe.next' => 'Nach oben wischen für den nächsten',
+			'swipe.picturesOnly' => 'Nur Bilder, um mobile Daten zu sparen.',
+			'swipe.playAnyway' => 'Ausschnitte abspielen',
+			'swipe.mobileData' => 'Ausschnitte über mobile Daten',
+			'swipe.mobileDataHint' => 'Beim Wischen durch die Titel ohne WLAN. Ein Ausschnitt braucht etwa 5 MB.',
+			'swipe.nothing' => 'Hier gibt es noch nichts zu entdecken.',
+			'swipe.soundOn' => 'Ton einschalten',
+			'swipe.soundOff' => 'Ton ausschalten',
 			_ => null,
 		};
 	}

@@ -104,6 +104,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$yearReview$en yearReview = Translations$yearReview$en.internal(_root);
 	late final Translations$pauseScreen$en pauseScreen = Translations$pauseScreen$en.internal(_root);
 	late final Translations$timePick$en timePick = Translations$timePick$en.internal(_root);
+	late final Translations$swipe$en swipe = Translations$swipe$en.internal(_root);
 }
 
 // Path: cinema
@@ -7083,6 +7084,48 @@ class Translations$timePick$en {
 	String get failed => 'The titles could not be loaded.';
 }
 
+// Path: swipe
+class Translations$swipe$en {
+	Translations$swipe$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Swipe and discover'
+	String get title => 'Swipe and discover';
+
+	/// en: 'Every swipe shows a piece of another title'
+	String get homeHint => 'Every swipe shows a piece of another title';
+
+	/// en: 'All'
+	String get everything => 'All';
+
+	/// en: 'Swipe up for another one'
+	String get next => 'Swipe up for another one';
+
+	/// en: 'Only pictures, to spare your mobile data.'
+	String get picturesOnly => 'Only pictures, to spare your mobile data.';
+
+	/// en: 'Play clips'
+	String get playAnyway => 'Play clips';
+
+	/// en: 'Clips on mobile data'
+	String get mobileData => 'Clips on mobile data';
+
+	/// en: 'When you swipe through titles without Wi-Fi. A clip takes about 5 MB.'
+	String get mobileDataHint => 'When you swipe through titles without Wi-Fi. A clip takes about 5 MB.';
+
+	/// en: 'There is nothing to discover here yet.'
+	String get nothing => 'There is nothing to discover here yet.';
+
+	/// en: 'Turn sound on'
+	String get soundOn => 'Turn sound on';
+
+	/// en: 'Turn sound off'
+	String get soundOff => 'Turn sound off';
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$en {
 	Translations$appIcon$names$en.internal(this._root);
@@ -11780,6 +11823,17 @@ extension on Translations {
 			'timePick.shortest' => ({required Object time}) => 'The shortest one takes ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Make it ${time}',
 			'timePick.failed' => 'The titles could not be loaded.',
+			'swipe.title' => 'Swipe and discover',
+			'swipe.homeHint' => 'Every swipe shows a piece of another title',
+			'swipe.everything' => 'All',
+			'swipe.next' => 'Swipe up for another one',
+			'swipe.picturesOnly' => 'Only pictures, to spare your mobile data.',
+			'swipe.playAnyway' => 'Play clips',
+			'swipe.mobileData' => 'Clips on mobile data',
+			'swipe.mobileDataHint' => 'When you swipe through titles without Wi-Fi. A clip takes about 5 MB.',
+			'swipe.nothing' => 'There is nothing to discover here yet.',
+			'swipe.soundOn' => 'Turn sound on',
+			'swipe.soundOff' => 'Turn sound off',
 			_ => null,
 		};
 	}

@@ -98,6 +98,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$ko addServer = _Translations$addServer$ko._(_root);
 	@override late final _Translations$pauseScreen$ko pauseScreen = _Translations$pauseScreen$ko._(_root);
 	@override late final _Translations$timePick$ko timePick = _Translations$timePick$ko._(_root);
+	@override late final _Translations$swipe$ko swipe = _Translations$swipe$ko._(_root);
 }
 
 // Path: cinema
@@ -2568,6 +2569,26 @@ class _Translations$timePick$ko extends Translations$timePick$en {
 	@override String shortest({required Object time}) => '가장 짧은 작품은 ${time}입니다.';
 	@override String giveTime({required Object time}) => '${time}(으)로 변경';
 	@override String get failed => '작품을 불러오지 못했습니다.';
+}
+
+// Path: swipe
+class _Translations$swipe$ko extends Translations$swipe$en {
+	_Translations$swipe$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '넘기며 찾아보기';
+	@override String get homeHint => '넘길 때마다 다른 작품의 한 장면이 나옵니다';
+	@override String get everything => '전체';
+	@override String get next => '위로 넘기면 다음 작품이 나옵니다';
+	@override String get picturesOnly => '모바일 데이터를 아끼려고 이미지만 표시합니다.';
+	@override String get playAnyway => '클립 재생';
+	@override String get mobileData => '모바일 데이터로 클립 재생';
+	@override String get mobileDataHint => 'Wi-Fi 없이 작품을 넘겨볼 때 적용됩니다. 클립 하나에 약 5MB가 듭니다.';
+	@override String get nothing => '아직 찾아볼 작품이 없습니다.';
+	@override String get soundOn => '소리 켜기';
+	@override String get soundOff => '소리 끄기';
 }
 
 // Path: appIcon.names
@@ -5915,6 +5936,17 @@ extension on TranslationsKo {
 			'timePick.shortest' => ({required Object time}) => '가장 짧은 작품은 ${time}입니다.',
 			'timePick.giveTime' => ({required Object time}) => '${time}(으)로 변경',
 			'timePick.failed' => '작품을 불러오지 못했습니다.',
+			'swipe.title' => '넘기며 찾아보기',
+			'swipe.homeHint' => '넘길 때마다 다른 작품의 한 장면이 나옵니다',
+			'swipe.everything' => '전체',
+			'swipe.next' => '위로 넘기면 다음 작품이 나옵니다',
+			'swipe.picturesOnly' => '모바일 데이터를 아끼려고 이미지만 표시합니다.',
+			'swipe.playAnyway' => '클립 재생',
+			'swipe.mobileData' => '모바일 데이터로 클립 재생',
+			'swipe.mobileDataHint' => 'Wi-Fi 없이 작품을 넘겨볼 때 적용됩니다. 클립 하나에 약 5MB가 듭니다.',
+			'swipe.nothing' => '아직 찾아볼 작품이 없습니다.',
+			'swipe.soundOn' => '소리 켜기',
+			'swipe.soundOff' => '소리 끄기',
 			_ => null,
 		};
 	}

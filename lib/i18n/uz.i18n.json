@@ -2915,5 +2915,18 @@
     "shortest": "Eng qisqasi ${time} davom etadi.",
     "giveTime": "${time} qilish",
     "failed": "Nomlarni yuklab bo‘lmadi."
+  },
+  "swipe": {
+    "title": "Suring va kashf eting",
+    "homeHint": "Har bir surish boshqa asardan parcha ko‘rsatadi",
+    "everything": "Hammasi",
+    "next": "Keyingisi uchun yuqoriga suring",
+    "picturesOnly": "Mobil internetni tejash uchun faqat rasmlar.",
+    "playAnyway": "Parchalarni ijro etish",
+    "mobileData": "Mobil internetda parchalar",
+    "mobileDataHint": "Wi-Fi bo‘lmaganda asarlarni varaqlaganda. Bitta parcha taxminan 5 MB sarflaydi.",
+    "nothing": "Bu yerda hali kashf etadigan narsa yo‘q.",
+    "soundOn": "Ovozni yoqish",
+    "soundOff": "Ovozni o‘chirish"
   }
 }

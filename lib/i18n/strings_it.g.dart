@@ -98,6 +98,7 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$it addServer = _Translations$addServer$it._(_root);
 	@override late final _Translations$pauseScreen$it pauseScreen = _Translations$pauseScreen$it._(_root);
 	@override late final _Translations$timePick$it timePick = _Translations$timePick$it._(_root);
+	@override late final _Translations$swipe$it swipe = _Translations$swipe$it._(_root);
 }
 
 // Path: cinema
@@ -2579,6 +2580,26 @@ class _Translations$timePick$it extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'Il più breve dura ${time}.';
 	@override String giveTime({required Object time}) => 'Imposta ${time}';
 	@override String get failed => 'Impossibile caricare i titoli.';
+}
+
+// Path: swipe
+class _Translations$swipe$it extends Translations$swipe$en {
+	_Translations$swipe$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Scorri e scopri';
+	@override String get homeHint => 'Ogni gesto mostra un pezzo di un altro titolo';
+	@override String get everything => 'Tutto';
+	@override String get next => 'Scorri verso l\'alto per vederne un altro';
+	@override String get picturesOnly => 'Solo immagini, per risparmiare i dati mobili.';
+	@override String get playAnyway => 'Guarda gli estratti';
+	@override String get mobileData => 'Estratti con dati mobili';
+	@override String get mobileDataHint => 'Quando scorri i titoli senza Wi-Fi. Un estratto consuma circa 5 MB.';
+	@override String get nothing => 'Qui non c\'è ancora niente da scoprire.';
+	@override String get soundOn => 'Attiva l\'audio';
+	@override String get soundOff => 'Disattiva l\'audio';
 }
 
 // Path: appIcon.names
@@ -5928,6 +5949,17 @@ extension on TranslationsIt {
 			'timePick.shortest' => ({required Object time}) => 'Il più breve dura ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Imposta ${time}',
 			'timePick.failed' => 'Impossibile caricare i titoli.',
+			'swipe.title' => 'Scorri e scopri',
+			'swipe.homeHint' => 'Ogni gesto mostra un pezzo di un altro titolo',
+			'swipe.everything' => 'Tutto',
+			'swipe.next' => 'Scorri verso l\'alto per vederne un altro',
+			'swipe.picturesOnly' => 'Solo immagini, per risparmiare i dati mobili.',
+			'swipe.playAnyway' => 'Guarda gli estratti',
+			'swipe.mobileData' => 'Estratti con dati mobili',
+			'swipe.mobileDataHint' => 'Quando scorri i titoli senza Wi-Fi. Un estratto consuma circa 5 MB.',
+			'swipe.nothing' => 'Qui non c\'è ancora niente da scoprire.',
+			'swipe.soundOn' => 'Attiva l\'audio',
+			'swipe.soundOff' => 'Disattiva l\'audio',
 			_ => null,
 		};
 	}

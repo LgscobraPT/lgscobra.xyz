@@ -2915,5 +2915,18 @@
     "shortest": "En kısası ${time} sürüyor.",
     "giveTime": "${time} yap",
     "failed": "Başlıklar yüklenemedi."
+  },
+  "swipe": {
+    "title": "Kaydır ve keşfet",
+    "homeHint": "Her kaydırma başka bir yapımdan bir parça gösterir",
+    "everything": "Tümü",
+    "next": "Bir sonraki için yukarı kaydır",
+    "picturesOnly": "Mobil verini korumak için yalnızca resimler.",
+    "playAnyway": "Klipleri oynat",
+    "mobileData": "Mobil veriyle klipler",
+    "mobileDataHint": "Wi-Fi olmadan yapımlar arasında kaydırırken. Bir klip yaklaşık 5 MB harcar.",
+    "nothing": "Burada henüz keşfedilecek bir şey yok.",
+    "soundOn": "Sesi aç",
+    "soundOff": "Sesi kapat"
   }
 }

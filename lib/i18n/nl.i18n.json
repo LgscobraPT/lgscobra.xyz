@@ -2915,5 +2915,18 @@
     "shortest": "De kortste duurt ${time}.",
     "giveTime": "Maak er ${time} van",
     "failed": "De titels konden niet worden geladen."
+  },
+  "swipe": {
+    "title": "Veeg en ontdek",
+    "homeHint": "Elke veeg toont een stukje van een andere titel",
+    "everything": "Alles",
+    "next": "Veeg omhoog voor de volgende",
+    "picturesOnly": "Alleen beelden, om mobiele data te sparen.",
+    "playAnyway": "Fragmenten afspelen",
+    "mobileData": "Fragmenten via mobiele data",
+    "mobileDataHint": "Als je zonder wifi door titels veegt. Een fragment kost ongeveer 5 MB.",
+    "nothing": "Hier valt nog niets te ontdekken.",
+    "soundOn": "Geluid aanzetten",
+    "soundOff": "Geluid uitzetten"
   }
 }

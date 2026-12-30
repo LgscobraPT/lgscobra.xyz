@@ -2915,5 +2915,18 @@
     "shortest": "The shortest one takes ${time}.",
     "giveTime": "Make it ${time}",
     "failed": "The titles could not be loaded."
+  },
+  "swipe": {
+    "title": "Swipe and discover",
+    "homeHint": "Every swipe shows a piece of another title",
+    "everything": "All",
+    "next": "Swipe up for another one",
+    "picturesOnly": "Only pictures, to spare your mobile data.",
+    "playAnyway": "Play clips",
+    "mobileData": "Clips on mobile data",
+    "mobileDataHint": "When you swipe through titles without Wi-Fi. A clip takes about 5 MB.",
+    "nothing": "There is nothing to discover here yet.",
+    "soundOn": "Turn sound on",
+    "soundOff": "Turn sound off"
   }
 }

@@ -98,6 +98,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$ja addServer = _Translations$addServer$ja._(_root);
 	@override late final _Translations$pauseScreen$ja pauseScreen = _Translations$pauseScreen$ja._(_root);
 	@override late final _Translations$timePick$ja timePick = _Translations$timePick$ja._(_root);
+	@override late final _Translations$swipe$ja swipe = _Translations$swipe$ja._(_root);
 }
 
 // Path: cinema
@@ -2568,6 +2569,26 @@ class _Translations$timePick$ja extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'いちばん短い作品は${time}です。';
 	@override String giveTime({required Object time}) => '${time}にする';
 	@override String get failed => '作品を読み込めませんでした。';
+}
+
+// Path: swipe
+class _Translations$swipe$ja extends Translations$swipe$en {
+	_Translations$swipe$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'スワイプして見つける';
+	@override String get homeHint => 'スワイプするたびに別の作品の一場面が流れます';
+	@override String get everything => 'すべて';
+	@override String get next => '上にスワイプして次の作品へ';
+	@override String get picturesOnly => 'モバイルデータ節約のため、画像のみ表示しています。';
+	@override String get playAnyway => 'クリップを再生';
+	@override String get mobileData => 'モバイルデータでクリップを再生';
+	@override String get mobileDataHint => 'Wi-Fiなしで作品をスワイプするとき。クリップ1本で約5 MBです。';
+	@override String get nothing => 'ここにはまだ見つけるものがありません。';
+	@override String get soundOn => '音声をオンにする';
+	@override String get soundOff => '音声をオフにする';
 }
 
 // Path: appIcon.names
@@ -5915,6 +5936,17 @@ extension on TranslationsJa {
 			'timePick.shortest' => ({required Object time}) => 'いちばん短い作品は${time}です。',
 			'timePick.giveTime' => ({required Object time}) => '${time}にする',
 			'timePick.failed' => '作品を読み込めませんでした。',
+			'swipe.title' => 'スワイプして見つける',
+			'swipe.homeHint' => 'スワイプするたびに別の作品の一場面が流れます',
+			'swipe.everything' => 'すべて',
+			'swipe.next' => '上にスワイプして次の作品へ',
+			'swipe.picturesOnly' => 'モバイルデータ節約のため、画像のみ表示しています。',
+			'swipe.playAnyway' => 'クリップを再生',
+			'swipe.mobileData' => 'モバイルデータでクリップを再生',
+			'swipe.mobileDataHint' => 'Wi-Fiなしで作品をスワイプするとき。クリップ1本で約5 MBです。',
+			'swipe.nothing' => 'ここにはまだ見つけるものがありません。',
+			'swipe.soundOn' => '音声をオンにする',
+			'swipe.soundOff' => '音声をオフにする',
 			_ => null,
 		};
 	}

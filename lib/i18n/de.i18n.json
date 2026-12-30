@@ -2915,5 +2915,18 @@
     "shortest": "Der kürzeste Titel dauert ${time}.",
     "giveTime": "Auf ${time} stellen",
     "failed": "Die Titel konnten nicht geladen werden."
+  },
+  "swipe": {
+    "title": "Wischen und entdecken",
+    "homeHint": "Jedes Wischen zeigt ein Stück eines anderen Titels",
+    "everything": "Alle",
+    "next": "Nach oben wischen für den nächsten",
+    "picturesOnly": "Nur Bilder, um mobile Daten zu sparen.",
+    "playAnyway": "Ausschnitte abspielen",
+    "mobileData": "Ausschnitte über mobile Daten",
+    "mobileDataHint": "Beim Wischen durch die Titel ohne WLAN. Ein Ausschnitt braucht etwa 5 MB.",
+    "nothing": "Hier gibt es noch nichts zu entdecken.",
+    "soundOn": "Ton einschalten",
+    "soundOff": "Ton ausschalten"
   }
 }

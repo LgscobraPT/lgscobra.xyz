@@ -98,6 +98,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$es addServer = _Translations$addServer$es._(_root);
 	@override late final _Translations$pauseScreen$es pauseScreen = _Translations$pauseScreen$es._(_root);
 	@override late final _Translations$timePick$es timePick = _Translations$timePick$es._(_root);
+	@override late final _Translations$swipe$es swipe = _Translations$swipe$es._(_root);
 }
 
 // Path: cinema
@@ -2579,6 +2580,26 @@ class _Translations$timePick$es extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'La más corta dura ${time}.';
 	@override String giveTime({required Object time}) => 'Poner ${time}';
 	@override String get failed => 'No se pudieron cargar los títulos.';
+}
+
+// Path: swipe
+class _Translations$swipe$es extends Translations$swipe$en {
+	_Translations$swipe$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Desliza y descubre';
+	@override String get homeHint => 'Cada gesto muestra un trozo de otro título';
+	@override String get everything => 'Todo';
+	@override String get next => 'Desliza hacia arriba para ver otro';
+	@override String get picturesOnly => 'Solo imágenes, para ahorrar tus datos móviles.';
+	@override String get playAnyway => 'Ver fragmentos';
+	@override String get mobileData => 'Fragmentos con datos móviles';
+	@override String get mobileDataHint => 'Al deslizar por los títulos sin wifi. Un fragmento gasta unos 5 MB.';
+	@override String get nothing => 'Todavía no hay nada que descubrir aquí.';
+	@override String get soundOn => 'Activar el sonido';
+	@override String get soundOff => 'Quitar el sonido';
 }
 
 // Path: appIcon.names
@@ -5928,6 +5949,17 @@ extension on TranslationsEs {
 			'timePick.shortest' => ({required Object time}) => 'La más corta dura ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Poner ${time}',
 			'timePick.failed' => 'No se pudieron cargar los títulos.',
+			'swipe.title' => 'Desliza y descubre',
+			'swipe.homeHint' => 'Cada gesto muestra un trozo de otro título',
+			'swipe.everything' => 'Todo',
+			'swipe.next' => 'Desliza hacia arriba para ver otro',
+			'swipe.picturesOnly' => 'Solo imágenes, para ahorrar tus datos móviles.',
+			'swipe.playAnyway' => 'Ver fragmentos',
+			'swipe.mobileData' => 'Fragmentos con datos móviles',
+			'swipe.mobileDataHint' => 'Al deslizar por los títulos sin wifi. Un fragmento gasta unos 5 MB.',
+			'swipe.nothing' => 'Todavía no hay nada que descubrir aquí.',
+			'swipe.soundOn' => 'Activar el sonido',
+			'swipe.soundOff' => 'Quitar el sonido',
 			_ => null,
 		};
 	}

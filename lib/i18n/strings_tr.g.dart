@@ -98,6 +98,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$tr addServer = _Translations$addServer$tr._(_root);
 	@override late final _Translations$pauseScreen$tr pauseScreen = _Translations$pauseScreen$tr._(_root);
 	@override late final _Translations$timePick$tr timePick = _Translations$timePick$tr._(_root);
+	@override late final _Translations$swipe$tr swipe = _Translations$swipe$tr._(_root);
 }
 
 // Path: cinema
@@ -2579,6 +2580,26 @@ class _Translations$timePick$tr extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'En kısası ${time} sürüyor.';
 	@override String giveTime({required Object time}) => '${time} yap';
 	@override String get failed => 'Başlıklar yüklenemedi.';
+}
+
+// Path: swipe
+class _Translations$swipe$tr extends Translations$swipe$en {
+	_Translations$swipe$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kaydır ve keşfet';
+	@override String get homeHint => 'Her kaydırma başka bir yapımdan bir parça gösterir';
+	@override String get everything => 'Tümü';
+	@override String get next => 'Bir sonraki için yukarı kaydır';
+	@override String get picturesOnly => 'Mobil verini korumak için yalnızca resimler.';
+	@override String get playAnyway => 'Klipleri oynat';
+	@override String get mobileData => 'Mobil veriyle klipler';
+	@override String get mobileDataHint => 'Wi-Fi olmadan yapımlar arasında kaydırırken. Bir klip yaklaşık 5 MB harcar.';
+	@override String get nothing => 'Burada henüz keşfedilecek bir şey yok.';
+	@override String get soundOn => 'Sesi aç';
+	@override String get soundOff => 'Sesi kapat';
 }
 
 // Path: appIcon.names
@@ -5928,6 +5949,17 @@ extension on TranslationsTr {
 			'timePick.shortest' => ({required Object time}) => 'En kısası ${time} sürüyor.',
 			'timePick.giveTime' => ({required Object time}) => '${time} yap',
 			'timePick.failed' => 'Başlıklar yüklenemedi.',
+			'swipe.title' => 'Kaydır ve keşfet',
+			'swipe.homeHint' => 'Her kaydırma başka bir yapımdan bir parça gösterir',
+			'swipe.everything' => 'Tümü',
+			'swipe.next' => 'Bir sonraki için yukarı kaydır',
+			'swipe.picturesOnly' => 'Mobil verini korumak için yalnızca resimler.',
+			'swipe.playAnyway' => 'Klipleri oynat',
+			'swipe.mobileData' => 'Mobil veriyle klipler',
+			'swipe.mobileDataHint' => 'Wi-Fi olmadan yapımlar arasında kaydırırken. Bir klip yaklaşık 5 MB harcar.',
+			'swipe.nothing' => 'Burada henüz keşfedilecek bir şey yok.',
+			'swipe.soundOn' => 'Sesi aç',
+			'swipe.soundOff' => 'Sesi kapat',
 			_ => null,
 		};
 	}

@@ -98,6 +98,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$sv addServer = _Translations$addServer$sv._(_root);
 	@override late final _Translations$pauseScreen$sv pauseScreen = _Translations$pauseScreen$sv._(_root);
 	@override late final _Translations$timePick$sv timePick = _Translations$timePick$sv._(_root);
+	@override late final _Translations$swipe$sv swipe = _Translations$swipe$sv._(_root);
 }
 
 // Path: cinema
@@ -2579,6 +2580,26 @@ class _Translations$timePick$sv extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'Den kortaste tar ${time}.';
 	@override String giveTime({required Object time}) => 'Ändra till ${time}';
 	@override String get failed => 'Titlarna kunde inte läsas in.';
+}
+
+// Path: swipe
+class _Translations$swipe$sv extends Translations$swipe$en {
+	_Translations$swipe$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Svep och upptäck';
+	@override String get homeHint => 'Varje svep visar en bit av en annan titel';
+	@override String get everything => 'Alla';
+	@override String get next => 'Svep uppåt för att se en ny';
+	@override String get picturesOnly => 'Bara bilder, för att spara mobildata.';
+	@override String get playAnyway => 'Spela klipp';
+	@override String get mobileData => 'Klipp på mobildata';
+	@override String get mobileDataHint => 'När du sveper bland titlar utan wifi. Ett klipp drar ungefär 5 MB.';
+	@override String get nothing => 'Det finns inget att upptäcka här än.';
+	@override String get soundOn => 'Slå på ljudet';
+	@override String get soundOff => 'Stäng av ljudet';
 }
 
 // Path: appIcon.names
@@ -5928,6 +5949,17 @@ extension on TranslationsSv {
 			'timePick.shortest' => ({required Object time}) => 'Den kortaste tar ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Ändra till ${time}',
 			'timePick.failed' => 'Titlarna kunde inte läsas in.',
+			'swipe.title' => 'Svep och upptäck',
+			'swipe.homeHint' => 'Varje svep visar en bit av en annan titel',
+			'swipe.everything' => 'Alla',
+			'swipe.next' => 'Svep uppåt för att se en ny',
+			'swipe.picturesOnly' => 'Bara bilder, för att spara mobildata.',
+			'swipe.playAnyway' => 'Spela klipp',
+			'swipe.mobileData' => 'Klipp på mobildata',
+			'swipe.mobileDataHint' => 'När du sveper bland titlar utan wifi. Ett klipp drar ungefär 5 MB.',
+			'swipe.nothing' => 'Det finns inget att upptäcka här än.',
+			'swipe.soundOn' => 'Slå på ljudet',
+			'swipe.soundOff' => 'Stäng av ljudet',
 			_ => null,
 		};
 	}

@@ -98,6 +98,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$bg addServer = _Translations$addServer$bg._(_root);
 	@override late final _Translations$pauseScreen$bg pauseScreen = _Translations$pauseScreen$bg._(_root);
 	@override late final _Translations$timePick$bg timePick = _Translations$timePick$bg._(_root);
+	@override late final _Translations$swipe$bg swipe = _Translations$swipe$bg._(_root);
 }
 
 // Path: cinema
@@ -2579,6 +2580,26 @@ class _Translations$timePick$bg extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'Най-краткото е ${time}.';
 	@override String giveTime({required Object time}) => 'Задай ${time}';
 	@override String get failed => 'Заглавията не можаха да се заредят.';
+}
+
+// Path: swipe
+class _Translations$swipe$bg extends Translations$swipe$en {
+	_Translations$swipe$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Плъзгай и откривай';
+	@override String get homeHint => 'Всяко плъзгане показва откъс от друго заглавие';
+	@override String get everything => 'Всички';
+	@override String get next => 'Плъзни нагоре за следващото';
+	@override String get picturesOnly => 'Само картини, за да пестим мобилни данни.';
+	@override String get playAnyway => 'Пускай откъси';
+	@override String get mobileData => 'Откъси с мобилни данни';
+	@override String get mobileDataHint => 'Когато разглеждаш заглавия без Wi-Fi. Един откъс е около 5 MB.';
+	@override String get nothing => 'Тук още няма нищо за откриване.';
+	@override String get soundOn => 'Включи звука';
+	@override String get soundOff => 'Изключи звука';
 }
 
 // Path: appIcon.names
@@ -5928,6 +5949,17 @@ extension on TranslationsBg {
 			'timePick.shortest' => ({required Object time}) => 'Най-краткото е ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Задай ${time}',
 			'timePick.failed' => 'Заглавията не можаха да се заредят.',
+			'swipe.title' => 'Плъзгай и откривай',
+			'swipe.homeHint' => 'Всяко плъзгане показва откъс от друго заглавие',
+			'swipe.everything' => 'Всички',
+			'swipe.next' => 'Плъзни нагоре за следващото',
+			'swipe.picturesOnly' => 'Само картини, за да пестим мобилни данни.',
+			'swipe.playAnyway' => 'Пускай откъси',
+			'swipe.mobileData' => 'Откъси с мобилни данни',
+			'swipe.mobileDataHint' => 'Когато разглеждаш заглавия без Wi-Fi. Един откъс е около 5 MB.',
+			'swipe.nothing' => 'Тук още няма нищо за откриване.',
+			'swipe.soundOn' => 'Включи звука',
+			'swipe.soundOff' => 'Изключи звука',
 			_ => null,
 		};
 	}

@@ -98,6 +98,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$nb addServer = _Translations$addServer$nb._(_root);
 	@override late final _Translations$pauseScreen$nb pauseScreen = _Translations$pauseScreen$nb._(_root);
 	@override late final _Translations$timePick$nb timePick = _Translations$timePick$nb._(_root);
+	@override late final _Translations$swipe$nb swipe = _Translations$swipe$nb._(_root);
 }
 
 // Path: cinema
@@ -2579,6 +2580,26 @@ class _Translations$timePick$nb extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'Den korteste varer ${time}.';
 	@override String giveTime({required Object time}) => 'Endre til ${time}';
 	@override String get failed => 'Titlene kunne ikke lastes inn.';
+}
+
+// Path: swipe
+class _Translations$swipe$nb extends Translations$swipe$en {
+	_Translations$swipe$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sveip og oppdag';
+	@override String get homeHint => 'Hvert sveip viser en bit av en annen tittel';
+	@override String get everything => 'Alle';
+	@override String get next => 'Sveip opp for å se en ny';
+	@override String get picturesOnly => 'Bare bilder, for å spare mobildata.';
+	@override String get playAnyway => 'Spill av klipp';
+	@override String get mobileData => 'Klipp på mobildata';
+	@override String get mobileDataHint => 'Når du sveiper gjennom titler uten Wi-Fi. Et klipp bruker omtrent 5 MB.';
+	@override String get nothing => 'Det er ingenting å oppdage her ennå.';
+	@override String get soundOn => 'Slå på lyden';
+	@override String get soundOff => 'Slå av lyden';
 }
 
 // Path: appIcon.names
@@ -5928,6 +5949,17 @@ extension on TranslationsNb {
 			'timePick.shortest' => ({required Object time}) => 'Den korteste varer ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Endre til ${time}',
 			'timePick.failed' => 'Titlene kunne ikke lastes inn.',
+			'swipe.title' => 'Sveip og oppdag',
+			'swipe.homeHint' => 'Hvert sveip viser en bit av en annen tittel',
+			'swipe.everything' => 'Alle',
+			'swipe.next' => 'Sveip opp for å se en ny',
+			'swipe.picturesOnly' => 'Bare bilder, for å spare mobildata.',
+			'swipe.playAnyway' => 'Spill av klipp',
+			'swipe.mobileData' => 'Klipp på mobildata',
+			'swipe.mobileDataHint' => 'Når du sveiper gjennom titler uten Wi-Fi. Et klipp bruker omtrent 5 MB.',
+			'swipe.nothing' => 'Det er ingenting å oppdage her ennå.',
+			'swipe.soundOn' => 'Slå på lyden',
+			'swipe.soundOff' => 'Slå av lyden',
 			_ => null,
 		};
 	}

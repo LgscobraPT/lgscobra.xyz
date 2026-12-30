@@ -2915,5 +2915,18 @@
     "shortest": "Le plus court dure ${time}.",
     "giveTime": "Passer à ${time}",
     "failed": "Impossible de charger les titres."
+  },
+  "swipe": {
+    "title": "Balayer et découvrir",
+    "homeHint": "Chaque geste montre un bout d'un autre titre",
+    "everything": "Tout",
+    "next": "Balayez vers le haut pour en voir un autre",
+    "picturesOnly": "Images seulement, pour économiser vos données mobiles.",
+    "playAnyway": "Lire les extraits",
+    "mobileData": "Extraits en données mobiles",
+    "mobileDataHint": "Quand vous parcourez les titres sans Wi-Fi. Un extrait utilise environ 5 Mo.",
+    "nothing": "Il n'y a encore rien à découvrir ici.",
+    "soundOn": "Activer le son",
+    "soundOff": "Couper le son"
   }
 }

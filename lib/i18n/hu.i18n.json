@@ -2915,5 +2915,18 @@
     "shortest": "A legrövidebb ${time}.",
     "giveTime": "Legyen ${time}",
     "failed": "A címeket nem sikerült betölteni."
+  },
+  "swipe": {
+    "title": "Húzd és fedezd fel",
+    "homeHint": "Minden húzás egy másik cím részletét mutatja",
+    "everything": "Összes",
+    "next": "Húzd felfelé a következőért",
+    "picturesOnly": "Csak képek, hogy kíméljük a mobiladatot.",
+    "playAnyway": "Részletek lejátszása",
+    "mobileData": "Részletek mobiladattal",
+    "mobileDataHint": "Amikor Wi-Fi nélkül lapozol a címek között. Egy részlet körülbelül 5 MB.",
+    "nothing": "Itt még nincs mit felfedezni.",
+    "soundOn": "Hang bekapcsolása",
+    "soundOff": "Hang kikapcsolása"
   }
 }

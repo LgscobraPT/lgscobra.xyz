@@ -98,6 +98,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$ru addServer = _Translations$addServer$ru._(_root);
 	@override late final _Translations$pauseScreen$ru pauseScreen = _Translations$pauseScreen$ru._(_root);
 	@override late final _Translations$timePick$ru timePick = _Translations$timePick$ru._(_root);
+	@override late final _Translations$swipe$ru swipe = _Translations$swipe$ru._(_root);
 }
 
 // Path: cinema
@@ -2601,6 +2602,26 @@ class _Translations$timePick$ru extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'Самое короткое длится ${time}.';
 	@override String giveTime({required Object time}) => 'Поставить ${time}';
 	@override String get failed => 'Не удалось загрузить названия.';
+}
+
+// Path: swipe
+class _Translations$swipe$ru extends Translations$swipe$en {
+	_Translations$swipe$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Листай и открывай';
+	@override String get homeHint => 'Каждый жест показывает отрывок другого фильма или сериала';
+	@override String get everything => 'Всё';
+	@override String get next => 'Проведите вверх, чтобы увидеть следующий';
+	@override String get picturesOnly => 'Только картинки, чтобы беречь мобильный трафик.';
+	@override String get playAnyway => 'Показывать отрывки';
+	@override String get mobileData => 'Отрывки через мобильную сеть';
+	@override String get mobileDataHint => 'Когда вы листаете без Wi-Fi. Отрывок занимает около 5 МБ.';
+	@override String get nothing => 'Здесь пока нечего открывать.';
+	@override String get soundOn => 'Включить звук';
+	@override String get soundOff => 'Выключить звук';
 }
 
 // Path: appIcon.names
@@ -5954,6 +5975,17 @@ extension on TranslationsRu {
 			'timePick.shortest' => ({required Object time}) => 'Самое короткое длится ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Поставить ${time}',
 			'timePick.failed' => 'Не удалось загрузить названия.',
+			'swipe.title' => 'Листай и открывай',
+			'swipe.homeHint' => 'Каждый жест показывает отрывок другого фильма или сериала',
+			'swipe.everything' => 'Всё',
+			'swipe.next' => 'Проведите вверх, чтобы увидеть следующий',
+			'swipe.picturesOnly' => 'Только картинки, чтобы беречь мобильный трафик.',
+			'swipe.playAnyway' => 'Показывать отрывки',
+			'swipe.mobileData' => 'Отрывки через мобильную сеть',
+			'swipe.mobileDataHint' => 'Когда вы листаете без Wi-Fi. Отрывок занимает около 5 МБ.',
+			'swipe.nothing' => 'Здесь пока нечего открывать.',
+			'swipe.soundOn' => 'Включить звук',
+			'swipe.soundOff' => 'Выключить звук',
 			_ => null,
 		};
 	}

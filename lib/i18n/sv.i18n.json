@@ -2915,5 +2915,18 @@
     "shortest": "Den kortaste tar ${time}.",
     "giveTime": "Ändra till ${time}",
     "failed": "Titlarna kunde inte läsas in."
+  },
+  "swipe": {
+    "title": "Svep och upptäck",
+    "homeHint": "Varje svep visar en bit av en annan titel",
+    "everything": "Alla",
+    "next": "Svep uppåt för att se en ny",
+    "picturesOnly": "Bara bilder, för att spara mobildata.",
+    "playAnyway": "Spela klipp",
+    "mobileData": "Klipp på mobildata",
+    "mobileDataHint": "När du sveper bland titlar utan wifi. Ett klipp drar ungefär 5 MB.",
+    "nothing": "Det finns inget att upptäcka här än.",
+    "soundOn": "Slå på ljudet",
+    "soundOff": "Stäng av ljudet"
   }
 }

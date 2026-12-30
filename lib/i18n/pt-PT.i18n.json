@@ -2915,5 +2915,18 @@
     "shortest": "O mais curto demora ${time}.",
     "giveTime": "Pôr ${time}",
     "failed": "Não foi possível carregar os títulos."
+  },
+  "swipe": {
+    "title": "Desliza e descobre",
+    "homeHint": "Cada gesto mostra um bocado de outro título",
+    "everything": "Tudo",
+    "next": "Desliza para cima para ver outro",
+    "picturesOnly": "Só imagens, para poupar os teus dados móveis.",
+    "playAnyway": "Ver excertos",
+    "mobileData": "Excertos com dados móveis",
+    "mobileDataHint": "Ao deslizar pelos títulos sem Wi-Fi. Um excerto gasta cerca de 5 MB.",
+    "nothing": "Ainda não há nada para descobrir aqui.",
+    "soundOn": "Ligar o som",
+    "soundOff": "Desligar o som"
   }
 }

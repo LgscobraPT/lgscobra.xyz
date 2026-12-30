@@ -98,6 +98,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$uz addServer = _Translations$addServer$uz._(_root);
 	@override late final _Translations$pauseScreen$uz pauseScreen = _Translations$pauseScreen$uz._(_root);
 	@override late final _Translations$timePick$uz timePick = _Translations$timePick$uz._(_root);
+	@override late final _Translations$swipe$uz swipe = _Translations$swipe$uz._(_root);
 }
 
 // Path: cinema
@@ -2579,6 +2580,26 @@ class _Translations$timePick$uz extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'Eng qisqasi ${time} davom etadi.';
 	@override String giveTime({required Object time}) => '${time} qilish';
 	@override String get failed => 'Nomlarni yuklab bo‘lmadi.';
+}
+
+// Path: swipe
+class _Translations$swipe$uz extends Translations$swipe$en {
+	_Translations$swipe$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Suring va kashf eting';
+	@override String get homeHint => 'Har bir surish boshqa asardan parcha ko‘rsatadi';
+	@override String get everything => 'Hammasi';
+	@override String get next => 'Keyingisi uchun yuqoriga suring';
+	@override String get picturesOnly => 'Mobil internetni tejash uchun faqat rasmlar.';
+	@override String get playAnyway => 'Parchalarni ijro etish';
+	@override String get mobileData => 'Mobil internetda parchalar';
+	@override String get mobileDataHint => 'Wi-Fi bo‘lmaganda asarlarni varaqlaganda. Bitta parcha taxminan 5 MB sarflaydi.';
+	@override String get nothing => 'Bu yerda hali kashf etadigan narsa yo‘q.';
+	@override String get soundOn => 'Ovozni yoqish';
+	@override String get soundOff => 'Ovozni o‘chirish';
 }
 
 // Path: appIcon.names
@@ -5928,6 +5949,17 @@ extension on TranslationsUz {
 			'timePick.shortest' => ({required Object time}) => 'Eng qisqasi ${time} davom etadi.',
 			'timePick.giveTime' => ({required Object time}) => '${time} qilish',
 			'timePick.failed' => 'Nomlarni yuklab bo‘lmadi.',
+			'swipe.title' => 'Suring va kashf eting',
+			'swipe.homeHint' => 'Har bir surish boshqa asardan parcha ko‘rsatadi',
+			'swipe.everything' => 'Hammasi',
+			'swipe.next' => 'Keyingisi uchun yuqoriga suring',
+			'swipe.picturesOnly' => 'Mobil internetni tejash uchun faqat rasmlar.',
+			'swipe.playAnyway' => 'Parchalarni ijro etish',
+			'swipe.mobileData' => 'Mobil internetda parchalar',
+			'swipe.mobileDataHint' => 'Wi-Fi bo‘lmaganda asarlarni varaqlaganda. Bitta parcha taxminan 5 MB sarflaydi.',
+			'swipe.nothing' => 'Bu yerda hali kashf etadigan narsa yo‘q.',
+			'swipe.soundOn' => 'Ovozni yoqish',
+			'swipe.soundOff' => 'Ovozni o‘chirish',
 			_ => null,
 		};
 	}

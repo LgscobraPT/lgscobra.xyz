@@ -98,6 +98,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$addServer$zh addServer = Translations$addServer$zh.internal(_root);
 	@override late final Translations$pauseScreen$zh pauseScreen = Translations$pauseScreen$zh.internal(_root);
 	@override late final Translations$timePick$zh timePick = Translations$timePick$zh.internal(_root);
+	@override late final Translations$swipe$zh swipe = Translations$swipe$zh.internal(_root);
 }
 
 // Path: cinema
@@ -2568,6 +2569,26 @@ class Translations$timePick$zh extends Translations$timePick$en {
 	@override String shortest({required Object time}) => '最短的一部要${time}。';
 	@override String giveTime({required Object time}) => '改为${time}';
 	@override String get failed => '无法加载影片。';
+}
+
+// Path: swipe
+class Translations$swipe$zh extends Translations$swipe$en {
+	Translations$swipe$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '滑动发现';
+	@override String get homeHint => '每次滑动都会播放另一部作品的片段';
+	@override String get everything => '全部';
+	@override String get next => '向上滑动查看下一部';
+	@override String get picturesOnly => '仅显示图片，以节省移动数据。';
+	@override String get playAnyway => '播放片段';
+	@override String get mobileData => '使用移动数据播放片段';
+	@override String get mobileDataHint => '在没有 Wi-Fi 时滑动浏览作品。一个片段约 5 MB。';
+	@override String get nothing => '这里还没有可发现的内容。';
+	@override String get soundOn => '打开声音';
+	@override String get soundOff => '关闭声音';
 }
 
 // Path: appIcon.names
@@ -5915,6 +5936,17 @@ extension on TranslationsZh {
 			'timePick.shortest' => ({required Object time}) => '最短的一部要${time}。',
 			'timePick.giveTime' => ({required Object time}) => '改为${time}',
 			'timePick.failed' => '无法加载影片。',
+			'swipe.title' => '滑动发现',
+			'swipe.homeHint' => '每次滑动都会播放另一部作品的片段',
+			'swipe.everything' => '全部',
+			'swipe.next' => '向上滑动查看下一部',
+			'swipe.picturesOnly' => '仅显示图片，以节省移动数据。',
+			'swipe.playAnyway' => '播放片段',
+			'swipe.mobileData' => '使用移动数据播放片段',
+			'swipe.mobileDataHint' => '在没有 Wi-Fi 时滑动浏览作品。一个片段约 5 MB。',
+			'swipe.nothing' => '这里还没有可发现的内容。',
+			'swipe.soundOn' => '打开声音',
+			'swipe.soundOff' => '关闭声音',
 			_ => null,
 		};
 	}

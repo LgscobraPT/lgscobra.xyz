@@ -2915,5 +2915,18 @@
     "shortest": "Il più breve dura ${time}.",
     "giveTime": "Imposta ${time}",
     "failed": "Impossibile caricare i titoli."
+  },
+  "swipe": {
+    "title": "Scorri e scopri",
+    "homeHint": "Ogni gesto mostra un pezzo di un altro titolo",
+    "everything": "Tutto",
+    "next": "Scorri verso l'alto per vederne un altro",
+    "picturesOnly": "Solo immagini, per risparmiare i dati mobili.",
+    "playAnyway": "Guarda gli estratti",
+    "mobileData": "Estratti con dati mobili",
+    "mobileDataHint": "Quando scorri i titoli senza Wi-Fi. Un estratto consuma circa 5 MB.",
+    "nothing": "Qui non c'è ancora niente da scoprire.",
+    "soundOn": "Attiva l'audio",
+    "soundOff": "Disattiva l'audio"
   }
 }

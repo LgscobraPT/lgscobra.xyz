@@ -98,6 +98,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$hu addServer = _Translations$addServer$hu._(_root);
 	@override late final _Translations$pauseScreen$hu pauseScreen = _Translations$pauseScreen$hu._(_root);
 	@override late final _Translations$timePick$hu timePick = _Translations$timePick$hu._(_root);
+	@override late final _Translations$swipe$hu swipe = _Translations$swipe$hu._(_root);
 }
 
 // Path: cinema
@@ -2579,6 +2580,26 @@ class _Translations$timePick$hu extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'A legrövidebb ${time}.';
 	@override String giveTime({required Object time}) => 'Legyen ${time}';
 	@override String get failed => 'A címeket nem sikerült betölteni.';
+}
+
+// Path: swipe
+class _Translations$swipe$hu extends Translations$swipe$en {
+	_Translations$swipe$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Húzd és fedezd fel';
+	@override String get homeHint => 'Minden húzás egy másik cím részletét mutatja';
+	@override String get everything => 'Összes';
+	@override String get next => 'Húzd felfelé a következőért';
+	@override String get picturesOnly => 'Csak képek, hogy kíméljük a mobiladatot.';
+	@override String get playAnyway => 'Részletek lejátszása';
+	@override String get mobileData => 'Részletek mobiladattal';
+	@override String get mobileDataHint => 'Amikor Wi-Fi nélkül lapozol a címek között. Egy részlet körülbelül 5 MB.';
+	@override String get nothing => 'Itt még nincs mit felfedezni.';
+	@override String get soundOn => 'Hang bekapcsolása';
+	@override String get soundOff => 'Hang kikapcsolása';
 }
 
 // Path: appIcon.names
@@ -5928,6 +5949,17 @@ extension on TranslationsHu {
 			'timePick.shortest' => ({required Object time}) => 'A legrövidebb ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Legyen ${time}',
 			'timePick.failed' => 'A címeket nem sikerült betölteni.',
+			'swipe.title' => 'Húzd és fedezd fel',
+			'swipe.homeHint' => 'Minden húzás egy másik cím részletét mutatja',
+			'swipe.everything' => 'Összes',
+			'swipe.next' => 'Húzd felfelé a következőért',
+			'swipe.picturesOnly' => 'Csak képek, hogy kíméljük a mobiladatot.',
+			'swipe.playAnyway' => 'Részletek lejátszása',
+			'swipe.mobileData' => 'Részletek mobiladattal',
+			'swipe.mobileDataHint' => 'Amikor Wi-Fi nélkül lapozol a címek között. Egy részlet körülbelül 5 MB.',
+			'swipe.nothing' => 'Itt még nincs mit felfedezni.',
+			'swipe.soundOn' => 'Hang bekapcsolása',
+			'swipe.soundOff' => 'Hang kikapcsolása',
 			_ => null,
 		};
 	}

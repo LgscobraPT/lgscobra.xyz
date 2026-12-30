@@ -98,6 +98,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$az addServer = _Translations$addServer$az._(_root);
 	@override late final _Translations$pauseScreen$az pauseScreen = _Translations$pauseScreen$az._(_root);
 	@override late final _Translations$timePick$az timePick = _Translations$timePick$az._(_root);
+	@override late final _Translations$swipe$az swipe = _Translations$swipe$az._(_root);
 }
 
 // Path: cinema
@@ -2579,6 +2580,26 @@ class _Translations$timePick$az extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'Ən qısası ${time} çəkir.';
 	@override String giveTime({required Object time}) => '${time} et';
 	@override String get failed => 'Başlıqlar yüklənmədi.';
+}
+
+// Path: swipe
+class _Translations$swipe$az extends Translations$swipe$en {
+	_Translations$swipe$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sürüşdür və kəşf et';
+	@override String get homeHint => 'Hər sürüşdürmə başqa bir addan parça göstərir';
+	@override String get everything => 'Hamısı';
+	@override String get next => 'Növbətisi üçün yuxarı sürüşdür';
+	@override String get picturesOnly => 'Mobil datanı qorumaq üçün yalnız şəkillər.';
+	@override String get playAnyway => 'Parçaları oynat';
+	@override String get mobileData => 'Mobil data ilə parçalar';
+	@override String get mobileDataHint => 'Wi-Fi olmadan adlar arasında sürüşdürəndə. Bir parça təxminən 5 MB aparır.';
+	@override String get nothing => 'Burada hələ kəşf ediləcək bir şey yoxdur.';
+	@override String get soundOn => 'Səsi aç';
+	@override String get soundOff => 'Səsi bağla';
 }
 
 // Path: appIcon.names
@@ -5928,6 +5949,17 @@ extension on TranslationsAz {
 			'timePick.shortest' => ({required Object time}) => 'Ən qısası ${time} çəkir.',
 			'timePick.giveTime' => ({required Object time}) => '${time} et',
 			'timePick.failed' => 'Başlıqlar yüklənmədi.',
+			'swipe.title' => 'Sürüşdür və kəşf et',
+			'swipe.homeHint' => 'Hər sürüşdürmə başqa bir addan parça göstərir',
+			'swipe.everything' => 'Hamısı',
+			'swipe.next' => 'Növbətisi üçün yuxarı sürüşdür',
+			'swipe.picturesOnly' => 'Mobil datanı qorumaq üçün yalnız şəkillər.',
+			'swipe.playAnyway' => 'Parçaları oynat',
+			'swipe.mobileData' => 'Mobil data ilə parçalar',
+			'swipe.mobileDataHint' => 'Wi-Fi olmadan adlar arasında sürüşdürəndə. Bir parça təxminən 5 MB aparır.',
+			'swipe.nothing' => 'Burada hələ kəşf ediləcək bir şey yoxdur.',
+			'swipe.soundOn' => 'Səsi aç',
+			'swipe.soundOff' => 'Səsi bağla',
 			_ => null,
 		};
 	}
