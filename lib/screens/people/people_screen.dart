@@ -204,8 +204,9 @@ class _PeopleScreenState extends State<PeopleScreen> {
             final room = constraints.crossAxisExtent - 2 * edge;
             // Two beside each other on a phone would be too small to tell, and
             // one below the other would push everyone else off the screen.
-            if (room < 560 && watching.length > 1)
+            if (room < 560 && watching.length > 1) {
               return _buildStrip(context, board, watching, client, edge, room * 0.8);
+            }
             final columns = room < 560 ? 1 : math.max(2, (room + _gap) ~/ (330 + _gap));
             final width = (room - (columns - 1) * _gap) / columns;
             return SliverPadding(

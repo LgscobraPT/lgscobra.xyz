@@ -100,8 +100,11 @@ check("the series says which episode", (place["EpisodeId"], place["Number"], pla
 b.call("POST", f"/UserPlayedItems/{second['Id']}?userId={b.id}")
 check("what both watched is found", b.profile(a.id)["Shared"]["Series"] == 1)
 
-a.row("badges-main", {"badges": '{"night-owl":[1,"Alien"]}'})
-check("badges are passed on untouched", b.profile(a.id)["Badges"] == '{"night-owl":[1,"Alien"]}')
+badges = {"night-owl": [1, first["SeriesName"]], "triple-bill": [2, "Not on this server"], "early-bird": [3]}
+a.row("badges-main", {"badges": json.dumps(badges)})
+seen = json.loads(b.profile(a.id)["Badges"])
+check("badges are passed on, titles only where the other has them", seen == {**badges, "triple-bill": [2]})
+check("their owner gets them whole", json.loads(a.profile(a.id)["Badges"]) == badges)
 
 # Turning it off.
 a.call("POST", "/Sessions/Playing", {"ItemId": first["Id"], "PositionTicks": 0})

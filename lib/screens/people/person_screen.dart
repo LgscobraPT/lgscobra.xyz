@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
+import '../../badges/badge_shelf.dart';
+import '../../badges/earned_badges.dart';
 import '../../focus/focusable_button.dart';
 import '../../focus/key_event_utils.dart';
 import '../../focus/locked_hub_controller.dart';
@@ -344,8 +346,13 @@ class _PersonScreenState extends State<PersonScreen> {
         ),
       ];
     }
+    final badges = EarnedBadges.decode(profile.badges);
     return [
       inset(_Totals(profile: profile), top: 20),
+      if (!badges.isEmpty) ...[
+        inset(PeopleHeading(t.badges.title), top: 32),
+        inset(BadgeShelf(earned: badges), top: 16),
+      ],
       ?switcher,
       ..._buildSeries(context, board, profile, client, edge),
       _row('recent', t.people.recent, [for (final title in profile.recent) board.wholeTitleOf(title.itemId)], edge),

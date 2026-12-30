@@ -3029,5 +3029,92 @@
     "setUpFailed": "The add-on could not be installed. Check that your server can reach the internet and try again.",
     "setUpLate": "Jellyfin has not come back yet. Look at the server, then try again.",
     "setUpDone": "Profiles are on"
+  },
+  "badges": {
+    "title": "Badges",
+    "count": "${earned} of ${total}",
+    "none": "No badges yet",
+    "noneHint": "They turn up on their own while you watch.",
+    "toGet": "Still to get",
+    "newOne": "New badge",
+    "newOnes": "${n} new badges",
+    "newOnesHint": "For what you have watched and done so far",
+    "earned": "Earned on ${date}",
+    "earnedWith": "Earned on ${date} with ${title}",
+    "notYet": "Not earned yet",
+    "secret": "Secret",
+    "secretHint": "You will know what it is for once you have it.",
+    "yesOrNo": {
+      "name": "Judge and jury",
+      "how": "Say yes or no to 100 titles on the Requests page."
+    },
+    "seasonInADay": {
+      "name": "Just one more",
+      "how": "Watch a whole season in 24 hours."
+    },
+    "tripleBill": {
+      "name": "Triple bill",
+      "how": "Watch three films in 24 hours."
+    },
+    "nightOwl": {
+      "name": "Night owl",
+      "how": "Be watching between two and five in the morning."
+    },
+    "earlyBird": {
+      "name": "Sunny side up",
+      "how": "Be watching before eight in the morning."
+    },
+    "lightsOn": {
+      "name": "Lights on, please",
+      "how": "Watch some horror after midnight."
+    },
+    "ironBladder": {
+      "name": "Iron bladder",
+      "how": "Watch a film of three hours or more to the end."
+    },
+    "olderThanTv": {
+      "name": "Golden oldie",
+      "how": "Watch a film from before 1970."
+    },
+    "eatsAnything": {
+      "name": "Eats anything",
+      "how": "Watch something from 15 different genres."
+    },
+    "popcornForDinner": {
+      "name": "Popcorn for dinner",
+      "how": "Watch 100 films."
+    },
+    "nowWhat": {
+      "name": "Now what?",
+      "how": "Finish a series of 40 episodes or more."
+    },
+    "makeAWish": {
+      "name": "Make a wish",
+      "how": "Request ten titles."
+    },
+    "inGoodCompany": {
+      "name": "In good company",
+      "how": "Watch something with a friend in Watch Together."
+    },
+    "likeSardines": {
+      "name": "Packed like sardines",
+      "how": "Be five or more in one Watch Together room."
+    },
+    "toldYouSo": {
+      "name": "Told you so",
+      "how": "Win a movie night vote with your own suggestion."
+    },
+    "finishItTomorrow": {
+      "name": "I'll finish it tomorrow",
+      "how": "Leave ten titles halfway."
+    },
+    "theUsual": {
+      "name": "The usual",
+      "how": "Press play on the same title ten times."
+    },
+    "hidingFromTheFamily": {
+      "name": "Hiding from the family",
+      "how": "Watch something on Christmas Day."
+    }
   }
 }

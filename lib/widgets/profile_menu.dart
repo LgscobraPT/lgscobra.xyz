@@ -8,6 +8,9 @@ import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
+import '../badges/badge_case.dart';
+import '../badges/badge_kind.dart';
+import '../badges/badge_pin.dart';
 import '../focus/dpad_navigator.dart';
 import '../focus/focusable_button.dart';
 import '../focus/focusable_wrapper.dart';
@@ -20,6 +23,7 @@ import '../profiles/active_profile_provider.dart';
 import '../profiles/profile.dart';
 import '../profiles/profile_activation.dart';
 import '../profiles/profile_avatar.dart';
+import '../screens/badges/badges_screen.dart';
 import '../screens/companion_remote/mobile_remote_screen.dart';
 import '../screens/people/people_screen.dart';
 import '../screens/people/person_face.dart';
@@ -72,7 +76,7 @@ class ProfileMenuButton extends StatefulWidget {
   State<ProfileMenuButton> createState() => ProfileMenuButtonState();
 }
 
-enum _Choice { edit, add, manage, people, page, yearReview, settings, remote, refresh, fullscreen, logout }
+enum _Choice { edit, badges, add, manage, people, page, yearReview, settings, remote, refresh, fullscreen, logout }
 
 class ProfileMenuButtonState extends State<ProfileMenuButton> {
   final _picture = GlobalKey();
@@ -129,6 +133,8 @@ class ProfileMenuButtonState extends State<ProfileMenuButton> {
           showYearReview: widget.showYearReview,
           onComputer: widget.onRefresh != null,
           still: MediaQuery.disableAnimationsOf(context),
+          // The card is a page above the profile's own, so it is handed over.
+          badges: context.read<BadgeCase?>(),
           barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
         ),
       );
@@ -145,6 +151,8 @@ class ProfileMenuButtonState extends State<ProfileMenuButton> {
       case _Choice.edit:
         final active = context.read<ActiveProfileProvider>().active;
         if (active != null) unawaited(navigator.push(fadeRoute<void>(ProfileEditorScreen(profile: active))));
+      case _Choice.badges:
+        unawaited(openBadges(context));
       case _Choice.add:
         unawaited(navigator.push(fadeRoute<void>(const ProfileEditorScreen())));
       case _Choice.manage:
@@ -246,6 +254,7 @@ class _ProfileCardRoute extends PopupRoute<_Choice> {
     required this.showYearReview,
     required this.onComputer,
     required this.still,
+    required this.badges,
     required this.barrierLabel,
   });
 
@@ -257,6 +266,7 @@ class _ProfileCardRoute extends PopupRoute<_Choice> {
 
   /// No animation, as the system asks for.
   final bool still;
+  final BadgeCase? badges;
 
   @override
   final String barrierLabel;
@@ -281,6 +291,7 @@ class _ProfileCardRoute extends PopupRoute<_Choice> {
     runsServer: runsServer,
     showYearReview: showYearReview,
     onComputer: onComputer,
+    badges: badges,
   );
 }
 
@@ -292,6 +303,7 @@ class _ProfileCard extends StatefulWidget {
     required this.runsServer,
     required this.showYearReview,
     required this.onComputer,
+    required this.badges,
   });
 
   final Animation<double> animation;
@@ -304,6 +316,9 @@ class _ProfileCard extends StatefulWidget {
   final bool runsServer;
   final bool showYearReview;
   final bool onComputer;
+
+  /// Those of the profile the card was opened on.
+  final BadgeCase? badges;
 
   @override
   State<_ProfileCard> createState() => _ProfileCardState();
@@ -509,6 +524,10 @@ class _ProfileCardState extends State<_ProfileCard> with SingleTickerProviderSta
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _Rise(growth: widget.animation, order: 0, child: _buildName(context, arriving ?? active)),
+              if (widget.badges case final badges?) ...[
+                const SizedBox(height: 16),
+                _Rise(growth: widget.animation, order: 1, child: _buildBadges(context, badges)),
+              ],
               const SizedBox(height: 22),
               _Rise(growth: widget.animation, order: 1, child: _buildPeople(context, profiles, width - 2 * _padding)),
               const SizedBox(height: 20),
@@ -631,6 +650,69 @@ class _ProfileCardState extends State<_ProfileCard> with SingleTickerProviderSta
               ),
             ],
           ],
+        ),
+      ),
+    );
+  }
+
+  /// The latest pins, on the way to all of them.
+  Widget _buildBadges(BuildContext context, BadgeCase badges) {
+    const pin = 40.0;
+    const step = 31.0;
+    const most = 6;
+    final tk = tokens(context);
+    final earned = badges.earned;
+    final shown = earned.isEmpty ? BadgeKind.values.take(3) : earned.all.take(most).map((badge) => badge.kind);
+    final count = earned.isEmpty
+        ? t.badges.none
+        : t.badges.count(earned: earned.length, total: BadgeKind.values.length);
+    return AnimatedOpacity(
+      duration: tk.normal,
+      opacity: _arriving == null ? 1 : 0,
+      child: CardPressable(
+        label: t.badges.title,
+        value: count,
+        onTap: () => _choose(_Choice.badges),
+        radius: 22,
+        builder: (context, lit) => AnimatedContainer(
+          duration: tk.normal,
+          padding: const EdgeInsets.fromLTRB(14, 9, 10, 9),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(22),
+            color: tk.text.withValues(alpha: lit ? 0.12 : 0.055),
+          ),
+          child: Row(
+            children: [
+              SizedBox(
+                width: pin + (shown.length - 1) * step,
+                height: pin,
+                child: Stack(
+                  children: [
+                    // The latest lies on top.
+                    for (final (index, kind) in shown.indexed.toList().reversed)
+                      AnimatedPositioned(
+                        duration: tk.expressive,
+                        curve: Curves.easeOutBack,
+                        left: index * (lit ? step + 2.5 : step),
+                        child: BadgePin(kind, size: pin, earned: !earned.isEmpty),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  count,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.end,
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: lit ? tk.text : tk.textMuted),
+                ),
+              ),
+              const SizedBox(width: 2),
+              AppIcon(Symbols.chevron_right_rounded, size: 18, color: lit ? tk.text : tk.textMuted),
+            ],
+          ),
         ),
       ),
     );

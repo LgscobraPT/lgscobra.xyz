@@ -107,6 +107,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$swipe$pt_PT swipe = _Translations$swipe$pt_PT._(_root);
 	@override late final _Translations$finishLine$pt_PT finishLine = _Translations$finishLine$pt_PT._(_root);
 	@override late final _Translations$people$pt_PT people = _Translations$people$pt_PT._(_root);
+	@override late final _Translations$badges$pt_PT badges = _Translations$badges$pt_PT._(_root);
 }
 
 // Path: cinema
@@ -2975,7 +2976,7 @@ class _Translations$people$pt_PT extends Translations$people$en {
 	@override String get private => 'Perfil privado';
 	@override String privateHint({required Object name}) => '${name} prefere não mostrar o que vê.';
 	@override String get publicProfile => 'Perfil público';
-	@override String get publicOn => 'Toda a gente deste servidor vê o que vês, as tuas horas e as tuas medalhas.';
+	@override String get publicOn => 'Toda a gente deste servidor vê o que vês, as tuas horas e os teus crachás.';
 	@override String get publicOff => 'Os outros só veem o teu nome e a tua fotografia.';
 	@override String get publicFailed => 'Não foi possível guardar, por isso nada mudou. Tenta outra vez.';
 	@override String get notice => 'Toda a gente deste servidor pode agora ver o que vês. Podes desligar aqui.';
@@ -3009,6 +3010,46 @@ class _Translations$people$pt_PT extends Translations$people$en {
 	@override String get setUpFailed => 'Não foi possível instalar o extra. Vê se o servidor tem acesso à internet e tenta outra vez.';
 	@override String get setUpLate => 'O Jellyfin ainda não voltou. Vê o servidor e tenta outra vez.';
 	@override String get setUpDone => 'Os perfis estão ligados';
+}
+
+// Path: badges
+class _Translations$badges$pt_PT extends Translations$badges$pt {
+	_Translations$badges$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Crachás';
+	@override String count({required Object earned, required Object total}) => '${earned} de ${total}';
+	@override String get none => 'Ainda não tens crachás';
+	@override String get noneHint => 'Vão aparecendo sozinhos enquanto vês.';
+	@override String get toGet => 'Ainda por ganhar';
+	@override String get newOne => 'Crachá novo';
+	@override String newOnes({required Object n}) => '${n} crachás novos';
+	@override String get newOnesHint => 'Pelo que já viste e fizeste até agora';
+	@override String earned({required Object date}) => 'Ganho a ${date}';
+	@override String earnedWith({required Object date, required Object title}) => 'Ganho a ${date} com ${title}';
+	@override String get notYet => 'Ainda por ganhar';
+	@override String get secret => 'Segredo';
+	@override String get secretHint => 'Só se fica a saber para que é depois de o ganhar.';
+	@override late final _Translations$badges$yesOrNo$pt_PT yesOrNo = _Translations$badges$yesOrNo$pt_PT._(_root);
+	@override late final _Translations$badges$seasonInADay$pt_PT seasonInADay = _Translations$badges$seasonInADay$pt_PT._(_root);
+	@override late final _Translations$badges$tripleBill$pt_PT tripleBill = _Translations$badges$tripleBill$pt_PT._(_root);
+	@override late final _Translations$badges$nightOwl$pt_PT nightOwl = _Translations$badges$nightOwl$pt_PT._(_root);
+	@override late final _Translations$badges$earlyBird$pt_PT earlyBird = _Translations$badges$earlyBird$pt_PT._(_root);
+	@override late final _Translations$badges$lightsOn$pt_PT lightsOn = _Translations$badges$lightsOn$pt_PT._(_root);
+	@override late final _Translations$badges$ironBladder$pt_PT ironBladder = _Translations$badges$ironBladder$pt_PT._(_root);
+	@override late final _Translations$badges$olderThanTv$pt_PT olderThanTv = _Translations$badges$olderThanTv$pt_PT._(_root);
+	@override late final _Translations$badges$eatsAnything$pt_PT eatsAnything = _Translations$badges$eatsAnything$pt_PT._(_root);
+	@override late final _Translations$badges$popcornForDinner$pt_PT popcornForDinner = _Translations$badges$popcornForDinner$pt_PT._(_root);
+	@override late final _Translations$badges$nowWhat$pt_PT nowWhat = _Translations$badges$nowWhat$pt_PT._(_root);
+	@override late final _Translations$badges$makeAWish$pt_PT makeAWish = _Translations$badges$makeAWish$pt_PT._(_root);
+	@override late final _Translations$badges$inGoodCompany$pt_PT inGoodCompany = _Translations$badges$inGoodCompany$pt_PT._(_root);
+	@override late final _Translations$badges$likeSardines$pt_PT likeSardines = _Translations$badges$likeSardines$pt_PT._(_root);
+	@override late final _Translations$badges$toldYouSo$pt_PT toldYouSo = _Translations$badges$toldYouSo$pt_PT._(_root);
+	@override late final _Translations$badges$finishItTomorrow$pt_PT finishItTomorrow = _Translations$badges$finishItTomorrow$pt_PT._(_root);
+	@override late final _Translations$badges$theUsual$pt_PT theUsual = _Translations$badges$theUsual$pt_PT._(_root);
+	@override late final _Translations$badges$hidingFromTheFamily$pt_PT hidingFromTheFamily = _Translations$badges$hidingFromTheFamily$pt_PT._(_root);
 }
 
 // Path: appIcon.names
@@ -4006,6 +4047,204 @@ class _Translations$finishLine$when$pt_PT extends Translations$finishLine$when$p
 	@override String on({required Object date}) => 'a ${date}';
 	@override String get today => 'hoje';
 	@override String get tomorrow => 'amanhã';
+}
+
+// Path: badges.yesOrNo
+class _Translations$badges$yesOrNo$pt_PT extends Translations$badges$yesOrNo$pt {
+	_Translations$badges$yesOrNo$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Juiz de sofá';
+	@override String get how => 'Dizer sim ou não a 100 títulos na página Pedidos.';
+}
+
+// Path: badges.seasonInADay
+class _Translations$badges$seasonInADay$pt_PT extends Translations$badges$seasonInADay$pt {
+	_Translations$badges$seasonInADay$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Só mais um';
+	@override String get how => 'Ver uma temporada inteira em 24 horas.';
+}
+
+// Path: badges.tripleBill
+class _Translations$badges$tripleBill$pt_PT extends Translations$badges$tripleBill$pt {
+	_Translations$badges$tripleBill$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Sessão tripla';
+	@override String get how => 'Ver três filmes em 24 horas.';
+}
+
+// Path: badges.nightOwl
+class _Translations$badges$nightOwl$pt_PT extends Translations$badges$nightOwl$pt {
+	_Translations$badges$nightOwl$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Ave noturna';
+	@override String get how => 'Estar a ver entre as duas e as cinco da manhã.';
+}
+
+// Path: badges.earlyBird
+class _Translations$badges$earlyBird$pt_PT extends Translations$badges$earlyBird$pt {
+	_Translations$badges$earlyBird$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'De pé com as galinhas';
+	@override String get how => 'Estar a ver antes das oito da manhã.';
+}
+
+// Path: badges.lightsOn
+class _Translations$badges$lightsOn$pt_PT extends Translations$badges$lightsOn$pt {
+	_Translations$badges$lightsOn$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'De luz acesa';
+	@override String get how => 'Ver terror depois da meia-noite.';
+}
+
+// Path: badges.ironBladder
+class _Translations$badges$ironBladder$pt_PT extends Translations$badges$ironBladder$pt {
+	_Translations$badges$ironBladder$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Bexiga de ferro';
+	@override String get how => 'Ver até ao fim um filme de três horas ou mais.';
+}
+
+// Path: badges.olderThanTv
+class _Translations$badges$olderThanTv$pt_PT extends Translations$badges$olderThanTv$pt {
+	_Translations$badges$olderThanTv$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Do tempo da outra senhora';
+	@override String get how => 'Ver um filme de antes de 1970.';
+}
+
+// Path: badges.eatsAnything
+class _Translations$badges$eatsAnything$pt_PT extends Translations$badges$eatsAnything$pt {
+	_Translations$badges$eatsAnything$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Boa boca';
+	@override String get how => 'Ver títulos de 15 géneros diferentes.';
+}
+
+// Path: badges.popcornForDinner
+class _Translations$badges$popcornForDinner$pt_PT extends Translations$badges$popcornForDinner$pt {
+	_Translations$badges$popcornForDinner$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Pipocas ao jantar';
+	@override String get how => 'Ver 100 filmes.';
+}
+
+// Path: badges.nowWhat
+class _Translations$badges$nowWhat$pt_PT extends Translations$badges$nowWhat$pt {
+	_Translations$badges$nowWhat$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'E agora?';
+	@override String get how => 'Acabar uma série de 40 episódios ou mais.';
+}
+
+// Path: badges.makeAWish
+class _Translations$badges$makeAWish$pt_PT extends Translations$badges$makeAWish$pt {
+	_Translations$badges$makeAWish$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Pede por boca';
+	@override String get how => 'Pedir dez títulos.';
+}
+
+// Path: badges.inGoodCompany
+class _Translations$badges$inGoodCompany$pt_PT extends Translations$badges$inGoodCompany$pt {
+	_Translations$badges$inGoodCompany$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Em boa companhia';
+	@override String get how => 'Ver alguma coisa com um amigo em Ver juntos.';
+}
+
+// Path: badges.likeSardines
+class _Translations$badges$likeSardines$pt_PT extends Translations$badges$likeSardines$pt {
+	_Translations$badges$likeSardines$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Sardinhas em lata';
+	@override String get how => 'Ser cinco ou mais numa sala de Ver juntos.';
+}
+
+// Path: badges.toldYouSo
+class _Translations$badges$toldYouSo$pt_PT extends Translations$badges$toldYouSo$pt {
+	_Translations$badges$toldYouSo$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Eu bem disse';
+	@override String get how => 'Ganhar a votação da noite de cinema com a própria sugestão.';
+}
+
+// Path: badges.finishItTomorrow
+class _Translations$badges$finishItTomorrow$pt_PT extends Translations$badges$finishItTomorrow$pt {
+	_Translations$badges$finishItTomorrow$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Amanhã acabo';
+	@override String get how => 'Deixar dez títulos a meio.';
+}
+
+// Path: badges.theUsual
+class _Translations$badges$theUsual$pt_PT extends Translations$badges$theUsual$pt {
+	_Translations$badges$theUsual$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'O do costume';
+	@override String get how => 'Carregar no play do mesmo título dez vezes.';
+}
+
+// Path: badges.hidingFromTheFamily
+class _Translations$badges$hidingFromTheFamily$pt_PT extends Translations$badges$hidingFromTheFamily$pt {
+	_Translations$badges$hidingFromTheFamily$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'A fugir da família';
+	@override String get how => 'Ver alguma coisa no dia de Natal.';
 }
 
 /// The flat map containing all translations for locale <pt-PT>.
@@ -6710,7 +6949,7 @@ extension on TranslationsPtPt {
 			'people.private' => 'Perfil privado',
 			'people.privateHint' => ({required Object name}) => '${name} prefere não mostrar o que vê.',
 			'people.publicProfile' => 'Perfil público',
-			'people.publicOn' => 'Toda a gente deste servidor vê o que vês, as tuas horas e as tuas medalhas.',
+			'people.publicOn' => 'Toda a gente deste servidor vê o que vês, as tuas horas e os teus crachás.',
 			'people.publicOff' => 'Os outros só veem o teu nome e a tua fotografia.',
 			'people.publicFailed' => 'Não foi possível guardar, por isso nada mudou. Tenta outra vez.',
 			'people.notice' => 'Toda a gente deste servidor pode agora ver o que vês. Podes desligar aqui.',
@@ -6744,6 +6983,55 @@ extension on TranslationsPtPt {
 			'people.setUpFailed' => 'Não foi possível instalar o extra. Vê se o servidor tem acesso à internet e tenta outra vez.',
 			'people.setUpLate' => 'O Jellyfin ainda não voltou. Vê o servidor e tenta outra vez.',
 			'people.setUpDone' => 'Os perfis estão ligados',
+			'badges.title' => 'Crachás',
+			'badges.count' => ({required Object earned, required Object total}) => '${earned} de ${total}',
+			'badges.none' => 'Ainda não tens crachás',
+			'badges.noneHint' => 'Vão aparecendo sozinhos enquanto vês.',
+			'badges.toGet' => 'Ainda por ganhar',
+			'badges.newOne' => 'Crachá novo',
+			'badges.newOnes' => ({required Object n}) => '${n} crachás novos',
+			'badges.newOnesHint' => 'Pelo que já viste e fizeste até agora',
+			'badges.earned' => ({required Object date}) => 'Ganho a ${date}',
+			'badges.earnedWith' => ({required Object date, required Object title}) => 'Ganho a ${date} com ${title}',
+			'badges.notYet' => 'Ainda por ganhar',
+			'badges.secret' => 'Segredo',
+			'badges.secretHint' => 'Só se fica a saber para que é depois de o ganhar.',
+			'badges.yesOrNo.name' => 'Juiz de sofá',
+			'badges.yesOrNo.how' => 'Dizer sim ou não a 100 títulos na página Pedidos.',
+			'badges.seasonInADay.name' => 'Só mais um',
+			'badges.seasonInADay.how' => 'Ver uma temporada inteira em 24 horas.',
+			'badges.tripleBill.name' => 'Sessão tripla',
+			'badges.tripleBill.how' => 'Ver três filmes em 24 horas.',
+			'badges.nightOwl.name' => 'Ave noturna',
+			'badges.nightOwl.how' => 'Estar a ver entre as duas e as cinco da manhã.',
+			'badges.earlyBird.name' => 'De pé com as galinhas',
+			'badges.earlyBird.how' => 'Estar a ver antes das oito da manhã.',
+			'badges.lightsOn.name' => 'De luz acesa',
+			'badges.lightsOn.how' => 'Ver terror depois da meia-noite.',
+			'badges.ironBladder.name' => 'Bexiga de ferro',
+			'badges.ironBladder.how' => 'Ver até ao fim um filme de três horas ou mais.',
+			'badges.olderThanTv.name' => 'Do tempo da outra senhora',
+			'badges.olderThanTv.how' => 'Ver um filme de antes de 1970.',
+			'badges.eatsAnything.name' => 'Boa boca',
+			'badges.eatsAnything.how' => 'Ver títulos de 15 géneros diferentes.',
+			'badges.popcornForDinner.name' => 'Pipocas ao jantar',
+			'badges.popcornForDinner.how' => 'Ver 100 filmes.',
+			'badges.nowWhat.name' => 'E agora?',
+			'badges.nowWhat.how' => 'Acabar uma série de 40 episódios ou mais.',
+			'badges.makeAWish.name' => 'Pede por boca',
+			'badges.makeAWish.how' => 'Pedir dez títulos.',
+			'badges.inGoodCompany.name' => 'Em boa companhia',
+			'badges.inGoodCompany.how' => 'Ver alguma coisa com um amigo em Ver juntos.',
+			'badges.likeSardines.name' => 'Sardinhas em lata',
+			'badges.likeSardines.how' => 'Ser cinco ou mais numa sala de Ver juntos.',
+			'badges.toldYouSo.name' => 'Eu bem disse',
+			'badges.toldYouSo.how' => 'Ganhar a votação da noite de cinema com a própria sugestão.',
+			'badges.finishItTomorrow.name' => 'Amanhã acabo',
+			'badges.finishItTomorrow.how' => 'Deixar dez títulos a meio.',
+			'badges.theUsual.name' => 'O do costume',
+			'badges.theUsual.how' => 'Carregar no play do mesmo título dez vezes.',
+			'badges.hidingFromTheFamily.name' => 'A fugir da família',
+			'badges.hidingFromTheFamily.how' => 'Ver alguma coisa no dia de Natal.',
 			_ => null,
 		};
 	}

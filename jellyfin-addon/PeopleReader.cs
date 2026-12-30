@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Jellyfin.Data;
 using Jellyfin.Data.Enums;
 using Jellyfin.Database.Implementations.Entities;
@@ -77,8 +78,54 @@ public sealed class PeopleReader(
             Genres(titles),
             person.Me ? null : SharedWith(diary, viewer),
             titles.Where(t => t.At is not null).Select(t => t.At).LastOrDefault(),
-            Row(user.Id, $"badges-{key.Profile}").GetValueOrDefault("badges"));
+            Badges(Row(user.Id, $"badges-{key.Profile}").GetValueOrDefault("badges"), person.Me ? null : viewer));
     }
+
+    /// <summary>
+    /// The badges as the app keeps them, id to [when, title]. A title goes to
+    /// <paramref name="viewer"/> only if their account has it too.
+    /// </summary>
+    private string? Badges(string? text, PersonKey? viewer)
+    {
+        if (string.IsNullOrEmpty(text) || viewer is not { } asker || users.GetUserById(asker.User) is not { } user)
+        {
+            return text;
+        }
+
+        try
+        {
+            if (JsonNode.Parse(text) is not JsonObject badges)
+            {
+                return null;
+            }
+
+            foreach (var (_, badge) in badges)
+            {
+                if (badge is JsonArray { Count: > 1 } parts && !HasTitled(user, parts[1]?.ToString()))
+                {
+                    while (parts.Count > 1)
+                    {
+                        parts.RemoveAt(1);
+                    }
+                }
+            }
+
+            return badges.ToJsonString();
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    private bool HasTitled(User user, string? title) =>
+        !string.IsNullOrWhiteSpace(title) && library.GetItemIds(new InternalItemsQuery(user)
+        {
+            Name = title,
+            IncludeItemTypes = [BaseItemKind.Movie, BaseItemKind.Series, BaseItemKind.Episode],
+            Recursive = true,
+            Limit = 1,
+        }).Count > 0;
 
     public byte[]? Photo(PersonKey key) =>
         Find(key) is var (_, entry) && entry.Avatar is { } avatar && avatar.StartsWith(PhotoPrefix, StringComparison.Ordinal)
