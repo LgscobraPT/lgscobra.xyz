@@ -2,16 +2,30 @@ import 'dart:ui' show PointerDeviceKind, Size;
 
 import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
-import 'package:flutter/widgets.dart' show FocusManager;
+import 'package:flutter/widgets.dart' show FocusManager, Text, TextSpan;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/utils/platform_detector.dart';
+import 'package:plezy/widgets/video_controls/pause_screen/pause_scenes.dart';
 import 'package:plezy/widgets/video_controls/pause_screen/pause_screen_controller.dart';
-import 'package:plezy/widgets/video_controls/pause_screen/picture_shift.dart';
+import 'package:plezy/widgets/video_controls/widgets/player_title_block.dart';
 
 import '../../test_helpers/pause_screen_run.dart';
 import '../../test_helpers/server_limit_harness.dart';
+
+/// How much is to be seen of the time the film ends in the title's own line.
+double endTimeOfTitle(WidgetTester tester) {
+  var seen = -1.0;
+  final line = tester.widget<Text>(
+    find.descendant(of: find.byType(PlayerTitleBlock), matching: find.textContaining('Ends at')),
+  );
+  line.textSpan!.visitChildren((span) {
+    if (span is TextSpan && (span.text?.contains('Ends at') ?? false)) seen = (span.style ?? line.style)!.color!.a;
+    return true;
+  });
+  return seen;
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -34,107 +48,209 @@ void main() {
       size: const Size(1200, 800),
       body: (pause) async {
         const picture = Offset(400, 300);
+        const mouse = PointerDeviceKind.mouse;
+        final left = find.text('1h 20min left');
+        final scenes = find.byType(PauseScenePicture);
         final marta = find.text('Marta Lindqvist');
         final tomas = find.text('Tomás Albers');
+        final cast = find.text("Who's in it");
         final writes = pause.run.pauseWrites;
+        Future<void> escape() async {
+          await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+          await pause.settle();
+        }
+
+        expect(pause.ready, [120, 300, 420, 540, 580], reason: 'a pause does not have to wait for its pictures');
 
         // A stream that waits for data is not a pause.
         pause.player.handlePropertyChange('pause', true);
         await pause.settle();
-        expect(marta, findsNothing);
+        expect(left, findsNothing);
         pause.player.handlePropertyChange('pause', false);
         await tester.pump();
 
-        // The pause goes out first; the picture steps aside afterwards.
-        await tester.tapAt(picture, kind: PointerDeviceKind.mouse);
+        // The pause goes out first, and nothing else is asked of the player.
+        await tester.tapAt(picture, kind: mouse);
         await tester.pump();
         expect(writes, ['yes']);
         pause.player.handlePropertyChange('pause', true);
-        await tester.pump(PauseScreenController.delay - const Duration(milliseconds: 50));
-        expect(pause.margins, isEmpty, reason: 'nothing else touches the player before the picture stands still');
+        await tester.pump(PauseScreenController.delay ~/ 2);
+        await pause.press(picture, pauses: false);
+        await pause.settle();
+        expect(left, findsNothing, reason: 'a quick pause and play shows nothing');
+        await pause.press(picture, pauses: true);
+        await pause.settle();
+        expect(pause.run.propertyWrites.map((write) => write.name).toSet(), {'pause'});
+
+        // The last scenes up to here, what is left, and nobody's face.
+        expect(left, findsOneWidget);
+        expect(find.textContaining('Ends at'), findsNWidgets(2));
+        expect(endTimeOfTitle(tester), 0, reason: 'once is enough');
+        expect(scenes, findsNWidgets(4), reason: 'as many as fit next to the title');
+        expect(find.text('20s ago'), findsOneWidget);
+        expect(cast, findsOneWidget);
         expect(marta, findsNothing);
+
+        // A click on the picture still plays it, also where words stand on it.
+        await pause.press(tester.getCenter(left), pauses: false);
+        expect(writes.last, 'no');
+        await pause.settle();
+        expect(left, findsNothing);
+        expect(scenes, findsNothing);
+
+        // A click on a scene goes back to it and plays on from there.
+        await pause.press(picture, pauses: true);
+        await pause.settle();
+        await tester.tap(find.text('1min ago'), kind: mouse);
+        await pause.settle();
+        expect(pause.jumps, [const Duration(seconds: 540)]);
+        expect(writes.last, 'no');
+        expect(left, findsNothing, reason: 'all else goes before the film is there');
+        expect(scenes, findsOneWidget, reason: 'the chosen one, in the place of the film');
+        await pause.land(540);
+        await pause.settle();
+        expect(scenes, findsNothing);
+        expect(left, findsNothing);
+
+        // From there is a way back to where it was left.
+        await pause.press(picture, pauses: true);
+        await pause.settle();
+        expect(find.text('1h 21min left'), findsOneWidget);
+        await tester.tap(find.text('Where you were'), kind: mouse);
+        await pause.settle();
+        expect(pause.jumps.last, const Duration(seconds: 600));
+        await pause.land(600);
+        await pause.press(picture, pauses: true);
+        await pause.settle();
+        expect(find.text('Where you were'), findsNothing);
+
+        // A pause while everything is still leaving shows how things are now.
+        await tester.tap(find.text('1min ago'), kind: mouse);
+        await tester.pump(const Duration(milliseconds: 60));
+        await pause.land(540);
+        await pause.press(picture, pauses: true);
+        expect(find.text('Where you were'), findsOneWidget);
+        expect(scenes, findsNWidgets(4), reason: 'the chosen one gives way');
+        await pause.settle();
+        expect(find.text('1h 21min left'), findsOneWidget);
+        expect(find.text('Where you were'), findsOneWidget);
+        await tester.tap(find.text('Where you were'), kind: mouse);
+        await pause.settle();
+        await pause.land(600);
+        await pause.press(picture, pauses: true);
+        await pause.settle();
+        expect(left, findsOneWidget);
+
+        // Who is in it is behind a button, and what else of theirs there is.
+        final before = writes.length;
+        await tester.tap(cast, kind: mouse);
         await pause.settle();
         expect(marta, findsOneWidget, reason: 'once, whatever the number of parts');
         expect(tomas, findsOneWidget);
         expect(find.textContaining('Greta Holm'), findsOneWidget);
-        if (PictureShift.supported) {
-          expect(pause.margins, isNotEmpty);
-          expect(pause.margins, isNot(contains('0.00000')));
-        }
-
-        // The picture, small now, still plays it, and gets its window back.
-        await pause.press(picture, pauses: false);
-        expect(writes, ['yes', 'no']);
-        await pause.settle();
-        expect(marta, findsNothing);
-        if (PictureShift.supported) expect(pause.margins, {'0.00000'});
-
-        // Somebody of the cast, and what else of theirs there is.
-        await pause.press(picture, pauses: true);
-        await pause.settle();
-        await tester.tap(marta, kind: PointerDeviceKind.mouse);
+        await tester.tap(marta, kind: mouse);
         await pause.settle();
         expect(find.text('More with Marta Lindqvist'), findsOneWidget);
         expect(find.text('North of Winter'), findsOneWidget);
         expect(find.text('The film itself'), findsNothing);
         expect(find.textContaining('May 14, 1988'), findsOneWidget);
         expect(tomas, findsNothing);
-        expect(writes, ['yes', 'no', 'yes'], reason: 'a click on the cast is not one on the film');
+        expect(writes, hasLength(before), reason: 'a click on the cast is not one on the film');
 
         // Escape goes back one step at a time.
-        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-        await pause.settle();
+        await escape();
         expect(tomas, findsOneWidget);
-        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-        await pause.settle();
+        await escape();
         expect(tomas, findsNothing);
+        expect(left, findsOneWidget);
+        await escape();
+        expect(left, findsNothing);
+        expect(scenes, findsNothing);
         expect(pause.run.key.currentState, isNotNull, reason: 'still in the film');
 
-        // The same with the keyboard, which stays in the list it is in.
+        // The same with the keyboard, which goes up from the timeline.
         String? focused() => FocusManager.instance.primaryFocus?.debugLabel;
+        Future<void> key(LogicalKeyboardKey key) async {
+          await tester.sendKeyEvent(key);
+          await pause.settle();
+        }
+
         await pause.press(picture, pauses: false);
         await pause.press(picture, pauses: true);
         await pause.settle();
-        for (var i = 0; i < 8 && focused() != 'PauseScreenFace0'; i++) {
-          await tester.sendKeyEvent(i.isEven ? LogicalKeyboardKey.tab : LogicalKeyboardKey.arrowUp);
-          await tester.pump();
-        }
-        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-        await tester.pump();
+        await key(LogicalKeyboardKey.tab);
+        await key(LogicalKeyboardKey.tab);
+        expect(focused(), 'PauseScreenCast');
+        await key(LogicalKeyboardKey.arrowDown);
+        expect(focused(), 'PauseScene0');
+        await key(LogicalKeyboardKey.arrowDown);
+        expect(focused(), 'PlayPause');
+        await key(LogicalKeyboardKey.arrowUp);
+        expect(focused(), 'Timeline');
+        await key(LogicalKeyboardKey.arrowUp);
+        expect(focused(), 'PauseScene0');
+        await key(LogicalKeyboardKey.arrowUp);
+        expect(focused(), 'PauseScreenCast');
+        await key(LogicalKeyboardKey.enter);
+        expect(focused(), 'PauseScreenFace0');
+        await key(LogicalKeyboardKey.arrowDown);
         expect(focused(), 'PauseScreenFace1');
-        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-        await pause.settle();
+        await key(LogicalKeyboardKey.enter);
         expect(find.text('More with Tomás Albers'), findsOneWidget);
         expect(focused(), 'PauseScreenBack');
-        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-        await pause.settle();
+        await escape();
         expect(focused(), 'PauseScreenFace1');
+        await escape();
+        expect(focused(), 'PauseScreenCast');
+        await key(LogicalKeyboardKey.arrowUp);
+        expect(focused(), 'PauseScreenHour');
+        await key(LogicalKeyboardKey.arrowDown);
+        await key(LogicalKeyboardKey.arrowDown);
+        expect(focused(), 'PauseScene0');
+        await key(LogicalKeyboardKey.arrowLeft);
+        await key(LogicalKeyboardKey.enter);
+        expect(pause.jumps.last, const Duration(seconds: 540));
+        expect(focused(), 'PlayPause');
+        await pause.land(600);
+        await pause.settle();
+        await key(LogicalKeyboardKey.space);
+        expect(writes.last, 'yes', reason: 'the player has the keyboard again');
+        pause.player.handlePropertyChange('pause', true);
+        await pause.settle();
+
+        // It never falls to the way out of the film, however the pause ends.
+        await key(LogicalKeyboardKey.arrowUp);
+        await key(LogicalKeyboardKey.arrowUp);
+        await key(LogicalKeyboardKey.arrowUp);
+        expect(focused(), 'PauseScreenCast');
+        await pause.press(picture, pauses: false);
+        await pause.settle();
+        expect(focused(), 'PlayPause');
 
         // Its own button closes it for this pause only.
-        await pause.press(picture, pauses: false);
         await pause.press(picture, pauses: true);
         await pause.settle();
-        await tester.tap(find.byIcon(Symbols.close_rounded), kind: PointerDeviceKind.mouse);
+        await tester.tap(find.byIcon(Symbols.crop_free_rounded), kind: mouse);
         await pause.settle();
-        expect(marta, findsNothing);
+        expect(left, findsNothing);
         expect(writes.last, 'yes');
         await pause.press(picture, pauses: false);
         await pause.press(picture, pauses: true);
         await pause.settle();
-        expect(marta, findsOneWidget);
+        expect(left, findsOneWidget);
 
         // A menu of the player has the picture to itself.
-        await tester.tap(find.byIcon(Symbols.tune_rounded), kind: PointerDeviceKind.mouse);
+        await tester.tap(find.byIcon(Symbols.tune_rounded), kind: mouse);
         await pause.settle();
-        expect(marta, findsNothing);
-        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-        await pause.settle();
-        expect(marta, findsOneWidget);
+        expect(left, findsNothing);
+        await escape();
+        expect(left, findsOneWidget);
 
         // Switched off in the settings it goes, and stays away.
         await SettingsService.instance.write(SettingsService.pauseScreen, false);
         await pause.settle();
-        expect(marta, findsNothing);
+        expect(left, findsNothing);
+        expect(scenes, findsNothing);
       },
     );
   });

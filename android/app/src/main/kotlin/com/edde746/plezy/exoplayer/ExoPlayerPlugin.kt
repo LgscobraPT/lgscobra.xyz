@@ -250,6 +250,7 @@ class ExoPlayerPlugin :
       "addSubtitleTrack" -> handleAddSubtitleTrack(call, result)
       "setVisible" -> handleSetVisible(call, result)
       "updateFrame" -> handleUpdateFrame(result)
+      "capturePicture" -> handleCapturePicture(call, result)
       "setVideoFrameRate" -> handleSetVideoFrameRate(call, result)
       "clearVideoFrameRate" -> handleClearVideoFrameRate(result)
       "requestAudioFocus" -> handleRequestAudioFocus(result)
@@ -1013,6 +1014,16 @@ class ExoPlayerPlugin :
 
     activeSurfaceCore?.setVisible(visible)
     result.success(null)
+  }
+
+  private fun handleCapturePicture(call: MethodCall, result: MethodChannel.Result) {
+    val core = activeSurfaceCore
+    val longestSide = call.argument<Int>("longestSide") ?: 0
+    if (core == null || longestSide <= 0) {
+      result.success(null)
+      return
+    }
+    core.capturePicture(longestSide) { picture -> result.success(picture) }
   }
 
   private fun handleUpdateFrame(result: MethodChannel.Result) {

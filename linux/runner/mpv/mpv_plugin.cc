@@ -8,6 +8,7 @@
 #include <new>
 #include <optional>
 
+#include "../../../shared/mpv/mpv_picture.h"
 #include "plane_render_executor.h"
 #include "wayland_video_surface.h"
 
@@ -1228,6 +1229,35 @@ static void mpv_plugin_handle_method_call(FlMethodChannel* channel, FlMethodCall
         });
         return;  // Response sent asynchronously
       }
+    }
+  } else if (!self->audio_only && strcmp(method, "capturePicture") == 0) {
+    FlValue* side_value = args != nullptr && fl_value_get_type(args) == FL_VALUE_TYPE_MAP
+                              ? fl_value_lookup_string(args, "longestSide")
+                              : nullptr;
+    if (!self->player || !self->initialized) {
+      response = FL_METHOD_RESPONSE(fl_method_error_response_new("NOT_INITIALIZED", "Player not initialized", nullptr));
+    } else if (side_value == nullptr || fl_value_get_type(side_value) != FL_VALUE_TYPE_INT) {
+      response = FL_METHOD_RESPONSE(fl_method_error_response_new("INVALID_ARGS", "Missing 'longestSide'", nullptr));
+    } else {
+      const int longest_side = static_cast<int>(fl_value_get_int(side_value));
+      g_object_ref(method_call);
+      self->player->CommandAsync(
+          plezy::mpv_common::SmallPictureCommand(), [method_call, longest_side](int error, const mpv_node* answer) {
+            plezy::mpv_common::SmallPicture picture;
+            if (error >= 0) picture = plezy::mpv_common::ShrinkScreenshot(answer, longest_side);
+            g_autoptr(FlValue) reply = nullptr;
+            if (!picture.empty()) {
+              reply = fl_value_new_map();
+              fl_value_set_string_take(reply, "width", fl_value_new_int(picture.width));
+              fl_value_set_string_take(reply, "height", fl_value_new_int(picture.height));
+              fl_value_set_string_take(
+                  reply, "rgba", fl_value_new_uint8_list(picture.rgba.data(), picture.rgba.size()));
+            }
+            g_autoptr(FlMethodResponse) async_response = FL_METHOD_RESPONSE(fl_method_success_response_new(reply));
+            fl_method_call_respond(method_call, async_response, nullptr);
+            g_object_unref(method_call);
+          });
+      return;  // Response sent asynchronously
     }
   } else if (strcmp(method, "setProperty") == 0) {
     if (!self->player || !self->initialized) {

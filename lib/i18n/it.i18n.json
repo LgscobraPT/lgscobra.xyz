@@ -2875,7 +2875,19 @@
     "more": "Altro con ${name}",
     "nothingElse": "Qui non c'è ancora altro con questa persona.",
     "setting": "Schermata di pausa",
-    "settingDescription": "Metti in pausa un film o un episodio per vedere chi c'è."
+    "settingDescription": "In pausa vedi le ultime scene, a che ora finisce e chi c'è.",
+    "ago": "${time} fa",
+    "backTo": "Torna a ${time}",
+    "whereYouWere": "Dov'eri",
+    "fits": {
+      "one": "C'è tempo per un altro episodio",
+      "other": "C'è tempo per altri ${n} episodi"
+    },
+    "lastOne": "L'ultimo per oggi",
+    "before": "${time} prima della tua ora",
+    "past": "${time} oltre la tua ora",
+    "hour": "Ora di smettere",
+    "hourHint": "Trascina per cambiare, clicca per togliere"
   },
   "timePick": {
     "homeTitle": "Quanto tempo hai?",

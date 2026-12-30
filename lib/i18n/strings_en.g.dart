@@ -6999,8 +6999,38 @@ class Translations$pauseScreen$en {
 	/// en: 'Pause screen'
 	String get setting => 'Pause screen';
 
-	/// en: 'Pause a film or an episode to see who is in it.'
-	String get settingDescription => 'Pause a film or an episode to see who is in it.';
+	/// en: 'Pause to see the last scenes, when it ends and who is in it.'
+	String get settingDescription => 'Pause to see the last scenes, when it ends and who is in it.';
+
+	/// en: '${time} ago'
+	String ago({required Object time}) => '${time} ago';
+
+	/// en: 'Back to ${time}'
+	String backTo({required Object time}) => 'Back to ${time}';
+
+	/// en: 'Where you were'
+	String get whereYouWere => 'Where you were';
+
+	/// en: '(one) {Time for one more episode} (other) {Time for ${n} more episodes}'
+	String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Time for one more episode',
+		other: 'Time for ${n} more episodes',
+	);
+
+	/// en: 'The last one for today'
+	String get lastOne => 'The last one for today';
+
+	/// en: '${time} before your hour'
+	String before({required Object time}) => '${time} before your hour';
+
+	/// en: '${time} past your hour'
+	String past({required Object time}) => '${time} past your hour';
+
+	/// en: 'Hour to stop'
+	String get hour => 'Hour to stop';
+
+	/// en: 'Drag to change, click to remove'
+	String get hourHint => 'Drag to change, click to remove';
 }
 
 // Path: timePick
@@ -11717,7 +11747,16 @@ extension on Translations {
 			'pauseScreen.more' => ({required Object name}) => 'More with ${name}',
 			'pauseScreen.nothingElse' => 'Nothing else with them here yet.',
 			'pauseScreen.setting' => 'Pause screen',
-			'pauseScreen.settingDescription' => 'Pause a film or an episode to see who is in it.',
+			'pauseScreen.settingDescription' => 'Pause to see the last scenes, when it ends and who is in it.',
+			'pauseScreen.ago' => ({required Object time}) => '${time} ago',
+			'pauseScreen.backTo' => ({required Object time}) => 'Back to ${time}',
+			'pauseScreen.whereYouWere' => 'Where you were',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Time for one more episode', other: 'Time for ${n} more episodes', ), 
+			'pauseScreen.lastOne' => 'The last one for today',
+			'pauseScreen.before' => ({required Object time}) => '${time} before your hour',
+			'pauseScreen.past' => ({required Object time}) => '${time} past your hour',
+			'pauseScreen.hour' => 'Hour to stop',
+			'pauseScreen.hourHint' => 'Drag to change, click to remove',
 			'timePick.homeTitle' => 'How much time do you have?',
 			'timePick.have' => ({required Object time}) => 'I have ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'and I feel like ${mood}',

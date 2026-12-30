@@ -2543,7 +2543,19 @@ class _Translations$pauseScreen$uz extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => '${name} bilan yana';
 	@override String get nothingElse => 'Bu odam bilan hozircha boshqa hech narsa yo‘q.';
 	@override String get setting => 'Pauza ekrani';
-	@override String get settingDescription => 'Kimlar o‘ynaganini ko‘rish uchun film yoki qismni pauza qiling.';
+	@override String get settingDescription => 'So‘nggi sahnalar, qachon tugashi va kimlar o‘ynaganini ko‘rish uchun pauza qiling.';
+	@override String ago({required Object time}) => '${time} oldin';
+	@override String backTo({required Object time}) => '${time} ga qaytish';
+	@override String get whereYouWere => 'Qolgan joyingiz';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n,
+		one: 'Yana bir qismga vaqt bor',
+		other: 'Yana ${n} qismga vaqt bor',
+	);
+	@override String get lastOne => 'Bugungi oxirgisi';
+	@override String before({required Object time}) => 'vaqtingizdan ${time} oldin';
+	@override String past({required Object time}) => 'vaqtingizdan ${time} keyin';
+	@override String get hour => 'To‘xtash vaqti';
+	@override String get hourHint => 'O‘zgartirish uchun suring, olib tashlash uchun bosing';
 }
 
 // Path: timePick
@@ -5883,7 +5895,16 @@ extension on TranslationsUz {
 			'pauseScreen.more' => ({required Object name}) => '${name} bilan yana',
 			'pauseScreen.nothingElse' => 'Bu odam bilan hozircha boshqa hech narsa yo‘q.',
 			'pauseScreen.setting' => 'Pauza ekrani',
-			'pauseScreen.settingDescription' => 'Kimlar o‘ynaganini ko‘rish uchun film yoki qismni pauza qiling.',
+			'pauseScreen.settingDescription' => 'So‘nggi sahnalar, qachon tugashi va kimlar o‘ynaganini ko‘rish uchun pauza qiling.',
+			'pauseScreen.ago' => ({required Object time}) => '${time} oldin',
+			'pauseScreen.backTo' => ({required Object time}) => '${time} ga qaytish',
+			'pauseScreen.whereYouWere' => 'Qolgan joyingiz',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n, one: 'Yana bir qismga vaqt bor', other: 'Yana ${n} qismga vaqt bor', ), 
+			'pauseScreen.lastOne' => 'Bugungi oxirgisi',
+			'pauseScreen.before' => ({required Object time}) => 'vaqtingizdan ${time} oldin',
+			'pauseScreen.past' => ({required Object time}) => 'vaqtingizdan ${time} keyin',
+			'pauseScreen.hour' => 'To‘xtash vaqti',
+			'pauseScreen.hourHint' => 'O‘zgartirish uchun suring, olib tashlash uchun bosing',
 			'timePick.homeTitle' => 'Qancha vaqtingiz bor?',
 			'timePick.have' => ({required Object time}) => '${time} vaqtim bor',
 			'timePick.feelLike' => ({required Object mood}) => 'va ko‘nglim ${mood} tusayapti',

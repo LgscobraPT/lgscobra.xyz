@@ -1,5 +1,7 @@
 #include "mpv_player_common.h"
 
+#include "mpv_picture.h"
+
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
@@ -9,6 +11,7 @@
 #include <chrono>
 #include <string>
 #include <thread>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -731,6 +734,86 @@ void TestErrorEndFileHold() {
   hold.Release();
 }
 
+// mpv's `screenshot-raw` answer, as the client API lays it out.
+struct ScreenshotAnswer {
+  ScreenshotAnswer(int width, int height, int stride, const char* pixel_format, std::vector<uint8_t> bytes)
+      : pixels(std::move(bytes)) {
+    data.data = pixels.data();
+    data.size = pixels.size();
+    values[0].format = MPV_FORMAT_INT64;
+    values[0].u.int64 = width;
+    values[1].format = MPV_FORMAT_INT64;
+    values[1].u.int64 = height;
+    values[2].format = MPV_FORMAT_INT64;
+    values[2].u.int64 = stride;
+    values[3].format = MPV_FORMAT_STRING;
+    values[3].u.string = const_cast<char*>(pixel_format);
+    values[4].format = MPV_FORMAT_BYTE_ARRAY;
+    values[4].u.ba = &data;
+    map.num = 5;
+    map.keys = const_cast<char**>(keys);
+    map.values = values;
+    node.format = MPV_FORMAT_NODE_MAP;
+    node.u.list = &map;
+  }
+  ScreenshotAnswer(const ScreenshotAnswer&) = delete;
+  ScreenshotAnswer& operator=(const ScreenshotAnswer&) = delete;
+
+  std::vector<uint8_t> pixels;
+  const char* keys[5] = {"w", "h", "stride", "format", "data"};
+  mpv_byte_array data{};
+  mpv_node values[5]{};
+  mpv_node_list map{};
+  mpv_node node{};
+};
+
+void TestShrinkScreenshot() {
+  using namespace plezy::mpv_common;
+
+  // Left half blue, right half red, with rows longer than the picture: the
+  // padding (99) must never be read as part of it.
+  constexpr int kWidth = 1920;
+  constexpr int kHeight = 804;
+  constexpr int kStride = kWidth * 4 + 64;
+  std::vector<uint8_t> pixels(static_cast<size_t>(kStride) * kHeight, 99);
+  for (int y = 0; y < kHeight; ++y) {
+    for (int x = 0; x < kWidth; ++x) {
+      uint8_t* pixel = pixels.data() + static_cast<size_t>(y) * kStride + x * 4;
+      pixel[0] = x < kWidth / 2 ? 200 : 0;
+      pixel[1] = 10;
+      pixel[2] = x < kWidth / 2 ? 0 : 220;
+      pixel[3] = 0;
+    }
+  }
+  const ScreenshotAnswer answer(kWidth, kHeight, kStride, "bgr0", pixels);
+  const SmallPicture shrunk = ShrinkScreenshot(&answer.node, 320);
+  assert(shrunk.width == 320);
+  assert(shrunk.height == 134);
+  assert(shrunk.rgba.size() == 320u * 134u * 4u);
+  const auto at = [&](int x, int y, int channel) { return shrunk.rgba[(y * shrunk.width + x) * 4 + channel]; };
+  assert(at(0, 0, 0) == 0 && at(0, 0, 1) == 10 && at(0, 0, 2) == 200 && at(0, 0, 3) == 255);
+  assert(at(319, 133, 0) == 220 && at(319, 133, 1) == 10 && at(319, 133, 2) == 0 && at(319, 133, 3) == 255);
+
+  // An upright film is bound by its height, and a small one keeps its size.
+  const ScreenshotAnswer upright(30, 60, 120, "bgr0", std::vector<uint8_t>(120 * 60, 7));
+  const SmallPicture narrow = ShrinkScreenshot(&upright.node, 40);
+  assert(narrow.width == 20 && narrow.height == 40);
+  const SmallPicture same = ShrinkScreenshot(&upright.node, 320);
+  assert(same.width == 30 && same.height == 60);
+
+  // Nothing is read from an answer that does not add up.
+  assert(ShrinkScreenshot(nullptr, 320).empty());
+  assert(ShrinkScreenshot(&answer.node, 0).empty());
+  const ScreenshotAnswer cut_short(30, 60, 120, "bgr0", std::vector<uint8_t>(120 * 60 - 1, 7));
+  assert(ShrinkScreenshot(&cut_short.node, 40).empty());
+  const ScreenshotAnswer narrow_rows(30, 60, 119, "bgr0", std::vector<uint8_t>(120 * 60, 7));
+  assert(ShrinkScreenshot(&narrow_rows.node, 40).empty());
+  const ScreenshotAnswer other_format(30, 60, 240, "rgba64", std::vector<uint8_t>(240 * 60, 7));
+  assert(ShrinkScreenshot(&other_format.node, 40).empty());
+  const ScreenshotAnswer no_size(0, 60, 120, "bgr0", std::vector<uint8_t>(120 * 60, 7));
+  assert(ShrinkScreenshot(&no_size.node, 40).empty());
+}
+
 }  // namespace
 
 int main() {
@@ -752,5 +835,6 @@ int main() {
   TestNodeConversionBounds();
   TestHdrHelpers();
   TestErrorEndFileHold();
+  TestShrinkScreenshot();
   return 0;
 }

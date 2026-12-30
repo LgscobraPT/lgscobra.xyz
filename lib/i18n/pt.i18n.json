@@ -2875,7 +2875,19 @@
     "more": "Mais com ${name}",
     "nothingElse": "Ainda não há mais nada com essa pessoa.",
     "setting": "Tela de pausa",
-    "settingDescription": "Pause um filme ou episódio para ver quem está nele."
+    "settingDescription": "Ao pausar, veja as últimas cenas, a que horas termina e quem está no elenco.",
+    "ago": "há ${time}",
+    "backTo": "Voltar para ${time}",
+    "whereYouWere": "Onde você estava",
+    "fits": {
+      "one": "Dá tempo de mais um episódio",
+      "other": "Dá tempo de mais ${n} episódios"
+    },
+    "lastOne": "É o último de hoje",
+    "before": "${time} antes da sua hora",
+    "past": "passa ${time} da sua hora",
+    "hour": "Hora de parar",
+    "hourHint": "Arraste para mudar, clique para remover"
   },
   "timePick": {
     "homeTitle": "Quanto tempo você tem?",

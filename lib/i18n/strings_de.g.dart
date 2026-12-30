@@ -2543,7 +2543,19 @@ class _Translations$pauseScreen$de extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => 'Mehr mit ${name}';
 	@override String get nothingElse => 'Hier gibt es noch nichts anderes mit dieser Person.';
 	@override String get setting => 'Pausenbildschirm';
-	@override String get settingDescription => 'Pausiere einen Film oder eine Folge, um zu sehen, wer mitspielt.';
+	@override String get settingDescription => 'Beim Pausieren siehst du die letzten Szenen, wann es endet und wer mitspielt.';
+	@override String ago({required Object time}) => 'vor ${time}';
+	@override String backTo({required Object time}) => 'Zurück zu ${time}';
+	@override String get whereYouWere => 'Wo du warst';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: 'Noch Zeit für eine Folge',
+		other: 'Noch Zeit für ${n} Folgen',
+	);
+	@override String get lastOne => 'Die letzte für heute';
+	@override String before({required Object time}) => '${time} vor deiner Uhrzeit';
+	@override String past({required Object time}) => '${time} nach deiner Uhrzeit';
+	@override String get hour => 'Zeit zum Aufhören';
+	@override String get hourHint => 'Ziehen zum Ändern, klicken zum Entfernen';
 }
 
 // Path: timePick
@@ -5883,7 +5895,16 @@ extension on TranslationsDe {
 			'pauseScreen.more' => ({required Object name}) => 'Mehr mit ${name}',
 			'pauseScreen.nothingElse' => 'Hier gibt es noch nichts anderes mit dieser Person.',
 			'pauseScreen.setting' => 'Pausenbildschirm',
-			'pauseScreen.settingDescription' => 'Pausiere einen Film oder eine Folge, um zu sehen, wer mitspielt.',
+			'pauseScreen.settingDescription' => 'Beim Pausieren siehst du die letzten Szenen, wann es endet und wer mitspielt.',
+			'pauseScreen.ago' => ({required Object time}) => 'vor ${time}',
+			'pauseScreen.backTo' => ({required Object time}) => 'Zurück zu ${time}',
+			'pauseScreen.whereYouWere' => 'Wo du warst',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Noch Zeit für eine Folge', other: 'Noch Zeit für ${n} Folgen', ), 
+			'pauseScreen.lastOne' => 'Die letzte für heute',
+			'pauseScreen.before' => ({required Object time}) => '${time} vor deiner Uhrzeit',
+			'pauseScreen.past' => ({required Object time}) => '${time} nach deiner Uhrzeit',
+			'pauseScreen.hour' => 'Zeit zum Aufhören',
+			'pauseScreen.hourHint' => 'Ziehen zum Ändern, klicken zum Entfernen',
 			'timePick.homeTitle' => 'Wie viel Zeit hast du?',
 			'timePick.have' => ({required Object time}) => 'Ich habe ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'und Lust auf ${mood}',

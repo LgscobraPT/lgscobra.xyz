@@ -2533,7 +2533,18 @@ class _Translations$pauseScreen$ko extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => '${name}의 다른 작품';
 	@override String get nothingElse => '이 사람이 나온 다른 작품이 아직 없습니다.';
 	@override String get setting => '일시정지 화면';
-	@override String get settingDescription => '영화나 에피소드를 일시정지하면 출연진이 표시됩니다.';
+	@override String get settingDescription => '일시정지하면 지난 장면, 끝나는 시간, 출연진이 표시됩니다.';
+	@override String ago({required Object time}) => '${time} 전';
+	@override String backTo({required Object time}) => '${time}(으)로 돌아가기';
+	@override String get whereYouWere => '보던 곳';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '${n}화 더 볼 수 있어요',
+	);
+	@override String get lastOne => '오늘은 이게 마지막';
+	@override String before({required Object time}) => '정한 시간 ${time} 전';
+	@override String past({required Object time}) => '정한 시간을 ${time} 넘겨요';
+	@override String get hour => '그만 볼 시간';
+	@override String get hourHint => '끌어서 변경, 클릭해서 해제';
 }
 
 // Path: timePick
@@ -5871,7 +5882,16 @@ extension on TranslationsKo {
 			'pauseScreen.more' => ({required Object name}) => '${name}의 다른 작품',
 			'pauseScreen.nothingElse' => '이 사람이 나온 다른 작품이 아직 없습니다.',
 			'pauseScreen.setting' => '일시정지 화면',
-			'pauseScreen.settingDescription' => '영화나 에피소드를 일시정지하면 출연진이 표시됩니다.',
+			'pauseScreen.settingDescription' => '일시정지하면 지난 장면, 끝나는 시간, 출연진이 표시됩니다.',
+			'pauseScreen.ago' => ({required Object time}) => '${time} 전',
+			'pauseScreen.backTo' => ({required Object time}) => '${time}(으)로 돌아가기',
+			'pauseScreen.whereYouWere' => '보던 곳',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}화 더 볼 수 있어요', ), 
+			'pauseScreen.lastOne' => '오늘은 이게 마지막',
+			'pauseScreen.before' => ({required Object time}) => '정한 시간 ${time} 전',
+			'pauseScreen.past' => ({required Object time}) => '정한 시간을 ${time} 넘겨요',
+			'pauseScreen.hour' => '그만 볼 시간',
+			'pauseScreen.hourHint' => '끌어서 변경, 클릭해서 해제',
 			'timePick.homeTitle' => '시간이 얼마나 있나요?',
 			'timePick.have' => ({required Object time}) => '시간은 ${time}',
 			'timePick.feelLike' => ({required Object mood}) => '지금 기분은 ${mood}',

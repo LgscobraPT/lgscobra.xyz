@@ -2533,7 +2533,18 @@ class _Translations$pauseScreen$ja extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => '${name}の他の出演作';
 	@override String get nothingElse => 'この人の他の作品はまだありません。';
 	@override String get setting => '一時停止画面';
-	@override String get settingDescription => '映画やエピソードを一時停止すると、出演者が表示されます。';
+	@override String get settingDescription => '一時停止すると、直前のシーン、終了時刻、出演者が表示されます。';
+	@override String ago({required Object time}) => '${time}前';
+	@override String backTo({required Object time}) => '${time}に戻る';
+	@override String get whereYouWere => '元の位置';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: 'あと${n}話見られます',
+	);
+	@override String get lastOne => '今日はこれで最後';
+	@override String before({required Object time}) => '終える時刻の${time}前';
+	@override String past({required Object time}) => '終える時刻を${time}過ぎます';
+	@override String get hour => '終える時刻';
+	@override String get hourHint => 'ドラッグで変更、クリックで解除';
 }
 
 // Path: timePick
@@ -5871,7 +5882,16 @@ extension on TranslationsJa {
 			'pauseScreen.more' => ({required Object name}) => '${name}の他の出演作',
 			'pauseScreen.nothingElse' => 'この人の他の作品はまだありません。',
 			'pauseScreen.setting' => '一時停止画面',
-			'pauseScreen.settingDescription' => '映画やエピソードを一時停止すると、出演者が表示されます。',
+			'pauseScreen.settingDescription' => '一時停止すると、直前のシーン、終了時刻、出演者が表示されます。',
+			'pauseScreen.ago' => ({required Object time}) => '${time}前',
+			'pauseScreen.backTo' => ({required Object time}) => '${time}に戻る',
+			'pauseScreen.whereYouWere' => '元の位置',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと${n}話見られます', ), 
+			'pauseScreen.lastOne' => '今日はこれで最後',
+			'pauseScreen.before' => ({required Object time}) => '終える時刻の${time}前',
+			'pauseScreen.past' => ({required Object time}) => '終える時刻を${time}過ぎます',
+			'pauseScreen.hour' => '終える時刻',
+			'pauseScreen.hourHint' => 'ドラッグで変更、クリックで解除',
 			'timePick.homeTitle' => 'どのくらい時間がありますか？',
 			'timePick.have' => ({required Object time}) => '時間は${time}',
 			'timePick.feelLike' => ({required Object mood}) => '気分は${mood}',

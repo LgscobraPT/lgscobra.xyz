@@ -2875,7 +2875,19 @@
     "more": "Mer med ${name}",
     "nothingElse": "Det finns inget mer med den här personen ännu.",
     "setting": "Pausskärm",
-    "settingDescription": "Pausa en film eller ett avsnitt för att se vilka som är med."
+    "settingDescription": "Pausa för att se de senaste scenerna, när det slutar och vilka som är med.",
+    "ago": "för ${time} sedan",
+    "backTo": "Tillbaka till ${time}",
+    "whereYouWere": "Där du var",
+    "fits": {
+      "one": "Tid för ett avsnitt till",
+      "other": "Tid för ${n} avsnitt till"
+    },
+    "lastOne": "Det sista för i dag",
+    "before": "${time} före din tid",
+    "past": "${time} över din tid",
+    "hour": "Dags att sluta",
+    "hourHint": "Dra för att ändra, klicka för att ta bort"
   },
   "timePick": {
     "homeTitle": "Hur mycket tid har du?",

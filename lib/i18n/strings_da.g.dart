@@ -2543,7 +2543,19 @@ class _Translations$pauseScreen$da extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => 'Mere med ${name}';
 	@override String get nothingElse => 'Der er ikke mere med denne person endnu.';
 	@override String get setting => 'Pauseskærm';
-	@override String get settingDescription => 'Sæt en film eller et afsnit på pause for at se, hvem der er med.';
+	@override String get settingDescription => 'Sæt på pause for at se de seneste scener, hvornår det slutter, og hvem der er med.';
+	@override String ago({required Object time}) => 'for ${time} siden';
+	@override String backTo({required Object time}) => 'Tilbage til ${time}';
+	@override String get whereYouWere => 'Hvor du var';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
+		one: 'Tid til ét afsnit mere',
+		other: 'Tid til ${n} afsnit mere',
+	);
+	@override String get lastOne => 'Det sidste for i dag';
+	@override String before({required Object time}) => '${time} før din tid';
+	@override String past({required Object time}) => '${time} efter din tid';
+	@override String get hour => 'Tid til at stoppe';
+	@override String get hourHint => 'Træk for at ændre, klik for at fjerne';
 }
 
 // Path: timePick
@@ -5883,7 +5895,16 @@ extension on TranslationsDa {
 			'pauseScreen.more' => ({required Object name}) => 'Mere med ${name}',
 			'pauseScreen.nothingElse' => 'Der er ikke mere med denne person endnu.',
 			'pauseScreen.setting' => 'Pauseskærm',
-			'pauseScreen.settingDescription' => 'Sæt en film eller et afsnit på pause for at se, hvem der er med.',
+			'pauseScreen.settingDescription' => 'Sæt på pause for at se de seneste scener, hvornår det slutter, og hvem der er med.',
+			'pauseScreen.ago' => ({required Object time}) => 'for ${time} siden',
+			'pauseScreen.backTo' => ({required Object time}) => 'Tilbage til ${time}',
+			'pauseScreen.whereYouWere' => 'Hvor du var',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: 'Tid til ét afsnit mere', other: 'Tid til ${n} afsnit mere', ), 
+			'pauseScreen.lastOne' => 'Det sidste for i dag',
+			'pauseScreen.before' => ({required Object time}) => '${time} før din tid',
+			'pauseScreen.past' => ({required Object time}) => '${time} efter din tid',
+			'pauseScreen.hour' => 'Tid til at stoppe',
+			'pauseScreen.hourHint' => 'Træk for at ændre, klik for at fjerne',
 			'timePick.homeTitle' => 'Hvor meget tid har du?',
 			'timePick.have' => ({required Object time}) => 'Jeg har ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'og har lyst til ${mood}',

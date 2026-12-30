@@ -2543,7 +2543,19 @@ class _Translations$pauseScreen$sv extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => 'Mer med ${name}';
 	@override String get nothingElse => 'Det finns inget mer med den här personen ännu.';
 	@override String get setting => 'Pausskärm';
-	@override String get settingDescription => 'Pausa en film eller ett avsnitt för att se vilka som är med.';
+	@override String get settingDescription => 'Pausa för att se de senaste scenerna, när det slutar och vilka som är med.';
+	@override String ago({required Object time}) => 'för ${time} sedan';
+	@override String backTo({required Object time}) => 'Tillbaka till ${time}';
+	@override String get whereYouWere => 'Där du var';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n,
+		one: 'Tid för ett avsnitt till',
+		other: 'Tid för ${n} avsnitt till',
+	);
+	@override String get lastOne => 'Det sista för i dag';
+	@override String before({required Object time}) => '${time} före din tid';
+	@override String past({required Object time}) => '${time} över din tid';
+	@override String get hour => 'Dags att sluta';
+	@override String get hourHint => 'Dra för att ändra, klicka för att ta bort';
 }
 
 // Path: timePick
@@ -5883,7 +5895,16 @@ extension on TranslationsSv {
 			'pauseScreen.more' => ({required Object name}) => 'Mer med ${name}',
 			'pauseScreen.nothingElse' => 'Det finns inget mer med den här personen ännu.',
 			'pauseScreen.setting' => 'Pausskärm',
-			'pauseScreen.settingDescription' => 'Pausa en film eller ett avsnitt för att se vilka som är med.',
+			'pauseScreen.settingDescription' => 'Pausa för att se de senaste scenerna, när det slutar och vilka som är med.',
+			'pauseScreen.ago' => ({required Object time}) => 'för ${time} sedan',
+			'pauseScreen.backTo' => ({required Object time}) => 'Tillbaka till ${time}',
+			'pauseScreen.whereYouWere' => 'Där du var',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: 'Tid för ett avsnitt till', other: 'Tid för ${n} avsnitt till', ), 
+			'pauseScreen.lastOne' => 'Det sista för i dag',
+			'pauseScreen.before' => ({required Object time}) => '${time} före din tid',
+			'pauseScreen.past' => ({required Object time}) => '${time} över din tid',
+			'pauseScreen.hour' => 'Dags att sluta',
+			'pauseScreen.hourHint' => 'Dra för att ändra, klicka för att ta bort',
 			'timePick.homeTitle' => 'Hur mycket tid har du?',
 			'timePick.have' => ({required Object time}) => 'Jag har ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'och känner för ${mood}',

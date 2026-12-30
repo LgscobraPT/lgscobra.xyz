@@ -2875,7 +2875,19 @@
     "more": "Mehr mit ${name}",
     "nothingElse": "Hier gibt es noch nichts anderes mit dieser Person.",
     "setting": "Pausenbildschirm",
-    "settingDescription": "Pausiere einen Film oder eine Folge, um zu sehen, wer mitspielt."
+    "settingDescription": "Beim Pausieren siehst du die letzten Szenen, wann es endet und wer mitspielt.",
+    "ago": "vor ${time}",
+    "backTo": "Zurück zu ${time}",
+    "whereYouWere": "Wo du warst",
+    "fits": {
+      "one": "Noch Zeit für eine Folge",
+      "other": "Noch Zeit für ${n} Folgen"
+    },
+    "lastOne": "Die letzte für heute",
+    "before": "${time} vor deiner Uhrzeit",
+    "past": "${time} nach deiner Uhrzeit",
+    "hour": "Zeit zum Aufhören",
+    "hourHint": "Ziehen zum Ändern, klicken zum Entfernen"
   },
   "timePick": {
     "homeTitle": "Wie viel Zeit hast du?",

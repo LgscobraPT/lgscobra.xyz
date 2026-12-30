@@ -44,7 +44,9 @@ import '../media/media_source_info.dart';
 import '../media/media_part_timeline.dart';
 import '../media/stepped_seek.dart';
 import '../media/keyframe_index.dart';
+import '../profiles/active_profile_provider.dart';
 import '../services/film_relay.dart';
+import '../services/film_scenes/film_scene_keeper.dart';
 import '../services/keyframe_loader.dart';
 import '../mixins/mounted_set_state_mixin.dart';
 import '../mixins/listenable_bindings_mixin.dart';
@@ -132,9 +134,9 @@ import 'video_player/visual_effects_controller.dart';
 import 'video_player/widgets/player_prompt_overlays.dart';
 import 'what_next/what_next_screen.dart';
 import '../widgets/overlay_sheet.dart';
+import '../widgets/video_controls/pause_screen/pause_extras.dart';
 import '../widgets/video_controls/pause_screen/pause_screen_controller.dart';
 import '../widgets/video_controls/pause_screen/pause_screen_host.dart';
-import '../widgets/video_controls/pause_screen/picture_shift.dart';
 import '../widgets/video_controls/player_chrome_controller.dart';
 import '../widgets/video_controls/video_controls.dart';
 import '../widgets/video_controls/widgets/player_toast_indicator.dart';
@@ -967,8 +969,9 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   // VLC-style in-player toast controller (rate changes, backend switch, etc.).
   final PlayerToastController _toastController = PlayerToastController();
 
-  // Who is in the film while it is paused.
+  // What a pause shows: the last scenes, the time, and who is in the film.
   final PauseScreenController _pauseScreen = PauseScreenController();
+  late final FilmSceneKeeper _filmScenes = FilmSceneKeeper(mayTake: _mayTakeScene, keyframeBefore: _keyframeBefore);
   String? _castOf;
   bool _castAsked = false;
   Timer? _castTimer;
@@ -1480,7 +1483,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       isPromptOpen: () => _episode.showPlayNextDialog || _showStillWatchingPrompt,
       dismissPrompt: _dismissPlaybackPromptForBack,
       backLeavesPrompt: () => _episode.showPlayNextDialog,
-      backInPauseScreen: _pauseScreen.closePerson,
+      backInPauseScreen: _pauseScreen.goBack,
       leavePauseScreen: _pauseScreen.dismiss,
       isChromePresented: () =>
           _isPlayerInitialized && player != null && _firstFrame.uiReady.value && _chromeController.controlsPresented,
@@ -2553,6 +2556,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _isExiting.dispose();
     _castTimer?.cancel();
     _pauseScreen.dispose();
+    _filmScenes.dispose();
     _chromeController.dispose();
     _toastController.dispose();
 

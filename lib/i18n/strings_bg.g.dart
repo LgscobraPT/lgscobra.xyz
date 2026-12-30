@@ -2543,7 +2543,19 @@ class _Translations$pauseScreen$bg extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => 'Още с ${name}';
 	@override String get nothingElse => 'Тук още няма нищо друго с този човек.';
 	@override String get setting => 'Екран при пауза';
-	@override String get settingDescription => 'Спрете филм или епизод на пауза, за да видите кой участва.';
+	@override String get settingDescription => 'При пауза виждате последните сцени, кога свършва и кой участва.';
+	@override String ago({required Object time}) => 'преди ${time}';
+	@override String backTo({required Object time}) => 'Назад към ${time}';
+	@override String get whereYouWere => 'Където бяхте';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n,
+		one: 'Има време за още един епизод',
+		other: 'Има време за още ${n} епизода',
+	);
+	@override String get lastOne => 'Последният за днес';
+	@override String before({required Object time}) => '${time} преди вашия час';
+	@override String past({required Object time}) => '${time} след вашия час';
+	@override String get hour => 'Час за спиране';
+	@override String get hourHint => 'Плъзнете за промяна, щракнете за премахване';
 }
 
 // Path: timePick
@@ -5883,7 +5895,16 @@ extension on TranslationsBg {
 			'pauseScreen.more' => ({required Object name}) => 'Още с ${name}',
 			'pauseScreen.nothingElse' => 'Тук още няма нищо друго с този човек.',
 			'pauseScreen.setting' => 'Екран при пауза',
-			'pauseScreen.settingDescription' => 'Спрете филм или епизод на пауза, за да видите кой участва.',
+			'pauseScreen.settingDescription' => 'При пауза виждате последните сцени, кога свършва и кой участва.',
+			'pauseScreen.ago' => ({required Object time}) => 'преди ${time}',
+			'pauseScreen.backTo' => ({required Object time}) => 'Назад към ${time}',
+			'pauseScreen.whereYouWere' => 'Където бяхте',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n, one: 'Има време за още един епизод', other: 'Има време за още ${n} епизода', ), 
+			'pauseScreen.lastOne' => 'Последният за днес',
+			'pauseScreen.before' => ({required Object time}) => '${time} преди вашия час',
+			'pauseScreen.past' => ({required Object time}) => '${time} след вашия час',
+			'pauseScreen.hour' => 'Час за спиране',
+			'pauseScreen.hourHint' => 'Плъзнете за промяна, щракнете за премахване',
 			'timePick.homeTitle' => 'С колко време разполагаш?',
 			'timePick.have' => ({required Object time}) => 'Имам ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'и ми се гледа ${mood}',

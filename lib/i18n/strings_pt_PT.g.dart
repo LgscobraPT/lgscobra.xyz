@@ -2839,7 +2839,19 @@ class _Translations$pauseScreen$pt_PT extends Translations$pauseScreen$pt {
 	@override String more({required Object name}) => 'Mais com ${name}';
 	@override String get nothingElse => 'Ainda não há mais nada com esta pessoa.';
 	@override String get setting => 'Ecrã de pausa';
-	@override String get settingDescription => 'Põe um filme ou episódio em pausa para veres quem entra.';
+	@override String get settingDescription => 'Ao pausares, vês as últimas cenas, a que horas acaba e quem entra.';
+	@override String ago({required Object time}) => 'há ${time}';
+	@override String backTo({required Object time}) => 'Voltar a ${time}';
+	@override String get whereYouWere => 'Onde estavas';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'Dá para mais um episódio',
+		other: 'Dá para mais ${n} episódios',
+	);
+	@override String get lastOne => 'É o último por hoje';
+	@override String before({required Object time}) => '${time} antes da tua hora';
+	@override String past({required Object time}) => 'passa ${time} da tua hora';
+	@override String get hour => 'Hora de parar';
+	@override String get hourHint => 'Arrasta para mudar, clica para tirar';
 }
 
 // Path: timePick
@@ -6459,7 +6471,16 @@ extension on TranslationsPtPt {
 			'pauseScreen.more' => ({required Object name}) => 'Mais com ${name}',
 			'pauseScreen.nothingElse' => 'Ainda não há mais nada com esta pessoa.',
 			'pauseScreen.setting' => 'Ecrã de pausa',
-			'pauseScreen.settingDescription' => 'Põe um filme ou episódio em pausa para veres quem entra.',
+			'pauseScreen.settingDescription' => 'Ao pausares, vês as últimas cenas, a que horas acaba e quem entra.',
+			'pauseScreen.ago' => ({required Object time}) => 'há ${time}',
+			'pauseScreen.backTo' => ({required Object time}) => 'Voltar a ${time}',
+			'pauseScreen.whereYouWere' => 'Onde estavas',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Dá para mais um episódio', other: 'Dá para mais ${n} episódios', ), 
+			'pauseScreen.lastOne' => 'É o último por hoje',
+			'pauseScreen.before' => ({required Object time}) => '${time} antes da tua hora',
+			'pauseScreen.past' => ({required Object time}) => 'passa ${time} da tua hora',
+			'pauseScreen.hour' => 'Hora de parar',
+			'pauseScreen.hourHint' => 'Arrasta para mudar, clica para tirar',
 			'timePick.homeTitle' => 'Quanto tempo tens?',
 			'timePick.have' => ({required Object time}) => 'Tenho ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'e apetece-me ${mood}',

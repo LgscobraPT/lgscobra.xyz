@@ -2875,7 +2875,19 @@
     "more": "${name}的更多作品",
     "nothingElse": "這裡還沒有此人的其他作品。",
     "setting": "暫停畫面",
-    "settingDescription": "暫停電影或影集即可查看演員陣容。"
+    "settingDescription": "暫停即可查看剛才的場景、結束時間和演員陣容。",
+    "ago": "${time}前",
+    "backTo": "回到 ${time}",
+    "whereYouWere": "之前的位置",
+    "fits": {
+      "one": "",
+      "other": "還能再看 ${n} 集"
+    },
+    "lastOne": "今天最後一集",
+    "before": "比你定的時間早${time}",
+    "past": "比你定的時間晚${time}",
+    "hour": "停止時間",
+    "hourHint": "拖曳更改，點擊移除"
   },
   "timePick": {
     "homeTitle": "你有多少時間？",

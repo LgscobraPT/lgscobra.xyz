@@ -2875,7 +2875,19 @@
     "more": "Továbbiak: ${name}",
     "nothingElse": "Egyelőre nincs más ezzel a személlyel.",
     "setting": "Szünetképernyő",
-    "settingDescription": "Állíts meg egy filmet vagy epizódot, hogy lásd, kik szerepelnek benne."
+    "settingDescription": "Szünetben látod az utolsó jeleneteket, mikor ér véget, és kik szerepelnek benne.",
+    "ago": "${time} ezelőtt",
+    "backTo": "Vissza ide: ${time}",
+    "whereYouWere": "Ahol jártál",
+    "fits": {
+      "one": "Még egy epizód belefér",
+      "other": "Még ${n} epizód belefér"
+    },
+    "lastOne": "Mára ez az utolsó",
+    "before": "${time} a megadott idő előtt",
+    "past": "${time} a megadott idő után",
+    "hour": "Mikor hagyd abba",
+    "hourHint": "Húzd a módosításhoz, kattints az eltávolításhoz"
   },
   "timePick": {
     "homeTitle": "Mennyi időd van?",

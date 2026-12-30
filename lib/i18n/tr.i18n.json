@@ -2875,7 +2875,19 @@
     "more": "${name} ile daha fazlası",
     "nothingElse": "Bu kişiyle başka bir şey henüz yok.",
     "setting": "Duraklatma ekranı",
-    "settingDescription": "Kimlerin oynadığını görmek için bir filmi veya bölümü duraklatın."
+    "settingDescription": "Son sahneleri, ne zaman biteceğini ve kimlerin oynadığını görmek için duraklatın.",
+    "ago": "${time} önce",
+    "backTo": "${time} anına dön",
+    "whereYouWere": "Kaldığınız yer",
+    "fits": {
+      "one": "Bir bölüme daha vakit var",
+      "other": "${n} bölüme daha vakit var"
+    },
+    "lastOne": "Bugünün sonuncusu",
+    "before": "saatinizden ${time} önce",
+    "past": "saatinizi ${time} geçiyor",
+    "hour": "Bırakma saati",
+    "hourHint": "Değiştirmek için sürükleyin, kaldırmak için tıklayın"
   },
   "timePick": {
     "homeTitle": "Ne kadar vaktin var?",

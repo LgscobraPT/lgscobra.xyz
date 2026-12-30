@@ -2,42 +2,92 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import 'pause_time.dart' show PauseTimeShape;
+
 enum PauseArrangement {
-  /// The picture steps aside and the cast stands next to it.
-  aside,
+  /// A computer or a television: the scenes next to the title, the time in the
+  /// upper corner.
+  wide,
 
-  /// The picture stays, and the cast stands over its right side.
-  over,
+  /// A phone on its side: above and below the buttons in the middle.
+  across,
 
-  /// An upright phone: the cast stands in the black below the picture.
+  /// An upright phone: everything stands in the black below the picture.
   below,
 }
 
-/// Where the picture and the cast go while the pause screen is up.
+/// Where the pause screen puts its things. The picture itself never moves.
 @immutable
 class PauseLayout {
-  const PauseLayout._(this.arrangement, {required this.panel, required this.from, required this.to});
+  const PauseLayout._(
+    this.arrangement, {
+    required this.picture,
+    required this.frame,
+    required this.corner,
+    required this.side,
+    required this.scenes,
+    required this.time,
+    required this.timeShape,
+    required this.cast,
+    required this.cardHeight,
+  });
 
   final PauseArrangement arrangement;
 
-  /// The cast.
-  final Rect panel;
+  /// What the film covers of the window.
+  final Rect picture;
 
-  /// The picture while it plays, and on the pause screen. The same unless the
-  /// picture steps [PauseArrangement.aside].
-  final Rect from;
-  final Rect to;
+  /// What is left of the picture once the frame has closed in on it, and how
+  /// round the frame's corners are.
+  final Rect frame;
+  final double corner;
+
+  /// The margin left and right.
+  final double side;
+
+  /// Where the scenes go. Empty when [PauseArrangement.wide]: there they stand
+  /// among the player's buttons.
+  final Rect scenes;
+
+  /// The time, and how the evening goes on.
+  final Rect time;
+  final PauseTimeShape timeShape;
+
+  /// Everybody in the film, instead of the scenes and the time.
+  final Rect cast;
+
+  /// A scene of 16 by 9. One of another shape covers as much.
+  final double cardHeight;
+
+  /// Below this width the player's buttons move together.
+  static const double _compactWidth = 760;
 
   static const double _top = 60;
   static const double _bottom = 196;
-  static const double _compactBottom = 146;
-  static const double _gap = 36;
 
-  /// Half the width of a phone's play, back, forward and next buttons, which
-  /// stand in the middle of the picture.
-  static const double _touchControls = 176;
-  static const double _touchTop = 60;
-  static const double _touchBottom = 86;
+  /// The way back and the window's own buttons stand above the frame.
+  static const double _bar = 44;
+
+  static const double _timeHeight = 132;
+  static const double _compactBottom = 146;
+
+  /// The time on a phone: with the evening line, next to it, and words alone.
+  static const double _stackedHeight = 88;
+  static const double _besideHeight = 58;
+  static const double _wordsHeight = 40;
+  static const double _smallestCard = 52;
+
+  /// From the window's bottom to the title's.
+  static const double _belowTitle = 126;
+
+  /// The words below a scene, with the space above them.
+  static const double labelHeight = 24;
+
+  /// What a phone's own controls take: half the height of the buttons in the
+  /// middle, the title at the top and the timeline at the bottom.
+  static const double _touchControls = 42;
+  static const double _touchTop = 74;
+  static const double _touchBottom = 62;
 
   /// Null where there is no room for it.
   ///
@@ -48,52 +98,114 @@ class PauseLayout {
     required EdgeInsets padding,
     required double aspect,
     required bool fills,
-    required bool movesPicture,
     required bool touch,
   }) {
     if (size.isEmpty || !aspect.isFinite || aspect <= 0) return null;
     final window = Offset.zero & size;
-    final from = fills ? window : fit(aspect, window);
+    final picture = fills ? window : fit(aspect, window);
+    if (!touch) return _wide(size, picture);
+    return size.height > size.width ? _below(size, padding, picture) : _across(size, padding, picture);
+  }
 
-    if (touch) {
-      if (size.height > size.width) {
-        final bottom = size.height - padding.bottom - _touchBottom;
-        final panel = Rect.fromLTRB(0, from.bottom + 14, size.width, bottom);
-        if (panel.height < 132) return null;
-        return PauseLayout._(PauseArrangement.below, panel: panel, from: from, to: from);
-      }
-      final right = math.max(padding.right, 16.0);
-      final width = math.min(360.0, size.width / 2 - _touchControls - right);
-      final panel = Rect.fromLTWH(
-        size.width - right - width,
-        padding.top + _touchTop,
-        width,
-        size.height - padding.top - _touchTop - _touchBottom,
-      );
-      if (panel.width < 180 || panel.height < 150) return null;
-      return PauseLayout._(PauseArrangement.over, panel: panel, from: from, to: from);
-    }
-
-    final compact = size.width < 760;
+  static PauseLayout? _wide(Size size, Rect picture) {
+    final compact = size.width < _compactWidth;
     final side = compact ? 20.0 : 40.0;
-    final width = (size.width * 0.3).clamp(220.0, 420.0);
-    final panel = Rect.fromLTRB(
-      size.width - side - width,
-      _top,
-      size.width - side,
-      size.height - (compact ? _compactBottom : _bottom),
+    final inset = (size.shortestSide * 0.0146).clamp(10.0, 22.0);
+    final closed = picture.deflate(inset);
+    final frame = Rect.fromLTRB(closed.left, math.max(closed.top, _bar), closed.right, closed.bottom);
+    // Things stand on the picture or on the black around it, but not across
+    // its edge.
+    final right = math.min(size.width - side, math.max(frame.right - 22, size.width * 0.75));
+    final castBottom = size.height - (compact ? _compactBottom : _bottom);
+    final cast = Rect.fromLTRB(
+      right - (size.width * 0.3).clamp(220.0, 420.0),
+      // A short list is worse than an edge behind it.
+      castBottom - frame.top > 360 ? math.max(_top, frame.top + 14) : _top,
+      right,
+      castBottom,
     );
-    if (size.width < 560 || panel.height < 170) return null;
-    if (!movesPicture) return PauseLayout._(PauseArrangement.over, panel: panel, from: from, to: from);
-
-    final room = Rect.fromLTRB(side, panel.top, panel.left - (compact ? 20 : _gap), panel.bottom);
+    if (size.width < 560 || cast.height < 170) return null;
+    const above = _bar + 32;
+    final time = (size.width * 0.25).clamp(250.0, 460.0);
     return PauseLayout._(
-      PauseArrangement.aside,
-      panel: panel,
-      from: from,
-      to: fit(fills ? size.aspectRatio : aspect, room),
+      PauseArrangement.wide,
+      picture: picture,
+      frame: frame,
+      corner: inset * 1.5,
+      side: side,
+      scenes: Rect.zero,
+      time: Rect.fromLTWH(
+        right - time,
+        picture.top >= above + _timeHeight ? above : math.max(above, frame.top + 22),
+        time,
+        _timeHeight,
+      ),
+      timeShape: PauseTimeShape.corner,
+      cast: cast,
+      cardHeight: (size.height * 0.1).clamp(58.0, 140.0),
     );
   }
+
+  static PauseLayout? _across(Size size, EdgeInsets padding, Rect picture) {
+    final side = math.max(padding.right, padding.left) + 16;
+    final middle = padding.top + (size.height - padding.vertical) / 2;
+    final top = padding.top + _touchTop;
+    final scenes = Rect.fromLTRB(
+      0,
+      middle + _touchControls + 12,
+      size.width,
+      size.height - padding.bottom - _touchBottom,
+    );
+    final time = Rect.fromLTRB(side, top, size.width - side, middle - _touchControls);
+    if (size.width < 480 || scenes.height < 44 || time.height < 38) return null;
+    final cast = math.min(360.0, size.width / 2 - side);
+    return PauseLayout._(
+      PauseArrangement.across,
+      picture: picture,
+      frame: picture.deflate(8),
+      corner: 12,
+      side: side,
+      scenes: scenes,
+      time: time,
+      timeShape: time.width > 480 && time.height >= _besideHeight ? PauseTimeShape.beside : PauseTimeShape.words,
+      // It covers the buttons at its side while it is up.
+      cast: Rect.fromLTRB(
+        size.width - side - cast,
+        padding.top + 60,
+        size.width - side,
+        size.height - padding.bottom - _touchBottom,
+      ),
+      cardHeight: math.min(scenes.height, 84),
+    );
+  }
+
+  static PauseLayout? _below(Size size, EdgeInsets padding, Rect picture) {
+    const gap = 14.0;
+    final bottom = size.height - padding.bottom - _touchBottom - 24;
+    final room = Rect.fromLTRB(0, picture.bottom + gap, size.width, bottom);
+    const label = labelHeight + 2;
+    if (room.height < _smallestCard + label + 8 + _wordsHeight) return null;
+    final stacked = room.height >= _smallestCard + label + 8 + _stackedHeight;
+    final time = stacked ? _stackedHeight : _wordsHeight;
+    final cardHeight = (room.height - label - 8 - time).clamp(_smallestCard, (size.width * 0.2).clamp(76.0, 120.0));
+    final scenes = Rect.fromLTWH(0, room.top, size.width, cardHeight + label);
+    return PauseLayout._(
+      PauseArrangement.below,
+      picture: picture,
+      frame: picture.deflate(8),
+      corner: 12,
+      side: 16,
+      scenes: scenes,
+      time: Rect.fromLTRB(16, scenes.bottom + 8, size.width - 16, room.bottom),
+      timeShape: stacked ? PauseTimeShape.stacked : PauseTimeShape.words,
+      cast: room,
+      cardHeight: cardHeight,
+    );
+  }
+
+  /// How far up the scenes reach that stand beside the title, in a window of
+  /// [height].
+  double scenesTop(double height) => height - _belowTitle - labelHeight - cardHeight;
 
   /// The largest box of [aspect] in the middle of [room].
   static Rect fit(double aspect, Rect room) {
@@ -101,14 +213,28 @@ class PauseLayout {
     return Rect.fromCenter(center: room.center, width: width, height: width / aspect);
   }
 
+  /// A scene of [aspect], as large as one of 16 by 9 of [cardHeight].
+  Size cardOf(double aspect) {
+    final shape = aspect.clamp(1.2, 2.6);
+    final height = math.sqrt(cardHeight * cardHeight * (16 / 9) / shape);
+    // There is nothing above it to give way.
+    final fitting = arrangement == PauseArrangement.across ? math.min(height, scenes.height) : height;
+    return Size((fitting * shape).floorToDouble(), fitting.floorToDouble());
+  }
+
   @override
   bool operator ==(Object other) =>
       other is PauseLayout &&
       other.arrangement == arrangement &&
-      other.panel == panel &&
-      other.from == from &&
-      other.to == to;
+      other.picture == picture &&
+      other.frame == frame &&
+      other.side == side &&
+      other.scenes == scenes &&
+      other.time == time &&
+      other.timeShape == timeShape &&
+      other.cast == cast &&
+      other.cardHeight == cardHeight;
 
   @override
-  int get hashCode => Object.hash(arrangement, panel, from, to);
+  int get hashCode => Object.hash(arrangement, picture, frame, side, scenes, time, timeShape, cast, cardHeight);
 }
