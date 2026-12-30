@@ -46,6 +46,8 @@ class _Server implements LibraryTitlesSource {
 void main() {
   late List<http.Request> requests;
   late bool pending;
+  late int pages;
+  late bool offline;
   late Watchlist list;
   late SeerrAccountProvider account;
 
@@ -62,6 +64,20 @@ void main() {
     requests.add(request);
     final path = request.url.path.replaceFirst('/api/v1', '');
     final page = int.parse(request.url.queryParameters['page'] ?? '1');
+    if (offline) return jsonResponse({'message': 'Down'}, status: 500);
+    if (pages > 1 && path.startsWith('/discover/') && (path.endsWith('/movies') || path.endsWith('/tv'))) {
+      // Anime and each order have titles of their own.
+      final query = request.url.queryParameters;
+      final list = 1 + (query.containsKey('keywords') ? 1 : 0) + 2 * ('${query['sortBy']}'.length % 3);
+      return jsonResponse({
+        'page': page,
+        'totalPages': pages,
+        'results': [
+          for (var i = 0; i < 20; i++)
+            {...film(list * 100000 + page * 20 + i), if (path.endsWith('/tv')) 'name': 'Series $list $page $i'},
+        ],
+      });
+    }
     return switch (path) {
       '/settings/public' => jsonResponse({'initialized': true, 'mediaServerType': 2, 'mediaServerLogin': true}),
       '/auth/jellyfin' => http.Response(
@@ -95,6 +111,7 @@ void main() {
           {...film(71), 'releaseDate': '2999-03-04'},
         ],
       }),
+      '/discover/genreslider/tv' => jsonResponse(const <Object>[]),
       '/discover/genreslider/movie' => jsonResponse([
         {
           'id': 27,
@@ -184,6 +201,8 @@ void main() {
     resetSharedPreferencesForTest();
     requests = [];
     pending = true;
+    pages = 1;
+    offline = false;
     await SettingsService.getInstance();
     final prefs = (await StorageService.getInstance()).prefs;
     list = Watchlist(profileId: 'viewer-1', prefs: prefs, store: () => null);
@@ -317,7 +336,7 @@ void main() {
       .where((request) => request.method == 'POST' && request.url.path.endsWith('/request'))
       .map((request) => jsonDecode(request.body) as Map<String, Object?>);
 
-  List<String> skipped() => SettingsService.instance.read(SettingsService.skippedTitles);
+  List<String> answered() => SettingsService.instance.read(SettingsService.answeredTitles);
 
   testWidgets('asks for a card thrown to the right, but not at once', (tester) async {
     await open(tester);
@@ -333,7 +352,8 @@ void main() {
     expect(body['is4k'], false);
     // Of a series only the beginning.
     if (body['mediaType'] == 'tv') expect(body['seasons'], [1]);
-    expect(skipped(), isEmpty);
+    // Turned down or not, it is not dealt again.
+    expect(answered(), hasLength(1));
   });
 
   testWidgets('a card that was thrown by mistake can be taken back', (tester) async {
@@ -348,10 +368,10 @@ void main() {
 
     await tester.tap(find.byTooltip(t.requests.pass));
     await settle(tester);
-    expect(skipped(), hasLength(1));
+    expect(answered(), hasLength(1));
     await tester.tap(find.byTooltip(t.requests.takeBack));
     await settle(tester);
-    expect(skipped(), isEmpty);
+    expect(answered(), isEmpty);
     await tester.pump(RequestPile.patience);
     expect(asked(), isEmpty);
   });
@@ -362,7 +382,7 @@ void main() {
     final card = find.descendant(of: pile, matching: find.byType(GestureDetector)).first;
     await tester.timedDrag(card, const Offset(40, 0), const Duration(milliseconds: 600));
     await settle(tester);
-    expect(skipped(), isEmpty);
+    expect(answered(), isEmpty);
     expect(find.descendant(of: pile, matching: find.text(t.cinema.moreInfo)), findsNothing);
     await tester.tap(card);
     await settle(tester);
@@ -389,11 +409,48 @@ void main() {
       await settle(tester);
     }
     expect(find.text(t.requests.pileEmpty), findsOneWidget);
-    expect(skipped(), isNotEmpty);
+    expect(answered(), isNotEmpty);
     await tester.tap(find.text(t.requests.pileAgain));
     await settle(tester);
-    expect(skipped(), isEmpty);
+    expect(answered(), isEmpty);
     expect(find.text(t.requests.pileEmpty), findsNothing);
+  });
+
+  testWidgets('hundreds of cards in a row, none of them twice', (tester) async {
+    pages = 500;
+    await open(tester);
+    await showPile(tester);
+    for (var card = 0; card < 400; card++) {
+      await tester.tap(find.byTooltip(t.requests.pass), warnIfMissed: false);
+      await tester.pump(const Duration(milliseconds: 600));
+      if (card % 10 == 0) await settle(tester);
+    }
+    await settle(tester);
+    expect(find.text(t.requests.pileEmpty), findsNothing);
+    expect(answered().length, greaterThan(390));
+    expect(answered().toSet(), hasLength(answered().length));
+  });
+
+  testWidgets('says when the pile gets no answer, and goes on after another try', (tester) async {
+    pages = 500;
+    await open(tester);
+    await showPile(tester);
+    offline = true;
+    for (var card = 0; card < 150 && find.text(t.common.retry).evaluate().isEmpty; card++) {
+      await tester.tap(find.byTooltip(t.requests.pass), warnIfMissed: false);
+      await tester.pump(const Duration(milliseconds: 600));
+      if (card > 50) await settle(tester);
+    }
+    expect(find.text(t.requests.pileEmpty), findsNothing);
+    expect(find.text(t.requests.loadFailed), findsOneWidget);
+    final before = answered().length;
+    offline = false;
+    await tester.tap(find.text(t.common.retry));
+    await settle(tester);
+    expect(find.text(t.common.retry), findsNothing);
+    await tester.tap(find.byTooltip(t.requests.pass));
+    await settle(tester);
+    expect(answered(), hasLength(before + 1));
   });
 
   testWidgets('fits a phone: the chosen view is in sight and the buttons share a line', (tester) async {

@@ -946,8 +946,12 @@ class SettingsService extends BaseSharedPreferencesService {
   /// relays.
   static final watchPartyRelayUrl = NullableStringPref('watch_party_relay_url', transform: _normalizeRelayBaseUrl);
 
-  /// Titles that were skipped in the pile on the Requests page, oldest first.
-  static const skippedTitles = StringListPref('requests_skipped_titles');
+  /// Titles that got a yes or a no in the pile on the Requests page, oldest
+  /// first. All of them are kept, or they would be dealt again.
+  static const answeredTitles = StringListPref('requests_skipped_titles');
+
+  /// How far the pile has followed each of its lists, as `movies/popular=12`.
+  static const pilePlaces = StringListPref('requests_pile_places');
 
   static NullableStringPref recentRoomsForProfile(String profileId) {
     if (profileId.trim().isEmpty) {
