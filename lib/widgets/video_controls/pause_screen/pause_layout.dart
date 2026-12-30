@@ -34,7 +34,6 @@ class PauseLayout {
     required this.cast,
     required this.cardHeight,
     this.extras,
-    this.titleRoom = double.infinity,
   });
 
   final PauseArrangement arrangement;
@@ -54,10 +53,6 @@ class PauseLayout {
 
   /// The small button, where it does not go with the title or the time.
   final Offset? extras;
-
-  /// How far from the window's edge the title may reach when
-  /// [PauseArrangement.wide], so that a long one leaves some room for scenes.
-  final double titleRoom;
 
   /// Everybody in the film, instead of the scenes and the time.
   final Rect cast;
@@ -96,6 +91,10 @@ class PauseLayout {
   /// Where the title begins there, next to the way back.
   static const double _touchTitle = 88;
 
+  /// The shapes a scene's picture can have.
+  static const double _narrowest = 1.2;
+  static const double _widest = 2.6;
+
   /// Between the title and the scenes, two scenes, and the last one and the
   /// time.
   static const double titleGap = 32;
@@ -131,19 +130,15 @@ class PauseLayout {
       size.height - (compact ? _compactBottom : _bottom),
     );
     if (size.width < 560 || cast.height < 170) return null;
-    final time = _timeAt(right, size.height - _belowTitle, compact ? 200 : _timeWidth(size));
-    final cardHeight = (size.height * 0.1).clamp(58.0, 140.0);
-    final twoScenes = 2 * cardHeight * 16 / 9 + sceneGap;
     return PauseLayout._(
       PauseArrangement.wide,
       picture: picture,
       side: side,
       scenes: Rect.zero,
-      time: time,
+      time: _timeAt(right, size.height - _belowTitle, compact ? 200 : _timeWidth(size)),
       timeShape: PauseTimeShape.end,
-      titleRoom: math.max(size.width * 0.36, time.left - titleGap - twoScenes - timeGap),
       cast: cast,
-      cardHeight: cardHeight,
+      cardHeight: (size.height * 0.1).clamp(58.0, 140.0),
     );
   }
 
@@ -223,6 +218,16 @@ class PauseLayout {
   /// How far up the line with the time reaches.
   double top({bool scenes = true}) => time.bottom - math.max(time.height, scenes ? labelHeight + cardHeight : 0);
 
+  /// How far from the window's edge the title may reach when
+  /// [PauseArrangement.wide]. A long one leaves room for two scenes where there
+  /// are any, unless the window is so small that little of it would be left.
+  double titleRoom({bool scenes = true}) {
+    final free = time.left - timeGap;
+    if (!scenes) return free;
+    final width = time.right + side;
+    return math.max(width * 0.36, free - 2 * cardOf(_widest).width - sceneGap - titleGap);
+  }
+
   /// The largest box of [aspect] in the middle of [room].
   static Rect fit(double aspect, Rect room) {
     final width = math.min(room.width, room.height * aspect);
@@ -231,7 +236,7 @@ class PauseLayout {
 
   /// A scene of [aspect], as large as one of 16 by 9 of [cardHeight].
   Size cardOf(double aspect) {
-    final shape = aspect.clamp(1.2, 2.6);
+    final shape = aspect.clamp(_narrowest, _widest);
     final height = math.sqrt(cardHeight * cardHeight * (16 / 9) / shape);
     // There is nothing above it to give way.
     final fitting = arrangement == PauseArrangement.across ? math.min(height, scenes.height) : height;
@@ -248,11 +253,9 @@ class PauseLayout {
       other.time == time &&
       other.timeShape == timeShape &&
       other.extras == extras &&
-      other.titleRoom == titleRoom &&
       other.cast == cast &&
       other.cardHeight == cardHeight;
 
   @override
-  int get hashCode =>
-      Object.hash(arrangement, picture, side, scenes, time, timeShape, extras, titleRoom, cast, cardHeight);
+  int get hashCode => Object.hash(arrangement, picture, side, scenes, time, timeShape, extras, cast, cardHeight);
 }

@@ -51,7 +51,7 @@ void main() {
       tester,
       harness: harness,
       platform: TargetPlatform.windows,
-      size: const Size(1200, 800),
+      size: const Size(1920, 1080),
       body: (pause) async {
         const picture = Offset(400, 300);
         const mouse = PointerDeviceKind.mouse;
@@ -220,12 +220,28 @@ void main() {
         expect(focused(), 'PauseScreenFace1');
         await escape();
         expect(focused(), 'PauseScreenCast');
+
+        // From one end of the line to the other, and down from there.
+        await key(LogicalKeyboardKey.arrowRight);
+        expect(focused(), 'PauseScreenClose');
+        for (final next in ['PauseScene0', 'PauseScreenHour']) {
+          await key(LogicalKeyboardKey.arrowRight);
+          expect(focused(), next);
+        }
+        for (final next in ['PauseScene0', 'PauseScene1', 'PauseScene2', 'PauseScene3', 'PauseScreenCast']) {
+          await key(LogicalKeyboardKey.arrowLeft);
+          expect(focused(), next);
+        }
         await key(LogicalKeyboardKey.arrowUp);
         expect(focused(), 'PauseScreenHour');
         await key(LogicalKeyboardKey.arrowDown);
-        await key(LogicalKeyboardKey.arrowDown);
-        expect(focused(), 'PauseScene0');
-        await key(LogicalKeyboardKey.arrowLeft);
+        expect(focused(), 'PlayPause');
+        await key(LogicalKeyboardKey.arrowUp);
+        await key(LogicalKeyboardKey.arrowUp);
+        expect(focused(), 'PauseScene3', reason: 'the one it was on before');
+        await key(LogicalKeyboardKey.arrowRight);
+        await key(LogicalKeyboardKey.arrowRight);
+        expect(focused(), 'PauseScene1');
         await key(LogicalKeyboardKey.enter);
         expect(pause.jumps.last, const Duration(seconds: 540));
         expect(focused(), 'PlayPause');

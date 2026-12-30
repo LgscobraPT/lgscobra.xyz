@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/services/film_scenes/film_scene.dart';
+import 'package:plezy/widgets/video_controls/pause_screen/pause_layout.dart';
 import 'package:plezy/widgets/video_controls/pause_screen/pause_scenes.dart';
 import 'package:plezy/widgets/video_controls/pause_screen/pause_screen_controller.dart';
 import 'package:plezy/widgets/video_controls/pause_screen/pause_screen_scope.dart';
@@ -116,7 +117,7 @@ void main() {
       for (final at in const [420, 540, 585]) sceneAt(at),
     ]);
     var above = 0;
-    controller.attachSpot(PauseSpot.time, () {
+    controller.attachSpot(PauseSpot.cast, () {
       above++;
       return true;
     });
@@ -144,6 +145,44 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pump();
     expect(chosen.single.time, const Duration(minutes: 9));
+  });
+
+  testWidgets('past the last ones there is what stands at their sides', (tester) async {
+    final kept = [
+      for (final at in const [540, 585]) sceneAt(at),
+    ];
+    final reached = <PauseSpot>[];
+    for (final spot in const [PauseSpot.cast, PauseSpot.time]) {
+      controller.attachSpot(spot, () {
+        reached.add(spot);
+        return true;
+      });
+    }
+    await show(tester, kept);
+    expect(controller.requestFocus(), isTrue);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    expect(reached, [PauseSpot.time]);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pump();
+    expect(_focused(), 'PauseScene1');
+    expect(reached, [PauseSpot.time]);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    expect(reached, [PauseSpot.time, PauseSpot.cast]);
+
+    // An upright phone has nothing at their sides.
+    reached.clear();
+    await show(tester, kept, scrolls: true);
+    expect(controller.requestFocus(), isTrue);
+    await tester.pump();
+    for (final key in const [LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight]) {
+      for (var press = 0; press < 3; press++) {
+        await tester.sendKeyEvent(key);
+        await tester.pump();
+      }
+    }
+    expect(_focused(), 'PauseScene0');
+    expect(reached, isEmpty);
   });
 
   testWidgets('after going back there is the way to where the viewer was', (tester) async {

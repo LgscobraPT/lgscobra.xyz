@@ -81,6 +81,9 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
   static const double _keptFree = 180;
   static const double _keptFreeTouch = 90;
 
+  /// What both small buttons take with their words, in any language.
+  static const double _wordsWidth = 300;
+
   /// How far ahead of a pause the pictures for it are decoded.
   static const Duration _ahead = Duration(seconds: 4);
 
@@ -120,6 +123,8 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
   ({ChosenScene chosen, Rect film})? _dive;
 
   PauseScreenController get _screen => widget.controller;
+
+  bool get _hasScenes => PauseScenes.hasAny(_at, _kept, cameFrom: _screen.cameFrom);
 
   @override
   void initState() {
@@ -295,9 +300,8 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
   void _reserve() {
     final layout = _layout;
     if (layout == null || layout.timeShape != PauseTimeShape.end) return;
-    final any = PauseScenes.hasAny(_at, _kept, cameFrom: _screen.cameFrom);
-    final kept = layout.arrangement == PauseArrangement.wide ? _keptFree : _keptFreeTouch;
-    _screen.covered.value = math.max(0, _size.height - layout.top(scenes: any) + 16 - kept);
+    final free = layout.arrangement == PauseArrangement.wide ? _keptFree : _keptFreeTouch;
+    _screen.covered.value = math.max(0, _size.height - layout.top(scenes: _hasScenes) + 16 - free);
   }
 
   void _followAfterBuild() => WidgetsBinding.instance.addPostFrameCallback((_) => _follow());
@@ -400,10 +404,12 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
               key: const ValueKey('player'),
               child: PauseScreenScope(
                 endTimeGone: wide ? _endTimeGone : null,
-                titleRoom: wide ? layout!.titleRoom : null,
+                titleRoom: wide ? layout!.titleRoom(scenes: _hasScenes) : null,
                 scenes: wide ? _aside(_buildScenes(layout!)) : null,
                 time: wide ? _aside(_buildTimeAtEnd(layout!)) : null,
-                extras: wide ? _aside(_buildExtras(closes: true)) : null,
+                extras: wide
+                    ? _aside(_buildExtras(closes: true, words: layout!.titleRoom() - layout.side >= _wordsWidth))
+                    : null,
                 child: widget.child,
               ),
             ),

@@ -36,6 +36,7 @@ void main() {
     String title = 'The Long Tide',
     bool paused = true,
     bool keys = false,
+    double? titleRoom,
     ScrubFrame? Function(Duration time)? pictures,
   }) async {
     tester.view.physicalSize = Size(width, 700);
@@ -82,6 +83,8 @@ void main() {
           home: Scaffold(
             body: paused
                 ? PauseScreenScope(
+                    titleRoom: titleRoom,
+                    time: const SizedBox(key: ValueKey('time'), width: 220, height: 100),
                     scenes: Builder(
                       builder: (context) => Text(TimelineTimeShown.of(context) ? 'words gone' : 'words there'),
                     ),
@@ -95,13 +98,23 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('a long title keeps its place in a narrow window', (tester) async {
-    const title = 'A title that goes on for so long that a narrow window can never hold all of it, whatever it does';
-    await show(tester, width: 600, title: title, paused: false);
-    final alone = tester.getRect(find.byType(PlayerTitleBlock));
-    await show(tester, width: 600, title: title);
-    expect(tester.getRect(find.byType(PlayerTitleBlock)), alone);
-    expect(tester.takeException(), isNull, reason: 'the scenes make do with what is left');
+  testWidgets('a title keeps its place, and a long one makes room at its end', (tester) async {
+    const long = 'A title that goes on for so long that a narrow window can never hold all of it, whatever it does';
+    for (final (width, title) in const [(600.0, long), (1200.0, long), (1200.0, 'Tide')]) {
+      final reason = '$width $title';
+      await show(tester, width: width, title: title, paused: false);
+      final alone = tester.getRect(find.byType(PlayerTitleBlock));
+      await show(tester, width: width, title: title, titleRoom: width / 3);
+      expect(tester.takeException(), isNull, reason: 'the scenes make do with what is left: $reason');
+      final beside = tester.getRect(find.byType(PlayerTitleBlock));
+      expect(beside.bottomLeft, alone.bottomLeft, reason: reason);
+      expect(beside.right, title == long ? closeTo(width / 3, 1) : alone.right, reason: reason);
+      final time = tester.getRect(find.byKey(const ValueKey('time')));
+      expect((time.right, time.bottom), (width, alone.bottom), reason: 'the time ends the line: $reason');
+      final scenes = tester.getRect(find.text('words there'));
+      expect(scenes.left, greaterThan(beside.right), reason: reason);
+      expect(scenes.right, lessThan(time.left), reason: reason);
+    }
   });
 
   testWidgets('the words make way while the mouse is on the bar', (tester) async {

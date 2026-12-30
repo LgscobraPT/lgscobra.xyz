@@ -167,6 +167,34 @@ void main() {
     });
   });
 
+  test('from left to right there are the small buttons, the scenes and the time', () {
+    run((time) {
+      final reached = <PauseSpot>[];
+      for (final spot in PauseSpot.values) {
+        screen.attachSpot(spot, () {
+          reached.add(spot);
+          return true;
+        });
+      }
+      sync(paused: true);
+      time.elapse(PauseScreenController.delay);
+      expect(screen.focusLeftOf(PauseSpot.cast), isFalse);
+      expect(screen.focusRightOf(PauseSpot.cast), isTrue);
+      expect(screen.focusRightOf(PauseSpot.scenes), isTrue);
+      expect(screen.focusRightOf(PauseSpot.time), isFalse);
+      expect(screen.focusLeftOf(PauseSpot.time), isTrue);
+      expect(screen.focusLeftOf(PauseSpot.scenes), isTrue);
+      expect(reached, [PauseSpot.scenes, PauseSpot.time, PauseSpot.scenes, PauseSpot.cast]);
+
+      // At the start of a film there is nothing between them.
+      reached.clear();
+      screen.attachSpot(PauseSpot.scenes, () => false);
+      expect(screen.focusRightOf(PauseSpot.cast), isTrue);
+      expect(screen.focusLeftOf(PauseSpot.time), isTrue);
+      expect(reached, [PauseSpot.time, PauseSpot.cast]);
+    });
+  });
+
   test('a remote goes up from the scenes, past what is not there', () {
     run((time) {
       final reached = <PauseSpot>[];

@@ -12,27 +12,51 @@ void main() {
     EdgeInsets padding = EdgeInsets.zero,
   }) => PauseLayout.resolve(size: size, padding: padding, aspect: aspect, fills: fills, touch: touch);
 
-  test('on a computer the picture stays where it is, and the frame closes in on it', () {
-    for (final size in const [Size(2529, 1369), Size(1920, 1080), Size(1280, 720), Size(800, 600), Size(3440, 1440)]) {
-      for (final aspect in [4 / 3, 16 / 9, 2.39, 9 / 16]) {
+  const windows = [
+    Size(2529, 1369),
+    Size(1920, 1080),
+    Size(1280, 720),
+    Size(800, 600),
+    Size(3440, 1440),
+    Size(560, 420),
+  ];
+
+  test('on a computer the film stays whole, and everything has one place for every shape of it', () {
+    for (final size in windows) {
+      final usual = resolve(size)!;
+      for (final aspect in [4 / 3, 1.85, 2.39, 9 / 16]) {
         final layout = resolve(size, aspect: aspect)!;
         final reason = '$size $aspect';
         expect(layout.arrangement, PauseArrangement.wide, reason: reason);
-        expect(layout.picture.width / layout.picture.height, closeTo(aspect, 0.001), reason: reason);
-        expect((layout.picture.center - (Offset.zero & size).center).distance, lessThan(0.001), reason: reason);
-        expect(layout.picture.expandToInclude(layout.frame), layout.picture, reason: reason);
-        expect(layout.frame.top, greaterThanOrEqualTo(44), reason: 'the way back stands above it: $reason');
-        expect(layout.frame.height, greaterThan(layout.picture.height * 0.9), reason: reason);
+        expect(layout.picture, PauseLayout.fit(aspect, Offset.zero & size), reason: reason);
+        expect(
+          (layout.side, layout.time, layout.cast, layout.cardHeight, layout.top(), layout.titleRoom()),
+          (usual.side, usual.time, usual.cast, usual.cardHeight, usual.top(), usual.titleRoom()),
+          reason: reason,
+        );
       }
     }
   });
 
-  test('the time stands on the picture or above it, not across its edge', () {
-    for (final size in const [Size(2529, 1369), Size(1600, 900), Size(1100, 1000), Size(900, 1200)]) {
-      for (final aspect in [16 / 9, 2.39]) {
-        final PauseLayout(:time, :frame, :picture) = resolve(size, aspect: aspect)!;
-        final inside = frame.expandToInclude(time) == frame;
-        expect(inside || time.bottom <= picture.top, isTrue, reason: '$size $aspect: $time, $frame');
+  test('the time ends with the timeline, and the cast does too', () {
+    for (final size in windows) {
+      final PauseLayout(:time, :cast, :side) = resolve(size)!;
+      expect(time.right, size.width - side, reason: '$size');
+      expect(cast.right, size.width - side, reason: '$size');
+      expect(cast.bottom, lessThan(size.height - 126), reason: 'the title and the timeline stay free: $size');
+    }
+  });
+
+  test('a long title leaves room for the time and two scenes', () {
+    for (final size in windows) {
+      final layout = resolve(size)!;
+      final free = layout.time.left - PauseLayout.timeGap;
+      expect(layout.titleRoom(scenes: false), free, reason: '$size');
+      expect(layout.titleRoom(), inInclusiveRange(size.width * 0.36, free), reason: '$size');
+      if (size.width < 1100) continue;
+      final left = free - layout.titleRoom() - PauseLayout.titleGap;
+      for (final aspect in [4 / 3, 16 / 9, 2.39, 2.76]) {
+        expect(left, greaterThanOrEqualTo(2 * layout.cardOf(aspect).width + PauseLayout.sceneGap), reason: '$size');
       }
     }
   });
@@ -60,9 +84,29 @@ void main() {
       expect(layout.scenes.overlaps(buttons), isFalse, reason: '$size');
       expect(layout.time.overlaps(buttons), isFalse, reason: '$size');
       expect(layout.scenes.bottom, lessThanOrEqualTo(size.height - 60));
-      expect(layout.time.left, 56);
+      expect(layout.time.left, 128, reason: 'where the title begins, next to the way back');
       expect(layout.cardOf(4 / 3).height, lessThanOrEqualTo(layout.scenes.height));
       expect(layout.timeShape, PauseTimeShape.beside, reason: '$size');
+    }
+  });
+
+  test('a tablet on its side has the scenes and the time in one line above its timeline', () {
+    const padding = EdgeInsets.only(top: 24, bottom: 20);
+    for (final size in const [Size(1280, 800), Size(1366, 1024), Size(1024, 768)]) {
+      final layout = resolve(size, touch: true, padding: padding)!;
+      expect(layout.arrangement, PauseArrangement.tablet, reason: '$size');
+      expect(layout.timeShape, PauseTimeShape.end);
+      expect(layout.scenes.bottom, layout.time.bottom);
+      expect(layout.scenes.right, lessThan(layout.time.left));
+      expect(layout.time.right, size.width - layout.side);
+      expect(layout.time.bottom, size.height - 20 - 62);
+      final buttons = Rect.fromCenter(
+        center: Offset(size.width / 2, 24 + (size.height - 44) / 2),
+        width: 340,
+        height: 84,
+      );
+      expect(layout.top(), greaterThan(buttons.bottom), reason: '$size');
+      expect(layout.extras!.dy, inInclusiveRange(24 + 60, buttons.top - 48), reason: 'below the title: $size');
     }
   });
 
