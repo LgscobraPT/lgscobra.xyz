@@ -1,6 +1,5 @@
 package com.edde746.plezy.clips
 
-import android.os.SystemClock
 import androidx.annotation.OptIn
 import androidx.media3.common.StreamKey
 import androidx.media3.common.util.UnstableApi
@@ -19,14 +18,13 @@ import androidx.media3.exoplayer.source.WrappingMediaSource
 import androidx.media3.exoplayer.trackselection.ExoTrackSelection
 import androidx.media3.exoplayer.upstream.Allocator
 import androidx.media3.exoplayer.upstream.DefaultAllocator
-import java.util.concurrent.atomic.AtomicLong
 
 /**
  * Loads no more of a title than was asked for: most pieces are swiped away
  * after a few seconds, and what they had loaded by then was for nothing.
  */
 @OptIn(UnstableApi::class)
-internal class ClipLoadControl : LoadControl {
+internal class ClipLoadControl(private val line: LineSpeed) : LoadControl {
   companion object {
     private const val START_US = 500_000L
     private const val START_AFTER_WAITING_US = 2_000_000L
@@ -51,9 +49,13 @@ internal class ClipLoadControl : LoadControl {
     this.aheadUs = aheadUs
   }
 
-  override fun shouldContinueLoading(parameters: LoadControl.Parameters): Boolean = parameters.bufferedDurationUs < aheadUs &&
-    parameters.playbackPositionUs + parameters.bufferedDurationUs < endUs &&
-    allocator.totalBytesAllocated < MOST_BYTES
+  override fun shouldContinueLoading(parameters: LoadControl.Parameters): Boolean {
+    val more = parameters.bufferedDurationUs < aheadUs &&
+      parameters.playbackPositionUs + parameters.bufferedDurationUs < endUs &&
+      allocator.totalBytesAllocated < MOST_BYTES
+    line.wants(this, more)
+    return more
+  }
 
   override fun shouldStartPlayback(parameters: LoadControl.Parameters): Boolean {
     val enough = if (parameters.rebuffering) START_AFTER_WAITING_US else START_US
@@ -74,41 +76,70 @@ internal class ClipLoadControl : LoadControl {
     trackSelections: Array<out ExoTrackSelection>
   ) = Unit
 
-  override fun onStopped(playerId: PlayerId) = allocator.reset()
+  override fun onStopped(playerId: PlayerId) = letGo()
 
-  override fun onReleased(playerId: PlayerId) = allocator.reset()
+  override fun onReleased(playerId: PlayerId) = letGo()
+
+  private fun letGo() {
+    line.wants(this, false)
+    allocator.reset()
+  }
 }
 
-/** What the line to the server gives while it is kept busy. */
+/**
+ * What the line to the server gives while it is kept busy. Neither the wait for
+ * an answer nor the rest between two loads says anything about that.
+ */
 @OptIn(UnstableApi::class)
-internal class LineSpeed(private val now: () -> Long = SystemClock::elapsedRealtime) : TransferListener {
-  private val bytes = AtomicLong()
-  private var since = now()
-  private var wasBusy = false
+internal class LineSpeed(private val now: () -> Long = System::nanoTime) : TransferListener {
+  private companion object {
+    /** With this much, or after this long, there is something to go by. */
+    const val ENOUGH_BYTES = 256 * 1024
+    const val ENOUGH_NS = 750_000_000L
+    const val LEAST_BYTES = 32 * 1024
+
+    /** Nothing for longer than this is the app or the server being busy, not a slow line. */
+    const val PAUSE_NS = 500_000_000L
+  }
+
+  private val loaders = HashSet<Any>()
+  private var bytes = 0L
+  private var time = 0L
+
+  /** When bytes came last; 0 when the next ones start anew. */
+  private var last = 0L
 
   /** 0 while not known. */
+  @get:Synchronized
   var kbps = 0
     private set
 
-  /** Call it regularly. [loading] is whether anyone is still waiting for more. */
-  fun measure(loading: Boolean) {
-    val arrived = bytes.getAndSet(0)
-    val passed = now() - since
-    since += passed
-    val busy = loading && arrived > 0
-    // The first bytes and the last come in a stretch that was not all loading.
-    if (busy && wasBusy && passed > 0) {
-      val latest = (arrived * 8 / passed).toInt()
-      kbps = if (kbps == 0) latest else (kbps * 3 + latest) / 4
-    }
-    wasBusy = busy
+  /** Whether [loader] wants more than it has. */
+  @Synchronized
+  fun wants(loader: Any, more: Boolean) {
+    if (more) loaders.add(loader) else if (loaders.remove(loader) && loaders.isEmpty()) last = 0
   }
 
+  @Synchronized
   override fun onBytesTransferred(source: DataSource, dataSpec: DataSpec, isNetwork: Boolean, bytesTransferred: Int) {
-    if (isNetwork) bytes.addAndGet(bytesTransferred.toLong())
+    if (!isNetwork) return
+    val at = now()
+    if (last != 0L && at - last < PAUSE_NS) {
+      time += at - last
+      bytes += bytesTransferred
+    }
+    last = at
+    if (time <= 0 || bytes < if (time < ENOUGH_NS) ENOUGH_BYTES else LEAST_BYTES) return
+    val latest = (bytes * 8_000_000 / time).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+    kbps = if (kbps == 0) latest else ((kbps.toLong() + latest) / 2).toInt()
+    bytes = 0
+    time = 0
   }
 
-  override fun onTransferInitializing(source: DataSource, dataSpec: DataSpec, isNetwork: Boolean) = Unit
+  @Synchronized
+  override fun onTransferInitializing(source: DataSource, dataSpec: DataSpec, isNetwork: Boolean) {
+    last = 0
+  }
 
   override fun onTransferStart(source: DataSource, dataSpec: DataSpec, isNetwork: Boolean) = Unit
 

@@ -94,7 +94,10 @@ class ClipReel {
   });
 
   final Future<ClipPlayer> Function() createPlayer;
-  final Future<List<PreviewStream>> Function(MediaItem title) streamsOf;
+
+  /// What there is to play of a title; what the server encodes takes no more
+  /// than `smallKbps`.
+  final Future<List<PreviewStream>> Function(MediaItem title, {required int smallKbps}) streamsOf;
 
   /// The colours of the picture on the page of a title, as it plays.
   final void Function(MediaItem title, LightField light)? onLight;
@@ -125,6 +128,9 @@ class ClipReel {
 
   /// What is tried before anything is known about the line.
   static const _boldness = 5000;
+
+  /// What the server encodes takes, by what the line gives.
+  static const _small = [1500, 1000, 650, 400];
 
   /// What was measured is taken for true this long.
   static const _speedHolds = Duration(minutes: 1);
@@ -285,11 +291,16 @@ class ClipReel {
   }
 
   Future<List<PreviewStream>> _ask(MediaItem title) {
-    final key = title.globalKey;
+    final speed = _speed;
+    // With room for its sound, and for getting ahead.
+    final small = speed == null
+        ? _small.first
+        : _small.firstWhere((kbps) => kbps <= speed * 0.6, orElse: () => _small.last);
+    final key = '${title.globalKey} $small';
     if (_streams.length >= _mostStreams && !_streams.containsKey(key)) _streams.remove(_streams.keys.first);
     return _streams[key] ??= () async {
       try {
-        return await streamsOf(title);
+        return await streamsOf(title, smallKbps: small);
       } catch (error) {
         appLogger.d('Swipe: nothing to play for "${title.title}"', error: error);
         unawaited(Future(() => _streams.remove(key)));
@@ -298,13 +309,14 @@ class ClipReel {
     }();
   }
 
+  /// What the line gives in kbps, if that was measured lately.
+  int? get _speed => switch (_line) {
+    (:final kbps, :final at) when DateTime.now().difference(at) <= _speedHolds => kbps,
+    _ => null,
+  };
+
   /// Whether the line is quick enough for something of [kbps].
-  bool _carries(int? kbps) {
-    if (kbps == null) return true;
-    final line = _line;
-    if (line == null || DateTime.now().difference(line.at) > _speedHolds) return kbps <= _boldness;
-    return kbps * 1.2 <= line.kbps;
-  }
+  bool _carries(int? kbps) => kbps == null || (_speed == null ? kbps <= _boldness : kbps * 1.2 <= _speed!);
 
   /// Loads the first stream of [clip] that is worth trying. The server is only
   /// asked to encode for the page in front.

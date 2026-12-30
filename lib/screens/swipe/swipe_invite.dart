@@ -88,7 +88,8 @@ class _SwipeInviteState extends State<SwipeInvite> {
   Widget build(BuildContext context) {
     final tk = tokens(context);
     if (_titles.isEmpty) return const SizedBox.shrink();
-    return Padding(
+    return Container(
+      alignment: AlignmentDirectional.centerStart,
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
       child: Semantics(
         button: true,
@@ -96,7 +97,7 @@ class _SwipeInviteState extends State<SwipeInvite> {
           behavior: HitTestBehavior.opaque,
           onTap: () => unawaited(openSwipe(context)),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: _height),
+            constraints: const BoxConstraints(minHeight: _height, maxWidth: 560),
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: tk.text.withValues(alpha: 0.055),

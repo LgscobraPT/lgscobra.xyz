@@ -13,15 +13,19 @@ final List<MediaItem> _titles = [for (var i = 0; i < 8; i++) testMediaItem(id: '
 PreviewStream _original(MediaItem title, {int? kbps = 1500}) =>
     (url: 'original ${title.id}', start: const Duration(minutes: 20), kind: PreviewKind.original, kbps: kbps);
 
-PreviewStream _encoded(MediaItem title) =>
-    (url: 'encoded ${title.id}', start: Duration.zero, kind: PreviewKind.encoded, kbps: null);
+PreviewStream _encoded(MediaItem title, {int kbps = 1500}) => (
+  url: 'encoded ${title.id}${kbps == 1500 ? '' : ' at $kbps'}',
+  start: Duration.zero,
+  kind: PreviewKind.encoded,
+  kbps: null,
+);
 
 void main() {
   late List<FakeClipPlayer> players;
   late List<MediaItem> heavy;
   late Map<String, int?> weights;
 
-  ClipReel reelOf({Future<List<PreviewStream>> Function(MediaItem title)? streamsOf}) {
+  ClipReel reelOf({Future<List<PreviewStream>> Function(MediaItem title, {required int smallKbps})? streamsOf}) {
     players = [];
     heavy = [];
     weights = {};
@@ -33,9 +37,9 @@ void main() {
       },
       streamsOf:
           streamsOf ??
-          (title) async => [
+          (title, {required smallKbps}) async => [
             _original(title, kbps: weights.containsKey(title.id) ? weights[title.id] : 1500),
-            _encoded(title),
+            _encoded(title, kbps: smallKbps),
           ],
       onTooHeavy: heavy.add,
     );
@@ -147,6 +151,18 @@ void main() {
     });
   });
 
+  test('asks for less still on a slow line', () {
+    fakeAsync((time) {
+      final reel = reelOf()..show(_titles, 0);
+      settle(time);
+      picture(players.single, ahead: const Duration(seconds: 1), kbps: 900);
+      reel.show(_titles, 1);
+      settle(time);
+      expect(playing('encoded 1 at 400')?.playing, isTrue);
+      reel.dispose();
+    });
+  });
+
   test('tries the small version when the film breaks, and keeps the still when that does too', () {
     fakeAsync((time) {
       final reel = reelOf()..show(_titles, 0);
@@ -254,7 +270,7 @@ void main() {
 
   test('stays with the still when the server has nothing to play', () {
     fakeAsync((time) {
-      final reel = reelOf(streamsOf: (_) async => throw StateError('down'))..show(_titles, 0);
+      final reel = reelOf(streamsOf: (_, {required smallKbps}) async => throw StateError('down'))..show(_titles, 0);
       settle(time);
       expect(players, isEmpty);
       expect(reel.clipOf(_titles[0]).state, ClipState.failed);

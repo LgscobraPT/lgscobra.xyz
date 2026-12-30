@@ -47,7 +47,7 @@ typedef SwipeSource = ({
   TimedTitlesSource source,
   MediaServerClient? client,
   List<({String id, String name})> libraries,
-  Future<List<PreviewStream>> Function(MediaItem title) streamsOf,
+  Future<List<PreviewStream>> Function(MediaItem title, {required int smallKbps}) streamsOf,
 });
 
 /// One title fills the page, with a piece of it playing in a room it lights;
@@ -178,10 +178,10 @@ class _SwipeScreenState extends State<SwipeScreen> with RouteAware, WidgetsBindi
           if (library.kind == MediaKind.movie || library.kind == MediaKind.show)
             if (!library.hidden && !hidden.contains(library.globalKey)) (id: library.id, name: library.title),
       ],
-      streamsOf: (MediaItem title) => client.resolvePreviewStreams(
+      streamsOf: (MediaItem title, {required int smallKbps}) => client.resolvePreviewStreams(
         title,
-        smallWidth: 854,
-        smallKbps: 1500,
+        smallWidth: smallKbps < 1000 ? 640 : 854,
+        smallKbps: smallKbps,
         // Past the opening song of an episode, and into the story of a film.
         into: title.isShow ? 0.35 : 0.2,
       ),
@@ -245,8 +245,8 @@ class _SwipeScreenState extends State<SwipeScreen> with RouteAware, WidgetsBindi
     if (index % 8 == 7) _remember();
     // The stills that come next, before anyone sees a page without one.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || titles != _feed?.titles) return;
-      for (final title in titles.skip(index).take(3)) {
+      if (!mounted) return;
+      for (final title in _feed!.titles.skip(_index).take(3)) {
         unawaited(_prepare(title));
       }
     });

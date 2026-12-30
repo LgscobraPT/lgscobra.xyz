@@ -61,7 +61,7 @@ class ClipPlayersPlugin :
     if (call.method == "create") {
       val texture = textures.createSurfaceProducer()
       val id = texture.id()
-      players[id] = ClipPlayer(context, texture, sources) { event -> channel?.invokeMethod("event", event + ("id" to id)) }
+      players[id] = ClipPlayer(context, texture, sources, line) { event -> channel?.invokeMethod("event", event + ("id" to id)) }
       if (players.size == 1) main.postDelayed(::tick, TICK_MS)
       result.success(id)
       return
@@ -96,8 +96,7 @@ class ClipPlayersPlugin :
 
   private fun tick() {
     if (players.isEmpty()) return
-    line.measure(loading = players.values.any { it.isLoading })
-    players.values.forEach { it.report(line.kbps) }
+    players.values.forEach { it.report() }
     main.postDelayed(::tick, TICK_MS)
   }
 

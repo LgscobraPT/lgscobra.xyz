@@ -104,7 +104,7 @@ void main() {
             source: source,
             client: null,
             libraries: [(id: 'films', name: 'Movies'), (id: 'series', name: 'TV Shows')],
-            streamsOf: (title) async => <PreviewStream>[
+            streamsOf: (title, {required smallKbps}) async => <PreviewStream>[
               (url: title.id, start: const Duration(minutes: 9), kind: PreviewKind.original, kbps: 1500),
             ],
           ),

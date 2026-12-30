@@ -37,6 +37,7 @@ internal class ClipPlayer(
   context: Context,
   private val texture: TextureRegistry.SurfaceProducer,
   private val sources: ProgressiveMediaSource.Factory,
+  private val line: LineSpeed,
   private val tell: (Map<String, Any?>) -> Unit
 ) : Player.Listener {
   companion object {
@@ -52,7 +53,7 @@ internal class ClipPlayer(
   }
 
   private val main = Handler(Looper.getMainLooper())
-  private val loading = ClipLoadControl()
+  private val loading = ClipLoadControl(line)
   private val player = ExoPlayer.Builder(context, ClipRenderersFactory(context), sources)
     .setLoadControl(loading)
     .setHandleAudioBecomingNoisy(true)
@@ -80,8 +81,6 @@ internal class ClipPlayer(
     })
     player.setVideoSurface(texture.surface)
   }
-
-  val isLoading: Boolean get() = player.isLoading
 
   fun open(turn: Int, url: String, startMs: Long, lengthMs: Long, aheadMs: Long, play: Boolean, sound: Boolean) {
     this.turn = turn
@@ -138,12 +137,12 @@ internal class ClipPlayer(
     texture.release()
   }
 
-  fun report(kbps: Int) {
+  fun report() {
     if (turn == 0 || player.playbackState == Player.STATE_IDLE) return
-    val report = listOf(player.currentPosition, player.totalBufferedDuration, kbps)
+    val report = listOf(player.currentPosition, player.totalBufferedDuration, line.kbps)
     if (report != lastReport) {
       lastReport = report
-      tell("at", "position" to report[0], "ahead" to report[1], "kbps" to kbps)
+      tell("at", "position" to report[0], "ahead" to report[1], "kbps" to report[2])
     }
     if (hasPicture && player.isPlaying) readLight()
   }
