@@ -56,8 +56,11 @@ class PeopleBoard extends ChangeNotifier with DisposableChangeNotifierMixin, Wid
   /// some of themselves out.
   bool get isOutdated => _version != null && _isBefore(_version!, addOnVersion);
 
+  /// Whether pages can be made one's own there: since 1.1.
+  bool get keepsLooks => _version == null || !_isBefore(_version!, '1.1.0');
+
   /// The version of the add-on that this app was made with.
-  static const addOnVersion = '1.1.0';
+  static const addOnVersion = '1.2.0';
 
   static bool _isBefore(String a, String b) {
     List<int> parts(String version) => [for (final part in version.split('.')) int.tryParse(part) ?? 0];

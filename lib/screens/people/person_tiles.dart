@@ -14,6 +14,7 @@ import '../../widgets/app_icon.dart';
 import '../../widgets/home_stage.dart';
 import '../../widgets/optimized_media_image.dart';
 import '../../utils/media_image_helper.dart';
+import 'owner_tag.dart';
 import 'person_face.dart';
 import 'person_status.dart';
 
@@ -215,7 +216,7 @@ class WatchingCard extends StatelessWidget {
     final what = title == null ? t.people.watchingSomething : titleInShort(title);
     final left = now == null ? null : timeLeftOf(now, board);
     return LitTile(
-      label: [person.name, what, ?left].join(', '),
+      label: [person.name, if (person.isOwner) t.people.owner, what, ?left].join(', '),
       autofocus: autofocus,
       onTap: onTap,
       builder: (context, lit) => SizedBox(
@@ -241,7 +242,10 @@ class WatchingCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _line(person.name, TextStyle(color: tk.text, fontSize: 15.5, fontWeight: FontWeight.w700)),
+                      PersonName(
+                        person,
+                        style: TextStyle(color: tk.text, fontSize: 15.5, height: 1.32, fontWeight: FontWeight.w700),
+                      ),
                       _line(what, TextStyle(color: tk.text.withValues(alpha: 0.82), fontSize: 13.5)),
                       if (left != null) _line(left, TextStyle(color: tk.textMuted, fontSize: 13)),
                     ],
@@ -293,7 +297,7 @@ class PersonRow extends StatelessWidget {
         ? null
         : t.people.onAccount(name: person.account!);
     return LitTile(
-      label: [person.name, ?beside, status].join(', '),
+      label: [person.name, if (person.isOwner) t.people.owner, ?beside, status].join(', '),
       focusNode: focusNode,
       autofocus: autofocus,
       radius: 18,
@@ -315,19 +319,9 @@ class PersonRow extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(text: person.name),
-                        if (beside != null)
-                          TextSpan(
-                            text: '  $beside',
-                            style: TextStyle(color: tk.textMuted, fontSize: 12.5, fontWeight: FontWeight.w500),
-                          ),
-                      ],
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  PersonName(
+                    person,
+                    beside: beside,
                     style: TextStyle(color: tk.text, fontSize: 15.5, height: 1.3, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 3),

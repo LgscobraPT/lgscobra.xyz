@@ -13,6 +13,7 @@ import 'package:plezy/screens/people/page/person_pair.dart';
 import 'package:plezy/screens/people/page/person_picks.dart';
 import 'package:plezy/screens/people/page/person_ring.dart';
 import 'package:plezy/screens/people/page/rolling_number.dart';
+import 'package:plezy/screens/people/owner_tag.dart';
 import 'package:plezy/screens/people/people_screen.dart';
 import 'package:plezy/screens/people/people_set_up.dart';
 import 'package:plezy/screens/people/person_face.dart';
@@ -30,7 +31,7 @@ import '../../test_helpers/viewer_store.dart';
 
 final _now = DateTime.now();
 
-const _alex = Person(id: 'a', name: 'Alex', isMe: true, isOnline: true);
+const _alex = Person(id: 'a', name: 'Alex', isMe: true, isOwner: true, isOnline: true);
 final _rita = Person(
   id: 'r',
   name: 'Rita',
@@ -165,6 +166,7 @@ void main() {
       expect(rows, ['Rita', 'Alex', 'Duarte', 'Hugo']);
       expect(find.text('Watched Film · 3h ago'), findsOneWidget);
       expect(find.text('Private profile'), findsOneWidget);
+      expect(find.byType(OwnerTag), findsOneWidget, reason: 'the server is of one');
       expect(find.textContaining('Chapter 1'), findsNothing, reason: 'the name of an episode gives things away');
     });
 
@@ -404,7 +406,12 @@ void main() {
 
       await show(
         tester,
-        Scaffold(body: PeopleUpdate(isAdministrator: true, install: () async => source.peopleVersion = '1.1.0')),
+        Scaffold(
+          body: PeopleUpdate(
+            isAdministrator: true,
+            install: () async => source.peopleVersion = PeopleBoard.addOnVersion,
+          ),
+        ),
       );
       await board.refresh();
       await tester.pump();

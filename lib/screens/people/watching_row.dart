@@ -9,6 +9,7 @@ import '../../people/people_board.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/platform_detector.dart';
 import 'people_screen.dart';
+import 'owner_tag.dart';
 import 'person_face.dart';
 import 'person_screen.dart';
 import 'person_status.dart';
@@ -102,7 +103,7 @@ class _WatchingRowState extends State<WatchingRow> {
     final what = title == null ? t.people.watchingSomething : titleInShort(title);
     final left = timeLeftOf(now, board);
     return LitTile(
-      label: [person.name, what, ?left].join(', '),
+      label: [person.name, if (person.isOwner) t.people.owner, what, ?left].join(', '),
       radius: tk.radiusMd,
       onTap: () => unawaited(openPerson(context, person)),
       builder: (context, lit) => AnimatedContainer(
@@ -122,7 +123,10 @@ class _WatchingRowState extends State<WatchingRow> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _line(person.name, TextStyle(color: tk.text, fontSize: 15, fontWeight: FontWeight.w700)),
+                  PersonName(
+                    person,
+                    style: TextStyle(color: tk.text, fontSize: 15, height: 1.32, fontWeight: FontWeight.w700),
+                  ),
                   _line(what, TextStyle(color: tk.text.withValues(alpha: 0.82), fontSize: 13.5)),
                   if (left != null) _line(left, TextStyle(color: tk.textMuted, fontSize: 12.5)),
                 ],

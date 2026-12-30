@@ -2829,6 +2829,7 @@ class Translations$people$pt extends Translations$people$en {
 	@override String get title => 'Amigos';
 	@override String get profile => 'Meu perfil';
 	@override String get you => 'Você';
+	@override String get owner => 'Owner';
 	@override String get watchingNow => 'Assistindo agora';
 	@override String get everyone => 'Todo mundo';
 	@override String get nobodyWatching => 'Ninguém mais está assistindo agora.';
@@ -6815,6 +6816,7 @@ extension on TranslationsPt {
 			'people.title' => 'Amigos',
 			'people.profile' => 'Meu perfil',
 			'people.you' => 'Você',
+			'people.owner' => 'Owner',
 			'people.watchingNow' => 'Assistindo agora',
 			'people.everyone' => 'Todo mundo',
 			'people.nobodyWatching' => 'Ninguém mais está assistindo agora.',

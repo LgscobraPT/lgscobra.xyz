@@ -32,7 +32,6 @@ import '../../utils/media_navigation_helper.dart';
 import '../../utils/navigation_transitions.dart';
 import '../../utils/snackbar_helper.dart';
 import '../../widgets/app_icon.dart';
-import '../../widgets/fitting_title_text.dart';
 import '../../widgets/hub_section.dart';
 import '../profile/profile_editor_screen.dart';
 import 'page/look_panel.dart';
@@ -48,6 +47,7 @@ import 'page/reveal.dart';
 import 'page/rolling_number.dart';
 import 'page/series_track.dart';
 import 'people_screen.dart';
+import 'owner_tag.dart';
 import 'people_set_up.dart';
 import 'person_face.dart';
 import 'person_status.dart';
@@ -552,20 +552,29 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
         Rise(
           shown: _arrival,
           from: 0.12,
-          child: FittingTitleText(
-            person.name,
-            style: TextStyle(
-              color: tk.text,
-              fontSize: compact
-                  ? 42
-                  : isLow
-                  ? 52
-                  : 72,
-              height: 1.04,
-              fontWeight: FontWeight.w800,
-              letterSpacing: compact ? -1.2 : -2.4,
-            ),
-            alignment: Alignment.bottomLeft,
+          child: Wrap(
+            spacing: compact ? 12 : 18,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                person.name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: tk.text,
+                  fontSize: compact
+                      ? 42
+                      : isLow
+                      ? 52
+                      : 72,
+                  height: 1.04,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: compact ? -1.2 : -2.4,
+                ),
+              ),
+              if (person.isOwner) const OwnerTag(large: true),
+            ],
           ),
         ),
         if (line != null && line.trim().isNotEmpty && !hidden) ...[
@@ -619,7 +628,7 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
                   spacing: 10,
                   runSpacing: 10,
                   children: [
-                    if (!board.isOutdated && _profile != null)
+                    if (board.keepsLooks && _profile != null)
                       _button(t.people.look.open, Symbols.palette_rounded, () => unawaited(_makeOver())),
                     _button(t.profiles.editProfile, Symbols.edit_rounded, () => unawaited(_edit())),
                   ],
@@ -760,7 +769,7 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
             PersonPicks(titles: picks, client: client, tone: tone, onOpen: _openTitle),
             gap: 4,
           )
-        : person.isMe && !board.isOutdated
+        : person.isMe && board.keepsLooks
         ? _section(
             t.people.myPicks,
             Column(

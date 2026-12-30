@@ -19,6 +19,7 @@ import 'package:plezy/profiles/profile.dart';
 import 'package:plezy/profiles/profile_avatar.dart';
 import 'package:plezy/profiles/profile_connection.dart';
 import 'package:plezy/screens/badges/badges_screen.dart';
+import 'package:plezy/screens/people/owner_tag.dart';
 import 'package:plezy/screens/people/people_screen.dart';
 import 'package:plezy/screens/people/person_face.dart';
 import 'package:plezy/screens/profile/pin_screen.dart';
@@ -298,6 +299,7 @@ void main() {
                   id: 'a',
                   name: 'Ana',
                   isMe: true,
+                  isOwner: true,
                   now: NowWatching(itemId: 'e1'),
                 ),
                 Person(
@@ -313,6 +315,7 @@ void main() {
       await pumpButton(tester, _Profiles([_profile('Ana')]), people: board);
       await open(tester);
       expect(find.text(t.people.profile), ready ? findsOneWidget : findsNothing);
+      expect(find.byType(OwnerTag), ready ? findsOneWidget : findsNothing);
       if (ready) {
         expect(find.byType(PersonFace), findsOneWidget);
         await tester.tap(find.text(t.people.title));

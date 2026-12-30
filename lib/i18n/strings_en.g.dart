@@ -7270,6 +7270,9 @@ class Translations$people$en {
 	/// en: 'You'
 	String get you => 'You';
 
+	/// en: 'Owner'
+	String get owner => 'Owner';
+
 	/// en: 'Watching now'
 	String get watchingNow => 'Watching now';
 
@@ -12754,6 +12757,7 @@ extension on Translations {
 			'people.title' => 'Friends',
 			'people.profile' => 'My profile',
 			'people.you' => 'You',
+			'people.owner' => 'Owner',
 			'people.watchingNow' => 'Watching now',
 			'people.everyone' => 'Everyone',
 			'people.nobodyWatching' => 'Nobody else is watching right now.',
