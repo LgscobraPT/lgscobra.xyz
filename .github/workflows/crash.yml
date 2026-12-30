@@ -11,8 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         version: ["2.42.0"]
-        how: [plain, dumps, shell]
-        copy: [1, 2]
+        how: [dumps]
+        load: [0, 4]
+        copy: [1, 2, 3, 4, 5, 6]
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
@@ -30,7 +31,7 @@ jobs:
           Get-CimInstance Win32_VideoController | Format-List Name, CurrentHorizontalResolution, CurrentVerticalResolution, DriverVersion
       - name: Press
         shell: pwsh
-        run: python tool/crash/stress.py "$env:LOCALAPPDATA\Programs\lgscobra.xyz\lgscobra.exe" 68 34 180 4 2.5 ${{ matrix.how }} 12
+        run: python tool/crash/stress.py "$env:LOCALAPPDATA\Programs\lgscobra.xyz\lgscobra.exe" 68 34 200 2 2.2 ${{ matrix.how }} 5 ${{ matrix.load }}
       - name: Dumps
         if: always()
         shell: pwsh
