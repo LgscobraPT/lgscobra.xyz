@@ -20,6 +20,7 @@ import '../../utils/app_logger.dart';
 import '../../utils/formatters.dart';
 import '../../utils/media_image_helper.dart';
 import '../../utils/snackbar_helper.dart';
+import '../../watchlist/request_dealer.dart';
 import '../../watchlist/watchlist_entry.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/optimized_media_image.dart';
@@ -34,20 +35,20 @@ import 'wanted_title.dart';
 class RequestPile extends StatefulWidget {
   const RequestPile({
     super.key,
-    required this.more,
+    required this.dealer,
     required this.ask,
-    required this.onSkipped,
+    required this.onAnswered,
     required this.onForget,
     this.onNavigateUp,
   });
 
-  /// Titles for the bottom of the pile that have not been [seen] in it; none
-  /// when there are no more.
-  final Future<List<CatalogItem>> Function(bool Function(CatalogItem item) seen) more;
+  /// Makes the one who puts cards at the bottom of the pile.
+  final RequestDealer Function() dealer;
   final Future<void> Function(WatchlistEntry entry) ask;
 
-  /// Told of every skipped title, and of those that were brought back.
-  final void Function(CatalogItem item, {required bool skipped}) onSkipped;
+  /// Told of every title that was skipped or asked for, and of those that were
+  /// brought back.
+  final void Function(CatalogItem item, {required bool answered}) onAnswered;
 
   /// Brings the skipped titles back into play.
   final Future<void> Function() onForget;
@@ -105,14 +106,19 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
   late final AppLifecycleListener _lifecycle;
 
   final List<CatalogItem> _cards = [];
-  final Set<String> _seen = {};
+  late RequestDealer _dealer = widget.dealer();
   final List<_Flight> _flights = [];
   final List<_Pick> _picks = [];
 
   /// What was thrown last, with its pick when it was asked for.
   final List<({CatalogItem item, _Pick? pick})> _thrown = [];
   bool _loading = false;
+
+  /// There are no more cards anywhere.
   bool _done = false;
+
+  /// Nobody answered the last time; there may well be more.
+  bool _failed = false;
   bool _past = false;
   bool _leaving = false;
 
@@ -152,21 +158,28 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
   Future<void> _fill() async {
     if (_loading || _done) return;
     _loading = true;
+    final dealer = _dealer;
     try {
-      final found = await widget.more((item) => _seen.contains(item.identityKey));
+      final found = await dealer.deal();
       if (!mounted) return;
       setState(() {
-        final before = _cards.length;
-        _cards.addAll(found.where((item) => _seen.add(item.identityKey)));
-        _done = _cards.length == before;
+        final asked = {for (final pick in _picks) pick.item.identityKey};
+        _cards.addAll(found.where((item) => !asked.contains(item.identityKey)));
+        _done = found.isEmpty;
+        _failed = false;
       });
     } catch (error) {
       appLogger.w('Requests: no cards for the pile', error: error);
-      if (mounted) setState(() => _done = true);
+      if (mounted) setState(() => _failed = true);
     } finally {
       _loading = false;
     }
-    if (mounted && _cards.length < _low && !_done) unawaited(_fill());
+    if (mounted && _cards.length < _low && !_failed) unawaited(_fill());
+  }
+
+  void _tryAgain() {
+    setState(() => _failed = false);
+    unawaited(_fill());
   }
 
   Future<void> _startOver() async {
@@ -174,9 +187,7 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
     if (!mounted) return;
     setState(() {
       _thrown.clear();
-      _seen
-        ..clear()
-        ..addAll(_picks.map((pick) => pick.item.identityKey));
+      _dealer = widget.dealer();
       _done = false;
     });
     unawaited(_fill());
@@ -240,7 +251,7 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
       unawaited(clock.forward());
       made.timer = Timer(RequestPile.patience, () => unawaited(_send(made)));
     } else {
-      widget.onSkipped(item, skipped: true);
+      widget.onAnswered(item, answered: true);
     }
     final motion = AnimationController(
       vsync: this,
@@ -278,13 +289,15 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
   }
 
   Future<void> _send(_Pick pick) async {
-    final ask = widget.ask;
+    final RequestPile(:ask, :onAnswered) = widget;
     pick.timer?.cancel();
     pick.timer = null;
     pick.sent = true;
     if (!_leaving) setState(() {});
     try {
       await ask(WatchlistEntry.fromCatalogItem(pick.item));
+      // Even if it is turned down later, it has had its answer.
+      onAnswered(pick.item, answered: true);
     } catch (error, stackTrace) {
       appLogger.w('Requests: a title from the pile was turned down', error: error, stackTrace: stackTrace);
       if (!mounted) return;
@@ -314,7 +327,7 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
       pick.timer = null;
       _drop(pick);
     } else {
-      widget.onSkipped(thrown.item, skipped: false);
+      widget.onAnswered(thrown.item, answered: false);
     }
     final flying = _flights.where((flight) => identical(flight.item, thrown.item)).toList();
     setState(() {
@@ -347,7 +360,7 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
   Widget build(BuildContext context) {
     super.build(context);
     final tk = tokens(context);
-    if (_cards.isEmpty && _flights.isEmpty && _picks.isEmpty && _thrown.isEmpty && !_done) {
+    if (_cards.isEmpty && _flights.isEmpty && _picks.isEmpty && _thrown.isEmpty && !_done && !_failed) {
       return const SizedBox.shrink();
     }
     return LayoutBuilder(
@@ -524,7 +537,7 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
         key: _cardSpot,
         size: size,
         child: Center(
-          child: !_done
+          child: !_done && !_failed
               ? const CircularProgressIndicator()
               : Column(
                   mainAxisSize: .min,
@@ -532,15 +545,19 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
                     AppIcon(Symbols.playing_cards_rounded, size: 44, color: tk.textMuted),
                     const SizedBox(height: 14),
                     Text(
-                      t.requests.pileEmpty,
+                      _done ? t.requests.pileEmpty : t.requests.loadFailed,
                       textAlign: TextAlign.center,
                       style: TextStyle(color: tk.text, fontSize: 17, fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 18),
                     FocusableButton(
-                      onPressed: _startOver,
+                      onPressed: _done ? _startOver : _tryAgain,
                       onNavigateUp: widget.onNavigateUp,
-                      child: GlassButton(size: 44, onPressed: _startOver, child: Text(t.requests.pileAgain)),
+                      child: GlassButton(
+                        size: 44,
+                        onPressed: _done ? _startOver : _tryAgain,
+                        child: Text(_done ? t.requests.pileAgain : t.common.retry),
+                      ),
                     ),
                   ],
                 ),

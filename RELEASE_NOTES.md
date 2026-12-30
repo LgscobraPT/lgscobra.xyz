@@ -2,6 +2,12 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.47.1
+
+- The "Yes or no?" pile on the Requests page no longer runs out. It goes on through tens of thousands of movies, series and anime, first the popular, well rated and new ones, then every genre.
+- No repeats: the app remembers every yes and no, and goes on where you stopped. Some titles from before this version may show up one last time.
+- When the connection is lost, the pile says so and offers to try again.
+
 ## 2.47.0
 
 - New on Home, on phones and tablets: "Swipe and discover". Every swipe plays a piece of another title from the server, silent until you turn the sound on, with Play, watchlist and details below the picture.
