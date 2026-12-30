@@ -6,7 +6,7 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 
 - New on Home: "How much time do you have?" Pick a length and what you feel like, a laugh or a scare for instance, and the app shows something that ends on time. A film you are halfway through counts with what is left of it, and when time is short it offers episodes too.
 - When a movie ends, a page shows what to watch next: the next part of the story, films like it, by the same director, or from your watchlist. It also opens when you leave during the credits.
-- Pause a film and the picture steps aside for the cast. Choose someone to see what else of theirs you have, and save it for later. Pausing is as quick as before, and the switch is in Settings, Playback.
+- Pause a film and the picture steps aside for the cast. Choose someone to see what else of theirs is on the server, and save it to your watchlist without leaving the film. Pausing is as quick as before. You can turn this off in Settings, Playback.
 - New menus inside the player: settings in three tabs, audio and subtitles side by side with subtitle size and timing, bigger pictures for chapters and queue.
 - Clicking along the bar is much faster on a slow server: the spot under your mouse is already loading before you click, and movies and episodes start sooner too. For the app on computers.
 
