@@ -11,26 +11,29 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        wave: [released]
-        copy: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        wave: [toimage, none]
+        copy: [1, 2, 3, 4, 5]
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: app
+          path: app
+          run-id: 52643121545
+          github-token: ${{ github.token }}
       - shell: pwsh
         run: |
-          $ProgressPreference = 'SilentlyContinue'
-          Invoke-WebRequest https://github.com/LgscobraPT/lgscobra.xyz/releases/download/v2.42.0/lgscobra-setup.exe -OutFile setup.exe
-          Start-Process .\setup.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
           .\tool\crash\dumps.ps1 -Prepare
           python -m pip install -q pillow
       - name: Press
         shell: pwsh
         env:
           LGS_WAVE: ${{ matrix.wave }}
-        run: python tool/crash/stress.py "$env:LOCALAPPDATA\Programs\lgscobra.xyz\lgscobra.exe" 68 34 300 4 2.4 dumps 9 0
+        run: python tool/crash/stress.py "$PWD\app\lgscobra.exe" 68 34 420 4 2.4 dumps 9 0
       - name: Dumps
         if: always()
         shell: pwsh
