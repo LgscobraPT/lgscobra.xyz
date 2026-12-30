@@ -12,7 +12,7 @@ import '../navigation/profile_session_screen.dart';
 import '../theme/aurora.dart';
 import '../theme/mono_tokens.dart';
 import '../utils/navigation_transitions.dart';
-import '../widgets/language_switch.dart';
+import '../widgets/language_choice.dart';
 import '../widgets/poster_wall.dart';
 import 'profile/profile_switch_screen.dart';
 import 'profile/viewer_accounts.dart';
@@ -108,6 +108,9 @@ class _AuthScreenState extends State<AuthScreen> {
             Text(t.cinema.welcomeSubtitle, style: TextStyle(fontSize: 16, height: 1.45, color: tk.textMuted)),
             const SizedBox(height: 30),
             _buildAuthBody(),
+            const SizedBox(height: 28),
+            // There is no profile card to change the language from yet.
+            const LanguageChoice(height: 52),
           ],
         ),
       ),
@@ -154,7 +157,6 @@ class _AuthScreenState extends State<AuthScreen> {
                 ),
               ),
             ),
-            const LanguageSwitchCorner(),
           ],
         ),
       ),

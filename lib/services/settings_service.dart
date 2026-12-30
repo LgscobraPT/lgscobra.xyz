@@ -938,6 +938,9 @@ class SettingsService extends BaseSharedPreferencesService {
   /// relays.
   static final watchPartyRelayUrl = NullableStringPref('watch_party_relay_url', transform: _normalizeRelayBaseUrl);
 
+  /// Titles that were skipped in the pile on the Requests page, oldest first.
+  static const skippedTitles = StringListPref('requests_skipped_titles');
+
   static NullableStringPref recentRoomsForProfile(String profileId) {
     if (profileId.trim().isEmpty) {
       throw ArgumentError.value(profileId, 'profileId', 'Must not be empty');

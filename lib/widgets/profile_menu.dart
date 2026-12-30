@@ -32,6 +32,8 @@ import '../utils/navigation_transitions.dart';
 import '../utils/platform_detector.dart';
 import 'app_icon.dart';
 import 'companion_remote/remote_session_dialog.dart';
+import 'language_choice.dart';
+import 'language_flag.dart';
 import 'overlay_sheet.dart';
 import 'window_frame.dart';
 
@@ -82,6 +84,7 @@ class ProfileMenuButtonState extends State<ProfileMenuButton> {
     _loaded = profiles.profiles;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      unawaited(LanguageFlag.weave());
       for (final profile in profiles.profiles) {
         unawaited(
           ProfileAvatar.preload(
@@ -478,7 +481,9 @@ class _ProfileCardState extends State<_ProfileCard> with SingleTickerProviderSta
               const SizedBox(height: 20),
               _Rise(growth: widget.animation, order: 2, child: _buildPlaces(context)),
               const SizedBox(height: 10),
-              _Rise(growth: widget.animation, order: 3, child: _buildFoot(context)),
+              _Rise(growth: widget.animation, order: 3, child: const LanguageChoice()),
+              const SizedBox(height: 10),
+              _Rise(growth: widget.animation, order: 4, child: _buildFoot(context)),
             ],
           ),
         ),

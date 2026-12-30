@@ -13,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Bandes-annonces sur les fiches",
-    "autoplayTrailersHint": "Lire un extrait ou la bande-annonce dans l'image à l'ouverture d'un film, d'une série ou d'un anime",
-    "switchLanguage": ""
+    "autoplayTrailersHint": "Lire un extrait ou la bande-annonce dans l'image à l'ouverture d'un film, d'une série ou d'un anime"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1771,7 +1770,18 @@
     "stepApproved": "Approuvé",
     "downloading": "Téléchargement, ${percent} %",
     "readyIn": "prêt dans environ ${time}",
-    "outOn": "Sortie : ${date}"
+    "outOn": "Sortie : ${date}",
+    "pile": "Oui ou non ?",
+    "pileHint": "Glissez une carte à droite pour la demander, à gauche pour la passer. Touchez-la pour en savoir plus.",
+    "pass": "Passer",
+    "takeBack": "Annuler",
+    "picks": "Vos choix",
+    "picksEmpty": "Vos demandes arrivent ici",
+    "picksHint": "Envoyé après quelques secondes. Appuyez sur un titre pour le retirer.",
+    "firstSeason": "demande la première saison",
+    "askFailed": "${title} n'a pas pu être demandé",
+    "pileEmpty": "Vous avez tout vu pour le moment",
+    "pileAgain": "Revoir les titres passés"
   },
   "alerts": {
     "title": "",

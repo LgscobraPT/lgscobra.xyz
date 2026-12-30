@@ -1628,6 +1628,17 @@ class _Translations$requests$bg extends Translations$requests$en {
 	@override String downloading({required Object percent}) => 'Изтегляне, ${percent}%';
 	@override String readyIn({required Object time}) => 'готово след около ${time}';
 	@override String outOn({required Object date}) => 'Излиза на ${date}';
+	@override String get pile => 'Да или не?';
+	@override String get pileHint => 'Плъзнете карта надясно, за да я заявите, наляво, за да я пропуснете. Докоснете я за повече.';
+	@override String get pass => 'Пропусни';
+	@override String get takeBack => 'Отмени';
+	@override String get picks => 'Вашите избори';
+	@override String get picksEmpty => 'Заявеното се появява тук';
+	@override String get picksHint => 'Изпраща се след няколко секунди. Натиснете заглавие, за да го върнете.';
+	@override String get firstSeason => 'заявява първия сезон';
+	@override String askFailed({required Object title}) => '${title} не можа да бъде заявено';
+	@override String get pileEmpty => 'Засега видяхте всички';
+	@override String get pileAgain => 'Покажи пропуснатите отново';
 }
 
 // Path: liveTv
@@ -4898,6 +4909,17 @@ extension on TranslationsBg {
 			'requests.downloading' => ({required Object percent}) => 'Изтегляне, ${percent}%',
 			'requests.readyIn' => ({required Object time}) => 'готово след около ${time}',
 			'requests.outOn' => ({required Object date}) => 'Излиза на ${date}',
+			'requests.pile' => 'Да или не?',
+			'requests.pileHint' => 'Плъзнете карта надясно, за да я заявите, наляво, за да я пропуснете. Докоснете я за повече.',
+			'requests.pass' => 'Пропусни',
+			'requests.takeBack' => 'Отмени',
+			'requests.picks' => 'Вашите избори',
+			'requests.picksEmpty' => 'Заявеното се появява тук',
+			'requests.picksHint' => 'Изпраща се след няколко секунди. Натиснете заглавие, за да го върнете.',
+			'requests.firstSeason' => 'заявява първия сезон',
+			'requests.askFailed' => ({required Object title}) => '${title} не можа да бъде заявено',
+			'requests.pileEmpty' => 'Засега видяхте всички',
+			'requests.pileAgain' => 'Покажи пропуснатите отново',
 			'liveTv.title' => 'Телевизия на живо',
 			'liveTv.guide' => 'ТВ програма',
 			'liveTv.noChannels' => 'Няма налични канали',
@@ -4959,6 +4981,8 @@ extension on TranslationsBg {
 			'liveTv.recordingScheduled' => 'Записът е планиран',
 			'liveTv.alreadyScheduled' => 'Тази програма вече е планирана',
 			'liveTv.dvrAdminRequired' => 'DVR настройките изискват администраторски акаунт',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Записът не можа да бъде планиран',
 			'liveTv.recordingTargetMissing' => 'Не може да се определи библиотеката за запис',
 			'liveTv.recordNotAvailable' => 'Записът не е наличен за тази програма',
@@ -4970,8 +4994,6 @@ extension on TranslationsBg {
 			'liveTv.editRule' => 'Редактирай правило',
 			'liveTv.editRuleAction' => 'Редактирай',
 			'liveTv.recordingRuleUpdated' => 'Правилото за запис е обновено',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Заявено е опресняване на ТВ програмата',
 			'liveTv.guideReloadFailed' => 'ТВ програмата не можа да бъде презаредена',
 			'liveTv.rulesProcessRequested' => 'Заявена е преоценка на правилата',
@@ -5473,6 +5495,8 @@ extension on TranslationsBg {
 			'performanceOverlay.primaries' => 'Основни цветове',
 			'performanceOverlay.transfer' => 'Трансфер',
 			'performanceOverlay.renderFps' => 'FPS при изобразяване',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'FPS на дисплея',
 			'performanceOverlay.avSync' => 'A/V синхр.',
 			'performanceOverlay.dropped' => 'Пропуснати кадри',
@@ -5484,8 +5508,6 @@ extension on TranslationsBg {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Използван кеш',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Лимит на кеша',
 			'performanceOverlay.speed' => 'Скорост',
 			'performanceOverlay.player' => 'Плеър',

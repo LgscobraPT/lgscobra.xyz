@@ -1620,6 +1620,17 @@ class _Translations$requests$ja extends Translations$requests$en {
 	@override String downloading({required Object percent}) => 'ダウンロード中 ${percent}%';
 	@override String readyIn({required Object time}) => 'あと約${time}で完了';
 	@override String outOn({required Object date}) => '${date}公開';
+	@override String get pile => '見る？見ない？';
+	@override String get pileHint => 'カードを右へドラッグでリクエスト、左でスキップ。タップで詳細。';
+	@override String get pass => 'スキップ';
+	@override String get takeBack => '元に戻す';
+	@override String get picks => '選んだ作品';
+	@override String get picksEmpty => 'リクエストした作品がここに入ります';
+	@override String get picksHint => '数秒後に送信されます。押すと取り消せます。';
+	@override String get firstSeason => 'シーズン1をリクエスト';
+	@override String askFailed({required Object title}) => '${title}をリクエストできませんでした';
+	@override String get pileEmpty => '今はこれで全部です';
+	@override String get pileAgain => 'スキップした作品をもう一度表示';
 }
 
 // Path: liveTv
@@ -4886,6 +4897,17 @@ extension on TranslationsJa {
 			'requests.downloading' => ({required Object percent}) => 'ダウンロード中 ${percent}%',
 			'requests.readyIn' => ({required Object time}) => 'あと約${time}で完了',
 			'requests.outOn' => ({required Object date}) => '${date}公開',
+			'requests.pile' => '見る？見ない？',
+			'requests.pileHint' => 'カードを右へドラッグでリクエスト、左でスキップ。タップで詳細。',
+			'requests.pass' => 'スキップ',
+			'requests.takeBack' => '元に戻す',
+			'requests.picks' => '選んだ作品',
+			'requests.picksEmpty' => 'リクエストした作品がここに入ります',
+			'requests.picksHint' => '数秒後に送信されます。押すと取り消せます。',
+			'requests.firstSeason' => 'シーズン1をリクエスト',
+			'requests.askFailed' => ({required Object title}) => '${title}をリクエストできませんでした',
+			'requests.pileEmpty' => '今はこれで全部です',
+			'requests.pileAgain' => 'スキップした作品をもう一度表示',
 			'liveTv.title' => 'ライブTV',
 			'liveTv.guide' => '番組表',
 			'liveTv.noChannels' => 'チャンネルがありません',
@@ -4947,6 +4969,8 @@ extension on TranslationsJa {
 			'liveTv.recordingScheduled' => '録画を予約しました',
 			'liveTv.alreadyScheduled' => 'この番組はすでに予約されています',
 			'liveTv.dvrAdminRequired' => 'DVR設定には管理者アカウントが必要です',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingFailed' => '録画を予約できませんでした',
 			'liveTv.recordingTargetMissing' => '録画ライブラリを特定できませんでした',
 			'liveTv.recordNotAvailable' => 'この番組は録画できません',
@@ -4958,8 +4982,6 @@ extension on TranslationsJa {
 			'liveTv.editRule' => 'ルールを編集',
 			'liveTv.editRuleAction' => '編集',
 			'liveTv.recordingRuleUpdated' => '録画ルールを更新しました',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => '番組表の更新をリクエストしました',
 			'liveTv.guideReloadFailed' => '番組表を再読み込みできませんでした',
 			'liveTv.rulesProcessRequested' => '録画ルールの再評価をリクエストしました',
@@ -5461,6 +5483,8 @@ extension on TranslationsJa {
 			'performanceOverlay.primaries' => 'プライマリ',
 			'performanceOverlay.transfer' => '伝達特性',
 			'performanceOverlay.renderFps' => '描画 FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.displayFps' => '表示 FPS',
 			'performanceOverlay.avSync' => 'A/V 同期',
 			'performanceOverlay.dropped' => 'ドロップ',
@@ -5472,8 +5496,6 @@ extension on TranslationsJa {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => '使用キャッシュ',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'キャッシュ上限',
 			'performanceOverlay.speed' => '速度',
 			'performanceOverlay.player' => 'プレーヤー',

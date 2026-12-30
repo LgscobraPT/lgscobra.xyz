@@ -13,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "作品頁面預告片",
-    "autoplayTrailersHint": "開啟電影、影集或動漫時，在畫面中播放片段或預告片",
-    "switchLanguage": ""
+    "autoplayTrailersHint": "開啟電影、影集或動漫時，在畫面中播放片段或預告片"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1771,7 +1770,18 @@
     "stepApproved": "已核准",
     "downloading": "正在下載 ${percent}%",
     "readyIn": "約 ${time}後就緒",
-    "outOn": "${date} 上映"
+    "outOn": "${date} 上映",
+    "pile": "要還是不要？",
+    "pileHint": "向右拖曳卡片即可請求，向左略過。點按查看更多。",
+    "pass": "略過",
+    "takeBack": "復原",
+    "picks": "你的選擇",
+    "picksEmpty": "你請求的內容會出現在這裡",
+    "picksHint": "幾秒後送出。點按即可收回。",
+    "firstSeason": "請求第一季",
+    "askFailed": "無法請求${title}",
+    "pileEmpty": "暫時都看完了",
+    "pileAgain": "再次顯示略過的"
   },
   "alerts": {
     "title": "",

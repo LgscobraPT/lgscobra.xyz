@@ -2,6 +2,17 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.43.0
+
+- The language moved into the card behind your profile picture. English and Português stand side by side there, each under its own flag that waves when you point at it or choose it.
+- The card stays open while the page ripples into the other language around it.
+- The button in the top left corner is gone, which leaves more room for the names in the top bar.
+- The sign-in page has the same two flags below its form.
+- New on the Requests page: a pile of cards to go through. Drag one to the right to request it, to the left to skip it.
+- Fixed: on Windows, the first title you opened that isn't on the server showed an empty black area instead of its trailer.
+- The picture of a title stays until its trailer really shows something, and a trailer that stays black makes way for the next one.
+- Fixed: on Windows a white bar could stay at the bottom of the app after leaving full screen, until you resized the window.
+
 ## 2.42.1
 
 - Fixed: on Windows the app could close by itself while the page rippled into the other language.

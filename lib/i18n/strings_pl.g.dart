@@ -1644,6 +1644,17 @@ class _Translations$requests$pl extends Translations$requests$en {
 	@override String downloading({required Object percent}) => 'Pobieranie, ${percent}%';
 	@override String readyIn({required Object time}) => 'gotowe za około ${time}';
 	@override String outOn({required Object date}) => 'Premiera: ${date}';
+	@override String get pile => 'Tak czy nie?';
+	@override String get pileHint => 'Przeciągnij kartę w prawo, aby o nią poprosić, w lewo, aby pominąć. Dotknij jej, aby dowiedzieć się więcej.';
+	@override String get pass => 'Pomiń';
+	@override String get takeBack => 'Cofnij';
+	@override String get picks => 'Twoje wybory';
+	@override String get picksEmpty => 'Tu trafi to, o co poprosisz';
+	@override String get picksHint => 'Wysyłane po kilku sekundach. Naciśnij tytuł, aby go wycofać.';
+	@override String get firstSeason => 'prosi o pierwszy sezon';
+	@override String askFailed({required Object title}) => 'Nie udało się poprosić o ${title}';
+	@override String get pileEmpty => 'Na razie to wszystko';
+	@override String get pileAgain => 'Pokaż pominięte jeszcze raz';
 }
 
 // Path: liveTv
@@ -4922,6 +4933,17 @@ extension on TranslationsPl {
 			'requests.downloading' => ({required Object percent}) => 'Pobieranie, ${percent}%',
 			'requests.readyIn' => ({required Object time}) => 'gotowe za około ${time}',
 			'requests.outOn' => ({required Object date}) => 'Premiera: ${date}',
+			'requests.pile' => 'Tak czy nie?',
+			'requests.pileHint' => 'Przeciągnij kartę w prawo, aby o nią poprosić, w lewo, aby pominąć. Dotknij jej, aby dowiedzieć się więcej.',
+			'requests.pass' => 'Pomiń',
+			'requests.takeBack' => 'Cofnij',
+			'requests.picks' => 'Twoje wybory',
+			'requests.picksEmpty' => 'Tu trafi to, o co poprosisz',
+			'requests.picksHint' => 'Wysyłane po kilku sekundach. Naciśnij tytuł, aby go wycofać.',
+			'requests.firstSeason' => 'prosi o pierwszy sezon',
+			'requests.askFailed' => ({required Object title}) => 'Nie udało się poprosić o ${title}',
+			'requests.pileEmpty' => 'Na razie to wszystko',
+			'requests.pileAgain' => 'Pokaż pominięte jeszcze raz',
 			'liveTv.title' => 'TV na żywo',
 			'liveTv.guide' => 'Przewodnik',
 			'liveTv.noChannels' => 'Brak dostępnych kanałów',
@@ -4983,6 +5005,8 @@ extension on TranslationsPl {
 			'liveTv.recordingScheduled' => 'Nagrywanie zaplanowane',
 			'liveTv.alreadyScheduled' => 'Ten program jest już zaplanowany',
 			'liveTv.dvrAdminRequired' => 'Ustawienia DVR wymagają konta administratora',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Nie można zaplanować nagrywania',
 			'liveTv.recordingTargetMissing' => 'Nie można określić biblioteki nagrań',
 			'liveTv.recordNotAvailable' => 'Nagrywanie niedostępne dla tego programu',
@@ -4994,8 +5018,6 @@ extension on TranslationsPl {
 			'liveTv.editRule' => 'Edytuj regułę',
 			'liveTv.editRuleAction' => 'Edytuj',
 			'liveTv.recordingRuleUpdated' => 'Reguła nagrywania zaktualizowana',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Zażądano odświeżenia przewodnika',
 			'liveTv.guideReloadFailed' => 'Nie udało się odświeżyć przewodnika',
 			'liveTv.rulesProcessRequested' => 'Zażądano ponownej oceny reguł',
@@ -5497,6 +5519,8 @@ extension on TranslationsPl {
 			'performanceOverlay.primaries' => 'Barwy podstawowe',
 			'performanceOverlay.transfer' => 'Charakterystyka przenoszenia',
 			'performanceOverlay.renderFps' => 'FPS renderowania',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'FPS ekranu',
 			'performanceOverlay.avSync' => 'Synchronizacja A/V',
 			'performanceOverlay.dropped' => 'Pominięte',
@@ -5508,8 +5532,6 @@ extension on TranslationsPl {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Użyta pamięć podręczna',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Limit pamięci podręcznej',
 			'performanceOverlay.speed' => 'Szybkość',
 			'performanceOverlay.player' => 'Odtwarzacz',

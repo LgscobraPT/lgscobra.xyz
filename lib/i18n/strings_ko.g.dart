@@ -1620,6 +1620,17 @@ class _Translations$requests$ko extends Translations$requests$en {
 	@override String downloading({required Object percent}) => '다운로드 중 ${percent}%';
 	@override String readyIn({required Object time}) => '약 ${time} 후 준비 완료';
 	@override String outOn({required Object date}) => '${date} 공개';
+	@override String get pile => '볼까요, 말까요?';
+	@override String get pileHint => '카드를 오른쪽으로 끌면 요청, 왼쪽으로 끌면 건너뜁니다. 탭하면 자세히 볼 수 있어요.';
+	@override String get pass => '건너뛰기';
+	@override String get takeBack => '되돌리기';
+	@override String get picks => '내가 고른 작품';
+	@override String get picksEmpty => '요청한 작품이 여기에 모입니다';
+	@override String get picksHint => '몇 초 뒤에 전송됩니다. 누르면 취소할 수 있어요.';
+	@override String get firstSeason => '첫 시즌을 요청합니다';
+	@override String askFailed({required Object title}) => '${title} 요청에 실패했습니다';
+	@override String get pileEmpty => '지금은 모두 확인했습니다';
+	@override String get pileAgain => '건너뛴 작품 다시 보기';
 }
 
 // Path: liveTv
@@ -4886,6 +4897,17 @@ extension on TranslationsKo {
 			'requests.downloading' => ({required Object percent}) => '다운로드 중 ${percent}%',
 			'requests.readyIn' => ({required Object time}) => '약 ${time} 후 준비 완료',
 			'requests.outOn' => ({required Object date}) => '${date} 공개',
+			'requests.pile' => '볼까요, 말까요?',
+			'requests.pileHint' => '카드를 오른쪽으로 끌면 요청, 왼쪽으로 끌면 건너뜁니다. 탭하면 자세히 볼 수 있어요.',
+			'requests.pass' => '건너뛰기',
+			'requests.takeBack' => '되돌리기',
+			'requests.picks' => '내가 고른 작품',
+			'requests.picksEmpty' => '요청한 작품이 여기에 모입니다',
+			'requests.picksHint' => '몇 초 뒤에 전송됩니다. 누르면 취소할 수 있어요.',
+			'requests.firstSeason' => '첫 시즌을 요청합니다',
+			'requests.askFailed' => ({required Object title}) => '${title} 요청에 실패했습니다',
+			'requests.pileEmpty' => '지금은 모두 확인했습니다',
+			'requests.pileAgain' => '건너뛴 작품 다시 보기',
 			'liveTv.title' => '실시간 TV',
 			'liveTv.guide' => '편성표',
 			'liveTv.noChannels' => '사용 가능한 채널이 없습니다',
@@ -4947,6 +4969,8 @@ extension on TranslationsKo {
 			'liveTv.recordingScheduled' => '녹화 예약됨',
 			'liveTv.alreadyScheduled' => '이 프로그램은 이미 예약되어 있습니다',
 			'liveTv.dvrAdminRequired' => 'DVR 설정은 관리자 계정이 필요합니다',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingFailed' => '녹화를 예약할 수 없습니다',
 			'liveTv.recordingTargetMissing' => '녹화 라이브러리를 확인할 수 없습니다',
 			'liveTv.recordNotAvailable' => '이 프로그램은 녹화할 수 없습니다',
@@ -4958,8 +4982,6 @@ extension on TranslationsKo {
 			'liveTv.editRule' => '규칙 편집',
 			'liveTv.editRuleAction' => '편집',
 			'liveTv.recordingRuleUpdated' => '녹화 규칙 업데이트됨',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => '가이드 새로고침 요청됨',
 			'liveTv.guideReloadFailed' => '편성표를 새로고침할 수 없습니다',
 			'liveTv.rulesProcessRequested' => '규칙 재평가 요청됨',
@@ -5461,6 +5483,8 @@ extension on TranslationsKo {
 			'performanceOverlay.primaries' => '원색',
 			'performanceOverlay.transfer' => '전송',
 			'performanceOverlay.renderFps' => '렌더 FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.displayFps' => '디스플레이 FPS',
 			'performanceOverlay.avSync' => 'A/V 동기화',
 			'performanceOverlay.dropped' => '드롭됨',
@@ -5472,8 +5496,6 @@ extension on TranslationsKo {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => '사용 캐시',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => '캐시 제한',
 			'performanceOverlay.speed' => '속도',
 			'performanceOverlay.player' => '플레이어',

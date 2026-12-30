@@ -1,7 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
+import 'dart:typed_data';
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/widgets.dart';
 import 'package:path/path.dart' as p;
@@ -12,6 +15,17 @@ import 'package:webview_windows/webview_windows.dart' as win;
 
 import '../utils/app_logger.dart';
 import 'trailer_source.dart';
+
+/// Whether [pixels] (RGBA) are more than a black picture with a mark in it.
+@visibleForTesting
+bool showsSomething(ByteData pixels) {
+  var lit = 0;
+  for (var pixel = 0; pixel < pixels.lengthInBytes; pixel += 4) {
+    final light = math.max(pixels.getUint8(pixel), math.max(pixels.getUint8(pixel + 1), pixels.getUint8(pixel + 2)));
+    if (light > 32) lit++;
+  }
+  return lit * 4 * 50 > pixels.lengthInBytes;
+}
 
 enum TrailerEvent { ready, playing, ended, failed }
 
@@ -34,6 +48,9 @@ abstract class TrailerView {
   @visibleForTesting
   static TrailerView? Function()? debugCreate;
 
+  @visibleForTesting
+  static TrailerView debugWindows() => _WindowsTrailerView();
+
   static bool get isSupported => debugCreate != null || Platform.isWindows || Platform.isAndroid;
 
   final StreamController<TrailerEvent> _events = StreamController.broadcast();
@@ -53,6 +70,15 @@ abstract class TrailerView {
   Future<void> load(List<TrailerSource> sources, {required bool muted}) =>
       run('trailer.load(${jsonEncode([for (final source in sources) source.toJson()])}, $muted)');
 
+  /// Whether there is anything to see in the picture as it is on the screen, or
+  /// null where that can't be told.
+  Future<bool?> hasPicture() async => null;
+
+  /// Answers to [TrailerEvent.playing]: the trailer is in sight and may be
+  /// heard, or has to make way for the next one.
+  Future<void> show() => run('trailer.show()');
+  Future<void> skip(String why) => run('trailer.skip(${jsonEncode(why)})');
+
   Future<void> setSound(bool on) => run('trailer.sound($on)');
   Future<void> pause() => run('trailer.pause()');
   Future<void> play() => run('trailer.play()');
@@ -71,6 +97,7 @@ class _WindowsTrailerView extends TrailerView {
   static Future<void>? _environment;
 
   final win.WebviewController _controller = win.WebviewController();
+  final GlobalKey _picture = GlobalKey();
   Future<void>? _starting;
   StreamSubscription<dynamic>? _messages;
 
@@ -105,9 +132,35 @@ class _WindowsTrailerView extends TrailerView {
     await _controller.loadUrl('https://${TrailerView._host}/player.html');
   }
 
+  /// Only once the browser is there: asked for its picture earlier, the plugin
+  /// never tells it how large the page is, and it plays on without drawing.
   @override
-  Widget build(BuildContext context) =>
-      win.Webview(_controller, permissionRequested: (_, _, _) => win.WebviewPermissionDecision.deny);
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: _controller,
+    builder: (context, browser, _) => browser.isInitialized
+        ? RepaintBoundary(
+            key: _picture,
+            child: win.Webview(_controller, permissionRequested: (_, _, _) => win.WebviewPermissionDecision.deny),
+          )
+        : const SizedBox.expand(),
+  );
+
+  /// The browser hands its page over as a texture, and a video may be missing
+  /// from it although it plays.
+  @override
+  Future<bool?> hasPicture() async {
+    final box = _picture.currentContext?.findRenderObject();
+    if (box is! RenderRepaintBoundary || !box.hasSize || box.size.isEmpty) return null;
+    try {
+      final image = await box.toImage(pixelRatio: 64 / box.size.width);
+      final pixels = await image.toByteData();
+      image.dispose();
+      return pixels == null ? null : showsSomething(pixels);
+    } catch (error) {
+      appLogger.d('Could not look at the trailer', error: error);
+      return null;
+    }
+  }
 
   @override
   Future<void> run(String script) => _controller.executeScript(script);

@@ -3,12 +3,13 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
+import 'package:plezy/widgets/language_choice.dart';
 import 'package:plezy/widgets/language_flag.dart';
 import 'package:plezy/widgets/language_reveal.dart';
-import 'package:plezy/widgets/language_switch.dart';
 
 import '../test_helpers/prefs.dart';
 
@@ -51,34 +52,49 @@ void main() {
     }
   }
 
-  Future<void> pump(WidgetTester tester, {bool still = false, FocusNode? focusNode}) => tester.pumpWidget(
-    TranslationProvider(
-      child: MaterialApp(
-        theme: monoTheme(MonoPalette.cobra),
-        builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context).copyWith(disableAnimations: still),
-          child: LanguageReveal(child: child!),
-        ),
-        home: Scaffold(
-          body: Column(
-            children: [
-              LanguageSwitch(focusNode: focusNode),
-              const _Greeting(),
-              const TextField(),
-            ],
+  Future<void> pump(WidgetTester tester, {bool still = false, double zoom = 1}) async {
+    final size = tester.view.physicalSize / tester.view.devicePixelRatio / zoom;
+    await tester.runAsync(LanguageFlag.weave);
+    await tester.pumpWidget(
+      TranslationProvider(
+        child: InputModeTracker(
+          child: MaterialApp(
+            theme: monoTheme(MonoPalette.cobra),
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(disableAnimations: still),
+              child: FittedBox(
+                child: SizedBox.fromSize(
+                  size: size,
+                  child: LanguageReveal(child: child!),
+                ),
+              ),
+            ),
+            home: Scaffold(body: Column(children: [const LanguageChoice(), const _Greeting(), const TextField()])),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 
+  final inEnglish = find.text('English');
+  final inPortuguese = find.text('Português');
   Finder reveal() => find.byWidgetPredicate((w) => w is CustomPaint && w.painter is LanguageWavePainter);
 
-  testWidgets('a press changes the language in place, and another changes it back', (tester) async {
+  LanguageFlagPainter painterOf(WidgetTester tester, LanguageFlag flag) => tester
+      .widgetList<CustomPaint>(find.byType(CustomPaint))
+      .map((paint) => paint.painter)
+      .whereType<LanguageFlagPainter>()
+      .singleWhere((painter) => painter.flag == flag);
+  double wind(WidgetTester tester, LanguageFlag flag) => painterOf(tester, flag).wind.value;
+  Map<LanguageFlag, double> lit(WidgetTester tester) => {
+    for (final flag in LanguageFlag.values) flag: painterOf(tester, flag).lit.value,
+  };
+
+  testWidgets('a press on a flag changes the language in place', (tester) async {
     await pump(tester);
     await tester.enterText(find.byType(TextField), 'typed before');
 
-    await tester.tap(find.byType(LanguageSwitch));
+    await tester.tap(inPortuguese);
     await pass(tester, frames: 12);
     expect(LocaleSettings.currentLocale, AppLocale.ptPt);
     expect(find.text(portuguese), findsOneWidget);
@@ -89,11 +105,21 @@ void main() {
     expect(find.text('typed before'), findsOneWidget);
     expect(SettingsService.instance.read(SettingsService.appLocale), AppLocale.ptPt);
 
-    await tester.tap(find.byType(LanguageSwitch));
+    await tester.tap(inEnglish);
     await pass(tester);
     expect(LocaleSettings.currentLocale, AppLocale.en);
     expect(find.text(english), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the flags stay in front of the wave, also on a television, which enlarges the app', (tester) async {
+    await pump(tester, zoom: 2);
+    await tester.tap(inPortuguese);
+    await pass(tester, frames: 12);
+    final wave = tester.widget<CustomPaint>(reveal()).painter! as LanguageWavePainter;
+    final shown = tester.getRect(find.byType(LanguageChoice));
+    expect(wave.inFront!.outerRect, Rect.fromLTRB(shown.left / 2, shown.top / 2, shown.right / 2, shown.bottom / 2));
+    await pass(tester);
   });
 
   testWidgets('the wave does not get the picture that stays with the graphics thread', (tester) async {
@@ -101,7 +127,7 @@ void main() {
     final taken = <ui.Image>[];
     ui.Image.onCreate = taken.add;
     addTearDown(() => ui.Image.onCreate = null);
-    await tester.tap(find.byType(LanguageSwitch));
+    await tester.tap(inPortuguese);
 
     LanguageWavePainter? painter;
     for (var i = 0; i < 40 && painter?.after == null; i++) {
@@ -121,7 +147,7 @@ void main() {
   testWidgets('presses during a switch do not start another', (tester) async {
     await pump(tester);
     for (var i = 0; i < 4; i++) {
-      await tester.tap(find.byType(LanguageSwitch));
+      await tester.tap(i.isEven ? inPortuguese : inEnglish);
       await tester.pump(const Duration(milliseconds: 60));
     }
     await pass(tester);
@@ -131,40 +157,65 @@ void main() {
 
   testWidgets('without animations the language changes at once', (tester) async {
     await pump(tester, still: true);
-    await tester.tap(find.byType(LanguageSwitch));
+    await tester.tap(inPortuguese);
     await pass(tester, frames: 3);
     expect(find.text(portuguese), findsOneWidget);
     expect(reveal(), findsNothing);
   });
 
-  testWidgets('from a third language the pressed half counts', (tester) async {
-    LocaleSettings.setLocaleSync(AppLocale.de);
+  testWidgets('a press on the language in use does nothing but move its flag', (tester) async {
     await pump(tester);
-    await tester.tapAt(tester.getCenter(find.byType(LanguageSwitch)) - const Offset(16, 0));
+    await tester.pumpAndSettle();
+    await tester.tap(inEnglish);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(wind(tester, LanguageFlag.unitedKingdom), inExclusiveRange(0, 1));
+    expect(reveal(), findsNothing);
     await pass(tester);
     expect(LocaleSettings.currentLocale, AppLocale.en);
+  });
 
+  testWidgets('in a third language neither is lit, and either can be chosen', (tester) async {
     LocaleSettings.setLocaleSync(AppLocale.de);
-    await pass(tester, frames: 2);
-    await tester.tapAt(tester.getCenter(find.byType(LanguageSwitch)) + const Offset(16, 0));
+    await pump(tester);
+    expect(lit(tester), {LanguageFlag.unitedKingdom: 0, LanguageFlag.portugal: 0});
+    await tester.tap(inPortuguese);
     await pass(tester);
     expect(LocaleSettings.currentLocale, AppLocale.ptPt);
+    expect(lit(tester), {LanguageFlag.unitedKingdom: 0, LanguageFlag.portugal: 1});
   });
 
   testWidgets('the keyboard works it', (tester) async {
-    final node = FocusNode();
-    addTearDown(node.dispose);
-    await pump(tester, focusNode: node);
-    node.requestFocus();
+    await pump(tester);
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'English');
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
     await tester.pump();
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await pass(tester);
     expect(LocaleSettings.currentLocale, AppLocale.ptPt);
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'Português');
+  });
+
+  testWidgets('it tells which language is in use', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pump(tester);
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('English')),
+      isSemantics(isButton: true, hasCheckedState: true, isChecked: true),
+    );
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Português')),
+      isSemantics(isButton: true, hasCheckedState: true, isChecked: false),
+    );
+    semantics.dispose();
+    await tester.pumpAndSettle();
   });
 
   testWidgets('the wave leaves the new page behind it and keeps off the button', (tester) async {
     const before = Color(0xFFFF0000), after = Color(0xFF00FF00);
-    const button = Rect.fromLTWH(20, 20, 72, 30);
+    const button = Rect.fromLTWH(20, 20, 180, 44);
     final (old, fresh) = (_sheet(before), _sheet(after));
 
     Future<Color Function(double x, double y)> paintAt(double progress, {bool fromRight = false}) async {
@@ -208,24 +259,17 @@ void main() {
     }
   });
 
-  testWidgets('pointing at it makes a flag flutter once', (tester) async {
+  testWidgets('pointing at a flag makes it flutter once', (tester) async {
     await pump(tester);
+    await tester.pumpAndSettle();
     final mouse = await tester.createGesture(kind: ui.PointerDeviceKind.mouse);
     await mouse.addPointer(location: Offset.zero);
     addTearDown(mouse.removePointer);
-    await mouse.moveTo(tester.getCenter(find.byType(LanguageSwitch)));
+    await mouse.moveTo(tester.getCenter(inPortuguese));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-
-    double wind(LanguageFlag flag) => tester
-        .widgetList<CustomPaint>(find.byType(CustomPaint))
-        .map((paint) => paint.painter)
-        .whereType<LanguageFlagPainter>()
-        .singleWhere((painter) => painter.flag == flag)
-        .wind
-        .value;
-    expect(wind(LanguageFlag.portugal), inExclusiveRange(0, 1));
-    expect(wind(LanguageFlag.unitedKingdom), 0);
+    expect(wind(tester, LanguageFlag.portugal), inExclusiveRange(0, 1));
+    expect(wind(tester, LanguageFlag.unitedKingdom), anyOf(0, 1));
     await tester.pumpAndSettle();
   });
 }
