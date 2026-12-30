@@ -1,0 +1,73 @@
+# Temporary, for looking at the player and the series page on Windows. Not for main.
+name: All of it on Windows
+on:
+  push:
+    branches: [claude/project-thread-7ycbxc]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pausecheck-${{ github.sha }}
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    outputs:
+      run: ${{ steps.reuse.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      # A run whose build is used again, while only the check changes.
+      - id: reuse
+        shell: pwsh
+        run: |
+          $run = "$(Get-Content tool\pausecheck\reuse.txt -Raw)".Trim()
+          if ($run) { "run=$run" >> $env:GITHUB_OUTPUT; 'build=no' >> $env:GITHUB_OUTPUT }
+          else { "run=$env:GITHUB_RUN_ID" >> $env:GITHUB_OUTPUT; 'build=yes' >> $env:GITHUB_OUTPUT }
+      - if: steps.reuse.outputs.build == 'yes'
+        uses: ./.github/actions/setup-flutter-git
+      - if: steps.reuse.outputs.build == 'yes'
+        shell: pwsh
+        run: |
+          flutter pub get --enforce-lockfile --no-example
+          flutter precache --windows
+          .\windows\tool\install-patched-engine.ps1
+          python tool/pausecheck/instrument.py
+          flutter build windows --release --dart-define=TEST_BUILD=true --dart-define=SERVER_URL=http://127.0.0.1:8096
+      - if: steps.reuse.outputs.build == 'yes'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: app
+          path: build/windows/x64/runner/Release
+          if-no-files-found: error
+  check:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [look, stress-12, stress-13, stress-14]
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: app
+          path: app
+          run-id: ${{ needs.build.outputs.run }}
+          github-token: ${{ github.token }}
+      # One step: the server stops with the step that started it.
+      - name: A server with a film on it, and the app
+        shell: pwsh
+        run: |
+          .\tool\pausecheck\dumps.ps1 -Prepare
+          python -m pip install -q pillow
+          .\tool\pausecheck\server.ps1
+          python tool/pausecheck/check.py "$PWD\app\lgscobra.exe" ${{ matrix.what }}
+      - name: Dumps
+        if: always()
+        shell: pwsh
+        run: .\tool\pausecheck\dumps.ps1

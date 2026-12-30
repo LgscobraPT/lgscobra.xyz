@@ -1,0 +1,15 @@
+.lastevent
+.ecxr
+kn 40
+.echo ==== the resource and the cache
+dps @rsi L4
+dt flutter_windows!GrGpuResource @rsi
+dt -r1 flutter_windows!GrResourceCache @rdi
+dps @rbx-10 L20
+.echo ==== the texture
+dt flutter_windows!GrGLTexture @rsi
+.echo ==== not purgeable, purgeable
+dqs poi(@rdi+0x10) L60
+dqs poi(@rdi+0x28) L60
+~*kn 12
+q
