@@ -96,10 +96,9 @@ class SwipePage extends StatelessWidget {
     final tight = space.maxHeight < 260;
     final logoHeight = tight ? 52.0 : 74.0;
     final story = title.summary ?? '';
+    final factsHeight = math.max(20.0, scaler.scale(21));
     const storySize = 15.0;
     final held = onPlayAnyway != null;
-    final left = space.maxHeight - logoHeight - 12 - scaler.scale(24) - 10 - 16 - _buttonHeight - (held ? 56 : 0);
-    final lines = math.min(5, left ~/ (scaler.scale(storySize) * 1.5));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -107,47 +106,68 @@ class SwipePage extends StatelessWidget {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onDetails,
-            child: ClipRect(
-              child: OverflowBox(
-                alignment: Alignment.topLeft,
-                minHeight: 0,
-                maxHeight: double.infinity,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    ClearLogoImage(
-                      client: client,
-                      logoPath: title.clearLogoPath,
-                      width: math.min(space.maxWidth, 280),
-                      height: logoHeight,
-                      fallbackWidth: math.min(space.maxWidth, 420),
-                      alignment: Alignment.bottomLeft,
-                      logoToneTarget: logoToneTargetFor(surface: tk.bg, foreground: tk.text),
-                      fallbackBuilder: (context) => FittingTitleText(
-                        title.displayTitle,
+            child: LayoutBuilder(
+              builder: (context, room) => ClipRect(
+                child: OverflowBox(
+                  alignment: Alignment.topLeft,
+                  minHeight: 0,
+                  // Where not even the name and the facts fit, they are cut off below.
+                  maxHeight: math.max(room.maxHeight, logoHeight + 22 + factsHeight),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ClearLogoImage(
+                        client: client,
+                        logoPath: title.clearLogoPath,
+                        width: math.min(space.maxWidth, 280),
+                        height: logoHeight,
+                        fallbackWidth: math.min(space.maxWidth, 420),
                         alignment: Alignment.bottomLeft,
-                        style: TextStyle(
-                          color: tk.text,
-                          fontSize: tight ? 28 : 34,
-                          height: 1.06,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.8,
+                        logoToneTarget: logoToneTargetFor(surface: tk.bg, foreground: tk.text),
+                        fallbackBuilder: (context) => FittingTitleText(
+                          title.displayTitle,
+                          alignment: Alignment.bottomLeft,
+                          style: TextStyle(
+                            color: tk.text,
+                            fontSize: tight ? 28 : 34,
+                            height: 1.06,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.8,
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 12),
-                    MediaFacts(item: title, fontSize: 14),
-                    if (story.isNotEmpty && lines > 0) ...[
-                      const SizedBox(height: 10),
-                      Text(
-                        story,
-                        maxLines: lines,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(color: tk.text.withValues(alpha: 0.78), fontSize: storySize, height: 1.5),
+                      const SizedBox(height: 12),
+                      // One line of them: a genre that does not fit is left out.
+                      ClipRect(
+                        child: SizedBox(
+                          height: factsHeight,
+                          child: MediaFacts(item: title, fontSize: 14),
+                        ),
                       ),
+                      if (story.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        Flexible(
+                          child: LayoutBuilder(
+                            builder: (context, room) {
+                              final lines = math.min(5, room.maxHeight ~/ (scaler.scale(storySize) * 1.5));
+                              if (lines < 1) return const SizedBox.shrink();
+                              return Text(
+                                story,
+                                maxLines: lines,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: tk.text.withValues(alpha: 0.78),
+                                  fontSize: storySize,
+                                  height: 1.5,
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -160,7 +180,7 @@ class SwipePage extends StatelessWidget {
     );
   }
 
-  static const _buttonHeight = 50.0;
+  double get _buttonHeight => layout.wide && layout.words.width < 400 ? 44 : 50;
 
   Widget _buildHeld(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 12),
@@ -192,7 +212,10 @@ class SwipePage extends StatelessWidget {
             children: [
               const AppIcon(Symbols.play_arrow_rounded, fill: 1, size: 26),
               const SizedBox(width: 6),
-              Flexible(child: Text(t.common.play, maxLines: 1, overflow: TextOverflow.ellipsis)),
+              // Between so many buttons a long word gets smaller, not cut off.
+              Flexible(
+                child: FittedBox(fit: BoxFit.scaleDown, child: Text(t.common.play, maxLines: 1)),
+              ),
             ],
           ),
         ),

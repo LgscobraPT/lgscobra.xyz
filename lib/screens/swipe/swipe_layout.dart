@@ -26,14 +26,23 @@ class SwipeLayout {
     final floor = size.height - padding.bottom;
     if (wide) {
       final left = padding.left + gutter;
-      final width = math.min((size.width - padding.horizontal) * 0.55, (floor - bar.bottom - 32) * _shape);
-      final picture = Rect.fromLTWH(left, bar.bottom + 12, width, width / _shape);
+      final space = Rect.fromLTRB(left, bar.bottom + 12, size.width - padding.right - gutter, floor - 16);
+      final width = math.min((size.width - padding.horizontal) * 0.5, (space.height - 4) * _shape);
+      final height = width / _shape;
+      final picture = Rect.fromLTWH(left, space.center.dy - height / 2, width, height);
+      // The words are as high as the picture, or higher where it is a small one.
+      final spare = (space.height - math.max(height, 300)) / 2;
       return SwipeLayout._(
         wide: true,
         gutter: left,
         bar: bar,
         picture: picture,
-        words: Rect.fromLTRB(picture.right + 28, bar.bottom + 12, size.width - padding.right - gutter, floor - 16),
+        words: Rect.fromLTRB(
+          picture.right + 28,
+          space.top + math.max(0, spare),
+          space.right,
+          space.bottom - math.max(0, spare),
+        ),
       );
     }
     final height = math.min(size.width / _shape, size.height * 0.42);

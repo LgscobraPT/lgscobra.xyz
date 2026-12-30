@@ -140,6 +140,7 @@ void main() {
     (Size(390, 844), 1.0),
     (Size(412, 915), 1.3),
     (Size(640, 360), 1.0),
+    (Size(760, 360), 1.0),
     (Size(844, 390), 1.3),
     (Size(800, 1280), 1.0),
     (Size(1280, 800), 1.0),
@@ -155,6 +156,10 @@ void main() {
       final page = tester.widget<SwipePage>(front);
       expect(play.overlaps(page.layout.picture), isFalse, reason: 'nothing lies on the picture');
       expect(page.layout.bar.overlaps(page.layout.picture), isFalse);
+      final story = find.descendant(of: front, matching: find.text(page.title.summary!));
+      if (story.evaluate().isNotEmpty) {
+        expect(tester.getRect(story).bottom, lessThanOrEqualTo(play.top), reason: 'no line is cut in half');
+      }
       await swipe(tester);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
