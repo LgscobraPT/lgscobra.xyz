@@ -1790,7 +1790,8 @@
     "firstSeason": "birinci mövsümü istəyir",
     "askFailed": "${title} istənilə bilmədi",
     "pileEmpty": "Hələlik hamısını gördün",
-    "pileAgain": "Keçilənləri yenidən göstər"
+    "pileAgain": "Keçilənləri yenidən göstər",
+    "pileSurprise": "Fərqli bir şey"
   },
   "alerts": {
     "title": "",

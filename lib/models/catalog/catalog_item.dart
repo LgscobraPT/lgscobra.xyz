@@ -181,6 +181,9 @@ class CatalogItem {
   /// How many users the rating is based on (Trakt votes, MAL scoring users).
   final int? votes;
   final List<String>? genres;
+
+  /// The genres as numbers of the source, where a list gives nothing else.
+  final List<int>? genreIds;
   final String? certification;
   final String? trailerUrl;
   final CatalogAirStatus? airStatus;
@@ -339,6 +342,7 @@ class CatalogItem {
     this.rating,
     this.votes,
     this.genres,
+    this.genreIds,
     this.certification,
     this.trailerUrl,
     this.airStatus,
@@ -405,6 +409,7 @@ class CatalogItem {
     rating: detail.rating ?? rating,
     votes: detail.votes ?? votes,
     genres: detail.genres ?? genres,
+    genreIds: genreIds ?? detail.genreIds,
     certification: detail.certification ?? certification,
     trailerUrl: detail.trailerUrl ?? trailerUrl,
     airStatus: detail.airStatus ?? airStatus,

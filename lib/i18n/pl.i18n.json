@@ -1816,7 +1816,8 @@
     "firstSeason": "prosi o pierwszy sezon",
     "askFailed": "Nie udało się poprosić o ${title}",
     "pileEmpty": "Na razie to wszystko",
-    "pileAgain": "Pokaż pominięte jeszcze raz"
+    "pileAgain": "Pokaż pominięte jeszcze raz",
+    "pileSurprise": "Coś innego"
   },
   "alerts": {
     "title": "",

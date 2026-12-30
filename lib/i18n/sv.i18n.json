@@ -1790,7 +1790,8 @@
     "firstSeason": "begär första säsongen",
     "askFailed": "${title} kunde inte begäras",
     "pileEmpty": "Du har sett alla för tillfället",
-    "pileAgain": "Visa de överhoppade igen"
+    "pileAgain": "Visa de överhoppade igen",
+    "pileSurprise": "Något annat"
   },
   "alerts": {
     "title": "",

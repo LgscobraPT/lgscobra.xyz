@@ -4403,6 +4403,9 @@ class Translations$requests$en {
 
 	/// en: 'Show the skipped ones again'
 	String get pileAgain => 'Show the skipped ones again';
+
+	/// en: 'Something different'
+	String get pileSurprise => 'Something different';
 }
 
 // Path: alerts
@@ -10924,6 +10927,7 @@ extension on Translations {
 			'requests.askFailed' => ({required Object title}) => '${title} could not be requested',
 			'requests.pileEmpty' => 'You have seen them all for now',
 			'requests.pileAgain' => 'Show the skipped ones again',
+			'requests.pileSurprise' => 'Something different',
 			'alerts.title' => 'New episodes',
 			'alerts.episode' => ({required Object code}) => 'New episode: ${code}',
 			'alerts.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} new episode', other: '${n} new episodes', ), 
@@ -11358,9 +11362,9 @@ extension on Translations {
 			'downloads.deleteSyncRuleDownloadsDescription' => 'Downloads used by another sync rule or profile will be kept.',
 			'downloads.syncRuleCreated' => ({required Object count}) => 'Sync rule created — keeping ${count} unwatched episodes',
 			'downloads.syncRuleUpdated' => 'Sync rule updated',
-			'downloads.syncRuleRemoved' => 'Sync rule removed',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.syncRuleRemoved' => 'Sync rule removed',
 			'downloads.syncRuleAndDownloadsRemoved' => 'Sync rule and associated downloads removed',
 			'downloads.syncRuleCleanupBusy' => 'Sync rules are currently updating. Try again in a moment.',
 			'downloads.syncRuleCleanupUnavailable' => 'Associated downloads could not be identified safely. Reconnect the server and try again, or remove the rule without deleting downloads.',
@@ -11872,9 +11876,9 @@ extension on Translations {
 			'discord.join' => 'Join Watch Together',
 			'discord.offerTitle' => 'Show what you watch on Discord?',
 			'discord.offer' => 'While the app is open, your Discord status shows the title and its poster, how far in you are and when it ends. In a Watch Together room it also has a button to join, for anyone who can see your status. You can change this at any time in Settings, under Services.',
-			'discord.offerAccept' => 'Show it',
 			_ => null,
 		} ?? switch (path) {
+			'discord.offerAccept' => 'Show it',
 			'yearReview.title' => 'Year in review',
 			'yearReview.yours' => ({required Object year}) => 'Your ${year}',
 			'yearReview.everything' => 'Everything so far',

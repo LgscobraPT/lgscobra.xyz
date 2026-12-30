@@ -1790,7 +1790,8 @@
     "firstSeason": "請求第一季",
     "askFailed": "無法請求${title}",
     "pileEmpty": "暫時都看完了",
-    "pileAgain": "再次顯示略過的"
+    "pileAgain": "再次顯示略過的",
+    "pileSurprise": "換個口味"
   },
   "alerts": {
     "title": "",

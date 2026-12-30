@@ -1790,7 +1790,8 @@
     "firstSeason": "birinchi faslni so‘raydi",
     "askFailed": "${title} so‘ralmadi",
     "pileEmpty": "Hozircha hammasini ko‘rdingiz",
-    "pileAgain": "O‘tkazilganlarni yana ko‘rsatish"
+    "pileAgain": "O‘tkazilganlarni yana ko‘rsatish",
+    "pileSurprise": "Boshqacha narsa"
   },
   "alerts": {
     "title": "",

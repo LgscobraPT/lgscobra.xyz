@@ -1660,6 +1660,7 @@ class _Translations$requests$sv extends Translations$requests$en {
 	@override String askFailed({required Object title}) => '${title} kunde inte begäras';
 	@override String get pileEmpty => 'Du har sett alla för tillfället';
 	@override String get pileAgain => 'Visa de överhoppade igen';
+	@override String get pileSurprise => 'Något annat';
 }
 
 // Path: liveTv
@@ -5106,6 +5107,7 @@ extension on TranslationsSv {
 			'requests.askFailed' => ({required Object title}) => '${title} kunde inte begäras',
 			'requests.pileEmpty' => 'Du har sett alla för tillfället',
 			'requests.pileAgain' => 'Visa de överhoppade igen',
+			'requests.pileSurprise' => 'Något annat',
 			'liveTv.title' => 'Live-TV',
 			'liveTv.guide' => 'Programguide',
 			'liveTv.noChannels' => 'Inga kanaler tillgängliga',
@@ -5159,9 +5161,9 @@ extension on TranslationsSv {
 			'liveTv.noScheduledRecordings' => 'Inga schemalagda inspelningar',
 			'liveTv.manageRecording' => 'Hantera inspelning',
 			'liveTv.cancelRecording' => 'Avbryt inspelning',
-			'liveTv.cancelRecordingTitle' => 'Avbryt denna inspelning?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.cancelRecordingTitle' => 'Avbryt denna inspelning?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} kommer inte längre att spelas in.',
 			'liveTv.deleteRule' => 'Ta bort regel',
 			'liveTv.deleteRuleTitle' => 'Ta bort inspelningsregel?',
@@ -5673,9 +5675,9 @@ extension on TranslationsSv {
 			'performanceOverlay.tunneling' => 'Tunnling',
 			'performanceOverlay.passthrough' => 'Genomströmning',
 			'performanceOverlay.aspect' => 'Bildformat',
-			'performanceOverlay.rotation' => 'Rotation',
 			_ => null,
 		} ?? switch (path) {
+			'performanceOverlay.rotation' => 'Rotation',
 			'performanceOverlay.dvSource' => 'DV-källa',
 			'performanceOverlay.dvPath' => 'DV-sökväg',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision-dekoder',

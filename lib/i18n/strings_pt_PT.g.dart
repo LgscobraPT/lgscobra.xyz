@@ -1814,6 +1814,7 @@ class _Translations$requests$pt_PT extends Translations$requests$pt {
 	@override String askFailed({required Object title}) => 'Não foi possível pedir ${title}';
 	@override String get pileEmpty => 'Por agora já viste todos';
 	@override String get pileAgain => 'Mostrar de novo os que passaste';
+	@override String get pileSurprise => 'Algo diferente';
 }
 
 // Path: alerts
@@ -5570,6 +5571,7 @@ extension on TranslationsPtPt {
 			'requests.askFailed' => ({required Object title}) => 'Não foi possível pedir ${title}',
 			'requests.pileEmpty' => 'Por agora já viste todos',
 			'requests.pileAgain' => 'Mostrar de novo os que passaste',
+			'requests.pileSurprise' => 'Algo diferente',
 			'alerts.title' => 'Episódios novos',
 			'alerts.episode' => ({required Object code}) => 'Episódio novo: ${code}',
 			'alerts.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio novo', other: '${n} episódios novos', ), 
@@ -6004,9 +6006,9 @@ extension on TranslationsPtPt {
 			'downloads.deleteSyncRuleDownloadsDescription' => 'As transferências usadas por outra regra de sincronização ou perfil serão mantidas.',
 			'downloads.syncRuleCreated' => ({required Object count}) => 'Regra de sincronização criada — a manter ${count} episódios não vistos',
 			'downloads.syncRuleUpdated' => 'Regra de sincronização atualizada',
-			'downloads.syncRuleRemoved' => 'Regra de sincronização removida',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.syncRuleRemoved' => 'Regra de sincronização removida',
 			'downloads.syncRuleAndDownloadsRemoved' => 'Regra de sincronização e transferências associadas removidas',
 			'downloads.syncRuleCleanupBusy' => 'As regras de sincronização estão a ser atualizadas. Tente novamente daqui a pouco.',
 			'downloads.syncRuleCleanupUnavailable' => 'Não foi possível identificar com segurança as transferências associadas. Volte a ligar o servidor e tente novamente, ou remova a regra sem eliminar as transferências.',
@@ -6518,9 +6520,9 @@ extension on TranslationsPtPt {
 			'discord.join' => 'Entrar e ver juntos',
 			'discord.offerTitle' => 'Mostrar no Discord o que está a ver?',
 			'discord.offer' => 'Com a aplicação aberta, o seu estado no Discord mostra o título e a capa, em que ponto vai e a que horas termina. Numa sala de Ver juntos tem também um botão para entrar, para quem conseguir ver o seu estado. Pode mudar isto em qualquer altura nas Definições, em Serviços.',
-			'discord.offerAccept' => 'Mostrar',
 			_ => null,
 		} ?? switch (path) {
+			'discord.offerAccept' => 'Mostrar',
 			'yearReview.title' => 'O teu ano',
 			'yearReview.yours' => ({required Object year}) => 'O teu ${year}',
 			'yearReview.everything' => 'Tudo até agora',

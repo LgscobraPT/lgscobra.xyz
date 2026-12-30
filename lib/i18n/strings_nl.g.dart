@@ -1660,6 +1660,7 @@ class _Translations$requests$nl extends Translations$requests$en {
 	@override String askFailed({required Object title}) => '${title} kon niet worden aangevraagd';
 	@override String get pileEmpty => 'Je hebt ze voorlopig allemaal gezien';
 	@override String get pileAgain => 'Overgeslagen titels weer tonen';
+	@override String get pileSurprise => 'Eens iets anders';
 }
 
 // Path: liveTv
@@ -5106,6 +5107,7 @@ extension on TranslationsNl {
 			'requests.askFailed' => ({required Object title}) => '${title} kon niet worden aangevraagd',
 			'requests.pileEmpty' => 'Je hebt ze voorlopig allemaal gezien',
 			'requests.pileAgain' => 'Overgeslagen titels weer tonen',
+			'requests.pileSurprise' => 'Eens iets anders',
 			'liveTv.title' => 'Live-tv',
 			'liveTv.guide' => 'Gids',
 			'liveTv.noChannels' => 'Geen zenders beschikbaar',
@@ -5159,9 +5161,9 @@ extension on TranslationsNl {
 			'liveTv.noScheduledRecordings' => 'Geen geplande opnames',
 			'liveTv.manageRecording' => 'Opname beheren',
 			'liveTv.cancelRecording' => 'Opname annuleren',
-			'liveTv.cancelRecordingTitle' => 'Deze opname annuleren?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.cancelRecordingTitle' => 'Deze opname annuleren?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} wordt niet meer opgenomen.',
 			'liveTv.deleteRule' => 'Regel verwijderen',
 			'liveTv.deleteRuleTitle' => 'Opnameregel verwijderen?',
@@ -5673,9 +5675,9 @@ extension on TranslationsNl {
 			'performanceOverlay.tunneling' => 'Tunneling',
 			'performanceOverlay.passthrough' => 'Doorvoer',
 			'performanceOverlay.aspect' => 'Verhouding',
-			'performanceOverlay.rotation' => 'Rotatie',
 			_ => null,
 		} ?? switch (path) {
+			'performanceOverlay.rotation' => 'Rotatie',
 			'performanceOverlay.dvSource' => 'DV-bron',
 			'performanceOverlay.dvPath' => 'DV-pad',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision-decoder',

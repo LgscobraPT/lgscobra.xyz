@@ -1660,6 +1660,7 @@ class _Translations$requests$bg extends Translations$requests$en {
 	@override String askFailed({required Object title}) => '${title} не можа да бъде заявено';
 	@override String get pileEmpty => 'Засега видяхте всички';
 	@override String get pileAgain => 'Покажи пропуснатите отново';
+	@override String get pileSurprise => 'Нещо различно';
 }
 
 // Path: liveTv
@@ -5106,6 +5107,7 @@ extension on TranslationsBg {
 			'requests.askFailed' => ({required Object title}) => '${title} не можа да бъде заявено',
 			'requests.pileEmpty' => 'Засега видяхте всички',
 			'requests.pileAgain' => 'Покажи пропуснатите отново',
+			'requests.pileSurprise' => 'Нещо различно',
 			'liveTv.title' => 'Телевизия на живо',
 			'liveTv.guide' => 'ТВ програма',
 			'liveTv.noChannels' => 'Няма налични канали',
@@ -5159,9 +5161,9 @@ extension on TranslationsBg {
 			'liveTv.noScheduledRecordings' => 'Няма планирани записи',
 			'liveTv.manageRecording' => 'Управление на запис',
 			'liveTv.cancelRecording' => 'Отмени запис',
-			'liveTv.cancelRecordingTitle' => 'Да се отмени ли този запис?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.cancelRecordingTitle' => 'Да се отмени ли този запис?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} вече няма да се записва.',
 			'liveTv.deleteRule' => 'Изтрий правило',
 			'liveTv.deleteRuleTitle' => 'Да се изтрие ли правилото за запис?',
@@ -5673,9 +5675,9 @@ extension on TranslationsBg {
 			'performanceOverlay.tunneling' => 'Тунелиране',
 			'performanceOverlay.passthrough' => 'Директно предаване',
 			'performanceOverlay.aspect' => 'Съотношение',
-			'performanceOverlay.rotation' => 'Завъртане',
 			_ => null,
 		} ?? switch (path) {
+			'performanceOverlay.rotation' => 'Завъртане',
 			'performanceOverlay.dvSource' => 'DV източник',
 			'performanceOverlay.dvPath' => 'DV път',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision декодер',

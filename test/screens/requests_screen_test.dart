@@ -332,6 +332,11 @@ void main() {
     return find.byType(RequestPile);
   }
 
+  Finder cardOf(Finder pile) => find.descendant(
+    of: pile,
+    matching: find.byWidgetPredicate((widget) => widget is GestureDetector && widget.onHorizontalDragUpdate != null),
+  );
+
   Iterable<Map<String, Object?>> asked() => requests
       .where((request) => request.method == 'POST' && request.url.path.endsWith('/request'))
       .map((request) => jsonDecode(request.body) as Map<String, Object?>);
@@ -341,7 +346,7 @@ void main() {
   testWidgets('asks for a card thrown to the right, but not at once', (tester) async {
     await open(tester);
     final pile = await showPile(tester);
-    final card = find.descendant(of: pile, matching: find.byType(GestureDetector)).first;
+    final card = cardOf(pile);
     await tester.drag(card, const Offset(220, 0));
     await settle(tester);
     expect(asked(), isEmpty);
@@ -379,7 +384,7 @@ void main() {
   testWidgets('a card that is only nudged stays, and a tap turns it over', (tester) async {
     await open(tester);
     final pile = await showPile(tester);
-    final card = find.descendant(of: pile, matching: find.byType(GestureDetector)).first;
+    final card = cardOf(pile);
     await tester.timedDrag(card, const Offset(40, 0), const Duration(milliseconds: 600));
     await settle(tester);
     expect(answered(), isEmpty);
@@ -414,6 +419,34 @@ void main() {
     await settle(tester);
     expect(answered(), isEmpty);
     expect(find.text(t.requests.pileEmpty), findsNothing);
+  });
+
+  testWidgets('the pile can be narrowed to films and to a genre, and stays so', (tester) async {
+    pages = 500;
+    await open(tester);
+    final pile = await showPile(tester);
+    Future<void> tap(Finder finder) async {
+      final target = find.descendant(of: pile, matching: finder).first;
+      await tester.ensureVisible(target);
+      await tester.pump();
+      await tester.tap(target);
+      await settle(tester);
+    }
+
+    await tap(find.text(t.libraries.groupings.movies));
+    for (var card = 0; card < 30; card++) {
+      await tap(find.byTooltip(t.requests.pass));
+    }
+    expect(answered(), hasLength(30));
+    expect(answered().every((key) => key.startsWith('movie/')), isTrue);
+
+    requests.clear();
+    await tap(find.text(t.requests.allGenres));
+    await tap(find.text('Horror'));
+    final genres = requests.map((request) => request.url.queryParameters['genre']);
+    expect(genres, contains('27'));
+    expect(requests.every((request) => !request.url.path.endsWith('/discover/tv')), isTrue);
+    expect(SettingsService.instance.read(SettingsService.pileChoice), ['movies', 'm27']);
   });
 
   testWidgets('hundreds of cards in a row, none of them twice', (tester) async {

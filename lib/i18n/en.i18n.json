@@ -1790,7 +1790,8 @@
     "firstSeason": "asks for the first season",
     "askFailed": "${title} could not be requested",
     "pileEmpty": "You have seen them all for now",
-    "pileAgain": "Show the skipped ones again"
+    "pileAgain": "Show the skipped ones again",
+    "pileSurprise": "Something different"
   },
   "alerts": {
     "title": "New episodes",
