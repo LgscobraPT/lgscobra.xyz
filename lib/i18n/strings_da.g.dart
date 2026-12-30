@@ -1628,6 +1628,17 @@ class _Translations$requests$da extends Translations$requests$en {
 	@override String downloading({required Object percent}) => 'Henter, ${percent} %';
 	@override String readyIn({required Object time}) => 'klar om cirka ${time}';
 	@override String outOn({required Object date}) => 'Udkommer ${date}';
+	@override String get pile => 'Ja eller nej?';
+	@override String get pileHint => 'Træk et kort til højre for at anmode om det, til venstre for at springe over. Tryk på det for mere.';
+	@override String get pass => 'Spring over';
+	@override String get takeBack => 'Fortryd';
+	@override String get picks => 'Dine valg';
+	@override String get picksEmpty => 'Det du anmoder om, lander her';
+	@override String get picksHint => 'Sendes efter et par sekunder. Tryk på en titel for at tage den tilbage.';
+	@override String get firstSeason => 'anmoder om første sæson';
+	@override String askFailed({required Object title}) => 'Der kunne ikke anmodes om ${title}';
+	@override String get pileEmpty => 'Du har set dem alle for nu';
+	@override String get pileAgain => 'Vis de oversprungne igen';
 }
 
 // Path: liveTv
@@ -4898,6 +4909,17 @@ extension on TranslationsDa {
 			'requests.downloading' => ({required Object percent}) => 'Henter, ${percent} %',
 			'requests.readyIn' => ({required Object time}) => 'klar om cirka ${time}',
 			'requests.outOn' => ({required Object date}) => 'Udkommer ${date}',
+			'requests.pile' => 'Ja eller nej?',
+			'requests.pileHint' => 'Træk et kort til højre for at anmode om det, til venstre for at springe over. Tryk på det for mere.',
+			'requests.pass' => 'Spring over',
+			'requests.takeBack' => 'Fortryd',
+			'requests.picks' => 'Dine valg',
+			'requests.picksEmpty' => 'Det du anmoder om, lander her',
+			'requests.picksHint' => 'Sendes efter et par sekunder. Tryk på en titel for at tage den tilbage.',
+			'requests.firstSeason' => 'anmoder om første sæson',
+			'requests.askFailed' => ({required Object title}) => 'Der kunne ikke anmodes om ${title}',
+			'requests.pileEmpty' => 'Du har set dem alle for nu',
+			'requests.pileAgain' => 'Vis de oversprungne igen',
 			'liveTv.title' => 'Live TV',
 			'liveTv.guide' => 'Guide',
 			'liveTv.noChannels' => 'Ingen kanaler tilgængelige',
@@ -4959,6 +4981,8 @@ extension on TranslationsDa {
 			'liveTv.recordingScheduled' => 'Optagelse planlagt',
 			'liveTv.alreadyScheduled' => 'Dette program er allerede planlagt',
 			'liveTv.dvrAdminRequired' => 'DVR-indstillinger kræver en administratorkonto',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Kunne ikke planlægge optagelse',
 			'liveTv.recordingTargetMissing' => 'Kunne ikke bestemme optagelsesbibliotek',
 			'liveTv.recordNotAvailable' => 'Optagelse er ikke tilgængelig for dette program',
@@ -4970,8 +4994,6 @@ extension on TranslationsDa {
 			'liveTv.editRule' => 'Rediger regel',
 			'liveTv.editRuleAction' => 'Rediger',
 			'liveTv.recordingRuleUpdated' => 'Optagelsesregel opdateret',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Der er anmodet om en opdatering af guiden',
 			'liveTv.guideReloadFailed' => 'Kunne ikke opdatere guiden',
 			'liveTv.rulesProcessRequested' => 'Der er anmodet om en ny evaluering af reglerne',
@@ -5473,6 +5495,8 @@ extension on TranslationsDa {
 			'performanceOverlay.primaries' => 'Primærfarver',
 			'performanceOverlay.transfer' => 'Overførsel',
 			'performanceOverlay.renderFps' => 'Gengivelses-FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Skærm-FPS',
 			'performanceOverlay.avSync' => 'A/V-synk.',
 			'performanceOverlay.dropped' => 'Tabte',
@@ -5484,8 +5508,6 @@ extension on TranslationsDa {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Brugt cache',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Cachegrænse',
 			'performanceOverlay.speed' => 'Hastighed',
 			'performanceOverlay.player' => 'Afspiller',

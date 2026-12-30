@@ -1644,6 +1644,17 @@ class _Translations$requests$ru extends Translations$requests$en {
 	@override String downloading({required Object percent}) => 'Загрузка, ${percent}%';
 	@override String readyIn({required Object time}) => 'будет готово примерно через ${time}';
 	@override String outOn({required Object date}) => 'Выходит ${date}';
+	@override String get pile => 'Да или нет?';
+	@override String get pileHint => 'Потяните карту вправо, чтобы запросить, влево, чтобы пропустить. Нажмите на неё, чтобы узнать больше.';
+	@override String get pass => 'Пропустить';
+	@override String get takeBack => 'Отменить';
+	@override String get picks => 'Ваш выбор';
+	@override String get picksEmpty => 'Здесь появится то, что вы запросите';
+	@override String get picksHint => 'Отправляется через несколько секунд. Нажмите на название, чтобы вернуть его.';
+	@override String get firstSeason => 'запрашивает первый сезон';
+	@override String askFailed({required Object title}) => 'Не удалось запросить: ${title}';
+	@override String get pileEmpty => 'Пока вы посмотрели все';
+	@override String get pileAgain => 'Показать пропущенные снова';
 }
 
 // Path: liveTv
@@ -4922,6 +4933,17 @@ extension on TranslationsRu {
 			'requests.downloading' => ({required Object percent}) => 'Загрузка, ${percent}%',
 			'requests.readyIn' => ({required Object time}) => 'будет готово примерно через ${time}',
 			'requests.outOn' => ({required Object date}) => 'Выходит ${date}',
+			'requests.pile' => 'Да или нет?',
+			'requests.pileHint' => 'Потяните карту вправо, чтобы запросить, влево, чтобы пропустить. Нажмите на неё, чтобы узнать больше.',
+			'requests.pass' => 'Пропустить',
+			'requests.takeBack' => 'Отменить',
+			'requests.picks' => 'Ваш выбор',
+			'requests.picksEmpty' => 'Здесь появится то, что вы запросите',
+			'requests.picksHint' => 'Отправляется через несколько секунд. Нажмите на название, чтобы вернуть его.',
+			'requests.firstSeason' => 'запрашивает первый сезон',
+			'requests.askFailed' => ({required Object title}) => 'Не удалось запросить: ${title}',
+			'requests.pileEmpty' => 'Пока вы посмотрели все',
+			'requests.pileAgain' => 'Показать пропущенные снова',
 			'liveTv.title' => 'ТВ в прямом эфире',
 			'liveTv.guide' => 'Программа',
 			'liveTv.noChannels' => 'Нет доступных каналов',
@@ -4983,6 +5005,8 @@ extension on TranslationsRu {
 			'liveTv.recordingScheduled' => 'Запись запланирована',
 			'liveTv.alreadyScheduled' => 'Эта передача уже запланирована',
 			'liveTv.dvrAdminRequired' => 'Настройки DVR требуют учётной записи администратора',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Не удалось запланировать запись',
 			'liveTv.recordingTargetMissing' => 'Не удалось определить библиотеку записи',
 			'liveTv.recordNotAvailable' => 'Запись недоступна для этой передачи',
@@ -4994,8 +5018,6 @@ extension on TranslationsRu {
 			'liveTv.editRule' => 'Изменить правило',
 			'liveTv.editRuleAction' => 'Изменить',
 			'liveTv.recordingRuleUpdated' => 'Правило записи обновлено',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Запрошено обновление гайда',
 			'liveTv.guideReloadFailed' => 'Не удалось обновить программу',
 			'liveTv.rulesProcessRequested' => 'Запрошен пересчёт правил',
@@ -5497,6 +5519,8 @@ extension on TranslationsRu {
 			'performanceOverlay.primaries' => 'Основные цвета',
 			'performanceOverlay.transfer' => 'Передача',
 			'performanceOverlay.renderFps' => 'FPS рендера',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'FPS дисплея',
 			'performanceOverlay.avSync' => 'A/V синхр.',
 			'performanceOverlay.dropped' => 'Пропущено',
@@ -5508,8 +5532,6 @@ extension on TranslationsRu {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Кэш использован',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Лимит кэша',
 			'performanceOverlay.speed' => 'Скорость',
 			'performanceOverlay.player' => 'Плеер',

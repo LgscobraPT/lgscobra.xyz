@@ -1628,6 +1628,17 @@ class _Translations$requests$de extends Translations$requests$en {
 	@override String downloading({required Object percent}) => 'Wird geladen, ${percent} %';
 	@override String readyIn({required Object time}) => 'fertig in etwa ${time}';
 	@override String outOn({required Object date}) => 'Ab ${date}';
+	@override String get pile => 'Ja oder nein?';
+	@override String get pileHint => 'Zieh eine Karte nach rechts, um sie anzufragen, nach links zum Überspringen. Tippe sie an für mehr.';
+	@override String get pass => 'Überspringen';
+	@override String get takeBack => 'Rückgängig';
+	@override String get picks => 'Deine Auswahl';
+	@override String get picksEmpty => 'Was du anfragst, landet hier';
+	@override String get picksHint => 'Wird nach ein paar Sekunden gesendet. Drücke auf einen Titel, um ihn zurückzunehmen.';
+	@override String get firstSeason => 'fragt die erste Staffel an';
+	@override String askFailed({required Object title}) => '${title} konnte nicht angefragt werden';
+	@override String get pileEmpty => 'Du hast vorerst alle gesehen';
+	@override String get pileAgain => 'Übersprungene wieder zeigen';
 }
 
 // Path: liveTv
@@ -4898,6 +4909,17 @@ extension on TranslationsDe {
 			'requests.downloading' => ({required Object percent}) => 'Wird geladen, ${percent} %',
 			'requests.readyIn' => ({required Object time}) => 'fertig in etwa ${time}',
 			'requests.outOn' => ({required Object date}) => 'Ab ${date}',
+			'requests.pile' => 'Ja oder nein?',
+			'requests.pileHint' => 'Zieh eine Karte nach rechts, um sie anzufragen, nach links zum Überspringen. Tippe sie an für mehr.',
+			'requests.pass' => 'Überspringen',
+			'requests.takeBack' => 'Rückgängig',
+			'requests.picks' => 'Deine Auswahl',
+			'requests.picksEmpty' => 'Was du anfragst, landet hier',
+			'requests.picksHint' => 'Wird nach ein paar Sekunden gesendet. Drücke auf einen Titel, um ihn zurückzunehmen.',
+			'requests.firstSeason' => 'fragt die erste Staffel an',
+			'requests.askFailed' => ({required Object title}) => '${title} konnte nicht angefragt werden',
+			'requests.pileEmpty' => 'Du hast vorerst alle gesehen',
+			'requests.pileAgain' => 'Übersprungene wieder zeigen',
 			'liveTv.title' => 'Live-TV',
 			'liveTv.guide' => 'TV-Programm',
 			'liveTv.noChannels' => 'Keine Kanäle verfügbar',
@@ -4959,6 +4981,8 @@ extension on TranslationsDe {
 			'liveTv.recordingScheduled' => 'Aufnahme geplant',
 			'liveTv.alreadyScheduled' => 'Dieses Programm ist bereits geplant',
 			'liveTv.dvrAdminRequired' => 'DVR-Einstellungen erfordern ein Administratorkonto',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Aufnahme konnte nicht geplant werden',
 			'liveTv.recordingTargetMissing' => 'Aufnahmebibliothek konnte nicht ermittelt werden',
 			'liveTv.recordNotAvailable' => 'Aufnahme für dieses Programm nicht verfügbar',
@@ -4970,8 +4994,6 @@ extension on TranslationsDe {
 			'liveTv.editRule' => 'Regel bearbeiten',
 			'liveTv.editRuleAction' => 'Bearbeiten',
 			'liveTv.recordingRuleUpdated' => 'Aufnahmeregel aktualisiert',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Aktualisierung des TV-Programms angefordert',
 			'liveTv.guideReloadFailed' => 'TV-Programm konnte nicht aktualisiert werden',
 			'liveTv.rulesProcessRequested' => 'Regelauswertung angefordert',
@@ -5473,6 +5495,8 @@ extension on TranslationsDe {
 			'performanceOverlay.primaries' => 'Primärfarben',
 			'performanceOverlay.transfer' => 'Transfer',
 			'performanceOverlay.renderFps' => 'Render-FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Display-FPS',
 			'performanceOverlay.avSync' => 'A/V-Sync',
 			'performanceOverlay.dropped' => 'Verworfen',
@@ -5484,8 +5508,6 @@ extension on TranslationsDe {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Cache genutzt',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Cache-Limit',
 			'performanceOverlay.speed' => 'Geschwindigkeit',
 			'performanceOverlay.player' => 'Player',

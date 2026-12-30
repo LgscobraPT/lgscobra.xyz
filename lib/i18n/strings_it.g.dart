@@ -1628,6 +1628,17 @@ class _Translations$requests$it extends Translations$requests$en {
 	@override String downloading({required Object percent}) => 'Download in corso, ${percent}%';
 	@override String readyIn({required Object time}) => 'pronto tra circa ${time}';
 	@override String outOn({required Object date}) => 'Uscita: ${date}';
+	@override String get pile => 'Sì o no?';
+	@override String get pileHint => 'Trascina una carta a destra per richiederla, a sinistra per saltarla. Toccala per saperne di più.';
+	@override String get pass => 'Salta';
+	@override String get takeBack => 'Annulla';
+	@override String get picks => 'Le tue scelte';
+	@override String get picksEmpty => 'Quello che richiedi arriva qui';
+	@override String get picksHint => 'Inviato dopo qualche secondo. Premi un titolo per ritirarlo.';
+	@override String get firstSeason => 'richiede la prima stagione';
+	@override String askFailed({required Object title}) => 'Impossibile richiedere ${title}';
+	@override String get pileEmpty => 'Per ora li hai visti tutti';
+	@override String get pileAgain => 'Mostra di nuovo quelli saltati';
 }
 
 // Path: liveTv
@@ -4898,6 +4909,17 @@ extension on TranslationsIt {
 			'requests.downloading' => ({required Object percent}) => 'Download in corso, ${percent}%',
 			'requests.readyIn' => ({required Object time}) => 'pronto tra circa ${time}',
 			'requests.outOn' => ({required Object date}) => 'Uscita: ${date}',
+			'requests.pile' => 'Sì o no?',
+			'requests.pileHint' => 'Trascina una carta a destra per richiederla, a sinistra per saltarla. Toccala per saperne di più.',
+			'requests.pass' => 'Salta',
+			'requests.takeBack' => 'Annulla',
+			'requests.picks' => 'Le tue scelte',
+			'requests.picksEmpty' => 'Quello che richiedi arriva qui',
+			'requests.picksHint' => 'Inviato dopo qualche secondo. Premi un titolo per ritirarlo.',
+			'requests.firstSeason' => 'richiede la prima stagione',
+			'requests.askFailed' => ({required Object title}) => 'Impossibile richiedere ${title}',
+			'requests.pileEmpty' => 'Per ora li hai visti tutti',
+			'requests.pileAgain' => 'Mostra di nuovo quelli saltati',
 			'liveTv.title' => 'TV in diretta',
 			'liveTv.guide' => 'Guida',
 			'liveTv.noChannels' => 'Nessun canale disponibile',
@@ -4959,6 +4981,8 @@ extension on TranslationsIt {
 			'liveTv.recordingScheduled' => 'Registrazione programmata',
 			'liveTv.alreadyScheduled' => 'La registrazione di questo programma è già pianificata',
 			'liveTv.dvrAdminRequired' => 'Le impostazioni DVR richiedono un account amministratore',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Impossibile programmare la registrazione',
 			'liveTv.recordingTargetMissing' => 'Impossibile determinare la libreria di registrazione',
 			'liveTv.recordNotAvailable' => 'Registrazione non disponibile per questo programma',
@@ -4970,8 +4994,6 @@ extension on TranslationsIt {
 			'liveTv.editRule' => 'Modifica regola',
 			'liveTv.editRuleAction' => 'Modifica',
 			'liveTv.recordingRuleUpdated' => 'Regola di registrazione aggiornata',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Aggiornamento della guida richiesto',
 			'liveTv.guideReloadFailed' => 'Impossibile aggiornare la guida',
 			'liveTv.rulesProcessRequested' => 'Rielaborazione delle regole richiesta',
@@ -5473,6 +5495,8 @@ extension on TranslationsIt {
 			'performanceOverlay.primaries' => 'Colori primari',
 			'performanceOverlay.transfer' => 'Trasferimento',
 			'performanceOverlay.renderFps' => 'FPS rendering',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'FPS display',
 			'performanceOverlay.avSync' => 'Sync A/V',
 			'performanceOverlay.dropped' => 'Scartati',
@@ -5484,8 +5508,6 @@ extension on TranslationsIt {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Cache usata',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Limite cache',
 			'performanceOverlay.speed' => 'Velocità',
 			'performanceOverlay.player' => 'Lettore',

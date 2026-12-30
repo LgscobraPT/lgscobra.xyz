@@ -13,8 +13,7 @@
     "postersFailed": "O servidor não aceitou a alteração.",
     "signInPage": "Página de login",
     "autoplayTrailers": "Trailers nas páginas dos títulos",
-    "autoplayTrailersHint": "Reproduzir um excerto ou o trailer na imagem ao abrir um filme, uma série ou um anime",
-    "switchLanguage": "Mudar entre inglês e português"
+    "autoplayTrailersHint": "Reproduzir um excerto ou o trailer na imagem ao abrir um filme, uma série ou um anime"
   },
   "app": {
     "title": "lgscobra.xyz"
@@ -1771,7 +1770,18 @@
     "stepApproved": "Aprovado",
     "downloading": "A transferir, ${percent}%",
     "readyIn": "pronto em cerca de ${time}",
-    "outOn": "Estreia a ${date}"
+    "outOn": "Estreia a ${date}",
+    "pile": "Sim ou não?",
+    "pileHint": "Arrasta uma carta para a direita para pedir, para a esquerda para passar. Toca nela para saberes mais.",
+    "pass": "Passar",
+    "takeBack": "Desfazer",
+    "picks": "As tuas escolhas",
+    "picksEmpty": "O que pedires aparece aqui",
+    "picksHint": "Enviado passados uns segundos. Carrega num para voltar atrás.",
+    "firstSeason": "pede a primeira temporada",
+    "askFailed": "Não foi possível pedir ${title}",
+    "pileEmpty": "Por agora já viste todos",
+    "pileAgain": "Mostrar de novo os que passaste"
   },
   "alerts": {
     "title": "Episódios novos",

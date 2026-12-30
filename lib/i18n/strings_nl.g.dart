@@ -1628,6 +1628,17 @@ class _Translations$requests$nl extends Translations$requests$en {
 	@override String downloading({required Object percent}) => 'Downloaden, ${percent}%';
 	@override String readyIn({required Object time}) => 'klaar over ongeveer ${time}';
 	@override String outOn({required Object date}) => 'Vanaf ${date}';
+	@override String get pile => 'Ja of nee?';
+	@override String get pileHint => 'Sleep een kaart naar rechts om aan te vragen, naar links om over te slaan. Tik erop voor meer.';
+	@override String get pass => 'Overslaan';
+	@override String get takeBack => 'Ongedaan maken';
+	@override String get picks => 'Jouw keuzes';
+	@override String get picksEmpty => 'Wat je aanvraagt komt hier';
+	@override String get picksHint => 'Wordt na een paar seconden verstuurd. Druk op een titel om die terug te nemen.';
+	@override String get firstSeason => 'vraagt het eerste seizoen aan';
+	@override String askFailed({required Object title}) => '${title} kon niet worden aangevraagd';
+	@override String get pileEmpty => 'Je hebt ze voorlopig allemaal gezien';
+	@override String get pileAgain => 'Overgeslagen titels weer tonen';
 }
 
 // Path: liveTv
@@ -4898,6 +4909,17 @@ extension on TranslationsNl {
 			'requests.downloading' => ({required Object percent}) => 'Downloaden, ${percent}%',
 			'requests.readyIn' => ({required Object time}) => 'klaar over ongeveer ${time}',
 			'requests.outOn' => ({required Object date}) => 'Vanaf ${date}',
+			'requests.pile' => 'Ja of nee?',
+			'requests.pileHint' => 'Sleep een kaart naar rechts om aan te vragen, naar links om over te slaan. Tik erop voor meer.',
+			'requests.pass' => 'Overslaan',
+			'requests.takeBack' => 'Ongedaan maken',
+			'requests.picks' => 'Jouw keuzes',
+			'requests.picksEmpty' => 'Wat je aanvraagt komt hier',
+			'requests.picksHint' => 'Wordt na een paar seconden verstuurd. Druk op een titel om die terug te nemen.',
+			'requests.firstSeason' => 'vraagt het eerste seizoen aan',
+			'requests.askFailed' => ({required Object title}) => '${title} kon niet worden aangevraagd',
+			'requests.pileEmpty' => 'Je hebt ze voorlopig allemaal gezien',
+			'requests.pileAgain' => 'Overgeslagen titels weer tonen',
 			'liveTv.title' => 'Live-tv',
 			'liveTv.guide' => 'Gids',
 			'liveTv.noChannels' => 'Geen zenders beschikbaar',
@@ -4959,6 +4981,8 @@ extension on TranslationsNl {
 			'liveTv.recordingScheduled' => 'Opname gepland',
 			'liveTv.alreadyScheduled' => 'Dit programma is al gepland',
 			'liveTv.dvrAdminRequired' => 'DVR-instellingen vereisen een beheerdersaccount',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Kon opname niet plannen',
 			'liveTv.recordingTargetMissing' => 'Kon opnamebibliotheek niet bepalen',
 			'liveTv.recordNotAvailable' => 'Opname niet beschikbaar voor dit programma',
@@ -4970,8 +4994,6 @@ extension on TranslationsNl {
 			'liveTv.editRule' => 'Regel bewerken',
 			'liveTv.editRuleAction' => 'Bewerken',
 			'liveTv.recordingRuleUpdated' => 'Opnameregel bijgewerkt',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Vernieuwing van de gids aangevraagd',
 			'liveTv.guideReloadFailed' => 'Gids herladen mislukt',
 			'liveTv.rulesProcessRequested' => 'Nieuwe evaluatie van regels aangevraagd',
@@ -5473,6 +5495,8 @@ extension on TranslationsNl {
 			'performanceOverlay.primaries' => 'Primaire kleuren',
 			'performanceOverlay.transfer' => 'Overdracht',
 			'performanceOverlay.renderFps' => 'Render-FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Scherm-FPS',
 			'performanceOverlay.avSync' => 'A/V-sync',
 			'performanceOverlay.dropped' => 'Gedropt',
@@ -5484,8 +5508,6 @@ extension on TranslationsNl {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Cache gebruikt',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Cachelimiet',
 			'performanceOverlay.speed' => 'Snelheid',
 			'performanceOverlay.player' => 'Speler',

@@ -33,7 +33,6 @@ import '../providers/discover_provider.dart';
 import '../providers/multi_server_provider.dart';
 import '../providers/watch_state_store.dart';
 import '../widgets/hub_section.dart';
-import '../widgets/language_switch.dart';
 import '../widgets/clickable_cursor.dart';
 import '../widgets/loading_indicator_box.dart';
 import '../widgets/profile_menu.dart';
@@ -778,25 +777,16 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     return ToolbarScrim(
       child: Row(
         children: [
-          if (!PlatformDetector.isTV()) ...[
-            const LanguageSwitch(),
-            const SizedBox(width: 14),
-            // The bar at the bottom names the page as well, so on a small phone
-            // the name gives way.
-            Expanded(
-              child: MediaQuery.sizeOf(context).width < 430
-                  ? const SizedBox.shrink()
-                  : Text(
-                      t.discover.title,
-                      maxLines: 1,
-                      overflow: .ellipsis,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.titleLarge?.copyWith(color: foregroundColor, fontWeight: .bold),
-                    ),
-            ),
-          ] else
-            const Spacer(),
+          Expanded(
+            child: PlatformDetector.isTV()
+                ? const SizedBox.shrink()
+                : Text(
+                    t.discover.title,
+                    maxLines: 1,
+                    overflow: .ellipsis,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(color: foregroundColor, fontWeight: .bold),
+                  ),
+          ),
           // TV only: a fullscreen leanback app hides the system clock, while a
           // phone status bar and a desktop menu bar already show one.
           if (PlatformDetector.isTV()) ...[

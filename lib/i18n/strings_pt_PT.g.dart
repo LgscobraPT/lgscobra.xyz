@@ -124,7 +124,6 @@ class _Translations$cinema$pt_PT extends Translations$cinema$pt {
 	@override String get signInPage => 'Página de login';
 	@override String get autoplayTrailers => 'Trailers nas páginas dos títulos';
 	@override String get autoplayTrailersHint => 'Reproduzir um excerto ou o trailer na imagem ao abrir um filme, uma série ou um anime';
-	@override String get switchLanguage => 'Mudar entre inglês e português';
 }
 
 // Path: app
@@ -1783,6 +1782,17 @@ class _Translations$requests$pt_PT extends Translations$requests$pt {
 	@override String downloading({required Object percent}) => 'A transferir, ${percent}%';
 	@override String readyIn({required Object time}) => 'pronto em cerca de ${time}';
 	@override String outOn({required Object date}) => 'Estreia a ${date}';
+	@override String get pile => 'Sim ou não?';
+	@override String get pileHint => 'Arrasta uma carta para a direita para pedir, para a esquerda para passar. Toca nela para saberes mais.';
+	@override String get pass => 'Passar';
+	@override String get takeBack => 'Desfazer';
+	@override String get picks => 'As tuas escolhas';
+	@override String get picksEmpty => 'O que pedires aparece aqui';
+	@override String get picksHint => 'Enviado passados uns segundos. Carrega num para voltar atrás.';
+	@override String get firstSeason => 'pede a primeira temporada';
+	@override String askFailed({required Object title}) => 'Não foi possível pedir ${title}';
+	@override String get pileEmpty => 'Por agora já viste todos';
+	@override String get pileAgain => 'Mostrar de novo os que passaste';
 }
 
 // Path: alerts
@@ -3776,7 +3786,6 @@ extension on TranslationsPtPt {
 			'cinema.signInPage' => 'Página de login',
 			'cinema.autoplayTrailers' => 'Trailers nas páginas dos títulos',
 			'cinema.autoplayTrailersHint' => 'Reproduzir um excerto ou o trailer na imagem ao abrir um filme, uma série ou um anime',
-			'cinema.switchLanguage' => 'Mudar entre inglês e português',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ícone da aplicação',
 			'appIcon.defaultIcon' => 'Predefinido',
@@ -4274,9 +4283,9 @@ extension on TranslationsPtPt {
 			'settings.scopeSyncOffsets' => 'Sincronização de áudio e legendas',
 			'settings.playerScopeOff' => 'Não guardar',
 			'settings.playerScopeGlobal' => 'Em todo o lado',
+			'settings.playerScopeLibrary' => 'Por biblioteca',
 			_ => null,
 		} ?? switch (path) {
-			'settings.playerScopeLibrary' => 'Por biblioteca',
 			'settings.playerScopeTitle' => 'Por série ou filme',
 			'settings.exportDialogTitle' => 'Exportar definições do lgscobra.xyz',
 			'themeEditor.builtIn' => 'Integrados',
@@ -4788,9 +4797,9 @@ extension on TranslationsPtPt {
 			'profiles.connectionDefault' => 'Predefinida',
 			'profiles.connectionAs' => ({required Object displayName}) => 'como ${displayName}',
 			'profiles.makeDefault' => 'Definir como predefinida',
+			'profiles.removeConnection' => 'Remover',
 			_ => null,
 		} ?? switch (path) {
-			'profiles.removeConnection' => 'Remover',
 			'profiles.profileRenamed' => 'Perfil renomeado.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Adicionar a ${displayName}',
 			'profiles.borrowExplain' => 'Use a ligação de outro perfil. Os perfis protegidos por PIN exigem o PIN.',
@@ -5302,9 +5311,9 @@ extension on TranslationsPtPt {
 			'watchlist.connectTitle' => 'Ativar pedidos',
 			'watchlist.connectMessage' => ({required Object user}) => 'Para pedires títulos, confirma uma vez a palavra-passe de ${user}.',
 			'watchlist.connectAction' => 'Ativar',
+			'watchlist.connectFailed' => 'Não foi possível chegar aos pedidos. Tenta outra vez.',
 			_ => null,
 		} ?? switch (path) {
-			'watchlist.connectFailed' => 'Não foi possível chegar aos pedidos. Tenta outra vez.',
 			'watchlist.connectNeeded' => 'Para procurar além do servidor é preciso ativar os pedidos.',
 			'watchlist.importTitle' => 'Importar uma lista',
 			'watchlist.importIntro' => 'Traz de outro site o que queres ver. A lista de lá fica como está.',
@@ -5364,6 +5373,17 @@ extension on TranslationsPtPt {
 			'requests.downloading' => ({required Object percent}) => 'A transferir, ${percent}%',
 			'requests.readyIn' => ({required Object time}) => 'pronto em cerca de ${time}',
 			'requests.outOn' => ({required Object date}) => 'Estreia a ${date}',
+			'requests.pile' => 'Sim ou não?',
+			'requests.pileHint' => 'Arrasta uma carta para a direita para pedir, para a esquerda para passar. Toca nela para saberes mais.',
+			'requests.pass' => 'Passar',
+			'requests.takeBack' => 'Desfazer',
+			'requests.picks' => 'As tuas escolhas',
+			'requests.picksEmpty' => 'O que pedires aparece aqui',
+			'requests.picksHint' => 'Enviado passados uns segundos. Carrega num para voltar atrás.',
+			'requests.firstSeason' => 'pede a primeira temporada',
+			'requests.askFailed' => ({required Object title}) => 'Não foi possível pedir ${title}',
+			'requests.pileEmpty' => 'Por agora já viste todos',
+			'requests.pileAgain' => 'Mostrar de novo os que passaste',
 			'alerts.title' => 'Episódios novos',
 			'alerts.episode' => ({required Object code}) => 'Episódio novo: ${code}',
 			'alerts.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio novo', other: '${n} episódios novos', ), 
@@ -5806,6 +5826,8 @@ extension on TranslationsPtPt {
 			'downloads.activeSyncRules' => 'Regras de sincronização',
 			'downloads.noSyncRules' => 'Nenhuma regra de sincronização',
 			'downloads.manageSyncRule' => 'Gerir sincronização',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editEpisodeCount' => 'Número de episódios',
 			'downloads.editSyncFilter' => 'Filtro de sincronização',
 			'downloads.syncAllItems' => 'A sincronizar todos os itens',
@@ -5816,8 +5838,6 @@ extension on TranslationsPtPt {
 			'downloads.syncRuleSignInRequired' => 'É necessário iniciar sessão',
 			'downloads.syncRuleAccessDenied' => 'Acesso negado',
 			'downloads.syncRuleNotAvailableForProfile' => 'Indisponível para o perfil atual',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.syncRuleUnknownServer' => 'Servidor desconhecido',
 			'downloads.syncRuleListCreated' => 'Regra de sincronização criada',
 			'downloads.backgroundWarning.bannerBlocked' => 'As transferências serão interrompidas ao sair da aplicação',
@@ -6320,6 +6340,8 @@ extension on TranslationsPtPt {
 			'yearReview.topGenre' => ({required Object genre}) => 'Sobretudo ${genre}',
 			'yearReview.summary' => ({required Object name, required Object year}) => '${name}, ${year}',
 			'yearReview.summaryAll' => ({required Object name}) => '${name}, até agora',
+			_ => null,
+		} ?? switch (path) {
 			'yearReview.howCounted' => 'Contado a partir da última vez que cada título foi visto. Os títulos que já não estão no servidor ficam de fora.',
 			'yearReview.empty' => 'Ainda não há nada aqui',
 			'yearReview.emptyHint' => 'Os filmes e episódios aparecem aqui depois de os veres.',

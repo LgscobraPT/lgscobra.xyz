@@ -152,9 +152,6 @@ class Translations$cinema$en {
 
 	/// en: 'Play a clip or the trailer in the picture when you open a film, series or anime'
 	String get autoplayTrailersHint => 'Play a clip or the trailer in the picture when you open a film, series or anime';
-
-	/// en: 'Switch between English and Portuguese'
-	String get switchLanguage => 'Switch between English and Portuguese';
 }
 
 // Path: app
@@ -4338,6 +4335,39 @@ class Translations$requests$en {
 
 	/// en: 'Out ${date}'
 	String outOn({required Object date}) => 'Out ${date}';
+
+	/// en: 'Yes or no?'
+	String get pile => 'Yes or no?';
+
+	/// en: 'Drag a card to the right to request it, to the left to skip it. Tap it for more.'
+	String get pileHint => 'Drag a card to the right to request it, to the left to skip it. Tap it for more.';
+
+	/// en: 'Skip'
+	String get pass => 'Skip';
+
+	/// en: 'Undo'
+	String get takeBack => 'Undo';
+
+	/// en: 'Your picks'
+	String get picks => 'Your picks';
+
+	/// en: 'What you request lands here'
+	String get picksEmpty => 'What you request lands here';
+
+	/// en: 'Sent after a few seconds. Press one to take it back.'
+	String get picksHint => 'Sent after a few seconds. Press one to take it back.';
+
+	/// en: 'asks for the first season'
+	String get firstSeason => 'asks for the first season';
+
+	/// en: '${title} could not be requested'
+	String askFailed({required Object title}) => '${title} could not be requested';
+
+	/// en: 'You have seen them all for now'
+	String get pileEmpty => 'You have seen them all for now';
+
+	/// en: 'Show the skipped ones again'
+	String get pileAgain => 'Show the skipped ones again';
 }
 
 // Path: alerts
@@ -8921,7 +8951,6 @@ extension on Translations {
 			'cinema.signInPage' => 'Sign-in page',
 			'cinema.autoplayTrailers' => 'Trailers on title pages',
 			'cinema.autoplayTrailersHint' => 'Play a clip or the trailer in the picture when you open a film, series or anime',
-			'cinema.switchLanguage' => 'Switch between English and Portuguese',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'App icon',
 			'appIcon.defaultIcon' => 'Default',
@@ -9419,9 +9448,9 @@ extension on Translations {
 			'settings.scopeSyncOffsets' => 'Audio & Subtitle Sync',
 			'settings.playerScopeOff' => 'Don\'t save',
 			'settings.playerScopeGlobal' => 'Everywhere',
+			'settings.playerScopeLibrary' => 'Per library',
 			_ => null,
 		} ?? switch (path) {
-			'settings.playerScopeLibrary' => 'Per library',
 			'settings.playerScopeTitle' => 'Per show or movie',
 			'settings.exportDialogTitle' => 'Export lgscobra.xyz settings',
 			'themeEditor.builtIn' => 'Built-in',
@@ -9933,9 +9962,9 @@ extension on Translations {
 			'profiles.connectionDefault' => 'Default',
 			'profiles.connectionAs' => ({required Object displayName}) => 'as ${displayName}',
 			'profiles.makeDefault' => 'Make default',
+			'profiles.removeConnection' => 'Remove',
 			_ => null,
 		} ?? switch (path) {
-			'profiles.removeConnection' => 'Remove',
 			'profiles.profileRenamed' => 'Profile renamed.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Add to ${displayName}',
 			'profiles.borrowExplain' => 'Borrow another profile\'s connection. PIN-protected profiles require a PIN.',
@@ -10447,9 +10476,9 @@ extension on Translations {
 			'watchlist.connectTitle' => 'Turn on requests',
 			'watchlist.connectMessage' => ({required Object user}) => 'To ask for titles, confirm the password of ${user} once.',
 			'watchlist.connectAction' => 'Turn on',
+			'watchlist.connectFailed' => 'Requests could not be reached. Try again.',
 			_ => null,
 		} ?? switch (path) {
-			'watchlist.connectFailed' => 'Requests could not be reached. Try again.',
 			'watchlist.connectNeeded' => 'Searching beyond the server needs requests to be turned on.',
 			'watchlist.importTitle' => 'Import a list',
 			'watchlist.importIntro' => 'Bring what you want to watch from another site. Your list there stays as it is.',
@@ -10509,6 +10538,17 @@ extension on Translations {
 			'requests.downloading' => ({required Object percent}) => 'Downloading, ${percent}%',
 			'requests.readyIn' => ({required Object time}) => 'ready in about ${time}',
 			'requests.outOn' => ({required Object date}) => 'Out ${date}',
+			'requests.pile' => 'Yes or no?',
+			'requests.pileHint' => 'Drag a card to the right to request it, to the left to skip it. Tap it for more.',
+			'requests.pass' => 'Skip',
+			'requests.takeBack' => 'Undo',
+			'requests.picks' => 'Your picks',
+			'requests.picksEmpty' => 'What you request lands here',
+			'requests.picksHint' => 'Sent after a few seconds. Press one to take it back.',
+			'requests.firstSeason' => 'asks for the first season',
+			'requests.askFailed' => ({required Object title}) => '${title} could not be requested',
+			'requests.pileEmpty' => 'You have seen them all for now',
+			'requests.pileAgain' => 'Show the skipped ones again',
 			'alerts.title' => 'New episodes',
 			'alerts.episode' => ({required Object code}) => 'New episode: ${code}',
 			'alerts.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} new episode', other: '${n} new episodes', ), 
@@ -10951,6 +10991,8 @@ extension on Translations {
 			'downloads.activeSyncRules' => 'Sync rules',
 			'downloads.noSyncRules' => 'No sync rules',
 			'downloads.manageSyncRule' => 'Manage sync',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editEpisodeCount' => 'Episode count',
 			'downloads.editSyncFilter' => 'Sync filter',
 			'downloads.syncAllItems' => 'Syncing all items',
@@ -10961,8 +11003,6 @@ extension on Translations {
 			'downloads.syncRuleSignInRequired' => 'Sign in required',
 			'downloads.syncRuleAccessDenied' => 'Access denied',
 			'downloads.syncRuleNotAvailableForProfile' => 'Not available for current profile',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.syncRuleUnknownServer' => 'Unknown server',
 			'downloads.syncRuleListCreated' => 'Sync rule created',
 			'downloads.backgroundWarning.bannerBlocked' => 'Downloads will stop when you leave the app',
@@ -11465,6 +11505,8 @@ extension on Translations {
 			'yearReview.topGenre' => ({required Object genre}) => 'Mostly ${genre}',
 			'yearReview.summary' => ({required Object name, required Object year}) => '${name}, ${year}',
 			'yearReview.summaryAll' => ({required Object name}) => '${name}, so far',
+			_ => null,
+		} ?? switch (path) {
 			'yearReview.howCounted' => 'Counted from the last time each title was watched. Titles no longer on the server are left out.',
 			'yearReview.empty' => 'Nothing here yet',
 			'yearReview.emptyHint' => 'Films and episodes show up here once you have watched them.',

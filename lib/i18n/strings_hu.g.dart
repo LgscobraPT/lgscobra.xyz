@@ -1628,6 +1628,17 @@ class _Translations$requests$hu extends Translations$requests$en {
 	@override String downloading({required Object percent}) => 'Letöltés, ${percent}%';
 	@override String readyIn({required Object time}) => 'kész körülbelül ${time} múlva';
 	@override String outOn({required Object date}) => 'Megjelenik: ${date}';
+	@override String get pile => 'Igen vagy nem?';
+	@override String get pileHint => 'Húzz egy kártyát jobbra a kéréshez, balra a kihagyáshoz. Koppints rá a részletekért.';
+	@override String get pass => 'Kihagyás';
+	@override String get takeBack => 'Visszavonás';
+	@override String get picks => 'Választásaid';
+	@override String get picksEmpty => 'Amit kérsz, ide kerül';
+	@override String get picksHint => 'Néhány másodperc múlva elküldjük. Nyomj egy címre a visszavonáshoz.';
+	@override String get firstSeason => 'az első évadot kéri';
+	@override String askFailed({required Object title}) => 'Nem sikerült kérni: ${title}';
+	@override String get pileEmpty => 'Egyelőre mindet láttad';
+	@override String get pileAgain => 'A kihagyottak újra';
 }
 
 // Path: liveTv
@@ -4898,6 +4909,17 @@ extension on TranslationsHu {
 			'requests.downloading' => ({required Object percent}) => 'Letöltés, ${percent}%',
 			'requests.readyIn' => ({required Object time}) => 'kész körülbelül ${time} múlva',
 			'requests.outOn' => ({required Object date}) => 'Megjelenik: ${date}',
+			'requests.pile' => 'Igen vagy nem?',
+			'requests.pileHint' => 'Húzz egy kártyát jobbra a kéréshez, balra a kihagyáshoz. Koppints rá a részletekért.',
+			'requests.pass' => 'Kihagyás',
+			'requests.takeBack' => 'Visszavonás',
+			'requests.picks' => 'Választásaid',
+			'requests.picksEmpty' => 'Amit kérsz, ide kerül',
+			'requests.picksHint' => 'Néhány másodperc múlva elküldjük. Nyomj egy címre a visszavonáshoz.',
+			'requests.firstSeason' => 'az első évadot kéri',
+			'requests.askFailed' => ({required Object title}) => 'Nem sikerült kérni: ${title}',
+			'requests.pileEmpty' => 'Egyelőre mindet láttad',
+			'requests.pileAgain' => 'A kihagyottak újra',
 			'liveTv.title' => 'Élő TV',
 			'liveTv.guide' => 'Műsorújság',
 			'liveTv.noChannels' => 'Nincsenek elérhető csatornák',
@@ -4959,6 +4981,8 @@ extension on TranslationsHu {
 			'liveTv.recordingScheduled' => 'Felvétel ütemezve',
 			'liveTv.alreadyScheduled' => 'Ez a műsor már ütemezve van',
 			'liveTv.dvrAdminRequired' => 'A DVR beállításokhoz adminisztrátori fiók szükséges',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Nem sikerült a felvétel ütemezése',
 			'liveTv.recordingTargetMissing' => 'Nem sikerült meghatározni a felvételi könyvtárat',
 			'liveTv.recordNotAvailable' => 'A felvétel nem érhető el ehhez a műsorhoz',
@@ -4970,8 +4994,6 @@ extension on TranslationsHu {
 			'liveTv.editRule' => 'Szabály szerkesztése',
 			'liveTv.editRuleAction' => 'Szerkesztés',
 			'liveTv.recordingRuleUpdated' => 'Felvételi szabály frissítve',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Műsorújság frissítése kérve',
 			'liveTv.guideReloadFailed' => 'Nem sikerült frissíteni a műsorújságot',
 			'liveTv.rulesProcessRequested' => 'Szabályok újraértékelése kérve',
@@ -5473,6 +5495,8 @@ extension on TranslationsHu {
 			'performanceOverlay.primaries' => 'Elsődleges színek',
 			'performanceOverlay.transfer' => 'Átvitel',
 			'performanceOverlay.renderFps' => 'Renderelési FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Kijelző-FPS',
 			'performanceOverlay.avSync' => 'A/V-szinkron',
 			'performanceOverlay.dropped' => 'Eldobva',
@@ -5484,8 +5508,6 @@ extension on TranslationsHu {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Használt gyorsítótár',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Gyorsítótár korlátja',
 			'performanceOverlay.speed' => 'Sebesség',
 			'performanceOverlay.player' => 'Lejátszó',

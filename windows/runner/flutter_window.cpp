@@ -222,9 +222,11 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message, WPARAM const wparam
   // The app draws its own title bar: give the caption's height back to the
   // client area and keep the system's resize borders and shadow on the other
   // three sides. Ahead of the plugins, because window_manager would otherwise
-  // apply its own idea of the frame. Fullscreen has no caption to remove.
-  if (message == WM_NCCALCSIZE && wparam == TRUE && !is_fullscreen_ &&
-      (::GetWindowLongPtr(hwnd, GWL_STYLE) & WS_CAPTION) == WS_CAPTION) {
+  // apply its own idea of the frame. Fullscreen has no caption to remove, which
+  // the style alone tells: is_fullscreen_ is still set when leaving fullscreen
+  // measures the restored frame, and passing that over leaves the page a
+  // caption shorter than the window, with a bar below it.
+  if (message == WM_NCCALCSIZE && wparam == TRUE && (::GetWindowLongPtr(hwnd, GWL_STYLE) & WS_CAPTION) == WS_CAPTION) {
     auto* params = reinterpret_cast<NCCALCSIZE_PARAMS*>(lparam);
     const LONG top = params->rgrc[0].top;
     const LRESULT result = ::DefWindowProc(hwnd, message, wparam, lparam);

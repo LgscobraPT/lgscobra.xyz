@@ -3,16 +3,177 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
-/// The flags that stand for the languages of the app.
-enum LanguageFlag { unitedKingdom, portugal }
+import '../utils/app_logger.dart';
 
-/// A small flag. It hangs still, and flutters once with every turn of [wind].
+/// The flags that stand for the languages of the app.
+enum LanguageFlag {
+  unitedKingdom,
+  portugal;
+
+  static final Map<LanguageFlag, ui.Image> _cloths = {};
+  static Future<void>? _weaving;
+
+  /// The flag as a picture, null until [weave] has made it.
+  ui.Image? get cloth => _cloths[this];
+
+  /// Draws the flags once, for as long as the app is open.
+  static Future<void> weave() => _weaving ??= _weave();
+
+  static Future<void> _weave() async {
+    try {
+      for (final flag in values) {
+        final recorder = ui.PictureRecorder();
+        final canvas = Canvas(recorder)..scale(_clothWidth / _measure.width);
+        switch (flag) {
+          case unitedKingdom:
+            _drawUnitedKingdom(canvas);
+          case portugal:
+            _drawPortugal(canvas);
+        }
+        final picture = recorder.endRecording();
+        _cloths[flag] = await picture.toImage(_clothWidth, _clothWidth * _measure.height ~/ _measure.width);
+        picture.dispose();
+      }
+    } catch (error, stackTrace) {
+      // The names of the languages stand by themselves.
+      appLogger.w('No flags for the language choice', error: error, stackTrace: stackTrace);
+      _weaving = null;
+    }
+  }
+
+  static const int _clothWidth = 480;
+}
+
+/// What the flags are measured in below.
+const Size _measure = Size(600, 400);
+
+void _drawUnitedKingdom(Canvas canvas) {
+  const blue = Color(0xFF012169);
+  const red = Color(0xFFC8102E);
+  final w = _measure.width, h = _measure.height;
+  // The flag's own measure: 30 parts high.
+  final part = h / 30;
+  Paint line(Color color, double parts) => Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = parts * part
+    ..color = color;
+  void saltire(Paint paint) => canvas
+    ..drawLine(Offset.zero, Offset(w, h), paint)
+    ..drawLine(Offset(w, 0), Offset(0, h), paint);
+  void cross(Paint paint) => canvas
+    ..drawLine(Offset(w / 2, 0), Offset(w / 2, h), paint)
+    ..drawLine(Offset(0, h / 2), Offset(w, h / 2), paint);
+
+  canvas.drawPaint(Paint()..color = blue);
+  saltire(line(Colors.white, 6));
+  // The red arms lie to one side of the white ones, turning with the flag.
+  final centre = Offset(w / 2, h / 2);
+  final sides = Path()
+    ..addPolygon([centre, Offset(w, h / 2), Offset(w, h)], true)
+    ..addPolygon([centre, Offset(w / 2, h), Offset(0, h)], true)
+    ..addPolygon([centre, Offset(0, h / 2), Offset.zero], true)
+    ..addPolygon([centre, Offset(w / 2, 0), Offset(w, 0)], true);
+  canvas
+    ..save()
+    ..clipPath(sides);
+  saltire(line(red, 4));
+  canvas.restore();
+  cross(line(Colors.white, 10));
+  cross(line(red, 6));
+}
+
+void _drawPortugal(Canvas canvas) {
+  const green = Color(0xFF046A38);
+  const red = Color(0xFFDA291C);
+  const yellow = Color(0xFFFFE900);
+  const edge = Color(0xFF2B2600);
+  const blue = Color(0xFF002D72);
+  const centre = Offset(240, 200);
+  const radius = 95.0;
+  canvas
+    ..drawPaint(Paint()..color = red)
+    ..drawRect(Rect.fromLTWH(0, 0, centre.dx, _measure.height), Paint()..color = green)
+    ..translate(centre.dx, centre.dy);
+
+  // The armillary sphere: a ring of bands around the shield.
+  final bands = Path()
+    ..addOval(Rect.fromCircle(center: Offset.zero, radius: radius))
+    ..addOval(Rect.fromCenter(center: Offset.zero, width: 2 * radius, height: 36))
+    ..addOval(Rect.fromCenter(center: Offset.zero, width: 104, height: 2 * radius));
+  for (final level in const [-56.0, 56.0]) {
+    final reach = math.sqrt(radius * radius - level * level);
+    bands
+      ..moveTo(-reach, level)
+      ..quadraticBezierTo(0, level + 16, reach, level);
+  }
+  bands.addPath(
+    Path()..addOval(Rect.fromCenter(center: Offset.zero, width: 2 * radius, height: 44)),
+    Offset.zero,
+    matrix4: Matrix4.rotationZ(0.62).storage,
+  );
+  final band = Paint()..style = PaintingStyle.stroke;
+  canvas
+    ..drawPath(
+      bands,
+      band
+        ..strokeWidth = 11
+        ..color = edge,
+    )
+    ..drawPath(
+      bands,
+      band
+        ..strokeWidth = 8
+        ..color = yellow,
+    );
+
+  Path shield(Offset at, double width, double height) {
+    final box = Rect.fromCenter(center: at, width: width, height: height);
+    final shoulder = box.bottom - width / 2;
+    return Path()
+      ..moveTo(box.left, box.top)
+      ..lineTo(box.right, box.top)
+      ..lineTo(box.right, shoulder)
+      ..arcToPoint(Offset(box.left, shoulder), radius: Radius.circular(width / 2))
+      ..close();
+  }
+
+  canvas
+    ..drawPath(shield(const Offset(0, 1), 116, 138), Paint()..color = edge)
+    ..drawPath(shield(const Offset(0, 1), 112, 134), Paint()..color = Colors.white)
+    ..drawPath(shield(const Offset(0, 1), 107, 129), Paint()..color = red)
+    ..drawPath(shield(const Offset(0, 0), 70, 94), Paint()..color = Colors.white);
+  final castle = Paint()..color = yellow;
+  for (final at in const [
+    Offset(-43, -52),
+    Offset(0, -55),
+    Offset(43, -52),
+    Offset(-44, -6),
+    Offset(44, -6),
+    Offset(-32, 38),
+    Offset(32, 38),
+  ]) {
+    canvas.drawRect(Rect.fromCenter(center: at + const Offset(0, 3), width: 13, height: 8), castle);
+    for (final tower in const [-5.0, 0.0, 5.0]) {
+      canvas.drawRect(Rect.fromCenter(center: at + Offset(tower, -2), width: 3.4, height: 8), castle);
+    }
+  }
+  for (final at in const [Offset(0, -2), Offset(0, -29), Offset(0, 25), Offset(-22, -2), Offset(22, -2)]) {
+    canvas.drawPath(shield(at, 16, 20), Paint()..color = blue);
+    for (final dot in const [Offset.zero, Offset(-4, -5), Offset(4, -5), Offset(-4, 5), Offset(4, 5)]) {
+      canvas.drawCircle(at + dot, 1.9, Paint()..color = Colors.white);
+    }
+  }
+}
+
+/// A flag held at the left edge, which fades into the surface at its other end.
+/// It hangs in soft folds, and flutters once with every turn of [wind].
 ///
-/// Drawn rather than loaded: the arms of Portugal are reduced to what can be
-/// told apart at this size.
+/// It fills the height it is given and reaches a little past it, for the waves:
+/// clip what is around it.
 class LanguageFlagPainter extends CustomPainter {
   LanguageFlagPainter({required this.flag, required this.wind, required this.lit})
-    : super(repaint: Listenable.merge([wind, lit]));
+    : _cloth = flag.cloth,
+      super(repaint: Listenable.merge([wind, lit]));
 
   final LanguageFlag flag;
 
@@ -22,144 +183,53 @@ class LanguageFlagPainter extends CustomPainter {
   /// 1 in full colour, 0 dimmed.
   final Animation<double> lit;
 
-  static const Size size = Size(24, 16);
+  final ui.Image? _cloth;
 
-  static final Map<LanguageFlag, ui.Picture> _pictures = {};
+  /// How wide a flag is where this is [height].
+  static double widthFor(double height) => height * _overscan * _measure.width / _measure.height;
+
+  /// What the waves need above and below.
+  static const double _overscan = 1.16;
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width / LanguageFlagPainter.size.width, size.height / LanguageFlagPainter.size.height);
-    final picture = _pictures[flag] ??= _record(flag);
+    final cloth = _cloth;
+    if (cloth == null) return;
+    final height = size.height * _overscan;
+    final width = widthFor(size.height);
+    final top = (size.height - height) / 2;
+    final sway = size.height * (_overscan - 1) / 2;
     final blow = math.sin(math.pi * wind.value);
-    final dim = 0.52 * (1 - lit.value);
-    if (blow < 0.001) {
-      canvas.drawPicture(picture);
-      if (dim > 0) canvas.drawRRect(_shape, Paint()..color = Colors.black.withValues(alpha: dim));
-      return;
-    }
+    final strength = ui.lerpDouble(0.30, 1, lit.value)!;
+
     // Cloth from strips: each rides the wave a little later than the one before
     // it, and is lit by how it leans. The pole side hardly moves.
-    const strip = 0.75;
-    for (var x = 0.0; x < LanguageFlagPainter.size.width; x += strip) {
-      final along = x / LanguageFlagPainter.size.width;
-      final phase = 2 * math.pi * (along * 1.15 - wind.value * 2);
-      final reach = blow * (0.25 + 0.75 * along);
-      final lean = -math.cos(phase) * reach;
-      canvas
-        ..save()
-        ..translate(0, math.sin(phase) * 1.7 * reach)
-        ..clipRect(Rect.fromLTWH(x, -1, strip, LanguageFlagPainter.size.height + 2), doAntiAlias: false)
-        ..drawPicture(picture);
-      final shade = dim + (lean < 0 ? -lean * 0.30 * (1 - dim) : 0);
-      if (shade > 0) canvas.drawRRect(_shape, Paint()..color = Colors.black.withValues(alpha: shade));
-      if (lean > 0) canvas.drawRRect(_shape, Paint()..color = Colors.white.withValues(alpha: lean * 0.22 * (1 - dim)));
-      canvas.restore();
+    const strip = 1.0;
+    final paint = Paint()
+      ..isAntiAlias = false
+      ..filterQuality = FilterQuality.medium;
+    for (var x = 0.0; x < width; x += strip) {
+      final along = x / width;
+      final phase = 2 * math.pi * (along * 1.3 - wind.value * 2) + 0.6;
+      final reach = 0.3 + 0.7 * along;
+      final lean = -math.cos(phase) * reach * (0.45 + 0.55 * blow);
+      final shade = lean < 0
+          ? Colors.black.withValues(alpha: -lean * 0.5)
+          : Colors.white.withValues(alpha: lean * 0.24);
+      final end = ((along - 0.5) / 0.4).clamp(0.0, 1.0);
+      paint
+        ..color = Colors.white.withValues(alpha: strength * (1 - Curves.easeInOut.transform(end)))
+        ..colorFilter = ColorFilter.mode(shade, BlendMode.srcATop);
+      canvas.drawImageRect(
+        cloth,
+        Rect.fromLTWH(along * cloth.width, 0, strip / width * cloth.width, cloth.height.toDouble()),
+        Rect.fromLTWH(x, top + math.sin(phase) * sway * reach * blow, strip, height),
+        paint,
+      );
     }
   }
 
   @override
-  bool shouldRepaint(LanguageFlagPainter old) => old.flag != flag || old.wind != wind || old.lit != lit;
-
-  static final RRect _shape = RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(3));
-
-  static ui.Picture _record(LanguageFlag flag) {
-    final recorder = ui.PictureRecorder();
-    final canvas = Canvas(recorder)..clipRRect(_shape);
-    switch (flag) {
-      case LanguageFlag.unitedKingdom:
-        _unitedKingdom(canvas);
-      case LanguageFlag.portugal:
-        _portugal(canvas);
-    }
-    // Keeps a dark flag apart from a dark page.
-    canvas.drawRRect(
-      _shape.deflate(0.25),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.5
-        ..color = Colors.white.withValues(alpha: 0.22),
-    );
-    return recorder.endRecording();
-  }
-
-  static void _unitedKingdom(Canvas canvas) {
-    const blue = Color(0xFF012169);
-    const red = Color(0xFFC8102E);
-    final w = size.width, h = size.height;
-    // The flag's own measure: 30 parts high.
-    final part = h / 30;
-    Paint line(Color color, double parts) => Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = parts * part
-      ..color = color;
-    void saltire(Paint paint) => canvas
-      ..drawLine(Offset.zero, Offset(w, h), paint)
-      ..drawLine(Offset(w, 0), Offset(0, h), paint);
-    void cross(Paint paint) => canvas
-      ..drawLine(Offset(w / 2, 0), Offset(w / 2, h), paint)
-      ..drawLine(Offset(0, h / 2), Offset(w, h / 2), paint);
-
-    canvas.drawPaint(Paint()..color = blue);
-    saltire(line(Colors.white, 6));
-    // The red arms lie to one side of the white ones, turning with the flag.
-    final centre = Offset(w / 2, h / 2);
-    final sides = Path()
-      ..addPolygon([centre, Offset(w, h / 2), Offset(w, h)], true)
-      ..addPolygon([centre, Offset(w / 2, h), Offset(0, h)], true)
-      ..addPolygon([centre, Offset(0, h / 2), Offset.zero], true)
-      ..addPolygon([centre, Offset(w / 2, 0), Offset(w, 0)], true);
-    canvas
-      ..save()
-      ..clipPath(sides);
-    saltire(line(red, 4));
-    canvas.restore();
-    cross(line(Colors.white, 10));
-    cross(line(red, 6));
-  }
-
-  static void _portugal(Canvas canvas) {
-    const green = Color(0xFF046A38);
-    const red = Color(0xFFDA291C);
-    const yellow = Color(0xFFFFE900);
-    const blue = Color(0xFF002D72);
-    final w = size.width, h = size.height;
-    final centre = Offset(w * 0.4, h / 2);
-    final radius = h * 0.25;
-    canvas
-      ..drawPaint(Paint()..color = red)
-      ..drawRect(Rect.fromLTWH(0, 0, w * 0.4, h), Paint()..color = green);
-
-    // The armillary sphere: its ring, its equator and a band across.
-    final band = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.9
-      ..color = yellow;
-    canvas
-      ..drawCircle(centre, radius, band)
-      ..drawLine(centre - Offset(radius, 0), centre + Offset(radius, 0), band)
-      ..drawLine(
-        centre + Offset.fromDirection(-math.pi * 0.8, radius),
-        centre + Offset.fromDirection(math.pi * 0.2, radius),
-        band..strokeWidth = 0.6,
-      );
-
-    Path shield(double width, double height) {
-      final box = Rect.fromCenter(center: centre, width: width, height: height);
-      return Path()
-        ..moveTo(box.left, box.top)
-        ..lineTo(box.right, box.top)
-        ..lineTo(box.right, box.center.dy + height * 0.06)
-        ..arcToPoint(Offset(box.left, box.center.dy + height * 0.06), radius: Radius.circular(width / 2))
-        ..close();
-    }
-
-    canvas
-      ..drawPath(shield(5.6, 6.4), Paint()..color = Colors.white)
-      ..drawPath(shield(5.0, 5.8), Paint()..color = red)
-      ..drawPath(shield(3.0, 3.7), Paint()..color = Colors.white);
-    final dot = Paint()..color = blue;
-    for (final at in const [Offset.zero, Offset(0, -1.05), Offset(0, 1.05), Offset(-0.92, 0), Offset(0.92, 0)]) {
-      canvas.drawCircle(centre + at, 0.42, dot);
-    }
-  }
+  bool shouldRepaint(LanguageFlagPainter old) =>
+      old._cloth != _cloth || old.flag != flag || old.wind != wind || old.lit != lit;
 }

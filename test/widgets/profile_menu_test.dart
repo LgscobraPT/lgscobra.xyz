@@ -13,6 +13,7 @@ import 'package:plezy/profiles/active_profile_provider.dart';
 import 'package:plezy/profiles/profile.dart';
 import 'package:plezy/profiles/profile_avatar.dart';
 import 'package:plezy/screens/profile/pin_screen.dart';
+import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/widgets/overlay_sheet.dart';
 import 'package:plezy/widgets/profile_menu.dart';
@@ -297,6 +298,27 @@ void main() {
     expect(card, findsNothing);
     expect(find.textContaining('Rui').hitTestable(), findsOneWidget);
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('the language changes on the card, which stays open', (tester) async {
+    await tester.runAsync(() async {
+      SettingsService.resetForTesting();
+      await SettingsService.getInstance();
+      await AppLocale.ptPt.build();
+    });
+    await pumpButton(tester, _Profiles([_profile('Ana')]));
+    await open(tester);
+    expect(find.text('Log out'), findsOneWidget);
+    await tester.tap(find.text('Português'));
+    for (var i = 0; i < 20; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 2)));
+      await tester.pump(const Duration(milliseconds: 40));
+    }
+    await tester.pumpAndSettle();
+    expect(LocaleSettings.currentLocale, AppLocale.ptPt);
+    expect(find.text('Log out'), findsNothing);
+    expect(find.text(t.common.logout).hitTestable(), findsOneWidget);
+    expect(find.text(t.profiles.manage).hitTestable(), findsOneWidget);
   });
 
   testWidgets('logging out asks first, on the card itself', (tester) async {

@@ -31,6 +31,12 @@ class TrailerController extends ChangeNotifier {
   /// How much of a film its page shows.
   static const clipLength = Duration(minutes: 1);
 
+  /// How long a trailer may be black before the next one gets its turn. Many
+  /// begin in the dark, while the still picture is up.
+  static const _darkStart = Duration(seconds: 8);
+  static const _darkMiddle = Duration(seconds: 5);
+  static const _glance = Duration(milliseconds: 500);
+
   /// One at a time, also while one page slides over another.
   static TrailerController? _current;
 
@@ -46,6 +52,9 @@ class TrailerController extends ChangeNotifier {
   /// Counts what was asked of the trailer player, so that late answers to an
   /// earlier question are recognised.
   int _turn = 0;
+
+  /// Counts the times a trailer said that it plays.
+  int _watching = 0;
   bool _arrived = false;
   bool _asked = false;
   bool _held = false;
@@ -242,10 +251,7 @@ class TrailerController extends ChangeNotifier {
       case TrailerEvent.ready:
         if (!ready.isCompleted) ready.complete();
       case TrailerEvent.playing:
-        if (_held) return;
-        _closeClip();
-        _playing = true;
-        notifyListeners();
+        await _watch(view);
       case TrailerEvent.ended:
         stop();
       case TrailerEvent.failed:
@@ -254,6 +260,33 @@ class TrailerController extends ChangeNotifier {
         if (_disposed || turn != _turn) return;
         if (more.isEmpty) return _giveUp();
         await _load(more);
+    }
+  }
+
+  /// Brings the trailer into sight once there is something to see: a web view
+  /// can play a video and show black in its place.
+  Future<void> _watch(TrailerView view) async {
+    final watching = ++_watching;
+    var dark = Duration.zero;
+    while (true) {
+      final lit = await view.hasPicture();
+      if (_disposed || _held || watching != _watching || !identical(_view, view)) return;
+      if (lit ?? true) {
+        dark = Duration.zero;
+        if (!_playing) {
+          _closeClip();
+          _playing = true;
+          unawaited(_run((view) => view.show()));
+          notifyListeners();
+        }
+        if (lit == null) return;
+      } else if ((dark += _glance) > (_playing ? _darkMiddle : _darkStart)) {
+        _playing = false;
+        notifyListeners();
+        return _run((view) => view.skip('black picture'));
+      }
+      await Future<void>.delayed(_glance);
+      if (watching != _watching) return;
     }
   }
 
