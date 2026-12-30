@@ -40,6 +40,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final Translations$cinema$zh cinema = Translations$cinema$zh.internal(_root);
+	@override late final Translations$whatNext$zh whatNext = Translations$whatNext$zh.internal(_root);
 	@override late final Translations$app$zh app = Translations$app$zh.internal(_root);
 	@override late final Translations$appIcon$zh appIcon = Translations$appIcon$zh.internal(_root);
 	@override late final Translations$auth$zh auth = Translations$auth$zh.internal(_root);
@@ -106,6 +107,24 @@ class Translations$cinema$zh extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => '作品页面预告片';
 	@override String get autoplayTrailersHint => '打开电影、剧集或动漫时在画面中播放片段或预告片';
+}
+
+// Path: whatNext
+class Translations$whatNext$zh extends Translations$whatNext$en {
+	Translations$whatNext$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => '你看完了';
+	@override String get sequel => '故事仍在继续';
+	@override String get saga => '同一系列';
+	@override String alike({required Object title}) => '如果你喜欢《${title}》';
+	@override String genre({required Object genre}) => '更多${genre}';
+	@override String director({required Object name}) => '同为 ${name} 执导';
+	@override String cast({required Object name}) => '同有 ${name} 出演';
+	@override String get watchlist => '在你的待看列表中';
+	@override String get loved => '很喜欢';
 }
 
 // Path: app
@@ -3431,6 +3450,15 @@ extension on TranslationsZh {
 		return switch (path) {
 			'cinema.autoplayTrailers' => '作品页面预告片',
 			'cinema.autoplayTrailersHint' => '打开电影、剧集或动漫时在画面中播放片段或预告片',
+			'whatNext.watched' => '你看完了',
+			'whatNext.sequel' => '故事仍在继续',
+			'whatNext.saga' => '同一系列',
+			'whatNext.alike' => ({required Object title}) => '如果你喜欢《${title}》',
+			'whatNext.genre' => ({required Object genre}) => '更多${genre}',
+			'whatNext.director' => ({required Object name}) => '同为 ${name} 执导',
+			'whatNext.cast' => ({required Object name}) => '同有 ${name} 出演',
+			'whatNext.watchlist' => '在你的待看列表中',
+			'whatNext.loved' => '很喜欢',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => '应用图标',
 			'appIcon.defaultIcon' => '默认',
@@ -3932,6 +3960,8 @@ extension on TranslationsZh {
 			'themeEditor.title' => '自定义主题',
 			'themeEditor.startFrom' => '从现有主题开始',
 			'themeEditor.startFromDescription' => '从其他主题复制所有颜色',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => '颜色',
 			'themeEditor.preview' => '预览',
 			'themeEditor.slots.bg' => '背景',
@@ -3941,8 +3971,6 @@ extension on TranslationsZh {
 			'themeEditor.slots.textMuted' => '次要文字',
 			'themeEditor.slots.accent' => '强调色',
 			'themeEditor.opacity' => '不透明度',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB 或 #AARRGGBB',
 			'themeEditor.fromOtherThemes' => '来自其他主题',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} · ${color}',
@@ -4446,6 +4474,8 @@ extension on TranslationsZh {
 			'profiles.profileNameHint' => '例如：访客、儿童、客厅',
 			'profiles.pinExplain' => '切换用户资料时需要输入 4 位 PIN。',
 			'profiles.continueButton' => '继续',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PIN 不匹配',
 			'profiles.tokenIdentityMismatch' => 'Plex 用户资料令牌解析到了非预期服务器',
 			'connections.sectionTitle' => '连接',
@@ -4455,8 +4485,6 @@ extension on TranslationsZh {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} 的会话已过期',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} 个服务器的会话已过期',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} 拒绝此账户访问',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} 台服务器拒绝此账户访问',
 			'connections.signInAgain' => '重新登录',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '编辑 ${product} 连接',
@@ -4960,6 +4988,8 @@ extension on TranslationsZh {
 			'liveTv.recordingRules' => '录制规则',
 			'liveTv.noScheduledRecordings' => '没有安排的录制',
 			'liveTv.manageRecording' => '管理录制',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecording' => '取消录制',
 			'liveTv.cancelRecordingTitle' => '取消此次录制？',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '将不再录制 ${title}。',
@@ -4969,8 +4999,6 @@ extension on TranslationsZh {
 			'liveTv.recordingScheduled' => '录制已安排',
 			'liveTv.alreadyScheduled' => '此节目已安排录制',
 			'liveTv.dvrAdminRequired' => 'DVR 设置需要管理员账户',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => '无法安排录制',
 			'liveTv.recordingTargetMissing' => '无法确定录制库',
 			'liveTv.recordNotAvailable' => '此节目无法录制',
@@ -5474,6 +5502,8 @@ extension on TranslationsZh {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10 基础层',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG 基础层',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR 基础层',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU 重塑（gpu-next）',
 			'performanceOverlay.p7Conversion' => 'P7 转换',
 			'performanceOverlay.sampleRate' => '采样率',
@@ -5483,8 +5513,6 @@ extension on TranslationsZh {
 			'performanceOverlay.primaries' => '基色',
 			'performanceOverlay.transfer' => '传递特性',
 			'performanceOverlay.renderFps' => '渲染 FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => '显示 FPS',
 			'performanceOverlay.avSync' => 'A/V 同步',
 			'performanceOverlay.dropped' => '丢帧',

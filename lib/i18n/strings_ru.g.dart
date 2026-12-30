@@ -40,6 +40,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$ru cinema = _Translations$cinema$ru._(_root);
+	@override late final _Translations$whatNext$ru whatNext = _Translations$whatNext$ru._(_root);
 	@override late final _Translations$app$ru app = _Translations$app$ru._(_root);
 	@override late final _Translations$appIcon$ru appIcon = _Translations$appIcon$ru._(_root);
 	@override late final _Translations$auth$ru auth = _Translations$auth$ru._(_root);
@@ -106,6 +107,24 @@ class _Translations$cinema$ru extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Трейлеры на страницах';
 	@override String get autoplayTrailersHint => 'Воспроизводить фрагмент или трейлер на изображении при открытии фильма, сериала или аниме';
+}
+
+// Path: whatNext
+class _Translations$whatNext$ru extends Translations$whatNext$en {
+	_Translations$whatNext$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Вы посмотрели';
+	@override String get sequel => 'История продолжается';
+	@override String get saga => 'Из той же саги';
+	@override String alike({required Object title}) => 'Если понравился «${title}»';
+	@override String genre({required Object genre}) => 'Ещё в жанре «${genre}»';
+	@override String director({required Object name}) => 'Тот же режиссёр: ${name}';
+	@override String cast({required Object name}) => 'Снова в ролях: ${name}';
+	@override String get watchlist => 'В вашем списке';
+	@override String get loved => 'Отлично';
 }
 
 // Path: app
@@ -3467,6 +3486,15 @@ extension on TranslationsRu {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Трейлеры на страницах',
 			'cinema.autoplayTrailersHint' => 'Воспроизводить фрагмент или трейлер на изображении при открытии фильма, сериала или аниме',
+			'whatNext.watched' => 'Вы посмотрели',
+			'whatNext.sequel' => 'История продолжается',
+			'whatNext.saga' => 'Из той же саги',
+			'whatNext.alike' => ({required Object title}) => 'Если понравился «${title}»',
+			'whatNext.genre' => ({required Object genre}) => 'Ещё в жанре «${genre}»',
+			'whatNext.director' => ({required Object name}) => 'Тот же режиссёр: ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Снова в ролях: ${name}',
+			'whatNext.watchlist' => 'В вашем списке',
+			'whatNext.loved' => 'Отлично',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Значок приложения',
 			'appIcon.defaultIcon' => 'Стандартный',
@@ -3968,6 +3996,8 @@ extension on TranslationsRu {
 			'themeEditor.title' => 'Своя тема',
 			'themeEditor.startFrom' => 'Взять за основу',
 			'themeEditor.startFromDescription' => 'Скопировать все цвета из другой темы',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Цвета',
 			'themeEditor.preview' => 'Предпросмотр',
 			'themeEditor.slots.bg' => 'Фон',
@@ -3977,8 +4007,6 @@ extension on TranslationsRu {
 			'themeEditor.slots.textMuted' => 'Второстепенный текст',
 			'themeEditor.slots.accent' => 'Акцент',
 			'themeEditor.opacity' => 'Непрозрачность',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB или #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Из других тем',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} темы «${theme}»',
@@ -4482,6 +4510,8 @@ extension on TranslationsRu {
 			'profiles.profileNameHint' => 'например, Гости, Дети, Семейная комната',
 			'profiles.pinExplain' => 'Для переключения профилей нужен 4-значный PIN.',
 			'profiles.continueButton' => 'Продолжить',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PIN-коды не совпадают',
 			'profiles.tokenIdentityMismatch' => 'Токен профиля Plex указал на неожиданный сервер',
 			'connections.sectionTitle' => 'Подключения',
@@ -4491,8 +4521,6 @@ extension on TranslationsRu {
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Сессия истекла для ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Сессия истекла для ${count} серверов',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} отказал в доступе этой учётной записи',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => 'Доступ для этой учётной записи запрещён на ${count} серверах',
 			'connections.signInAgain' => 'Войти снова',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Изменить подключение ${product}',
@@ -4996,6 +5024,8 @@ extension on TranslationsRu {
 			'liveTv.recordingRules' => 'Правила записи',
 			'liveTv.noScheduledRecordings' => 'Нет запланированных записей',
 			'liveTv.manageRecording' => 'Управление записью',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Отменить запись',
 			'liveTv.cancelRecordingTitle' => 'Отменить эту запись?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} больше не будет записываться.',
@@ -5005,8 +5035,6 @@ extension on TranslationsRu {
 			'liveTv.recordingScheduled' => 'Запись запланирована',
 			'liveTv.alreadyScheduled' => 'Эта передача уже запланирована',
 			'liveTv.dvrAdminRequired' => 'Настройки DVR требуют учётной записи администратора',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Не удалось запланировать запись',
 			'liveTv.recordingTargetMissing' => 'Не удалось определить библиотеку записи',
 			'liveTv.recordNotAvailable' => 'Запись недоступна для этой передачи',
@@ -5510,6 +5538,8 @@ extension on TranslationsRu {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'Базовый слой HDR10',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'Базовый слой HLG',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'Базовый слой SDR',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'Решейпинг по RPU (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'Конв. P7',
 			'performanceOverlay.sampleRate' => 'Частота дискр.',
@@ -5519,8 +5549,6 @@ extension on TranslationsRu {
 			'performanceOverlay.primaries' => 'Основные цвета',
 			'performanceOverlay.transfer' => 'Передача',
 			'performanceOverlay.renderFps' => 'FPS рендера',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'FPS дисплея',
 			'performanceOverlay.avSync' => 'A/V синхр.',
 			'performanceOverlay.dropped' => 'Пропущено',

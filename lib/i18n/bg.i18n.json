@@ -15,6 +15,17 @@
     "autoplayTrailers": "Трейлъри на страниците",
     "autoplayTrailersHint": "Пускай откъс или трейлър в картината при отваряне на филм, сериал или аниме"
   },
+  "whatNext": {
+    "watched": "Гледахте",
+    "sequel": "Историята продължава",
+    "saga": "От същата сага",
+    "alike": "Ако ви хареса „${title}“",
+    "genre": "Още в ${genre}",
+    "director": "Също от ${name}",
+    "cast": "Също с ${name}",
+    "watchlist": "Във вашия списък",
+    "loved": "Страхотен"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },

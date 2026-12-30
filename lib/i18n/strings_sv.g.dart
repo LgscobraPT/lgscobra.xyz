@@ -40,6 +40,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$sv cinema = _Translations$cinema$sv._(_root);
+	@override late final _Translations$whatNext$sv whatNext = _Translations$whatNext$sv._(_root);
 	@override late final _Translations$app$sv app = _Translations$app$sv._(_root);
 	@override late final _Translations$appIcon$sv appIcon = _Translations$appIcon$sv._(_root);
 	@override late final _Translations$auth$sv auth = _Translations$auth$sv._(_root);
@@ -106,6 +107,24 @@ class _Translations$cinema$sv extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Trailrar på titelsidor';
 	@override String get autoplayTrailersHint => 'Spela ett klipp eller trailern i bilden när du öppnar en film, serie eller anime';
+}
+
+// Path: whatNext
+class _Translations$whatNext$sv extends Translations$whatNext$en {
+	_Translations$whatNext$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Du såg';
+	@override String get sequel => 'Berättelsen fortsätter';
+	@override String get saga => 'Ur samma filmserie';
+	@override String alike({required Object title}) => 'Om du gillade ${title}';
+	@override String genre({required Object genre}) => 'Mer i ${genre}';
+	@override String director({required Object name}) => 'Också av ${name}';
+	@override String cast({required Object name}) => 'Också med ${name}';
+	@override String get watchlist => 'På din lista';
+	@override String get loved => 'Älskade den';
 }
 
 // Path: app
@@ -3443,6 +3462,15 @@ extension on TranslationsSv {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Trailrar på titelsidor',
 			'cinema.autoplayTrailersHint' => 'Spela ett klipp eller trailern i bilden när du öppnar en film, serie eller anime',
+			'whatNext.watched' => 'Du såg',
+			'whatNext.sequel' => 'Berättelsen fortsätter',
+			'whatNext.saga' => 'Ur samma filmserie',
+			'whatNext.alike' => ({required Object title}) => 'Om du gillade ${title}',
+			'whatNext.genre' => ({required Object genre}) => 'Mer i ${genre}',
+			'whatNext.director' => ({required Object name}) => 'Också av ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Också med ${name}',
+			'whatNext.watchlist' => 'På din lista',
+			'whatNext.loved' => 'Älskade den',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Appikon',
 			'appIcon.defaultIcon' => 'Standard',
@@ -3944,6 +3972,8 @@ extension on TranslationsSv {
 			'themeEditor.title' => 'Anpassat tema',
 			'themeEditor.startFrom' => 'Utgå från',
 			'themeEditor.startFromDescription' => 'Kopiera alla färger från ett annat tema',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Färger',
 			'themeEditor.preview' => 'Förhandsgranskning',
 			'themeEditor.slots.bg' => 'Bakgrund',
@@ -3953,8 +3983,6 @@ extension on TranslationsSv {
 			'themeEditor.slots.textMuted' => 'Sekundär text',
 			'themeEditor.slots.accent' => 'Accentfärg',
 			'themeEditor.opacity' => 'Opacitet',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB eller #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Från andra teman',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} (${theme})',
@@ -4458,6 +4486,8 @@ extension on TranslationsSv {
 			'profiles.profileNameHint' => 't.ex. Gäster, Barn eller Familjerum',
 			'profiles.pinExplain' => 'En fyrsiffrig PIN-kod krävs för att byta profil.',
 			'profiles.continueButton' => 'Fortsätt',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PIN-koderna stämmer inte överens',
 			'profiles.tokenIdentityMismatch' => 'Plex-profiltoken kopplades till en oväntad server',
 			'connections.sectionTitle' => 'Anslutningar',
@@ -4467,8 +4497,6 @@ extension on TranslationsSv {
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sessionen har gått ut för ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Sessionen har gått ut för ${count} servrar',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} nekade åtkomst för det här kontot',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servrar nekade åtkomst för det här kontot',
 			'connections.signInAgain' => 'Logga in igen',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Redigera ${product}-anslutning',
@@ -4972,6 +5000,8 @@ extension on TranslationsSv {
 			'liveTv.recordingRules' => 'Inspelningsregler',
 			'liveTv.noScheduledRecordings' => 'Inga schemalagda inspelningar',
 			'liveTv.manageRecording' => 'Hantera inspelning',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Avbryt inspelning',
 			'liveTv.cancelRecordingTitle' => 'Avbryt denna inspelning?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} kommer inte längre att spelas in.',
@@ -4981,8 +5011,6 @@ extension on TranslationsSv {
 			'liveTv.recordingScheduled' => 'Inspelning schemalagd',
 			'liveTv.alreadyScheduled' => 'Detta program är redan schemalagt',
 			'liveTv.dvrAdminRequired' => 'DVR-inställningar kräver ett administratörskonto',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Det gick inte att schemalägga inspelning',
 			'liveTv.recordingTargetMissing' => 'Det gick inte att hitta inspelningsbibliotek',
 			'liveTv.recordNotAvailable' => 'Inspelning är inte tillgänglig för detta program',
@@ -5486,6 +5514,8 @@ extension on TranslationsSv {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10-baslager',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG-baslager',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR-baslager',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU-omformad (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'P7-konv.',
 			'performanceOverlay.sampleRate' => 'Samplingsfrekvens',
@@ -5495,8 +5525,6 @@ extension on TranslationsSv {
 			'performanceOverlay.primaries' => 'Primärfärger',
 			'performanceOverlay.transfer' => 'Överföring',
 			'performanceOverlay.renderFps' => 'Renderings-FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Skärm-FPS',
 			'performanceOverlay.avSync' => 'A/V-synk',
 			'performanceOverlay.dropped' => 'Tappade bildrutor',

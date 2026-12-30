@@ -40,6 +40,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$az cinema = _Translations$cinema$az._(_root);
+	@override late final _Translations$whatNext$az whatNext = _Translations$whatNext$az._(_root);
 	@override late final _Translations$app$az app = _Translations$app$az._(_root);
 	@override late final _Translations$appIcon$az appIcon = _Translations$appIcon$az._(_root);
 	@override late final _Translations$auth$az auth = _Translations$auth$az._(_root);
@@ -106,6 +107,24 @@ class _Translations$cinema$az extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Səhifələrdə treylerlər';
 	@override String get autoplayTrailersHint => 'Film, serial və ya anime açılanda şəkildə bir parça və ya treyler oynat';
+}
+
+// Path: whatNext
+class _Translations$whatNext$az extends Translations$whatNext$en {
+	_Translations$whatNext$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Baxdınız';
+	@override String get sequel => 'Hekayə davam edir';
+	@override String get saga => 'Eyni seriyadan';
+	@override String alike({required Object title}) => '${title} xoşunuza gəldisə';
+	@override String genre({required Object genre}) => '${genre} janrında daha çox';
+	@override String director({required Object name}) => 'Eyni rejissor: ${name}';
+	@override String cast({required Object name}) => 'Eyni aktyor: ${name}';
+	@override String get watchlist => 'Siyahınızdadır';
+	@override String get loved => 'Çox bəyəndim';
 }
 
 // Path: app
@@ -3443,6 +3462,15 @@ extension on TranslationsAz {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Səhifələrdə treylerlər',
 			'cinema.autoplayTrailersHint' => 'Film, serial və ya anime açılanda şəkildə bir parça və ya treyler oynat',
+			'whatNext.watched' => 'Baxdınız',
+			'whatNext.sequel' => 'Hekayə davam edir',
+			'whatNext.saga' => 'Eyni seriyadan',
+			'whatNext.alike' => ({required Object title}) => '${title} xoşunuza gəldisə',
+			'whatNext.genre' => ({required Object genre}) => '${genre} janrında daha çox',
+			'whatNext.director' => ({required Object name}) => 'Eyni rejissor: ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Eyni aktyor: ${name}',
+			'whatNext.watchlist' => 'Siyahınızdadır',
+			'whatNext.loved' => 'Çox bəyəndim',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Tətbiq ikonu',
 			'appIcon.defaultIcon' => 'Defolt',
@@ -3944,6 +3972,8 @@ extension on TranslationsAz {
 			'themeEditor.title' => 'Xüsusi mövzu',
 			'themeEditor.startFrom' => 'Başlanğıc mövzu',
 			'themeEditor.startFromDescription' => 'Bütün rəngləri başqa mövzudan kopyala',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Rənglər',
 			'themeEditor.preview' => 'Önizləmə',
 			'themeEditor.slots.bg' => 'Arxa fon',
@@ -3953,8 +3983,6 @@ extension on TranslationsAz {
 			'themeEditor.slots.textMuted' => 'Köməkçi mətn',
 			'themeEditor.slots.accent' => 'Vurğu',
 			'themeEditor.opacity' => 'Şəffaflıq',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB və ya #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Digər mövzulardan',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme}: ${color}',
@@ -4458,6 +4486,8 @@ extension on TranslationsAz {
 			'profiles.profileNameHint' => 'məs. Qonaqlar, Uşaqlar, Qonaq otağı',
 			'profiles.pinExplain' => 'Profillər arası keçid üçün 4 rəqəmli PIN tələb olunur.',
 			'profiles.continueButton' => 'Davam et',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PIN-lər uyğun gəlmir',
 			'profiles.tokenIdentityMismatch' => 'Plex profil tokeni gözlənilməyən serveri müəyyən etdi',
 			'connections.sectionTitle' => 'Qoşulmalar',
@@ -4467,8 +4497,6 @@ extension on TranslationsAz {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} üçün seansın vaxtı bitdi',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} server üçün seansın vaxtı bitdi',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} bu hesaba girişi rədd etdi',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} server bu hesaba girişi rədd etdi',
 			'connections.signInAgain' => 'Yenidən daxil ol',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} qoşulmasını düzəliş et',
@@ -4972,6 +5000,8 @@ extension on TranslationsAz {
 			'liveTv.recordingRules' => 'Yazma qaydaları',
 			'liveTv.noScheduledRecordings' => 'Yazılacaq heç nə planlaşdırılmayıb',
 			'liveTv.manageRecording' => 'Yazmanı idarə et',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Yazmanı ləğv et',
 			'liveTv.cancelRecordingTitle' => 'Bu yazma ləğv edilsin?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} artıq yazılmayacaq.',
@@ -4981,8 +5011,6 @@ extension on TranslationsAz {
 			'liveTv.recordingScheduled' => 'Yazma planlaşdırıldı',
 			'liveTv.alreadyScheduled' => 'Bu proqram artıq planlaşdırılıb',
 			'liveTv.dvrAdminRequired' => 'DVR tənzimləmələri inzibatçı hesabı tələb edir',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Yazma planlaşdırıla bilmədi',
 			'liveTv.recordingTargetMissing' => 'Yazma kitabxanası müəyyən edilə bilmədi',
 			'liveTv.recordNotAvailable' => 'Bu proqram üçün yazma əlçatan deyil',
@@ -5486,6 +5514,8 @@ extension on TranslationsAz {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10 baza təbəqə',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG baza təbəqə',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR baza təbəqə',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU ilə yenidən formalaşdırılıb (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'P7 çevrilməsi',
 			'performanceOverlay.sampleRate' => 'Diskretləşdirmə tezliyi',
@@ -5495,8 +5525,6 @@ extension on TranslationsAz {
 			'performanceOverlay.primaries' => 'Əsas rənglər',
 			'performanceOverlay.transfer' => 'Ötürmə',
 			'performanceOverlay.renderFps' => 'Emal FPS-i',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Ekran FPS-i',
 			'performanceOverlay.avSync' => 'A/V Eyniləşdirilməsi',
 			'performanceOverlay.dropped' => 'İtirilmiş kadrlar',

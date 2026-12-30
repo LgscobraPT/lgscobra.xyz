@@ -40,6 +40,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final Translations$cinema$pt cinema = Translations$cinema$pt.internal(_root);
+	@override late final Translations$whatNext$pt whatNext = Translations$whatNext$pt.internal(_root);
 	@override late final Translations$app$pt app = Translations$app$pt.internal(_root);
 	@override late final Translations$appIcon$pt appIcon = Translations$appIcon$pt.internal(_root);
 	@override late final Translations$auth$pt auth = Translations$auth$pt.internal(_root);
@@ -120,6 +121,24 @@ class Translations$cinema$pt extends Translations$cinema$en {
 	@override String get signInPage => 'Página de login';
 	@override String get autoplayTrailers => 'Trailers nas páginas dos títulos';
 	@override String get autoplayTrailersHint => 'Reproduzir um trecho ou o trailer na imagem ao abrir um filme, uma série ou um anime';
+}
+
+// Path: whatNext
+class Translations$whatNext$pt extends Translations$whatNext$en {
+	Translations$whatNext$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Você assistiu';
+	@override String get sequel => 'A história continua';
+	@override String get saga => 'Da mesma saga';
+	@override String alike({required Object title}) => 'Se você gostou de ${title}';
+	@override String genre({required Object genre}) => 'Mais em ${genre}';
+	@override String director({required Object name}) => 'Também de ${name}';
+	@override String cast({required Object name}) => 'Também com ${name}';
+	@override String get watchlist => 'Na sua lista';
+	@override String get loved => 'Adorei';
 }
 
 // Path: app
@@ -3647,6 +3666,15 @@ extension on TranslationsPt {
 			'cinema.signInPage' => 'Página de login',
 			'cinema.autoplayTrailers' => 'Trailers nas páginas dos títulos',
 			'cinema.autoplayTrailersHint' => 'Reproduzir um trecho ou o trailer na imagem ao abrir um filme, uma série ou um anime',
+			'whatNext.watched' => 'Você assistiu',
+			'whatNext.sequel' => 'A história continua',
+			'whatNext.saga' => 'Da mesma saga',
+			'whatNext.alike' => ({required Object title}) => 'Se você gostou de ${title}',
+			'whatNext.genre' => ({required Object genre}) => 'Mais em ${genre}',
+			'whatNext.director' => ({required Object name}) => 'Também de ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Também com ${name}',
+			'whatNext.watchlist' => 'Na sua lista',
+			'whatNext.loved' => 'Adorei',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ícone do app',
 			'appIcon.defaultIcon' => 'Padrão',
@@ -4136,6 +4164,8 @@ extension on TranslationsPt {
 			'settings.rememberBrightnessLevelDescription' => 'Iniciar a reprodução com o brilho definido pelo último deslize',
 			'settings.controls' => 'Controles',
 			'settings.rememberPlayerChanges' => 'Lembrar alterações do reprodutor',
+			_ => null,
+		} ?? switch (path) {
 			'settings.rememberPlayerChangesDescription' => 'Onde uma alteração feita durante a reprodução é salva e reaplicada',
 			'settings.scopePlaybackSpeed' => 'Velocidade de reprodução',
 			'settings.scopeShaderPreset' => 'Predefinição de shader',
@@ -4145,8 +4175,6 @@ extension on TranslationsPt {
 			'settings.playerScopeOff' => 'Não salvar',
 			'settings.playerScopeGlobal' => 'Em todos os lugares',
 			'settings.playerScopeLibrary' => 'Por biblioteca',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playerScopeTitle' => 'Por série ou filme',
 			'settings.exportDialogTitle' => 'Exportar configurações do lgscobra.xyz',
 			'themeEditor.builtIn' => 'Integrados',
@@ -4650,6 +4678,8 @@ extension on TranslationsPt {
 			'profiles.noConnectionsHint' => 'Sem conexões — adicione uma para usar este perfil.',
 			'profiles.noConnections' => 'Sem conexões',
 			'profiles.plexHomeAccount' => 'Conta Plex Home',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.plexAccountChip' => ({required Object account}) => 'Conta Plex: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
 			'profiles.connectionDefault' => 'Padrão',
@@ -4659,8 +4689,6 @@ extension on TranslationsPt {
 			'profiles.profileRenamed' => 'Perfil renomeado.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Adicionar a ${displayName}',
 			'profiles.borrowExplain' => 'Use a conexão de outro perfil. Perfis protegidos por PIN exigem PIN.',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.borrowEmpty' => 'Nenhuma conexão disponível ainda.',
 			'profiles.borrowEmptySubtitle' => 'Conecte Plex, Jellyfin ou Emby a outro perfil primeiro.',
 			'profiles.borrowLoadFailed' => 'Não foi possível carregar as conexões disponíveis. Tente novamente.',
@@ -5164,6 +5192,8 @@ extension on TranslationsPt {
 			'requests.readyIn' => ({required Object time}) => 'pronto em cerca de ${time}',
 			'requests.outOn' => ({required Object date}) => 'Estreia em ${date}',
 			'requests.pile' => 'Sim ou não?',
+			_ => null,
+		} ?? switch (path) {
 			'requests.pileHint' => 'Arraste uma carta para a direita para pedir, para a esquerda para pular. Toque nela para saber mais.',
 			'requests.pass' => 'Pular',
 			'requests.takeBack' => 'Desfazer',
@@ -5173,8 +5203,6 @@ extension on TranslationsPt {
 			'requests.firstSeason' => 'pede a primeira temporada',
 			'requests.askFailed' => ({required Object title}) => 'Não foi possível pedir ${title}',
 			'requests.pileEmpty' => 'Por enquanto você já viu todos',
-			_ => null,
-		} ?? switch (path) {
 			'requests.pileAgain' => 'Mostrar de novo os que você pulou',
 			'liveTv.title' => 'TV ao Vivo',
 			'liveTv.guide' => 'Guia',
@@ -5678,6 +5706,8 @@ extension on TranslationsPt {
 			'shaders.mode' => 'Modo',
 			'shaders.importShader' => 'Importar Shader',
 			'shaders.customShaderDescription' => 'Shader GLSL personalizado',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.shaderImported' => 'Shader importado',
 			'shaders.shaderImportFailed' => 'Falha ao importar shader',
 			'shaders.deleteShader' => 'Excluir Shader',
@@ -5687,8 +5717,6 @@ extension on TranslationsPt {
 			'companionRemote.unknownDevice' => 'Dispositivo desconhecido',
 			'companionRemote.session.startingServer' => 'Iniciando servidor remoto...',
 			'companionRemote.session.hostAddress' => 'Endereço do host',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.session.connected' => 'Conectado',
 			'companionRemote.session.serverRunning' => 'Servidor remoto ativo',
 			'companionRemote.session.serverStopped' => 'Servidor remoto parado',

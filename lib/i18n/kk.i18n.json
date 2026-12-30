@@ -15,6 +15,17 @@
     "autoplayTrailers": "Беттердегі трейлерлер",
     "autoplayTrailersHint": "Фильм, сериал немесе аниме ашылғанда үзіндіні немесе трейлерді суретте ойнату"
   },
+  "whatNext": {
+    "watched": "Сіз көрдіңіз",
+    "sequel": "Оқиға жалғасады",
+    "saga": "Сол топтамадан",
+    "alike": "${title} ұнаса",
+    "genre": "${genre} жанрында тағы",
+    "director": "Сол режиссёр: ${name}",
+    "cast": "Сол актёр: ${name}",
+    "watchlist": "Тізіміңізде",
+    "loved": "Қатты ұнады"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },

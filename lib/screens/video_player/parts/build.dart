@@ -324,7 +324,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                         aimSeek: _aimSeek,
                         onRateRequested: _setPlaybackRate,
                         onPlayPauseRequested: _handleControlsTransport,
-                        onBack: _handleBackButton,
+                        onBack: () => unawaited(_leaveByChoice()),
                         onReachedEnd: canEndItem
                             ? ({required skipAutoPlayCountdown}) =>
                                   unawaited(_finishItem(skipAutoPlayCountdown: skipAutoPlayCountdown))

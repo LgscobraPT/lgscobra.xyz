@@ -40,6 +40,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$ja cinema = _Translations$cinema$ja._(_root);
+	@override late final _Translations$whatNext$ja whatNext = _Translations$whatNext$ja._(_root);
 	@override late final _Translations$app$ja app = _Translations$app$ja._(_root);
 	@override late final _Translations$appIcon$ja appIcon = _Translations$appIcon$ja._(_root);
 	@override late final _Translations$auth$ja auth = _Translations$auth$ja._(_root);
@@ -106,6 +107,24 @@ class _Translations$cinema$ja extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => '作品ページの予告編';
 	@override String get autoplayTrailersHint => '映画、シリーズ、アニメを開いたときに画像内で本編の一部または予告編を再生します';
+}
+
+// Path: whatNext
+class _Translations$whatNext$ja extends Translations$whatNext$en {
+	_Translations$whatNext$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => '視聴しました';
+	@override String get sequel => '物語は続く';
+	@override String get saga => '同じシリーズから';
+	@override String alike({required Object title}) => '${title} が好きなら';
+	@override String genre({required Object genre}) => '${genre} をもっと';
+	@override String director({required Object name}) => '${name} の監督作品';
+	@override String cast({required Object name}) => '${name} の出演作品';
+	@override String get watchlist => 'ウォッチリストから';
+	@override String get loved => '最高だった';
 }
 
 // Path: app
@@ -3431,6 +3450,15 @@ extension on TranslationsJa {
 		return switch (path) {
 			'cinema.autoplayTrailers' => '作品ページの予告編',
 			'cinema.autoplayTrailersHint' => '映画、シリーズ、アニメを開いたときに画像内で本編の一部または予告編を再生します',
+			'whatNext.watched' => '視聴しました',
+			'whatNext.sequel' => '物語は続く',
+			'whatNext.saga' => '同じシリーズから',
+			'whatNext.alike' => ({required Object title}) => '${title} が好きなら',
+			'whatNext.genre' => ({required Object genre}) => '${genre} をもっと',
+			'whatNext.director' => ({required Object name}) => '${name} の監督作品',
+			'whatNext.cast' => ({required Object name}) => '${name} の出演作品',
+			'whatNext.watchlist' => 'ウォッチリストから',
+			'whatNext.loved' => '最高だった',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'アプリアイコン',
 			'appIcon.defaultIcon' => 'デフォルト',
@@ -3932,6 +3960,8 @@ extension on TranslationsJa {
 			'themeEditor.title' => 'カスタムテーマ',
 			'themeEditor.startFrom' => '元にするテーマ',
 			'themeEditor.startFromDescription' => '別のテーマからすべての色をコピー',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => '色',
 			'themeEditor.preview' => 'プレビュー',
 			'themeEditor.slots.bg' => '背景',
@@ -3941,8 +3971,6 @@ extension on TranslationsJa {
 			'themeEditor.slots.textMuted' => '補助テキスト',
 			'themeEditor.slots.accent' => 'アクセント',
 			'themeEditor.opacity' => '不透明度',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB または #AARRGGBB',
 			'themeEditor.fromOtherThemes' => '他のテーマから',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme}の${color}',
@@ -4446,6 +4474,8 @@ extension on TranslationsJa {
 			'profiles.profileNameHint' => '例：ゲスト、キッズ、ファミリールーム',
 			'profiles.pinExplain' => 'プロフィール切り替えには4桁のPINが必要です。',
 			'profiles.continueButton' => '続ける',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PINが一致しません',
 			'profiles.tokenIdentityMismatch' => 'Plexプロフィールのトークンから予期しないサーバーが特定されました',
 			'connections.sectionTitle' => '接続',
@@ -4455,8 +4485,6 @@ extension on TranslationsJa {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} のセッションの有効期限が切れました',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} 台のサーバーのセッションの有効期限が切れました',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} がこのアカウントへのアクセスを拒否しました',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} 台のサーバーがこのアカウントへのアクセスを拒否しました',
 			'connections.signInAgain' => '再度サインイン',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product}接続を編集',
@@ -4960,6 +4988,8 @@ extension on TranslationsJa {
 			'liveTv.recordingRules' => '録画ルール',
 			'liveTv.noScheduledRecordings' => '予約された録画はありません',
 			'liveTv.manageRecording' => '録画を管理',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecording' => '録画をキャンセル',
 			'liveTv.cancelRecordingTitle' => 'この録画をキャンセルしますか？',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title}は録画されなくなります。',
@@ -4969,8 +4999,6 @@ extension on TranslationsJa {
 			'liveTv.recordingScheduled' => '録画を予約しました',
 			'liveTv.alreadyScheduled' => 'この番組はすでに予約されています',
 			'liveTv.dvrAdminRequired' => 'DVR設定には管理者アカウントが必要です',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => '録画を予約できませんでした',
 			'liveTv.recordingTargetMissing' => '録画ライブラリを特定できませんでした',
 			'liveTv.recordNotAvailable' => 'この番組は録画できません',
@@ -5474,6 +5502,8 @@ extension on TranslationsJa {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10 ベースレイヤー',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG ベースレイヤー',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR ベースレイヤー',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU リシェイプ（gpu-next）',
 			'performanceOverlay.p7Conversion' => 'P7 変換',
 			'performanceOverlay.sampleRate' => 'サンプルレート',
@@ -5483,8 +5513,6 @@ extension on TranslationsJa {
 			'performanceOverlay.primaries' => 'プライマリ',
 			'performanceOverlay.transfer' => '伝達特性',
 			'performanceOverlay.renderFps' => '描画 FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => '表示 FPS',
 			'performanceOverlay.avSync' => 'A/V 同期',
 			'performanceOverlay.dropped' => 'ドロップ',

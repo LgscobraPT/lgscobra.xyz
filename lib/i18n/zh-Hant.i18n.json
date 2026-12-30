@@ -15,6 +15,17 @@
     "autoplayTrailers": "作品頁面預告片",
     "autoplayTrailersHint": "開啟電影、影集或動漫時，在畫面中播放片段或預告片"
   },
+  "whatNext": {
+    "watched": "你看完了",
+    "sequel": "故事仍在繼續",
+    "saga": "同一系列",
+    "alike": "如果你喜歡《${title}》",
+    "genre": "更多${genre}",
+    "director": "同為 ${name} 執導",
+    "cast": "同有 ${name} 演出",
+    "watchlist": "在你的待看清單中",
+    "loved": "很喜歡"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },

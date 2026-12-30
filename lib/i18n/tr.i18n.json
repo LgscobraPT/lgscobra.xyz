@@ -15,6 +15,17 @@
     "autoplayTrailers": "Sayfalarda fragmanlar",
     "autoplayTrailersHint": "Bir film, dizi veya anime açtığınızda resimde bir kesit veya fragman oynat"
   },
+  "whatNext": {
+    "watched": "İzledin",
+    "sequel": "Hikâye devam ediyor",
+    "saga": "Aynı seriden",
+    "alike": "${title} hoşuna gittiyse",
+    "genre": "${genre} türünde daha fazlası",
+    "director": "Yine yönetmen: ${name}",
+    "cast": "Yine oyuncu: ${name}",
+    "watchlist": "İzleme listende",
+    "loved": "Bayıldım"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },

@@ -104,6 +104,7 @@ import '../utils/video_player_navigation.dart';
 import '../utils/android_exit_diagnostics.dart';
 import 'video_player/completion_latch.dart';
 import 'video_player/episode_session_state.dart';
+import 'video_player/film_ending.dart';
 import 'video_player/first_frame_gate.dart';
 import 'video_player/frame_rate_matcher.dart';
 import 'video_player/player_output_format.dart';
@@ -124,6 +125,7 @@ import 'video_player/tv_background_suspend_policy.dart';
 import 'video_player/tv_background_suspend_state.dart';
 import 'video_player/visual_effects_controller.dart';
 import 'video_player/widgets/player_prompt_overlays.dart';
+import 'what_next/what_next_screen.dart';
 import '../widgets/overlay_sheet.dart';
 import '../widgets/video_controls/player_chrome_controller.dart';
 import '../widgets/video_controls/video_controls.dart';
@@ -138,6 +140,11 @@ import '../i18n/strings.g.dart';
 import '../watch_together/providers/watch_together_provider.dart';
 import '../watch_together/models/watch_copy.dart';
 import '../watch_together/services/player_adapter.dart';
+import '../watchlist/library_titles.dart';
+import '../watchlist/watchlist.dart';
+import '../providers/watch_state_store.dart';
+import '../what_next/next_film_finder.dart';
+import '../what_next/what_next.dart';
 import '../utils/error_message_utils.dart';
 
 part 'video_player/parts/companion_remote.dart';
@@ -145,6 +152,7 @@ part 'video_player/parts/display_matching.dart';
 part 'video_player/parts/episode_navigation.dart';
 part 'video_player/parts/episode_queue.dart';
 part 'video_player/parts/errors.dart';
+part 'video_player/parts/film_ending.dart';
 part 'video_player/parts/lifecycle.dart';
 part 'video_player/parts/live_tv.dart';
 part 'video_player/parts/pip.dart';
@@ -919,6 +927,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     wakelock: _wakelockController,
   );
 
+  late final FilmEnding _filmEnding = FilmEnding(findNext: _findWhatNext, findMarkers: _findMarkers);
+
   late final FocusNode _playNextCancelFocusNode;
   late final FocusNode _playNextConfirmFocusNode;
 
@@ -1469,7 +1479,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
         videoPlayerNavigationEnabled: videoPlayerNavigationPreference(),
         playerEnteredFullscreen: FullscreenStateManager().scopeOwnsFullscreen,
       ),
-      exitPlayer: () => unawaited(_handleBackButton()),
+      exitPlayer: () => unawaited(_leaveByChoice()),
       navigateHome: _handleHomeButton,
       isActive: () => mounted,
     );
@@ -2345,7 +2355,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   /// The returned future completes once navigation has been attempted. Accept
   /// once: the entry guard below only admits an exit that can remove its own
   /// route, and [_removePlayerRoute] removes it whatever ends up on top (#2290).
-  Future<void> _exitPlayerRoute({required bool navigateHome, bool stop = false}) {
+  Future<void> _exitPlayerRoute({required bool navigateHome, bool stop = false, WhatNext? whatNext}) {
     final existing = _routeExitOperation;
     if (existing != null) return existing;
     if (!mounted) return Future<void>.value();
@@ -2373,7 +2383,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       try {
         await navigationReady.future;
         deadline.cancel();
-        _removePlayerRoute(navigator, route, navigateHome: navigateHome, onHome: onHome);
+        _removePlayerRoute(navigator, route, navigateHome: navigateHome, onHome: onHome, whatNext: whatNext);
         completer.complete();
       } catch (error, stackTrace) {
         completer.completeError(error, stackTrace);
@@ -2389,7 +2399,9 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   /// Still Watching interrupts an item mid-play, so Back only answers it. The
   /// Play Next prompt stands for a finished item, so Back leaves (#2686);
   /// the exit's shutdown cancels its countdown before any await.
-  Future<void> _handleBackButton({bool navigateHome = false}) async {
+  ///
+  /// With [whatNext] that page takes the player's place.
+  Future<void> _handleBackButton({bool navigateHome = false, WhatNext? whatNext}) async {
     final acceptedExit = _routeExitOperation;
     if (acceptedExit != null) return acceptedExit;
     if (!navigateHome && _showStillWatchingPrompt) {
@@ -2400,7 +2412,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _isHandlingBack = true;
     try {
       if (!mounted) return;
-      await _exitPlayerRoute(navigateHome: navigateHome);
+      await _exitPlayerRoute(navigateHome: navigateHome, whatNext: whatNext);
     } finally {
       if (mounted && _routeExitOperation == null) _isHandlingBack = false;
     }
@@ -2417,6 +2429,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     Route<dynamic> route, {
     required bool navigateHome,
     VoidCallback? onHome,
+    WhatNext? whatNext,
   }) {
     // The navigator or the route went away on its own; nothing of ours is left.
     if (!navigator.mounted || !route.isActive) return;
@@ -2424,6 +2437,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       if (navigateHome) {
         navigator.popUntil((r) => r.isFirst);
         onHome?.call();
+      } else if (whatNext != null) {
+        unawaited(navigator.pushReplacement<void, bool>(WhatNextScreen.route(whatNext), result: true));
       } else {
         navigator.pop(true);
       }

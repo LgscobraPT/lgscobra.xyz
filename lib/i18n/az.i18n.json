@@ -15,6 +15,17 @@
     "autoplayTrailers": "Səhifələrdə treylerlər",
     "autoplayTrailersHint": "Film, serial və ya anime açılanda şəkildə bir parça və ya treyler oynat"
   },
+  "whatNext": {
+    "watched": "Baxdınız",
+    "sequel": "Hekayə davam edir",
+    "saga": "Eyni seriyadan",
+    "alike": "${title} xoşunuza gəldisə",
+    "genre": "${genre} janrında daha çox",
+    "director": "Eyni rejissor: ${name}",
+    "cast": "Eyni aktyor: ${name}",
+    "watchlist": "Siyahınızdadır",
+    "loved": "Çox bəyəndim"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },

@@ -15,6 +15,17 @@
     "autoplayTrailers": "Bandes-annonces sur les fiches",
     "autoplayTrailersHint": "Lire un extrait ou la bande-annonce dans l'image à l'ouverture d'un film, d'une série ou d'un anime"
   },
+  "whatNext": {
+    "watched": "Vous avez regardé",
+    "sequel": "L'histoire continue",
+    "saga": "De la même saga",
+    "alike": "Si vous avez aimé ${title}",
+    "genre": "Plus en ${genre}",
+    "director": "Aussi de ${name}",
+    "cast": "Aussi avec ${name}",
+    "watchlist": "Dans votre liste",
+    "loved": "J'ai adoré"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },

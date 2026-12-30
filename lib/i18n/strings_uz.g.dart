@@ -40,6 +40,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$uz cinema = _Translations$cinema$uz._(_root);
+	@override late final _Translations$whatNext$uz whatNext = _Translations$whatNext$uz._(_root);
 	@override late final _Translations$app$uz app = _Translations$app$uz._(_root);
 	@override late final _Translations$appIcon$uz appIcon = _Translations$appIcon$uz._(_root);
 	@override late final _Translations$auth$uz auth = _Translations$auth$uz._(_root);
@@ -106,6 +107,24 @@ class _Translations$cinema$uz extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Sahifalarda treylerlar';
 	@override String get autoplayTrailersHint => 'Film, serial yoki anime ochilganda rasmda parcha yoki treylerni ijro etish';
+}
+
+// Path: whatNext
+class _Translations$whatNext$uz extends Translations$whatNext$en {
+	_Translations$whatNext$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Siz koʻrdingiz';
+	@override String get sequel => 'Hikoya davom etadi';
+	@override String get saga => 'Oʻsha turkumdan';
+	@override String alike({required Object title}) => '${title} yoqqan boʻlsa';
+	@override String genre({required Object genre}) => '${genre} janrida yana';
+	@override String director({required Object name}) => 'Oʻsha rejissyor: ${name}';
+	@override String cast({required Object name}) => 'Oʻsha aktyor: ${name}';
+	@override String get watchlist => 'Roʻyxatingizda';
+	@override String get loved => 'Juda yoqdi';
 }
 
 // Path: app
@@ -3443,6 +3462,15 @@ extension on TranslationsUz {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Sahifalarda treylerlar',
 			'cinema.autoplayTrailersHint' => 'Film, serial yoki anime ochilganda rasmda parcha yoki treylerni ijro etish',
+			'whatNext.watched' => 'Siz koʻrdingiz',
+			'whatNext.sequel' => 'Hikoya davom etadi',
+			'whatNext.saga' => 'Oʻsha turkumdan',
+			'whatNext.alike' => ({required Object title}) => '${title} yoqqan boʻlsa',
+			'whatNext.genre' => ({required Object genre}) => '${genre} janrida yana',
+			'whatNext.director' => ({required Object name}) => 'Oʻsha rejissyor: ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Oʻsha aktyor: ${name}',
+			'whatNext.watchlist' => 'Roʻyxatingizda',
+			'whatNext.loved' => 'Juda yoqdi',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ilova belgisi',
 			'appIcon.defaultIcon' => 'Standart',
@@ -3944,6 +3972,8 @@ extension on TranslationsUz {
 			'themeEditor.title' => 'Shaxsiy mavzu',
 			'themeEditor.startFrom' => 'Asos qilib olish',
 			'themeEditor.startFromDescription' => 'Boshqa mavzudan barcha ranglarni nusxalash',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Ranglar',
 			'themeEditor.preview' => 'Oldindan koʻrish',
 			'themeEditor.slots.bg' => 'Fon',
@@ -3953,8 +3983,6 @@ extension on TranslationsUz {
 			'themeEditor.slots.textMuted' => 'Ikkilamchi matn',
 			'themeEditor.slots.accent' => 'Urgʻu rangi',
 			'themeEditor.opacity' => 'Noshaffoflik',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB yoki #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Boshqa mavzulardan',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} — ${color}',
@@ -4458,6 +4486,8 @@ extension on TranslationsUz {
 			'profiles.profileNameHint' => 'masalan, Mehmonlar, Bolalar',
 			'profiles.pinExplain' => 'Profillar orasida oʻtish uchun 4 xonali PIN kod talab qilinadi.',
 			'profiles.continueButton' => 'Davom ettirish',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PIN kodlar mos kelmadi',
 			'profiles.tokenIdentityMismatch' => 'Plex profil tokeni kutilmagan serverga tegishli boʻlib chiqdi',
 			'connections.sectionTitle' => 'Ulanishlar',
@@ -4467,8 +4497,6 @@ extension on TranslationsUz {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} uchun seans vaqti tugadi',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} server uchun seans vaqti tugadi',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} ushbu hisobga kirishni rad etdi',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} ta server ushbu hisobga kirishni rad etdi',
 			'connections.signInAgain' => 'Qaytadan kirish',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} ulanishini tahrirlash',
@@ -4972,6 +5000,8 @@ extension on TranslationsUz {
 			'liveTv.recordingRules' => 'Yozib olish qoidalari',
 			'liveTv.noScheduledRecordings' => 'Rejalashtirilgan yozuvlar yoʻq',
 			'liveTv.manageRecording' => 'Yozuvni boshqarish',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Yozishni bekor qilish',
 			'liveTv.cancelRecordingTitle' => 'Yozish toʻxtatilsinmi?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} endi yozib olinmaydi.',
@@ -4981,8 +5011,6 @@ extension on TranslationsUz {
 			'liveTv.recordingScheduled' => 'Yozib olish rejalashtirildi',
 			'liveTv.alreadyScheduled' => 'Ushbu dastur avvaldan rejalashtirilgan',
 			'liveTv.dvrAdminRequired' => 'DVR sozlamalari administrator huquqini talab qiladi',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Yozib olishni rejalashtirib boʻlmadi',
 			'liveTv.recordingTargetMissing' => 'Yozib olinadigan kutubxona aniqlanmadi',
 			'liveTv.recordNotAvailable' => 'Ushbu dasturni yozib olib boʻlmaydi',
@@ -5486,6 +5514,8 @@ extension on TranslationsUz {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10 asosiy qatlami',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG asosiy qatlami',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR asosiy qatlami',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU orqali qayta shakllantirilgan (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'P7 oʻtkazmasi',
 			'performanceOverlay.sampleRate' => 'Diskretlash chastotasi',
@@ -5495,8 +5525,6 @@ extension on TranslationsUz {
 			'performanceOverlay.primaries' => 'Asosiy ranglar',
 			'performanceOverlay.transfer' => 'Uzatish',
 			'performanceOverlay.renderFps' => 'Render FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Displey FPS',
 			'performanceOverlay.avSync' => 'A/V sinxronlash',
 			'performanceOverlay.dropped' => 'Tushirib qoldirilgan kadrlar',

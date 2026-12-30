@@ -15,6 +15,17 @@
     "autoplayTrailers": "Előzetesek a címoldalakon",
     "autoplayTrailersHint": "Részlet vagy előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor"
   },
+  "whatNext": {
+    "watched": "Megnézted",
+    "sequel": "A történet folytatódik",
+    "saga": "Ugyanabból a sagából",
+    "alike": "Ha tetszett: ${title}",
+    "genre": "Több ebből: ${genre}",
+    "director": "Szintén tőle: ${name}",
+    "cast": "Szintén vele: ${name}",
+    "watchlist": "A listádon",
+    "loved": "Imádtam"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
