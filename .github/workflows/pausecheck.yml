@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        what: [look, stress-12, stress-13, stress-14]
+        what: [look, slow, slow-15, slow-16]
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
@@ -65,7 +65,7 @@ jobs:
         run: |
           .\tool\pausecheck\dumps.ps1 -Prepare
           python -m pip install -q pillow
-          .\tool\pausecheck\server.ps1
+          .\tool\pausecheck\server.ps1 -Slow:$('${{ matrix.what }}'.StartsWith('slow'))
           python tool/pausecheck/check.py "$PWD\app\lgscobra.exe" ${{ matrix.what }}
       - name: Dumps
         if: always()

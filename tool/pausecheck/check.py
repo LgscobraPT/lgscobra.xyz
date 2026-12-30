@@ -1,10 +1,12 @@
-"""check.py exe look|stress-n: plays the film on Windows, pauses it, and looks at what happens."""
+"""check.py exe look|stress-n|slow|slow-n: plays the film on Windows, pauses it, and looks at what happens."""
 import io, json, os, random, subprocess, sys, time, urllib.request
 sys.path.insert(0, 'tool/pausecheck')
 from drive import *
 from PIL import Image, ImageDraw, ImageGrab
 
 exe, what = sys.argv[1], sys.argv[2]
+slow = what.startswith('slow')
+PORT = 8097 if slow else 8096
 ids = json.load(open('ids.json'))
 LEFT, UP, RIGHT, DOWN, TAB, ENTER, ESC, SPACE, F = 37, 38, 39, 40, 9, 13, 27, 32, 0x46
 WIDE = (1920, 1032)
@@ -77,7 +79,7 @@ def sheet(name, seconds, act, columns=4, width=480):
 def request(method, path, body=None):
     headers = {'Content-Type': 'application/json', 'Authorization': f'MediaBrowser Client="t", Device="t", DeviceId="t", Version="1", Token="{ids["token"]}"'}
     data = json.dumps(body).encode() if body is not None else None
-    urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8096' + path, method=method, headers=headers, data=data), timeout=30).read()
+    urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:{PORT}' + path, method=method, headers=headers, data=data), timeout=30).read()
 
 
 def play(title, seconds):
@@ -127,31 +129,37 @@ def series_page():
     press(ENTER)  # Not now, to the question about Discord.
     time.sleep(1.5)
     look('home-free', 900)
+    watched('Snow', 1.02)
+    watched('The Bazaar', 0.02)
     click(288, 480)
     time.sleep(6)
     look('series', 1000)
-    watched('Snow', 1.02)
-    watched('The Bazaar', 0.02)
-    time.sleep(5)
-    look('series-watched', 1000)
-    press(DOWN)
-    time.sleep(1)
-    look('series-down-1', 1000)
-    press(DOWN)
-    time.sleep(1)
-    look('series-down-2', 1000)
-    press(ENTER)
+    click(880, 545)
     time.sleep(1.5)
-    look('series-enter', 1000)
+    look('series-pace', 1000)
+    click(880, 545)
+    time.sleep(1)
+    look('series-pace-closed', 1000)
     win = app.window()
     u.MoveWindow(win[0], 0, 0, *WIDE, True)
     time.sleep(2)
     look('series-wide')
+    u.MoveWindow(win[0], 0, 0, 1000, 728, True)
+    time.sleep(1.5)
+    for n in (1, 2):
+        press(DOWN)
+        time.sleep(1)
+        look(f'series-down-{n}', 1000)
+    press(ENTER)
+    time.sleep(1.5)
+    look('series-enter', 1000)
+    u.MoveWindow(app.window()[0], 0, 0, *WIDE, True)
+    time.sleep(2)
 
 
 def hover(share):
     """The mouse on the timeline, this far along it."""
-    x = 60 + (size[0] - 120) * share
+    x = 100 + (size[0] - 220) * share
     for step in range(6, -1, -1):
         u.SetCursorPos(int(x + step * 7), int(bar()))
         time.sleep(0.03)
@@ -211,6 +219,67 @@ def pictures_on_the_bar():
     globals()['size'] = (min(WIDE[0], u.GetSystemMetrics(0)), min(WIDE[1], u.GetSystemMetrics(1)))
     u.MoveWindow(app.window()[0], 0, 0, size[0], size[1], True)
     time.sleep(1)
+
+
+def line(speed):
+    """How many KB a second the server gives from now on, -1 for all it can. The film needs 160."""
+    with open(r'C:\rate.txt', 'w') as out:
+        out.write(str(speed))
+    say('line', speed)
+
+
+def away():
+    u.SetCursorPos(int(size[0] * 0.4), int(size[1] * 0.35))
+
+
+def slow_line():
+    """Jumps on a line that just keeps up with the film, and on one that does not."""
+    line(350)
+    time.sleep(8)
+    look('slow-playing', 1200)
+    sheet('slow-jump', 5, lambda: click(size[0] * 0.7, bar()))
+    look('slow-after-jump', 1200)
+    for share in (0.2, 0.45, 0.9):
+        hover(share)
+        time.sleep(0.25)
+        look(f'slow-bar-{int(share * 100)}-soon', 1000)
+        time.sleep(2)
+        look(f'slow-bar-{int(share * 100)}', 1000)
+    away()
+    time.sleep(4)
+    press(SPACE)
+    time.sleep(1.5)
+    sheet('slow-jump-paused', 4, lambda: click(size[0] * 0.3, bar()))
+    look('slow-paused', 1200)
+    away()
+    press(SPACE)
+    time.sleep(5)
+    look('slow-going-on', 1200)
+    line(45)
+    sheet('too-slow-jump', 6, lambda: click(size[0] * 0.55, bar()))
+    look('too-slow', 1200)
+    away()
+    press(SPACE)
+    time.sleep(1.5)
+    look('too-slow-paused', 1200)
+    press(SPACE)
+    time.sleep(0.5)
+    line(-1)
+    time.sleep(6)
+    look('fast-again', 1200)
+    # Out of the film in the middle of a jump, and into another one.
+    line(45)
+    click(size[0] * 0.2, bar())
+    time.sleep(0.8)
+    press(ESC, 2, 0.5)
+    time.sleep(3)
+    look('slow-left', 1000)
+    line(-1)
+    time.sleep(4)
+    look('fast-left', 1000)
+    play('Embers', 200)
+    time.sleep(8)
+    look('another', 1000)
 
 
 def picture():
@@ -282,7 +351,12 @@ u.MoveWindow(win[0], 0, 0, size[0], size[1], True)
 say('old pictures there after the start', os.path.exists(SCENES))
 play('The Bazaar', 300)
 time.sleep(12)
-if what == 'look':
+if what == 'slow':
+    slow_line()
+    say('alive', app.code(), app.hung())
+    app.p.terminate() if app.code() is None else None
+    notes('slow')
+elif what == 'look':
     look('playing', 800)
     pictures_on_the_bar()
     play('The Bazaar', 300)
@@ -348,7 +422,7 @@ if what == 'look':
     app.p.terminate() if app.code() is None else None
     notes('look')
 else:
-    random.seed(int(what.split('-')[1]))
+    random.seed(int(what.split('-')[-1]))
     end = time.time() + 12 * 60
     crashes = actions = 0
     titles = list(ids['ids'])
@@ -358,6 +432,8 @@ else:
         action = random.choices(['toggle', 'quick', 'hour', 'cast', 'resize', 'full', 'seek', 'title', 'wait', 'bar', 'moon', 'leave'],
                                 [18, 10, 9, 9, 9, 5, 7, 5, 3, 26, 12, 4])[0]
         last = (last + [action])[-12:]
+        if slow and random.random() < 0.15:
+            line(random.choice([45, 150, 400, 1500, -1]))
         actions += 1
         if action == 'toggle':
             picture()
