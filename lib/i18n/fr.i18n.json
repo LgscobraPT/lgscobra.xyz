@@ -15,6 +15,17 @@
     "autoplayTrailers": "Bandes-annonces sur les fiches",
     "autoplayTrailersHint": "Lire un extrait ou la bande-annonce dans l'image à l'ouverture d'un film, d'une série ou d'un anime"
   },
+  "whatNext": {
+    "watched": "Vous avez regardé",
+    "sequel": "L'histoire continue",
+    "saga": "De la même saga",
+    "alike": "Si vous avez aimé ${title}",
+    "genre": "Plus en ${genre}",
+    "director": "Aussi de ${name}",
+    "cast": "Aussi avec ${name}",
+    "watchlist": "Dans votre liste",
+    "loved": "J'ai adoré"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2441,16 +2452,16 @@
     "audioOutputStereo": "Stéréo",
     "audioNormalization": "Normaliser le volume",
     "audioNormalizationDisablesPassthrough": "Décode l’audio en PCM ; la transmission directe est désactivée tant que cette option est active",
-    "on": "",
-    "playback": "",
-    "picture": "",
-    "sound": "",
-    "moreSpeeds": "",
-    "fewerSpeeds": "",
-    "fit": "",
-    "fill": "",
-    "subtitleSize": "",
-    "subtitleTiming": ""
+    "on": "Activé",
+    "playback": "Lecture",
+    "picture": "Image",
+    "sound": "Son",
+    "moreSpeeds": "Plus de vitesses",
+    "fewerSpeeds": "Moins de vitesses",
+    "fit": "Ajuster",
+    "fill": "Remplir",
+    "subtitleSize": "Taille des sous-titres",
+    "subtitleTiming": "Décalage des sous-titres"
   },
   "performanceOverlay": {
     "color": "Couleur",
@@ -2857,5 +2868,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "Combien de temps avez-vous ?",
+    "have": "J’ai ${time}",
+    "feelLike": "et j’ai envie ${mood}",
+    "until": "jusqu’à ${time}",
+    "now": "Maintenant",
+    "moods": {
+      "anything": "de n’importe quoi",
+      "laugh": "de rire",
+      "cry": "de pleurer un peu",
+      "suspense": "de suspense",
+      "action": "d’action",
+      "scare": "d’avoir peur",
+      "romance": "de romance",
+      "otherWorld": "d’un autre monde",
+      "family": "d’un film en famille",
+      "trueStory": "d’une histoire vraie"
+    },
+    "toSpare": "${time} de marge",
+    "left": "encore ${time}",
+    "another": "Un autre",
+    "alsoOnTime": "Finissent aussi à temps",
+    "nothing": "Rien de tel ne finit avant ${time}.",
+    "shortest": "Le plus court dure ${time}.",
+    "giveTime": "Passer à ${time}",
+    "failed": "Impossible de charger les titres."
   }
 }

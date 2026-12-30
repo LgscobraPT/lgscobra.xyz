@@ -15,6 +15,17 @@
     "autoplayTrailers": "Беттердегі трейлерлер",
     "autoplayTrailersHint": "Фильм, сериал немесе аниме ашылғанда үзіндіні немесе трейлерді суретте ойнату"
   },
+  "whatNext": {
+    "watched": "Сіз көрдіңіз",
+    "sequel": "Оқиға жалғасады",
+    "saga": "Сол топтамадан",
+    "alike": "${title} ұнаса",
+    "genre": "${genre} жанрында тағы",
+    "director": "Сол режиссёр: ${name}",
+    "cast": "Сол актёр: ${name}",
+    "watchlist": "Тізіміңізде",
+    "loved": "Қатты ұнады"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2441,16 +2452,16 @@
     "audioOutputStereo": "Стерео",
     "audioNormalization": "Дыбыс деңгейін нормалау",
     "audioNormalizationDisablesPassthrough": "Дыбысты PCM-ге декодтайды; бұл қосулы кезде тікелей өткізу өшірулі",
-    "on": "",
-    "playback": "",
-    "picture": "",
-    "sound": "",
-    "moreSpeeds": "",
-    "fewerSpeeds": "",
-    "fit": "",
-    "fill": "",
-    "subtitleSize": "",
-    "subtitleTiming": ""
+    "on": "Қосулы",
+    "playback": "Ойнату",
+    "picture": "Сурет",
+    "sound": "Дыбыс",
+    "moreSpeeds": "Көбірек жылдамдық",
+    "fewerSpeeds": "Азырақ жылдамдық",
+    "fit": "Сыйдыру",
+    "fill": "Толтыру",
+    "subtitleSize": "Субтитр өлшемі",
+    "subtitleTiming": "Субтитр уақыты"
   },
   "performanceOverlay": {
     "color": "Түс",
@@ -2857,5 +2868,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "Қанша уақытың бар?",
+    "have": "${time} уақытым бар",
+    "feelLike": "және ${mood} келеді",
+    "until": "${time} дейін",
+    "now": "Қазір",
+    "moods": {
+      "anything": "бірдеңе көргім",
+      "laugh": "күлгім",
+      "cry": "аздап жылағым",
+      "suspense": "шиеленіс көргім",
+      "action": "экшен көргім",
+      "scare": "қорыққым",
+      "romance": "романтика көргім",
+      "otherWorld": "басқа әлемге кеткім",
+      "family": "отбасылық фильм көргім",
+      "trueStory": "шынайы оқиға көргім"
+    },
+    "toSpare": "${time} артылады",
+    "left": "${time} қалды",
+    "another": "Басқасы",
+    "alsoOnTime": "Бұлар да уақытында бітеді",
+    "nothing": "Мұндай ештеңе ${time} дейін бітпейді.",
+    "shortest": "Ең қысқасы ${time} созылады.",
+    "giveTime": "${time} ету",
+    "failed": "Атауларды жүктеу мүмкін болмады."
   }
 }

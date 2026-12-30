@@ -15,6 +15,17 @@
     "autoplayTrailers": "Tráileres en las fichas",
     "autoplayTrailersHint": "Reproducir un fragmento o el tráiler en la imagen al abrir una película, serie o anime"
   },
+  "whatNext": {
+    "watched": "Has visto",
+    "sequel": "La historia continúa",
+    "saga": "De la misma saga",
+    "alike": "Si te gustó ${title}",
+    "genre": "Más de ${genre}",
+    "director": "También de ${name}",
+    "cast": "También con ${name}",
+    "watchlist": "En tu lista",
+    "loved": "Me encantó"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2441,16 +2452,16 @@
     "audioOutputStereo": "Estéreo",
     "audioNormalization": "Normalizar volumen",
     "audioNormalizationDisablesPassthrough": "Decodifica el audio a PCM; la transferencia directa está desactivada mientras esta opción esté activa",
-    "on": "",
-    "playback": "",
-    "picture": "",
-    "sound": "",
-    "moreSpeeds": "",
-    "fewerSpeeds": "",
-    "fit": "",
-    "fill": "",
-    "subtitleSize": "",
-    "subtitleTiming": ""
+    "on": "Activado",
+    "playback": "Reproducción",
+    "picture": "Imagen",
+    "sound": "Sonido",
+    "moreSpeeds": "Más velocidades",
+    "fewerSpeeds": "Menos velocidades",
+    "fit": "Ajustar",
+    "fill": "Rellenar",
+    "subtitleSize": "Tamaño de los subtítulos",
+    "subtitleTiming": "Tiempo de los subtítulos"
   },
   "performanceOverlay": {
     "color": "Color",
@@ -2857,5 +2868,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "¿Cuánto tiempo tienes?",
+    "have": "Tengo ${time}",
+    "feelLike": "y me apetece ${mood}",
+    "until": "hasta las ${time}",
+    "now": "Ahora",
+    "moods": {
+      "anything": "cualquier cosa",
+      "laugh": "reírme",
+      "cry": "llorar un poco",
+      "suspense": "suspense",
+      "action": "acción",
+      "scare": "pasar miedo",
+      "romance": "romance",
+      "otherWorld": "ir a otro mundo",
+      "family": "algo en familia",
+      "trueStory": "una historia real"
+    },
+    "toSpare": "sobran ${time}",
+    "left": "quedan ${time}",
+    "another": "Otra",
+    "alsoOnTime": "También acaban a tiempo",
+    "nothing": "Nada así acaba antes de las ${time}.",
+    "shortest": "La más corta dura ${time}.",
+    "giveTime": "Poner ${time}",
+    "failed": "No se pudieron cargar los títulos."
   }
 }

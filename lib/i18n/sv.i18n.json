@@ -15,6 +15,17 @@
     "autoplayTrailers": "Trailrar på titelsidor",
     "autoplayTrailersHint": "Spela ett klipp eller trailern i bilden när du öppnar en film, serie eller anime"
   },
+  "whatNext": {
+    "watched": "Du såg",
+    "sequel": "Berättelsen fortsätter",
+    "saga": "Ur samma filmserie",
+    "alike": "Om du gillade ${title}",
+    "genre": "Mer i ${genre}",
+    "director": "Också av ${name}",
+    "cast": "Också med ${name}",
+    "watchlist": "På din lista",
+    "loved": "Älskade den"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2441,16 +2452,16 @@
     "audioOutputStereo": "Stereo",
     "audioNormalization": "Normalisera ljudstyrka",
     "audioNormalizationDisablesPassthrough": "Avkodar ljudet till PCM; genomströmning är av medan detta är på",
-    "on": "",
-    "playback": "",
-    "picture": "",
-    "sound": "",
-    "moreSpeeds": "",
-    "fewerSpeeds": "",
-    "fit": "",
-    "fill": "",
-    "subtitleSize": "",
-    "subtitleTiming": ""
+    "on": "På",
+    "playback": "Uppspelning",
+    "picture": "Bild",
+    "sound": "Ljud",
+    "moreSpeeds": "Fler hastigheter",
+    "fewerSpeeds": "Färre hastigheter",
+    "fit": "Anpassa",
+    "fill": "Fyll",
+    "subtitleSize": "Undertextstorlek",
+    "subtitleTiming": "Undertexttiming"
   },
   "performanceOverlay": {
     "color": "Färg",
@@ -2857,5 +2868,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "Hur mycket tid har du?",
+    "have": "Jag har ${time}",
+    "feelLike": "och känner för ${mood}",
+    "until": "till ${time}",
+    "now": "Nu",
+    "moods": {
+      "anything": "vad som helst",
+      "laugh": "ett skratt",
+      "cry": "något att gråta till",
+      "suspense": "spänning",
+      "action": "action",
+      "scare": "något läskigt",
+      "romance": "romantik",
+      "otherWorld": "en annan värld",
+      "family": "en familjefilm",
+      "trueStory": "en sann historia"
+    },
+    "toSpare": "${time} över",
+    "left": "${time} kvar",
+    "another": "En annan",
+    "alsoOnTime": "Slutar också i tid",
+    "nothing": "Inget sådant slutar före ${time}.",
+    "shortest": "Den kortaste tar ${time}.",
+    "giveTime": "Ändra till ${time}",
+    "failed": "Titlarna kunde inte läsas in."
   }
 }

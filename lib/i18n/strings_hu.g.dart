@@ -40,6 +40,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$hu cinema = _Translations$cinema$hu._(_root);
+	@override late final _Translations$whatNext$hu whatNext = _Translations$whatNext$hu._(_root);
 	@override late final _Translations$app$hu app = _Translations$app$hu._(_root);
 	@override late final _Translations$appIcon$hu appIcon = _Translations$appIcon$hu._(_root);
 	@override late final _Translations$auth$hu auth = _Translations$auth$hu._(_root);
@@ -95,6 +96,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$hu seerr = _Translations$seerr$hu._(_root);
 	@override late final _Translations$services$hu services = _Translations$services$hu._(_root);
 	@override late final _Translations$addServer$hu addServer = _Translations$addServer$hu._(_root);
+	@override late final _Translations$timePick$hu timePick = _Translations$timePick$hu._(_root);
 }
 
 // Path: cinema
@@ -106,6 +108,24 @@ class _Translations$cinema$hu extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Előzetesek a címoldalakon';
 	@override String get autoplayTrailersHint => 'Részlet vagy előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor';
+}
+
+// Path: whatNext
+class _Translations$whatNext$hu extends Translations$whatNext$en {
+	_Translations$whatNext$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Megnézted';
+	@override String get sequel => 'A történet folytatódik';
+	@override String get saga => 'Ugyanabból a sagából';
+	@override String alike({required Object title}) => 'Ha tetszett: ${title}';
+	@override String genre({required Object genre}) => 'Több ebből: ${genre}';
+	@override String director({required Object name}) => 'Szintén tőle: ${name}';
+	@override String cast({required Object name}) => 'Szintén vele: ${name}';
+	@override String get watchlist => 'A listádon';
+	@override String get loved => 'Imádtam';
 }
 
 // Path: app
@@ -2136,6 +2156,16 @@ class _Translations$videoSettings$hu extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => 'Sztereó';
 	@override String get audioNormalization => 'Hangerő normalizálása';
 	@override String get audioNormalizationDisablesPassthrough => 'PCM-mé dekódolja a hangot; a passthrough ki van kapcsolva, amíg ez be van kapcsolva';
+	@override String get on => 'Be';
+	@override String get playback => 'Lejátszás';
+	@override String get picture => 'Kép';
+	@override String get sound => 'Hang';
+	@override String get moreSpeeds => 'Több sebesség';
+	@override String get fewerSpeeds => 'Kevesebb sebesség';
+	@override String get fit => 'Illesztés';
+	@override String get fill => 'Kitöltés';
+	@override String get subtitleSize => 'Felirat mérete';
+	@override String get subtitleTiming => 'Felirat időzítése';
 }
 
 // Path: performanceOverlay
@@ -2498,6 +2528,29 @@ class _Translations$addServer$hu extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'A szerver egy másik gazdagépre irányított át. Add meg közvetlenül a végleges ${product} URL-t.';
 	@override String get redirectInsecure => 'A szerver HTTPS-ről nem biztonságos URL-re irányított át';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'A szerver nem támogatott URL-re irányított át. Add meg közvetlenül a végleges ${product} URL-t.';
+}
+
+// Path: timePick
+class _Translations$timePick$hu extends Translations$timePick$en {
+	_Translations$timePick$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Mennyi időd van?';
+	@override String have({required Object time}) => 'Van ${time} időm';
+	@override String feelLike({required Object mood}) => 'és ehhez van kedvem: ${mood}';
+	@override String until({required Object time}) => 'eddig: ${time}';
+	@override String get now => 'Most';
+	@override late final _Translations$timePick$moods$hu moods = _Translations$timePick$moods$hu._(_root);
+	@override String toSpare({required Object time}) => '${time} marad';
+	@override String left({required Object time}) => 'még ${time}';
+	@override String get another => 'Másikat';
+	@override String get alsoOnTime => 'Ezek is véget érnek időben';
+	@override String nothing({required Object time}) => 'Semmi ilyen nem ér véget ${time} előtt.';
+	@override String shortest({required Object time}) => 'A legrövidebb ${time}.';
+	@override String giveTime({required Object time}) => 'Legyen ${time}';
+	@override String get failed => 'A címeket nem sikerült betölteni.';
 }
 
 // Path: appIcon.names
@@ -3431,6 +3484,25 @@ class _Translations$services$libraryFilter$hu extends Translations$services$libr
 	@override String get noLibraries => 'Nincsenek elérhető könyvtárak';
 }
 
+// Path: timePick.moods
+class _Translations$timePick$moods$hu extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'bármi';
+	@override String get laugh => 'egy jó nevetés';
+	@override String get cry => 'egy jó sírás';
+	@override String get suspense => 'feszültség';
+	@override String get action => 'akció';
+	@override String get scare => 'borzongás';
+	@override String get romance => 'romantika';
+	@override String get otherWorld => 'egy másik világ';
+	@override String get family => 'egy családi film';
+	@override String get trueStory => 'egy igaz történet';
+}
+
 /// The flat map containing all translations for locale <hu>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3441,6 +3513,15 @@ extension on TranslationsHu {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Előzetesek a címoldalakon',
 			'cinema.autoplayTrailersHint' => 'Részlet vagy előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor',
+			'whatNext.watched' => 'Megnézted',
+			'whatNext.sequel' => 'A történet folytatódik',
+			'whatNext.saga' => 'Ugyanabból a sagából',
+			'whatNext.alike' => ({required Object title}) => 'Ha tetszett: ${title}',
+			'whatNext.genre' => ({required Object genre}) => 'Több ebből: ${genre}',
+			'whatNext.director' => ({required Object name}) => 'Szintén tőle: ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Szintén vele: ${name}',
+			'whatNext.watchlist' => 'A listádon',
+			'whatNext.loved' => 'Imádtam',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Alkalmazásikon',
 			'appIcon.defaultIcon' => 'Alapértelmezett',
@@ -3942,6 +4023,8 @@ extension on TranslationsHu {
 			'themeEditor.title' => 'Egyéni téma',
 			'themeEditor.startFrom' => 'Kiindulási téma',
 			'themeEditor.startFromDescription' => 'Az összes szín átmásolása egy másik témából',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Színek',
 			'themeEditor.preview' => 'Előnézet',
 			'themeEditor.slots.bg' => 'Háttér',
@@ -3951,8 +4034,6 @@ extension on TranslationsHu {
 			'themeEditor.slots.textMuted' => 'Másodlagos szöveg',
 			'themeEditor.slots.accent' => 'Kiemelőszín',
 			'themeEditor.opacity' => 'Átlátszatlanság',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB vagy #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Más témákból',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} – ${color}',
@@ -4456,6 +4537,8 @@ extension on TranslationsHu {
 			'profiles.continueButton' => 'Folytatás',
 			'profiles.pinsDontMatch' => 'A PIN-kódok nem egyeznek',
 			'profiles.tokenIdentityMismatch' => 'A Plex-profil tokenje nem a várt szerverhez tartozik',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => 'Kapcsolatok',
 			'connections.addConnection' => 'Kapcsolat hozzáadása',
 			'connections.addConnectionSubtitleNoProfile' => 'Jelentkezz be Plexszel, vagy csatlakoztass egy Jellyfin- vagy Emby-szervert',
@@ -4465,8 +4548,6 @@ extension on TranslationsHu {
 			'connections.accessDeniedOne' => ({required Object name}) => 'A(z) ${name} megtagadta a hozzáférést ettől a fióktól',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} szerver megtagadta a hozzáférést ettől a fióktól',
 			'connections.signInAgain' => 'Bejelentkezés újra',
-			_ => null,
-		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'A(z) ${product} kapcsolat szerkesztése',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => 'Adjon hozzá vagy távolítson el URL-eket a(z) ${serverName} esetén. A lgscobra.xyz a legkisebb késleltetésű, elérhető URL-t fogja használni.',
 			'accountPreferences.sectionTitle' => 'Fiókbeállítások',
@@ -4970,6 +5051,8 @@ extension on TranslationsHu {
 			'liveTv.manageRecording' => 'Felvétel kezelése',
 			'liveTv.cancelRecording' => 'Felvétel megszakítása',
 			'liveTv.cancelRecordingTitle' => 'Megszakítod ezt a felvételt?',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => 'A(z) ${title} nem kerül rögzítésre.',
 			'liveTv.deleteRule' => 'Szabály törlése',
 			'liveTv.deleteRuleTitle' => 'Törlöd a felvételi szabályt?',
@@ -4979,8 +5062,6 @@ extension on TranslationsHu {
 			'liveTv.dvrAdminRequired' => 'A DVR beállításokhoz adminisztrátori fiók szükséges',
 			'liveTv.recordingFailed' => 'Nem sikerült a felvétel ütemezése',
 			'liveTv.recordingTargetMissing' => 'Nem sikerült meghatározni a felvételi könyvtárat',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => 'A felvétel nem érhető el ehhez a műsorhoz',
 			'liveTv.recordingCancelled' => 'Felvétel megszakítva',
 			'liveTv.recordingRuleDeleted' => 'Felvételi szabály törölve',
@@ -5464,6 +5545,16 @@ extension on TranslationsHu {
 			'videoSettings.audioOutputStereo' => 'Sztereó',
 			'videoSettings.audioNormalization' => 'Hangerő normalizálása',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'PCM-mé dekódolja a hangot; a passthrough ki van kapcsolva, amíg ez be van kapcsolva',
+			'videoSettings.on' => 'Be',
+			'videoSettings.playback' => 'Lejátszás',
+			'videoSettings.picture' => 'Kép',
+			'videoSettings.sound' => 'Hang',
+			'videoSettings.moreSpeeds' => 'Több sebesség',
+			'videoSettings.fewerSpeeds' => 'Kevesebb sebesség',
+			'videoSettings.fit' => 'Illesztés',
+			'videoSettings.fill' => 'Kitöltés',
+			'videoSettings.subtitleSize' => 'Felirat mérete',
+			'videoSettings.subtitleTiming' => 'Felirat időzítése',
 			'performanceOverlay.color' => 'Szín',
 			'performanceOverlay.performance' => 'Teljesítmény',
 			'performanceOverlay.buffer' => 'Puffer',
@@ -5474,6 +5565,8 @@ extension on TranslationsHu {
 			'performanceOverlay.passthrough' => 'Passthrough',
 			'performanceOverlay.aspect' => 'Méretarány',
 			'performanceOverlay.rotation' => 'Forgatás',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'DV-forrás',
 			'performanceOverlay.dvPath' => 'DV-útvonal',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision-dekóder',
@@ -5493,8 +5586,6 @@ extension on TranslationsHu {
 			'performanceOverlay.renderFps' => 'Renderelési FPS',
 			'performanceOverlay.displayFps' => 'Kijelző-FPS',
 			'performanceOverlay.avSync' => 'A/V-szinkron',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.dropped' => 'Eldobva',
 			'performanceOverlay.dvRpus' => 'DV RPU-k',
 			'performanceOverlay.dvRpuAverage' => 'DV RPU-átlag',
@@ -5771,6 +5862,29 @@ extension on TranslationsHu {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'A szerver egy másik gazdagépre irányított át. Add meg közvetlenül a végleges ${product} URL-t.',
 			'addServer.redirectInsecure' => 'A szerver HTTPS-ről nem biztonságos URL-re irányított át',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'A szerver nem támogatott URL-re irányított át. Add meg közvetlenül a végleges ${product} URL-t.',
+			'timePick.homeTitle' => 'Mennyi időd van?',
+			'timePick.have' => ({required Object time}) => 'Van ${time} időm',
+			'timePick.feelLike' => ({required Object mood}) => 'és ehhez van kedvem: ${mood}',
+			'timePick.until' => ({required Object time}) => 'eddig: ${time}',
+			'timePick.now' => 'Most',
+			'timePick.moods.anything' => 'bármi',
+			'timePick.moods.laugh' => 'egy jó nevetés',
+			'timePick.moods.cry' => 'egy jó sírás',
+			'timePick.moods.suspense' => 'feszültség',
+			'timePick.moods.action' => 'akció',
+			'timePick.moods.scare' => 'borzongás',
+			'timePick.moods.romance' => 'romantika',
+			'timePick.moods.otherWorld' => 'egy másik világ',
+			'timePick.moods.family' => 'egy családi film',
+			'timePick.moods.trueStory' => 'egy igaz történet',
+			'timePick.toSpare' => ({required Object time}) => '${time} marad',
+			'timePick.left' => ({required Object time}) => 'még ${time}',
+			'timePick.another' => 'Másikat',
+			'timePick.alsoOnTime' => 'Ezek is véget érnek időben',
+			'timePick.nothing' => ({required Object time}) => 'Semmi ilyen nem ér véget ${time} előtt.',
+			'timePick.shortest' => ({required Object time}) => 'A legrövidebb ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Legyen ${time}',
+			'timePick.failed' => 'A címeket nem sikerült betölteni.',
 			_ => null,
 		};
 	}

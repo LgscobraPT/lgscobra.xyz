@@ -40,6 +40,7 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$fr cinema = _Translations$cinema$fr._(_root);
+	@override late final _Translations$whatNext$fr whatNext = _Translations$whatNext$fr._(_root);
 	@override late final _Translations$app$fr app = _Translations$app$fr._(_root);
 	@override late final _Translations$appIcon$fr appIcon = _Translations$appIcon$fr._(_root);
 	@override late final _Translations$auth$fr auth = _Translations$auth$fr._(_root);
@@ -95,6 +96,7 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$fr seerr = _Translations$seerr$fr._(_root);
 	@override late final _Translations$services$fr services = _Translations$services$fr._(_root);
 	@override late final _Translations$addServer$fr addServer = _Translations$addServer$fr._(_root);
+	@override late final _Translations$timePick$fr timePick = _Translations$timePick$fr._(_root);
 }
 
 // Path: cinema
@@ -106,6 +108,24 @@ class _Translations$cinema$fr extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Bandes-annonces sur les fiches';
 	@override String get autoplayTrailersHint => 'Lire un extrait ou la bande-annonce dans l\'image à l\'ouverture d\'un film, d\'une série ou d\'un anime';
+}
+
+// Path: whatNext
+class _Translations$whatNext$fr extends Translations$whatNext$en {
+	_Translations$whatNext$fr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Vous avez regardé';
+	@override String get sequel => 'L\'histoire continue';
+	@override String get saga => 'De la même saga';
+	@override String alike({required Object title}) => 'Si vous avez aimé ${title}';
+	@override String genre({required Object genre}) => 'Plus en ${genre}';
+	@override String director({required Object name}) => 'Aussi de ${name}';
+	@override String cast({required Object name}) => 'Aussi avec ${name}';
+	@override String get watchlist => 'Dans votre liste';
+	@override String get loved => 'J\'ai adoré';
 }
 
 // Path: app
@@ -2136,6 +2156,16 @@ class _Translations$videoSettings$fr extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => 'Stéréo';
 	@override String get audioNormalization => 'Normaliser le volume';
 	@override String get audioNormalizationDisablesPassthrough => 'Décode l’audio en PCM ; la transmission directe est désactivée tant que cette option est active';
+	@override String get on => 'Activé';
+	@override String get playback => 'Lecture';
+	@override String get picture => 'Image';
+	@override String get sound => 'Son';
+	@override String get moreSpeeds => 'Plus de vitesses';
+	@override String get fewerSpeeds => 'Moins de vitesses';
+	@override String get fit => 'Ajuster';
+	@override String get fill => 'Remplir';
+	@override String get subtitleSize => 'Taille des sous-titres';
+	@override String get subtitleTiming => 'Décalage des sous-titres';
 }
 
 // Path: performanceOverlay
@@ -2498,6 +2528,29 @@ class _Translations$addServer$fr extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Le serveur a redirigé vers un hôte différent. Saisissez directement l’URL finale du serveur ${product}.';
 	@override String get redirectInsecure => 'Le serveur a redirigé de HTTPS vers une URL non sécurisée';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Le serveur a redirigé vers une URL non prise en charge. Saisissez directement l’URL finale du serveur ${product}.';
+}
+
+// Path: timePick
+class _Translations$timePick$fr extends Translations$timePick$en {
+	_Translations$timePick$fr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Combien de temps avez-vous ?';
+	@override String have({required Object time}) => 'J’ai ${time}';
+	@override String feelLike({required Object mood}) => 'et j’ai envie ${mood}';
+	@override String until({required Object time}) => 'jusqu’à ${time}';
+	@override String get now => 'Maintenant';
+	@override late final _Translations$timePick$moods$fr moods = _Translations$timePick$moods$fr._(_root);
+	@override String toSpare({required Object time}) => '${time} de marge';
+	@override String left({required Object time}) => 'encore ${time}';
+	@override String get another => 'Un autre';
+	@override String get alsoOnTime => 'Finissent aussi à temps';
+	@override String nothing({required Object time}) => 'Rien de tel ne finit avant ${time}.';
+	@override String shortest({required Object time}) => 'Le plus court dure ${time}.';
+	@override String giveTime({required Object time}) => 'Passer à ${time}';
+	@override String get failed => 'Impossible de charger les titres.';
 }
 
 // Path: appIcon.names
@@ -3431,6 +3484,25 @@ class _Translations$services$libraryFilter$fr extends Translations$services$libr
 	@override String get noLibraries => 'Aucune bibliothèque disponible';
 }
 
+// Path: timePick.moods
+class _Translations$timePick$moods$fr extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$fr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'de n’importe quoi';
+	@override String get laugh => 'de rire';
+	@override String get cry => 'de pleurer un peu';
+	@override String get suspense => 'de suspense';
+	@override String get action => 'd’action';
+	@override String get scare => 'd’avoir peur';
+	@override String get romance => 'de romance';
+	@override String get otherWorld => 'd’un autre monde';
+	@override String get family => 'd’un film en famille';
+	@override String get trueStory => 'd’une histoire vraie';
+}
+
 /// The flat map containing all translations for locale <fr>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3441,6 +3513,15 @@ extension on TranslationsFr {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Bandes-annonces sur les fiches',
 			'cinema.autoplayTrailersHint' => 'Lire un extrait ou la bande-annonce dans l\'image à l\'ouverture d\'un film, d\'une série ou d\'un anime',
+			'whatNext.watched' => 'Vous avez regardé',
+			'whatNext.sequel' => 'L\'histoire continue',
+			'whatNext.saga' => 'De la même saga',
+			'whatNext.alike' => ({required Object title}) => 'Si vous avez aimé ${title}',
+			'whatNext.genre' => ({required Object genre}) => 'Plus en ${genre}',
+			'whatNext.director' => ({required Object name}) => 'Aussi de ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Aussi avec ${name}',
+			'whatNext.watchlist' => 'Dans votre liste',
+			'whatNext.loved' => 'J\'ai adoré',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Icône de l’application',
 			'appIcon.defaultIcon' => 'Par défaut',
@@ -3942,6 +4023,8 @@ extension on TranslationsFr {
 			'themeEditor.title' => 'Thème personnalisé',
 			'themeEditor.startFrom' => 'Partir d’un thème',
 			'themeEditor.startFromDescription' => 'Copier toutes les couleurs d’un autre thème',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Couleurs',
 			'themeEditor.preview' => 'Aperçu',
 			'themeEditor.slots.bg' => 'Arrière-plan',
@@ -3951,8 +4034,6 @@ extension on TranslationsFr {
 			'themeEditor.slots.textMuted' => 'Texte secondaire',
 			'themeEditor.slots.accent' => 'Accent',
 			'themeEditor.opacity' => 'Opacité',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB ou #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Dans les autres thèmes',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} du thème ${theme}',
@@ -4456,6 +4537,8 @@ extension on TranslationsFr {
 			'profiles.continueButton' => 'Continuer',
 			'profiles.pinsDontMatch' => 'Les PIN ne correspondent pas',
 			'profiles.tokenIdentityMismatch' => 'Le jeton du profil Plex correspond à un serveur inattendu',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => 'Connexions',
 			'connections.addConnection' => 'Ajouter une connexion',
 			'connections.addConnectionSubtitleNoProfile' => 'Connectez-vous avec Plex ou connectez un serveur Jellyfin ou Emby',
@@ -4465,8 +4548,6 @@ extension on TranslationsFr {
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} a refusé l\'accès à ce compte',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} serveurs ont refusé l\'accès à ce compte',
 			'connections.signInAgain' => 'Se reconnecter',
-			_ => null,
-		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Modifier la connexion ${product}',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => 'Ajoutez ou retirez des URL pour ${serverName}. lgscobra.xyz utilisera l\'URL joignable avec la latence la plus faible.',
 			'accountPreferences.sectionTitle' => 'Préférences du compte',
@@ -4970,6 +5051,8 @@ extension on TranslationsFr {
 			'liveTv.manageRecording' => 'Gérer l\'enregistrement',
 			'liveTv.cancelRecording' => 'Annuler l\'enregistrement',
 			'liveTv.cancelRecordingTitle' => 'Annuler cet enregistrement ?',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} ne sera plus enregistré.',
 			'liveTv.deleteRule' => 'Supprimer la règle',
 			'liveTv.deleteRuleTitle' => 'Supprimer la règle d\'enregistrement ?',
@@ -4979,8 +5062,6 @@ extension on TranslationsFr {
 			'liveTv.dvrAdminRequired' => 'Les paramètres DVR nécessitent un compte administrateur',
 			'liveTv.recordingFailed' => 'Impossible de programmer l\'enregistrement',
 			'liveTv.recordingTargetMissing' => 'Impossible de déterminer la bibliothèque d\'enregistrement',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => 'Enregistrement non disponible pour ce programme',
 			'liveTv.recordingCancelled' => 'Enregistrement annulé',
 			'liveTv.recordingRuleDeleted' => 'Règle d\'enregistrement supprimée',
@@ -5464,6 +5545,16 @@ extension on TranslationsFr {
 			'videoSettings.audioOutputStereo' => 'Stéréo',
 			'videoSettings.audioNormalization' => 'Normaliser le volume',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Décode l’audio en PCM ; la transmission directe est désactivée tant que cette option est active',
+			'videoSettings.on' => 'Activé',
+			'videoSettings.playback' => 'Lecture',
+			'videoSettings.picture' => 'Image',
+			'videoSettings.sound' => 'Son',
+			'videoSettings.moreSpeeds' => 'Plus de vitesses',
+			'videoSettings.fewerSpeeds' => 'Moins de vitesses',
+			'videoSettings.fit' => 'Ajuster',
+			'videoSettings.fill' => 'Remplir',
+			'videoSettings.subtitleSize' => 'Taille des sous-titres',
+			'videoSettings.subtitleTiming' => 'Décalage des sous-titres',
 			'performanceOverlay.color' => 'Couleur',
 			'performanceOverlay.performance' => 'Performances',
 			'performanceOverlay.buffer' => 'Tampon',
@@ -5474,6 +5565,8 @@ extension on TranslationsFr {
 			'performanceOverlay.passthrough' => 'Transmission directe',
 			'performanceOverlay.aspect' => 'Format',
 			'performanceOverlay.rotation' => 'Rotation',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'Source DV',
 			'performanceOverlay.dvPath' => 'Chemin DV',
 			'performanceOverlay.dvRouteDecoder' => 'Décodeur Dolby Vision',
@@ -5493,8 +5586,6 @@ extension on TranslationsFr {
 			'performanceOverlay.renderFps' => 'FPS rendu',
 			'performanceOverlay.displayFps' => 'FPS écran',
 			'performanceOverlay.avSync' => 'Synchro A/V',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.dropped' => 'Perdues',
 			'performanceOverlay.dvRpus' => 'DV RPU',
 			'performanceOverlay.dvRpuAverage' => 'Moy. DV RPU',
@@ -5771,6 +5862,29 @@ extension on TranslationsFr {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Le serveur a redirigé vers un hôte différent. Saisissez directement l’URL finale du serveur ${product}.',
 			'addServer.redirectInsecure' => 'Le serveur a redirigé de HTTPS vers une URL non sécurisée',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Le serveur a redirigé vers une URL non prise en charge. Saisissez directement l’URL finale du serveur ${product}.',
+			'timePick.homeTitle' => 'Combien de temps avez-vous ?',
+			'timePick.have' => ({required Object time}) => 'J’ai ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'et j’ai envie ${mood}',
+			'timePick.until' => ({required Object time}) => 'jusqu’à ${time}',
+			'timePick.now' => 'Maintenant',
+			'timePick.moods.anything' => 'de n’importe quoi',
+			'timePick.moods.laugh' => 'de rire',
+			'timePick.moods.cry' => 'de pleurer un peu',
+			'timePick.moods.suspense' => 'de suspense',
+			'timePick.moods.action' => 'd’action',
+			'timePick.moods.scare' => 'd’avoir peur',
+			'timePick.moods.romance' => 'de romance',
+			'timePick.moods.otherWorld' => 'd’un autre monde',
+			'timePick.moods.family' => 'd’un film en famille',
+			'timePick.moods.trueStory' => 'd’une histoire vraie',
+			'timePick.toSpare' => ({required Object time}) => '${time} de marge',
+			'timePick.left' => ({required Object time}) => 'encore ${time}',
+			'timePick.another' => 'Un autre',
+			'timePick.alsoOnTime' => 'Finissent aussi à temps',
+			'timePick.nothing' => ({required Object time}) => 'Rien de tel ne finit avant ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'Le plus court dure ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Passer à ${time}',
+			'timePick.failed' => 'Impossible de charger les titres.',
 			_ => null,
 		};
 	}

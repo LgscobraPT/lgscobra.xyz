@@ -40,6 +40,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$nb cinema = _Translations$cinema$nb._(_root);
+	@override late final _Translations$whatNext$nb whatNext = _Translations$whatNext$nb._(_root);
 	@override late final _Translations$app$nb app = _Translations$app$nb._(_root);
 	@override late final _Translations$appIcon$nb appIcon = _Translations$appIcon$nb._(_root);
 	@override late final _Translations$auth$nb auth = _Translations$auth$nb._(_root);
@@ -95,6 +96,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$nb seerr = _Translations$seerr$nb._(_root);
 	@override late final _Translations$services$nb services = _Translations$services$nb._(_root);
 	@override late final _Translations$addServer$nb addServer = _Translations$addServer$nb._(_root);
+	@override late final _Translations$timePick$nb timePick = _Translations$timePick$nb._(_root);
 }
 
 // Path: cinema
@@ -106,6 +108,24 @@ class _Translations$cinema$nb extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Trailere på tittelsider';
 	@override String get autoplayTrailersHint => 'Spill et klipp eller traileren i bildet når du åpner en film, serie eller anime';
+}
+
+// Path: whatNext
+class _Translations$whatNext$nb extends Translations$whatNext$en {
+	_Translations$whatNext$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Du så';
+	@override String get sequel => 'Historien fortsetter';
+	@override String get saga => 'Fra samme filmserie';
+	@override String alike({required Object title}) => 'Hvis du likte ${title}';
+	@override String genre({required Object genre}) => 'Mer i ${genre}';
+	@override String director({required Object name}) => 'Også av ${name}';
+	@override String cast({required Object name}) => 'Også med ${name}';
+	@override String get watchlist => 'På listen din';
+	@override String get loved => 'Elsket den';
 }
 
 // Path: app
@@ -2136,6 +2156,16 @@ class _Translations$videoSettings$nb extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => 'Stereo';
 	@override String get audioNormalization => 'Normaliser lydstyrke';
 	@override String get audioNormalizationDisablesPassthrough => 'Dekoder lyd til PCM; direkte lydutgang er av mens dette er på';
+	@override String get on => 'På';
+	@override String get playback => 'Avspilling';
+	@override String get picture => 'Bilde';
+	@override String get sound => 'Lyd';
+	@override String get moreSpeeds => 'Flere hastigheter';
+	@override String get fewerSpeeds => 'Færre hastigheter';
+	@override String get fit => 'Tilpass';
+	@override String get fill => 'Fyll';
+	@override String get subtitleSize => 'Undertekststørrelse';
+	@override String get subtitleTiming => 'Timing for undertekster';
 }
 
 // Path: performanceOverlay
@@ -2498,6 +2528,29 @@ class _Translations$addServer$nb extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Serveren omdirigerte til en annen vert. Angi den endelige ${product}-URL-en direkte.';
 	@override String get redirectInsecure => 'Serveren omdirigerte fra HTTPS til en usikker URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Serveren omdirigerte til en URL som ikke støttes. Angi den endelige ${product}-URL-en direkte.';
+}
+
+// Path: timePick
+class _Translations$timePick$nb extends Translations$timePick$en {
+	_Translations$timePick$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Hvor mye tid har du?';
+	@override String have({required Object time}) => 'Jeg har ${time}';
+	@override String feelLike({required Object mood}) => 'og har lyst på ${mood}';
+	@override String until({required Object time}) => 'til ${time}';
+	@override String get now => 'Nå';
+	@override late final _Translations$timePick$moods$nb moods = _Translations$timePick$moods$nb._(_root);
+	@override String toSpare({required Object time}) => '${time} til overs';
+	@override String left({required Object time}) => '${time} igjen';
+	@override String get another => 'En annen';
+	@override String get alsoOnTime => 'Slutter også i tide';
+	@override String nothing({required Object time}) => 'Ingenting slikt slutter før ${time}.';
+	@override String shortest({required Object time}) => 'Den korteste varer ${time}.';
+	@override String giveTime({required Object time}) => 'Endre til ${time}';
+	@override String get failed => 'Titlene kunne ikke lastes inn.';
 }
 
 // Path: appIcon.names
@@ -3431,6 +3484,25 @@ class _Translations$services$libraryFilter$nb extends Translations$services$libr
 	@override String get noLibraries => 'Ingen biblioteker tilgjengelige';
 }
 
+// Path: timePick.moods
+class _Translations$timePick$moods$nb extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'hva som helst';
+	@override String get laugh => 'en god latter';
+	@override String get cry => 'noe å gråte til';
+	@override String get suspense => 'spenning';
+	@override String get action => 'action';
+	@override String get scare => 'noe skummelt';
+	@override String get romance => 'romantikk';
+	@override String get otherWorld => 'en annen verden';
+	@override String get family => 'en familiefilm';
+	@override String get trueStory => 'en sann historie';
+}
+
 /// The flat map containing all translations for locale <nb>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3441,6 +3513,15 @@ extension on TranslationsNb {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Trailere på tittelsider',
 			'cinema.autoplayTrailersHint' => 'Spill et klipp eller traileren i bildet når du åpner en film, serie eller anime',
+			'whatNext.watched' => 'Du så',
+			'whatNext.sequel' => 'Historien fortsetter',
+			'whatNext.saga' => 'Fra samme filmserie',
+			'whatNext.alike' => ({required Object title}) => 'Hvis du likte ${title}',
+			'whatNext.genre' => ({required Object genre}) => 'Mer i ${genre}',
+			'whatNext.director' => ({required Object name}) => 'Også av ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Også med ${name}',
+			'whatNext.watchlist' => 'På listen din',
+			'whatNext.loved' => 'Elsket den',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Appikon',
 			'appIcon.defaultIcon' => 'Standard',
@@ -3942,6 +4023,8 @@ extension on TranslationsNb {
 			'themeEditor.title' => 'Egendefinert tema',
 			'themeEditor.startFrom' => 'Start fra',
 			'themeEditor.startFromDescription' => 'Kopier alle fargene fra et annet tema',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Farger',
 			'themeEditor.preview' => 'Forhåndsvisning',
 			'themeEditor.slots.bg' => 'Bakgrunn',
@@ -3951,8 +4034,6 @@ extension on TranslationsNb {
 			'themeEditor.slots.textMuted' => 'Sekundærtekst',
 			'themeEditor.slots.accent' => 'Aksent',
 			'themeEditor.opacity' => 'Opasitet',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB eller #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Fra andre temaer',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} (${theme})',
@@ -4456,6 +4537,8 @@ extension on TranslationsNb {
 			'profiles.continueButton' => 'Fortsett',
 			'profiles.pinsDontMatch' => 'PIN-ene samsvarer ikke',
 			'profiles.tokenIdentityMismatch' => 'Plex-profiltokenet ble knyttet til en uventet server',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => 'Tilkoblinger',
 			'connections.addConnection' => 'Legg til tilkobling',
 			'connections.addConnectionSubtitleNoProfile' => 'Logg inn med Plex eller koble til en Jellyfin- eller Emby-server',
@@ -4465,8 +4548,6 @@ extension on TranslationsNb {
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} nektet tilgang for denne kontoen',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servere nektet tilgang for denne kontoen',
 			'connections.signInAgain' => 'Logg inn igjen',
-			_ => null,
-		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Rediger ${product}-tilkobling',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => 'Legg til eller fjern URL-er for ${serverName}. lgscobra.xyz vil bruke den nåbare URL-en med lavest ventetid.',
 			'accountPreferences.sectionTitle' => 'Kontoinnstillinger',
@@ -4970,6 +5051,8 @@ extension on TranslationsNb {
 			'liveTv.manageRecording' => 'Administrer opptak',
 			'liveTv.cancelRecording' => 'Avbryt opptak',
 			'liveTv.cancelRecordingTitle' => 'Avbryte dette opptaket?',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} blir ikke lenger tatt opp.',
 			'liveTv.deleteRule' => 'Slett regel',
 			'liveTv.deleteRuleTitle' => 'Slette opptaksregel?',
@@ -4979,8 +5062,6 @@ extension on TranslationsNb {
 			'liveTv.dvrAdminRequired' => 'DVR-innstillinger krever en administratorkonto',
 			'liveTv.recordingFailed' => 'Kunne ikke planlegge opptak',
 			'liveTv.recordingTargetMissing' => 'Kunne ikke finne opptaksbibliotek',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => 'Opptak er ikke tilgjengelig for dette programmet',
 			'liveTv.recordingCancelled' => 'Opptak avbrutt',
 			'liveTv.recordingRuleDeleted' => 'Opptaksregel slettet',
@@ -5464,6 +5545,16 @@ extension on TranslationsNb {
 			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Normaliser lydstyrke',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Dekoder lyd til PCM; direkte lydutgang er av mens dette er på',
+			'videoSettings.on' => 'På',
+			'videoSettings.playback' => 'Avspilling',
+			'videoSettings.picture' => 'Bilde',
+			'videoSettings.sound' => 'Lyd',
+			'videoSettings.moreSpeeds' => 'Flere hastigheter',
+			'videoSettings.fewerSpeeds' => 'Færre hastigheter',
+			'videoSettings.fit' => 'Tilpass',
+			'videoSettings.fill' => 'Fyll',
+			'videoSettings.subtitleSize' => 'Undertekststørrelse',
+			'videoSettings.subtitleTiming' => 'Timing for undertekster',
 			'performanceOverlay.color' => 'Farge',
 			'performanceOverlay.performance' => 'Ytelse',
 			'performanceOverlay.buffer' => 'Buffer',
@@ -5474,6 +5565,8 @@ extension on TranslationsNb {
 			'performanceOverlay.passthrough' => 'Direkte utgang',
 			'performanceOverlay.aspect' => 'Format',
 			'performanceOverlay.rotation' => 'Rotasjon',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'DV-kilde',
 			'performanceOverlay.dvPath' => 'DV-sti',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision-dekoder',
@@ -5493,8 +5586,6 @@ extension on TranslationsNb {
 			'performanceOverlay.renderFps' => 'Gjengivelses-FPS',
 			'performanceOverlay.displayFps' => 'Skjerm-FPS',
 			'performanceOverlay.avSync' => 'A/V-synk',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.dropped' => 'Tapte',
 			'performanceOverlay.dvRpus' => 'DV RPU-er',
 			'performanceOverlay.dvRpuAverage' => 'DV RPU snitt',
@@ -5771,6 +5862,29 @@ extension on TranslationsNb {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Serveren omdirigerte til en annen vert. Angi den endelige ${product}-URL-en direkte.',
 			'addServer.redirectInsecure' => 'Serveren omdirigerte fra HTTPS til en usikker URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Serveren omdirigerte til en URL som ikke støttes. Angi den endelige ${product}-URL-en direkte.',
+			'timePick.homeTitle' => 'Hvor mye tid har du?',
+			'timePick.have' => ({required Object time}) => 'Jeg har ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'og har lyst på ${mood}',
+			'timePick.until' => ({required Object time}) => 'til ${time}',
+			'timePick.now' => 'Nå',
+			'timePick.moods.anything' => 'hva som helst',
+			'timePick.moods.laugh' => 'en god latter',
+			'timePick.moods.cry' => 'noe å gråte til',
+			'timePick.moods.suspense' => 'spenning',
+			'timePick.moods.action' => 'action',
+			'timePick.moods.scare' => 'noe skummelt',
+			'timePick.moods.romance' => 'romantikk',
+			'timePick.moods.otherWorld' => 'en annen verden',
+			'timePick.moods.family' => 'en familiefilm',
+			'timePick.moods.trueStory' => 'en sann historie',
+			'timePick.toSpare' => ({required Object time}) => '${time} til overs',
+			'timePick.left' => ({required Object time}) => '${time} igjen',
+			'timePick.another' => 'En annen',
+			'timePick.alsoOnTime' => 'Slutter også i tide',
+			'timePick.nothing' => ({required Object time}) => 'Ingenting slikt slutter før ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'Den korteste varer ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Endre til ${time}',
+			'timePick.failed' => 'Titlene kunne ikke lastes inn.',
 			_ => null,
 		};
 	}

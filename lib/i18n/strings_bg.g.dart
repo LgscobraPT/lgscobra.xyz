@@ -40,6 +40,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$bg cinema = _Translations$cinema$bg._(_root);
+	@override late final _Translations$whatNext$bg whatNext = _Translations$whatNext$bg._(_root);
 	@override late final _Translations$app$bg app = _Translations$app$bg._(_root);
 	@override late final _Translations$appIcon$bg appIcon = _Translations$appIcon$bg._(_root);
 	@override late final _Translations$auth$bg auth = _Translations$auth$bg._(_root);
@@ -95,6 +96,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$bg seerr = _Translations$seerr$bg._(_root);
 	@override late final _Translations$services$bg services = _Translations$services$bg._(_root);
 	@override late final _Translations$addServer$bg addServer = _Translations$addServer$bg._(_root);
+	@override late final _Translations$timePick$bg timePick = _Translations$timePick$bg._(_root);
 }
 
 // Path: cinema
@@ -106,6 +108,24 @@ class _Translations$cinema$bg extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Трейлъри на страниците';
 	@override String get autoplayTrailersHint => 'Пускай откъс или трейлър в картината при отваряне на филм, сериал или аниме';
+}
+
+// Path: whatNext
+class _Translations$whatNext$bg extends Translations$whatNext$en {
+	_Translations$whatNext$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Гледахте';
+	@override String get sequel => 'Историята продължава';
+	@override String get saga => 'От същата сага';
+	@override String alike({required Object title}) => 'Ако ви хареса „${title}“';
+	@override String genre({required Object genre}) => 'Още в ${genre}';
+	@override String director({required Object name}) => 'Също от ${name}';
+	@override String cast({required Object name}) => 'Също с ${name}';
+	@override String get watchlist => 'Във вашия списък';
+	@override String get loved => 'Страхотен';
 }
 
 // Path: app
@@ -2136,6 +2156,16 @@ class _Translations$videoSettings$bg extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => 'Стерео';
 	@override String get audioNormalization => 'Нормализиране на силата на звука';
 	@override String get audioNormalizationDisablesPassthrough => 'Декодира аудиото до PCM; директното предаване е изключено, докато това е включено';
+	@override String get on => 'Вкл.';
+	@override String get playback => 'Възпроизвеждане';
+	@override String get picture => 'Картина';
+	@override String get sound => 'Звук';
+	@override String get moreSpeeds => 'Още скорости';
+	@override String get fewerSpeeds => 'По-малко скорости';
+	@override String get fit => 'Побиране';
+	@override String get fill => 'Запълване';
+	@override String get subtitleSize => 'Размер на субтитрите';
+	@override String get subtitleTiming => 'Време на субтитрите';
 }
 
 // Path: performanceOverlay
@@ -2498,6 +2528,29 @@ class _Translations$addServer$bg extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Сървърът пренасочи към друг хост. Въведете директно крайния URL на ${product}.';
 	@override String get redirectInsecure => 'Сървърът пренасочи от HTTPS към незащитен URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Сървърът пренасочи към неподдържан URL. Въведете директно крайния URL на ${product}.';
+}
+
+// Path: timePick
+class _Translations$timePick$bg extends Translations$timePick$en {
+	_Translations$timePick$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'С колко време разполагаш?';
+	@override String have({required Object time}) => 'Имам ${time}';
+	@override String feelLike({required Object mood}) => 'и ми се гледа ${mood}';
+	@override String until({required Object time}) => 'до ${time}';
+	@override String get now => 'Сега';
+	@override late final _Translations$timePick$moods$bg moods = _Translations$timePick$moods$bg._(_root);
+	@override String toSpare({required Object time}) => '${time} в запас';
+	@override String left({required Object time}) => 'остават ${time}';
+	@override String get another => 'Друго';
+	@override String get alsoOnTime => 'Също свършват навреме';
+	@override String nothing({required Object time}) => 'Нищо такова не свършва преди ${time}.';
+	@override String shortest({required Object time}) => 'Най-краткото е ${time}.';
+	@override String giveTime({required Object time}) => 'Задай ${time}';
+	@override String get failed => 'Заглавията не можаха да се заредят.';
 }
 
 // Path: appIcon.names
@@ -3431,6 +3484,25 @@ class _Translations$services$libraryFilter$bg extends Translations$services$libr
 	@override String get noLibraries => 'Няма налични библиотеки';
 }
 
+// Path: timePick.moods
+class _Translations$timePick$moods$bg extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'каквото и да е';
+	@override String get laugh => 'нещо смешно';
+	@override String get cry => 'нещо трогателно';
+	@override String get suspense => 'нещо напрегнато';
+	@override String get action => 'екшън';
+	@override String get scare => 'нещо страшно';
+	@override String get romance => 'нещо романтично';
+	@override String get otherWorld => 'нещо от друг свят';
+	@override String get family => 'нещо семейно';
+	@override String get trueStory => 'истинска история';
+}
+
 /// The flat map containing all translations for locale <bg>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3441,6 +3513,15 @@ extension on TranslationsBg {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Трейлъри на страниците',
 			'cinema.autoplayTrailersHint' => 'Пускай откъс или трейлър в картината при отваряне на филм, сериал или аниме',
+			'whatNext.watched' => 'Гледахте',
+			'whatNext.sequel' => 'Историята продължава',
+			'whatNext.saga' => 'От същата сага',
+			'whatNext.alike' => ({required Object title}) => 'Ако ви хареса „${title}“',
+			'whatNext.genre' => ({required Object genre}) => 'Още в ${genre}',
+			'whatNext.director' => ({required Object name}) => 'Също от ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Също с ${name}',
+			'whatNext.watchlist' => 'Във вашия списък',
+			'whatNext.loved' => 'Страхотен',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Икона на приложението',
 			'appIcon.defaultIcon' => 'По подразбиране',
@@ -3942,6 +4023,8 @@ extension on TranslationsBg {
 			'themeEditor.title' => 'Персонализирана тема',
 			'themeEditor.startFrom' => 'Започни от',
 			'themeEditor.startFromDescription' => 'Копирай всички цветове от друга тема',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Цветове',
 			'themeEditor.preview' => 'Визуализация',
 			'themeEditor.slots.bg' => 'Фон',
@@ -3951,8 +4034,6 @@ extension on TranslationsBg {
 			'themeEditor.slots.textMuted' => 'Вторичен текст',
 			'themeEditor.slots.accent' => 'Акцент',
 			'themeEditor.opacity' => 'Непрозрачност',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB или #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'От други теми',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} (${theme})',
@@ -4456,6 +4537,8 @@ extension on TranslationsBg {
 			'profiles.continueButton' => 'Продължи',
 			'profiles.pinsDontMatch' => 'PIN кодовете не съвпадат',
 			'profiles.tokenIdentityMismatch' => 'Токенът на профила в Plex съответства на неочакван сървър',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => 'Връзки',
 			'connections.addConnection' => 'Добави връзка',
 			'connections.addConnectionSubtitleNoProfile' => 'Влезте с Plex или свържете Jellyfin или Emby сървър',
@@ -4465,8 +4548,6 @@ extension on TranslationsBg {
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} отказа достъп за този профил',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} сървъра отказаха достъп за този профил',
 			'connections.signInAgain' => 'Влез отново',
-			_ => null,
-		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Редактирай връзката с ${product}',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => 'Добавете или премахнете URL адреси за ${serverName}. lgscobra.xyz ще използва достъпния URL адрес с най-ниска латентност.',
 			'accountPreferences.sectionTitle' => 'Предпочитания на акаунта',
@@ -4970,6 +5051,8 @@ extension on TranslationsBg {
 			'liveTv.manageRecording' => 'Управление на запис',
 			'liveTv.cancelRecording' => 'Отмени запис',
 			'liveTv.cancelRecordingTitle' => 'Да се отмени ли този запис?',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} вече няма да се записва.',
 			'liveTv.deleteRule' => 'Изтрий правило',
 			'liveTv.deleteRuleTitle' => 'Да се изтрие ли правилото за запис?',
@@ -4979,8 +5062,6 @@ extension on TranslationsBg {
 			'liveTv.dvrAdminRequired' => 'DVR настройките изискват администраторски акаунт',
 			'liveTv.recordingFailed' => 'Записът не можа да бъде планиран',
 			'liveTv.recordingTargetMissing' => 'Не може да се определи библиотеката за запис',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => 'Записът не е наличен за тази програма',
 			'liveTv.recordingCancelled' => 'Записът е отменен',
 			'liveTv.recordingRuleDeleted' => 'Правилото за запис е изтрито',
@@ -5464,6 +5545,16 @@ extension on TranslationsBg {
 			'videoSettings.audioOutputStereo' => 'Стерео',
 			'videoSettings.audioNormalization' => 'Нормализиране на силата на звука',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Декодира аудиото до PCM; директното предаване е изключено, докато това е включено',
+			'videoSettings.on' => 'Вкл.',
+			'videoSettings.playback' => 'Възпроизвеждане',
+			'videoSettings.picture' => 'Картина',
+			'videoSettings.sound' => 'Звук',
+			'videoSettings.moreSpeeds' => 'Още скорости',
+			'videoSettings.fewerSpeeds' => 'По-малко скорости',
+			'videoSettings.fit' => 'Побиране',
+			'videoSettings.fill' => 'Запълване',
+			'videoSettings.subtitleSize' => 'Размер на субтитрите',
+			'videoSettings.subtitleTiming' => 'Време на субтитрите',
 			'performanceOverlay.color' => 'Цвят',
 			'performanceOverlay.performance' => 'Производителност',
 			'performanceOverlay.buffer' => 'Буфер',
@@ -5474,6 +5565,8 @@ extension on TranslationsBg {
 			'performanceOverlay.passthrough' => 'Директно предаване',
 			'performanceOverlay.aspect' => 'Съотношение',
 			'performanceOverlay.rotation' => 'Завъртане',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'DV източник',
 			'performanceOverlay.dvPath' => 'DV път',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision декодер',
@@ -5493,8 +5586,6 @@ extension on TranslationsBg {
 			'performanceOverlay.renderFps' => 'FPS при изобразяване',
 			'performanceOverlay.displayFps' => 'FPS на дисплея',
 			'performanceOverlay.avSync' => 'A/V синхр.',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.dropped' => 'Пропуснати кадри',
 			'performanceOverlay.dvRpus' => 'DV RPU',
 			'performanceOverlay.dvRpuAverage' => 'Средно DV RPU',
@@ -5771,6 +5862,29 @@ extension on TranslationsBg {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Сървърът пренасочи към друг хост. Въведете директно крайния URL на ${product}.',
 			'addServer.redirectInsecure' => 'Сървърът пренасочи от HTTPS към незащитен URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Сървърът пренасочи към неподдържан URL. Въведете директно крайния URL на ${product}.',
+			'timePick.homeTitle' => 'С колко време разполагаш?',
+			'timePick.have' => ({required Object time}) => 'Имам ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'и ми се гледа ${mood}',
+			'timePick.until' => ({required Object time}) => 'до ${time}',
+			'timePick.now' => 'Сега',
+			'timePick.moods.anything' => 'каквото и да е',
+			'timePick.moods.laugh' => 'нещо смешно',
+			'timePick.moods.cry' => 'нещо трогателно',
+			'timePick.moods.suspense' => 'нещо напрегнато',
+			'timePick.moods.action' => 'екшън',
+			'timePick.moods.scare' => 'нещо страшно',
+			'timePick.moods.romance' => 'нещо романтично',
+			'timePick.moods.otherWorld' => 'нещо от друг свят',
+			'timePick.moods.family' => 'нещо семейно',
+			'timePick.moods.trueStory' => 'истинска история',
+			'timePick.toSpare' => ({required Object time}) => '${time} в запас',
+			'timePick.left' => ({required Object time}) => 'остават ${time}',
+			'timePick.another' => 'Друго',
+			'timePick.alsoOnTime' => 'Също свършват навреме',
+			'timePick.nothing' => ({required Object time}) => 'Нищо такова не свършва преди ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'Най-краткото е ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Задай ${time}',
+			'timePick.failed' => 'Заглавията не можаха да се заредят.',
 			_ => null,
 		};
 	}

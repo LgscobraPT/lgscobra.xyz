@@ -41,6 +41,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 
 	// Translations
 	@override late final _Translations$cinema$zh_Hant cinema = _Translations$cinema$zh_Hant._(_root);
+	@override late final _Translations$whatNext$zh_Hant whatNext = _Translations$whatNext$zh_Hant._(_root);
 	@override late final _Translations$app$zh_Hant app = _Translations$app$zh_Hant._(_root);
 	@override late final _Translations$appIcon$zh_Hant appIcon = _Translations$appIcon$zh_Hant._(_root);
 	@override late final _Translations$auth$zh_Hant auth = _Translations$auth$zh_Hant._(_root);
@@ -96,6 +97,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$seerr$zh_Hant seerr = _Translations$seerr$zh_Hant._(_root);
 	@override late final _Translations$services$zh_Hant services = _Translations$services$zh_Hant._(_root);
 	@override late final _Translations$addServer$zh_Hant addServer = _Translations$addServer$zh_Hant._(_root);
+	@override late final _Translations$timePick$zh_Hant timePick = _Translations$timePick$zh_Hant._(_root);
 }
 
 // Path: cinema
@@ -107,6 +109,24 @@ class _Translations$cinema$zh_Hant extends Translations$cinema$zh {
 	// Translations
 	@override String get autoplayTrailers => '作品頁面預告片';
 	@override String get autoplayTrailersHint => '開啟電影、影集或動漫時，在畫面中播放片段或預告片';
+}
+
+// Path: whatNext
+class _Translations$whatNext$zh_Hant extends Translations$whatNext$zh {
+	_Translations$whatNext$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => '你看完了';
+	@override String get sequel => '故事仍在繼續';
+	@override String get saga => '同一系列';
+	@override String alike({required Object title}) => '如果你喜歡《${title}》';
+	@override String genre({required Object genre}) => '更多${genre}';
+	@override String director({required Object name}) => '同為 ${name} 執導';
+	@override String cast({required Object name}) => '同有 ${name} 演出';
+	@override String get watchlist => '在你的待看清單中';
+	@override String get loved => '很喜歡';
 }
 
 // Path: app
@@ -2127,6 +2147,16 @@ class _Translations$videoSettings$zh_Hant extends Translations$videoSettings$zh 
 	@override String get audioOutputStereo => '立體聲';
 	@override String get audioNormalization => '音量標準化';
 	@override String get audioNormalizationDisablesPassthrough => '將音訊解碼為 PCM；開啟時直通關閉';
+	@override String get on => '開';
+	@override String get playback => '播放';
+	@override String get picture => '畫面';
+	@override String get sound => '聲音';
+	@override String get moreSpeeds => '更多速度';
+	@override String get fewerSpeeds => '收起速度';
+	@override String get fit => '適應';
+	@override String get fill => '填滿';
+	@override String get subtitleSize => '字幕大小';
+	@override String get subtitleTiming => '字幕時間';
 }
 
 // Path: performanceOverlay
@@ -2489,6 +2519,29 @@ class _Translations$addServer$zh_Hant extends Translations$addServer$zh {
 	@override String redirectDifferentHost({required Object product}) => '伺服器重新導向至不同的主機。請直接輸入最終的 ${product} URL。';
 	@override String get redirectInsecure => '伺服器從 HTTPS 重新導向至不安全的 URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '伺服器重新導向至不支援的 URL。請直接輸入最終的 ${product} URL。';
+}
+
+// Path: timePick
+class _Translations$timePick$zh_Hant extends Translations$timePick$zh {
+	_Translations$timePick$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => '你有多少時間？';
+	@override String have({required Object time}) => '我有${time}';
+	@override String feelLike({required Object mood}) => '想看${mood}';
+	@override String until({required Object time}) => '到${time}';
+	@override String get now => '現在';
+	@override late final _Translations$timePick$moods$zh_Hant moods = _Translations$timePick$moods$zh_Hant._(_root);
+	@override String toSpare({required Object time}) => '還餘${time}';
+	@override String left({required Object time}) => '還剩${time}';
+	@override String get another => '換一個';
+	@override String get alsoOnTime => '這些也能準時看完';
+	@override String nothing({required Object time}) => '沒有這類影片能在${time}前結束。';
+	@override String shortest({required Object time}) => '最短的一部要${time}。';
+	@override String giveTime({required Object time}) => '改為${time}';
+	@override String get failed => '無法載入影片。';
 }
 
 // Path: appIcon.names
@@ -3420,6 +3473,25 @@ class _Translations$services$libraryFilter$zh_Hant extends Translations$services
 	@override String get noLibraries => '沒有可用的媒體庫';
 }
 
+// Path: timePick.moods
+class _Translations$timePick$moods$zh_Hant extends Translations$timePick$moods$zh {
+	_Translations$timePick$moods$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => '什麼都行';
+	@override String get laugh => '好笑的';
+	@override String get cry => '感人的';
+	@override String get suspense => '懸疑的';
+	@override String get action => '動作片';
+	@override String get scare => '嚇人的';
+	@override String get romance => '愛情片';
+	@override String get otherWorld => '另一個世界';
+	@override String get family => '闔家觀賞的';
+	@override String get trueStory => '真實故事';
+}
+
 /// The flat map containing all translations for locale <zh-Hant>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3430,6 +3502,15 @@ extension on TranslationsZhHant {
 		return switch (path) {
 			'cinema.autoplayTrailers' => '作品頁面預告片',
 			'cinema.autoplayTrailersHint' => '開啟電影、影集或動漫時，在畫面中播放片段或預告片',
+			'whatNext.watched' => '你看完了',
+			'whatNext.sequel' => '故事仍在繼續',
+			'whatNext.saga' => '同一系列',
+			'whatNext.alike' => ({required Object title}) => '如果你喜歡《${title}》',
+			'whatNext.genre' => ({required Object genre}) => '更多${genre}',
+			'whatNext.director' => ({required Object name}) => '同為 ${name} 執導',
+			'whatNext.cast' => ({required Object name}) => '同有 ${name} 演出',
+			'whatNext.watchlist' => '在你的待看清單中',
+			'whatNext.loved' => '很喜歡',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => '應用程式圖示',
 			'appIcon.defaultIcon' => '預設',
@@ -3931,6 +4012,8 @@ extension on TranslationsZhHant {
 			'themeEditor.title' => '自訂主題',
 			'themeEditor.startFrom' => '從現有主題開始',
 			'themeEditor.startFromDescription' => '從其他主題複製所有顏色',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => '顏色',
 			'themeEditor.preview' => '預覽',
 			'themeEditor.slots.bg' => '背景',
@@ -3940,8 +4023,6 @@ extension on TranslationsZhHant {
 			'themeEditor.slots.textMuted' => '次要文字',
 			'themeEditor.slots.accent' => '強調色',
 			'themeEditor.opacity' => '不透明度',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB 或 #AARRGGBB',
 			'themeEditor.fromOtherThemes' => '來自其他主題',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} ${color}',
@@ -4445,6 +4526,8 @@ extension on TranslationsZhHant {
 			'profiles.continueButton' => '繼續',
 			'profiles.pinsDontMatch' => 'PIN 碼不符合',
 			'profiles.tokenIdentityMismatch' => 'Plex 使用者設定檔權杖解析到非預期的伺服器',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => '連線',
 			'connections.addConnection' => '新增連線',
 			'connections.addConnectionSubtitleNoProfile' => '使用 Plex 登入或連線至 Jellyfin 或 Emby 伺服器',
@@ -4454,8 +4537,6 @@ extension on TranslationsZhHant {
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} 拒絕此帳戶存取',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} 台伺服器拒絕此帳戶存取',
 			'connections.signInAgain' => '重新登入',
-			_ => null,
-		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '編輯 ${product} 連線',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => '為 ${serverName} 新增或移除 URL。lgscobra.xyz 將使用延遲最低且可連線的 URL。',
 			'accountPreferences.sectionTitle' => '帳戶偏好設定',
@@ -4959,6 +5040,8 @@ extension on TranslationsZhHant {
 			'liveTv.manageRecording' => '管理錄製',
 			'liveTv.cancelRecording' => '取消錄製',
 			'liveTv.cancelRecordingTitle' => '取消此次錄製？',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '將不再錄製 ${title}。',
 			'liveTv.deleteRule' => '刪除規則',
 			'liveTv.deleteRuleTitle' => '刪除錄製規則？',
@@ -4968,8 +5051,6 @@ extension on TranslationsZhHant {
 			'liveTv.dvrAdminRequired' => 'DVR 設定需要管理員帳戶',
 			'liveTv.recordingFailed' => '無法安排錄製任務',
 			'liveTv.recordingTargetMissing' => '無法確定錄製媒體庫',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => '此節目無法錄製',
 			'liveTv.recordingCancelled' => '錄製已取消',
 			'liveTv.recordingRuleDeleted' => '錄製規則已刪除',
@@ -5453,6 +5534,16 @@ extension on TranslationsZhHant {
 			'videoSettings.audioOutputStereo' => '立體聲',
 			'videoSettings.audioNormalization' => '音量標準化',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '將音訊解碼為 PCM；開啟時直通關閉',
+			'videoSettings.on' => '開',
+			'videoSettings.playback' => '播放',
+			'videoSettings.picture' => '畫面',
+			'videoSettings.sound' => '聲音',
+			'videoSettings.moreSpeeds' => '更多速度',
+			'videoSettings.fewerSpeeds' => '收起速度',
+			'videoSettings.fit' => '適應',
+			'videoSettings.fill' => '填滿',
+			'videoSettings.subtitleSize' => '字幕大小',
+			'videoSettings.subtitleTiming' => '字幕時間',
 			'performanceOverlay.color' => '色彩',
 			'performanceOverlay.performance' => '效能',
 			'performanceOverlay.buffer' => '緩衝',
@@ -5463,6 +5554,8 @@ extension on TranslationsZhHant {
 			'performanceOverlay.passthrough' => '直通',
 			'performanceOverlay.aspect' => '寬高比',
 			'performanceOverlay.rotation' => '旋轉角度',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'DV 來源',
 			'performanceOverlay.dvPath' => 'DV 路徑',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision 解碼器',
@@ -5482,8 +5575,6 @@ extension on TranslationsZhHant {
 			'performanceOverlay.renderFps' => '渲染 FPS',
 			'performanceOverlay.displayFps' => '螢幕 FPS',
 			'performanceOverlay.avSync' => '影音同步（A/V Sync）',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.dropped' => '丟格數（Dropped）',
 			'performanceOverlay.dvRpus' => 'DV RPU 數',
 			'performanceOverlay.dvRpuAverage' => 'DV RPU 平均',
@@ -5760,6 +5851,29 @@ extension on TranslationsZhHant {
 			'addServer.redirectDifferentHost' => ({required Object product}) => '伺服器重新導向至不同的主機。請直接輸入最終的 ${product} URL。',
 			'addServer.redirectInsecure' => '伺服器從 HTTPS 重新導向至不安全的 URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => '伺服器重新導向至不支援的 URL。請直接輸入最終的 ${product} URL。',
+			'timePick.homeTitle' => '你有多少時間？',
+			'timePick.have' => ({required Object time}) => '我有${time}',
+			'timePick.feelLike' => ({required Object mood}) => '想看${mood}',
+			'timePick.until' => ({required Object time}) => '到${time}',
+			'timePick.now' => '現在',
+			'timePick.moods.anything' => '什麼都行',
+			'timePick.moods.laugh' => '好笑的',
+			'timePick.moods.cry' => '感人的',
+			'timePick.moods.suspense' => '懸疑的',
+			'timePick.moods.action' => '動作片',
+			'timePick.moods.scare' => '嚇人的',
+			'timePick.moods.romance' => '愛情片',
+			'timePick.moods.otherWorld' => '另一個世界',
+			'timePick.moods.family' => '闔家觀賞的',
+			'timePick.moods.trueStory' => '真實故事',
+			'timePick.toSpare' => ({required Object time}) => '還餘${time}',
+			'timePick.left' => ({required Object time}) => '還剩${time}',
+			'timePick.another' => '換一個',
+			'timePick.alsoOnTime' => '這些也能準時看完',
+			'timePick.nothing' => ({required Object time}) => '沒有這類影片能在${time}前結束。',
+			'timePick.shortest' => ({required Object time}) => '最短的一部要${time}。',
+			'timePick.giveTime' => ({required Object time}) => '改為${time}',
+			'timePick.failed' => '無法載入影片。',
 			_ => null,
 		};
 	}

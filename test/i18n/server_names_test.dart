@@ -40,6 +40,16 @@ void main() {
     expect(serverNameInAppLanguage('Movies'), 'Movies');
   });
 
+  test('a genre has one common name, however the server writes it', () {
+    expect(
+      {
+        for (final name in ['Sci-Fi', 'Science Fiction', 'Ficção científica']) commonServerName(name),
+      },
+      {'science fiction'},
+    );
+    expect(commonServerName(' Heist '), 'heist');
+  });
+
   test('a row fetched in one language is named in the next', () {
     final own = MediaHub(
       id: 'home.recent',

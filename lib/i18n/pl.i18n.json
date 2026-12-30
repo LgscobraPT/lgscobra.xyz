@@ -15,6 +15,17 @@
     "autoplayTrailers": "Zwiastuny na stronach tytułów",
     "autoplayTrailersHint": "Odtwarzaj fragment lub zwiastun na obrazie po otwarciu filmu, serialu lub anime"
   },
+  "whatNext": {
+    "watched": "Obejrzano",
+    "sequel": "Historia trwa dalej",
+    "saga": "Z tej samej sagi",
+    "alike": "Jeśli podobał ci się ${title}",
+    "genre": "Więcej w ${genre}",
+    "director": "Tego samego twórcy: ${name}",
+    "cast": "W obsadzie także ${name}",
+    "watchlist": "Na twojej liście",
+    "loved": "Uwielbiam"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2475,16 +2486,16 @@
     "audioOutputStereo": "Stereo",
     "audioNormalization": "Normalizacja głośności",
     "audioNormalizationDisablesPassthrough": "Dekoduje dźwięk do PCM; przekazywanie jest wyłączone, gdy ta opcja jest włączona",
-    "on": "",
-    "playback": "",
-    "picture": "",
-    "sound": "",
-    "moreSpeeds": "",
-    "fewerSpeeds": "",
-    "fit": "",
-    "fill": "",
-    "subtitleSize": "",
-    "subtitleTiming": ""
+    "on": "Wł.",
+    "playback": "Odtwarzanie",
+    "picture": "Obraz",
+    "sound": "Dźwięk",
+    "moreSpeeds": "Więcej prędkości",
+    "fewerSpeeds": "Mniej prędkości",
+    "fit": "Dopasuj",
+    "fill": "Wypełnij",
+    "subtitleSize": "Rozmiar napisów",
+    "subtitleTiming": "Czas napisów"
   },
   "performanceOverlay": {
     "color": "Kolor",
@@ -2899,5 +2910,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "Ile masz czasu?",
+    "have": "Mam ${time}",
+    "feelLike": "i mam ochotę na ${mood}",
+    "until": "do ${time}",
+    "now": "Teraz",
+    "moods": {
+      "anything": "cokolwiek",
+      "laugh": "coś śmiesznego",
+      "cry": "coś wzruszającego",
+      "suspense": "coś trzymającego w napięciu",
+      "action": "akcję",
+      "scare": "coś strasznego",
+      "romance": "romans",
+      "otherWorld": "inny świat",
+      "family": "coś rodzinnego",
+      "trueStory": "prawdziwą historię"
+    },
+    "toSpare": "${time} zapasu",
+    "left": "zostało ${time}",
+    "another": "Coś innego",
+    "alsoOnTime": "Też skończą się na czas",
+    "nothing": "Nic takiego nie kończy się przed ${time}.",
+    "shortest": "Najkrótszy tytuł trwa ${time}.",
+    "giveTime": "Ustaw ${time}",
+    "failed": "Nie udało się wczytać tytułów."
   }
 }

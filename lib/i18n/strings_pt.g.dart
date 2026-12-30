@@ -40,6 +40,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final Translations$cinema$pt cinema = Translations$cinema$pt.internal(_root);
+	@override late final Translations$whatNext$pt whatNext = Translations$whatNext$pt.internal(_root);
 	@override late final Translations$app$pt app = Translations$app$pt.internal(_root);
 	@override late final Translations$appIcon$pt appIcon = Translations$appIcon$pt.internal(_root);
 	@override late final Translations$auth$pt auth = Translations$auth$pt.internal(_root);
@@ -97,6 +98,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$addServer$pt addServer = Translations$addServer$pt.internal(_root);
 	@override late final Translations$discord$pt discord = Translations$discord$pt.internal(_root);
 	@override late final Translations$yearReview$pt yearReview = Translations$yearReview$pt.internal(_root);
+	@override late final Translations$timePick$pt timePick = Translations$timePick$pt.internal(_root);
 }
 
 // Path: cinema
@@ -120,6 +122,24 @@ class Translations$cinema$pt extends Translations$cinema$en {
 	@override String get signInPage => 'Página de login';
 	@override String get autoplayTrailers => 'Trailers nas páginas dos títulos';
 	@override String get autoplayTrailersHint => 'Reproduzir um trecho ou o trailer na imagem ao abrir um filme, uma série ou um anime';
+}
+
+// Path: whatNext
+class Translations$whatNext$pt extends Translations$whatNext$en {
+	Translations$whatNext$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Você assistiu';
+	@override String get sequel => 'A história continua';
+	@override String get saga => 'Da mesma saga';
+	@override String alike({required Object title}) => 'Se você gostou de ${title}';
+	@override String genre({required Object genre}) => 'Mais em ${genre}';
+	@override String director({required Object name}) => 'Também de ${name}';
+	@override String cast({required Object name}) => 'Também com ${name}';
+	@override String get watchlist => 'Na sua lista';
+	@override String get loved => 'Adorei';
 }
 
 // Path: app
@@ -2668,6 +2688,29 @@ class Translations$yearReview$pt extends Translations$yearReview$en {
 	@override String get previous => 'Anterior';
 }
 
+// Path: timePick
+class Translations$timePick$pt extends Translations$timePick$en {
+	Translations$timePick$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Quanto tempo você tem?';
+	@override String have({required Object time}) => 'Tenho ${time}';
+	@override String feelLike({required Object mood}) => 'e estou a fim de ${mood}';
+	@override String until({required Object time}) => 'até as ${time}';
+	@override String get now => 'Agora';
+	@override late final Translations$timePick$moods$pt moods = Translations$timePick$moods$pt.internal(_root);
+	@override String toSpare({required Object time}) => 'sobram ${time}';
+	@override String left({required Object time}) => 'faltam ${time}';
+	@override String get another => 'Outro';
+	@override String get alsoOnTime => 'Também terminam a tempo';
+	@override String nothing({required Object time}) => 'Nada assim termina antes das ${time}.';
+	@override String shortest({required Object time}) => 'O mais curto dura ${time}.';
+	@override String giveTime({required Object time}) => 'Mudar para ${time}';
+	@override String get failed => 'Não foi possível carregar os títulos.';
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$pt extends Translations$appIcon$names$en {
 	Translations$appIcon$names$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
@@ -3633,6 +3676,25 @@ class Translations$services$libraryFilter$pt extends Translations$services$libra
 	@override String get noLibraries => 'Nenhuma biblioteca disponível';
 }
 
+// Path: timePick.moods
+class Translations$timePick$moods$pt extends Translations$timePick$moods$en {
+	Translations$timePick$moods$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'qualquer coisa';
+	@override String get laugh => 'rir';
+	@override String get cry => 'chorar';
+	@override String get suspense => 'suspense';
+	@override String get action => 'ação';
+	@override String get scare => 'um susto';
+	@override String get romance => 'romance';
+	@override String get otherWorld => 'outro mundo';
+	@override String get family => 'um filme em família';
+	@override String get trueStory => 'uma história real';
+}
+
 /// The flat map containing all translations for locale <pt>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3655,6 +3717,15 @@ extension on TranslationsPt {
 			'cinema.signInPage' => 'Página de login',
 			'cinema.autoplayTrailers' => 'Trailers nas páginas dos títulos',
 			'cinema.autoplayTrailersHint' => 'Reproduzir um trecho ou o trailer na imagem ao abrir um filme, uma série ou um anime',
+			'whatNext.watched' => 'Você assistiu',
+			'whatNext.sequel' => 'A história continua',
+			'whatNext.saga' => 'Da mesma saga',
+			'whatNext.alike' => ({required Object title}) => 'Se você gostou de ${title}',
+			'whatNext.genre' => ({required Object genre}) => 'Mais em ${genre}',
+			'whatNext.director' => ({required Object name}) => 'Também de ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Também com ${name}',
+			'whatNext.watchlist' => 'Na sua lista',
+			'whatNext.loved' => 'Adorei',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ícone do app',
 			'appIcon.defaultIcon' => 'Padrão',
@@ -4144,6 +4215,8 @@ extension on TranslationsPt {
 			'settings.rememberBrightnessLevelDescription' => 'Iniciar a reprodução com o brilho definido pelo último deslize',
 			'settings.controls' => 'Controles',
 			'settings.rememberPlayerChanges' => 'Lembrar alterações do reprodutor',
+			_ => null,
+		} ?? switch (path) {
 			'settings.rememberPlayerChangesDescription' => 'Onde uma alteração feita durante a reprodução é salva e reaplicada',
 			'settings.scopePlaybackSpeed' => 'Velocidade de reprodução',
 			'settings.scopeShaderPreset' => 'Predefinição de shader',
@@ -4153,8 +4226,6 @@ extension on TranslationsPt {
 			'settings.playerScopeOff' => 'Não salvar',
 			'settings.playerScopeGlobal' => 'Em todos os lugares',
 			'settings.playerScopeLibrary' => 'Por biblioteca',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playerScopeTitle' => 'Por série ou filme',
 			'settings.exportDialogTitle' => 'Exportar configurações do lgscobra.xyz',
 			'themeEditor.builtIn' => 'Integrados',
@@ -4658,6 +4729,8 @@ extension on TranslationsPt {
 			'profiles.plexHomeAccount' => 'Conta Plex Home',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Conta Plex: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.connectionDefault' => 'Padrão',
 			'profiles.connectionAs' => ({required Object displayName}) => 'como ${displayName}',
 			'profiles.makeDefault' => 'Definir como padrão',
@@ -4667,8 +4740,6 @@ extension on TranslationsPt {
 			'profiles.borrowExplain' => 'Use a conexão de outro perfil. Perfis protegidos por PIN exigem PIN.',
 			'profiles.borrowEmpty' => 'Nenhuma conexão disponível ainda.',
 			'profiles.borrowEmptySubtitle' => 'Conecte Plex, Jellyfin ou Emby a outro perfil primeiro.',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.borrowLoadFailed' => 'Não foi possível carregar as conexões disponíveis. Tente novamente.',
 			'profiles.borrowFromProfile' => ({required Object displayName}) => 'De ${displayName}',
 			'profiles.borrowConnectionBorrowed' => 'Conexão adicionada ao perfil.',
@@ -5172,6 +5243,8 @@ extension on TranslationsPt {
 			'requests.pile' => 'Sim ou não?',
 			'requests.pileHint' => 'Arraste uma carta para a direita para pedir, para a esquerda para pular. Toque nela para saber mais.',
 			'requests.pass' => 'Pular',
+			_ => null,
+		} ?? switch (path) {
 			'requests.takeBack' => 'Desfazer',
 			'requests.picks' => 'Suas escolhas',
 			'requests.picksEmpty' => 'O que você pedir aparece aqui',
@@ -5181,8 +5254,6 @@ extension on TranslationsPt {
 			'requests.pileEmpty' => 'Por enquanto você já viu todos',
 			'requests.pileAgain' => 'Mostrar de novo os que você pulou',
 			'liveTv.title' => 'TV ao Vivo',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
 			'liveTv.noDvr' => 'Nenhum DVR configurado em nenhum servidor',
@@ -5686,6 +5757,8 @@ extension on TranslationsPt {
 			'shaders.customShaderDescription' => 'Shader GLSL personalizado',
 			'shaders.shaderImported' => 'Shader importado',
 			'shaders.shaderImportFailed' => 'Falha ao importar shader',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.deleteShader' => 'Excluir Shader',
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Excluir "${name}"?',
 			'companionRemote.title' => 'Controle remoto',
@@ -5695,8 +5768,6 @@ extension on TranslationsPt {
 			'companionRemote.session.hostAddress' => 'Endereço do host',
 			'companionRemote.session.connected' => 'Conectado',
 			'companionRemote.session.serverRunning' => 'Servidor remoto ativo',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.session.serverStopped' => 'Servidor remoto parado',
 			'companionRemote.session.serverRunningDescription' => 'Dispositivos móveis na sua rede podem se conectar a este app',
 			'companionRemote.session.serverStoppedDescription' => 'Inicie o servidor para permitir que dispositivos móveis se conectem',
@@ -6130,6 +6201,29 @@ extension on TranslationsPt {
 			'yearReview.open' => 'Ver',
 			'yearReview.next' => 'Próximo',
 			'yearReview.previous' => 'Anterior',
+			'timePick.homeTitle' => 'Quanto tempo você tem?',
+			'timePick.have' => ({required Object time}) => 'Tenho ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'e estou a fim de ${mood}',
+			'timePick.until' => ({required Object time}) => 'até as ${time}',
+			'timePick.now' => 'Agora',
+			'timePick.moods.anything' => 'qualquer coisa',
+			'timePick.moods.laugh' => 'rir',
+			'timePick.moods.cry' => 'chorar',
+			'timePick.moods.suspense' => 'suspense',
+			'timePick.moods.action' => 'ação',
+			'timePick.moods.scare' => 'um susto',
+			'timePick.moods.romance' => 'romance',
+			'timePick.moods.otherWorld' => 'outro mundo',
+			'timePick.moods.family' => 'um filme em família',
+			'timePick.moods.trueStory' => 'uma história real',
+			'timePick.toSpare' => ({required Object time}) => 'sobram ${time}',
+			'timePick.left' => ({required Object time}) => 'faltam ${time}',
+			'timePick.another' => 'Outro',
+			'timePick.alsoOnTime' => 'Também terminam a tempo',
+			'timePick.nothing' => ({required Object time}) => 'Nada assim termina antes das ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'O mais curto dura ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Mudar para ${time}',
+			'timePick.failed' => 'Não foi possível carregar os títulos.',
 			_ => null,
 		};
 	}

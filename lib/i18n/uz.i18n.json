@@ -15,6 +15,17 @@
     "autoplayTrailers": "Sahifalarda treylerlar",
     "autoplayTrailersHint": "Film, serial yoki anime ochilganda rasmda parcha yoki treylerni ijro etish"
   },
+  "whatNext": {
+    "watched": "Siz koʻrdingiz",
+    "sequel": "Hikoya davom etadi",
+    "saga": "Oʻsha turkumdan",
+    "alike": "${title} yoqqan boʻlsa",
+    "genre": "${genre} janrida yana",
+    "director": "Oʻsha rejissyor: ${name}",
+    "cast": "Oʻsha aktyor: ${name}",
+    "watchlist": "Roʻyxatingizda",
+    "loved": "Juda yoqdi"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2441,16 +2452,16 @@
     "audioOutputStereo": "Stereo",
     "audioNormalization": "Ovoz balandligini meʼyorlashtirish",
     "audioNormalizationDisablesPassthrough": "Ovozni PCM-ga dekodlaydi; bu yoqilganda toʻgʻridan-toʻgʻri oʻtkazish oʻchiriladi",
-    "on": "",
-    "playback": "",
-    "picture": "",
-    "sound": "",
-    "moreSpeeds": "",
-    "fewerSpeeds": "",
-    "fit": "",
-    "fill": "",
-    "subtitleSize": "",
-    "subtitleTiming": ""
+    "on": "Yoqilgan",
+    "playback": "Ijro",
+    "picture": "Tasvir",
+    "sound": "Ovoz",
+    "moreSpeeds": "Ko‘proq tezlik",
+    "fewerSpeeds": "Kamroq tezlik",
+    "fit": "Moslash",
+    "fill": "To‘ldirish",
+    "subtitleSize": "Subtitr hajmi",
+    "subtitleTiming": "Subtitr vaqti"
   },
   "performanceOverlay": {
     "color": "Rang",
@@ -2857,5 +2868,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "Qancha vaqtingiz bor?",
+    "have": "${time} vaqtim bor",
+    "feelLike": "va ko‘nglim ${mood} tusayapti",
+    "until": "${time} gacha",
+    "now": "Hozir",
+    "moods": {
+      "anything": "nima bo‘lsa ham",
+      "laugh": "kulishni",
+      "cry": "biroz yig‘lashni",
+      "suspense": "hayajonni",
+      "action": "jangarini",
+      "scare": "qo‘rqishni",
+      "romance": "romantikani",
+      "otherWorld": "boshqa dunyoni",
+      "family": "oilaviy filmni",
+      "trueStory": "haqiqiy voqeani"
+    },
+    "toSpare": "${time} ortadi",
+    "left": "${time} qoldi",
+    "another": "Boshqasi",
+    "alsoOnTime": "Bular ham vaqtida tugaydi",
+    "nothing": "Bunday hech narsa ${time} dan oldin tugamaydi.",
+    "shortest": "Eng qisqasi ${time} davom etadi.",
+    "giveTime": "${time} qilish",
+    "failed": "Nomlarni yuklab bo‘lmadi."
   }
 }

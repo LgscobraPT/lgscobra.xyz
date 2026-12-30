@@ -15,6 +15,17 @@
     "autoplayTrailers": "Előzetesek a címoldalakon",
     "autoplayTrailersHint": "Részlet vagy előzetes lejátszása a képen film, sorozat vagy anime megnyitásakor"
   },
+  "whatNext": {
+    "watched": "Megnézted",
+    "sequel": "A történet folytatódik",
+    "saga": "Ugyanabból a sagából",
+    "alike": "Ha tetszett: ${title}",
+    "genre": "Több ebből: ${genre}",
+    "director": "Szintén tőle: ${name}",
+    "cast": "Szintén vele: ${name}",
+    "watchlist": "A listádon",
+    "loved": "Imádtam"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2441,16 +2452,16 @@
     "audioOutputStereo": "Sztereó",
     "audioNormalization": "Hangerő normalizálása",
     "audioNormalizationDisablesPassthrough": "PCM-mé dekódolja a hangot; a passthrough ki van kapcsolva, amíg ez be van kapcsolva",
-    "on": "",
-    "playback": "",
-    "picture": "",
-    "sound": "",
-    "moreSpeeds": "",
-    "fewerSpeeds": "",
-    "fit": "",
-    "fill": "",
-    "subtitleSize": "",
-    "subtitleTiming": ""
+    "on": "Be",
+    "playback": "Lejátszás",
+    "picture": "Kép",
+    "sound": "Hang",
+    "moreSpeeds": "Több sebesség",
+    "fewerSpeeds": "Kevesebb sebesség",
+    "fit": "Illesztés",
+    "fill": "Kitöltés",
+    "subtitleSize": "Felirat mérete",
+    "subtitleTiming": "Felirat időzítése"
   },
   "performanceOverlay": {
     "color": "Szín",
@@ -2857,5 +2868,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "Mennyi időd van?",
+    "have": "Van ${time} időm",
+    "feelLike": "és ehhez van kedvem: ${mood}",
+    "until": "eddig: ${time}",
+    "now": "Most",
+    "moods": {
+      "anything": "bármi",
+      "laugh": "egy jó nevetés",
+      "cry": "egy jó sírás",
+      "suspense": "feszültség",
+      "action": "akció",
+      "scare": "borzongás",
+      "romance": "romantika",
+      "otherWorld": "egy másik világ",
+      "family": "egy családi film",
+      "trueStory": "egy igaz történet"
+    },
+    "toSpare": "${time} marad",
+    "left": "még ${time}",
+    "another": "Másikat",
+    "alsoOnTime": "Ezek is véget érnek időben",
+    "nothing": "Semmi ilyen nem ér véget ${time} előtt.",
+    "shortest": "A legrövidebb ${time}.",
+    "giveTime": "Legyen ${time}",
+    "failed": "A címeket nem sikerült betölteni."
   }
 }

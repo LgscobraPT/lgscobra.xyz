@@ -15,6 +15,17 @@
     "autoplayTrailers": "Trailers on title pages",
     "autoplayTrailersHint": "Play a clip or the trailer in the picture when you open a film, series or anime"
   },
+  "whatNext": {
+    "watched": "You watched",
+    "sequel": "The story continues",
+    "saga": "From the same saga",
+    "alike": "If you liked ${title}",
+    "genre": "More in ${genre}",
+    "director": "Also by ${name}",
+    "cast": "Also with ${name}",
+    "watchlist": "On your watchlist",
+    "loved": "Loved it"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2857,5 +2868,32 @@
     "open": "See it",
     "next": "Next",
     "previous": "Previous"
+  },
+  "timePick": {
+    "homeTitle": "How much time do you have?",
+    "have": "I have ${time}",
+    "feelLike": "and I feel like ${mood}",
+    "until": "until ${time}",
+    "now": "Now",
+    "moods": {
+      "anything": "anything",
+      "laugh": "a laugh",
+      "cry": "a good cry",
+      "suspense": "suspense",
+      "action": "action",
+      "scare": "a scare",
+      "romance": "romance",
+      "otherWorld": "another world",
+      "family": "a family film",
+      "trueStory": "a true story"
+    },
+    "toSpare": "${time} to spare",
+    "left": "${time} left",
+    "another": "Another one",
+    "alsoOnTime": "Also done in time",
+    "nothing": "Nothing like that ends before ${time}.",
+    "shortest": "The shortest one takes ${time}.",
+    "giveTime": "Make it ${time}",
+    "failed": "The titles could not be loaded."
   }
 }

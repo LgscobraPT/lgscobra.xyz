@@ -40,6 +40,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$ja cinema = _Translations$cinema$ja._(_root);
+	@override late final _Translations$whatNext$ja whatNext = _Translations$whatNext$ja._(_root);
 	@override late final _Translations$app$ja app = _Translations$app$ja._(_root);
 	@override late final _Translations$appIcon$ja appIcon = _Translations$appIcon$ja._(_root);
 	@override late final _Translations$auth$ja auth = _Translations$auth$ja._(_root);
@@ -95,6 +96,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$ja seerr = _Translations$seerr$ja._(_root);
 	@override late final _Translations$services$ja services = _Translations$services$ja._(_root);
 	@override late final _Translations$addServer$ja addServer = _Translations$addServer$ja._(_root);
+	@override late final _Translations$timePick$ja timePick = _Translations$timePick$ja._(_root);
 }
 
 // Path: cinema
@@ -106,6 +108,24 @@ class _Translations$cinema$ja extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => '作品ページの予告編';
 	@override String get autoplayTrailersHint => '映画、シリーズ、アニメを開いたときに画像内で本編の一部または予告編を再生します';
+}
+
+// Path: whatNext
+class _Translations$whatNext$ja extends Translations$whatNext$en {
+	_Translations$whatNext$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => '視聴しました';
+	@override String get sequel => '物語は続く';
+	@override String get saga => '同じシリーズから';
+	@override String alike({required Object title}) => '${title} が好きなら';
+	@override String genre({required Object genre}) => '${genre} をもっと';
+	@override String director({required Object name}) => '${name} の監督作品';
+	@override String cast({required Object name}) => '${name} の出演作品';
+	@override String get watchlist => 'ウォッチリストから';
+	@override String get loved => '最高だった';
 }
 
 // Path: app
@@ -2126,6 +2146,16 @@ class _Translations$videoSettings$ja extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => 'ステレオ';
 	@override String get audioNormalization => 'ラウドネス正規化';
 	@override String get audioNormalizationDisablesPassthrough => '音声をPCMにデコードします。オンの間はパススルーがオフになります';
+	@override String get on => 'オン';
+	@override String get playback => '再生';
+	@override String get picture => '映像';
+	@override String get sound => '音声';
+	@override String get moreSpeeds => '速度をもっと見る';
+	@override String get fewerSpeeds => '速度を減らす';
+	@override String get fit => 'フィット';
+	@override String get fill => 'フィル';
+	@override String get subtitleSize => '字幕のサイズ';
+	@override String get subtitleTiming => '字幕のタイミング';
 }
 
 // Path: performanceOverlay
@@ -2488,6 +2518,29 @@ class _Translations$addServer$ja extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'サーバーから別のホストにリダイレクトされました。最終的な${product}のURLを直接入力してください。';
 	@override String get redirectInsecure => 'サーバーからHTTPSではない安全でないURLにリダイレクトされました';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'サーバーからサポートされていないURLにリダイレクトされました。最終的な${product}のURLを直接入力してください。';
+}
+
+// Path: timePick
+class _Translations$timePick$ja extends Translations$timePick$en {
+	_Translations$timePick$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'どのくらい時間がありますか？';
+	@override String have({required Object time}) => '時間は${time}';
+	@override String feelLike({required Object mood}) => '気分は${mood}';
+	@override String until({required Object time}) => '${time}まで';
+	@override String get now => 'いま';
+	@override late final _Translations$timePick$moods$ja moods = _Translations$timePick$moods$ja._(_root);
+	@override String toSpare({required Object time}) => '${time}の余裕';
+	@override String left({required Object time}) => '残り${time}';
+	@override String get another => 'ほかの作品';
+	@override String get alsoOnTime => 'ほかにも間に合う作品';
+	@override String nothing({required Object time}) => '${time}までに終わる作品はありません。';
+	@override String shortest({required Object time}) => 'いちばん短い作品は${time}です。';
+	@override String giveTime({required Object time}) => '${time}にする';
+	@override String get failed => '作品を読み込めませんでした。';
 }
 
 // Path: appIcon.names
@@ -3419,6 +3472,25 @@ class _Translations$services$libraryFilter$ja extends Translations$services$libr
 	@override String get noLibraries => '利用できるライブラリがありません';
 }
 
+// Path: timePick.moods
+class _Translations$timePick$moods$ja extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'なんでも';
+	@override String get laugh => '笑いたい';
+	@override String get cry => '泣きたい';
+	@override String get suspense => 'ハラハラしたい';
+	@override String get action => 'アクション';
+	@override String get scare => '怖がりたい';
+	@override String get romance => '恋愛もの';
+	@override String get otherWorld => '別世界へ行きたい';
+	@override String get family => '家族向け';
+	@override String get trueStory => '実話';
+}
+
 /// The flat map containing all translations for locale <ja>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3429,6 +3501,15 @@ extension on TranslationsJa {
 		return switch (path) {
 			'cinema.autoplayTrailers' => '作品ページの予告編',
 			'cinema.autoplayTrailersHint' => '映画、シリーズ、アニメを開いたときに画像内で本編の一部または予告編を再生します',
+			'whatNext.watched' => '視聴しました',
+			'whatNext.sequel' => '物語は続く',
+			'whatNext.saga' => '同じシリーズから',
+			'whatNext.alike' => ({required Object title}) => '${title} が好きなら',
+			'whatNext.genre' => ({required Object genre}) => '${genre} をもっと',
+			'whatNext.director' => ({required Object name}) => '${name} の監督作品',
+			'whatNext.cast' => ({required Object name}) => '${name} の出演作品',
+			'whatNext.watchlist' => 'ウォッチリストから',
+			'whatNext.loved' => '最高だった',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'アプリアイコン',
 			'appIcon.defaultIcon' => 'デフォルト',
@@ -3930,6 +4011,8 @@ extension on TranslationsJa {
 			'themeEditor.title' => 'カスタムテーマ',
 			'themeEditor.startFrom' => '元にするテーマ',
 			'themeEditor.startFromDescription' => '別のテーマからすべての色をコピー',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => '色',
 			'themeEditor.preview' => 'プレビュー',
 			'themeEditor.slots.bg' => '背景',
@@ -3939,8 +4022,6 @@ extension on TranslationsJa {
 			'themeEditor.slots.textMuted' => '補助テキスト',
 			'themeEditor.slots.accent' => 'アクセント',
 			'themeEditor.opacity' => '不透明度',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB または #AARRGGBB',
 			'themeEditor.fromOtherThemes' => '他のテーマから',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme}の${color}',
@@ -4444,6 +4525,8 @@ extension on TranslationsJa {
 			'profiles.continueButton' => '続ける',
 			'profiles.pinsDontMatch' => 'PINが一致しません',
 			'profiles.tokenIdentityMismatch' => 'Plexプロフィールのトークンから予期しないサーバーが特定されました',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => '接続',
 			'connections.addConnection' => '接続を追加',
 			'connections.addConnectionSubtitleNoProfile' => 'Plexでサインインするか、JellyfinまたはEmbyサーバーに接続',
@@ -4453,8 +4536,6 @@ extension on TranslationsJa {
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} がこのアカウントへのアクセスを拒否しました',
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} 台のサーバーがこのアカウントへのアクセスを拒否しました',
 			'connections.signInAgain' => '再度サインイン',
-			_ => null,
-		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product}接続を編集',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => '${serverName}のURLを追加または削除します。lgscobra.xyzは到達可能なURLのうち、レイテンシーが最も低いものを使用します。',
 			'accountPreferences.sectionTitle' => 'アカウント設定',
@@ -4958,6 +5039,8 @@ extension on TranslationsJa {
 			'liveTv.manageRecording' => '録画を管理',
 			'liveTv.cancelRecording' => '録画をキャンセル',
 			'liveTv.cancelRecordingTitle' => 'この録画をキャンセルしますか？',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title}は録画されなくなります。',
 			'liveTv.deleteRule' => 'ルールを削除',
 			'liveTv.deleteRuleTitle' => '録画ルールを削除しますか？',
@@ -4967,8 +5050,6 @@ extension on TranslationsJa {
 			'liveTv.dvrAdminRequired' => 'DVR設定には管理者アカウントが必要です',
 			'liveTv.recordingFailed' => '録画を予約できませんでした',
 			'liveTv.recordingTargetMissing' => '録画ライブラリを特定できませんでした',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => 'この番組は録画できません',
 			'liveTv.recordingCancelled' => '録画をキャンセルしました',
 			'liveTv.recordingRuleDeleted' => '録画ルールを削除しました',
@@ -5452,6 +5533,16 @@ extension on TranslationsJa {
 			'videoSettings.audioOutputStereo' => 'ステレオ',
 			'videoSettings.audioNormalization' => 'ラウドネス正規化',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '音声をPCMにデコードします。オンの間はパススルーがオフになります',
+			'videoSettings.on' => 'オン',
+			'videoSettings.playback' => '再生',
+			'videoSettings.picture' => '映像',
+			'videoSettings.sound' => '音声',
+			'videoSettings.moreSpeeds' => '速度をもっと見る',
+			'videoSettings.fewerSpeeds' => '速度を減らす',
+			'videoSettings.fit' => 'フィット',
+			'videoSettings.fill' => 'フィル',
+			'videoSettings.subtitleSize' => '字幕のサイズ',
+			'videoSettings.subtitleTiming' => '字幕のタイミング',
 			'performanceOverlay.color' => '色',
 			'performanceOverlay.performance' => 'パフォーマンス',
 			'performanceOverlay.buffer' => 'バッファ',
@@ -5462,6 +5553,8 @@ extension on TranslationsJa {
 			'performanceOverlay.passthrough' => 'パススルー',
 			'performanceOverlay.aspect' => 'アスペクト',
 			'performanceOverlay.rotation' => '回転',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'DV ソース',
 			'performanceOverlay.dvPath' => 'DV パス',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision デコーダー',
@@ -5481,8 +5574,6 @@ extension on TranslationsJa {
 			'performanceOverlay.renderFps' => '描画 FPS',
 			'performanceOverlay.displayFps' => '表示 FPS',
 			'performanceOverlay.avSync' => 'A/V 同期',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.dropped' => 'ドロップ',
 			'performanceOverlay.dvRpus' => 'DV RPU',
 			'performanceOverlay.dvRpuAverage' => 'DV RPU 平均',
@@ -5759,6 +5850,29 @@ extension on TranslationsJa {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'サーバーから別のホストにリダイレクトされました。最終的な${product}のURLを直接入力してください。',
 			'addServer.redirectInsecure' => 'サーバーからHTTPSではない安全でないURLにリダイレクトされました',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'サーバーからサポートされていないURLにリダイレクトされました。最終的な${product}のURLを直接入力してください。',
+			'timePick.homeTitle' => 'どのくらい時間がありますか？',
+			'timePick.have' => ({required Object time}) => '時間は${time}',
+			'timePick.feelLike' => ({required Object mood}) => '気分は${mood}',
+			'timePick.until' => ({required Object time}) => '${time}まで',
+			'timePick.now' => 'いま',
+			'timePick.moods.anything' => 'なんでも',
+			'timePick.moods.laugh' => '笑いたい',
+			'timePick.moods.cry' => '泣きたい',
+			'timePick.moods.suspense' => 'ハラハラしたい',
+			'timePick.moods.action' => 'アクション',
+			'timePick.moods.scare' => '怖がりたい',
+			'timePick.moods.romance' => '恋愛もの',
+			'timePick.moods.otherWorld' => '別世界へ行きたい',
+			'timePick.moods.family' => '家族向け',
+			'timePick.moods.trueStory' => '実話',
+			'timePick.toSpare' => ({required Object time}) => '${time}の余裕',
+			'timePick.left' => ({required Object time}) => '残り${time}',
+			'timePick.another' => 'ほかの作品',
+			'timePick.alsoOnTime' => 'ほかにも間に合う作品',
+			'timePick.nothing' => ({required Object time}) => '${time}までに終わる作品はありません。',
+			'timePick.shortest' => ({required Object time}) => 'いちばん短い作品は${time}です。',
+			'timePick.giveTime' => ({required Object time}) => '${time}にする',
+			'timePick.failed' => '作品を読み込めませんでした。',
 			_ => null,
 		};
 	}

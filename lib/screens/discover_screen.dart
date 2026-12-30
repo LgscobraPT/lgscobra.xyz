@@ -37,6 +37,8 @@ import '../widgets/clickable_cursor.dart';
 import '../widgets/loading_indicator_box.dart';
 import '../widgets/profile_menu.dart';
 import 'profile/viewer_accounts.dart';
+import 'time_pick/time_pick_invite.dart';
+import 'time_pick/time_pick_screen.dart';
 import 'year_review/year_review_invite.dart';
 import '../profiles/active_profile_provider.dart';
 import '../services/settings_service.dart';
@@ -814,6 +816,14 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                 onNavigateDown: _focusContentFromAppBar,
                 actions: [
                   FocusableAction(icon: Symbols.refresh_rounded, iconColor: foregroundColor, onPressed: manualRefresh),
+                  // Elsewhere the page asks for it among its rows.
+                  if (PlatformDetector.isTV())
+                    FocusableAction(
+                      icon: Symbols.timer_rounded,
+                      iconColor: foregroundColor,
+                      tooltip: t.timePick.homeTitle,
+                      onPressed: () => unawaited(openTimePick(context)),
+                    ),
                   // Watch Together
                   FocusableAction(
                     onPressed: openWatchTogether,
@@ -972,6 +982,8 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                       onNavigateToSidebar: _navigateToSidebar,
                     ),
                   ),
+
+                if (_hubs.isNotEmpty) const SliverToBoxAdapter(child: ExcludeFocus(child: TimePickInvite())),
 
                 SliverToBoxAdapter(
                   child: ExcludeFocus(

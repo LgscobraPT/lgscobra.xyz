@@ -15,6 +15,17 @@
     "autoplayTrailers": "Трейлеры на страницах",
     "autoplayTrailersHint": "Воспроизводить фрагмент или трейлер на изображении при открытии фильма, сериала или аниме"
   },
+  "whatNext": {
+    "watched": "Вы посмотрели",
+    "sequel": "История продолжается",
+    "saga": "Из той же саги",
+    "alike": "Если понравился «${title}»",
+    "genre": "Ещё в жанре «${genre}»",
+    "director": "Тот же режиссёр: ${name}",
+    "cast": "Снова в ролях: ${name}",
+    "watchlist": "В вашем списке",
+    "loved": "Отлично"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2475,16 +2486,16 @@
     "audioOutputStereo": "Стерео",
     "audioNormalization": "Нормализация громкости",
     "audioNormalizationDisablesPassthrough": "Декодирует аудио в PCM; сквозной вывод отключён, пока эта опция включена",
-    "on": "",
-    "playback": "",
-    "picture": "",
-    "sound": "",
-    "moreSpeeds": "",
-    "fewerSpeeds": "",
-    "fit": "",
-    "fill": "",
-    "subtitleSize": "",
-    "subtitleTiming": ""
+    "on": "Вкл.",
+    "playback": "Воспроизведение",
+    "picture": "Изображение",
+    "sound": "Звук",
+    "moreSpeeds": "Больше скоростей",
+    "fewerSpeeds": "Меньше скоростей",
+    "fit": "Вписать",
+    "fill": "Заполнить",
+    "subtitleSize": "Размер субтитров",
+    "subtitleTiming": "Время субтитров"
   },
   "performanceOverlay": {
     "color": "Цвет",
@@ -2899,5 +2910,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "Сколько у вас времени?",
+    "have": "У меня есть ${time}",
+    "feelLike": "и хочется ${mood}",
+    "until": "до ${time}",
+    "now": "Сейчас",
+    "moods": {
+      "anything": "чего угодно",
+      "laugh": "посмеяться",
+      "cry": "поплакать",
+      "suspense": "саспенса",
+      "action": "экшена",
+      "scare": "испугаться",
+      "romance": "романтики",
+      "otherWorld": "в другой мир",
+      "family": "семейного кино",
+      "trueStory": "реальной истории"
+    },
+    "toSpare": "останется ${time}",
+    "left": "осталось ${time}",
+    "another": "Другое",
+    "alsoOnTime": "Тоже закончится вовремя",
+    "nothing": "Ничего такого не закончится до ${time}.",
+    "shortest": "Самое короткое длится ${time}.",
+    "giveTime": "Поставить ${time}",
+    "failed": "Не удалось загрузить названия."
   }
 }

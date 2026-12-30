@@ -15,6 +15,17 @@
     "autoplayTrailers": "Trailere på titelsider",
     "autoplayTrailersHint": "Afspil et klip eller en trailer i billedet, når du åbner en film, serie eller anime"
   },
+  "whatNext": {
+    "watched": "Du så",
+    "sequel": "Historien fortsætter",
+    "saga": "Fra samme serie af film",
+    "alike": "Hvis du kunne lide ${title}",
+    "genre": "Mere i ${genre}",
+    "director": "Også af ${name}",
+    "cast": "Også med ${name}",
+    "watchlist": "På din liste",
+    "loved": "Elskede den"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2441,16 +2452,16 @@
     "audioOutputStereo": "Stereo",
     "audioNormalization": "Normalisér lydstyrke",
     "audioNormalizationDisablesPassthrough": "Dekoder lyd til PCM; passthrough er fra, mens dette er slået til",
-    "on": "",
-    "playback": "",
-    "picture": "",
-    "sound": "",
-    "moreSpeeds": "",
-    "fewerSpeeds": "",
-    "fit": "",
-    "fill": "",
-    "subtitleSize": "",
-    "subtitleTiming": ""
+    "on": "Til",
+    "playback": "Afspilning",
+    "picture": "Billede",
+    "sound": "Lyd",
+    "moreSpeeds": "Flere hastigheder",
+    "fewerSpeeds": "Færre hastigheder",
+    "fit": "Tilpas",
+    "fill": "Udfyld",
+    "subtitleSize": "Undertekststørrelse",
+    "subtitleTiming": "Undertekst-timing"
   },
   "performanceOverlay": {
     "color": "Farve",
@@ -2857,5 +2868,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "Hvor meget tid har du?",
+    "have": "Jeg har ${time}",
+    "feelLike": "og har lyst til ${mood}",
+    "until": "til ${time}",
+    "now": "Nu",
+    "moods": {
+      "anything": "hvad som helst",
+      "laugh": "et grin",
+      "cry": "noget at græde til",
+      "suspense": "spænding",
+      "action": "action",
+      "scare": "noget uhyggeligt",
+      "romance": "romantik",
+      "otherWorld": "en anden verden",
+      "family": "en familiefilm",
+      "trueStory": "en sand historie"
+    },
+    "toSpare": "${time} til overs",
+    "left": "${time} tilbage",
+    "another": "En anden",
+    "alsoOnTime": "Slutter også i tide",
+    "nothing": "Intet af den slags slutter før ${time}.",
+    "shortest": "Den korteste varer ${time}.",
+    "giveTime": "Skift til ${time}",
+    "failed": "Titlerne kunne ikke indlæses."
   }
 }

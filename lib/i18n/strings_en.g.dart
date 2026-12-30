@@ -41,6 +41,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	// Translations
 	late final Translations$cinema$en cinema = Translations$cinema$en.internal(_root);
+	late final Translations$whatNext$en whatNext = Translations$whatNext$en.internal(_root);
 	late final Translations$app$en app = Translations$app$en.internal(_root);
 	late final Translations$appIcon$en appIcon = Translations$appIcon$en.internal(_root);
 	late final Translations$auth$en auth = Translations$auth$en.internal(_root);
@@ -101,6 +102,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$deepLinks$en deepLinks = Translations$deepLinks$en.internal(_root);
 	late final Translations$discord$en discord = Translations$discord$en.internal(_root);
 	late final Translations$yearReview$en yearReview = Translations$yearReview$en.internal(_root);
+	late final Translations$timePick$en timePick = Translations$timePick$en.internal(_root);
 }
 
 // Path: cinema
@@ -152,6 +154,42 @@ class Translations$cinema$en {
 
 	/// en: 'Play a clip or the trailer in the picture when you open a film, series or anime'
 	String get autoplayTrailersHint => 'Play a clip or the trailer in the picture when you open a film, series or anime';
+}
+
+// Path: whatNext
+class Translations$whatNext$en {
+	Translations$whatNext$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'You watched'
+	String get watched => 'You watched';
+
+	/// en: 'The story continues'
+	String get sequel => 'The story continues';
+
+	/// en: 'From the same saga'
+	String get saga => 'From the same saga';
+
+	/// en: 'If you liked ${title}'
+	String alike({required Object title}) => 'If you liked ${title}';
+
+	/// en: 'More in ${genre}'
+	String genre({required Object genre}) => 'More in ${genre}';
+
+	/// en: 'Also by ${name}'
+	String director({required Object name}) => 'Also by ${name}';
+
+	/// en: 'Also with ${name}'
+	String cast({required Object name}) => 'Also with ${name}';
+
+	/// en: 'On your watchlist'
+	String get watchlist => 'On your watchlist';
+
+	/// en: 'Loved it'
+	String get loved => 'Loved it';
 }
 
 // Path: app
@@ -6937,6 +6975,56 @@ class Translations$yearReview$en {
 	String get previous => 'Previous';
 }
 
+// Path: timePick
+class Translations$timePick$en {
+	Translations$timePick$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'How much time do you have?'
+	String get homeTitle => 'How much time do you have?';
+
+	/// en: 'I have ${time}'
+	String have({required Object time}) => 'I have ${time}';
+
+	/// en: 'and I feel like ${mood}'
+	String feelLike({required Object mood}) => 'and I feel like ${mood}';
+
+	/// en: 'until ${time}'
+	String until({required Object time}) => 'until ${time}';
+
+	/// en: 'Now'
+	String get now => 'Now';
+
+	late final Translations$timePick$moods$en moods = Translations$timePick$moods$en.internal(_root);
+
+	/// en: '${time} to spare'
+	String toSpare({required Object time}) => '${time} to spare';
+
+	/// en: '${time} left'
+	String left({required Object time}) => '${time} left';
+
+	/// en: 'Another one'
+	String get another => 'Another one';
+
+	/// en: 'Also done in time'
+	String get alsoOnTime => 'Also done in time';
+
+	/// en: 'Nothing like that ends before ${time}.'
+	String nothing({required Object time}) => 'Nothing like that ends before ${time}.';
+
+	/// en: 'The shortest one takes ${time}.'
+	String shortest({required Object time}) => 'The shortest one takes ${time}.';
+
+	/// en: 'Make it ${time}'
+	String giveTime({required Object time}) => 'Make it ${time}';
+
+	/// en: 'The titles could not be loaded.'
+	String get failed => 'The titles could not be loaded.';
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$en {
 	Translations$appIcon$names$en.internal(this._root);
@@ -8953,6 +9041,45 @@ class Translations$services$libraryFilter$en {
 	String get noLibraries => 'No libraries available';
 }
 
+// Path: timePick.moods
+class Translations$timePick$moods$en {
+	Translations$timePick$moods$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'anything'
+	String get anything => 'anything';
+
+	/// en: 'a laugh'
+	String get laugh => 'a laugh';
+
+	/// en: 'a good cry'
+	String get cry => 'a good cry';
+
+	/// en: 'suspense'
+	String get suspense => 'suspense';
+
+	/// en: 'action'
+	String get action => 'action';
+
+	/// en: 'a scare'
+	String get scare => 'a scare';
+
+	/// en: 'romance'
+	String get romance => 'romance';
+
+	/// en: 'another world'
+	String get otherWorld => 'another world';
+
+	/// en: 'a family film'
+	String get family => 'a family film';
+
+	/// en: 'a true story'
+	String get trueStory => 'a true story';
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -8975,6 +9102,15 @@ extension on Translations {
 			'cinema.signInPage' => 'Sign-in page',
 			'cinema.autoplayTrailers' => 'Trailers on title pages',
 			'cinema.autoplayTrailersHint' => 'Play a clip or the trailer in the picture when you open a film, series or anime',
+			'whatNext.watched' => 'You watched',
+			'whatNext.sequel' => 'The story continues',
+			'whatNext.saga' => 'From the same saga',
+			'whatNext.alike' => ({required Object title}) => 'If you liked ${title}',
+			'whatNext.genre' => ({required Object genre}) => 'More in ${genre}',
+			'whatNext.director' => ({required Object name}) => 'Also by ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Also with ${name}',
+			'whatNext.watchlist' => 'On your watchlist',
+			'whatNext.loved' => 'Loved it',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'App icon',
 			'appIcon.defaultIcon' => 'Default',
@@ -9464,6 +9600,8 @@ extension on Translations {
 			'settings.rememberBrightnessLevelDescription' => 'Start playback at the brightness set by the last swipe',
 			'settings.controls' => 'Controls',
 			'settings.rememberPlayerChanges' => 'Remember Player Changes',
+			_ => null,
+		} ?? switch (path) {
 			'settings.rememberPlayerChangesDescription' => 'Where a change made during playback is saved and reapplied from',
 			'settings.scopePlaybackSpeed' => 'Playback Speed',
 			'settings.scopeShaderPreset' => 'Shader Preset',
@@ -9473,8 +9611,6 @@ extension on Translations {
 			'settings.playerScopeOff' => 'Don\'t save',
 			'settings.playerScopeGlobal' => 'Everywhere',
 			'settings.playerScopeLibrary' => 'Per library',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playerScopeTitle' => 'Per show or movie',
 			'settings.exportDialogTitle' => 'Export lgscobra.xyz settings',
 			'themeEditor.builtIn' => 'Built-in',
@@ -9978,6 +10114,8 @@ extension on Translations {
 			'profiles.deleteProfileButton' => 'Delete profile',
 			'profiles.noConnectionsHint' => 'No connections — add one to use this profile.',
 			'profiles.noConnections' => 'No connections',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.plexHomeAccount' => 'Plex Home account',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex account: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
@@ -9987,8 +10125,6 @@ extension on Translations {
 			'profiles.removeConnection' => 'Remove',
 			'profiles.profileRenamed' => 'Profile renamed.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Add to ${displayName}',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.borrowExplain' => 'Borrow another profile\'s connection. PIN-protected profiles require a PIN.',
 			'profiles.borrowEmpty' => 'Nothing to borrow yet.',
 			'profiles.borrowEmptySubtitle' => 'Connect Plex, Jellyfin, or Emby to another profile first.',
@@ -10492,6 +10628,8 @@ extension on Translations {
 			'watchlist.checkFailed' => 'The server could not be checked, so what is already on it is not marked.',
 			'watchlist.searchHint' => 'Search any film, series or anime',
 			'watchlist.trending' => 'Popular right now',
+			_ => null,
+		} ?? switch (path) {
 			'watchlist.searchFailed' => 'The search did not work. Try again.',
 			'watchlist.alreadyRequested' => 'Someone already asked for this one.',
 			'watchlist.requestNotAllowed' => 'Your account is not allowed to ask for titles.',
@@ -10501,8 +10639,6 @@ extension on Translations {
 			'watchlist.connectFailed' => 'Requests could not be reached. Try again.',
 			'watchlist.connectNeeded' => 'Searching beyond the server needs requests to be turned on.',
 			'watchlist.importTitle' => 'Import a list',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.importIntro' => 'Bring what you want to watch from another site. Your list there stays as it is.',
 			'watchlist.fromFile' => 'From a file',
 			'watchlist.userName' => ({required Object site}) => 'Your ${site} name, or a link to your profile',
@@ -11006,6 +11142,8 @@ extension on Translations {
 			'downloads.syncRuleCreated' => ({required Object count}) => 'Sync rule created — keeping ${count} unwatched episodes',
 			'downloads.syncRuleUpdated' => 'Sync rule updated',
 			'downloads.syncRuleRemoved' => 'Sync rule removed',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.syncRuleAndDownloadsRemoved' => 'Sync rule and associated downloads removed',
 			'downloads.syncRuleCleanupBusy' => 'Sync rules are currently updating. Try again in a moment.',
 			'downloads.syncRuleCleanupUnavailable' => 'Associated downloads could not be identified safely. Reconnect the server and try again, or remove the rule without deleting downloads.',
@@ -11015,8 +11153,6 @@ extension on Translations {
 			'downloads.manageSyncRule' => 'Manage sync',
 			'downloads.editEpisodeCount' => 'Episode count',
 			'downloads.editSyncFilter' => 'Sync filter',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.syncAllItems' => 'Syncing all items',
 			'downloads.syncUnwatchedItems' => 'Syncing unwatched items',
 			'downloads.syncRuleServerContext' => ({required Object server, required Object status}) => 'Server: ${server} • ${status}',
@@ -11520,6 +11656,8 @@ extension on Translations {
 			'discord.offerTitle' => 'Show what you watch on Discord?',
 			'discord.offer' => 'While the app is open, your Discord status shows the title and its poster, how far in you are and when it ends. In a Watch Together room it also has a button to join, for anyone who can see your status. You can change this at any time in Settings, under Services.',
 			'discord.offerAccept' => 'Show it',
+			_ => null,
+		} ?? switch (path) {
 			'yearReview.title' => 'Year in review',
 			'yearReview.yours' => ({required Object year}) => 'Your ${year}',
 			'yearReview.everything' => 'Everything so far',
@@ -11529,8 +11667,6 @@ extension on Translations {
 			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} hour', other: '${n} hours', ), 
 			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} film', other: '${n} films', ), 
 			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} episode', other: '${n} episodes', ), 
-			_ => null,
-		} ?? switch (path) {
 			'yearReview.fullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'That is ${n} full day and night.', other: 'That is ${n} full days and nights.', ), 
 			'yearReview.busiestMonth' => ({required Object month}) => '${month} was your biggest month',
 			'yearReview.inMonth' => ({required Object time}) => '${time} in front of the screen',
@@ -11548,6 +11684,29 @@ extension on Translations {
 			'yearReview.open' => 'See it',
 			'yearReview.next' => 'Next',
 			'yearReview.previous' => 'Previous',
+			'timePick.homeTitle' => 'How much time do you have?',
+			'timePick.have' => ({required Object time}) => 'I have ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'and I feel like ${mood}',
+			'timePick.until' => ({required Object time}) => 'until ${time}',
+			'timePick.now' => 'Now',
+			'timePick.moods.anything' => 'anything',
+			'timePick.moods.laugh' => 'a laugh',
+			'timePick.moods.cry' => 'a good cry',
+			'timePick.moods.suspense' => 'suspense',
+			'timePick.moods.action' => 'action',
+			'timePick.moods.scare' => 'a scare',
+			'timePick.moods.romance' => 'romance',
+			'timePick.moods.otherWorld' => 'another world',
+			'timePick.moods.family' => 'a family film',
+			'timePick.moods.trueStory' => 'a true story',
+			'timePick.toSpare' => ({required Object time}) => '${time} to spare',
+			'timePick.left' => ({required Object time}) => '${time} left',
+			'timePick.another' => 'Another one',
+			'timePick.alsoOnTime' => 'Also done in time',
+			'timePick.nothing' => ({required Object time}) => 'Nothing like that ends before ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'The shortest one takes ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Make it ${time}',
+			'timePick.failed' => 'The titles could not be loaded.',
 			_ => null,
 		};
 	}

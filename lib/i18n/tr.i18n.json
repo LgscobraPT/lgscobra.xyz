@@ -15,6 +15,17 @@
     "autoplayTrailers": "Sayfalarda fragmanlar",
     "autoplayTrailersHint": "Bir film, dizi veya anime açtığınızda resimde bir kesit veya fragman oynat"
   },
+  "whatNext": {
+    "watched": "İzledin",
+    "sequel": "Hikâye devam ediyor",
+    "saga": "Aynı seriden",
+    "alike": "${title} hoşuna gittiyse",
+    "genre": "${genre} türünde daha fazlası",
+    "director": "Yine yönetmen: ${name}",
+    "cast": "Yine oyuncu: ${name}",
+    "watchlist": "İzleme listende",
+    "loved": "Bayıldım"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2441,16 +2452,16 @@
     "audioOutputStereo": "Stereo",
     "audioNormalization": "Ses Yüksekliğini Normalleştir",
     "audioNormalizationDisablesPassthrough": "Sesi PCM'e çözer; bu açıkken doğrudan geçiş kapalıdır",
-    "on": "",
-    "playback": "",
-    "picture": "",
-    "sound": "",
-    "moreSpeeds": "",
-    "fewerSpeeds": "",
-    "fit": "",
-    "fill": "",
-    "subtitleSize": "",
-    "subtitleTiming": ""
+    "on": "Açık",
+    "playback": "Oynatma",
+    "picture": "Görüntü",
+    "sound": "Ses",
+    "moreSpeeds": "Daha fazla hız",
+    "fewerSpeeds": "Daha az hız",
+    "fit": "Sığdır",
+    "fill": "Doldur",
+    "subtitleSize": "Altyazı boyutu",
+    "subtitleTiming": "Altyazı zamanlaması"
   },
   "performanceOverlay": {
     "color": "Renk",
@@ -2857,5 +2868,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "Ne kadar vaktin var?",
+    "have": "${time} vaktim var",
+    "feelLike": "ve canım ${mood} istiyor",
+    "until": "${time} saatine kadar",
+    "now": "Şimdi",
+    "moods": {
+      "anything": "herhangi bir şey",
+      "laugh": "gülmek",
+      "cry": "biraz ağlamak",
+      "suspense": "gerilim",
+      "action": "aksiyon",
+      "scare": "korkmak",
+      "romance": "romantizm",
+      "otherWorld": "başka bir dünya",
+      "family": "bir aile filmi",
+      "trueStory": "gerçek bir hikâye"
+    },
+    "toSpare": "${time} artıyor",
+    "left": "${time} kaldı",
+    "another": "Başka bir tane",
+    "alsoOnTime": "Bunlar da zamanında biter",
+    "nothing": "Böyle hiçbir şey ${time} saatinden önce bitmiyor.",
+    "shortest": "En kısası ${time} sürüyor.",
+    "giveTime": "${time} yap",
+    "failed": "Başlıklar yüklenemedi."
   }
 }

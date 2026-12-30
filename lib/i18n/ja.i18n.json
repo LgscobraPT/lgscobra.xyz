@@ -15,6 +15,17 @@
     "autoplayTrailers": "作品ページの予告編",
     "autoplayTrailersHint": "映画、シリーズ、アニメを開いたときに画像内で本編の一部または予告編を再生します"
   },
+  "whatNext": {
+    "watched": "視聴しました",
+    "sequel": "物語は続く",
+    "saga": "同じシリーズから",
+    "alike": "${title} が好きなら",
+    "genre": "${genre} をもっと",
+    "director": "${name} の監督作品",
+    "cast": "${name} の出演作品",
+    "watchlist": "ウォッチリストから",
+    "loved": "最高だった"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2441,16 +2452,16 @@
     "audioOutputStereo": "ステレオ",
     "audioNormalization": "ラウドネス正規化",
     "audioNormalizationDisablesPassthrough": "音声をPCMにデコードします。オンの間はパススルーがオフになります",
-    "on": "",
-    "playback": "",
-    "picture": "",
-    "sound": "",
-    "moreSpeeds": "",
-    "fewerSpeeds": "",
-    "fit": "",
-    "fill": "",
-    "subtitleSize": "",
-    "subtitleTiming": ""
+    "on": "オン",
+    "playback": "再生",
+    "picture": "映像",
+    "sound": "音声",
+    "moreSpeeds": "速度をもっと見る",
+    "fewerSpeeds": "速度を減らす",
+    "fit": "フィット",
+    "fill": "フィル",
+    "subtitleSize": "字幕のサイズ",
+    "subtitleTiming": "字幕のタイミング"
   },
   "performanceOverlay": {
     "color": "色",
@@ -2857,5 +2868,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "どのくらい時間がありますか？",
+    "have": "時間は${time}",
+    "feelLike": "気分は${mood}",
+    "until": "${time}まで",
+    "now": "いま",
+    "moods": {
+      "anything": "なんでも",
+      "laugh": "笑いたい",
+      "cry": "泣きたい",
+      "suspense": "ハラハラしたい",
+      "action": "アクション",
+      "scare": "怖がりたい",
+      "romance": "恋愛もの",
+      "otherWorld": "別世界へ行きたい",
+      "family": "家族向け",
+      "trueStory": "実話"
+    },
+    "toSpare": "${time}の余裕",
+    "left": "残り${time}",
+    "another": "ほかの作品",
+    "alsoOnTime": "ほかにも間に合う作品",
+    "nothing": "${time}までに終わる作品はありません。",
+    "shortest": "いちばん短い作品は${time}です。",
+    "giveTime": "${time}にする",
+    "failed": "作品を読み込めませんでした。"
   }
 }

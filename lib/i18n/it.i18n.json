@@ -15,6 +15,17 @@
     "autoplayTrailers": "Trailer nelle pagine dei titoli",
     "autoplayTrailersHint": "Riproduci una scena o il trailer nell'immagine quando apri un film, una serie o un anime"
   },
+  "whatNext": {
+    "watched": "Hai visto",
+    "sequel": "La storia continua",
+    "saga": "Dalla stessa saga",
+    "alike": "Se ti è piaciuto ${title}",
+    "genre": "Altro in ${genre}",
+    "director": "Anche di ${name}",
+    "cast": "Anche con ${name}",
+    "watchlist": "Nella tua lista",
+    "loved": "Mi è piaciuto"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2441,16 +2452,16 @@
     "audioOutputStereo": "Stereo",
     "audioNormalization": "Normalizza il volume",
     "audioNormalizationDisablesPassthrough": "Decodifica l'audio in PCM; il passthrough è disattivato mentre questa opzione è attiva",
-    "on": "",
-    "playback": "",
-    "picture": "",
-    "sound": "",
-    "moreSpeeds": "",
-    "fewerSpeeds": "",
-    "fit": "",
-    "fill": "",
-    "subtitleSize": "",
-    "subtitleTiming": ""
+    "on": "Attivo",
+    "playback": "Riproduzione",
+    "picture": "Immagine",
+    "sound": "Audio",
+    "moreSpeeds": "Più velocità",
+    "fewerSpeeds": "Meno velocità",
+    "fit": "Adatta",
+    "fill": "Riempi",
+    "subtitleSize": "Dimensione sottotitoli",
+    "subtitleTiming": "Tempi dei sottotitoli"
   },
   "performanceOverlay": {
     "color": "Colore",
@@ -2857,5 +2868,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "Quanto tempo hai?",
+    "have": "Ho ${time}",
+    "feelLike": "e ho voglia ${mood}",
+    "until": "fino alle ${time}",
+    "now": "Ora",
+    "moods": {
+      "anything": "di qualsiasi cosa",
+      "laugh": "di ridere",
+      "cry": "di piangere un po’",
+      "suspense": "di suspense",
+      "action": "di azione",
+      "scare": "di spaventarmi",
+      "romance": "di romanticismo",
+      "otherWorld": "di un altro mondo",
+      "family": "di un film in famiglia",
+      "trueStory": "di una storia vera"
+    },
+    "toSpare": "${time} di margine",
+    "left": "mancano ${time}",
+    "another": "Un altro",
+    "alsoOnTime": "Finiscono in tempo anche",
+    "nothing": "Niente del genere finisce prima delle ${time}.",
+    "shortest": "Il più breve dura ${time}.",
+    "giveTime": "Imposta ${time}",
+    "failed": "Impossibile caricare i titoli."
   }
 }

@@ -15,6 +15,17 @@
     "autoplayTrailers": "Trailers nas páginas dos títulos",
     "autoplayTrailersHint": "Reproduzir um excerto ou o trailer na imagem ao abrir um filme, uma série ou um anime"
   },
+  "whatNext": {
+    "watched": "Viste",
+    "sequel": "A história continua",
+    "saga": "Da mesma saga",
+    "alike": "Se gostaste de ${title}",
+    "genre": "Mais em ${genre}",
+    "director": "Também de ${name}",
+    "cast": "Também com ${name}",
+    "watchlist": "Na tua lista",
+    "loved": "Adorei"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2857,5 +2868,32 @@
     "open": "Ver",
     "next": "Seguinte",
     "previous": "Anterior"
+  },
+  "timePick": {
+    "homeTitle": "Quanto tempo tens?",
+    "have": "Tenho ${time}",
+    "feelLike": "e apetece-me ${mood}",
+    "until": "até às ${time}",
+    "now": "Agora",
+    "moods": {
+      "anything": "qualquer coisa",
+      "laugh": "rir",
+      "cry": "chorar",
+      "suspense": "suspense",
+      "action": "ação",
+      "scare": "um susto",
+      "romance": "romance",
+      "otherWorld": "outro mundo",
+      "family": "um filme em família",
+      "trueStory": "uma história real"
+    },
+    "toSpare": "sobram ${time}",
+    "left": "faltam ${time}",
+    "another": "Outro",
+    "alsoOnTime": "Também acabam a tempo",
+    "nothing": "Nada assim acaba antes das ${time}.",
+    "shortest": "O mais curto demora ${time}.",
+    "giveTime": "Pôr ${time}",
+    "failed": "Não foi possível carregar os títulos."
   }
 }
