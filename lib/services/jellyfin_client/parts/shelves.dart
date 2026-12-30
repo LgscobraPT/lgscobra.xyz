@@ -149,13 +149,13 @@ mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource, 
     return rows.whereType<Map<String, dynamic>>().toList();
   }
 
-  Future<Map<String, Map<String, dynamic>>> _rowsById(List<String> ids, {String? fields}) async {
+  Future<Map<String, Map<String, dynamic>>> _rowsById(List<String> ids, {String? also}) async {
     final pages = await Future.wait([
       for (var start = 0; start < ids.length; start += _idsPerRequest)
         _safeFetchItemsArray('/Items', {
           'userId': connection.userId,
           'Ids': ids.skip(start).take(_idsPerRequest).join(','),
-          'Fields': fields ?? _hubRowFields,
+          'Fields': [_hubRowFields, ?also].join(','),
           'EnableTotalRecordCount': 'false',
           ...jellyfinImageQueryParameters,
         }),

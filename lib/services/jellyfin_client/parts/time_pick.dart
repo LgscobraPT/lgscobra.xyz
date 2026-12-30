@@ -46,7 +46,7 @@ mixin _JellyfinTimePickMethods on _JellyfinClientInternals, _JellyfinViewerMetho
 
   @override
   Future<List<MediaItem>> fetchTimedItems(List<String> ids) async {
-    final rows = await _rowsById(ids, fields: '$_hubRowFields,Genres');
+    final rows = await _rowsById(ids, also: 'Genres');
     return [
       for (final id in ids)
         if (rows[id] case final row?) ?_mapItem(row),
