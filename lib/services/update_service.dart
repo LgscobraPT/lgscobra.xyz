@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ffi' show Abi;
 import 'dart:io';
 
@@ -112,8 +113,9 @@ abstract final class UpdateService {
     }
   }
 
-  /// Fetches [update] and starts its installer. On Windows that closes the
-  /// app, and the installer opens the new one; Android asks before it does.
+  /// Fetches [update] and starts its installer. On Windows that works unseen:
+  /// the app closes once the new one is unpacked, and the installer opens that.
+  /// Android asks before it installs anything.
   static Future<void> install(
     AppUpdate update, {
     required void Function(double progress) onProgress,
@@ -124,14 +126,29 @@ abstract final class UpdateService {
       await _channel.invokeMethod<void>('install', {'path': file.path});
       return;
     }
-    await Process.start(file.path, const [
-      '/SILENT',
+    await unpack(file);
+    await AppExitService.requestExit();
+  }
+
+  /// Starts [installer] and waits until it needs the app out of the way, which
+  /// it tells with a file next to it. Throws when it gives up before that.
+  @visibleForTesting
+  static Future<void> unpack(File installer) async {
+    final sign = File(p.join(installer.parent.path, 'unpacked'));
+    if (await sign.exists()) await sign.delete();
+    final setup = await Process.start(installer.path, const [
+      '/VERYSILENT',
       '/SUPPRESSMSGBOXES',
       '/NORESTART',
       '/CLOSEAPPLICATIONS',
       '/relaunch=yes',
-    ], mode: ProcessStartMode.detached);
-    await AppExitService.requestExit();
+    ]);
+    int? exitCode;
+    unawaited(setup.exitCode.then((code) => exitCode = code));
+    while (!await sign.exists()) {
+      if (exitCode != null) throw ProcessException(installer.path, const [], 'Nothing was installed', exitCode!);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    }
   }
 
   static Future<Directory> _downloads() async => Directory(p.join((await getTemporaryDirectory()).path, 'updates'));
