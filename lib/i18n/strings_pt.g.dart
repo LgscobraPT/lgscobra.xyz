@@ -286,7 +286,7 @@ class Translations$update$pt extends Translations$update$en {
 	@override String get now => 'Atualizar agora';
 	@override String get notes => 'Novidades';
 	@override String downloading({required Object percent}) => 'Baixando… ${percent}%';
-	@override String get installing => 'Instalando…';
+	@override String get installing => 'Instalando… O app já volta.';
 	@override String get failed => 'Não foi possível instalar a atualização. Você também pode baixá-la no GitHub.';
 	@override String get openPage => 'Abrir o GitHub';
 	@override String get latestVersion => 'Você está na versão mais recente';
@@ -3887,7 +3887,7 @@ extension on TranslationsPt {
 			'update.now' => 'Atualizar agora',
 			'update.notes' => 'Novidades',
 			'update.downloading' => ({required Object percent}) => 'Baixando… ${percent}%',
-			'update.installing' => 'Instalando…',
+			'update.installing' => 'Instalando… O app já volta.',
 			'update.failed' => 'Não foi possível instalar a atualização. Você também pode baixá-la no GitHub.',
 			'update.openPage' => 'Abrir o GitHub',
 			'update.latestVersion' => 'Você está na versão mais recente',
