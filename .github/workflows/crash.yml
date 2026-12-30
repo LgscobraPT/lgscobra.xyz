@@ -1,0 +1,41 @@
+# Temporary, for finding a crash. Not for main.
+name: Crash
+on:
+  push:
+    branches: [claude/project-thread-2n8sca]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  press:
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [fixed-home, old-home]
+        copy: [1, 2, 3, 4, 5, 6]
+        exclude:
+          - { app: old-home, copy: 5 }
+          - { app: old-home, copy: 6 }
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: ${{ matrix.app }}
+          path: app
+          run-id: ${{ matrix.app == 'old-home' && 52645371433 || 52646158632 }}
+          github-token: ${{ github.token }}
+      - shell: pwsh
+        run: |
+          .\tool\crash\dumps.ps1 -Prepare
+          python -m pip install -q pillow
+      - name: Press on Home, with a server of made-up films
+        shell: pwsh
+        run: .\tool\crash\home.ps1
+      - name: Dumps
+        if: always()
+        shell: pwsh
+        run: .\tool\crash\dumps.ps1
