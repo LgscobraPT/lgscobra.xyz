@@ -13,10 +13,56 @@ jobs:
   windows:
     runs-on: windows-latest
     timeout-minutes: 40
+    env:
+      # Compile the C++ on every processor. Without these it is one file at a time.
+      CMAKE_BUILD_PARALLEL_LEVEL: 4
+      UseMultiToolTask: true
+      EnforceProcessCountAcrossBuilds: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+
+      # What earlier runs downloaded and compiled. A key names all that went into
+      # it, so whatever changed is made again. Without any of it the build is the
+      # same, only slower. Flutter is kept before the code of any package has run,
+      # the rest is only used with the very same packages: whatever a bad one may
+      # leave behind goes away with it.
+      - name: Say where the packages go and which compilers this machine has
+        shell: bash
+        run: |
+          # Next to Flutter: the other disk is far slower with this many files.
+          echo "PUB_CACHE=$RUNNER_TEMP\\packages" >> "$GITHUB_ENV"
+          echo "IMAGE=$ImageOS-$ImageVersion" >> "$GITHUB_ENV"
+      - name: Bring back Flutter
+        id: flutter
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ runner.temp }}/flutter
+          key: windows-flutter-${{ hashFiles('.github/actions/setup-flutter-git/action.yml', 'windows/tool/install-patched-engine.ps1', '.github/workflows/release.yml') }}
+      - name: Bring back the packages
+        id: packages
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ runner.temp }}/packages
+          key: windows-packages-${{ hashFiles('pubspec.lock') }}
+      - name: Bring back the compiled plugins
+        id: plugins
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          # Without the folder that is shipped: it always starts out empty.
+          path: |
+            build/windows/x64/*
+            !build/windows/x64/runner
+          key: windows-plugins-${{ env.IMAGE }}-${{ hashFiles('pubspec.lock', 'mpv-build.lock.json', 'windows/**', 'packages/**', '.github/actions/setup-flutter-git/action.yml', '.github/workflows/release.yml') }}
+
+      # One that broke off halfway leaves files behind.
+      - name: Throw away what did not come back whole
+        shell: bash
+        run: |
+          [ "${{ steps.flutter.outputs.cache-hit }}" = true ] || rm -rf "$RUNNER_TEMP/flutter"
+          [ "${{ steps.packages.outputs.cache-hit }}" = true ] || rm -rf "$RUNNER_TEMP/packages"
+          [ "${{ steps.plugins.outputs.cache-hit }}" = true ] || rm -rf build/windows
 
       # The archive-based action needs unzip, which windows-latest no longer has.
       - uses: ./.github/actions/setup-flutter-git
@@ -25,10 +71,24 @@ jobs:
         run: flutter pub get --enforce-lockfile --no-example
 
       - name: Install patched Flutter engine
+        if: steps.flutter.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
           flutter precache --windows
           .\windows\tool\install-patched-engine.ps1
+
+      - name: Keep Flutter for the next run
+        if: steps.flutter.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ runner.temp }}/flutter
+          key: ${{ steps.flutter.outputs.cache-primary-key }}
+      - name: Keep the packages for the next run
+        if: steps.packages.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ runner.temp }}/packages
+          key: ${{ steps.packages.outputs.cache-primary-key }}
 
       - name: Build
         run: >-
@@ -38,9 +98,13 @@ jobs:
       - name: Build installer
         shell: pwsh
         run: |
-          choco install innosetup -y --no-progress
           $version = (python scripts/pubspec_version.py pubspec.yaml).Split('+')[0]
-          $iscc = Get-ChildItem "$env:ProgramFiles*\Inno Setup *\ISCC.exe" | Select-Object -First 1
+          $find = { Get-ChildItem "$env:ProgramFiles*\Inno Setup *\ISCC.exe" | Select-Object -First 1 }
+          $iscc = & $find
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = & $find
+          }
           & $iscc.FullName "/DVersion=$version" windows\lgscobra.iss
           if ($LASTEXITCODE -ne 0) { throw "Installer build failed" }
 
@@ -90,8 +154,17 @@ jobs:
             first-screen.png
           if-no-files-found: error
 
+      - name: Keep the compiled plugins for the next run
+        if: steps.plugins.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            build/windows/x64/*
+            !build/windows/x64/runner
+          key: ${{ steps.plugins.outputs.cache-primary-key }}
+
   # Without the signing key: the build runs code of many packages, and only the
-  # release job gets to see the key.
+  # release-android job gets to see the key.
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -110,8 +183,37 @@ jobs:
           channel: stable
           flutter-version: "3.47.1"
 
+      # As on Windows. The app's own code is not in the keys: Gradle itself tells
+      # which of the things it made still hold.
+      - name: Bring back the packages
+        id: packages
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.pub-cache
+          key: android-packages-${{ hashFiles('pubspec.lock') }}
+      - name: Bring back what Gradle made
+        id: gradle
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: android-gradle-${{ hashFiles('pubspec.lock', 'mpv-build.lock.json', 'packages/**', 'android/**/*.kts', 'android/gradle.properties', 'android/gradle/**', '.github/workflows/release.yml') }}
+      - name: Throw away what did not come back whole
+        run: |
+          [ "${{ steps.packages.outputs.cache-hit }}" = true ] || rm -rf ~/.pub-cache
+          [ "${{ steps.gradle.outputs.cache-hit }}" = true ] || rm -rf ~/.gradle/caches ~/.gradle/wrapper
+
       - name: Install dependencies
         run: flutter pub get --enforce-lockfile --no-example
+
+      # Before the build, which leaves files of its own among them.
+      - name: Keep the packages for the next run
+        if: steps.packages.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.pub-cache
+          key: ${{ steps.packages.outputs.cache-primary-key }}
 
       - name: Build
         run: >-
@@ -127,11 +229,20 @@ jobs:
             build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
           if-no-files-found: error
 
+      - name: Keep what Gradle made for the next run
+        if: steps.gradle.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ steps.gradle.outputs.cache-primary-key }}
+
+  # The computers do not wait for the phones.
   release:
-    needs: [windows, android]
-    # Trouble on one side does not hold back the other.
+    needs: windows
     # A run on another branch only builds and tests.
-    if: ${{ !cancelled() && needs.windows.result == 'success' && github.ref == 'refs/heads/main' }}
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -142,15 +253,6 @@ jobs:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
         with:
           name: lgscobra-windows
-      # A prerelease that always holds the newest build. The app does not offer prereleases.
-      - name: Update the newest build
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          gh release view windows >/dev/null 2>&1 || gh release create windows --prerelease --target "$GITHUB_SHA" --title "Newest Windows build" --notes "Made from every change, before it is released."
-          gh release edit windows --prerelease
-          gh release upload windows lgscobra-setup.exe first-screen.png --clobber
       # The one the app offers as an update. A version is released once.
       - name: Release a new version
         env:
@@ -163,15 +265,36 @@ jobs:
           awk -v heading="## $version" '$0 == heading { on = 1; next } /^## / { on = 0 } on' RELEASE_NOTES.md > notes.md
           grep -q '[^[:space:]]' notes.md || { echo "RELEASE_NOTES.md has no section for $version"; exit 1; }
           gh release create "v$version" lgscobra-setup.exe --latest --target "$GITHUB_SHA" --title "lgscobra.xyz $version" --notes-file notes.md
+      # A prerelease that always holds the newest build. The app does not offer prereleases.
+      - name: Update the newest build
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view windows >/dev/null 2>&1 || gh release create windows --prerelease --target "$GITHUB_SHA" --title "Newest Windows build" --notes "Made from every change, before it is released."
+          gh release edit windows --prerelease
+          gh release upload windows lgscobra-setup.exe first-screen.png --clobber
+
+  release-android:
+    needs: [release, android]
+    # Also when only the last step of the release went wrong. There is none
+    # without a Windows build, nor on another branch.
+    if: ${{ !cancelled() && needs.android.result == 'success' && needs.release.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
-        if: needs.android.result == 'success'
         with:
           name: lgscobra-android-unsigned
           path: unsigned
       # Phones are offered the release from here on. A file that is out is never
       # replaced: someone may be downloading it.
       - name: Add the Android files
-        if: needs.android.result == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

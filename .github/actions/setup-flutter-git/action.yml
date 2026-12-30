@@ -19,10 +19,14 @@ runs:
         $version = "3.47.1"
         $expectedCommit = "6655482ec06e547f90abf8ae7590466f4415978d"
         $root = "$env:RUNNER_TEMP\flutter"
-        git init $root
-        git -C $root remote add origin https://github.com/flutter/flutter.git
-        git -C $root fetch --depth 1 origin "refs/tags/${version}:refs/tags/${version}"
-        git -C $root checkout --detach "refs/tags/$version"
+        # The caller may have brought the SDK back from an earlier run. It has to
+        # pass the same checks.
+        if (-not (Test-Path "$root\bin\flutter.bat")) {
+          git init $root
+          git -C $root remote add origin https://github.com/flutter/flutter.git
+          git -C $root fetch --depth 1 origin "refs/tags/${version}:refs/tags/${version}"
+          git -C $root checkout --detach "refs/tags/$version"
+        }
         $actualCommit = git -C $root rev-parse HEAD
         if ($LASTEXITCODE -ne 0 -or $actualCommit -ne $expectedCommit) {
           throw "Flutter $version resolved to $actualCommit, expected $expectedCommit"
