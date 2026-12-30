@@ -2,6 +2,10 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.42.1
+
+- Fixed: on Windows the app could close by itself while the page rippled into the other language.
+
 ## 2.42.0
 
 - The button for the language shows the flags of the United Kingdom and Portugal. Point at it and the flag you would switch to flutters.
