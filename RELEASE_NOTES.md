@@ -2,6 +2,14 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.45.0
+
+- New on Home: "How much time do you have?" Pick a length and what you feel like, a laugh or a scare for instance, and the app shows something that ends on time. A film you are halfway through counts with what is left of it, and when time is short it offers episodes too.
+- When a movie ends, a page shows what to watch next: the next part of the story, films like it, by the same director, or from your watchlist. It also opens when you leave during the credits.
+- Pause a film and the picture steps aside for the cast. Choose someone to see what else of theirs you have, and save it for later. Pausing is as quick as before, and the switch is in Settings, Playback.
+- New menus inside the player: settings in three tabs, audio and subtitles side by side with subtitle size and timing, bigger pictures for chapters and queue.
+- Clicking along the bar is much faster on a slow server: the spot under your mouse is already loading before you click, and movies and episodes start sooner too. For the app on computers.
+
 ## 2.44.0
 
 - Going forward or back in a film is about twice as fast, and more on big jumps and 4K. The app now looks up where a film can start at once and lands there, so a skip can end up to 5 seconds away from the exact spot.
