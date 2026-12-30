@@ -971,10 +971,8 @@ class _Translations$videoControls$az extends Translations$videoControls$en {
 	@override String get stretch => 'Gərmək';
 	@override String get lockRotation => 'Dönməni kilidlə';
 	@override String get unlockRotation => 'Dönmə kilidini aç';
-	@override String get timerActive => 'Taymer aktivdir';
 	@override String playbackWillPauseIn({required Object duration}) => 'Oynatma ${duration} sonra fasilə olunacaq';
 	@override String get sleepTimerEndOfVideo => 'Cari videonun sonu';
-	@override String get sleepTimerStopAtHeader => 'Dayanma vaxtı';
 	@override String get sleepTimerDurationHeader => 'Taymer';
 	@override String get playbackWillPauseAtEnd => 'Oynatma bu videonun sonunda fasilə olunacaq';
 	@override String get stillWatching => 'Hələ də baxırsınız?';
@@ -2158,6 +2156,16 @@ class _Translations$videoSettings$az extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => 'Stereo';
 	@override String get audioNormalization => 'Səsin gurluğunu normallaşdır';
 	@override String get audioNormalizationDisablesPassthrough => 'Səsi PCM-ə dekodlayır; bu aktivkən birbaşa ötürmə söndürülür';
+	@override String get on => 'Aktiv';
+	@override String get playback => 'Oxutma';
+	@override String get picture => 'Görüntü';
+	@override String get sound => 'Səs';
+	@override String get moreSpeeds => 'Daha çox sürət';
+	@override String get fewerSpeeds => 'Daha az sürət';
+	@override String get fit => 'Sığdır';
+	@override String get fill => 'Doldur';
+	@override String get subtitleSize => 'Altyazı ölçüsü';
+	@override String get subtitleTiming => 'Altyazı vaxtı';
 }
 
 // Path: performanceOverlay
@@ -4275,10 +4283,8 @@ extension on TranslationsAz {
 			'videoControls.stretch' => 'Gərmək',
 			'videoControls.lockRotation' => 'Dönməni kilidlə',
 			'videoControls.unlockRotation' => 'Dönmə kilidini aç',
-			'videoControls.timerActive' => 'Taymer aktivdir',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'Oynatma ${duration} sonra fasilə olunacaq',
 			'videoControls.sleepTimerEndOfVideo' => 'Cari videonun sonu',
-			'videoControls.sleepTimerStopAtHeader' => 'Dayanma vaxtı',
 			'videoControls.sleepTimerDurationHeader' => 'Taymer',
 			'videoControls.playbackWillPauseAtEnd' => 'Oynatma bu videonun sonunda fasilə olunacaq',
 			'videoControls.stillWatching' => 'Hələ də baxırsınız?',
@@ -4529,10 +4535,10 @@ extension on TranslationsAz {
 			'profiles.profileNameHint' => 'məs. Qonaqlar, Uşaqlar, Qonaq otağı',
 			'profiles.pinExplain' => 'Profillər arası keçid üçün 4 rəqəmli PIN tələb olunur.',
 			'profiles.continueButton' => 'Davam et',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PIN-lər uyğun gəlmir',
 			'profiles.tokenIdentityMismatch' => 'Plex profil tokeni gözlənilməyən serveri müəyyən etdi',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => 'Qoşulmalar',
 			'connections.addConnection' => 'Qoşulma əlavə et',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex ilə daxil olun və ya Jellyfin yaxud Emby serverinə qoşulun',
@@ -5043,10 +5049,10 @@ extension on TranslationsAz {
 			'liveTv.recordingRules' => 'Yazma qaydaları',
 			'liveTv.noScheduledRecordings' => 'Yazılacaq heç nə planlaşdırılmayıb',
 			'liveTv.manageRecording' => 'Yazmanı idarə et',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Yazmanı ləğv et',
 			'liveTv.cancelRecordingTitle' => 'Bu yazma ləğv edilsin?',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} artıq yazılmayacaq.',
 			'liveTv.deleteRule' => 'Qaydanı sil',
 			'liveTv.deleteRuleTitle' => 'Yazma qaydası silinsin?',
@@ -5539,6 +5545,16 @@ extension on TranslationsAz {
 			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Səsin gurluğunu normallaşdır',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Səsi PCM-ə dekodlayır; bu aktivkən birbaşa ötürmə söndürülür',
+			'videoSettings.on' => 'Aktiv',
+			'videoSettings.playback' => 'Oxutma',
+			'videoSettings.picture' => 'Görüntü',
+			'videoSettings.sound' => 'Səs',
+			'videoSettings.moreSpeeds' => 'Daha çox sürət',
+			'videoSettings.fewerSpeeds' => 'Daha az sürət',
+			'videoSettings.fit' => 'Sığdır',
+			'videoSettings.fill' => 'Doldur',
+			'videoSettings.subtitleSize' => 'Altyazı ölçüsü',
+			'videoSettings.subtitleTiming' => 'Altyazı vaxtı',
 			'performanceOverlay.color' => 'Rəng',
 			'performanceOverlay.performance' => 'Məhsuldarlıq',
 			'performanceOverlay.buffer' => 'Bufer',
@@ -5549,6 +5565,8 @@ extension on TranslationsAz {
 			'performanceOverlay.passthrough' => 'Birbaşa ötürmə',
 			'performanceOverlay.aspect' => 'Nisbət',
 			'performanceOverlay.rotation' => 'Dönmə',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'DV mənbəyi',
 			'performanceOverlay.dvPath' => 'DV yolu',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision çözücüsü',
@@ -5557,8 +5575,6 @@ extension on TranslationsAz {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10 baza təbəqə',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG baza təbəqə',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR baza təbəqə',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU ilə yenidən formalaşdırılıb (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'P7 çevrilməsi',
 			'performanceOverlay.sampleRate' => 'Diskretləşdirmə tezliyi',

@@ -588,7 +588,7 @@ class PlexVideoControls extends StatefulWidget {
   final int boxFitMode;
   final double videoZoomScale;
   final VoidCallback? onTogglePIPMode;
-  final VoidCallback? onCycleBoxFitMode;
+  final ValueChanged<int>? onBoxFitModeChanged;
   final ValueChanged<double>? onVideoZoomChanged;
   final VoidCallback? onZoomIn;
   final VoidCallback? onZoomOut;
@@ -737,7 +737,7 @@ class PlexVideoControls extends StatefulWidget {
     this.boxFitMode = 0,
     this.videoZoomScale = 1.0,
     this.onTogglePIPMode,
-    this.onCycleBoxFitMode,
+    this.onBoxFitModeChanged,
     this.onVideoZoomChanged,
     this.onZoomIn,
     this.onZoomOut,
@@ -1159,6 +1159,7 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
     // A player exit mid-drag must not leak the hold into the route teardown.
     widget.chromeController.release(PlayerChromeHold.scrub, notify: false, restartAutoHide: false);
     widget.chromeController.release(PlayerChromeHold.pointerPress, notify: false, restartAutoHide: false);
+    widget.chromeController.release(PlayerChromeHold.card, notify: false, restartAutoHide: false);
     _playingSubscription?.cancel();
     _completedSubscription?.cancel();
     _positionSubscription?.cancel();

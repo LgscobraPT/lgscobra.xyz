@@ -9,7 +9,9 @@ import '../focus/dpad_navigator.dart';
 import '../focus/input_mode_tracker.dart';
 import '../focus/key_event_utils.dart';
 import '../utils/iphone_duo.dart';
+import '../theme/mono_tokens.dart';
 import '../utils/platform_detector.dart';
+import 'growing_card.dart';
 
 /// Entry in the sheet page stack.
 class _OverlaySheetEntry {
@@ -18,6 +20,34 @@ class _OverlaySheetEntry {
   final FocusNode? initialFocusNode;
 
   _OverlaySheetEntry({required this.builder, required this.completer, this.initialFocusNode});
+}
+
+/// Makes a sheet a card of its own that floats over the page, instead of a
+/// panel attached to the page's edge.
+///
+/// It stands on the button it was opened with, or hangs from it, whichever
+/// side has the room. On an upright phone it lies at the bottom.
+@immutable
+class SheetCard {
+  const SheetCard({this.from, this.width = usualWidth, this.dim = 0.2});
+
+  static const double usualWidth = 460;
+
+  /// The button it grows out of and folds back into. Without one it slides in
+  /// from the edge the sheet is aligned to.
+  final BuildContext? from;
+  final double width;
+
+  /// How much the page behind steps back, from 0 to 1.
+  final double dim;
+}
+
+/// Tells pages that they are shown in a [SheetCard].
+class _SheetCardScope extends InheritedWidget {
+  const _SheetCardScope({required super.child});
+
+  @override
+  bool updateShouldNotify(_SheetCardScope oldWidget) => false;
 }
 
 /// Provides [OverlaySheetController] to descendants via [of] / [maybeOf].
@@ -54,6 +84,9 @@ class OverlaySheetController {
   /// them — such chrome listens here and hides itself while this is nonzero.
   static final ValueNotifier<int> openSheetCount = ValueNotifier<int>(0);
 
+  /// Whether [context] is inside a sheet shown as a [SheetCard].
+  static bool inCard(BuildContext context) => context.getInheritedWidgetOfExactType<_SheetCardScope>() != null;
+
   /// Whether a sheet is currently showing (including while animating closed).
   bool get isOpen => _state._isOpen;
 
@@ -62,6 +95,9 @@ class OverlaySheetController {
   ///
   /// [alignment] controls where the sheet appears. Defaults to
   /// [Alignment.bottomCenter]. Use [Alignment.topCenter] to anchor at the top.
+  ///
+  /// With a [card] the sheet floats, and [constraints] and [backgroundColor]
+  /// do not apply.
   Future<T?> show<T>({
     required WidgetBuilder builder,
     BoxConstraints? constraints,
@@ -70,6 +106,7 @@ class OverlaySheetController {
     FocusNode? initialFocusNode,
     Alignment alignment = Alignment.bottomCenter,
     bool showDragHandle = false,
+    SheetCard? card,
   }) {
     return _state._show<T>(
       builder: builder,
@@ -79,6 +116,7 @@ class OverlaySheetController {
       initialFocusNode: initialFocusNode,
       alignment: alignment,
       showDragHandle: showDragHandle,
+      card: card,
     );
   }
 
@@ -309,6 +347,10 @@ class _OverlaySheetHostState extends State<OverlaySheetHost> with SingleTickerPr
   Alignment _alignment = Alignment.bottomCenter;
   Offset? _lastPointerPosition;
   double? _sheetHorizontalAnchor;
+  SheetCard? _card;
+
+  /// The button [_card] belongs to, on this host.
+  Rect? _cardAnchor;
 
   /// Bumped on every [_show]. Keys the resize animation so a freshly opened
   /// sheet adopts its own height immediately instead of animating down from
@@ -337,10 +379,7 @@ class _OverlaySheetHostState extends State<OverlaySheetHost> with SingleTickerPr
       reverseCurve: Curves.easeInCubic,
     );
 
-    _barrierAnimation = Tween<double>(
-      begin: 0,
-      end: 0.5,
-    ).animate(CurvedAnimation(parent: _animationController, curve: Curves.easeOutCubic));
+    _barrierAnimation = CurvedAnimation(parent: _animationController, curve: Curves.easeOutCubic);
   }
 
   @override
@@ -367,6 +406,7 @@ class _OverlaySheetHostState extends State<OverlaySheetHost> with SingleTickerPr
     FocusNode? initialFocusNode,
     Alignment alignment = Alignment.bottomCenter,
     bool showDragHandle = false,
+    SheetCard? card,
   }) {
     BackKeyCoordinator.clear();
     // If already open, close first (instant)
@@ -384,6 +424,7 @@ class _OverlaySheetHostState extends State<OverlaySheetHost> with SingleTickerPr
     final completer = Completer<T?>();
     final entry = _OverlaySheetEntry(builder: builder, completer: completer, initialFocusNode: initialFocusNode);
     final horizontalAnchor = _resolveSheetHorizontalAnchor(alignment);
+    final cardAnchor = _placeOf(card?.from);
 
     setState(() {
       _pageStack.add(entry);
@@ -396,6 +437,8 @@ class _OverlaySheetHostState extends State<OverlaySheetHost> with SingleTickerPr
       _explicitBackgroundColor = backgroundColor;
       _alignment = alignment;
       _sheetHorizontalAnchor = horizontalAnchor;
+      _card = card;
+      _cardAnchor = cardAnchor;
       _dragOffset = 0;
       _isDragging = false;
     });
@@ -405,7 +448,11 @@ class _OverlaySheetHostState extends State<OverlaySheetHost> with SingleTickerPr
     }
 
     BackKeyUpSuppressor.clearSuppression();
-    _animationController.forward(from: 0);
+    final still = card != null && MediaQuery.disableAnimationsOf(context);
+    _animationController
+      ..duration = still ? Duration.zero : Duration(milliseconds: card == null ? 250 : 340)
+      ..reverseDuration = still ? Duration.zero : Duration(milliseconds: card == null ? 250 : 200)
+      ..forward(from: 0);
     _autoFocus();
 
     return completer.future;
@@ -462,10 +509,20 @@ class _OverlaySheetHostState extends State<OverlaySheetHost> with SingleTickerPr
         _dragOffset = 0;
         _isDragging = false;
         _sheetHorizontalAnchor = null;
+        _card = null;
+        _cardAnchor = null;
       });
       widget.onOpenChanged?.call(false);
       OverlaySheetController.openSheetCount.value--;
     });
+  }
+
+  /// Where the widget of [context] stands on this host.
+  Rect? _placeOf(BuildContext? context) {
+    final box = context?.findRenderObject();
+    final host = this.context.findRenderObject();
+    if (box is! RenderBox || !box.hasSize || host == null) return null;
+    return MatrixUtils.transformRect(box.getTransformTo(host), Offset.zero & box.size);
   }
 
   void _rememberPointerPosition(PointerEvent event) {
@@ -584,13 +641,18 @@ class _OverlaySheetHostState extends State<OverlaySheetHost> with SingleTickerPr
                   builder: (context, child) {
                     return GestureDetector(
                       onTap: _barrierDismissible ? () => _close() : null,
-                      child: ColoredBox(color: Colors.black.withValues(alpha: _barrierAnimation.value)),
+                      child: ColoredBox(
+                        color: Colors.black.withValues(alpha: _barrierAnimation.value * (_card?.dim ?? 0.5)),
+                      ),
                     );
                   },
                 ),
               ),
             ),
-            _avoidDisplayFeatures(context, _buildSheet(context)),
+            if (_card case final card?)
+              Positioned.fill(child: _buildCard(card))
+            else
+              _avoidDisplayFeatures(context, _buildSheet(context)),
           ],
         ],
       ),
@@ -755,6 +817,127 @@ class _OverlaySheetHostState extends State<OverlaySheetHost> with SingleTickerPr
     );
   }
 
+  /// Keeps the focus and the back key inside the open sheet.
+  Widget _holdFocus(Widget sheet) => FocusScope(
+    node: _sheetFocusScopeNode,
+    onKeyEvent: _handleKeyEvent,
+    child: Focus(canRequestFocus: false, skipTraversal: true, onKeyEvent: _handleKeyEvent, child: sheet),
+  );
+
+  /// Between a card and the button it stands on.
+  static const double _cardGap = 14;
+
+  static const double _cardMaxHeight = 680;
+
+  Widget _buildCard(SheetCard card) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final host = constraints.biggest;
+        final safe = MediaQuery.paddingOf(context);
+        final margin = host.width < 760 ? 10.0 : 28.0;
+        final width = math.min(card.width, host.width - safe.horizontal - 2 * margin);
+        final anchor = _cardAnchor;
+        final leftmost = safe.left + margin;
+        final rightmost = math.max(leftmost, host.width - safe.right - margin - width);
+        final left = ((anchor?.center.dx ?? host.width / 2) - width / 2).clamp(leftmost, rightmost);
+
+        final double edge;
+        final bool standing;
+        if (anchor == null) {
+          standing = _alignment.y > 0;
+          edge = standing ? safe.bottom + margin : safe.top + 10;
+        } else if (anchor.center.dy > host.height / 2) {
+          standing = true;
+          final onButton = host.height - anchor.top + _cardGap;
+          // Over the button where the window is too low for both.
+          edge = host.height - onButton - safe.top < 320 ? safe.bottom + 10 : onButton;
+        } else {
+          standing = host.width < host.height && host.width < 600;
+          edge = standing ? safe.bottom + margin : safe.top + 10;
+        }
+        final room = host.height - edge - (standing ? safe.top : safe.bottom) - 10;
+
+        final tk = tokens(context);
+        final page = MediaQuery.removePadding(
+          context: context,
+          removeTop: true,
+          removeBottom: true,
+          removeLeft: true,
+          removeRight: true,
+          child: _SheetCardScope(
+            child: PrimaryScrollController.none(
+              child: _pageStack.isEmpty ? const SizedBox.shrink() : _buildPageStack(),
+            ),
+          ),
+        );
+        final body = Material(
+          key: _sheetKey,
+          type: MaterialType.transparency,
+          child: AnimatedSize(
+            key: ValueKey(_sheetSession),
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOutCubic,
+            alignment: standing ? Alignment.bottomCenter : Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minWidth: width,
+                maxWidth: width,
+                maxHeight: math.max(120, math.min(room, _cardMaxHeight)),
+              ),
+              child: page,
+            ),
+          ),
+        );
+
+        const radius = 28.0;
+        final shape = GrowingCardShape(
+          growth: anchor == null ? kAlwaysCompleteAnimation : _slideCurve,
+          radius: radius,
+          measuredFromBottom: standing,
+          anchor: anchor == null ? Rect.zero : anchor.translate(-left, standing ? -(host.height - edge) : -edge),
+        );
+        Widget surface = CustomPaint(
+          painter: GrowingCardPainter(shape, fill: Color.lerp(tk.bg, tk.surface, 0.6)!.withValues(alpha: 0.97)),
+          foregroundPainter: GrowingCardPainter(shape, rim: tk.text.withValues(alpha: 0.10)),
+          child: ClipRRect(
+            clipper: shape,
+            child: anchor == null
+                ? body
+                : FadeTransition(
+                    opacity: _animationController.drive(CurveTween(curve: const Interval(0.2, 0.7))),
+                    child: body,
+                  ),
+          ),
+        );
+        if (anchor == null) {
+          final surfaceAtRest = surface;
+          surface = FadeTransition(
+            opacity: _slideCurve,
+            child: AnimatedBuilder(
+              animation: _slideCurve,
+              builder: (context, child) =>
+                  Transform.translate(offset: Offset(0, (standing ? 28 : -28) * (1 - _slideCurve.value)), child: child),
+              child: surfaceAtRest,
+            ),
+          );
+        }
+        return _holdFocus(
+          Stack(
+            children: [
+              Positioned(
+                left: left,
+                top: standing ? null : edge,
+                bottom: standing ? edge : null,
+                width: width,
+                child: surface,
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   Widget _buildSheet(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final isDesktop = size.width > 600;
@@ -862,55 +1045,48 @@ class _OverlaySheetHostState extends State<OverlaySheetHost> with SingleTickerPr
       sheetContent = content;
     }
 
-    Widget sheet = FocusScope(
-      node: _sheetFocusScopeNode,
-      onKeyEvent: _handleKeyEvent,
-      child: Focus(
-        canRequestFocus: false,
-        skipTraversal: true,
-        onKeyEvent: _handleKeyEvent,
-        child: CustomSingleChildLayout(
-          delegate: _OverlaySheetLayoutDelegate(
-            alignment: _alignment,
-            horizontalAnchor: _sheetHorizontalAnchor,
-            edgePadding: isDesktop ? _OverlaySheetLayoutDelegate.desktopEdgePadding : 0,
-          ),
-          child: AnimatedBuilder(
-            animation: _slideCurve,
-            builder: (context, child) {
-              final dy = slideDirection * slideDistance * (1 - _slideCurve.value);
-              return Transform.translate(offset: Offset(0, dy), child: child);
-            },
-            child: Transform.translate(
-              offset: Offset(0, _dragOffset.clamp(0, double.infinity)),
-              child: SafeArea(
-                left: !spansWidth,
-                right: !spansWidth,
-                top: false,
-                bottom: false,
-                child: Material(
-                  key: _sheetKey,
-                  color: _explicitBackgroundColor ?? colorScheme.surface,
-                  borderRadius: borderRadius,
-                  clipBehavior: Clip.antiAlias,
-                  child: SafeArea(
-                    top: isTop,
-                    bottom: !isTop,
-                    left: false,
-                    right: false,
-                    // Content is sized by the sheet body, so pushing a nested
-                    // page or resolving async content changes the sheet's
-                    // height. Ease the box between those heights instead of
-                    // snapping. The child is laid out at its final size and
-                    // pinned to the anchored edge throughout, so it is revealed
-                    // rather than stretched.
-                    child: AnimatedSize(
-                      key: ValueKey(_sheetSession),
-                      duration: const Duration(milliseconds: 180),
-                      curve: Curves.easeOutCubic,
-                      alignment: isTop ? Alignment.topCenter : Alignment.bottomCenter,
-                      child: ConstrainedBox(constraints: effectiveConstraints, child: sheetContent),
-                    ),
+    Widget sheet = _holdFocus(
+      CustomSingleChildLayout(
+        delegate: _OverlaySheetLayoutDelegate(
+          alignment: _alignment,
+          horizontalAnchor: _sheetHorizontalAnchor,
+          edgePadding: isDesktop ? _OverlaySheetLayoutDelegate.desktopEdgePadding : 0,
+        ),
+        child: AnimatedBuilder(
+          animation: _slideCurve,
+          builder: (context, child) {
+            final dy = slideDirection * slideDistance * (1 - _slideCurve.value);
+            return Transform.translate(offset: Offset(0, dy), child: child);
+          },
+          child: Transform.translate(
+            offset: Offset(0, _dragOffset.clamp(0, double.infinity)),
+            child: SafeArea(
+              left: !spansWidth,
+              right: !spansWidth,
+              top: false,
+              bottom: false,
+              child: Material(
+                key: _sheetKey,
+                color: _explicitBackgroundColor ?? colorScheme.surface,
+                borderRadius: borderRadius,
+                clipBehavior: Clip.antiAlias,
+                child: SafeArea(
+                  top: isTop,
+                  bottom: !isTop,
+                  left: false,
+                  right: false,
+                  // Content is sized by the sheet body, so pushing a nested
+                  // page or resolving async content changes the sheet's
+                  // height. Ease the box between those heights instead of
+                  // snapping. The child is laid out at its final size and
+                  // pinned to the anchored edge throughout, so it is revealed
+                  // rather than stretched.
+                  child: AnimatedSize(
+                    key: ValueKey(_sheetSession),
+                    duration: const Duration(milliseconds: 180),
+                    curve: Curves.easeOutCubic,
+                    alignment: isTop ? Alignment.topCenter : Alignment.bottomCenter,
+                    child: ConstrainedBox(constraints: effectiveConstraints, child: sheetContent),
                   ),
                 ),
               ),

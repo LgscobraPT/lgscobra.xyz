@@ -968,10 +968,8 @@ class _Translations$videoControls$ko extends Translations$videoControls$en {
 	@override String get stretch => '확장';
 	@override String get lockRotation => '회전 잠금';
 	@override String get unlockRotation => '회전 잠금 해제';
-	@override String get timerActive => '타이머 활성화됨';
 	@override String playbackWillPauseIn({required Object duration}) => '${duration} 후 재생이 일시정지됩니다';
 	@override String get sleepTimerEndOfVideo => '현재 비디오의 끝';
-	@override String get sleepTimerStopAtHeader => '정지 시점';
 	@override String get sleepTimerDurationHeader => '타이머';
 	@override String get playbackWillPauseAtEnd => '재생이 이 비디오의 끝에서 일시 중지됩니다';
 	@override String get stillWatching => '아직 시청 중이신가요?';
@@ -2148,6 +2146,16 @@ class _Translations$videoSettings$ko extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => '스테레오';
 	@override String get audioNormalization => '음량 정규화';
 	@override String get audioNormalizationDisablesPassthrough => '오디오를 PCM으로 디코딩합니다. 켜져 있는 동안 패스스루가 꺼집니다';
+	@override String get on => '켜짐';
+	@override String get playback => '재생';
+	@override String get picture => '화면';
+	@override String get sound => '소리';
+	@override String get moreSpeeds => '속도 더 보기';
+	@override String get fewerSpeeds => '속도 간단히';
+	@override String get fit => '맞춤';
+	@override String get fill => '채우기';
+	@override String get subtitleSize => '자막 크기';
+	@override String get subtitleTiming => '자막 타이밍';
 }
 
 // Path: performanceOverlay
@@ -4263,10 +4271,8 @@ extension on TranslationsKo {
 			'videoControls.stretch' => '확장',
 			'videoControls.lockRotation' => '회전 잠금',
 			'videoControls.unlockRotation' => '회전 잠금 해제',
-			'videoControls.timerActive' => '타이머 활성화됨',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => '${duration} 후 재생이 일시정지됩니다',
 			'videoControls.sleepTimerEndOfVideo' => '현재 비디오의 끝',
-			'videoControls.sleepTimerStopAtHeader' => '정지 시점',
 			'videoControls.sleepTimerDurationHeader' => '타이머',
 			'videoControls.playbackWillPauseAtEnd' => '재생이 이 비디오의 끝에서 일시 중지됩니다',
 			'videoControls.stillWatching' => '아직 시청 중이신가요?',
@@ -4517,10 +4523,10 @@ extension on TranslationsKo {
 			'profiles.profileNameHint' => '예: 손님, 어린이, 가족실',
 			'profiles.pinExplain' => '프로필 전환에는 4자리 PIN이 필요합니다.',
 			'profiles.continueButton' => '계속',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PIN이 일치하지 않습니다',
 			'profiles.tokenIdentityMismatch' => 'Plex 프로필 토큰이 예상과 다른 서버로 확인되었습니다',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => '연결',
 			'connections.addConnection' => '연결 추가',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex로 로그인하거나 Jellyfin 또는 Emby 서버에 연결',
@@ -5031,10 +5037,10 @@ extension on TranslationsKo {
 			'liveTv.recordingRules' => '녹화 규칙',
 			'liveTv.noScheduledRecordings' => '예약된 녹화 없음',
 			'liveTv.manageRecording' => '녹화 관리',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecording' => '녹화 취소',
 			'liveTv.cancelRecordingTitle' => '이 녹화를 취소할까요?',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title}이(가) 더 이상 녹화되지 않습니다.',
 			'liveTv.deleteRule' => '규칙 삭제',
 			'liveTv.deleteRuleTitle' => '녹화 규칙을 삭제할까요?',
@@ -5527,6 +5533,16 @@ extension on TranslationsKo {
 			'videoSettings.audioOutputStereo' => '스테레오',
 			'videoSettings.audioNormalization' => '음량 정규화',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '오디오를 PCM으로 디코딩합니다. 켜져 있는 동안 패스스루가 꺼집니다',
+			'videoSettings.on' => '켜짐',
+			'videoSettings.playback' => '재생',
+			'videoSettings.picture' => '화면',
+			'videoSettings.sound' => '소리',
+			'videoSettings.moreSpeeds' => '속도 더 보기',
+			'videoSettings.fewerSpeeds' => '속도 간단히',
+			'videoSettings.fit' => '맞춤',
+			'videoSettings.fill' => '채우기',
+			'videoSettings.subtitleSize' => '자막 크기',
+			'videoSettings.subtitleTiming' => '자막 타이밍',
 			'performanceOverlay.color' => '색상',
 			'performanceOverlay.performance' => '성능',
 			'performanceOverlay.buffer' => '버퍼',
@@ -5537,6 +5553,8 @@ extension on TranslationsKo {
 			'performanceOverlay.passthrough' => '패스스루',
 			'performanceOverlay.aspect' => '화면비',
 			'performanceOverlay.rotation' => '회전',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'DV 소스',
 			'performanceOverlay.dvPath' => 'DV 경로',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision 디코더',
@@ -5545,8 +5563,6 @@ extension on TranslationsKo {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10 베이스 레이어',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG 베이스 레이어',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR 베이스 레이어',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU 리셰이핑 (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'P7 변환',
 			'performanceOverlay.sampleRate' => '샘플 레이트',

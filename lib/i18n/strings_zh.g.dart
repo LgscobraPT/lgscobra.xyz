@@ -968,10 +968,8 @@ class Translations$videoControls$zh extends Translations$videoControls$en {
 	@override String get stretch => '拉伸';
 	@override String get lockRotation => '锁定旋转';
 	@override String get unlockRotation => '解锁旋转';
-	@override String get timerActive => '定时器已激活';
 	@override String playbackWillPauseIn({required Object duration}) => '播放将在 ${duration} 后暂停';
 	@override String get sleepTimerEndOfVideo => '当前视频结束时';
-	@override String get sleepTimerStopAtHeader => '停止于';
 	@override String get sleepTimerDurationHeader => '定时器';
 	@override String get playbackWillPauseAtEnd => '播放将在此视频结束时暂停';
 	@override String get stillWatching => '还在看吗？';
@@ -2148,6 +2146,16 @@ class Translations$videoSettings$zh extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => '立体声';
 	@override String get audioNormalization => '响度标准化';
 	@override String get audioNormalizationDisablesPassthrough => '将音频解码为 PCM；开启时直通关闭';
+	@override String get on => '开';
+	@override String get playback => '播放';
+	@override String get picture => '画面';
+	@override String get sound => '声音';
+	@override String get moreSpeeds => '更多速度';
+	@override String get fewerSpeeds => '收起速度';
+	@override String get fit => '适应';
+	@override String get fill => '填充';
+	@override String get subtitleSize => '字幕大小';
+	@override String get subtitleTiming => '字幕时间';
 }
 
 // Path: performanceOverlay
@@ -4263,10 +4271,8 @@ extension on TranslationsZh {
 			'videoControls.stretch' => '拉伸',
 			'videoControls.lockRotation' => '锁定旋转',
 			'videoControls.unlockRotation' => '解锁旋转',
-			'videoControls.timerActive' => '定时器已激活',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => '播放将在 ${duration} 后暂停',
 			'videoControls.sleepTimerEndOfVideo' => '当前视频结束时',
-			'videoControls.sleepTimerStopAtHeader' => '停止于',
 			'videoControls.sleepTimerDurationHeader' => '定时器',
 			'videoControls.playbackWillPauseAtEnd' => '播放将在此视频结束时暂停',
 			'videoControls.stillWatching' => '还在看吗？',
@@ -4517,10 +4523,10 @@ extension on TranslationsZh {
 			'profiles.profileNameHint' => '例如：访客、儿童、客厅',
 			'profiles.pinExplain' => '切换用户资料时需要输入 4 位 PIN。',
 			'profiles.continueButton' => '继续',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PIN 不匹配',
 			'profiles.tokenIdentityMismatch' => 'Plex 用户资料令牌解析到了非预期服务器',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => '连接',
 			'connections.addConnection' => '添加连接',
 			'connections.addConnectionSubtitleNoProfile' => '使用 Plex 登录，或连接 Jellyfin 或 Emby 服务器',
@@ -5031,10 +5037,10 @@ extension on TranslationsZh {
 			'liveTv.recordingRules' => '录制规则',
 			'liveTv.noScheduledRecordings' => '没有安排的录制',
 			'liveTv.manageRecording' => '管理录制',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecording' => '取消录制',
 			'liveTv.cancelRecordingTitle' => '取消此次录制？',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '将不再录制 ${title}。',
 			'liveTv.deleteRule' => '删除规则',
 			'liveTv.deleteRuleTitle' => '删除录制规则？',
@@ -5527,6 +5533,16 @@ extension on TranslationsZh {
 			'videoSettings.audioOutputStereo' => '立体声',
 			'videoSettings.audioNormalization' => '响度标准化',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '将音频解码为 PCM；开启时直通关闭',
+			'videoSettings.on' => '开',
+			'videoSettings.playback' => '播放',
+			'videoSettings.picture' => '画面',
+			'videoSettings.sound' => '声音',
+			'videoSettings.moreSpeeds' => '更多速度',
+			'videoSettings.fewerSpeeds' => '收起速度',
+			'videoSettings.fit' => '适应',
+			'videoSettings.fill' => '填充',
+			'videoSettings.subtitleSize' => '字幕大小',
+			'videoSettings.subtitleTiming' => '字幕时间',
 			'performanceOverlay.color' => '颜色',
 			'performanceOverlay.performance' => '性能',
 			'performanceOverlay.buffer' => '缓冲',
@@ -5537,6 +5553,8 @@ extension on TranslationsZh {
 			'performanceOverlay.passthrough' => '直通',
 			'performanceOverlay.aspect' => '宽高比',
 			'performanceOverlay.rotation' => '旋转',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'DV 来源',
 			'performanceOverlay.dvPath' => 'DV 路径',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision 解码器',
@@ -5545,8 +5563,6 @@ extension on TranslationsZh {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10 基础层',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG 基础层',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR 基础层',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU 重塑（gpu-next）',
 			'performanceOverlay.p7Conversion' => 'P7 转换',
 			'performanceOverlay.sampleRate' => '采样率',

@@ -699,18 +699,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
   /// call, exactly as before.
   Future<void> _applyNativeSubtitleStyle(Player player, SettingsService settingsService) async {
     if (player.playerType != 'exoplayer') return;
-    await player.setSubtitleStyle(
-      fontSize: settingsService.read(SettingsService.subtitleFontSize).toDouble(),
-      textColor: settingsService.read(SettingsService.subtitleTextColor),
-      borderSize: settingsService.read(SettingsService.subtitleBorderSize).toDouble(),
-      borderColor: settingsService.read(SettingsService.subtitleBorderColor),
-      bgColor: settingsService.read(SettingsService.subtitleBackgroundColor),
-      bgOpacity: settingsService.read(SettingsService.subtitleBackgroundOpacity),
-      subtitlePosition: settingsService.read(SettingsService.subtitlePosition),
-      bold: settingsService.read(SettingsService.subtitleBold),
-      italic: settingsService.read(SettingsService.subtitleItalic),
-      anchorToScreen: settingsService.read(SettingsService.subtitleAnchorToScreen),
-    );
+    await applyNativeSubtitleStyle(player, settingsService);
   }
 
   /// Build the per-item [TrackManager] for a freshly opened source. The

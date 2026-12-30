@@ -977,10 +977,8 @@ class _Translations$videoControls$ru extends Translations$videoControls$en {
 	@override String get stretch => 'Растянуть';
 	@override String get lockRotation => 'Заблокировать поворот';
 	@override String get unlockRotation => 'Разблокировать поворот';
-	@override String get timerActive => 'Таймер активен';
 	@override String playbackWillPauseIn({required Object duration}) => 'Воспроизведение будет приостановлено через ${duration}';
 	@override String get sleepTimerEndOfVideo => 'Конец текущего видео';
-	@override String get sleepTimerStopAtHeader => 'Остановить на';
 	@override String get sleepTimerDurationHeader => 'Таймер';
 	@override String get playbackWillPauseAtEnd => 'Воспроизведение будет приостановлено в конце этого видео';
 	@override String get stillWatching => 'Всё ещё смотрите?';
@@ -2178,6 +2176,16 @@ class _Translations$videoSettings$ru extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => 'Стерео';
 	@override String get audioNormalization => 'Нормализация громкости';
 	@override String get audioNormalizationDisablesPassthrough => 'Декодирует аудио в PCM; сквозной вывод отключён, пока эта опция включена';
+	@override String get on => 'Вкл.';
+	@override String get playback => 'Воспроизведение';
+	@override String get picture => 'Изображение';
+	@override String get sound => 'Звук';
+	@override String get moreSpeeds => 'Больше скоростей';
+	@override String get fewerSpeeds => 'Меньше скоростей';
+	@override String get fit => 'Вписать';
+	@override String get fill => 'Заполнить';
+	@override String get subtitleSize => 'Размер субтитров';
+	@override String get subtitleTiming => 'Время субтитров';
 }
 
 // Path: performanceOverlay
@@ -4299,10 +4307,8 @@ extension on TranslationsRu {
 			'videoControls.stretch' => 'Растянуть',
 			'videoControls.lockRotation' => 'Заблокировать поворот',
 			'videoControls.unlockRotation' => 'Разблокировать поворот',
-			'videoControls.timerActive' => 'Таймер активен',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'Воспроизведение будет приостановлено через ${duration}',
 			'videoControls.sleepTimerEndOfVideo' => 'Конец текущего видео',
-			'videoControls.sleepTimerStopAtHeader' => 'Остановить на',
 			'videoControls.sleepTimerDurationHeader' => 'Таймер',
 			'videoControls.playbackWillPauseAtEnd' => 'Воспроизведение будет приостановлено в конце этого видео',
 			'videoControls.stillWatching' => 'Всё ещё смотрите?',
@@ -4553,10 +4559,10 @@ extension on TranslationsRu {
 			'profiles.profileNameHint' => 'например, Гости, Дети, Семейная комната',
 			'profiles.pinExplain' => 'Для переключения профилей нужен 4-значный PIN.',
 			'profiles.continueButton' => 'Продолжить',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PIN-коды не совпадают',
 			'profiles.tokenIdentityMismatch' => 'Токен профиля Plex указал на неожиданный сервер',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => 'Подключения',
 			'connections.addConnection' => 'Добавить подключение',
 			'connections.addConnectionSubtitleNoProfile' => 'Войдите через Plex или подключите сервер Jellyfin или Emby',
@@ -5067,10 +5073,10 @@ extension on TranslationsRu {
 			'liveTv.recordingRules' => 'Правила записи',
 			'liveTv.noScheduledRecordings' => 'Нет запланированных записей',
 			'liveTv.manageRecording' => 'Управление записью',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Отменить запись',
 			'liveTv.cancelRecordingTitle' => 'Отменить эту запись?',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} больше не будет записываться.',
 			'liveTv.deleteRule' => 'Удалить правило',
 			'liveTv.deleteRuleTitle' => 'Удалить правило записи?',
@@ -5563,6 +5569,16 @@ extension on TranslationsRu {
 			'videoSettings.audioOutputStereo' => 'Стерео',
 			'videoSettings.audioNormalization' => 'Нормализация громкости',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Декодирует аудио в PCM; сквозной вывод отключён, пока эта опция включена',
+			'videoSettings.on' => 'Вкл.',
+			'videoSettings.playback' => 'Воспроизведение',
+			'videoSettings.picture' => 'Изображение',
+			'videoSettings.sound' => 'Звук',
+			'videoSettings.moreSpeeds' => 'Больше скоростей',
+			'videoSettings.fewerSpeeds' => 'Меньше скоростей',
+			'videoSettings.fit' => 'Вписать',
+			'videoSettings.fill' => 'Заполнить',
+			'videoSettings.subtitleSize' => 'Размер субтитров',
+			'videoSettings.subtitleTiming' => 'Время субтитров',
 			'performanceOverlay.color' => 'Цвет',
 			'performanceOverlay.performance' => 'Производительность',
 			'performanceOverlay.buffer' => 'Буфер',
@@ -5573,6 +5589,8 @@ extension on TranslationsRu {
 			'performanceOverlay.passthrough' => 'Сквозной вывод',
 			'performanceOverlay.aspect' => 'Соотношение',
 			'performanceOverlay.rotation' => 'Поворот',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'Источник DV',
 			'performanceOverlay.dvPath' => 'Путь DV',
 			'performanceOverlay.dvRouteDecoder' => 'Декодер Dolby Vision',
@@ -5581,8 +5599,6 @@ extension on TranslationsRu {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'Базовый слой HDR10',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'Базовый слой HLG',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'Базовый слой SDR',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'Решейпинг по RPU (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'Конв. P7',
 			'performanceOverlay.sampleRate' => 'Частота дискр.',

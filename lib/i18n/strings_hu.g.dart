@@ -971,10 +971,8 @@ class _Translations$videoControls$hu extends Translations$videoControls$en {
 	@override String get stretch => 'Nyújtás';
 	@override String get lockRotation => 'Forgatás zárolása';
 	@override String get unlockRotation => 'Forgatás feloldása';
-	@override String get timerActive => 'Időzítő aktív';
 	@override String playbackWillPauseIn({required Object duration}) => 'A lejátszás ${duration} múlva szünetel';
 	@override String get sleepTimerEndOfVideo => 'Jelenlegi videó vége';
-	@override String get sleepTimerStopAtHeader => 'Leállítás ekkor';
 	@override String get sleepTimerDurationHeader => 'Időzítő';
 	@override String get playbackWillPauseAtEnd => 'A lejátszás szünetel a videó végén';
 	@override String get stillWatching => 'Még nézed?';
@@ -2158,6 +2156,16 @@ class _Translations$videoSettings$hu extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => 'Sztereó';
 	@override String get audioNormalization => 'Hangerő normalizálása';
 	@override String get audioNormalizationDisablesPassthrough => 'PCM-mé dekódolja a hangot; a passthrough ki van kapcsolva, amíg ez be van kapcsolva';
+	@override String get on => 'Be';
+	@override String get playback => 'Lejátszás';
+	@override String get picture => 'Kép';
+	@override String get sound => 'Hang';
+	@override String get moreSpeeds => 'Több sebesség';
+	@override String get fewerSpeeds => 'Kevesebb sebesség';
+	@override String get fit => 'Illesztés';
+	@override String get fill => 'Kitöltés';
+	@override String get subtitleSize => 'Felirat mérete';
+	@override String get subtitleTiming => 'Felirat időzítése';
 }
 
 // Path: performanceOverlay
@@ -4275,10 +4283,8 @@ extension on TranslationsHu {
 			'videoControls.stretch' => 'Nyújtás',
 			'videoControls.lockRotation' => 'Forgatás zárolása',
 			'videoControls.unlockRotation' => 'Forgatás feloldása',
-			'videoControls.timerActive' => 'Időzítő aktív',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'A lejátszás ${duration} múlva szünetel',
 			'videoControls.sleepTimerEndOfVideo' => 'Jelenlegi videó vége',
-			'videoControls.sleepTimerStopAtHeader' => 'Leállítás ekkor',
 			'videoControls.sleepTimerDurationHeader' => 'Időzítő',
 			'videoControls.playbackWillPauseAtEnd' => 'A lejátszás szünetel a videó végén',
 			'videoControls.stillWatching' => 'Még nézed?',
@@ -4529,10 +4535,10 @@ extension on TranslationsHu {
 			'profiles.profileNameHint' => 'pl. Vendégek, Gyerekek, Nappali',
 			'profiles.pinExplain' => '4 jegyű PIN-kód szükséges a profilváltáshoz.',
 			'profiles.continueButton' => 'Folytatás',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'A PIN-kódok nem egyeznek',
 			'profiles.tokenIdentityMismatch' => 'A Plex-profil tokenje nem a várt szerverhez tartozik',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => 'Kapcsolatok',
 			'connections.addConnection' => 'Kapcsolat hozzáadása',
 			'connections.addConnectionSubtitleNoProfile' => 'Jelentkezz be Plexszel, vagy csatlakoztass egy Jellyfin- vagy Emby-szervert',
@@ -5043,10 +5049,10 @@ extension on TranslationsHu {
 			'liveTv.recordingRules' => 'Felvételi szabályok',
 			'liveTv.noScheduledRecordings' => 'Nincs semmi felvételre ütemezve',
 			'liveTv.manageRecording' => 'Felvétel kezelése',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Felvétel megszakítása',
 			'liveTv.cancelRecordingTitle' => 'Megszakítod ezt a felvételt?',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => 'A(z) ${title} nem kerül rögzítésre.',
 			'liveTv.deleteRule' => 'Szabály törlése',
 			'liveTv.deleteRuleTitle' => 'Törlöd a felvételi szabályt?',
@@ -5539,6 +5545,16 @@ extension on TranslationsHu {
 			'videoSettings.audioOutputStereo' => 'Sztereó',
 			'videoSettings.audioNormalization' => 'Hangerő normalizálása',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'PCM-mé dekódolja a hangot; a passthrough ki van kapcsolva, amíg ez be van kapcsolva',
+			'videoSettings.on' => 'Be',
+			'videoSettings.playback' => 'Lejátszás',
+			'videoSettings.picture' => 'Kép',
+			'videoSettings.sound' => 'Hang',
+			'videoSettings.moreSpeeds' => 'Több sebesség',
+			'videoSettings.fewerSpeeds' => 'Kevesebb sebesség',
+			'videoSettings.fit' => 'Illesztés',
+			'videoSettings.fill' => 'Kitöltés',
+			'videoSettings.subtitleSize' => 'Felirat mérete',
+			'videoSettings.subtitleTiming' => 'Felirat időzítése',
 			'performanceOverlay.color' => 'Szín',
 			'performanceOverlay.performance' => 'Teljesítmény',
 			'performanceOverlay.buffer' => 'Puffer',
@@ -5549,6 +5565,8 @@ extension on TranslationsHu {
 			'performanceOverlay.passthrough' => 'Passthrough',
 			'performanceOverlay.aspect' => 'Méretarány',
 			'performanceOverlay.rotation' => 'Forgatás',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'DV-forrás',
 			'performanceOverlay.dvPath' => 'DV-útvonal',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision-dekóder',
@@ -5557,8 +5575,6 @@ extension on TranslationsHu {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10-alapréteg',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG-alapréteg',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR-alapréteg',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU-átformálás (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'P7-átalakítás',
 			'performanceOverlay.sampleRate' => 'Mintavételezési frekvencia',

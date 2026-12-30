@@ -317,6 +317,7 @@ class AgentSettingsCommands {
     'subtitle_search_language',
     'volume',
     'subtitle_font_size',
+    'subtitle_scale',
     'subtitle_text_color',
     'subtitle_border_size',
     'subtitle_border_color',

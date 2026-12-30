@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
@@ -6,24 +8,40 @@ import '../../../mpv/mpv.dart';
 import '../../../services/playback_subtitle_resolver.dart';
 import '../../../services/track_selection_service.dart';
 import '../../../i18n/strings.g.dart';
+import '../../../services/settings_service.dart';
+import '../../../services/subtitle_scale.dart';
+import '../../../utils/codec_utils.dart';
+import '../../../utils/formatters.dart';
 import '../../../utils/track_label_builder.dart';
-import '../../../widgets/app_icon.dart';
-import '../../../widgets/focusable_list_tile.dart';
 import '../../../widgets/overlay_sheet.dart';
-import 'base_video_control_sheet.dart';
+import 'player_card_page.dart';
+import 'player_card_parts.dart';
 import 'sheet_selection_column.dart';
-import 'sheet_split_columns.dart';
 import 'subtitle_search_sheet.dart';
+import 'sync_bar.dart';
 import '../models/track_controls_state.dart';
 import '../helpers/track_filter_helper.dart';
-import '../helpers/track_selection_helper.dart';
 
-/// Combined bottom sheet for selecting audio and subtitle tracks side-by-side.
+/// The card for the sound and the subtitles: which ones, and how the subtitles
+/// look and run.
 class TrackSheet extends StatelessWidget {
   final Player player;
   final TrackControlsState trackControlsState;
 
   const TrackSheet({super.key, required this.player, required this.trackControlsState});
+
+  /// Whether there is any sound to choose.
+  static bool _offersAudio(TrackControlsState state, Tracks? tracks) =>
+      _usesSourceAudio(state) || TrackFilterHelper.hasMultipleTracks<AudioTrack>(tracks?.audio ?? const <AudioTrack>[]);
+
+  static bool _usesSourceAudio(TrackControlsState state) =>
+      (state.isTranscoding || state.sourceAudioTracks.any((track) => track.isExternal)) &&
+      state.sourceAudioTracks.length > 1 &&
+      state.onSwitchAudioStreamId != null;
+
+  /// How wide the card wants to be: two lists need more room than one.
+  static double widthFor(TrackControlsState state, Tracks? tracks) =>
+      _offersAudio(state, tracks) && state.hasSubtitleControls(tracks) ? 680 : 420;
 
   @override
   Widget build(BuildContext context) {
@@ -39,31 +57,17 @@ class TrackSheet extends StatelessWidget {
         );
 
         final state = trackControlsState;
-        final hasExternalSourceAudio = state.sourceAudioTracks.any((track) => track.isExternal);
-        final useSourceAudio =
-            (state.isTranscoding || hasExternalSourceAudio) &&
-            state.sourceAudioTracks.length > 1 &&
-            state.onSwitchAudioStreamId != null;
+        final useSourceAudio = _usesSourceAudio(state);
         final useSourceSubtitles = state.canUseSourceSubtitles;
-        final showAudio = useSourceAudio || playerAudioTracks.length > 1;
+        final showAudio = _offersAudio(state, tracks);
         final showSubtitles = state.hasSubtitleControls(tracks);
 
-        final String title;
-        final IconData icon;
-        if (showAudio && showSubtitles) {
-          title = t.videoControls.tracksButton;
-          icon = Symbols.subtitles_rounded;
-        } else if (showAudio) {
-          title = t.videoControls.audioLabel;
-          icon = Symbols.audiotrack_rounded;
-        } else {
-          title = t.videoControls.subtitlesLabel;
-          icon = Symbols.subtitles_rounded;
-        }
-
-        return BaseVideoControlSheet(
-          title: title,
-          icon: icon,
+        return PlayerCardPage(
+          title: showAudio && showSubtitles
+              ? t.videoControls.tracksButton
+              : showAudio
+              ? t.videoControls.audioLabel
+              : t.videoControls.subtitlesLabel,
           child: StreamBuilder<TrackSelection>(
             stream: player.streams.track,
             initialData: player.state.track,
@@ -72,7 +76,7 @@ class TrackSheet extends StatelessWidget {
 
               final supportsSecondary = player.supportsSecondarySubtitles;
 
-              Widget audioColumnFor(TrackSelection sel, bool showHeader) {
+              Widget audioColumnFor(TrackSelection sel) {
                 if (useSourceAudio) {
                   return _SourceAudioColumn(
                     tracks: state.sourceAudioTracks,
@@ -81,7 +85,6 @@ class TrackSheet extends StatelessWidget {
                     selection: sel,
                     mpvAudioTracks: tracks?.audio ?? const <AudioTrack>[],
                     onSelected: state.onSwitchAudioStreamId!,
-                    showHeader: showHeader,
                   );
                 }
                 return _AudioColumn(
@@ -89,17 +92,16 @@ class TrackSheet extends StatelessWidget {
                   selection: sel,
                   player: player,
                   onTrackChanged: state.onAudioTrackChanged,
-                  showHeader: showHeader,
                 );
               }
 
-              Widget subtitleColumnFor(TrackSelection sel, bool showHeader) {
+              Widget subtitleColumnFor(TrackSelection sel) {
                 if (useSourceSubtitles) {
                   return _SourceSubtitleColumn(
                     tracks: state.sourceSubtitleTracks,
                     trackControlsState: state,
                     selection: sel,
-                    showHeader: showHeader,
+                    player: player,
                   );
                 }
                 return _SubtitleColumn(
@@ -107,24 +109,22 @@ class TrackSheet extends StatelessWidget {
                   selection: sel,
                   player: player,
                   supportsSecondary: supportsSecondary,
-                  showHeader: showHeader,
                   trackControlsState: state,
                   sourceSidecars: state.directPlaySourceSidecars,
                 );
               }
 
               if (showAudio && showSubtitles) {
-                return SheetSplitColumns(
-                  start: FocusTraversalGroup(child: audioColumnFor(selection, true)),
-                  end: FocusTraversalGroup(child: subtitleColumnFor(selection, true)),
+                return PlayerCardPair(
+                  startLabel: t.videoControls.audioLabel,
+                  endLabel: t.videoControls.subtitlesLabel,
+                  start: audioColumnFor(selection),
+                  end: subtitleColumnFor(selection),
+                  endFirst: true,
                 );
               }
 
-              if (showAudio) {
-                return audioColumnFor(selection, false);
-              }
-
-              return subtitleColumnFor(selection, false);
+              return showAudio ? audioColumnFor(selection) : subtitleColumnFor(selection);
             },
           ),
         );
@@ -146,7 +146,6 @@ class _SourceAudioColumn extends StatelessWidget {
   final TrackSelection selection;
   final List<AudioTrack> mpvAudioTracks;
   final Future<void> Function(int) onSelected;
-  final bool showHeader;
 
   const _SourceAudioColumn({
     required this.tracks,
@@ -155,7 +154,6 @@ class _SourceAudioColumn extends StatelessWidget {
     required this.selection,
     required this.mpvAudioTracks,
     required this.onSelected,
-    required this.showHeader,
   });
 
   @override
@@ -164,16 +162,14 @@ class _SourceAudioColumn extends StatelessWidget {
     final selectedIndex = selectedId == null ? null : tracks.indexWhere((t) => t.id == selectedId);
 
     return SheetSelectionColumn(
-      headerLabel: showHeader ? t.videoControls.audioLabel : null,
       itemCount: tracks.length,
       initialIndex: selectedIndex,
       itemBuilder: (context, index, scope) {
         final track = tracks[index];
-        return TrackSelectionHelper.buildTrackTile(
-          context: context,
+        return _TrackOption(
           key: scope.keyFor(index),
           label: track.label,
-          isSelected: track.id == selectedId,
+          selected: track.id == selectedId,
           onTap: () => scope.runExclusive(() => onSelected(track.id)),
         );
       },
@@ -209,13 +205,13 @@ class _SourceSubtitleColumn extends StatelessWidget {
   /// Engine truth (`player.streams.track`), so the tick can be cross-checked
   /// against what mpv is actually playing rather than only what was requested.
   final TrackSelection selection;
-  final bool showHeader;
+  final Player player;
 
   const _SourceSubtitleColumn({
     required this.tracks,
+    required this.player,
     required this.trackControlsState,
     required this.selection,
-    required this.showHeader,
   });
 
   @override
@@ -225,16 +221,21 @@ class _SourceSubtitleColumn extends StatelessWidget {
     final selectedIndex = selectedChoice.isOff ? 0 : tracks.indexWhere((t) => t.id == selectedId) + 1;
 
     return SheetSelectionColumn(
-      headerLabel: showHeader ? t.videoControls.subtitlesLabel : null,
       itemCount: tracks.length + 1,
       initialIndex: selectedIndex,
-      footer: _buildSubtitleSearchFooter(context, trackControlsState),
+      footer: _buildSubtitleFooter(
+        context: context,
+        player: player,
+        state: trackControlsState,
+        showing: !selectedChoice.isOff,
+        codec: tracks.where((track) => track.id == selectedId).firstOrNull?.codec,
+      ),
       itemBuilder: (context, index, scope) {
         if (index == 0) {
-          return TrackSelectionHelper.buildOffTile(
-            context: context,
+          return PlayerCardOption(
             key: scope.keyFor(index),
-            isSelected: selectedChoice.isOff,
+            label: t.common.off,
+            selected: selectedChoice.isOff,
             onTap: () => scope.runExclusive(
               () => trackControlsState.onSwitchSubtitle!(const PlaybackSourceSubtitleChoice.off()),
             ),
@@ -242,10 +243,9 @@ class _SourceSubtitleColumn extends StatelessWidget {
         }
 
         final track = tracks[index - 1];
-        return TrackSelectionHelper.buildTrackTile(
-          context: context,
+        return _TrackOption(
           label: track.labelForIndex(index - 1),
-          isSelected: track.id == selectedId,
+          selected: track.id == selectedId,
           onTap: () => scope.runExclusive(
             () => trackControlsState.onSwitchSubtitle!(PlaybackSourceSubtitleChoice.source(track.id)),
           ),
@@ -279,15 +279,8 @@ class _AudioColumn extends StatelessWidget {
   final TrackSelection selection;
   final Player player;
   final Function(AudioTrack)? onTrackChanged;
-  final bool showHeader;
 
-  const _AudioColumn({
-    required this.tracks,
-    required this.selection,
-    required this.player,
-    this.onTrackChanged,
-    required this.showHeader,
-  });
+  const _AudioColumn({required this.tracks, required this.selection, required this.player, this.onTrackChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -295,7 +288,6 @@ class _AudioColumn extends StatelessWidget {
     final selectedIndex = tracks.indexWhere((t) => t.id == selectedId);
 
     return SheetSelectionColumn(
-      headerLabel: showHeader ? t.videoControls.audioLabel : null,
       itemCount: tracks.length,
       initialIndex: selectedIndex,
       itemBuilder: (context, index, scope) {
@@ -308,11 +300,10 @@ class _AudioColumn extends StatelessWidget {
           channels: track.channelsCount,
           index: index,
         );
-        return TrackSelectionHelper.buildTrackTile(
-          context: context,
+        return _TrackOption(
           key: scope.keyFor(index),
           label: label,
-          isSelected: track.id == selectedId,
+          selected: track.id == selectedId,
           onTap: () {
             player.selectAudioTrack(track);
             onTrackChanged?.call(track);
@@ -329,7 +320,6 @@ class _SubtitleColumn extends StatelessWidget {
   final TrackSelection selection;
   final Player player;
   final bool supportsSecondary;
-  final bool showHeader;
   final TrackControlsState trackControlsState;
   final List<MediaSubtitleTrack> sourceSidecars;
 
@@ -338,7 +328,6 @@ class _SubtitleColumn extends StatelessWidget {
     required this.selection,
     required this.player,
     this.supportsSecondary = false,
-    required this.showHeader,
     required this.trackControlsState,
     this.sourceSidecars = const [],
   });
@@ -376,38 +365,29 @@ class _SubtitleColumn extends StatelessWidget {
     final selectedIndex = isOffSelected ? null : tracks.indexWhere((t) => t.id == selectedSub.id) + 1;
 
     return SheetSelectionColumn(
-      headerLabel: showHeader ? t.videoControls.subtitlesLabel : null,
       itemCount: itemCount,
       initialIndex: selectedIndex,
-      footer: _buildSubtitleSearchFooter(context, trackControlsState),
+      footer: _buildSubtitleFooter(
+        context: context,
+        player: player,
+        state: trackControlsState,
+        showing: !isOffSelected,
+        codec: selectedSub?.codec,
+      ),
       itemBuilder: (context, index, scope) {
         if (index == 0) {
-          return TrackSelectionHelper.buildOffTile(
-            context: context,
+          return PlayerCardOption(
             key: scope.keyFor(index),
-            isSelected: isOffSelected,
+            label: t.common.off,
+            selected: isOffSelected,
             onTap: () {
               // Turning off primary also clears secondary
-              if (hasSecondary) {
-                player.selectSecondarySubtitleTrack(SubtitleTrack.off);
-                trackControlsState.onSecondarySubtitleTrackChanged?.call(SubtitleTrack.off);
-              }
+              if (hasSecondary) _chooseSecondary(SubtitleTrack.off);
               player.selectSubtitleTrack(SubtitleTrack.off);
               trackControlsState.onSubtitleTrackChanged?.call(SubtitleTrack.off);
               OverlaySheetController.of(context).close();
             },
-            onLongPress: supportsSecondary && hasSecondary
-                ? () {
-                    player.selectSecondarySubtitleTrack(SubtitleTrack.off);
-                    trackControlsState.onSecondarySubtitleTrackChanged?.call(SubtitleTrack.off);
-                  }
-                : null,
-            onSecondaryTap: supportsSecondary && hasSecondary
-                ? () {
-                    player.selectSecondarySubtitleTrack(SubtitleTrack.off);
-                    trackControlsState.onSecondarySubtitleTrackChanged?.call(SubtitleTrack.off);
-                  }
-                : null,
+            onHold: hasSecondary ? () => _chooseSecondary(SubtitleTrack.off) : null,
           );
         }
 
@@ -415,10 +395,9 @@ class _SubtitleColumn extends StatelessWidget {
         if (trackIndex >= tracks.length) {
           final sourceIndex = trackIndex - tracks.length;
           final sourceTrack = unloadedSourceSidecars[sourceIndex];
-          return TrackSelectionHelper.buildTrackTile(
-            context: context,
+          return _TrackOption(
             label: sourceTrack.labelForIndex(trackIndex),
-            isSelected: false,
+            selected: false,
             onTap: () => scope.runExclusive(
               () => trackControlsState.onSwitchSubtitle!(PlaybackSourceSubtitleChoice.source(sourceTrack.id)),
             ),
@@ -436,78 +415,138 @@ class _SubtitleColumn extends StatelessWidget {
           index: trackIndex,
         );
 
-        Widget? badge;
-        if (supportsSecondary && hasSecondary) {
-          if (isPrimary) {
-            badge = TrackSelectionHelper.buildTrackBadge(context, 1);
-          } else if (isSecondary) {
-            badge = TrackSelectionHelper.buildTrackBadge(context, 2);
-          }
-        }
-
-        return TrackSelectionHelper.buildTrackTile(
-          context: context,
+        return _TrackOption(
           label: label,
-          isSelected: isPrimary,
-          badge: badge,
+          selected: isPrimary,
+          // Numbered only while there are two.
+          badge: !hasSecondary
+              ? null
+              : isPrimary
+              ? '1'
+              : isSecondary
+              ? '2'
+              : null,
           onTap: () {
             // If tapping a track that is currently the secondary, clear secondary first
-            if (isSecondary) {
-              player.selectSecondarySubtitleTrack(SubtitleTrack.off);
-              trackControlsState.onSecondarySubtitleTrackChanged?.call(SubtitleTrack.off);
-            }
+            if (isSecondary) _chooseSecondary(SubtitleTrack.off);
             player.selectSubtitleTrack(track);
             trackControlsState.onSubtitleTrackChanged?.call(track);
             OverlaySheetController.of(context).close();
           },
-          onLongPress: supportsSecondary
-              ? () {
-                  if (isSecondary) {
-                    // Already secondary — clear it
-                    player.selectSecondarySubtitleTrack(SubtitleTrack.off);
-                    trackControlsState.onSecondarySubtitleTrackChanged?.call(SubtitleTrack.off);
-                  } else if (!isPrimary) {
-                    // Set as secondary (don't close sheet so user sees badge update)
-                    player.selectSecondarySubtitleTrack(track);
-                    trackControlsState.onSecondarySubtitleTrackChanged?.call(track);
-                  }
-                }
-              : null,
-          onSecondaryTap: supportsSecondary
-              ? () {
-                  if (isSecondary) {
-                    player.selectSecondarySubtitleTrack(SubtitleTrack.off);
-                    trackControlsState.onSecondarySubtitleTrackChanged?.call(SubtitleTrack.off);
-                  } else if (!isPrimary) {
-                    player.selectSecondarySubtitleTrack(track);
-                    trackControlsState.onSecondarySubtitleTrackChanged?.call(track);
-                  }
-                }
-              : null,
+          // The card stays open, so that the number is seen.
+          onHold: !supportsSecondary || isPrimary
+              ? null
+              : () => _chooseSecondary(isSecondary ? SubtitleTrack.off : track),
         );
       },
     );
   }
+
+  void _chooseSecondary(SubtitleTrack track) {
+    player.selectSecondarySubtitleTrack(track);
+    trackControlsState.onSecondarySubtitleTrackChanged?.call(track);
+  }
 }
 
-List<Widget> _buildSubtitleSearchFooter(BuildContext context, TrackControlsState state) {
-  if (!state.canSearchSubtitles) return const [];
+class _TrackOption extends StatelessWidget {
+  const _TrackOption({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.badge,
+    this.onHold,
+  });
 
+  final TrackLabel label;
+  final bool selected;
+  final String? badge;
+  final VoidCallback onTap;
+  final VoidCallback? onHold;
+
+  @override
+  Widget build(BuildContext context) => PlayerCardOption(
+    label: label.primary,
+    detail: label.secondary,
+    selected: selected,
+    badge: badge,
+    onTap: onTap,
+    onHold: onHold,
+  );
+}
+
+/// Below the list of subtitles: more of them, and how the ones on show look
+/// and run.
+List<Widget> _buildSubtitleFooter({
+  required BuildContext context,
+  required Player player,
+  required TrackControlsState state,
+  required bool showing,
+  String? codec,
+}) {
   return [
-    Divider(height: 1, color: Theme.of(context).dividerColor),
-    FocusableListTile(
-      leading: const AppIcon(Symbols.search_rounded),
-      title: Text(t.videoControls.searchSubtitles),
-      onTap: () {
-        OverlaySheetController.of(context).push(
-          builder: (_) => SubtitleSearchSheet(
-            ratingKey: state.ratingKey,
-            serverId: state.serverId!,
-            mediaTitle: state.mediaTitle,
-            onSubtitleDownloaded: state.onSubtitleDownloaded,
+    if (state.canSearchSubtitles)
+      PlayerCardOption(
+        icon: Symbols.search_rounded,
+        label: t.videoControls.searchSubtitles,
+        onTap: () {
+          OverlaySheetController.of(context).push(
+            builder: (_) => SubtitleSearchSheet(
+              ratingKey: state.ratingKey,
+              serverId: state.serverId!,
+              mediaTitle: state.mediaTitle,
+              onSubtitleDownloaded: state.onSubtitleDownloaded,
+            ),
+          );
+        },
+      ),
+    // Subtitles that are part of the picture can be neither moved nor sized,
+    // and those that are pictures themselves only moved.
+    if (showing && !state.burnsSelectedSubtitle) ...[
+      if (!CodecUtils.isImageSubtitleCodec(codec))
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: _SubtitleSize(player: player),
+        ),
+      Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: PlayerCardTile(
+          icon: Symbols.sync_rounded,
+          label: t.videoSettings.subtitleTiming,
+          value: formatSyncOffset(state.subtitleSyncOffset.toDouble()),
+          changed: state.subtitleSyncOffset != 0,
+          turn: 0.5,
+          onTap: () => showSyncBar(context, player: player, state: state, isSubtitle: true),
+        ),
+      ),
+    ],
+  ];
+}
+
+class _SubtitleSize extends StatelessWidget {
+  const _SubtitleSize({required this.player});
+
+  final Player player;
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = SettingsService.instance;
+    return ValueListenableBuilder<int>(
+      valueListenable: settings.listenable(SettingsService.subtitleScale),
+      builder: (context, percent, _) {
+        void change(int next) => unawaited(SubtitleScale.change(player, settings, next));
+        return PlayerCardBlock(
+          icon: Symbols.format_size_rounded,
+          label: t.videoSettings.subtitleSize,
+          child: PlayerCardStepper(
+            label: t.videoSettings.subtitleSize,
+            value: '$percent%',
+            onLess: percent <= SubtitleScale.smallest ? null : () => change(percent - SubtitleScale.step),
+            onMore: percent >= SubtitleScale.largest ? null : () => change(percent + SubtitleScale.step),
+            onReset: percent == SubtitleScale.usual ? null : () => change(SubtitleScale.usual),
           ),
         );
       },
-    ),
-  ];
+    );
+  }
 }
