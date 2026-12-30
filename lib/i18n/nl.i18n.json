@@ -1770,7 +1770,18 @@
     "stepApproved": "Goedgekeurd",
     "downloading": "Downloaden, ${percent}%",
     "readyIn": "klaar over ongeveer ${time}",
-    "outOn": "Vanaf ${date}"
+    "outOn": "Vanaf ${date}",
+    "pile": "Ja of nee?",
+    "pileHint": "Sleep een kaart naar rechts om aan te vragen, naar links om over te slaan. Tik erop voor meer.",
+    "pass": "Overslaan",
+    "takeBack": "Ongedaan maken",
+    "picks": "Jouw keuzes",
+    "picksEmpty": "Wat je aanvraagt komt hier",
+    "picksHint": "Wordt na een paar seconden verstuurd. Druk op een titel om die terug te nemen.",
+    "firstSeason": "vraagt het eerste seizoen aan",
+    "askFailed": "${title} kon niet worden aangevraagd",
+    "pileEmpty": "Je hebt ze voorlopig allemaal gezien",
+    "pileAgain": "Overgeslagen titels weer tonen"
   },
   "alerts": {
     "title": "",

@@ -1770,7 +1770,18 @@
     "stepApproved": "Aprobado",
     "downloading": "Descargando, ${percent} %",
     "readyIn": "listo en unos ${time}",
-    "outOn": "Estreno: ${date}"
+    "outOn": "Estreno: ${date}",
+    "pile": "¿Sí o no?",
+    "pileHint": "Arrastra una carta a la derecha para pedirla, a la izquierda para saltarla. Tócala para saber más.",
+    "pass": "Saltar",
+    "takeBack": "Deshacer",
+    "picks": "Tus elecciones",
+    "picksEmpty": "Lo que pidas aparece aquí",
+    "picksHint": "Se envía tras unos segundos. Pulsa uno para retirarlo.",
+    "firstSeason": "pide la primera temporada",
+    "askFailed": "No se pudo pedir ${title}",
+    "pileEmpty": "Por ahora ya los has visto todos",
+    "pileAgain": "Mostrar otra vez los saltados"
   },
   "alerts": {
     "title": "",

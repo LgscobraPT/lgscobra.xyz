@@ -1770,7 +1770,18 @@
     "stepApproved": "Godkendt",
     "downloading": "Henter, ${percent} %",
     "readyIn": "klar om cirka ${time}",
-    "outOn": "Udkommer ${date}"
+    "outOn": "Udkommer ${date}",
+    "pile": "Ja eller nej?",
+    "pileHint": "Træk et kort til højre for at anmode om det, til venstre for at springe over. Tryk på det for mere.",
+    "pass": "Spring over",
+    "takeBack": "Fortryd",
+    "picks": "Dine valg",
+    "picksEmpty": "Det du anmoder om, lander her",
+    "picksHint": "Sendes efter et par sekunder. Tryk på en titel for at tage den tilbage.",
+    "firstSeason": "anmoder om første sæson",
+    "askFailed": "Der kunne ikke anmodes om ${title}",
+    "pileEmpty": "Du har set dem alle for nu",
+    "pileAgain": "Vis de oversprungne igen"
   },
   "alerts": {
     "title": "",

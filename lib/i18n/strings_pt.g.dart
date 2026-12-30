@@ -1692,6 +1692,17 @@ class Translations$requests$pt extends Translations$requests$en {
 	@override String downloading({required Object percent}) => 'Baixando, ${percent}%';
 	@override String readyIn({required Object time}) => 'pronto em cerca de ${time}';
 	@override String outOn({required Object date}) => 'Estreia em ${date}';
+	@override String get pile => 'Sim ou não?';
+	@override String get pileHint => 'Arraste uma carta para a direita para pedir, para a esquerda para pular. Toque nela para saber mais.';
+	@override String get pass => 'Pular';
+	@override String get takeBack => 'Desfazer';
+	@override String get picks => 'Suas escolhas';
+	@override String get picksEmpty => 'O que você pedir aparece aqui';
+	@override String get picksHint => 'Enviado depois de alguns segundos. Toque em um para voltar atrás.';
+	@override String get firstSeason => 'pede a primeira temporada';
+	@override String askFailed({required Object title}) => 'Não foi possível pedir ${title}';
+	@override String get pileEmpty => 'Por enquanto você já viu todos';
+	@override String get pileAgain => 'Mostrar de novo os que você pulou';
 }
 
 // Path: liveTv
@@ -5152,6 +5163,19 @@ extension on TranslationsPt {
 			'requests.downloading' => ({required Object percent}) => 'Baixando, ${percent}%',
 			'requests.readyIn' => ({required Object time}) => 'pronto em cerca de ${time}',
 			'requests.outOn' => ({required Object date}) => 'Estreia em ${date}',
+			'requests.pile' => 'Sim ou não?',
+			'requests.pileHint' => 'Arraste uma carta para a direita para pedir, para a esquerda para pular. Toque nela para saber mais.',
+			'requests.pass' => 'Pular',
+			'requests.takeBack' => 'Desfazer',
+			'requests.picks' => 'Suas escolhas',
+			'requests.picksEmpty' => 'O que você pedir aparece aqui',
+			'requests.picksHint' => 'Enviado depois de alguns segundos. Toque em um para voltar atrás.',
+			'requests.firstSeason' => 'pede a primeira temporada',
+			'requests.askFailed' => ({required Object title}) => 'Não foi possível pedir ${title}',
+			'requests.pileEmpty' => 'Por enquanto você já viu todos',
+			_ => null,
+		} ?? switch (path) {
+			'requests.pileAgain' => 'Mostrar de novo os que você pulou',
 			'liveTv.title' => 'TV ao Vivo',
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
@@ -5162,8 +5186,6 @@ extension on TranslationsPt {
 			'liveTv.liveStreamFailed' => 'Falha na transmissão ao vivo',
 			'liveTv.unknownProgram' => 'Programa desconhecido',
 			'liveTv.unknownHub' => 'Desconhecido',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.unknownError' => 'Erro desconhecido',
 			'liveTv.channelNumber' => ({required Object number}) => 'Canal ${number}',
 			'liveTv.unknownChannel' => 'Canal desconhecido',
@@ -5665,6 +5687,8 @@ extension on TranslationsPt {
 			'companionRemote.unknownDevice' => 'Dispositivo desconhecido',
 			'companionRemote.session.startingServer' => 'Iniciando servidor remoto...',
 			'companionRemote.session.hostAddress' => 'Endereço do host',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.session.connected' => 'Conectado',
 			'companionRemote.session.serverRunning' => 'Servidor remoto ativo',
 			'companionRemote.session.serverStopped' => 'Servidor remoto parado',
@@ -5676,8 +5700,6 @@ extension on TranslationsPt {
 			'companionRemote.session.minimize' => 'Minimizar',
 			'companionRemote.session.manualAddressHint' => 'Endereço de conexão manual:',
 			'companionRemote.pairing.discoveryDescription' => 'Dispositivos lgscobra.xyz com a mesma conta Plex aparecem aqui',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.pairing.hostAddressHint' => '192.168.1.100:48632',
 			'companionRemote.pairing.connecting' => 'Conectando...',
 			'companionRemote.pairing.searchingForDevices' => 'Procurando dispositivos...',

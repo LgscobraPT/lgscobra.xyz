@@ -1782,6 +1782,17 @@ class _Translations$requests$pt_PT extends Translations$requests$pt {
 	@override String downloading({required Object percent}) => 'A transferir, ${percent}%';
 	@override String readyIn({required Object time}) => 'pronto em cerca de ${time}';
 	@override String outOn({required Object date}) => 'Estreia a ${date}';
+	@override String get pile => 'Sim ou não?';
+	@override String get pileHint => 'Arrasta uma carta para a direita para pedir, para a esquerda para passar. Toca nela para saberes mais.';
+	@override String get pass => 'Passar';
+	@override String get takeBack => 'Desfazer';
+	@override String get picks => 'As tuas escolhas';
+	@override String get picksEmpty => 'O que pedires aparece aqui';
+	@override String get picksHint => 'Enviado passados uns segundos. Carrega num para voltar atrás.';
+	@override String get firstSeason => 'pede a primeira temporada';
+	@override String askFailed({required Object title}) => 'Não foi possível pedir ${title}';
+	@override String get pileEmpty => 'Por agora já viste todos';
+	@override String get pileAgain => 'Mostrar de novo os que passaste';
 }
 
 // Path: alerts
@@ -5362,6 +5373,17 @@ extension on TranslationsPtPt {
 			'requests.downloading' => ({required Object percent}) => 'A transferir, ${percent}%',
 			'requests.readyIn' => ({required Object time}) => 'pronto em cerca de ${time}',
 			'requests.outOn' => ({required Object date}) => 'Estreia a ${date}',
+			'requests.pile' => 'Sim ou não?',
+			'requests.pileHint' => 'Arrasta uma carta para a direita para pedir, para a esquerda para passar. Toca nela para saberes mais.',
+			'requests.pass' => 'Passar',
+			'requests.takeBack' => 'Desfazer',
+			'requests.picks' => 'As tuas escolhas',
+			'requests.picksEmpty' => 'O que pedires aparece aqui',
+			'requests.picksHint' => 'Enviado passados uns segundos. Carrega num para voltar atrás.',
+			'requests.firstSeason' => 'pede a primeira temporada',
+			'requests.askFailed' => ({required Object title}) => 'Não foi possível pedir ${title}',
+			'requests.pileEmpty' => 'Por agora já viste todos',
+			'requests.pileAgain' => 'Mostrar de novo os que passaste',
 			'alerts.title' => 'Episódios novos',
 			'alerts.episode' => ({required Object code}) => 'Episódio novo: ${code}',
 			'alerts.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio novo', other: '${n} episódios novos', ), 
@@ -5804,6 +5826,8 @@ extension on TranslationsPtPt {
 			'downloads.activeSyncRules' => 'Regras de sincronização',
 			'downloads.noSyncRules' => 'Nenhuma regra de sincronização',
 			'downloads.manageSyncRule' => 'Gerir sincronização',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editEpisodeCount' => 'Número de episódios',
 			'downloads.editSyncFilter' => 'Filtro de sincronização',
 			'downloads.syncAllItems' => 'A sincronizar todos os itens',
@@ -5815,8 +5839,6 @@ extension on TranslationsPtPt {
 			'downloads.syncRuleAccessDenied' => 'Acesso negado',
 			'downloads.syncRuleNotAvailableForProfile' => 'Indisponível para o perfil atual',
 			'downloads.syncRuleUnknownServer' => 'Servidor desconhecido',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.syncRuleListCreated' => 'Regra de sincronização criada',
 			'downloads.backgroundWarning.bannerBlocked' => 'As transferências serão interrompidas ao sair da aplicação',
 			'downloads.backgroundWarning.bannerDegraded' => 'As transferências em segundo plano podem estar limitadas',
@@ -6318,6 +6340,8 @@ extension on TranslationsPtPt {
 			'yearReview.topGenre' => ({required Object genre}) => 'Sobretudo ${genre}',
 			'yearReview.summary' => ({required Object name, required Object year}) => '${name}, ${year}',
 			'yearReview.summaryAll' => ({required Object name}) => '${name}, até agora',
+			_ => null,
+		} ?? switch (path) {
 			'yearReview.howCounted' => 'Contado a partir da última vez que cada título foi visto. Os títulos que já não estão no servidor ficam de fora.',
 			'yearReview.empty' => 'Ainda não há nada aqui',
 			'yearReview.emptyHint' => 'Os filmes e episódios aparecem aqui depois de os veres.',

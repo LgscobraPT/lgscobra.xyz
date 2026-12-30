@@ -1796,7 +1796,18 @@
     "stepApproved": "Zatwierdzono",
     "downloading": "Pobieranie, ${percent}%",
     "readyIn": "gotowe za około ${time}",
-    "outOn": "Premiera: ${date}"
+    "outOn": "Premiera: ${date}",
+    "pile": "Tak czy nie?",
+    "pileHint": "Przeciągnij kartę w prawo, aby o nią poprosić, w lewo, aby pominąć. Dotknij jej, aby dowiedzieć się więcej.",
+    "pass": "Pomiń",
+    "takeBack": "Cofnij",
+    "picks": "Twoje wybory",
+    "picksEmpty": "Tu trafi to, o co poprosisz",
+    "picksHint": "Wysyłane po kilku sekundach. Naciśnij tytuł, aby go wycofać.",
+    "firstSeason": "prosi o pierwszy sezon",
+    "askFailed": "Nie udało się poprosić o ${title}",
+    "pileEmpty": "Na razie to wszystko",
+    "pileAgain": "Pokaż pominięte jeszcze raz"
   },
   "alerts": {
     "title": "",

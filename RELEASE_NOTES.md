@@ -8,6 +8,7 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 - The card stays open while the page ripples into the other language around it.
 - The button in the top left corner is gone, which leaves more room for the names in the top bar.
 - The sign-in page has the same two flags below its form.
+- New on the Requests page: a pile of cards to go through. Drag one to the right to request it, to the left to skip it.
 
 ## 2.42.1
 

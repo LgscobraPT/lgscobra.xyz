@@ -1628,6 +1628,17 @@ class _Translations$requests$fr extends Translations$requests$en {
 	@override String downloading({required Object percent}) => 'Téléchargement, ${percent} %';
 	@override String readyIn({required Object time}) => 'prêt dans environ ${time}';
 	@override String outOn({required Object date}) => 'Sortie : ${date}';
+	@override String get pile => 'Oui ou non ?';
+	@override String get pileHint => 'Glissez une carte à droite pour la demander, à gauche pour la passer. Touchez-la pour en savoir plus.';
+	@override String get pass => 'Passer';
+	@override String get takeBack => 'Annuler';
+	@override String get picks => 'Vos choix';
+	@override String get picksEmpty => 'Vos demandes arrivent ici';
+	@override String get picksHint => 'Envoyé après quelques secondes. Appuyez sur un titre pour le retirer.';
+	@override String get firstSeason => 'demande la première saison';
+	@override String askFailed({required Object title}) => '${title} n\'a pas pu être demandé';
+	@override String get pileEmpty => 'Vous avez tout vu pour le moment';
+	@override String get pileAgain => 'Revoir les titres passés';
 }
 
 // Path: liveTv
@@ -4898,6 +4909,17 @@ extension on TranslationsFr {
 			'requests.downloading' => ({required Object percent}) => 'Téléchargement, ${percent} %',
 			'requests.readyIn' => ({required Object time}) => 'prêt dans environ ${time}',
 			'requests.outOn' => ({required Object date}) => 'Sortie : ${date}',
+			'requests.pile' => 'Oui ou non ?',
+			'requests.pileHint' => 'Glissez une carte à droite pour la demander, à gauche pour la passer. Touchez-la pour en savoir plus.',
+			'requests.pass' => 'Passer',
+			'requests.takeBack' => 'Annuler',
+			'requests.picks' => 'Vos choix',
+			'requests.picksEmpty' => 'Vos demandes arrivent ici',
+			'requests.picksHint' => 'Envoyé après quelques secondes. Appuyez sur un titre pour le retirer.',
+			'requests.firstSeason' => 'demande la première saison',
+			'requests.askFailed' => ({required Object title}) => '${title} n\'a pas pu être demandé',
+			'requests.pileEmpty' => 'Vous avez tout vu pour le moment',
+			'requests.pileAgain' => 'Revoir les titres passés',
 			'liveTv.title' => 'TV en direct',
 			'liveTv.guide' => 'Guide',
 			'liveTv.noChannels' => 'Aucune chaîne disponible',
@@ -4959,6 +4981,8 @@ extension on TranslationsFr {
 			'liveTv.recordingScheduled' => 'Enregistrement programmé',
 			'liveTv.alreadyScheduled' => 'Ce programme est déjà programmé',
 			'liveTv.dvrAdminRequired' => 'Les paramètres DVR nécessitent un compte administrateur',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Impossible de programmer l\'enregistrement',
 			'liveTv.recordingTargetMissing' => 'Impossible de déterminer la bibliothèque d\'enregistrement',
 			'liveTv.recordNotAvailable' => 'Enregistrement non disponible pour ce programme',
@@ -4970,8 +4994,6 @@ extension on TranslationsFr {
 			'liveTv.editRule' => 'Modifier la règle',
 			'liveTv.editRuleAction' => 'Modifier',
 			'liveTv.recordingRuleUpdated' => 'Règle d\'enregistrement mise à jour',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Mise à jour du guide demandée',
 			'liveTv.guideReloadFailed' => 'Impossible d’actualiser le guide',
 			'liveTv.rulesProcessRequested' => 'Réévaluation des règles demandée',
@@ -5473,6 +5495,8 @@ extension on TranslationsFr {
 			'performanceOverlay.primaries' => 'Primaires',
 			'performanceOverlay.transfer' => 'Transfert',
 			'performanceOverlay.renderFps' => 'FPS rendu',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'FPS écran',
 			'performanceOverlay.avSync' => 'Synchro A/V',
 			'performanceOverlay.dropped' => 'Perdues',
@@ -5484,8 +5508,6 @@ extension on TranslationsFr {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Cache utilisé',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Limite du cache',
 			'performanceOverlay.speed' => 'Vitesse',
 			'performanceOverlay.player' => 'Lecteur',

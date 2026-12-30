@@ -1770,7 +1770,18 @@
     "stepApproved": "Approved",
     "downloading": "Downloading, ${percent}%",
     "readyIn": "ready in about ${time}",
-    "outOn": "Out ${date}"
+    "outOn": "Out ${date}",
+    "pile": "Yes or no?",
+    "pileHint": "Drag a card to the right to request it, to the left to skip it. Tap it for more.",
+    "pass": "Skip",
+    "takeBack": "Undo",
+    "picks": "Your picks",
+    "picksEmpty": "What you request lands here",
+    "picksHint": "Sent after a few seconds. Press one to take it back.",
+    "firstSeason": "asks for the first season",
+    "askFailed": "${title} could not be requested",
+    "pileEmpty": "You have seen them all for now",
+    "pileAgain": "Show the skipped ones again"
   },
   "alerts": {
     "title": "New episodes",

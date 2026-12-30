@@ -1770,7 +1770,18 @@
     "stepApproved": "已批准",
     "downloading": "正在下载 ${percent}%",
     "readyIn": "约 ${time}后就绪",
-    "outOn": "${date} 上映"
+    "outOn": "${date} 上映",
+    "pile": "要还是不要？",
+    "pileHint": "向右拖动卡片即可请求，向左跳过。点按查看更多。",
+    "pass": "跳过",
+    "takeBack": "撤销",
+    "picks": "你的选择",
+    "picksEmpty": "你请求的内容会出现在这里",
+    "picksHint": "几秒后发送。点按即可撤回。",
+    "firstSeason": "请求第一季",
+    "askFailed": "无法请求${title}",
+    "pileEmpty": "暂时都看完了",
+    "pileAgain": "再次显示跳过的"
   },
   "alerts": {
     "title": "",

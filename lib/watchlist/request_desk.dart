@@ -8,6 +8,7 @@ import '../media/title_copies.dart';
 import '../mixins/disposable_change_notifier_mixin.dart';
 import '../models/catalog/catalog_item.dart';
 import '../models/catalog/catalog_metadata.dart';
+import '../models/seerr/seerr_details.dart';
 import '../models/seerr/seerr_media.dart';
 import '../models/seerr/seerr_public_settings.dart';
 import '../models/seerr/seerr_request.dart';
@@ -308,6 +309,30 @@ class RequestDesk extends ChangeNotifier with DisposableChangeNotifierMixin {
   void noteAsked() {
     _asked++;
     safeNotifyListeners();
+  }
+
+  /// Asks for a title without any questions: a film, or the first season of a
+  /// series unless the server only takes whole ones. Throws what Jellyseerr
+  /// answers when it turns it down.
+  Future<void> ask(WatchlistEntry entry) async {
+    final client = source?.client;
+    final tmdb = entry.ids.tmdb;
+    if (client == null || tmdb == null) throw StateError('Requests: not connected, or a title without an id');
+    final movie = entry.kind == MediaKind.movie;
+    List<int>? seasons;
+    if (!movie && (await client.getPublicSettings()).partialRequestsEnabled) {
+      final all = (await client.getTv(tmdb)).seasons ?? const <SeerrSeason>[];
+      final numbers = [
+        for (final season in all)
+          if (season.seasonNumber > 0 && (season.episodeCount ?? 0) > 0) season.seasonNumber,
+      ]..sort();
+      seasons = numbers.take(1).toList();
+      if (seasons.isEmpty) seasons = null;
+    }
+    await client.createRequest(SeerrRequestPayload(mediaType: movie ? 'movie' : 'tv', mediaId: tmdb, seasons: seasons));
+    if (isDisposed) return;
+    noteAsked();
+    await lookUp(entry, again: true);
   }
 
   /// What the person asked for, newest first.

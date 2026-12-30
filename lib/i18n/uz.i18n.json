@@ -1770,7 +1770,18 @@
     "stepApproved": "Tasdiqlangan",
     "downloading": "Yuklanmoqda, ${percent}%",
     "readyIn": "taxminan ${time} ichida tayyor",
-    "outOn": "Chiqadi: ${date}"
+    "outOn": "Chiqadi: ${date}",
+    "pile": "Ha yoki yo‘q?",
+    "pileHint": "Kartani so‘rash uchun o‘ngga, o‘tkazish uchun chapga torting. Batafsil uchun bosing.",
+    "pass": "O‘tkazish",
+    "takeBack": "Qaytarish",
+    "picks": "Tanlaganlaringiz",
+    "picksEmpty": "So‘raganlaringiz shu yerga tushadi",
+    "picksHint": "Bir necha soniyadan keyin yuboriladi. Qaytarish uchun birini bosing.",
+    "firstSeason": "birinchi faslni so‘raydi",
+    "askFailed": "${title} so‘ralmadi",
+    "pileEmpty": "Hozircha hammasini ko‘rdingiz",
+    "pileAgain": "O‘tkazilganlarni yana ko‘rsatish"
   },
   "alerts": {
     "title": "",
