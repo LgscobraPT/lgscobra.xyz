@@ -46,9 +46,6 @@ class FakePeopleSource implements PeopleSource {
   @override
   Future<Map<String, MediaItem>> fetchTitles(List<String> ids) async {
     titlesAsked.add(ids.toSet());
-    return {
-      for (final id in ids)
-        id: ?titles[id],
-    };
+    return {for (final id in ids) id: ?titles[id]};
   }
 }
