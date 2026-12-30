@@ -44,10 +44,13 @@ api('POST','/Startup/Configuration',{"UICulture":"en-US","MetadataCountryCode":"
 api('POST','/Startup/User',{"Name":"cobra","Password":"test1234"}); api('POST','/Startup/RemoteAccess',{"EnableRemoteAccess":True,"EnableAutomaticPortMapping":False}); api('POST','/Startup/Complete')
 a=api('POST','/Users/AuthenticateByName',{"Username":"cobra","Pw":"test1234"}); tok=a['AccessToken']; uid=a['User']['Id']
 for name,kind in (('Movies','movies'),('Shows','tvshows'),('Anime','tvshows')):
-    api('POST',f'/Library/VirtualFolders?name={name}&collectionType={kind}&refreshLibrary=false',{"LibraryOptions":{"PathInfos":[{"Path":f"{R}/{name}"}],"EnableRealtimeMonitor":False}})
+    api('POST',f'/Library/VirtualFolders?name={name}&collectionType={kind}&refreshLibrary=false',{"LibraryOptions":{"PathInfos":[{"Path":os.path.join(R,name)}],"EnableRealtimeMonitor":False}})
 api('POST','/Library/Refresh')
 for i in range(60):
     c=api('GET','/Items/Counts'); 
     if c['MovieCount']==14 and c['SeriesCount']==11 and c['EpisodeCount']==33: break
     time.sleep(1)
+sys.stdout.reconfigure(line_buffering=True)
 print(c['MovieCount'],c['SeriesCount'],c['EpisodeCount'])
+print(json.dumps(api('GET','/Library/VirtualFolders'))[:1500])
+sys.exit(0 if c['MovieCount'] else 1)

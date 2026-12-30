@@ -5,6 +5,7 @@ on:
     branches: [claude/project-thread-2n8sca]
 permissions:
   contents: read
+  actions: read
 jobs:
   server:
     runs-on: windows-latest
@@ -23,7 +24,6 @@ jobs:
         include:
           - { app: fixed, server: "https://lgscobra.xyz/streaming" }
           - { app: fixed-home, server: "http://127.0.0.1:8096" }
-          - { app: old-home, server: "http://127.0.0.1:8096" }
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
@@ -36,11 +36,6 @@ jobs:
         run: |
           flutter precache --windows
           .\windows\tool\install-patched-engine.ps1
-      - if: matrix.app == 'old-home'
-        shell: pwsh
-        run: |
-          Invoke-WebRequest https://raw.githubusercontent.com/LgscobraPT/lgscobra.xyz/v2.42.0/lib/widgets/language_reveal.dart -OutFile lib/widgets/language_reveal.dart
-          Select-String toImageSync lib/widgets/language_reveal.dart
       - run: flutter build windows --release --dart-define=TEST_BUILD=true --dart-define=SERVER_URL=${{ matrix.server }}
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
@@ -48,7 +43,7 @@ jobs:
           path: build/windows/x64/runner/Release
           if-no-files-found: error
   press:
-    needs: build
+    needs: [server, build]
     strategy:
       fail-fast: false
       matrix:
@@ -64,6 +59,8 @@ jobs:
         with:
           name: ${{ matrix.app }}
           path: app
+          run-id: ${{ matrix.app == 'old-home' && 52645371433 || github.run_id }}
+          github-token: ${{ github.token }}
       - shell: pwsh
         run: |
           .\tool\crash\dumps.ps1 -Prepare
