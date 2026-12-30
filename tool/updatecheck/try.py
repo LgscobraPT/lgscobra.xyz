@@ -29,15 +29,15 @@ for how in ('/SILENT', '/VERYSILENT'):
         t.start()
     time.sleep(1)
     subprocess.Popen([setup, how, '/SUPPRESSMSGBOXES', '/NORESTART', '/CLOSEAPPLICATIONS', '/relaunch=yes', rf'/LOG=C:\{how[1:]}.log'])
-    time.sleep(22)
+    time.sleep(12)
     watching = False
     for t in threads:
         t.join()
     print('=====', how)
     for at, text in events:
         print(f'{at - pressed:8.3f}  {text}')
-    print(open(rf'C:\{how[1:]}.log', encoding='utf-8-sig').read()[:5000])
+    print(open(rf'C:\{how[1:]}.log', encoding='utf-8-sig').read()[:3000])
     subprocess.run(['taskkill', '/f', '/im', 'lgscobra.exe'], capture_output=True)
 if os.path.exists(r'C:\handed.log'):
     print('===== the second one')
-    print(open(r'C:\handed.log', encoding='utf-8-sig').read()[:5000])
+    print(open(r'C:\handed.log', encoding='utf-8-sig').read()[:3000])
