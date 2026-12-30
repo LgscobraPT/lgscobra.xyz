@@ -95,6 +95,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$ja seerr = _Translations$seerr$ja._(_root);
 	@override late final _Translations$services$ja services = _Translations$services$ja._(_root);
 	@override late final _Translations$addServer$ja addServer = _Translations$addServer$ja._(_root);
+	@override late final _Translations$pauseScreen$ja pauseScreen = _Translations$pauseScreen$ja._(_root);
 }
 
 // Path: cinema
@@ -2490,6 +2491,21 @@ class _Translations$addServer$ja extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'サーバーから別のホストにリダイレクトされました。最終的な${product}のURLを直接入力してください。';
 	@override String get redirectInsecure => 'サーバーからHTTPSではない安全でないURLにリダイレクトされました';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'サーバーからサポートされていないURLにリダイレクトされました。最終的な${product}のURLを直接入力してください。';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$ja extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '出演者';
+	@override String get close => '全画面の映像に戻る';
+	@override String more({required Object name}) => '${name}の他の出演作';
+	@override String get nothingElse => 'この人の他の作品はまだありません。';
+	@override String get setting => '一時停止画面';
+	@override String get settingDescription => '映画やエピソードを一時停止すると、出演者が表示されます。';
 }
 
 // Path: appIcon.names
@@ -5763,6 +5779,12 @@ extension on TranslationsJa {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'サーバーから別のホストにリダイレクトされました。最終的な${product}のURLを直接入力してください。',
 			'addServer.redirectInsecure' => 'サーバーからHTTPSではない安全でないURLにリダイレクトされました',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'サーバーからサポートされていないURLにリダイレクトされました。最終的な${product}のURLを直接入力してください。',
+			'pauseScreen.title' => '出演者',
+			'pauseScreen.close' => '全画面の映像に戻る',
+			'pauseScreen.more' => ({required Object name}) => '${name}の他の出演作',
+			'pauseScreen.nothingElse' => 'この人の他の作品はまだありません。',
+			'pauseScreen.setting' => '一時停止画面',
+			'pauseScreen.settingDescription' => '映画やエピソードを一時停止すると、出演者が表示されます。',
 			_ => null,
 		};
 	}

@@ -95,6 +95,7 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$pl seerr = _Translations$seerr$pl._(_root);
 	@override late final _Translations$services$pl services = _Translations$services$pl._(_root);
 	@override late final _Translations$addServer$pl addServer = _Translations$addServer$pl._(_root);
+	@override late final _Translations$pauseScreen$pl pauseScreen = _Translations$pauseScreen$pl._(_root);
 }
 
 // Path: cinema
@@ -2520,6 +2521,21 @@ class _Translations$addServer$pl extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Serwer przekierował do innego hosta. Wprowadź bezpośrednio docelowy adres URL serwera ${product}.';
 	@override String get redirectInsecure => 'Serwer przekierował z HTTPS do niezabezpieczonego adresu URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Serwer przekierował do nieobsługiwanego adresu URL. Wprowadź bezpośrednio docelowy adres URL serwera ${product}.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$pl extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kto występuje';
+	@override String get close => 'Wróć do pełnego obrazu';
+	@override String more({required Object name}) => 'Więcej: ${name}';
+	@override String get nothingElse => 'Nie ma tu jeszcze nic innego z tą osobą.';
+	@override String get setting => 'Ekran pauzy';
+	@override String get settingDescription => 'Zatrzymaj film lub odcinek, aby zobaczyć, kto w nim występuje.';
 }
 
 // Path: appIcon.names
@@ -5799,6 +5815,12 @@ extension on TranslationsPl {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Serwer przekierował do innego hosta. Wprowadź bezpośrednio docelowy adres URL serwera ${product}.',
 			'addServer.redirectInsecure' => 'Serwer przekierował z HTTPS do niezabezpieczonego adresu URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Serwer przekierował do nieobsługiwanego adresu URL. Wprowadź bezpośrednio docelowy adres URL serwera ${product}.',
+			'pauseScreen.title' => 'Kto występuje',
+			'pauseScreen.close' => 'Wróć do pełnego obrazu',
+			'pauseScreen.more' => ({required Object name}) => 'Więcej: ${name}',
+			'pauseScreen.nothingElse' => 'Nie ma tu jeszcze nic innego z tą osobą.',
+			'pauseScreen.setting' => 'Ekran pauzy',
+			'pauseScreen.settingDescription' => 'Zatrzymaj film lub odcinek, aby zobaczyć, kto w nim występuje.',
 			_ => null,
 		};
 	}

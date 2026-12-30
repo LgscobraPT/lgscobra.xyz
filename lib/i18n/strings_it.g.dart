@@ -95,6 +95,7 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$it seerr = _Translations$seerr$it._(_root);
 	@override late final _Translations$services$it services = _Translations$services$it._(_root);
 	@override late final _Translations$addServer$it addServer = _Translations$addServer$it._(_root);
+	@override late final _Translations$pauseScreen$it pauseScreen = _Translations$pauseScreen$it._(_root);
 }
 
 // Path: cinema
@@ -2500,6 +2501,21 @@ class _Translations$addServer$it extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Il server ha reindirizzato a un host diverso. Inserisci direttamente l\'URL finale del server ${product}.';
 	@override String get redirectInsecure => 'Il server ha reindirizzato da HTTPS a un URL non sicuro';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Il server ha reindirizzato a un URL non supportato. Inserisci direttamente l\'URL finale del server ${product}.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$it extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Chi c\'è nel cast';
+	@override String get close => 'Torna all\'immagine intera';
+	@override String more({required Object name}) => 'Altro con ${name}';
+	@override String get nothingElse => 'Qui non c\'è ancora altro con questa persona.';
+	@override String get setting => 'Schermata di pausa';
+	@override String get settingDescription => 'Metti in pausa un film o un episodio per vedere chi c\'è.';
 }
 
 // Path: appIcon.names
@@ -5775,6 +5791,12 @@ extension on TranslationsIt {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Il server ha reindirizzato a un host diverso. Inserisci direttamente l\'URL finale del server ${product}.',
 			'addServer.redirectInsecure' => 'Il server ha reindirizzato da HTTPS a un URL non sicuro',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Il server ha reindirizzato a un URL non supportato. Inserisci direttamente l\'URL finale del server ${product}.',
+			'pauseScreen.title' => 'Chi c\'è nel cast',
+			'pauseScreen.close' => 'Torna all\'immagine intera',
+			'pauseScreen.more' => ({required Object name}) => 'Altro con ${name}',
+			'pauseScreen.nothingElse' => 'Qui non c\'è ancora altro con questa persona.',
+			'pauseScreen.setting' => 'Schermata di pausa',
+			'pauseScreen.settingDescription' => 'Metti in pausa un film o un episodio per vedere chi c\'è.',
 			_ => null,
 		};
 	}

@@ -95,6 +95,7 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$fr seerr = _Translations$seerr$fr._(_root);
 	@override late final _Translations$services$fr services = _Translations$services$fr._(_root);
 	@override late final _Translations$addServer$fr addServer = _Translations$addServer$fr._(_root);
+	@override late final _Translations$pauseScreen$fr pauseScreen = _Translations$pauseScreen$fr._(_root);
 }
 
 // Path: cinema
@@ -2500,6 +2501,21 @@ class _Translations$addServer$fr extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Le serveur a redirigé vers un hôte différent. Saisissez directement l’URL finale du serveur ${product}.';
 	@override String get redirectInsecure => 'Le serveur a redirigé de HTTPS vers une URL non sécurisée';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Le serveur a redirigé vers une URL non prise en charge. Saisissez directement l’URL finale du serveur ${product}.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$fr extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$fr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Qui joue dedans';
+	@override String get close => 'Revenir à l\'image entière';
+	@override String more({required Object name}) => 'Plus avec ${name}';
+	@override String get nothingElse => 'Rien d\'autre avec cette personne pour l\'instant.';
+	@override String get setting => 'Écran de pause';
+	@override String get settingDescription => 'Mettez un film ou un épisode en pause pour voir qui y joue.';
 }
 
 // Path: appIcon.names
@@ -5775,6 +5791,12 @@ extension on TranslationsFr {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Le serveur a redirigé vers un hôte différent. Saisissez directement l’URL finale du serveur ${product}.',
 			'addServer.redirectInsecure' => 'Le serveur a redirigé de HTTPS vers une URL non sécurisée',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Le serveur a redirigé vers une URL non prise en charge. Saisissez directement l’URL finale du serveur ${product}.',
+			'pauseScreen.title' => 'Qui joue dedans',
+			'pauseScreen.close' => 'Revenir à l\'image entière',
+			'pauseScreen.more' => ({required Object name}) => 'Plus avec ${name}',
+			'pauseScreen.nothingElse' => 'Rien d\'autre avec cette personne pour l\'instant.',
+			'pauseScreen.setting' => 'Écran de pause',
+			'pauseScreen.settingDescription' => 'Mettez un film ou un épisode en pause pour voir qui y joue.',
 			_ => null,
 		};
 	}

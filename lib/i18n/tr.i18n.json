@@ -2849,5 +2849,13 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "pauseScreen": {
+    "title": "Kimler oynuyor",
+    "close": "Tüm görüntüye dön",
+    "more": "${name} ile daha fazlası",
+    "nothingElse": "Bu kişiyle başka bir şey henüz yok.",
+    "setting": "Duraklatma ekranı",
+    "settingDescription": "Kimlerin oynadığını görmek için bir filmi veya bölümü duraklatın."
   }
 }

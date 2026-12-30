@@ -2849,5 +2849,13 @@
     "open": "Ver",
     "next": "Próximo",
     "previous": "Anterior"
+  },
+  "pauseScreen": {
+    "title": "Quem está no elenco",
+    "close": "Voltar à imagem inteira",
+    "more": "Mais com ${name}",
+    "nothingElse": "Ainda não há mais nada com essa pessoa.",
+    "setting": "Tela de pausa",
+    "settingDescription": "Pause um filme ou episódio para ver quem está nele."
   }
 }

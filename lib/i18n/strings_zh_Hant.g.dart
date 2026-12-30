@@ -96,6 +96,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$seerr$zh_Hant seerr = _Translations$seerr$zh_Hant._(_root);
 	@override late final _Translations$services$zh_Hant services = _Translations$services$zh_Hant._(_root);
 	@override late final _Translations$addServer$zh_Hant addServer = _Translations$addServer$zh_Hant._(_root);
+	@override late final _Translations$pauseScreen$zh_Hant pauseScreen = _Translations$pauseScreen$zh_Hant._(_root);
 }
 
 // Path: cinema
@@ -2491,6 +2492,21 @@ class _Translations$addServer$zh_Hant extends Translations$addServer$zh {
 	@override String redirectDifferentHost({required Object product}) => '伺服器重新導向至不同的主機。請直接輸入最終的 ${product} URL。';
 	@override String get redirectInsecure => '伺服器從 HTTPS 重新導向至不安全的 URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '伺服器重新導向至不支援的 URL。請直接輸入最終的 ${product} URL。';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$zh_Hant extends Translations$pauseScreen$zh {
+	_Translations$pauseScreen$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '演員陣容';
+	@override String get close => '返回完整畫面';
+	@override String more({required Object name}) => '${name}的更多作品';
+	@override String get nothingElse => '這裡還沒有此人的其他作品。';
+	@override String get setting => '暫停畫面';
+	@override String get settingDescription => '暫停電影或影集即可查看演員陣容。';
 }
 
 // Path: appIcon.names
@@ -5764,6 +5780,12 @@ extension on TranslationsZhHant {
 			'addServer.redirectDifferentHost' => ({required Object product}) => '伺服器重新導向至不同的主機。請直接輸入最終的 ${product} URL。',
 			'addServer.redirectInsecure' => '伺服器從 HTTPS 重新導向至不安全的 URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => '伺服器重新導向至不支援的 URL。請直接輸入最終的 ${product} URL。',
+			'pauseScreen.title' => '演員陣容',
+			'pauseScreen.close' => '返回完整畫面',
+			'pauseScreen.more' => ({required Object name}) => '${name}的更多作品',
+			'pauseScreen.nothingElse' => '這裡還沒有此人的其他作品。',
+			'pauseScreen.setting' => '暫停畫面',
+			'pauseScreen.settingDescription' => '暫停電影或影集即可查看演員陣容。',
 			_ => null,
 		};
 	}

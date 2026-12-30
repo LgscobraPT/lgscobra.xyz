@@ -95,6 +95,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$nl seerr = _Translations$seerr$nl._(_root);
 	@override late final _Translations$services$nl services = _Translations$services$nl._(_root);
 	@override late final _Translations$addServer$nl addServer = _Translations$addServer$nl._(_root);
+	@override late final _Translations$pauseScreen$nl pauseScreen = _Translations$pauseScreen$nl._(_root);
 }
 
 // Path: cinema
@@ -2500,6 +2501,21 @@ class _Translations$addServer$nl extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'De server heeft doorgestuurd naar een andere host. Voer de uiteindelijke ${product}-URL rechtstreeks in.';
 	@override String get redirectInsecure => 'De server heeft van HTTPS doorgestuurd naar een onbeveiligde URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'De server heeft doorgestuurd naar een niet-ondersteunde URL. Voer de uiteindelijke ${product}-URL rechtstreeks in.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$nl extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Wie er meespelen';
+	@override String get close => 'Terug naar het hele beeld';
+	@override String more({required Object name}) => 'Meer met ${name}';
+	@override String get nothingElse => 'Hier is nog niets anders met deze persoon.';
+	@override String get setting => 'Pauzescherm';
+	@override String get settingDescription => 'Pauzeer een film of aflevering om te zien wie erin meespeelt.';
 }
 
 // Path: appIcon.names
@@ -5775,6 +5791,12 @@ extension on TranslationsNl {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'De server heeft doorgestuurd naar een andere host. Voer de uiteindelijke ${product}-URL rechtstreeks in.',
 			'addServer.redirectInsecure' => 'De server heeft van HTTPS doorgestuurd naar een onbeveiligde URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'De server heeft doorgestuurd naar een niet-ondersteunde URL. Voer de uiteindelijke ${product}-URL rechtstreeks in.',
+			'pauseScreen.title' => 'Wie er meespelen',
+			'pauseScreen.close' => 'Terug naar het hele beeld',
+			'pauseScreen.more' => ({required Object name}) => 'Meer met ${name}',
+			'pauseScreen.nothingElse' => 'Hier is nog niets anders met deze persoon.',
+			'pauseScreen.setting' => 'Pauzescherm',
+			'pauseScreen.settingDescription' => 'Pauzeer een film of aflevering om te zien wie erin meespeelt.',
 			_ => null,
 		};
 	}

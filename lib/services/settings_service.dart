@@ -716,6 +716,9 @@ class SettingsService extends BaseSharedPreferencesService {
     'click_video_toggles_playback',
     defaultValueProvider: PlatformDetector.isDesktopOS,
   );
+
+  /// The cast beside the picture while a film or an episode is paused.
+  static const pauseScreen = BoolPref('pause_screen', defaultValue: true);
   static const skipIntroMode = _SkipMarkerModePref('skip_intro_mode', legacyKey: _legacyAutoSkipIntroKey);
   static const skipCreditsMode = _SkipMarkerModePref('skip_credits_mode', legacyKey: _legacyAutoSkipCreditsKey);
 
@@ -1619,6 +1622,7 @@ class SettingsService extends BaseSharedPreferencesService {
     subtitleItalic,
     showChapterMarkersOnTimeline,
     clickVideoTogglesPlayback,
+    pauseScreen,
     skipIntroMode,
     skipCreditsMode,
     forceSkipMarkerFallback,

@@ -95,6 +95,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$uz seerr = _Translations$seerr$uz._(_root);
 	@override late final _Translations$services$uz services = _Translations$services$uz._(_root);
 	@override late final _Translations$addServer$uz addServer = _Translations$addServer$uz._(_root);
+	@override late final _Translations$pauseScreen$uz pauseScreen = _Translations$pauseScreen$uz._(_root);
 }
 
 // Path: cinema
@@ -2500,6 +2501,21 @@ class _Translations$addServer$uz extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Server boshqa xostga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting.';
 	@override String get redirectInsecure => 'Server HTTPS manzilidan xavfsiz boʻlmagan URL-ga yoʻnaltirdi';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Server qoʻllab-quvvatlanmaydigan URL-ga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$uz extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kimlar o‘ynagan';
+	@override String get close => 'To‘liq tasvirga qaytish';
+	@override String more({required Object name}) => '${name} bilan yana';
+	@override String get nothingElse => 'Bu odam bilan hozircha boshqa hech narsa yo‘q.';
+	@override String get setting => 'Pauza ekrani';
+	@override String get settingDescription => 'Kimlar o‘ynaganini ko‘rish uchun film yoki qismni pauza qiling.';
 }
 
 // Path: appIcon.names
@@ -5775,6 +5791,12 @@ extension on TranslationsUz {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Server boshqa xostga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting.',
 			'addServer.redirectInsecure' => 'Server HTTPS manzilidan xavfsiz boʻlmagan URL-ga yoʻnaltirdi',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Server qoʻllab-quvvatlanmaydigan URL-ga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting.',
+			'pauseScreen.title' => 'Kimlar o‘ynagan',
+			'pauseScreen.close' => 'To‘liq tasvirga qaytish',
+			'pauseScreen.more' => ({required Object name}) => '${name} bilan yana',
+			'pauseScreen.nothingElse' => 'Bu odam bilan hozircha boshqa hech narsa yo‘q.',
+			'pauseScreen.setting' => 'Pauza ekrani',
+			'pauseScreen.settingDescription' => 'Kimlar o‘ynaganini ko‘rish uchun film yoki qismni pauza qiling.',
 			_ => null,
 		};
 	}

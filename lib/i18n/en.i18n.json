@@ -2849,5 +2849,13 @@
     "open": "See it",
     "next": "Next",
     "previous": "Previous"
+  },
+  "pauseScreen": {
+    "title": "Who's in it",
+    "close": "Back to the whole picture",
+    "more": "More with ${name}",
+    "nothingElse": "Nothing else with them here yet.",
+    "setting": "Pause screen",
+    "settingDescription": "Pause a film or an episode to see who is in it."
   }
 }

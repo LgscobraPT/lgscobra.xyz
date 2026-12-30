@@ -2849,5 +2849,13 @@
     "open": "Ver",
     "next": "Seguinte",
     "previous": "Anterior"
+  },
+  "pauseScreen": {
+    "title": "Quem entra",
+    "close": "Voltar à imagem inteira",
+    "more": "Mais com ${name}",
+    "nothingElse": "Ainda não há mais nada com esta pessoa.",
+    "setting": "Ecrã de pausa",
+    "settingDescription": "Põe um filme ou episódio em pausa para veres quem entra."
   }
 }

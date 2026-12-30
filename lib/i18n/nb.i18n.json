@@ -2849,5 +2849,13 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "pauseScreen": {
+    "title": "Hvem er med",
+    "close": "Tilbake til hele bildet",
+    "more": "Mer med ${name}",
+    "nothingElse": "Det er ikke noe mer med denne personen ennå.",
+    "setting": "Pauseskjerm",
+    "settingDescription": "Sett en film eller episode på pause for å se hvem som er med."
   }
 }

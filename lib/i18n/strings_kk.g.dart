@@ -95,6 +95,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$kk seerr = _Translations$seerr$kk._(_root);
 	@override late final _Translations$services$kk services = _Translations$services$kk._(_root);
 	@override late final _Translations$addServer$kk addServer = _Translations$addServer$kk._(_root);
+	@override late final _Translations$pauseScreen$kk pauseScreen = _Translations$pauseScreen$kk._(_root);
 }
 
 // Path: cinema
@@ -2500,6 +2501,21 @@ class _Translations$addServer$kk extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Сервер басқа хостқа қайта бағыттады. Соңғы ${product} URL-ін тікелей енгізіңіз.';
 	@override String get redirectInsecure => 'Сервер HTTPS мекенжайынан қауіпсіз емес URL-ге қайта бағыттады';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Сервер қолдау көрсетілмейтін URL-ге қайта бағыттады. Соңғы ${product} URL-ін тікелей енгізіңіз.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$kk extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Кім ойнайды';
+	@override String get close => 'Толық суретке оралу';
+	@override String more({required Object name}) => '${name} қатысқан тағы да';
+	@override String get nothingElse => 'Бұл адаммен әзірге басқа ештеңе жоқ.';
+	@override String get setting => 'Кідірту экраны';
+	@override String get settingDescription => 'Кім ойнайтынын көру үшін фильмді немесе эпизодты кідіртіңіз.';
 }
 
 // Path: appIcon.names
@@ -5775,6 +5791,12 @@ extension on TranslationsKk {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Сервер басқа хостқа қайта бағыттады. Соңғы ${product} URL-ін тікелей енгізіңіз.',
 			'addServer.redirectInsecure' => 'Сервер HTTPS мекенжайынан қауіпсіз емес URL-ге қайта бағыттады',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Сервер қолдау көрсетілмейтін URL-ге қайта бағыттады. Соңғы ${product} URL-ін тікелей енгізіңіз.',
+			'pauseScreen.title' => 'Кім ойнайды',
+			'pauseScreen.close' => 'Толық суретке оралу',
+			'pauseScreen.more' => ({required Object name}) => '${name} қатысқан тағы да',
+			'pauseScreen.nothingElse' => 'Бұл адаммен әзірге басқа ештеңе жоқ.',
+			'pauseScreen.setting' => 'Кідірту экраны',
+			'pauseScreen.settingDescription' => 'Кім ойнайтынын көру үшін фильмді немесе эпизодты кідіртіңіз.',
 			_ => null,
 		};
 	}

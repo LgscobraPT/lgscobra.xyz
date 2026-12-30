@@ -95,6 +95,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$ko seerr = _Translations$seerr$ko._(_root);
 	@override late final _Translations$services$ko services = _Translations$services$ko._(_root);
 	@override late final _Translations$addServer$ko addServer = _Translations$addServer$ko._(_root);
+	@override late final _Translations$pauseScreen$ko pauseScreen = _Translations$pauseScreen$ko._(_root);
 }
 
 // Path: cinema
@@ -2490,6 +2491,21 @@ class _Translations$addServer$ko extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => '서버가 다른 호스트로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.';
 	@override String get redirectInsecure => '서버가 HTTPS에서 안전하지 않은 URL로 리디렉션했습니다';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '서버가 지원되지 않는 URL로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$ko extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '출연진';
+	@override String get close => '전체 화면으로 돌아가기';
+	@override String more({required Object name}) => '${name}의 다른 작품';
+	@override String get nothingElse => '이 사람이 나온 다른 작품이 아직 없습니다.';
+	@override String get setting => '일시정지 화면';
+	@override String get settingDescription => '영화나 에피소드를 일시정지하면 출연진이 표시됩니다.';
 }
 
 // Path: appIcon.names
@@ -5763,6 +5779,12 @@ extension on TranslationsKo {
 			'addServer.redirectDifferentHost' => ({required Object product}) => '서버가 다른 호스트로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.',
 			'addServer.redirectInsecure' => '서버가 HTTPS에서 안전하지 않은 URL로 리디렉션했습니다',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => '서버가 지원되지 않는 URL로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.',
+			'pauseScreen.title' => '출연진',
+			'pauseScreen.close' => '전체 화면으로 돌아가기',
+			'pauseScreen.more' => ({required Object name}) => '${name}의 다른 작품',
+			'pauseScreen.nothingElse' => '이 사람이 나온 다른 작품이 아직 없습니다.',
+			'pauseScreen.setting' => '일시정지 화면',
+			'pauseScreen.settingDescription' => '영화나 에피소드를 일시정지하면 출연진이 표시됩니다.',
 			_ => null,
 		};
 	}

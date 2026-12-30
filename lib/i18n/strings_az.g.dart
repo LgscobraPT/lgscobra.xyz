@@ -95,6 +95,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$az seerr = _Translations$seerr$az._(_root);
 	@override late final _Translations$services$az services = _Translations$services$az._(_root);
 	@override late final _Translations$addServer$az addServer = _Translations$addServer$az._(_root);
+	@override late final _Translations$pauseScreen$az pauseScreen = _Translations$pauseScreen$az._(_root);
 }
 
 // Path: cinema
@@ -2500,6 +2501,21 @@ class _Translations$addServer$az extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Server başqa hosta yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.';
 	@override String get redirectInsecure => 'Server HTTPS-dən təhlükəsiz olmayan URL-ə yönləndirdi';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Server dəstəklənməyən URL-ə yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$az extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kimlər oynayır';
+	@override String get close => 'Bütün görüntüyə qayıt';
+	@override String more({required Object name}) => '${name} ilə daha çox';
+	@override String get nothingElse => 'Bu şəxslə hələ başqa heç nə yoxdur.';
+	@override String get setting => 'Fasilə ekranı';
+	@override String get settingDescription => 'Kimlərin oynadığını görmək üçün filmi və ya bölümü dayandırın.';
 }
 
 // Path: appIcon.names
@@ -5775,6 +5791,12 @@ extension on TranslationsAz {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Server başqa hosta yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.',
 			'addServer.redirectInsecure' => 'Server HTTPS-dən təhlükəsiz olmayan URL-ə yönləndirdi',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Server dəstəklənməyən URL-ə yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.',
+			'pauseScreen.title' => 'Kimlər oynayır',
+			'pauseScreen.close' => 'Bütün görüntüyə qayıt',
+			'pauseScreen.more' => ({required Object name}) => '${name} ilə daha çox',
+			'pauseScreen.nothingElse' => 'Bu şəxslə hələ başqa heç nə yoxdur.',
+			'pauseScreen.setting' => 'Fasilə ekranı',
+			'pauseScreen.settingDescription' => 'Kimlərin oynadığını görmək üçün filmi və ya bölümü dayandırın.',
 			_ => null,
 		};
 	}

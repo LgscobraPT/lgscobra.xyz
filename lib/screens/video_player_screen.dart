@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:plezy/widgets/app_icon.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/services.dart';
+import 'package:openwatchparty/openwatchparty.dart' as owp;
 import 'package:os_media_controls/os_media_controls.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -23,6 +24,8 @@ import '../media/media_display_criteria.dart';
 import '../media/media_server_user_profile.dart';
 import '../media/media_item.dart';
 import '../media/media_item_types.dart';
+import '../media/media_kind.dart';
+import '../media/media_role.dart';
 import '../media/media_server_client.dart';
 import '../media/episode_collection.dart';
 import '../media/live_tv_support.dart';
@@ -125,6 +128,9 @@ import 'video_player/tv_background_suspend_state.dart';
 import 'video_player/visual_effects_controller.dart';
 import 'video_player/widgets/player_prompt_overlays.dart';
 import '../widgets/overlay_sheet.dart';
+import '../widgets/video_controls/pause_screen/pause_screen_controller.dart';
+import '../widgets/video_controls/pause_screen/pause_screen_host.dart';
+import '../widgets/video_controls/pause_screen/picture_shift.dart';
 import '../widgets/video_controls/player_chrome_controller.dart';
 import '../widgets/video_controls/video_controls.dart';
 import '../widgets/video_controls/widgets/player_toast_indicator.dart';
@@ -147,6 +153,7 @@ part 'video_player/parts/episode_queue.dart';
 part 'video_player/parts/errors.dart';
 part 'video_player/parts/lifecycle.dart';
 part 'video_player/parts/live_tv.dart';
+part 'video_player/parts/pause_screen.dart';
 part 'video_player/parts/pip.dart';
 part 'video_player/parts/playback_open.dart';
 part 'video_player/parts/playback_prompts.dart';
@@ -943,6 +950,12 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   // VLC-style in-player toast controller (rate changes, backend switch, etc.).
   final PlayerToastController _toastController = PlayerToastController();
 
+  // Who is in the film while it is paused.
+  final PauseScreenController _pauseScreen = PauseScreenController();
+  String? _castOf;
+  bool _castAsked = false;
+  Timer? _castTimer;
+
   late final VisualEffectsController _visualEffects = VisualEffectsController(
     player: () => player,
     shaderService: () => _shaderService,
@@ -1450,6 +1463,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       isPromptOpen: () => _episode.showPlayNextDialog || _showStillWatchingPrompt,
       dismissPrompt: _dismissPlaybackPromptForBack,
       backLeavesPrompt: () => _episode.showPlayNextDialog,
+      backInPauseScreen: _pauseScreen.closePerson,
+      leavePauseScreen: _pauseScreen.dismiss,
       isChromePresented: () =>
           _isPlayerInitialized && player != null && _firstFrame.uiReady.value && _chromeController.controlsPresented,
       // On phones a Back must exit the player even with the controls up
@@ -1473,6 +1488,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       navigateHome: _handleHomeButton,
       isActive: () => mounted,
     );
+
+    _bindPauseScreen();
 
     _currentMetadata = widget.metadata;
     widget.launchObserver?.attach(_launchSnapshot, ownsPlayback: _ownsLaunchPlayback);
@@ -2512,6 +2529,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _isBuffering.dispose();
     _firstFrame.dispose();
     _isExiting.dispose();
+    _castTimer?.cancel();
+    _pauseScreen.dispose();
     _chromeController.dispose();
     _toastController.dispose();
 

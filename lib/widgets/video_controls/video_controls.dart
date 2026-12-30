@@ -68,6 +68,7 @@ import '../../utils/provider_extensions.dart';
 import '../../utils/snackbar_helper.dart';
 import '../../utils/latest_async_write.dart';
 import 'icons.dart';
+import 'pause_screen/pause_screen_controller.dart';
 import 'player_chrome_controller.dart';
 import 'playback_extras_loader.dart';
 import 'subtitle_lift.dart';
@@ -312,6 +313,13 @@ class PlayerNavigationCoordinator {
   final Future<bool> Function() exitFullscreenIfActive;
   final bool Function() _physicalEscapeExitsFullscreen;
   final bool Function() _exitPlayerBeforeChrome;
+
+  /// Goes back inside the pause screen, from a person to the cast. Returns
+  /// whether there was anything to go back from; if so the press ends there.
+  final bool Function() _backInPauseScreen;
+
+  /// Gives the picture its window back before the chrome hides.
+  final VoidCallback? _leavePauseScreen;
   final VoidCallback exitPlayer;
   final VoidCallback navigateHome;
   final bool Function() isActive;
@@ -327,12 +335,15 @@ class PlayerNavigationCoordinator {
     bool Function()? physicalEscapeExitsFullscreen,
     bool Function()? exitPlayerBeforeChrome,
     bool Function()? backLeavesPrompt,
+    bool Function()? backInPauseScreen,
+    this._leavePauseScreen,
     required this.exitPlayer,
     required this.navigateHome,
     bool Function()? isActive,
   }) : _physicalEscapeExitsFullscreen = physicalEscapeExitsFullscreen ?? _alwaysTrue,
        _exitPlayerBeforeChrome = exitPlayerBeforeChrome ?? _alwaysFalse,
        _backLeavesPrompt = backLeavesPrompt ?? _alwaysFalse,
+       _backInPauseScreen = backInPauseScreen ?? _alwaysFalse,
        isActive = isActive ?? _alwaysActive;
 
   static bool _alwaysActive() => true;
@@ -355,6 +366,7 @@ class PlayerNavigationCoordinator {
       }
       return;
     }
+    if (_backInPauseScreen()) return;
     if (navigationKey == PlayerNavigationKey.back && _exitPlayerBeforeChrome()) {
       // Mobile Back exits even with the chrome up (#1938); the staged
       // strip/fullscreen/hide/exit chain is TV and desktop behavior.
@@ -379,6 +391,7 @@ class PlayerNavigationCoordinator {
         unawaited(_handlePhysicalEscape());
         return;
       case PlayerBackDisposition.hideControls:
+        _leavePauseScreen?.call();
         chromeController.hide();
         return;
       case PlayerBackDisposition.exitPlayer:
@@ -695,6 +708,9 @@ class PlexVideoControls extends StatefulWidget {
   /// Toast controller for VLC-style in-player notifications (rate changes, backend switch).
   final PlayerToastController toastController;
 
+  /// What stands beside the picture while it is paused.
+  final PauseScreenController? pauseScreen;
+
   /// Seeds the chapter list so widget tests can exercise chapter-dependent
   /// behaviour without a media-server client. Production always loads through
   /// [VideoControlsPlaybackExtrasLoader].
@@ -770,6 +786,7 @@ class PlexVideoControls extends StatefulWidget {
     this.onJumpToLive,
     this.isAmbientLightingEnabled = false,
     this.onToggleAmbientLighting,
+    this.pauseScreen,
   });
 
   @override
@@ -1003,6 +1020,7 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
     bindEffect(SettingsService.skipIntroMode, (_) => _syncCurrentMarkerForCurrentPosition(), fireImmediately: false);
     bindEffect(SettingsService.skipCreditsMode, (_) => _syncCurrentMarkerForCurrentPosition(), fireImmediately: false);
     _releaseChromeListener = bindListenable(widget.chromeController, _onChromeChanged);
+    if (widget.pauseScreen case final pauseScreen?) bindListenable(pauseScreen.aside, _liftSubtitles);
     WidgetsBinding.instance.addPostFrameCallback((_) => _liftSubtitles());
     bindListenable(_chromeScopeNode, _onChromeScopeFocusChanged);
     _releaseSyncOffsetsListener = bindListenable(PlayerSyncOffsets.of(widget.player), _onSyncOffsetsChanged);
@@ -1368,6 +1386,8 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                                                 : isMobile
                                                 ? _phoneScrim
                                                 : _desktopScrim,
+                                            // Standing aside, the picture is clear of the buttons.
+                                            fade: widget.pauseScreen?.aside,
                                             child: child,
                                           );
                                         },
