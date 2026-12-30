@@ -29,6 +29,7 @@ import 'widgets/content_strip_panel.dart';
 import 'widgets/live_timeline_bar.dart';
 import 'widgets/first_frame_guard.dart';
 import 'widgets/play_pause_stream_builder.dart';
+import 'widgets/scrub_preview.dart';
 import 'widgets/player_play_button.dart';
 import 'widgets/player_title_block.dart';
 import 'widgets/video_controls_header.dart';
@@ -208,6 +209,9 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
 
   FocusNode? _lastFocusedButtonNode;
 
+  /// Where the timeline's preview is, for what has to make way for it.
+  final ValueNotifier<PreviewSpan?> _preview = ValueNotifier(null);
+
   bool get _hasStripContent {
     return widget.chapters.isNotEmpty || (widget.showQueueTab && widget.onQueueItemSelected != null);
   }
@@ -269,6 +273,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     widget.chromeController?.removeListener(_onChromeControllerChanged);
     _keyRepeatThumbnailTimer?.cancel();
     _timelineSeek.dispose();
+    _preview.dispose();
     _prevItemFocusNode.dispose();
     _skipBackFocusNode.dispose();
     _playPauseFocusNode.dispose();
@@ -750,26 +755,29 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
               constraints: BoxConstraints(maxWidth: pause?.titleRoom ?? math.max(0, width - (compact ? side : 260))),
               child: Padding(
                 padding: EdgeInsets.only(left: side),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (pause?.extras case final extras?) ...[extras, const SizedBox(height: 12)],
-                    // It is part of the picture: a click on it plays or pauses.
-                    IgnorePointer(
-                      child: PlayerTitleBlock(
-                        metadata: widget.metadata,
-                        player: widget.player,
-                        large: !compact,
-                        isLive: _isLive,
-                        endTimeGone: pause?.endTimeGone,
+                child: MakesWayForPreview(
+                  preview: _preview,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (pause?.extras case final extras?) ...[extras, const SizedBox(height: 12)],
+                      // It is part of the picture: a click on it plays or pauses.
+                      IgnorePointer(
+                        child: PlayerTitleBlock(
+                          metadata: widget.metadata,
+                          player: widget.player,
+                          large: !compact,
+                          isLive: _isLive,
+                          endTimeGone: pause?.endTimeGone,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
-            ?pause?.time,
+            if (pause?.time case final time?) MakesWayForPreview(preview: _preview, child: time),
           ],
         );
       },
@@ -803,6 +811,9 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
       onScrubStart: widget.onScrubStart,
       onScrubEnd: widget.onScrubEnd,
       onHover: widget.onTimelineHover,
+      onPreview: (span) {
+        if (mounted) _preview.value = span;
+      },
       horizontalLayout: true,
       focusNode: _timelineFocusNode,
       onKeyEvent: _handleTimelineKeyEvent,

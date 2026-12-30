@@ -1,80 +1,72 @@
 import 'dart:async';
-
+import 'dart:typed_data';
 import 'dart:ui';
 
-import 'package:cached_network_image_ce/cached_network_image.dart';
-import 'package:flutter/painting.dart' show ImageProvider;
+import 'package:cached_network_image_ce/cached_network_image.dart' show FileInfo;
 
 import '../media/media_source_info.dart';
+import 'device_performance.dart';
 import 'image_cache_service.dart';
 import 'jellyfin_client.dart';
 import 'scrub_preview_source.dart';
+import 'trickplay_sheets.dart';
 
-/// Builds the [ImageProvider] used to paint a sprite-sheet URL. Production uses
-/// [CachedNetworkImageProvider] backed by [PlexImageCacheManager]; tests inject
-/// a stub to avoid touching path_provider / platform channels.
-typedef TrickplaySheetImageBuilder = ImageProvider Function(String url);
+/// Hands out the sprite sheet at a URL, kept under a name. Production keeps
+/// them with the other pictures of the server ([PlexImageCacheManager]); tests
+/// avoid path_provider.
+typedef TrickplaySheetFetcher = Future<Uint8List> Function(String url, String name);
 
-/// Warms the on-disk bytes for a sprite-sheet URL without resolving an image.
-typedef TrickplaySheetCacheWarmer = Future<void> Function(String url);
-
-ImageProvider _defaultSheetImageBuilder(String url) =>
-    CachedNetworkImageProvider(url, cacheManager: PlexImageCacheManager.instance);
-
-Future<void> _defaultSheetCacheWarmer(String url) => PlexImageCacheManager.instance.getFileStream(url).drain<void>();
+Future<Uint8List> _fetchSheet(String url, String name) async {
+  final file = await PlexImageCacheManager.instance
+      .getFileStream(url, key: name)
+      .firstWhere((response) => response is FileInfo);
+  return (file as FileInfo).file.readAsBytes();
+}
 
 /// Jellyfin sprite-sheet scrub thumbnails. Picks the best width from the
 /// per-source manifest at construction, then computes
 /// `(thumbnailIndex → sheetIndex, tileX, tileY)` on each [getFrame] call.
 ///
-/// Sheets are loaded lazily via [PlexImageCacheManager], so the second hover
-/// over the same sheet hits the cache. Adjacent sheets are pre-fetched in
-/// the direction of motion to keep fast scrubs smooth.
+/// [TrickplaySheets] decides when a sheet is downloaded.
 class JellyfinTrickplayService implements ScrubPreviewSource {
   final JellyfinClient _client;
   final String _itemId;
   final String? _mediaSourceId;
   final TrickplayInfo _info;
-  final TrickplaySheetImageBuilder _sheetImageBuilder;
-  final TrickplaySheetCacheWarmer? _sheetCacheWarmer;
+  final TrickplaySheetFetcher _fetch;
 
-  int? _lastSheetIndex;
+  late final TrickplaySheets _sheets = TrickplaySheets(
+    count: _tilesPerSheet <= 0 ? 0 : (_info.thumbnailCount / _tilesPerSheet).ceil(),
+    fetch: (sheet) => _fetch(sheetUrlFor(sheet), _nameOf(sheet)),
+  );
+
+  /// The sheets looked at last. Decoded, one takes up to 23 MB, which would
+  /// push the posters out of memory if all of them stayed.
+  final List<TrickplaySheetImage> _decoded = [];
+
   bool _disposed = false;
-
-  /// Provider cache by sheet index: scrubbing typically dwells on one sheet
-  /// for many hover events, so we reuse the same wrapper rather than
-  /// reallocating each frame. The image cache itself is keyed by
-  /// URL, but the wrapper object itself isn't free.
-  final Map<int, ImageProvider> _providerCache = {};
 
   JellyfinTrickplayService._({
     required this._client,
     required this._itemId,
     required this._mediaSourceId,
     required this._info,
-    required this._sheetImageBuilder,
-    required this._sheetCacheWarmer,
+    required this._fetch,
   });
 
-  /// Picks the best width from [manifest] (smallest >= [targetTooltipWidth],
+  /// Picks the best width from [manifest] (smallest >= [targetWidth],
   /// largest available otherwise). Returns `null` when [manifest] is empty.
-  ///
-  /// [sheetImageBuilder] defaults to [CachedNetworkImageProvider] backed by
-  /// [PlexImageCacheManager]. [sheetCacheWarmer] defaults to a disk-only cache
-  /// warm. Supplying a custom image builder without a warmer disables prefetch
-  /// so the existing platform-free test seam remains sufficient.
   static JellyfinTrickplayService? create({
     required JellyfinClient client,
     required String itemId,
     required String? mediaSourceId,
     required Map<int, TrickplayInfo> manifest,
-    int targetTooltipWidth = 160,
-    TrickplaySheetImageBuilder? sheetImageBuilder,
-    TrickplaySheetCacheWarmer? sheetCacheWarmer,
+    int targetWidth = 320,
+    TrickplaySheetFetcher fetchSheet = _fetchSheet,
   }) {
     if (manifest.isEmpty) return null;
     final widths = manifest.keys.toList()..sort();
-    final preferred = widths.firstWhere((w) => w >= targetTooltipWidth, orElse: () => widths.last);
+    final preferred = widths.firstWhere((w) => w >= targetWidth, orElse: () => widths.last);
     final info = manifest[preferred];
     if (info == null) return null;
     return JellyfinTrickplayService._(
@@ -82,9 +74,20 @@ class JellyfinTrickplayService implements ScrubPreviewSource {
       itemId: itemId,
       mediaSourceId: mediaSourceId,
       info: info,
-      sheetImageBuilder: sheetImageBuilder ?? _defaultSheetImageBuilder,
-      sheetCacheWarmer: sheetCacheWarmer ?? (sheetImageBuilder == null ? _defaultSheetCacheWarmer : null),
+      fetch: fetchSheet,
     );
+  }
+
+  int get _tilesPerSheet => _info.tileWidth * _info.tileHeight;
+
+  /// A film never notices a sheet of this size. Jellyfin makes them up to ten
+  /// times as large, unless it is told otherwise.
+  static const int _light = 350 * 1024;
+
+  bool _mayLoad(bool lineIsFree) {
+    // What the server tells about the largest one.
+    final bytes = _info.bandwidth / 8 * _info.interval / 1000 * _tilesPerSheet;
+    return lineIsFree || (bytes > 0 && bytes <= _light);
   }
 
   /// Pure math helper exposed for unit tests: maps a timestamp to the
@@ -97,7 +100,7 @@ class JellyfinTrickplayService implements ScrubPreviewSource {
 
     final rawIndex = time.inMilliseconds ~/ info.interval;
     final thumbnailIndex = rawIndex.clamp(0, info.thumbnailCount - 1);
-    final tilesPerSheet = info.tileWidth * info.tileHeight;
+    final tilesPerSheet = _tilesPerSheet;
     if (tilesPerSheet <= 0) return null;
     final sheetIndex = thumbnailIndex ~/ tilesPerSheet;
     final tileInSheet = thumbnailIndex - sheetIndex * tilesPerSheet;
@@ -119,17 +122,31 @@ class JellyfinTrickplayService implements ScrubPreviewSource {
   String sheetUrlFor(int sheetIndex) =>
       _client.buildTrickplayTileUrl(_itemId, _info.width, sheetIndex, mediaSourceId: _mediaSourceId);
 
+  /// A server that makes its sheets anew, with other settings, serves them at
+  /// the same URL. An old one cut up in the new way would show parts of
+  /// several pictures at once.
+  String _nameOf(int sheet) => [
+    'trickplay',
+    _itemId,
+    _mediaSourceId,
+    _info.width,
+    '${_info.tileWidth}x${_info.tileHeight}',
+    _info.thumbnailCount,
+    _info.interval,
+    _info.bandwidth,
+    sheet,
+  ].join('/');
+
   @override
   bool get isAvailable => !_disposed && _info.thumbnailCount > 0;
 
   @override
-  ScrubFrame? getFrame(Duration time) {
+  ScrubFrame? getFrame(Duration time, {bool lineIsFree = true}) {
     final loc = tileLocationFor(time);
     if (loc == null) return null;
-    final sheet = _providerFor(loc.sheetIndex);
-    _maybePrefetchAdjacent(loc.sheetIndex);
+    _sheets.look(loc.sheetIndex, mayLoad: _mayLoad(lineIsFree));
     return SheetScrubFrame(
-      sheet: sheet,
+      sheet: _imageOf(loc.sheetIndex),
       tileColumn: loc.tileColumn,
       tileRow: loc.tileRow,
       sheetColumns: loc.sheetColumns,
@@ -138,46 +155,38 @@ class JellyfinTrickplayService implements ScrubPreviewSource {
     );
   }
 
-  ImageProvider _providerFor(int sheetIndex) =>
-      _providerCache.putIfAbsent(sheetIndex, () => _sheetImageBuilder(sheetUrlFor(sheetIndex)));
-
-  void _maybePrefetchAdjacent(int currentSheet) {
-    final last = _lastSheetIndex;
-    if (currentSheet == last) return;
-    _lastSheetIndex = currentSheet;
-    final tilesPerSheet = _info.tileWidth * _info.tileHeight;
-    if (tilesPerSheet <= 0) return;
-    final lastSheetIndex = (_info.thumbnailCount - 1) ~/ tilesPerSheet;
-
-    final int? candidate;
-    if (last == null || currentSheet > last) {
-      candidate = currentSheet + 1 <= lastSheetIndex ? currentSheet + 1 : null;
-    } else {
-      candidate = currentSheet - 1 >= 0 ? currentSheet - 1 : null;
+  TrickplaySheetImage _imageOf(int sheetIndex) {
+    if (_decoded.isNotEmpty && _decoded.last.sheet == sheetIndex) return _decoded.last;
+    final image = TrickplaySheetImage(_sheets, sheetIndex);
+    _decoded
+      ..remove(image)
+      ..add(image);
+    // One that is still on its way stays: it is what somebody waits for.
+    final most = DevicePerformance.isReduced ? 1 : 3;
+    for (final old in [..._decoded]) {
+      if (_decoded.length <= most) break;
+      if (!_sheets.isHere(old.sheet)) continue;
+      _decoded.remove(old);
+      unawaited(old.evict());
     }
-    if (candidate != null && _sheetCacheWarmer != null) {
-      unawaited(_warmSheetCache(sheetUrlFor(candidate)));
-    }
+    return image;
   }
 
-  /// Warm only the cache manager's file response. Resolving an [ImageProvider]
-  /// here would also decode the full sheet under a cache key the render path
-  /// cannot reuse.
-  Future<void> _warmSheetCache(String url) async {
-    final warmer = _sheetCacheWarmer;
-    if (warmer == null) return;
-    try {
-      await warmer(url);
-    } catch (_) {
-      // Adjacent-sheet prefetch is opportunistic; rendering retries normally.
-    }
+  @override
+  Future<bool> loadAhead(Duration near, {bool lineIsFree = true}) async {
+    final sheet = tileLocationFor(near)?.sheetIndex;
+    if (sheet == null) return false;
+    return !_mayLoad(lineIsFree) || await _sheets.loadAhead(sheet);
   }
 
   @override
   void dispose() {
     _disposed = true;
-    _lastSheetIndex = null;
-    _providerCache.clear();
+    _sheets.dispose();
+    for (final image in _decoded) {
+      unawaited(image.evict());
+    }
+    _decoded.clear();
   }
 }
 

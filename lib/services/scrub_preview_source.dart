@@ -1,36 +1,47 @@
-import 'dart:typed_data';
+import 'dart:ui' show Rect, Size;
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/foundation.dart' show Uint8List;
+import 'package:flutter/painting.dart' show ImageProvider, MemoryImage;
 
 import '../media/media_part_timeline.dart';
 import '../media/media_source_info.dart';
 
-/// One frame of scrub-bar preview imagery, produced by a
-/// [ScrubPreviewSource] for a given timestamp.
+/// One picture for the timeline, produced by a [ScrubPreviewSource] for a
+/// given timestamp.
 ///
 /// Plex's BIF returns standalone JPEG bytes per timestamp.
 /// Jellyfin's Trickplay returns a sprite-sheet URL plus the row/column of
-/// the right tile. The tooltip sizes itself to [aspectRatio] so the frame
+/// the right tile. The preview sizes itself to [aspectRatio] so the frame
 /// renders without letterboxing or cropping.
 sealed class ScrubFrame {
   const ScrubFrame();
 
-  /// Source frame aspect ratio (width / height). The tooltip uses this to
-  /// pick its own height; the renderer assumes the box already matches.
+  /// Where the picture comes from. Two frames of one sheet have equal ones.
+  ImageProvider get image;
+
+  /// The part of [image] to show, in shares of it (0 to 1).
+  Rect get part;
+
+  /// Width / height of [part].
   double get aspectRatio;
 }
 
-/// Plex BIF: standalone JPEG bytes ready for [Image.memory].
+/// Plex BIF: standalone JPEG bytes.
 class BytesScrubFrame extends ScrubFrame {
   final Uint8List bytes;
   @override
   final double aspectRatio;
   const BytesScrubFrame(this.bytes, {this.aspectRatio = 16 / 9});
+
+  @override
+  ImageProvider get image => MemoryImage(bytes);
+
+  @override
+  Rect get part => _whole;
 }
 
 /// Jellyfin Trickplay: a single sprite sheet plus the position of the tile
-/// to display within it. Aspect comes from [sourceTileSize]; the tooltip
-/// adopts that aspect so each source tile fills the box exactly.
+/// to display within it. Aspect comes from [sourceTileSize].
 class SheetScrubFrame extends ScrubFrame {
   final ImageProvider sheet;
   final int tileColumn;
@@ -48,14 +59,30 @@ class SheetScrubFrame extends ScrubFrame {
   });
 
   @override
+  ImageProvider get image => sheet;
+
+  @override
+  Rect get part => Rect.fromLTWH(tileColumn / sheetColumns, tileRow / sheetRows, 1 / sheetColumns, 1 / sheetRows);
+
+  @override
   double get aspectRatio => sourceTileSize.width / sourceTileSize.height;
 }
 
-/// Backend-neutral source of [ScrubFrame]s for the timeline tooltip.
+const Rect _whole = Rect.fromLTWH(0, 0, 1, 1);
+
+/// Backend-neutral source of [ScrubFrame]s for the timeline.
 /// Plex implements via BIF bytes; Jellyfin via Trickplay sheet crops.
 abstract class ScrubPreviewSource {
   bool get isAvailable;
-  ScrubFrame? getFrame(Duration time);
+
+  /// The picture of [time]. Without [lineIsFree] the film needs the connection
+  /// for itself, and nothing large may be downloaded now.
+  ScrubFrame? getFrame(Duration time, {bool lineIsFree = true});
+
+  /// Brings some more of the pictures closest to [near] to this device, for
+  /// when somebody looks at them, with [lineIsFree] as above. False once there
+  /// is nothing left to bring.
+  Future<bool> loadAhead(Duration near, {bool lineIsFree = true});
   void dispose();
 }
 
@@ -87,9 +114,21 @@ class StackedScrubPreviewSource implements ScrubPreviewSource {
   bool get isAvailable => _sources.any((source) => source?.isAvailable ?? false);
 
   @override
-  ScrubFrame? getFrame(Duration time) {
+  ScrubFrame? getFrame(Duration time, {bool lineIsFree = true}) {
     final index = timeline.indexAt(time);
-    return _sources[index]?.getFrame(time - timeline.parts[index].start);
+    return _sources[index]?.getFrame(time - timeline.parts[index].start, lineIsFree: lineIsFree);
+  }
+
+  /// The file at [near] first, then the ones after it, then the ones before.
+  @override
+  Future<bool> loadAhead(Duration near, {bool lineIsFree = true}) async {
+    final first = timeline.indexAt(near);
+    for (var step = 0; step < _sources.length; step++) {
+      final index = (first + step) % _sources.length;
+      final within = step == 0 ? near - timeline.parts[index].start : Duration.zero;
+      if (await _sources[index]?.loadAhead(within, lineIsFree: lineIsFree) ?? false) return true;
+    }
+    return false;
   }
 
   @override

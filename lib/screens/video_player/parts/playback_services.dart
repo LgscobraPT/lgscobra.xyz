@@ -33,6 +33,7 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
             if (service == null) return;
             if (stillWanted()) {
               _setPlayerState(() => _scrubPreviewSource = service);
+              _loadPreviewsAhead(service);
             } else {
               service.dispose();
             }
@@ -41,6 +42,32 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
             appLogger.w('Scrub preview load failed', error: e, stackTrace: st);
           }),
     );
+  }
+
+  /// Brings the pictures for the timeline while the film can spare the line, so
+  /// that they are there before somebody looks for a place in it.
+  void _loadPreviewsAhead(ScrubPreviewSource source) {
+    _previewTimer?.cancel();
+    _previewTimer = Timer(const Duration(seconds: 2), () async {
+      final state = player?.state;
+      final more =
+          state == null ||
+          !_isAhead(state, const Duration(seconds: 10)) ||
+          await source.loadAhead(state.position, lineIsFree: _isAhead(state, const Duration(seconds: 25)));
+      if (more && mounted && identical(source, _scrubPreviewSource)) _loadPreviewsAhead(source);
+    });
+  }
+
+  /// Whether the film has at least [time] at hand, or all that is left of it.
+  static bool _isAhead(PlayerState state, Duration time) =>
+      state.duration > Duration.zero &&
+      (state.buffer - state.position >= time || state.duration - state.buffer < const Duration(seconds: 2));
+
+  /// The picture of [time] for the timeline.
+  ScrubFrame? _pictureAt(Duration time) {
+    final state = player?.state;
+    final free = state == null || !state.playing || _isAhead(state, const Duration(seconds: 8));
+    return _scrubPreviewSource?.getFrame(time, lineIsFree: free);
   }
 
   /// Completes once the current open's spinner is gone (a frame is on screen,
@@ -369,6 +396,7 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
     _videoFilterManager = null;
     _pipFiltersPrepared = false;
 
+    _previewTimer?.cancel();
     final scrubPreviewSource = _scrubPreviewSource;
     _scrubPreviewSource = null;
     scrubPreviewSource?.dispose();
