@@ -5,23 +5,33 @@ on:
     branches: [claude/project-thread-2n8sca]
 permissions:
   contents: read
+  actions: read
 jobs:
-  build:
+  press:
+    strategy:
+      fail-fast: false
+      matrix:
+        wave: [released]
+        copy: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup-flutter-git
-      - run: flutter pub get --enforce-lockfile --no-example
       - shell: pwsh
         run: |
-          flutter precache --windows
-          .\windows\tool\install-patched-engine.ps1
-      - run: flutter build windows --release --dart-define=TEST_BUILD=true
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
-        with:
-          name: app
-          path: build/windows/x64/runner/Release
-          if-no-files-found: error
+          $ProgressPreference = 'SilentlyContinue'
+          Invoke-WebRequest https://github.com/LgscobraPT/lgscobra.xyz/releases/download/v2.42.0/lgscobra-setup.exe -OutFile setup.exe
+          Start-Process .\setup.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+          .\tool\crash\dumps.ps1 -Prepare
+          python -m pip install -q pillow
+      - name: Press
+        shell: pwsh
+        env:
+          LGS_WAVE: ${{ matrix.wave }}
+        run: python tool/crash/stress.py "$env:LOCALAPPDATA\Programs\lgscobra.xyz\lgscobra.exe" 68 34 300 4 2.4 dumps 9 0
+      - name: Dumps
+        if: always()
+        shell: pwsh
+        run: .\tool\crash\dumps.ps1
