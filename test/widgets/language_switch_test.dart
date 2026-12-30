@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -97,11 +96,26 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  test('the pictures of the page do not stay with the graphics thread', () {
-    // No test here can see the crash this caused on Windows in 2.42.0.
-    final source = File('lib/widgets/language_reveal.dart').readAsStringSync();
-    expect(source, contains('.toImage('));
-    expect(source, isNot(contains('.toImageSync(')));
+  testWidgets('the wave does not get the picture that stays with the graphics thread', (tester) async {
+    await pump(tester);
+    final taken = <ui.Image>[];
+    ui.Image.onCreate = taken.add;
+    addTearDown(() => ui.Image.onCreate = null);
+    await tester.tap(find.byType(LanguageSwitch));
+
+    LanguageWavePainter? painter;
+    for (var i = 0; i < 40 && painter?.after == null; i++) {
+      await pass(tester, frames: 1);
+      painter = tester.widgetList<CustomPaint>(reveal()).firstOrNull?.painter as LanguageWavePainter?;
+    }
+    // The first is from toImageSync and only holds the page still. Drawing such
+    // a one through a shader closed the app on Windows in 2.42.0, which no test
+    // here can see.
+    expect(taken, hasLength(3));
+    expect(taken.first.debugDisposed, isTrue);
+    expect(painter!.before.isCloneOf(taken[1]), isTrue);
+    expect(painter.after!.isCloneOf(taken[2]), isTrue);
+    await pass(tester);
   });
 
   testWidgets('presses during a switch do not start another', (tester) async {

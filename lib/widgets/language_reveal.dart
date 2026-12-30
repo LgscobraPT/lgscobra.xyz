@@ -84,18 +84,22 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
         WidgetsBinding.instance.scheduleFrame();
         await WidgetsBinding.instance.endOfFrame;
         if (!mounted) return;
-        final before = await _takePicture();
+        // Two pictures of this very frame. The first is there at once and holds
+        // the page still while the one for the wave is on its way.
+        final still = _takeStill();
+        final ready = _takePicture();
+        setState(() {
+          _before = still;
+          _fromRight = origin != null && origin.center.dx > MediaQuery.sizeOf(context).width / 2;
+          _inFront = origin == null || corners == null ? null : RRect.fromRectAndRadius(_onPage(origin), corners);
+        });
+        final before = await ready;
         if (!mounted) {
           before?.dispose();
           return;
         }
-        if (before != null) {
-          setState(() {
-            _before = before;
-            _fromRight = origin != null && origin.center.dx > MediaQuery.sizeOf(context).width / 2;
-            _inFront = origin == null || corners == null ? null : RRect.fromRectAndRadius(_onPage(origin), corners);
-          });
-        }
+        setState(() => _before = before);
+        still?.dispose();
       }
       await LanguageReveal._apply(context, locale);
       if (_before == null) return;
@@ -130,17 +134,28 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
     return page is RenderBox ? page.globalToLocal(global.topLeft) & global.size : global;
   }
 
-  /// The page as a picture in ordinary memory.
-  ///
-  /// Not with `toImageSync`: such a picture stays with the graphics thread, and
-  /// drawing two of them through shaders makes the engine compare them on this
-  /// one. With Skia, as on Windows, that broke the memory of the graphics
-  /// thread now and then and closed the app.
-  Future<ui.Image?> _takePicture() async {
+  RenderRepaintBoundary? get _page {
     final page = _pageKey.currentContext?.findRenderObject();
-    if (page is! RenderRepaintBoundary || !page.hasSize) return null;
+    return page is RenderRepaintBoundary && page.hasSize ? page : null;
+  }
+
+  /// The page as a picture that stays with the graphics thread. Never draw one
+  /// through a shader: the engine compares the shaders of a canvas on this
+  /// thread, and with Skia, as on Windows, that reaches into the memory of the
+  /// graphics thread. It closed the app now and then.
+  ui.Image? _takeStill() {
     try {
-      return await page.toImage(pixelRatio: MediaQuery.devicePixelRatioOf(context));
+      return _page?.toImageSync(pixelRatio: MediaQuery.devicePixelRatioOf(context));
+    } catch (error, stackTrace) {
+      appLogger.w('No still for the language switch', error: error, stackTrace: stackTrace);
+      return null;
+    }
+  }
+
+  /// The page as a picture in ordinary memory, safe to draw in any way.
+  Future<ui.Image?> _takePicture() async {
+    try {
+      return await _page?.toImage(pixelRatio: MediaQuery.devicePixelRatioOf(context));
     } catch (error, stackTrace) {
       // The language still changes, only without the motion.
       appLogger.w('No picture for the language switch', error: error, stackTrace: stackTrace);
@@ -194,7 +209,8 @@ class LanguageWavePainter extends CustomPainter {
 
   final ui.Image before;
 
-  /// Null until the page has been rebuilt; [before] lies still until then.
+  /// Null until the page has been rebuilt; [before] lies still until then. From
+  /// then on both go through shaders and must be in ordinary memory.
   final ui.Image? after;
   final Animation<double> progress;
   final bool fromRight;
