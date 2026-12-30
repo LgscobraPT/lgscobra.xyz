@@ -1795,7 +1795,7 @@
     "picks": "Vos choix",
     "picksEmpty": "Vos demandes arrivent ici",
     "picksHint": "Envoyé après quelques secondes. Appuyez sur un titre pour le retirer.",
-    "firstSeason": "demande la première saison",
+    "everySeason": "demande toutes les saisons",
     "askFailed": "${title} n'a pas pu être demandé",
     "pileEmpty": "Vous avez tout vu pour le moment",
     "pileAgain": "Revoir les titres passés",

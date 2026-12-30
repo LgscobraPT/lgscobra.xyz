@@ -1795,7 +1795,7 @@
     "picks": "你的選擇",
     "picksEmpty": "你請求的內容會出現在這裡",
     "picksHint": "幾秒後送出。點按即可收回。",
-    "firstSeason": "請求第一季",
+    "everySeason": "請求所有季",
     "askFailed": "無法請求${title}",
     "pileEmpty": "暫時都看完了",
     "pileAgain": "再次顯示略過的",

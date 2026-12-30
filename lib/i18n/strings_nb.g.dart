@@ -1656,7 +1656,7 @@ class _Translations$requests$nb extends Translations$requests$en {
 	@override String get picks => 'Dine valg';
 	@override String get picksEmpty => 'Det du ber om, havner her';
 	@override String get picksHint => 'Sendes etter noen sekunder. Trykk på en tittel for å ta den tilbake.';
-	@override String get firstSeason => 'ber om første sesong';
+	@override String get everySeason => 'ber om alle sesonger';
 	@override String askFailed({required Object title}) => 'Kunne ikke be om ${title}';
 	@override String get pileEmpty => 'Du har sett alle for nå';
 	@override String get pileAgain => 'Vis de du hoppet over igjen';
@@ -5103,7 +5103,7 @@ extension on TranslationsNb {
 			'requests.picks' => 'Dine valg',
 			'requests.picksEmpty' => 'Det du ber om, havner her',
 			'requests.picksHint' => 'Sendes etter noen sekunder. Trykk på en tittel for å ta den tilbake.',
-			'requests.firstSeason' => 'ber om første sesong',
+			'requests.everySeason' => 'ber om alle sesonger',
 			'requests.askFailed' => ({required Object title}) => 'Kunne ikke be om ${title}',
 			'requests.pileEmpty' => 'Du har sett alle for nå',
 			'requests.pileAgain' => 'Vis de du hoppet over igjen',

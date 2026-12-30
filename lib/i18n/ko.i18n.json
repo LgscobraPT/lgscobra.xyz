@@ -1795,7 +1795,7 @@
     "picks": "내가 고른 작품",
     "picksEmpty": "요청한 작품이 여기에 모입니다",
     "picksHint": "몇 초 뒤에 전송됩니다. 누르면 취소할 수 있어요.",
-    "firstSeason": "첫 시즌을 요청합니다",
+    "everySeason": "모든 시즌을 요청합니다",
     "askFailed": "${title} 요청에 실패했습니다",
     "pileEmpty": "지금은 모두 확인했습니다",
     "pileAgain": "건너뛴 작품 다시 보기",

@@ -1795,7 +1795,7 @@
     "picks": "選んだ作品",
     "picksEmpty": "リクエストした作品がここに入ります",
     "picksHint": "数秒後に送信されます。押すと取り消せます。",
-    "firstSeason": "シーズン1をリクエスト",
+    "everySeason": "全シーズンをリクエスト",
     "askFailed": "${title}をリクエストできませんでした",
     "pileEmpty": "今はこれで全部です",
     "pileAgain": "スキップした作品をもう一度表示",

@@ -1648,7 +1648,7 @@ class _Translations$requests$ko extends Translations$requests$en {
 	@override String get picks => '내가 고른 작품';
 	@override String get picksEmpty => '요청한 작품이 여기에 모입니다';
 	@override String get picksHint => '몇 초 뒤에 전송됩니다. 누르면 취소할 수 있어요.';
-	@override String get firstSeason => '첫 시즌을 요청합니다';
+	@override String get everySeason => '모든 시즌을 요청합니다';
 	@override String askFailed({required Object title}) => '${title} 요청에 실패했습니다';
 	@override String get pileEmpty => '지금은 모두 확인했습니다';
 	@override String get pileAgain => '건너뛴 작품 다시 보기';
@@ -5086,7 +5086,7 @@ extension on TranslationsKo {
 			'requests.picks' => '내가 고른 작품',
 			'requests.picksEmpty' => '요청한 작품이 여기에 모입니다',
 			'requests.picksHint' => '몇 초 뒤에 전송됩니다. 누르면 취소할 수 있어요.',
-			'requests.firstSeason' => '첫 시즌을 요청합니다',
+			'requests.everySeason' => '모든 시즌을 요청합니다',
 			'requests.askFailed' => ({required Object title}) => '${title} 요청에 실패했습니다',
 			'requests.pileEmpty' => '지금은 모두 확인했습니다',
 			'requests.pileAgain' => '건너뛴 작품 다시 보기',

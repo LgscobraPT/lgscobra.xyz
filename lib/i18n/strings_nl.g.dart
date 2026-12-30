@@ -1656,7 +1656,7 @@ class _Translations$requests$nl extends Translations$requests$en {
 	@override String get picks => 'Jouw keuzes';
 	@override String get picksEmpty => 'Wat je aanvraagt komt hier';
 	@override String get picksHint => 'Wordt na een paar seconden verstuurd. Druk op een titel om die terug te nemen.';
-	@override String get firstSeason => 'vraagt het eerste seizoen aan';
+	@override String get everySeason => 'vraagt alle seizoenen aan';
 	@override String askFailed({required Object title}) => '${title} kon niet worden aangevraagd';
 	@override String get pileEmpty => 'Je hebt ze voorlopig allemaal gezien';
 	@override String get pileAgain => 'Overgeslagen titels weer tonen';
@@ -5103,7 +5103,7 @@ extension on TranslationsNl {
 			'requests.picks' => 'Jouw keuzes',
 			'requests.picksEmpty' => 'Wat je aanvraagt komt hier',
 			'requests.picksHint' => 'Wordt na een paar seconden verstuurd. Druk op een titel om die terug te nemen.',
-			'requests.firstSeason' => 'vraagt het eerste seizoen aan',
+			'requests.everySeason' => 'vraagt alle seizoenen aan',
 			'requests.askFailed' => ({required Object title}) => '${title} kon niet worden aangevraagd',
 			'requests.pileEmpty' => 'Je hebt ze voorlopig allemaal gezien',
 			'requests.pileAgain' => 'Overgeslagen titels weer tonen',

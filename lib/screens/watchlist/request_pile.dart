@@ -1215,7 +1215,7 @@ class _Words extends StatelessWidget {
             if (item.year case final year?) Text('$year', style: fact),
             Text(
               item.kind == MediaKind.show
-                  ? '${wantedKindLabel(entry)}, ${t.requests.firstSeason}'
+                  ? '${wantedKindLabel(entry)}, ${t.requests.everySeason}'
                   : wantedKindLabel(entry),
               style: fact,
             ),

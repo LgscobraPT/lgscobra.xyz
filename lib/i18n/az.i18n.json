@@ -1795,7 +1795,7 @@
     "picks": "Seçimlərin",
     "picksEmpty": "İstədiklərin bura düşür",
     "picksHint": "Bir neçə saniyə sonra göndərilir. Geri almaq üçün birinə bas.",
-    "firstSeason": "birinci mövsümü istəyir",
+    "everySeason": "bütün mövsümləri istəyir",
     "askFailed": "${title} istənilə bilmədi",
     "pileEmpty": "Hələlik hamısını gördün",
     "pileAgain": "Keçilənləri yenidən göstər",

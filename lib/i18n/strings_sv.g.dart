@@ -1656,7 +1656,7 @@ class _Translations$requests$sv extends Translations$requests$en {
 	@override String get picks => 'Dina val';
 	@override String get picksEmpty => 'Det du begär hamnar här';
 	@override String get picksHint => 'Skickas efter några sekunder. Tryck på en titel för att ta tillbaka den.';
-	@override String get firstSeason => 'begär första säsongen';
+	@override String get everySeason => 'begär alla säsonger';
 	@override String askFailed({required Object title}) => '${title} kunde inte begäras';
 	@override String get pileEmpty => 'Du har sett alla för tillfället';
 	@override String get pileAgain => 'Visa de överhoppade igen';
@@ -5103,7 +5103,7 @@ extension on TranslationsSv {
 			'requests.picks' => 'Dina val',
 			'requests.picksEmpty' => 'Det du begär hamnar här',
 			'requests.picksHint' => 'Skickas efter några sekunder. Tryck på en titel för att ta tillbaka den.',
-			'requests.firstSeason' => 'begär första säsongen',
+			'requests.everySeason' => 'begär alla säsonger',
 			'requests.askFailed' => ({required Object title}) => '${title} kunde inte begäras',
 			'requests.pileEmpty' => 'Du har sett alla för tillfället',
 			'requests.pileAgain' => 'Visa de överhoppade igen',

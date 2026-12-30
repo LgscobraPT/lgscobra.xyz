@@ -1795,7 +1795,7 @@
     "picks": "Tanlaganlaringiz",
     "picksEmpty": "So‘raganlaringiz shu yerga tushadi",
     "picksHint": "Bir necha soniyadan keyin yuboriladi. Qaytarish uchun birini bosing.",
-    "firstSeason": "birinchi faslni so‘raydi",
+    "everySeason": "barcha fasllarni so‘raydi",
     "askFailed": "${title} so‘ralmadi",
     "pileEmpty": "Hozircha hammasini ko‘rdingiz",
     "pileAgain": "O‘tkazilganlarni yana ko‘rsatish",

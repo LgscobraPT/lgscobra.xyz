@@ -1795,7 +1795,7 @@
     "picks": "Your picks",
     "picksEmpty": "What you request lands here",
     "picksHint": "Sent after a few seconds. Press one to take it back.",
-    "firstSeason": "asks for the first season",
+    "everySeason": "asks for every season",
     "askFailed": "${title} could not be requested",
     "pileEmpty": "You have seen them all for now",
     "pileAgain": "Show the skipped ones again",

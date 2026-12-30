@@ -1656,7 +1656,7 @@ class _Translations$requests$it extends Translations$requests$en {
 	@override String get picks => 'Le tue scelte';
 	@override String get picksEmpty => 'Quello che richiedi arriva qui';
 	@override String get picksHint => 'Inviato dopo qualche secondo. Premi un titolo per ritirarlo.';
-	@override String get firstSeason => 'richiede la prima stagione';
+	@override String get everySeason => 'richiede tutte le stagioni';
 	@override String askFailed({required Object title}) => 'Impossibile richiedere ${title}';
 	@override String get pileEmpty => 'Per ora li hai visti tutti';
 	@override String get pileAgain => 'Mostra di nuovo quelli saltati';
@@ -5103,7 +5103,7 @@ extension on TranslationsIt {
 			'requests.picks' => 'Le tue scelte',
 			'requests.picksEmpty' => 'Quello che richiedi arriva qui',
 			'requests.picksHint' => 'Inviato dopo qualche secondo. Premi un titolo per ritirarlo.',
-			'requests.firstSeason' => 'richiede la prima stagione',
+			'requests.everySeason' => 'richiede tutte le stagioni',
 			'requests.askFailed' => ({required Object title}) => 'Impossibile richiedere ${title}',
 			'requests.pileEmpty' => 'Per ora li hai visti tutti',
 			'requests.pileAgain' => 'Mostra di nuovo quelli saltati',
