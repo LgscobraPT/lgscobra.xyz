@@ -2949,7 +2949,7 @@ class _Translations$finishLine$pt_PT extends Translations$finishLine$pt {
 }
 
 // Path: people
-class _Translations$people$pt_PT extends Translations$people$en {
+class _Translations$people$pt_PT extends Translations$people$pt {
 	_Translations$people$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
 
 	final TranslationsPtPt _root; // ignore: unused_field

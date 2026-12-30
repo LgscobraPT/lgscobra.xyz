@@ -138,9 +138,13 @@ class _PersonScreenState extends State<PersonScreen> {
       onKeyEvent: (_, event) => handleBackKeyNavigation(context, event),
       child: Scaffold(
         body: AuroraBackground(
-          child: ListView(
+          // Built whole: a remote control can only go to what is there.
+          child: SingleChildScrollView(
             padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 40),
-            children: [_buildTop(context, board, person, client), ..._buildRest(context, board, person, client)],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [_buildTop(context, board, person, client), ..._buildRest(context, board, person, client)],
+            ),
           ),
         ),
       ),
@@ -359,7 +363,8 @@ class _PersonScreenState extends State<PersonScreen> {
       _row('both', t.people.both, [for (final id in profile.shared) board.titleOf(id)], edge),
       _row('favorites', t.people.favorites, [for (final id in profile.favorites) board.titleOf(id)], edge),
       if (profile.months.any((month) => month.watched > Duration.zero) || profile.genres.isNotEmpty)
-        inset(_buildHabits(profile), top: 32),
+        // Nothing to press, but a remote control has to get down here.
+        inset(Focus(child: _buildHabits(profile)), top: 32),
     ];
   }
 
@@ -415,9 +420,15 @@ class _PersonScreenState extends State<PersonScreen> {
         inset: true,
         episodePosterModeOverride: EpisodePosterMode.seriesPoster,
         onItemTap: _openTitle,
+        onVerticalNavigation: _leaveRow,
       ),
     );
   }
+
+  /// Rows keep the up and down keys to themselves.
+  static bool _leaveRow(bool isUp) =>
+      FocusManager.instance.primaryFocus?.focusInDirection(isUp ? TraversalDirection.up : TraversalDirection.down) ??
+      false;
 
   Widget _buildHabits(PersonProfile profile) => LayoutBuilder(
     builder: (context, constraints) {

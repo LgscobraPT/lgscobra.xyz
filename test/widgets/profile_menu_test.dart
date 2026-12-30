@@ -11,11 +11,16 @@ import 'package:plezy/badges/badge_pin.dart';
 import 'package:plezy/database/app_database.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/i18n/strings.g.dart';
+import 'package:plezy/people/people.dart';
+import 'package:plezy/people/people_board.dart';
 import 'package:plezy/profiles/active_profile_binder.dart';
 import 'package:plezy/profiles/active_profile_provider.dart';
 import 'package:plezy/profiles/profile.dart';
 import 'package:plezy/profiles/profile_avatar.dart';
+import 'package:plezy/profiles/profile_connection.dart';
 import 'package:plezy/screens/badges/badges_screen.dart';
+import 'package:plezy/screens/people/people_screen.dart';
+import 'package:plezy/screens/people/person_face.dart';
 import 'package:plezy/screens/profile/pin_screen.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/services/storage_service.dart';
@@ -24,6 +29,7 @@ import 'package:plezy/widgets/overlay_sheet.dart';
 import 'package:plezy/widgets/profile_menu.dart';
 import 'package:provider/provider.dart';
 
+import '../test_helpers/people_fakes.dart';
 import '../test_helpers/prefs.dart';
 
 /// Switches at once, or once [release] completes.
@@ -41,6 +47,9 @@ class _Profiles extends ChangeNotifier implements ActiveProfileProvider {
 
   @override
   String? get activeId => active?.id;
+
+  @override
+  Map<String, List<ProfileConnection>> get connectionsByProfile => const {};
 
   @override
   String? avatarUrlFor(String profileId) => null;
@@ -119,6 +128,7 @@ void main() {
     double textScale = 1,
     double zoom = 1,
     BadgeCase? badges,
+    PeopleBoard? people,
   }) async {
     tester.view
       ..physicalSize = size
@@ -136,6 +146,7 @@ void main() {
             Provider<ActiveProfileBinder>.value(value: _Binder()),
             Provider<AppDatabase>.value(value: database),
             if (badges != null) ChangeNotifierProvider<BadgeCase>.value(value: badges),
+            if (people != null) ChangeNotifierProvider<PeopleBoard>.value(value: people),
           ],
           child: InputModeTracker(
             child: MaterialApp(
@@ -275,6 +286,46 @@ void main() {
     await tester.pumpAndSettle();
     expect(done, ['refresh', 'settings']);
   });
+
+  for (final ready in [true, false]) {
+    testWidgets(ready ? 'shows who is watching, on the way to everyone' : 'keeps quiet where there are no profiles', (
+      tester,
+    ) async {
+      final source = FakePeopleSource()
+        ..people = ready
+            ? const [
+                Person(
+                  id: 'a',
+                  name: 'Ana',
+                  isMe: true,
+                  now: NowWatching(itemId: 'e1'),
+                ),
+                Person(
+                  id: 'r',
+                  name: 'Rita',
+                  now: NowWatching(itemId: 'e1'),
+                ),
+                Person(id: 'd', name: 'Duarte'),
+              ]
+            : null;
+      final board = PeopleBoard(profileId: 'Ana', source: () => source, store: () => null);
+      await board.refresh();
+      await pumpButton(tester, _Profiles([_profile('Ana')]), people: board);
+      await open(tester);
+      expect(find.text(t.people.profile), ready ? findsOneWidget : findsNothing);
+      if (ready) {
+        expect(find.byType(PersonFace), findsOneWidget);
+        await tester.tap(find.text(t.people.title));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        expect(find.byType(PeopleScreen), findsOneWidget);
+      } else {
+        expect(find.text(t.people.title), findsNothing);
+      }
+      await tester.pumpWidget(const SizedBox());
+      board.dispose();
+    });
+  }
 
   testWidgets('on a phone the actions of the bar are not repeated', (tester) async {
     await pumpButton(tester, _Profiles([_profile('Ana')]), size: const Size(390, 844), onComputer: false);

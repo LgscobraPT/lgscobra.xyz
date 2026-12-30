@@ -102,6 +102,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$timePick$pt timePick = Translations$timePick$pt.internal(_root);
 	@override late final Translations$swipe$pt swipe = Translations$swipe$pt.internal(_root);
 	@override late final Translations$finishLine$pt finishLine = Translations$finishLine$pt.internal(_root);
+	@override late final Translations$people$pt people = Translations$people$pt.internal(_root);
 	@override late final Translations$badges$pt badges = Translations$badges$pt.internal(_root);
 }
 
@@ -2807,6 +2808,70 @@ class Translations$finishLine$pt extends Translations$finishLine$en {
 	@override String get usualPace => 'Voltar ao meu ritmo';
 	@override String get setting => 'Quando você termina uma série';
 	@override String get settingDescription => 'Mostrar na página da série quando você a termina e quanto tempo falta';
+}
+
+// Path: people
+class Translations$people$pt extends Translations$people$en {
+	Translations$people$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Amigos';
+	@override String get profile => 'Meu perfil';
+	@override String get you => 'Você';
+	@override String get watchingNow => 'Assistindo agora';
+	@override String get everyone => 'Todo mundo';
+	@override String get nobodyWatching => 'Ninguém mais está assistindo agora.';
+	@override String open({required Object name}) => 'Abrir o perfil de ${name}';
+	@override String onAccount({required Object name}) => 'Na conta de ${name}';
+	@override String listening({required Object title}) => 'Ouvindo ${title}';
+	@override String get watchingSomething => 'Assistindo a alguma coisa';
+	@override String get paused => 'Em pausa';
+	@override String get online => 'No app';
+	@override String watched({required Object title}) => 'Assistiu a ${title}';
+	@override String stopped({required Object title}) => 'Parou em ${title}';
+	@override String ago({required Object time}) => 'há ${time}';
+	@override String get justNow => 'agora mesmo';
+	@override String seen({required Object when}) => 'Esteve aqui ${when}';
+	@override String get never => 'Ainda não assistiu a nada';
+	@override String get private => 'Perfil privado';
+	@override String privateHint({required Object name}) => '${name} prefere não mostrar o que assiste.';
+	@override String get publicProfile => 'Perfil público';
+	@override String get publicOn => 'Todo mundo neste servidor vê o que você assiste, suas horas e seus emblemas.';
+	@override String get publicOff => 'Os outros só veem seu nome e sua foto.';
+	@override String get publicFailed => 'Não foi possível salvar, então nada mudou. Tente de novo.';
+	@override String get notice => 'Todo mundo neste servidor agora pode ver o que você assiste. Você pode desativar aqui.';
+	@override String get noticeShort => 'Seu perfil agora é público. Você pode desativar em Amigos.';
+	@override String since({required Object date}) => 'Assistindo desde ${date}';
+	@override String get inTotal => 'assistidas no total';
+	@override String get thisWeek => 'nos últimos 7 dias';
+	@override String get films => 'filmes';
+	@override String get episodes => 'episódios';
+	@override String get series => 'Séries';
+	@override String episodesSeen({required Object seen, required Object total}) => '${seen} de ${total} episódios';
+	@override String allSeen({required Object total}) => 'Assistiu aos ${total} episódios';
+	@override String get recent => 'Assistidos há pouco';
+	@override String get both => 'Vocês dois assistiram';
+	@override String get favorites => 'Favoritos';
+	@override String get months => 'Últimos 12 meses';
+	@override String get genres => 'O que mais assiste';
+	@override String seeTitle({required Object title}) => 'Ir para ${title}';
+	@override String get emptyProfile => 'Ainda não há nada aqui';
+	@override String emptyProfileHint({required Object name}) => 'O que ${name} assistir aparece aqui.';
+	@override String get failed => 'Não foi possível carregar.';
+	@override String get gone => 'Esta pessoa não está mais no servidor.';
+	@override String get notReady => 'Os perfis ainda não estão ativados';
+	@override String get notReadyHint => 'Quem cuida do servidor pode ativá-los nesta página.';
+	@override String get setUpHint => 'Seu servidor precisa de um pequeno complemento para que as contas se vejam. Ele só lê o que as pessoas assistem e não muda nada na sua biblioteca.';
+	@override String get setUp => 'Ativar';
+	@override String get setUpQuestion => 'Ativar os perfis?';
+	@override String get setUpWarning => 'O Jellyfin instala o complemento e reinicia. O que estiver tocando para por cerca de um minuto.';
+	@override String get installing => 'Instalando o complemento';
+	@override String get restarting => 'Esperando o Jellyfin voltar';
+	@override String get setUpFailed => 'Não foi possível instalar o complemento. Veja se o servidor tem acesso à internet e tente de novo.';
+	@override String get setUpLate => 'O Jellyfin ainda não voltou. Veja o servidor e tente de novo.';
+	@override String get setUpDone => 'Os perfis estão ativados';
 }
 
 // Path: badges
@@ -6628,6 +6693,61 @@ extension on TranslationsPt {
 			'finishLine.usualPace' => 'Voltar ao meu ritmo',
 			'finishLine.setting' => 'Quando você termina uma série',
 			'finishLine.settingDescription' => 'Mostrar na página da série quando você a termina e quanto tempo falta',
+			'people.title' => 'Amigos',
+			'people.profile' => 'Meu perfil',
+			'people.you' => 'Você',
+			'people.watchingNow' => 'Assistindo agora',
+			'people.everyone' => 'Todo mundo',
+			'people.nobodyWatching' => 'Ninguém mais está assistindo agora.',
+			'people.open' => ({required Object name}) => 'Abrir o perfil de ${name}',
+			'people.onAccount' => ({required Object name}) => 'Na conta de ${name}',
+			'people.listening' => ({required Object title}) => 'Ouvindo ${title}',
+			'people.watchingSomething' => 'Assistindo a alguma coisa',
+			'people.paused' => 'Em pausa',
+			'people.online' => 'No app',
+			'people.watched' => ({required Object title}) => 'Assistiu a ${title}',
+			'people.stopped' => ({required Object title}) => 'Parou em ${title}',
+			'people.ago' => ({required Object time}) => 'há ${time}',
+			'people.justNow' => 'agora mesmo',
+			'people.seen' => ({required Object when}) => 'Esteve aqui ${when}',
+			'people.never' => 'Ainda não assistiu a nada',
+			'people.private' => 'Perfil privado',
+			'people.privateHint' => ({required Object name}) => '${name} prefere não mostrar o que assiste.',
+			'people.publicProfile' => 'Perfil público',
+			'people.publicOn' => 'Todo mundo neste servidor vê o que você assiste, suas horas e seus emblemas.',
+			'people.publicOff' => 'Os outros só veem seu nome e sua foto.',
+			'people.publicFailed' => 'Não foi possível salvar, então nada mudou. Tente de novo.',
+			'people.notice' => 'Todo mundo neste servidor agora pode ver o que você assiste. Você pode desativar aqui.',
+			'people.noticeShort' => 'Seu perfil agora é público. Você pode desativar em Amigos.',
+			'people.since' => ({required Object date}) => 'Assistindo desde ${date}',
+			'people.inTotal' => 'assistidas no total',
+			'people.thisWeek' => 'nos últimos 7 dias',
+			'people.films' => 'filmes',
+			'people.episodes' => 'episódios',
+			'people.series' => 'Séries',
+			'people.episodesSeen' => ({required Object seen, required Object total}) => '${seen} de ${total} episódios',
+			'people.allSeen' => ({required Object total}) => 'Assistiu aos ${total} episódios',
+			'people.recent' => 'Assistidos há pouco',
+			'people.both' => 'Vocês dois assistiram',
+			'people.favorites' => 'Favoritos',
+			'people.months' => 'Últimos 12 meses',
+			'people.genres' => 'O que mais assiste',
+			'people.seeTitle' => ({required Object title}) => 'Ir para ${title}',
+			'people.emptyProfile' => 'Ainda não há nada aqui',
+			'people.emptyProfileHint' => ({required Object name}) => 'O que ${name} assistir aparece aqui.',
+			'people.failed' => 'Não foi possível carregar.',
+			'people.gone' => 'Esta pessoa não está mais no servidor.',
+			'people.notReady' => 'Os perfis ainda não estão ativados',
+			'people.notReadyHint' => 'Quem cuida do servidor pode ativá-los nesta página.',
+			'people.setUpHint' => 'Seu servidor precisa de um pequeno complemento para que as contas se vejam. Ele só lê o que as pessoas assistem e não muda nada na sua biblioteca.',
+			'people.setUp' => 'Ativar',
+			'people.setUpQuestion' => 'Ativar os perfis?',
+			'people.setUpWarning' => 'O Jellyfin instala o complemento e reinicia. O que estiver tocando para por cerca de um minuto.',
+			'people.installing' => 'Instalando o complemento',
+			'people.restarting' => 'Esperando o Jellyfin voltar',
+			'people.setUpFailed' => 'Não foi possível instalar o complemento. Veja se o servidor tem acesso à internet e tente de novo.',
+			'people.setUpLate' => 'O Jellyfin ainda não voltou. Veja o servidor e tente de novo.',
+			'people.setUpDone' => 'Os perfis estão ativados',
 			'badges.title' => 'Emblemas',
 			'badges.count' => ({required Object earned, required Object total}) => '${earned} de ${total}',
 			'badges.none' => 'Você ainda não tem emblemas',

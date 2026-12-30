@@ -78,7 +78,12 @@ class PeopleBoard extends ChangeNotifier with DisposableChangeNotifierMixin, Wid
   /// to stop.
   VoidCallback watch(Duration every) {
     _watchers.add(every);
-    _plan(soon: DateTime.now().difference(_askedAt) > every || _people == null);
+    if (_available == false) {
+      // Once for every look: it may have been turned on since.
+      _next = Timer(Duration.zero, () => unawaited(refresh()));
+    } else {
+      _plan(soon: DateTime.now().difference(_askedAt) > every || _people == null);
+    }
     var watching = true;
     return () {
       if (!watching) return;
