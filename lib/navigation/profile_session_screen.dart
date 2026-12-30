@@ -6,6 +6,9 @@ import 'package:provider/provider.dart';
 
 import '../alerts/episode_alerts.dart';
 import '../alerts/episode_watcher.dart';
+import '../badges/badge_case.dart';
+import '../badges/badge_notice.dart';
+import '../badges/badge_watcher.dart';
 import '../connection/connection_registry.dart';
 import '../focus/covered_route_focus_boundary.dart';
 import '../focus/key_event_utils.dart';
@@ -252,6 +255,16 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                 },
               ),
               ChangeNotifierProvider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  return BadgeCase(
+                    profileId: activeId ?? '',
+                    prefs: context.read<StorageService>().prefs,
+                    store: () => _jellyfinOf(servers),
+                  );
+                },
+              ),
+              ChangeNotifierProvider(
                 create: (context) =>
                     EpisodeAlerts(profileId: activeId ?? '', prefs: context.read<StorageService>().prefs),
               ),
@@ -390,11 +403,13 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
             ],
             child: WatchNoticeListener(
               child: EpisodeWatcher(
-                child: CoveredRouteFocusBoundary(
-                  child: _ProfileSessionNavigator(
-                    isOfflineMode: widget.isOfflineMode,
-                    initialPromptHandled: initialPromptHandled,
-                    profileShellBuilder: widget.profileShellBuilder,
+                child: BadgeWatcher(
+                  child: CoveredRouteFocusBoundary(
+                    child: _ProfileSessionNavigator(
+                      isOfflineMode: widget.isOfflineMode,
+                      initialPromptHandled: initialPromptHandled,
+                      profileShellBuilder: widget.profileShellBuilder,
+                    ),
                   ),
                 ),
               ),
@@ -496,6 +511,7 @@ class _ProfileSessionNavigatorState extends State<_ProfileSessionNavigator> {
                     onGenerateRoute: _onGenerateRoute,
                   ),
                   const Positioned.fill(child: MusicMiniPlayerOverlay()),
+                  Positioned.fill(child: BadgeNotice(navigator: _navigatorKey)),
                 ],
               ),
             ),

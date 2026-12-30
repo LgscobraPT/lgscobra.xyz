@@ -8,6 +8,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+import 'package:plezy/badges/badge_case.dart';
+import 'package:plezy/badges/badge_kind.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
@@ -218,7 +220,12 @@ void main() {
     }
   }
 
-  Future<RequestDesk> open(WidgetTester tester, {bool connected = true, Size size = const Size(420, 900)}) async {
+  Future<RequestDesk> open(
+    WidgetTester tester, {
+    bool connected = true,
+    Size size = const Size(420, 900),
+    BadgeCase? badges,
+  }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -235,6 +242,7 @@ void main() {
           providers: [
             ChangeNotifierProvider.value(value: list),
             ChangeNotifierProvider.value(value: desk),
+            if (badges != null) ChangeNotifierProvider.value(value: badges),
             Provider(create: (_) => ServerTitles(_Server.new)),
           ],
           child: MaterialApp(theme: monoTheme(MonoPalette.dark), home: const RequestsScreen()),
@@ -354,6 +362,34 @@ void main() {
     if (body['mediaType'] == 'tv') expect(body['seasons'], [1]);
     // Turned down or not, it is not dealt again.
     expect(answered(), hasLength(1));
+  });
+
+  testWidgets('answers count towards a badge until they are taken back', (tester) async {
+    final badges = BadgeCase(
+      profileId: 'viewer-1',
+      prefs: (await StorageService.getInstance()).prefs,
+      store: () => null,
+    );
+    addTearDown(badges.dispose);
+    await open(tester, badges: badges);
+    await showPile(tester);
+    Future<void> press(String button) async {
+      await tester.tap(find.byTooltip(button));
+      await settle(tester);
+    }
+
+    await press(t.requests.pass);
+    await press(t.requests.pass);
+    expect(badges.countOf(BadgeKind.yesOrNo), 2);
+    await press(t.requests.takeBack);
+    expect(badges.countOf(BadgeKind.yesOrNo), 1);
+    await press(t.seerr.request);
+    expect(badges.countOf(BadgeKind.yesOrNo), 1, reason: 'it can still be taken back');
+    await tester.pump(RequestPile.patience);
+    await settle(tester);
+    expect(badges.countOf(BadgeKind.yesOrNo), 2);
+    // The server hears of it a little later.
+    await tester.pump(const Duration(seconds: 6));
   });
 
   testWidgets('a card that was thrown by mistake can be taken back', (tester) async {

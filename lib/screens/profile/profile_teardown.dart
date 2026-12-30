@@ -33,6 +33,7 @@ import '../../services/system_shelf_service.dart';
 import '../../utils/app_logger.dart';
 import '../../alerts/background_check.dart';
 import '../../alerts/episode_alerts.dart';
+import '../../badges/badge_case.dart';
 import '../../watchlist/watchlist.dart';
 import '../../utils/dialogs.dart';
 import '../../utils/global_key_utils.dart';
@@ -220,6 +221,7 @@ Future<void> deleteProfile(BuildContext context, Profile profile) async {
     await ViewerHistory.forget(profile.id);
     await Watchlist.forget(scope.storage.prefs, profile.id);
     await SeriesPaces.forget(scope.storage.prefs, profile.id);
+    await BadgeCase.forget(scope.storage.prefs, profile.id);
     await EpisodeAlerts.forget(scope.storage.prefs, profile.id);
     await BackgroundCheck.forget(scope.storage.prefs, profile.id);
     if (account != null) await _forgetViewerOnServer(scope, profile, account);
@@ -243,6 +245,7 @@ Future<void> _forgetViewerOnServer(SessionTeardownScope scope, Profile profile, 
     await client.writeViewerRow(ViewerHistory.rowIdFor(profile.id), const {});
     await client.writeViewerRow(Watchlist.rowIdFor(profile.id), const {});
     await client.writeViewerRow(SeriesPaces.rowIdFor(profile.id), const {});
+    await client.writeViewerRow(BadgeCase.rowIdFor(profile.id), const {});
   } catch (error, stackTrace) {
     appLogger.w('Removed profile not reported to the server yet', error: error, stackTrace: stackTrace);
   }
@@ -423,6 +426,7 @@ Future<void> logoutAllProfiles(BuildContext context) async {
   await ViewerHistory.forgetAll();
   await Watchlist.forgetAll(scope.storage.prefs);
   await SeriesPaces.forgetAll(scope.storage.prefs);
+  await BadgeCase.forgetAll(scope.storage.prefs);
   await EpisodeAlerts.forgetAll(scope.storage.prefs);
   await BackgroundCheck.stop(scope.storage.prefs);
   await ViewerProfiles.forgetAll(scope.storage.prefs);

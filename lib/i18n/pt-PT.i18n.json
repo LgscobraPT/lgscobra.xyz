@@ -2972,5 +2972,92 @@
     "usualPace": "Voltar ao meu ritmo",
     "setting": "Quando acabas uma série",
     "settingDescription": "Mostrar na página da série quando a acabas e quanto tempo falta"
+  },
+  "badges": {
+    "title": "Crachás",
+    "count": "${earned} de ${total}",
+    "none": "Ainda não tens crachás",
+    "noneHint": "Vão aparecendo sozinhos enquanto vês.",
+    "toGet": "Ainda por ganhar",
+    "newOne": "Crachá novo",
+    "newOnes": "${n} crachás novos",
+    "newOnesHint": "Pelo que já viste e fizeste até agora",
+    "earned": "Ganho a ${date}",
+    "earnedWith": "Ganho a ${date} com ${title}",
+    "notYet": "Ainda por ganhar",
+    "secret": "Segredo",
+    "secretHint": "Só se fica a saber para que é depois de o ganhar.",
+    "yesOrNo": {
+      "name": "Juiz de sofá",
+      "how": "Dizer sim ou não a 100 títulos na página Pedidos."
+    },
+    "seasonInADay": {
+      "name": "Só mais um",
+      "how": "Ver uma temporada inteira em 24 horas."
+    },
+    "tripleBill": {
+      "name": "Sessão tripla",
+      "how": "Ver três filmes em 24 horas."
+    },
+    "nightOwl": {
+      "name": "Ave noturna",
+      "how": "Estar a ver entre as duas e as cinco da manhã."
+    },
+    "earlyBird": {
+      "name": "De pé com as galinhas",
+      "how": "Estar a ver antes das oito da manhã."
+    },
+    "lightsOn": {
+      "name": "De luz acesa",
+      "how": "Ver terror depois da meia-noite."
+    },
+    "ironBladder": {
+      "name": "Bexiga de ferro",
+      "how": "Ver até ao fim um filme de três horas ou mais."
+    },
+    "olderThanTv": {
+      "name": "Do tempo da outra senhora",
+      "how": "Ver um filme de antes de 1970."
+    },
+    "eatsAnything": {
+      "name": "Boa boca",
+      "how": "Ver títulos de 15 géneros diferentes."
+    },
+    "popcornForDinner": {
+      "name": "Pipocas ao jantar",
+      "how": "Ver 100 filmes."
+    },
+    "nowWhat": {
+      "name": "E agora?",
+      "how": "Acabar uma série de 40 episódios ou mais."
+    },
+    "makeAWish": {
+      "name": "Pede por boca",
+      "how": "Pedir dez títulos."
+    },
+    "inGoodCompany": {
+      "name": "Em boa companhia",
+      "how": "Ver alguma coisa com um amigo em Ver juntos."
+    },
+    "likeSardines": {
+      "name": "Sardinhas em lata",
+      "how": "Ser cinco ou mais numa sala de Ver juntos."
+    },
+    "toldYouSo": {
+      "name": "Eu bem disse",
+      "how": "Ganhar a votação da noite de cinema com a própria sugestão."
+    },
+    "finishItTomorrow": {
+      "name": "Amanhã acabo",
+      "how": "Deixar dez títulos a meio."
+    },
+    "theUsual": {
+      "name": "O do costume",
+      "how": "Carregar no play do mesmo título dez vezes."
+    },
+    "hidingFromTheFamily": {
+      "name": "A fugir da família",
+      "how": "Ver alguma coisa no dia de Natal."
+    }
   }
 }

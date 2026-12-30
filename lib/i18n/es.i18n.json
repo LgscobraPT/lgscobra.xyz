@@ -2972,5 +2972,92 @@
     "usualPace": "Volver a mi ritmo",
     "setting": "Cuándo terminas una serie",
     "settingDescription": "Mostrar en la página de la serie cuándo la terminas y cuánto falta"
+  },
+  "badges": {
+    "title": "",
+    "count": "",
+    "none": "",
+    "noneHint": "",
+    "toGet": "",
+    "newOne": "",
+    "newOnes": "",
+    "newOnesHint": "",
+    "earned": "",
+    "earnedWith": "",
+    "notYet": "",
+    "secret": "",
+    "secretHint": "",
+    "yesOrNo": {
+      "name": "",
+      "how": ""
+    },
+    "seasonInADay": {
+      "name": "",
+      "how": ""
+    },
+    "tripleBill": {
+      "name": "",
+      "how": ""
+    },
+    "nightOwl": {
+      "name": "",
+      "how": ""
+    },
+    "earlyBird": {
+      "name": "",
+      "how": ""
+    },
+    "lightsOn": {
+      "name": "",
+      "how": ""
+    },
+    "ironBladder": {
+      "name": "",
+      "how": ""
+    },
+    "olderThanTv": {
+      "name": "",
+      "how": ""
+    },
+    "eatsAnything": {
+      "name": "",
+      "how": ""
+    },
+    "popcornForDinner": {
+      "name": "",
+      "how": ""
+    },
+    "nowWhat": {
+      "name": "",
+      "how": ""
+    },
+    "makeAWish": {
+      "name": "",
+      "how": ""
+    },
+    "inGoodCompany": {
+      "name": "",
+      "how": ""
+    },
+    "likeSardines": {
+      "name": "",
+      "how": ""
+    },
+    "toldYouSo": {
+      "name": "",
+      "how": ""
+    },
+    "finishItTomorrow": {
+      "name": "",
+      "how": ""
+    },
+    "theUsual": {
+      "name": "",
+      "how": ""
+    },
+    "hidingFromTheFamily": {
+      "name": "",
+      "how": ""
+    }
   }
 }
