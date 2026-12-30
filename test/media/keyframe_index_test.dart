@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/media/keyframe_index.dart';
 
 const _s = Duration(seconds: 1);
+const _mib = 1024 * 1024;
 
 /// An EBML element with an eight byte size.
 List<int> _element(int id, List<int> content) {
@@ -35,9 +36,13 @@ Uint8List _matroska(List<int> keyframesMs, {int filmBytes = 300000, int attachme
   ]);
   final attachments = attachmentBytes == 0 ? <int>[] : _element(0x1941A469, List.filled(attachmentBytes, 0));
   final cluster = _element(0x1F43B675, List.filled(filmBytes, 7));
+  // A megabyte of film between one keyframe and the next.
   List<int> cue(int time, int track) => _element(0xBB, [
     ..._element(0xB3, _be(time, 4)),
-    ..._element(0xB7, _element(0xF7, [track])),
+    ..._element(0xB7, [
+      ..._element(0xF7, [track]),
+      ..._element(0xF1, _be(keyframesMs.indexOf(time - (track == 1 ? 500 : 0)) * _mib, 5)),
+    ]),
   ]);
   final cues = _element(0x1C53BB6B, [
     for (final time in keyframesMs) ...[...cue(time, 2), ...cue(time + 500, 1)],
@@ -55,7 +60,7 @@ Uint8List _matroska(List<int> keyframesMs, {int filmBytes = 300000, int attachme
 }
 
 /// 25 pictures a second in a timescale of 1000, sound first.
-Uint8List _mp4(List<int> keyframeSamples, {required bool indexFirst}) {
+Uint8List _mp4(List<int> keyframeSamples, {required bool indexFirst, bool largeOffsets = false}) {
   List<int> track(String handler, List<int> tables) => _box('trak', [
     ..._box('tkhd', List.filled(84, 0)),
     ..._box('mdia', [
@@ -75,6 +80,17 @@ Uint8List _mp4(List<int> keyframeSamples, {required bool indexFirst}) {
         ..._be(0, 4),
         ..._be(keyframeSamples.length, 4),
         for (final sample in keyframeSamples) ..._be(sample, 4),
+      ]),
+      // Ten pictures a chunk at first, 25 from chunk 11 on, 100000 bytes apart.
+      ..._box('stsc', [
+        ..._be(0, 4),
+        ..._be(2, 4),
+        for (final (first, pictures) in [(1, 10), (11, 25)]) ...[..._be(first, 4), ..._be(pictures, 4), ..._be(1, 4)],
+      ]),
+      ..._box(largeOffsets ? 'co64' : 'stco', [
+        ..._be(0, 4),
+        ..._be(406, 4),
+        for (var chunk = 0; chunk < 406; chunk++) ..._be(1000 + chunk * 100000, largeOffsets ? 8 : 4),
       ]),
     ]),
   ]);
@@ -138,6 +154,59 @@ void main() {
         expect(await _read(Uint8List.sublistView(film, 0, end)), isNull);
       }
     });
+  });
+
+  group('what a jump needs of the file', () {
+    test('starts at the keyframe and holds a good second of film', () async {
+      final index = await _read(_matroska([0, 10000, 20000]));
+      final onTen = index!.stretchFor(_aim(index, 12))!;
+      final atStart = index.stretchFor(Duration.zero)!;
+      expect(onTen.offset - atStart.offset, _mib);
+      // A megabyte lasts ten seconds here.
+      expect(onTen.length, closeTo(_mib * 0.12 + 256 * 1024, 1000));
+      // Halfway, everything from the keyframe on is needed.
+      expect(index.stretchFor(_s * 15)!.offset, onTen.offset);
+      expect(index.stretchFor(_s * 15)!.length, closeTo(_mib * 0.62 + 256 * 1024, 1000));
+      // The last one has no next to tell how much a second takes.
+      expect(index.stretchFor(_s * 21)!.offset - onTen.offset, _mib);
+    });
+
+    for (final largeOffsets in [false, true]) {
+      test('is found in an MP4 file with ${largeOffsets ? 'large' : 'small'} offsets', () async {
+        final index = await _read(_mp4([1, 101, 251], indexFirst: true, largeOffsets: largeOffsets));
+        // One chunk early: 101 is the first picture of chunk 11, 251 that of chunk 17.
+        expect(index!.stretchFor(_s * 0)!.offset, 1000);
+        expect(index.stretchFor(_s * 4.2)!.offset, 1000 + 9 * 100000);
+        expect(index.stretchFor(_s * 10.2)!.offset, 1000 + 15 * 100000);
+      });
+    }
+
+    test('is never more than a jump can wait for', () {
+      final index = KeyframeIndex([0, 10000], offsets: [0, 500 * _mib]);
+      expect(index.stretchFor(_s * 5)!.length, 8 * _mib);
+    });
+
+    test('is not known without places in the file', () {
+      expect(KeyframeIndex([0, 10000]).stretchFor(_s), isNull);
+      expect(KeyframeIndex([0, 10000], offsets: [0]).stretchFor(_s), isNull);
+      expect(KeyframeIndex([0, 10000], offsets: [500, 500]).stretchFor(_s), isNull);
+    });
+  });
+
+  test('waits before the large index of an MP4 file only', () async {
+    for (final (file, waits) in [
+      (_mp4([1, 101], indexFirst: true), 1),
+      (_matroska([0, 10000]), 0),
+    ]) {
+      var waited = 0;
+      final index = await KeyframeIndex.read(
+        (offset, length) async =>
+            Uint8List.sublistView(file, min(offset, file.length), min(offset + length, file.length)),
+        beforeLarge: () async => waited++,
+      );
+      expect(index!.length, 2);
+      expect(waited, waits);
+    }
   });
 
   group('aiming', () {
