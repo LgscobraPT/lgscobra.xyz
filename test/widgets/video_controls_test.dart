@@ -1686,7 +1686,7 @@ void main() {
       final hovers = <Duration>[];
       await pumpScrubSlider(tester, seeks: seeks, seekEnds: seeks, onHover: hovers.add);
 
-      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      final mouse = await tester.createGesture(kind: ui.PointerDeviceKind.mouse);
       await mouse.addPointer(location: Offset.zero);
       addTearDown(mouse.removePointer);
       await mouse.moveTo(tester.getCenter(find.byType(TimelineSlider)));
