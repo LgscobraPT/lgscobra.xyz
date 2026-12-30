@@ -87,14 +87,17 @@ class _PersonYearState extends State<PersonYear> {
                     )
                   : longest == null
                   ? null
-                  : Text(
-                      [
-                        t.people.longestDay(date: day.format(longest.day), time: hoursInWords(longest.watched)),
-                        if (run > 1) t.people.inARow(n: run),
-                      ].join('  ·  '),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: quiet,
+                  : FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        [
+                          t.people.longestDay(date: day.format(longest.day), time: hoursInWords(longest.watched)),
+                          if (run > 1) t.people.inARow(n: run),
+                        ].join('  ·  '),
+                        maxLines: 1,
+                        style: quiet,
+                      ),
                     ),
             ),
             const SizedBox(height: 10),
