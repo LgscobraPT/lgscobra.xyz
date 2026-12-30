@@ -307,8 +307,7 @@ class _PersonScreenState extends State<PersonScreen> {
         inset(
           PeopleNote(
             icon: Symbols.lock_rounded,
-            title: t.people.private,
-            hint: t.people.privateHint(name: person.name),
+            title: t.people.privateHint(name: person.name),
           ),
           top: 60,
         ),

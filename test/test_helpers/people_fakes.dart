@@ -48,7 +48,7 @@ class FakePeopleSource implements PeopleSource {
     titlesAsked.add(ids.toSet());
     return {
       for (final id in ids)
-        if (titles[id] case final title?) id: title,
+        id: ?titles[id],
     };
   }
 }
