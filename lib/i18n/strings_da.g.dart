@@ -2539,14 +2539,11 @@ class _Translations$pauseScreen$da extends Translations$pauseScreen$en {
 
 	// Translations
 	@override String get title => 'Hvem er med';
-	@override String get close => 'Tilbage til hele billedet';
+	@override String get close => 'Kun filmen';
 	@override String more({required Object name}) => 'Mere med ${name}';
 	@override String get nothingElse => 'Der er ikke mere med denne person endnu.';
 	@override String get setting => 'Pauseskærm';
-	@override String get settingDescription => 'Sæt på pause for at se de seneste scener, hvornår det slutter, og hvem der er med.';
-	@override String ago({required Object time}) => 'for ${time} siden';
-	@override String backTo({required Object time}) => 'Tilbage til ${time}';
-	@override String get whereYouWere => 'Hvor du var';
+	@override String get settingDescription => 'Sæt på pause for at se, hvornår det slutter, og hvem der er med.';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
 		one: 'Tid til ét afsnit mere',
 		other: 'Tid til ${n} afsnit mere',
@@ -5891,14 +5888,11 @@ extension on TranslationsDa {
 			'addServer.redirectInsecure' => 'Serveren videresendte fra HTTPS til en usikker URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Serveren videresendte til en URL, der ikke understøttes. Indtast den endelige ${product}-URL direkte.',
 			'pauseScreen.title' => 'Hvem er med',
-			'pauseScreen.close' => 'Tilbage til hele billedet',
+			'pauseScreen.close' => 'Kun filmen',
 			'pauseScreen.more' => ({required Object name}) => 'Mere med ${name}',
 			'pauseScreen.nothingElse' => 'Der er ikke mere med denne person endnu.',
 			'pauseScreen.setting' => 'Pauseskærm',
-			'pauseScreen.settingDescription' => 'Sæt på pause for at se de seneste scener, hvornår det slutter, og hvem der er med.',
-			'pauseScreen.ago' => ({required Object time}) => 'for ${time} siden',
-			'pauseScreen.backTo' => ({required Object time}) => 'Tilbage til ${time}',
-			'pauseScreen.whereYouWere' => 'Hvor du var',
+			'pauseScreen.settingDescription' => 'Sæt på pause for at se, hvornår det slutter, og hvem der er med.',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: 'Tid til ét afsnit mere', other: 'Tid til ${n} afsnit mere', ), 
 			'pauseScreen.lastOne' => 'Det sidste for i dag',
 			'pauseScreen.before' => ({required Object time}) => '${time} før din tid',

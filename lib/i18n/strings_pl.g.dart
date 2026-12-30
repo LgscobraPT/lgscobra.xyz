@@ -2559,14 +2559,11 @@ class _Translations$pauseScreen$pl extends Translations$pauseScreen$en {
 
 	// Translations
 	@override String get title => 'Kto występuje';
-	@override String get close => 'Wróć do pełnego obrazu';
+	@override String get close => 'Tylko film';
 	@override String more({required Object name}) => 'Więcej: ${name}';
 	@override String get nothingElse => 'Nie ma tu jeszcze nic innego z tą osobą.';
 	@override String get setting => 'Ekran pauzy';
-	@override String get settingDescription => 'Wstrzymaj, aby zobaczyć ostatnie sceny, godzinę zakończenia i obsadę.';
-	@override String ago({required Object time}) => '${time} temu';
-	@override String backTo({required Object time}) => 'Wróć do ${time}';
-	@override String get whereYouWere => 'Poprzednie miejsce';
+	@override String get settingDescription => 'Wstrzymaj, aby zobaczyć godzinę zakończenia i obsadę.';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n,
 		one: 'Zdążysz obejrzeć jeszcze jeden odcinek',
 		few: 'Zdążysz obejrzeć jeszcze ${n} odcinki',
@@ -5917,14 +5914,11 @@ extension on TranslationsPl {
 			'addServer.redirectInsecure' => 'Serwer przekierował z HTTPS do niezabezpieczonego adresu URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Serwer przekierował do nieobsługiwanego adresu URL. Wprowadź bezpośrednio docelowy adres URL serwera ${product}.',
 			'pauseScreen.title' => 'Kto występuje',
-			'pauseScreen.close' => 'Wróć do pełnego obrazu',
+			'pauseScreen.close' => 'Tylko film',
 			'pauseScreen.more' => ({required Object name}) => 'Więcej: ${name}',
 			'pauseScreen.nothingElse' => 'Nie ma tu jeszcze nic innego z tą osobą.',
 			'pauseScreen.setting' => 'Ekran pauzy',
-			'pauseScreen.settingDescription' => 'Wstrzymaj, aby zobaczyć ostatnie sceny, godzinę zakończenia i obsadę.',
-			'pauseScreen.ago' => ({required Object time}) => '${time} temu',
-			'pauseScreen.backTo' => ({required Object time}) => 'Wróć do ${time}',
-			'pauseScreen.whereYouWere' => 'Poprzednie miejsce',
+			'pauseScreen.settingDescription' => 'Wstrzymaj, aby zobaczyć godzinę zakończenia i obsadę.',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: 'Zdążysz obejrzeć jeszcze jeden odcinek', few: 'Zdążysz obejrzeć jeszcze ${n} odcinki', many: 'Zdążysz obejrzeć jeszcze ${n} odcinków', other: 'Zdążysz obejrzeć jeszcze ${n} odcinka', ), 
 			'pauseScreen.lastOne' => 'Ostatni na dziś',
 			'pauseScreen.before' => ({required Object time}) => '${time} przed twoją godziną',

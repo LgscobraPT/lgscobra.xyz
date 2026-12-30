@@ -2539,14 +2539,11 @@ class _Translations$pauseScreen$uz extends Translations$pauseScreen$en {
 
 	// Translations
 	@override String get title => 'Kimlar o‘ynagan';
-	@override String get close => 'To‘liq tasvirga qaytish';
+	@override String get close => 'Faqat film';
 	@override String more({required Object name}) => '${name} bilan yana';
 	@override String get nothingElse => 'Bu odam bilan hozircha boshqa hech narsa yo‘q.';
 	@override String get setting => 'Pauza ekrani';
-	@override String get settingDescription => 'So‘nggi sahnalar, qachon tugashi va kimlar o‘ynaganini ko‘rish uchun pauza qiling.';
-	@override String ago({required Object time}) => '${time} oldin';
-	@override String backTo({required Object time}) => '${time} ga qaytish';
-	@override String get whereYouWere => 'Qolgan joyingiz';
+	@override String get settingDescription => 'Qachon tugashi va kimlar o‘ynaganini ko‘rish uchun pauza qiling.';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n,
 		one: 'Yana bir qismga vaqt bor',
 		other: 'Yana ${n} qismga vaqt bor',
@@ -5891,14 +5888,11 @@ extension on TranslationsUz {
 			'addServer.redirectInsecure' => 'Server HTTPS manzilidan xavfsiz boʻlmagan URL-ga yoʻnaltirdi',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Server qoʻllab-quvvatlanmaydigan URL-ga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting.',
 			'pauseScreen.title' => 'Kimlar o‘ynagan',
-			'pauseScreen.close' => 'To‘liq tasvirga qaytish',
+			'pauseScreen.close' => 'Faqat film',
 			'pauseScreen.more' => ({required Object name}) => '${name} bilan yana',
 			'pauseScreen.nothingElse' => 'Bu odam bilan hozircha boshqa hech narsa yo‘q.',
 			'pauseScreen.setting' => 'Pauza ekrani',
-			'pauseScreen.settingDescription' => 'So‘nggi sahnalar, qachon tugashi va kimlar o‘ynaganini ko‘rish uchun pauza qiling.',
-			'pauseScreen.ago' => ({required Object time}) => '${time} oldin',
-			'pauseScreen.backTo' => ({required Object time}) => '${time} ga qaytish',
-			'pauseScreen.whereYouWere' => 'Qolgan joyingiz',
+			'pauseScreen.settingDescription' => 'Qachon tugashi va kimlar o‘ynaganini ko‘rish uchun pauza qiling.',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n, one: 'Yana bir qismga vaqt bor', other: 'Yana ${n} qismga vaqt bor', ), 
 			'pauseScreen.lastOne' => 'Bugungi oxirgisi',
 			'pauseScreen.before' => ({required Object time}) => 'vaqtingizdan ${time} oldin',

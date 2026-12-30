@@ -2539,14 +2539,11 @@ class _Translations$pauseScreen$es extends Translations$pauseScreen$en {
 
 	// Translations
 	@override String get title => 'Quién sale';
-	@override String get close => 'Volver a la imagen completa';
+	@override String get close => 'Solo la película';
 	@override String more({required Object name}) => 'Más con ${name}';
 	@override String get nothingElse => 'Aún no hay nada más con esta persona.';
 	@override String get setting => 'Pantalla de pausa';
-	@override String get settingDescription => 'Al pausar ves las últimas escenas, a qué hora termina y quién sale.';
-	@override String ago({required Object time}) => 'hace ${time}';
-	@override String backTo({required Object time}) => 'Volver a ${time}';
-	@override String get whereYouWere => 'Donde estabas';
+	@override String get settingDescription => 'Al pausar ves a qué hora termina y quién sale.';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
 		one: 'Da tiempo a un episodio más',
 		other: 'Da tiempo a ${n} episodios más',
@@ -5891,14 +5888,11 @@ extension on TranslationsEs {
 			'addServer.redirectInsecure' => 'El servidor redirigió de HTTPS a una URL no segura',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'El servidor redirigió a una URL no compatible. Introduce directamente la URL final de ${product}.',
 			'pauseScreen.title' => 'Quién sale',
-			'pauseScreen.close' => 'Volver a la imagen completa',
+			'pauseScreen.close' => 'Solo la película',
 			'pauseScreen.more' => ({required Object name}) => 'Más con ${name}',
 			'pauseScreen.nothingElse' => 'Aún no hay nada más con esta persona.',
 			'pauseScreen.setting' => 'Pantalla de pausa',
-			'pauseScreen.settingDescription' => 'Al pausar ves las últimas escenas, a qué hora termina y quién sale.',
-			'pauseScreen.ago' => ({required Object time}) => 'hace ${time}',
-			'pauseScreen.backTo' => ({required Object time}) => 'Volver a ${time}',
-			'pauseScreen.whereYouWere' => 'Donde estabas',
+			'pauseScreen.settingDescription' => 'Al pausar ves a qué hora termina y quién sale.',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Da tiempo a un episodio más', other: 'Da tiempo a ${n} episodios más', ), 
 			'pauseScreen.lastOne' => 'El último por hoy',
 			'pauseScreen.before' => ({required Object time}) => '${time} antes de tu hora',

@@ -6,6 +6,7 @@ import '../../../media/media_source_info.dart';
 import '../../../services/scrub_preview_source.dart';
 import '../../../utils/formatters.dart';
 import 'finish_time_builder.dart';
+import 'scrub_preview.dart';
 import 'timeline_slider.dart';
 
 /// Encapsulates the StreamBuilder stack for video timeline with timestamps.
@@ -25,6 +26,9 @@ class VideoTimelineBar extends StatelessWidget {
 
   /// See [TimelineSlider.onHover].
   final ValueChanged<Duration>? onHover;
+
+  /// See [TimelineSlider.onPreview].
+  final ValueChanged<PreviewSpan?>? onPreview;
 
   /// If true, timestamps are shown in a row beside the slider (desktop layout).
   /// If false, timestamps are shown in a row below the slider (mobile layout).
@@ -51,9 +55,6 @@ class VideoTimelineBar extends StatelessWidget {
   /// (used during sustained dpad/keyboard key-repeat seeking).
   final bool showKeyRepeatThumbnail;
 
-  /// Tells where the line itself is, between the times.
-  final Key? sliderKey;
-
   /// Optional UI-only position used while a remote/keyboard seek is pending.
   final Duration? previewPosition;
 
@@ -68,6 +69,7 @@ class VideoTimelineBar extends StatelessWidget {
     this.onScrubStart,
     this.onScrubEnd,
     this.onHover,
+    this.onPreview,
     this.horizontalLayout = true,
     this.focusNode,
     this.onKeyEvent,
@@ -76,7 +78,6 @@ class VideoTimelineBar extends StatelessWidget {
     this.showFinishTime = false,
     this.thumbnailDataBuilder,
     this.showKeyRepeatThumbnail = false,
-    this.sliderKey,
     this.previewPosition,
   });
 
@@ -190,7 +191,6 @@ class VideoTimelineBar extends StatelessWidget {
 
   Widget _buildSlider(Duration position, Duration duration, List<BufferRange> bufferRanges) {
     return TimelineSlider(
-      key: sliderKey,
       position: position,
       duration: duration,
       bufferRanges: bufferRanges,
@@ -202,6 +202,7 @@ class VideoTimelineBar extends StatelessWidget {
       onScrubStart: onScrubStart,
       onScrubEnd: onScrubEnd,
       onHover: onHover,
+      onPreview: onPreview,
       focusNode: focusNode,
       onKeyEvent: onKeyEvent,
       onFocusChange: onFocusChange,

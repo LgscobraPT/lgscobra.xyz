@@ -2539,14 +2539,11 @@ class _Translations$pauseScreen$kk extends Translations$pauseScreen$en {
 
 	// Translations
 	@override String get title => 'Кім ойнайды';
-	@override String get close => 'Толық суретке оралу';
+	@override String get close => 'Тек фильм';
 	@override String more({required Object name}) => '${name} қатысқан тағы да';
 	@override String get nothingElse => 'Бұл адаммен әзірге басқа ештеңе жоқ.';
 	@override String get setting => 'Кідірту экраны';
-	@override String get settingDescription => 'Соңғы көріністерді, қашан аяқталатынын және кім ойнайтынын көру үшін кідіртіңіз.';
-	@override String ago({required Object time}) => '${time} бұрын';
-	@override String backTo({required Object time}) => '${time} сәтіне оралу';
-	@override String get whereYouWere => 'Тоқтаған жеріңіз';
+	@override String get settingDescription => 'Қашан аяқталатынын және кім ойнайтынын көру үшін кідіртіңіз.';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n,
 		one: 'Тағы бір бөлімге уақыт бар',
 		other: 'Тағы ${n} бөлімге уақыт бар',
@@ -5891,14 +5888,11 @@ extension on TranslationsKk {
 			'addServer.redirectInsecure' => 'Сервер HTTPS мекенжайынан қауіпсіз емес URL-ге қайта бағыттады',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Сервер қолдау көрсетілмейтін URL-ге қайта бағыттады. Соңғы ${product} URL-ін тікелей енгізіңіз.',
 			'pauseScreen.title' => 'Кім ойнайды',
-			'pauseScreen.close' => 'Толық суретке оралу',
+			'pauseScreen.close' => 'Тек фильм',
 			'pauseScreen.more' => ({required Object name}) => '${name} қатысқан тағы да',
 			'pauseScreen.nothingElse' => 'Бұл адаммен әзірге басқа ештеңе жоқ.',
 			'pauseScreen.setting' => 'Кідірту экраны',
-			'pauseScreen.settingDescription' => 'Соңғы көріністерді, қашан аяқталатынын және кім ойнайтынын көру үшін кідіртіңіз.',
-			'pauseScreen.ago' => ({required Object time}) => '${time} бұрын',
-			'pauseScreen.backTo' => ({required Object time}) => '${time} сәтіне оралу',
-			'pauseScreen.whereYouWere' => 'Тоқтаған жеріңіз',
+			'pauseScreen.settingDescription' => 'Қашан аяқталатынын және кім ойнайтынын көру үшін кідіртіңіз.',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n, one: 'Тағы бір бөлімге уақыт бар', other: 'Тағы ${n} бөлімге уақыт бар', ), 
 			'pauseScreen.lastOne' => 'Бүгінгі соңғысы',
 			'pauseScreen.before' => ({required Object time}) => 'уақытыңыздан ${time} бұрын',

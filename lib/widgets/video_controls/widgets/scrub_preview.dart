@@ -2,10 +2,14 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
 import '../../../services/scrub_preview_source.dart';
 import '../../../utils/formatters.dart';
+
+/// From where to where something reaches across the window.
+typedef PreviewSpan = ({double left, double right});
 
 /// What hangs above the timeline while somebody looks for a place in a film:
 /// the time under the pointer, and the picture of it where there is one.
@@ -29,9 +33,15 @@ class ScrubPreview extends StatelessWidget {
   /// server are 320 wide, a larger one would only be blurred.
   static double pictureWidth(double width) => math.min(width, (width * 0.16).clamp(176, 320));
 
-  /// How far it reaches to both sides of the pointer.
-  static double reach(double width, {required bool picture}) =>
-      picture ? pictureWidth(width) / 2 : math.min(width / 2, 34);
+  /// Half of the room the time takes.
+  static double _labelReach(double width) => math.min(width / 2, 34);
+
+  /// What it takes of a timeline of [width] with the pointer at [x].
+  static PreviewSpan span(double x, double width, {required bool picture}) {
+    final reach = picture ? pictureWidth(width) / 2 : _labelReach(width);
+    final middle = x.clamp(reach, width - reach);
+    return (left: middle - reach, right: middle + reach);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,12 +51,12 @@ class ScrubPreview extends StatelessWidget {
         final height = constraints.maxHeight;
         final picture = pictureWidth(width);
         // So that the time stays on the timeline at both ends.
-        final label = reach(width, picture: false);
+        final label = _labelReach(width);
         return Stack(
           clipBehavior: Clip.none,
           children: [
             Positioned(
-              left: (x - picture / 2).clamp(0, width - picture),
+              left: span(x, width, picture: true).left,
               width: picture,
               bottom: height + _gap + _labelHeight + _gap * 2,
               height: picture * 0.75,
@@ -89,6 +99,65 @@ class ScrubPreview extends StatelessWidget {
       },
     );
   }
+}
+
+/// Fades [child] out while the preview of the timeline is in front of it.
+class MakesWayForPreview extends StatefulWidget {
+  const MakesWayForPreview({super.key, required this.preview, required this.child});
+
+  final ValueListenable<PreviewSpan?> preview;
+  final Widget child;
+
+  @override
+  State<MakesWayForPreview> createState() => _MakesWayForPreviewState();
+}
+
+class _MakesWayForPreviewState extends State<MakesWayForPreview> {
+  /// Closer than this it looks crowded.
+  static const double _distance = 12;
+
+  bool _covered = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.preview.addListener(_look);
+    // It came while the preview was there: a pause with the mouse on the bar.
+    if (widget.preview.value != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _look();
+      });
+    }
+  }
+
+  @override
+  void didUpdateWidget(MakesWayForPreview oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.preview == widget.preview) return;
+    oldWidget.preview.removeListener(_look);
+    widget.preview.addListener(_look);
+  }
+
+  @override
+  void dispose() {
+    widget.preview.removeListener(_look);
+    super.dispose();
+  }
+
+  void _look() {
+    final span = widget.preview.value;
+    final box = context.findRenderObject();
+    var covered = false;
+    if (span != null && box is RenderBox && box.hasSize) {
+      final left = box.localToGlobal(Offset.zero).dx;
+      covered = span.left < left + box.size.width + _distance && span.right > left - _distance;
+    }
+    if (covered != _covered) setState(() => _covered = covered);
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      AnimatedOpacity(opacity: _covered ? 0 : 1, duration: const Duration(milliseconds: 120), child: widget.child);
 }
 
 /// The picture of [frame], at the bottom of the room it is given.

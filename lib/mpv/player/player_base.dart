@@ -1290,19 +1290,6 @@ abstract class PlayerBase with PlayerStreamControllersMixin implements Player {
   Future<void> updateFrame() async {}
 
   @override
-  Future<PlayerPicture?> capturePicture({int longestSide = 320}) async {
-    if (_disposed || !initialized) return null;
-    try {
-      return PlayerPicture.fromAnswer(await invoke<Map>('capturePicture', {'longestSide': longestSide}));
-    } on MissingPluginException {
-      return null;
-    } on PlatformException catch (error) {
-      appLogger.d('$logPrefix gave no picture', error: error);
-      return null;
-    }
-  }
-
-  @override
   Future<bool> isHdrOutputSupported() async => false;
 
   @override

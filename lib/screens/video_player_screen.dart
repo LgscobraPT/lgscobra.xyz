@@ -44,9 +44,7 @@ import '../media/media_source_info.dart';
 import '../media/media_part_timeline.dart';
 import '../media/stepped_seek.dart';
 import '../media/keyframe_index.dart';
-import '../profiles/active_profile_provider.dart';
 import '../services/film_relay.dart';
-import '../services/film_scenes/film_scene_keeper.dart';
 import '../services/keyframe_loader.dart';
 import '../mixins/mounted_set_state_mixin.dart';
 import '../mixins/listenable_bindings_mixin.dart';
@@ -970,9 +968,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   // VLC-style in-player toast controller (rate changes, backend switch, etc.).
   final PlayerToastController _toastController = PlayerToastController();
 
-  // What a pause shows: the last scenes, the time, and who is in the film.
+  // What a pause shows: the time, and who is in the film.
   final PauseScreenController _pauseScreen = PauseScreenController();
-  late final FilmSceneKeeper _filmScenes = FilmSceneKeeper(mayTake: _mayTakeScene, keyframeBefore: _keyframeBefore);
   String? _castOf;
   bool _castAsked = false;
   Timer? _castTimer;
@@ -2555,7 +2552,6 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _isExiting.dispose();
     _castTimer?.cancel();
     _pauseScreen.dispose();
-    _filmScenes.dispose();
     _chromeController.dispose();
     _toastController.dispose();
 

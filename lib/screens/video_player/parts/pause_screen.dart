@@ -1,7 +1,6 @@
 part of '../../video_player_screen.dart';
 
-/// The pause screen: when it may open, the scenes kept for it, the episodes
-/// that follow, and the cast.
+/// The pause screen: when it may open, the episodes that follow, and the cast.
 extension _VideoPlayerPauseScreen on VideoPlayerScreenState {
   /// Not while a film is starting: its first seconds need the connection.
   static const Duration _castDelay = Duration(seconds: 4);
@@ -25,39 +24,6 @@ extension _VideoPlayerPauseScreen on VideoPlayerScreenState {
     ]) {
       bindListenable(listenable, _syncPauseScreen);
     }
-    bindListenable(_firstFrame.uiReady, () {
-      if (_firstFrame.uiReady.value && _mayTakeScene()) _filmScenes.getReady();
-    });
-  }
-
-  /// Every profile has its own: one may be at the start of what another ends.
-  void _followFilm() {
-    if (widget.isLive) return;
-    final wanted = SettingsService.instance.read(SettingsService.pauseScreen);
-    final profile = context.read<ActiveProfileProvider?>()?.activeId;
-    _filmScenes.follow(player, wanted ? '$profile\n${_currentMetadata.globalKey}' : null);
-  }
-
-  bool _mayTakeScene() {
-    final lifecycle = WidgetsBinding.instance.lifecycleState;
-    return mounted &&
-        !_shuttingDown &&
-        !widget.isLive &&
-        SettingsService.instance.read(SettingsService.pauseScreen) &&
-        _firstFrame.uiReady.value &&
-        !_isExiting.value &&
-        !_hasFatalPlaybackError &&
-        !PipService().isPipActive.value &&
-        (lifecycle == null || lifecycle == AppLifecycleState.resumed || lifecycle == AppLifecycleState.inactive);
-  }
-
-  /// The last keyframe up to [position], for a scene that is quick to go back
-  /// to.
-  Duration? _keyframeBefore(Duration position) {
-    final keyframes = _keyframes;
-    if (keyframes == null || _currentMediaInfo?.partTimeline?.covers(position) == false) return null;
-    final time = keyframes.index.lastBefore(position - keyframes.offset);
-    return time == null ? null : time + keyframes.offset;
   }
 
   /// Tells the pause screen how things stand. Reads only, so that it never
@@ -65,7 +31,6 @@ extension _VideoPlayerPauseScreen on VideoPlayerScreenState {
   void _syncPauseScreen() {
     final currentPlayer = player;
     if (!mounted || currentPlayer == null) return;
-    _followFilm();
     final state = currentPlayer.state;
     final allowed =
         SettingsService.instance.read(SettingsService.pauseScreen) &&
@@ -83,7 +48,7 @@ extension _VideoPlayerPauseScreen on VideoPlayerScreenState {
         !PipService().isPipActive.value;
     // A stream that waits for data is not a pause.
     final paused = !state.playing && (!_playbackIntentShouldPlay || _followedRoom()?.room?.phase == owp.Phase.paused);
-    _pauseScreen.sync(paused: paused, allowed: allowed, position: state.position);
+    _pauseScreen.sync(paused: paused, allowed: allowed);
     if (allowed) _loadCastSoon(now: paused);
   }
 
@@ -94,9 +59,7 @@ extension _VideoPlayerPauseScreen on VideoPlayerScreenState {
       _castAsked = false;
       _castTimer?.cancel();
       _castTimer = null;
-      _pauseScreen
-        ..forget()
-        ..setCast(_namesOnly(item.roles), directors: item.directors ?? const []);
+      _pauseScreen.setCast(_namesOnly(item.roles), directors: item.directors ?? const []);
     }
     if (_castAsked) return;
     if (now) {
@@ -158,13 +121,6 @@ extension _VideoPlayerPauseScreen on VideoPlayerScreenState {
     ];
   }
 
-  /// Plays on from a scene of the film.
-  Future<void> _backToScene(Duration time) async {
-    if (!_canControlPlayback()) return;
-    await _seekPlayback(time);
-    if (mounted && !_playbackIntentShouldPlay) await _handleControlsTransport(TransportCommand.play);
-  }
-
   Widget _withPauseScreen(BuildContext context, {required Widget child}) {
     // Prompts and errors arrive as rebuilds.
     WidgetsBinding.instance.addPostFrameCallback((_) => _syncPauseScreen());
@@ -175,7 +131,6 @@ extension _VideoPlayerPauseScreen on VideoPlayerScreenState {
       player: player!,
       item: _currentMetadata,
       client: _getOnlineMediaServerClient(context),
-      scenes: () => _filmScenes.scenes,
       following: _followingEpisodes(),
       // The light around the picture is part of it as well.
       fills:
@@ -183,7 +138,6 @@ extension _VideoPlayerPauseScreen on VideoPlayerScreenState {
           (filter?.zoomScale ?? 1.0) != 1.0 ||
           (_ambientLightingService?.isEnabled ?? false),
       touch: PlatformDetector.isMobile(context) && !PlatformDetector.isTV(),
-      onJump: _canControlPlayback() ? (time) => unawaited(_backToScene(time)) : null,
       child: child,
     );
   }

@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "Wie er meespelen",
-    "close": "Terug naar het hele beeld",
+    "close": "Alleen de film",
     "more": "Meer met ${name}",
     "nothingElse": "Hier is nog niets anders met deze persoon.",
     "setting": "Pauzescherm",
-    "settingDescription": "Pauzeer om de laatste scènes te zien, wanneer het eindigt en wie er meespelen.",
-    "ago": "${time} geleden",
-    "backTo": "Terug naar ${time}",
-    "whereYouWere": "Waar je was",
+    "settingDescription": "Pauzeer om te zien wanneer het eindigt en wie er meespelen.",
     "fits": {
       "one": "Tijd voor nog één aflevering",
       "other": "Tijd voor nog ${n} afleveringen"

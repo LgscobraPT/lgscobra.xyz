@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "Who's in it",
-    "close": "Back to the whole picture",
+    "close": "Just the film",
     "more": "More with ${name}",
     "nothingElse": "Nothing else with them here yet.",
     "setting": "Pause screen",
-    "settingDescription": "Pause to see the last scenes, when it ends and who is in it.",
-    "ago": "${time} ago",
-    "backTo": "Back to ${time}",
-    "whereYouWere": "Where you were",
+    "settingDescription": "Pause to see when it ends and who is in it.",
     "fits": {
       "one": "Time for one more episode",
       "other": "Time for ${n} more episodes"

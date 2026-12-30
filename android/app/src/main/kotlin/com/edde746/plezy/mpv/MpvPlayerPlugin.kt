@@ -235,7 +235,6 @@ open class MpvPlayerPlugin(
       "command" -> handleCommand(call, result)
       "setVisible" -> handleSetVisible(call, result)
       "updateFrame" -> handleUpdateFrame(result)
-      "capturePicture" -> handleCapturePicture(call, result)
       "setVideoFrameRate" -> handleSetVideoFrameRate(call, result)
       "clearVideoFrameRate" -> handleClearVideoFrameRate(result)
       "holdVideoDecoder" -> handleHoldVideoDecoder(call, result)
@@ -612,16 +611,6 @@ open class MpvPlayerPlugin(
 
     playerCore?.setVisible(visible)
     result.success(null)
-  }
-
-  private fun handleCapturePicture(call: MethodCall, result: MethodChannel.Result) {
-    val core = playerCore
-    val longestSide = call.argument<Int>("longestSide") ?: 0
-    if (core == null || longestSide <= 0) {
-      result.success(null)
-      return
-    }
-    core.capturePicture(longestSide) { picture -> result.success(picture) }
   }
 
   private fun handleUpdateFrame(result: MethodChannel.Result) {

@@ -2697,14 +2697,11 @@ class Translations$pauseScreen$pt extends Translations$pauseScreen$en {
 
 	// Translations
 	@override String get title => 'Quem está no elenco';
-	@override String get close => 'Voltar à imagem inteira';
+	@override String get close => 'Só o filme';
 	@override String more({required Object name}) => 'Mais com ${name}';
 	@override String get nothingElse => 'Ainda não há mais nada com essa pessoa.';
 	@override String get setting => 'Tela de pausa';
-	@override String get settingDescription => 'Ao pausar, veja as últimas cenas, a que horas termina e quem está no elenco.';
-	@override String ago({required Object time}) => 'há ${time}';
-	@override String backTo({required Object time}) => 'Voltar para ${time}';
-	@override String get whereYouWere => 'Onde você estava';
+	@override String get settingDescription => 'Ao pausar, veja a que horas termina e quem está no elenco.';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
 		one: 'Dá tempo de mais um episódio',
 		other: 'Dá tempo de mais ${n} episódios',
@@ -6230,14 +6227,11 @@ extension on TranslationsPt {
 			'yearReview.next' => 'Próximo',
 			'yearReview.previous' => 'Anterior',
 			'pauseScreen.title' => 'Quem está no elenco',
-			'pauseScreen.close' => 'Voltar à imagem inteira',
+			'pauseScreen.close' => 'Só o filme',
 			'pauseScreen.more' => ({required Object name}) => 'Mais com ${name}',
 			'pauseScreen.nothingElse' => 'Ainda não há mais nada com essa pessoa.',
 			'pauseScreen.setting' => 'Tela de pausa',
-			'pauseScreen.settingDescription' => 'Ao pausar, veja as últimas cenas, a que horas termina e quem está no elenco.',
-			'pauseScreen.ago' => ({required Object time}) => 'há ${time}',
-			'pauseScreen.backTo' => ({required Object time}) => 'Voltar para ${time}',
-			'pauseScreen.whereYouWere' => 'Onde você estava',
+			'pauseScreen.settingDescription' => 'Ao pausar, veja a que horas termina e quem está no elenco.',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Dá tempo de mais um episódio', other: 'Dá tempo de mais ${n} episódios', ), 
 			'pauseScreen.lastOne' => 'É o último de hoje',
 			'pauseScreen.before' => ({required Object time}) => '${time} antes da sua hora',

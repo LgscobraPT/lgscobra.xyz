@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:flutter/material.dart';
+
 import '../../../media/media_source_info.dart';
 import '../../../mpv/models.dart';
 import '../../../i18n/strings.g.dart';
@@ -34,6 +35,10 @@ class TimelineSlider extends StatefulWidget {
   /// The time under the mouse, while it moves over the bar.
   final ValueChanged<Duration>? onHover;
 
+  /// Where the time and picture above the bar are, or null once they are gone.
+  /// Called after the frame that shows them.
+  final ValueChanged<PreviewSpan?>? onPreview;
+
   /// Optional FocusNode for D-pad/keyboard navigation.
   final FocusNode? focusNode;
 
@@ -67,6 +72,7 @@ class TimelineSlider extends StatefulWidget {
     this.onScrubStart,
     this.onScrubEnd,
     this.onHover,
+    this.onPreview,
     this.focusNode,
     this.onKeyEvent,
     this.onFocusChange,
@@ -87,6 +93,9 @@ class _TimelineSliderState extends State<TimelineSlider> {
   final ValueNotifier<double?> _mouseX = ValueNotifier(null);
   bool _isFocused = false;
   bool _scrubbing = false;
+  PreviewSpan? _span;
+  bool _telling = false;
+  final GlobalKey _previewKey = GlobalKey();
 
   static const _sliderPadding = 0.0;
 
@@ -96,6 +105,11 @@ class _TimelineSliderState extends State<TimelineSlider> {
   @override
   void dispose() {
     if (_scrubbing) widget.onScrubEnd?.call();
+    if (_span != null) {
+      // What made way for the preview cannot come back while the tree changes.
+      final tell = widget.onPreview;
+      WidgetsBinding.instance.addPostFrameCallback((_) => tell?.call(null));
+    }
     _mouseX.dispose();
     super.dispose();
   }
@@ -174,6 +188,23 @@ class _TimelineSliderState extends State<TimelineSlider> {
   Duration _timeAt(double x, double trackWidth, int durationMs) =>
       Duration(milliseconds: ((x / trackWidth).clamp(0.0, 1.0) * durationMs).round());
 
+  /// Tells where the preview is, [span] being where it is on the bar.
+  void _tellPreview(PreviewSpan? span) {
+    if (widget.onPreview == null || span == _span) return;
+    _span = span;
+    if (_telling) return;
+    _telling = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _telling = false;
+      if (!mounted) return;
+      final bar = _previewKey.currentContext?.findRenderObject();
+      final span = _span;
+      if (span == null || bar is! RenderBox || !bar.hasSize) return widget.onPreview?.call(null);
+      final start = bar.localToGlobal(Offset.zero).dx;
+      widget.onPreview?.call((left: start + span.left, right: start + span.right));
+    });
+  }
+
   /// The time and picture of the place somebody is looking for, if they are.
   Widget _buildPreview(double width, int durationMs, double displayValue) {
     final mouseX = _mouseX.value;
@@ -186,18 +217,15 @@ class _TimelineSliderState extends State<TimelineSlider> {
         place = (x: mouseX, time: _timeAt(mouseX, width, durationMs));
       }
     }
+    final frame = place == null ? null : widget.thumbnailDataBuilder?.call(place.time);
+    _tellPreview(place == null ? null : ScrubPreview.span(place.x, width, picture: frame != null));
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 120),
       layoutBuilder: (current, previous) =>
           Stack(fit: StackFit.expand, clipBehavior: Clip.none, children: [...previous, ?current]),
       child: place == null
           ? const SizedBox.shrink()
-          : ScrubPreview(
-              key: const ValueKey('preview'),
-              x: place.x,
-              time: place.time,
-              frame: widget.thumbnailDataBuilder?.call(place.time),
-            ),
+          : ScrubPreview(key: const ValueKey('preview'), x: place.x, time: place.time, frame: frame),
     );
   }
 
@@ -278,6 +306,7 @@ class _TimelineSliderState extends State<TimelineSlider> {
             // changes the structure around the slider.
             Positioned.fill(
               child: IgnorePointer(
+                key: _previewKey,
                 child: RepaintBoundary(
                   child: LayoutBuilder(
                     builder: (context, constraints) => ListenableBuilder(

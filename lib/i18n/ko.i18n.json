@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "출연진",
-    "close": "전체 화면으로 돌아가기",
+    "close": "영상만 보기",
     "more": "${name}의 다른 작품",
     "nothingElse": "이 사람이 나온 다른 작품이 아직 없습니다.",
     "setting": "일시정지 화면",
-    "settingDescription": "일시정지하면 지난 장면, 끝나는 시간, 출연진이 표시됩니다.",
-    "ago": "${time} 전",
-    "backTo": "${time}(으)로 돌아가기",
-    "whereYouWere": "보던 곳",
+    "settingDescription": "일시정지하면 끝나는 시간과 출연진이 표시됩니다.",
     "fits": {
       "one": "",
       "other": "${n}화 더 볼 수 있어요"

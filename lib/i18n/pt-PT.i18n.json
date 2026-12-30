@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "Quem entra",
-    "close": "Voltar à imagem inteira",
+    "close": "Só o filme",
     "more": "Mais com ${name}",
     "nothingElse": "Ainda não há mais nada com esta pessoa.",
     "setting": "Ecrã de pausa",
-    "settingDescription": "Ao pausares, vês as últimas cenas, a que horas acaba e quem entra.",
-    "ago": "há ${time}",
-    "backTo": "Voltar a ${time}",
-    "whereYouWere": "Onde estavas",
+    "settingDescription": "Ao pausares, vês a que horas acaba e quem entra.",
     "fits": {
       "one": "Dá para mais um episódio",
       "other": "Dá para mais ${n} episódios"

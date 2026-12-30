@@ -11,12 +11,15 @@ import 'jellyfin_client.dart';
 import 'scrub_preview_source.dart';
 import 'trickplay_sheets.dart';
 
-/// Hands out the sprite sheet at a URL. Production keeps them with the other
-/// pictures of the server ([PlexImageCacheManager]); tests avoid path_provider.
-typedef TrickplaySheetFetcher = Future<Uint8List> Function(String url);
+/// Hands out the sprite sheet at a URL, kept under a name. Production keeps
+/// them with the other pictures of the server ([PlexImageCacheManager]); tests
+/// avoid path_provider.
+typedef TrickplaySheetFetcher = Future<Uint8List> Function(String url, String name);
 
-Future<Uint8List> _fetchSheet(String url) async {
-  final file = await PlexImageCacheManager.instance.getFileStream(url).firstWhere((response) => response is FileInfo);
+Future<Uint8List> _fetchSheet(String url, String name) async {
+  final file = await PlexImageCacheManager.instance
+      .getFileStream(url, key: name)
+      .firstWhere((response) => response is FileInfo);
   return (file as FileInfo).file.readAsBytes();
 }
 
@@ -34,7 +37,7 @@ class JellyfinTrickplayService implements ScrubPreviewSource {
 
   late final TrickplaySheets _sheets = TrickplaySheets(
     count: _tilesPerSheet <= 0 ? 0 : (_info.thumbnailCount / _tilesPerSheet).ceil(),
-    fetch: (sheet) => _fetch(sheetUrlFor(sheet)),
+    fetch: (sheet) => _fetch(sheetUrlFor(sheet), _nameOf(sheet)),
   );
 
   /// The sheets looked at last. Decoded, one takes up to 23 MB, which would
@@ -118,6 +121,21 @@ class JellyfinTrickplayService implements ScrubPreviewSource {
   /// Exposed for tests; production callers use [getFrame].
   String sheetUrlFor(int sheetIndex) =>
       _client.buildTrickplayTileUrl(_itemId, _info.width, sheetIndex, mediaSourceId: _mediaSourceId);
+
+  /// A server that makes its sheets anew, with other settings, serves them at
+  /// the same URL. An old one cut up in the new way would show parts of
+  /// several pictures at once.
+  String _nameOf(int sheet) => [
+    'trickplay',
+    _itemId,
+    _mediaSourceId,
+    _info.width,
+    '${_info.tileWidth}x${_info.tileHeight}',
+    _info.thumbnailCount,
+    _info.interval,
+    _info.bandwidth,
+    sheet,
+  ].join('/');
 
   @override
   bool get isAvailable => !_disposed && _info.thumbnailCount > 0;

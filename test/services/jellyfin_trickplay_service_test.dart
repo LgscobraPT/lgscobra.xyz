@@ -37,7 +37,7 @@ TrickplayInfo _info({
 );
 
 /// Keeps tests off path_provider / the image disk cache.
-Future<Uint8List> _fakeSheet(String _) async => Uint8List(1);
+Future<Uint8List> _fakeSheet(String _, String _) async => Uint8List(1);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -286,7 +286,7 @@ void main() {
         itemId: 'item-1',
         mediaSourceId: null,
         manifest: {320: _info(interval: 10000, bandwidth: bandwidth)},
-        fetchSheet: (url) async {
+        fetchSheet: (url, _) async {
           fetched.add(url);
           return Uint8List(1);
         },
@@ -313,7 +313,7 @@ void main() {
       mediaSourceId: null,
       // 2x2 tiles per sheet, 9 thumbnails => sheets 0..2.
       manifest: {320: _info(tileWidth: 2, tileHeight: 2, thumbnailCount: 9)},
-      fetchSheet: (url) async {
+      fetchSheet: (url, _) async {
         fetched.add(url);
         return Uint8List(1);
       },
@@ -322,5 +322,39 @@ void main() {
     expect(fetched, [svc.sheetUrlFor(1), svc.sheetUrlFor(2), svc.sheetUrlFor(0)]);
     svc.dispose();
     expect(await svc.loadAhead(Duration.zero), isFalse);
+  });
+
+  test('sheets made anew are not taken for the old ones', () async {
+    final client = await JellyfinClient.create(_conn());
+    addTearDown(client.close);
+    Future<(String, String)> first(TrickplayInfo info) async {
+      late (String, String) fetched;
+      final svc = JellyfinTrickplayService.create(
+        client: client,
+        itemId: 'item-1',
+        mediaSourceId: 'src-1',
+        manifest: {320: info},
+        fetchSheet: (url, name) async {
+          fetched = (url, name);
+          return Uint8List(1);
+        },
+      )!;
+      await svc.loadAhead(Duration.zero);
+      svc.dispose();
+      return fetched;
+    }
+
+    final (url, name) = await first(_info(bandwidth: 10054));
+    expect(name, isNot(contains('tok-abc')), reason: 'names are written to disk');
+    expect(await first(_info(bandwidth: 10054)), (url, name));
+    for (final (what, info) in [
+      ('fewer on a sheet', _info(bandwidth: 10054, tileWidth: 5, tileHeight: 5)),
+      ('another quality', _info(bandwidth: 5200)),
+      ('further apart', _info(bandwidth: 10054, interval: 5000)),
+    ]) {
+      final (sameUrl, otherName) = await first(info);
+      expect(sameUrl, url, reason: what);
+      expect(otherName, isNot(name), reason: what);
+    }
   });
 }

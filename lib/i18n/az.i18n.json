@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "Kimlər oynayır",
-    "close": "Bütün görüntüyə qayıt",
+    "close": "Yalnız film",
     "more": "${name} ilə daha çox",
     "nothingElse": "Bu şəxslə hələ başqa heç nə yoxdur.",
     "setting": "Fasilə ekranı",
-    "settingDescription": "Son səhnələri, nə vaxt bitəcəyini və kimlərin oynadığını görmək üçün dayandırın.",
-    "ago": "${time} əvvəl",
-    "backTo": "${time} anına qayıt",
-    "whereYouWere": "Qaldığınız yer",
+    "settingDescription": "Nə vaxt bitəcəyini və kimlərin oynadığını görmək üçün dayandırın.",
     "fits": {
       "one": "Daha bir seriyaya vaxt var",
       "other": "Daha ${n} seriyaya vaxt var"
