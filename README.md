@@ -22,6 +22,9 @@ the Plezy project. Main changes:
   straight from the server and is off until the person turns it on.
 - "Popular around the world" is worked out on the device from the most read
   Wikipedia articles. Nothing about the library is sent.
+- Public profiles: everyone with an account sees what the others watch, unless
+  they turn theirs off. This needs the add-on in `jellyfin-addon/` on the
+  server, which its administrator installs from the Friends page of the app.
 
 Like Plezy, it is licensed under [GPL-3.0](LICENSE). Anyone who receives the app
 may have this source code.
@@ -39,6 +42,16 @@ flutter build windows --release               # Windows, on a Windows PC
 On Windows, run `windows\tool\install-patched-engine.ps1` first. The "Release"
 workflow does this and makes the installer. Icons are regenerated with
 `python3 scripts/codegen/generate_brand_assets.py`.
+
+## Jellyfin add-on
+
+An ordinary Jellyfin account cannot see what others watch, so
+`jellyfin-addon/` holds a small add-on for the server that tells the app. It
+only reads. Titles go out as ids, which the app looks up with the account of
+whoever is looking, and nothing goes out about those who turned their profile
+off. `python3 jellyfin-addon/package.py --docker` builds it into `docs/addon/`,
+where servers fetch it once it is on `main`. `jellyfin-addon/check.py` tries it
+on a throwaway server.
 
 ## Release
 

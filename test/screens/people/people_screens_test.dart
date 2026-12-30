@@ -1,0 +1,342 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:plezy/badges/badge_shelf.dart';
+import 'package:plezy/i18n/strings.g.dart';
+import 'package:plezy/people/people.dart';
+import 'package:plezy/people/people_board.dart';
+import 'package:plezy/screens/people/people_screen.dart';
+import 'package:plezy/screens/people/people_set_up.dart';
+import 'package:plezy/screens/people/person_face.dart';
+import 'package:plezy/screens/people/person_screen.dart';
+import 'package:plezy/screens/people/person_tiles.dart';
+import 'package:plezy/screens/people/public_profile_switch.dart';
+import 'package:plezy/screens/people/watching_row.dart';
+import 'package:plezy/services/settings_service.dart';
+import 'package:plezy/theme/mono_theme.dart';
+import 'package:provider/provider.dart';
+
+import '../../test_helpers/people_fakes.dart';
+import '../../test_helpers/prefs.dart';
+import '../../test_helpers/viewer_store.dart';
+
+final _now = DateTime.now();
+
+const _alex = Person(id: 'a', name: 'Alex', isMe: true, isOnline: true);
+final _rita = Person(
+  id: 'r',
+  name: 'Rita',
+  isOnline: true,
+  now: const NowWatching(itemId: 'e1', position: Duration(minutes: 15), runtime: Duration(minutes: 45)),
+  latest: LastWatched(itemId: 'e1', finished: false, at: _now),
+);
+final _duarte = Person(
+  id: 'd',
+  name: 'Duarte',
+  latest: LastWatched(itemId: 'f1', finished: true, at: _now.subtract(const Duration(hours: 3))),
+);
+const _hidden = Person(id: 'h', name: 'Hugo', isPrivate: true);
+
+PersonProfile _profile(Person person, {bool rows = true}) => PersonProfile(
+  person: person,
+  watched: const Duration(hours: 26),
+  thisWeek: const Duration(minutes: 50),
+  films: 5,
+  episodes: 26,
+  months: [for (var i = 0; i < 12; i++) (month: DateTime(2026, i + 1), watched: Duration(hours: i))],
+  series: const [
+    SeriesPlace(seriesId: 's1', episodeId: 'e1', season: 1, number: 6, seen: 5, episodes: 16),
+    SeriesPlace(seriesId: 'not on this account', episodeId: 'x', season: 1, number: 1),
+  ],
+  recent: [if (rows) LastWatched(itemId: 'f1', finished: true, at: _now)],
+  favorites: [if (rows) 'f1'],
+  genres: const [(name: 'Crime', watched: Duration(hours: 10))],
+  shared: person.isMe ? const [] : const ['f1'],
+  since: DateTime(2026, 11, 2),
+  badges: '{"night-owl":[1],"triple-bill":[2,"Film"]}',
+);
+
+void main() {
+  late FakePeopleSource source;
+  late MemoryViewerStore store;
+  late PeopleBoard board;
+
+  setUpAll(initializeDateFormatting);
+
+  setUp(() async {
+    LocaleSettings.setLocaleSync(AppLocale.en);
+    resetSharedPreferencesForTest();
+    await SettingsService.getInstance();
+    source = FakePeopleSource()..people = [_duarte, _hidden, _alex, _rita];
+    store = MemoryViewerStore();
+  });
+
+  Future<void> show(WidgetTester tester, Widget page, {Size size = const Size(1280, 900), double text = 1}) async {
+    tester.view
+      ..physicalSize = size
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    board = PeopleBoard(profileId: 'local-main', source: () => source, store: () => store);
+    await tester.pumpWidget(
+      TranslationProvider(
+        child: ChangeNotifierProvider.value(
+          value: board,
+          child: MaterialApp(
+            theme: monoTheme(MonoPalette.cobra),
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(text)),
+              child: child!,
+            ),
+            home: page,
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.pump(const Duration(milliseconds: 500));
+  }
+
+  /// Closed inside the test: an open board has a timer running.
+  Future<void> close(WidgetTester tester) async {
+    await tester.pumpWidget(const SizedBox());
+    board.dispose();
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  void pageTest(String what, Future<void> Function(WidgetTester tester) body) => testWidgets(what, (tester) async {
+    await body(tester);
+    await close(tester);
+  });
+
+  group('Friends', () {
+    pageTest('who watches comes first, and private people say nothing', (tester) async {
+      await show(tester, const PeopleScreen());
+      expect(find.byType(WatchingCard), findsOneWidget);
+      expect(find.text('Harbour Lights · S1 E6'), findsOneWidget);
+      expect(find.text('30min left'), findsOneWidget);
+      final rows = [for (final row in tester.widgetList<PersonRow>(find.byType(PersonRow))) row.person.name];
+      expect(rows, ['Rita', 'Alex', 'Duarte', 'Hugo']);
+      expect(find.text('Watched Film · 3h ago'), findsOneWidget);
+      expect(find.text('Private profile'), findsOneWidget);
+      expect(find.textContaining('Chapter 1'), findsNothing, reason: 'the name of an episode gives things away');
+    });
+
+    pageTest('says so when nobody is watching', (tester) async {
+      source.people = [_alex, _duarte];
+      await show(tester, const PeopleScreen());
+      expect(find.text(t.people.nobodyWatching), findsOneWidget);
+    });
+
+    pageTest('tells each profile once that others can see it', (tester) async {
+      await show(tester, const PeopleScreen());
+      expect(find.text(t.people.notice), findsOneWidget);
+      await tester.tap(find.text(t.common.ok));
+      await tester.pump();
+      expect(find.text(t.people.notice), findsNothing);
+      expect(find.byType(PublicProfileSwitch), findsOneWidget);
+      await close(tester);
+      await show(tester, const PeopleScreen());
+      expect(find.text(t.people.notice), findsNothing);
+    });
+
+    pageTest('leads to a page of someone', (tester) async {
+      source.profile = _profile(_rita);
+      await show(tester, const PeopleScreen());
+      await tester.tap(find.byType(WatchingCard));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(PersonScreen), findsOneWidget);
+    });
+
+    for (final (size, text) in const [
+      (Size(320, 640), 1.0),
+      (Size(390, 844), 1.6),
+      (Size(844, 390), 1.0),
+      (Size(1920, 1080), 1.3),
+    ]) {
+      pageTest('fits ${size.width.round()}x${size.height.round()} with text at $text', (tester) async {
+        source.people = [_alex, _hidden, for (var i = 0; i < 4; i++) _rita.named('Someone with a rather long name $i')];
+        await show(tester, const PeopleScreen(), size: size, text: text);
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
+
+  group('A server without the add-on', () {
+    setUp(() => source.people = null);
+
+    pageTest('its administrator turns it on', (tester) async {
+      var installed = 0;
+      await show(
+        tester,
+        Scaffold(
+          body: PeopleSetUp(
+            isAdministrator: true,
+            install: () async {
+              installed++;
+              source.people = [_alex];
+            },
+          ),
+        ),
+      );
+      await tester.tap(find.text(t.people.setUp));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(installed, 0, reason: 'the server restarts, so it asks first');
+      expect(find.text(t.people.setUpWarning), findsOneWidget);
+      await tester.tap(find.text(t.people.setUp).last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(installed, 1);
+      expect(find.text(t.people.restarting), findsOneWidget);
+      await tester.pump(const Duration(seconds: 4));
+      expect(board.isAvailable, isTrue);
+    });
+
+    pageTest('and can try again when that fails', (tester) async {
+      await show(
+        tester,
+        Scaffold(body: PeopleSetUp(isAdministrator: true, install: () async => throw StateError('no internet'))),
+      );
+      await tester.tap(find.text(t.people.setUp));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.text(t.people.setUp).last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text(t.people.setUpFailed), findsOneWidget);
+      expect(find.text(t.people.setUp), findsOneWidget);
+      await tester.pump(const Duration(seconds: 10));
+    });
+
+    pageTest('everyone else reads who can', (tester) async {
+      await show(tester, const Scaffold(body: PeopleSetUp(isAdministrator: false)));
+      expect(find.text(t.people.notReadyHint), findsOneWidget);
+      expect(find.text(t.people.setUp), findsNothing);
+    });
+  });
+
+  group('A profile page', () {
+    pageTest('shows hours, badges, series and where they are', (tester) async {
+      source.profile = _profile(_rita);
+      await show(tester, PersonScreen(person: _rita));
+      expect(find.text('26 hours'), findsOneWidget);
+      expect(find.text('50min'), findsOneWidget);
+      expect(find.byType(BadgeSpot), findsNWidgets(2));
+      expect(find.text('S1 E6'), findsOneWidget);
+      expect(find.text('5 of 16 episodes'), findsOneWidget);
+      expect(find.text(t.people.both), findsOneWidget);
+      expect(find.text(t.people.favorites), findsOneWidget);
+      expect(find.text('Watching since November 2026'), findsOneWidget);
+      expect(find.byType(PublicProfileSwitch), findsNothing);
+    });
+
+    pageTest('a private one shows nothing but the person', (tester) async {
+      source.profile = const PersonProfile(person: _hidden);
+      await show(tester, const PersonScreen(person: _hidden));
+      expect(find.text('Hugo'), findsOneWidget);
+      expect(find.byType(PersonFace), findsOneWidget);
+      expect(find.text(t.people.privateHint(name: 'Hugo')), findsOneWidget);
+      expect(find.text(t.people.inTotal), findsNothing);
+    });
+
+    pageTest('my own has the switch', (tester) async {
+      source.profile = _profile(_alex);
+      await show(tester, const PersonScreen(person: _alex));
+      expect(find.text(t.people.publicOn), findsOneWidget);
+      source.people = [const Person(id: 'a', name: 'Alex', isMe: true, isPrivate: true)];
+      await tester.tap(find.byType(PublicProfileSwitch));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(store.rows['privacy-main'], {'public': 'false'});
+      expect(find.text(t.people.publicOff), findsWidgets);
+      expect(find.text('26 hours'), findsOneWidget, reason: 'they still see their own');
+    });
+
+    pageTest('the switch goes back when the server was not told', (tester) async {
+      store = MemoryViewerStore(broken: true);
+      source.profile = _profile(_alex);
+      await show(tester, const PersonScreen(person: _alex));
+      await tester.tap(find.byType(PublicProfileSwitch));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text(t.people.publicOn), findsOneWidget);
+      expect(find.text(t.people.publicFailed), findsOneWidget);
+      await tester.pump(const Duration(seconds: 10));
+    });
+
+    pageTest('can be tried again', (tester) async {
+      await show(tester, const Scaffold());
+      source.broken = true;
+      await close(tester);
+      await show(tester, PersonScreen(person: _rita));
+      expect(find.text(t.people.failed), findsOneWidget);
+      source
+        ..broken = false
+        ..profile = _profile(_rita);
+      await tester.tap(find.text(t.common.retry));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('26 hours'), findsOneWidget);
+    });
+
+    pageTest('the arrow keys go all the way down, and back up', (tester) async {
+      source.profile = _profile(_rita);
+      await show(tester, PersonScreen(person: _rita));
+      final page = tester.state<ScrollableState>(find.byType(Scrollable).first).position;
+      Future<void> press(LogicalKeyboardKey key) async {
+        for (var i = 0; i < 12; i++) {
+          await tester.sendKeyEvent(key);
+          await tester.pump(const Duration(milliseconds: 400));
+        }
+      }
+
+      await press(LogicalKeyboardKey.arrowDown);
+      expect(page.pixels, greaterThan(page.maxScrollExtent - 60));
+      await press(LogicalKeyboardKey.arrowUp);
+      expect(page.pixels, lessThan(40));
+    });
+
+    for (final (size, text) in const [
+      (Size(320, 640), 1.0),
+      (Size(390, 844), 1.6),
+      (Size(844, 390), 1.0),
+      (Size(1920, 1080), 1.3),
+    ]) {
+      pageTest('fits ${size.width.round()}x${size.height.round()} with text at $text', (tester) async {
+        // The rows are the app's own, and too low for large text everywhere.
+        source.profile = _profile(_alex, rows: text == 1);
+        await show(
+          tester,
+          const PersonScreen(person: _alex),
+          size: size,
+          text: text,
+        );
+        expect(tester.takeException(), isNull);
+        await tester.drag(find.byType(PersonScreen), const Offset(0, -3000));
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
+
+  group('Watching now on Home', () {
+    pageTest('is there only while someone else watches', (tester) async {
+      source.people = [_alex, _duarte];
+      await show(tester, const Scaffold(body: WatchingRow()));
+      expect(find.text(t.people.watchingNow), findsNothing);
+      source.people = [_alex, _rita];
+      await board.refresh();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('Rita'), findsOneWidget);
+      expect(find.text('Harbour Lights · S1 E6'), findsOneWidget);
+    });
+  });
+}
+
+extension on Person {
+  Person named(String name) =>
+      Person(id: name, name: name, account: 'Someone else', isOnline: isOnline, now: now, latest: latest);
+}

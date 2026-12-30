@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "5a0c6f0e-6f0b-4f5e-9d0a-7f3c1b1f6c21",
+    "name": "lgscobra.xyz People",
+    "description": "Lets the accounts of this server see each other's public profile and what they are watching in the lgscobra.xyz app. It only reads: your library, accounts and history stay as they are. Everyone can turn their own profile off in the app.",
+    "overview": "Public profiles for the lgscobra.xyz app.",
+    "owner": "LgscobraPT",
+    "category": "General",
+    "versions": [
+      {
+        "version": "1.0.0.0",
+        "changelog": "Public profiles, and what everyone on the server is watching.",
+        "targetAbi": "10.11.11.0",
+        "sourceUrl": "https://lgscobrapt.github.io/lgscobra.xyz/addon/lgscobra-people-1.0.0.0.zip",
+        "checksum": "c4ab214649bc9cb56a5fba0bd6c8bcd9",
+        "timestamp": "2026-12-30T14:59:05Z"
+      }
+    ]
+  }
+]

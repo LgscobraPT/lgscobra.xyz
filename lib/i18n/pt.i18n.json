@@ -2973,5 +2973,149 @@
     "usualPace": "Voltar ao meu ritmo",
     "setting": "Quando você termina uma série",
     "settingDescription": "Mostrar na página da série quando você a termina e quanto tempo falta"
+  },
+  "people": {
+    "title": "Amigos",
+    "profile": "Meu perfil",
+    "you": "Você",
+    "watchingNow": "Assistindo agora",
+    "everyone": "Todo mundo",
+    "nobodyWatching": "Ninguém mais está assistindo agora.",
+    "open": "Abrir o perfil de ${name}",
+    "onAccount": "Na conta de ${name}",
+    "listening": "Ouvindo ${title}",
+    "watchingSomething": "Assistindo a alguma coisa",
+    "paused": "Em pausa",
+    "online": "No app",
+    "watched": "Assistiu a ${title}",
+    "stopped": "Parou em ${title}",
+    "ago": "há ${time}",
+    "justNow": "agora mesmo",
+    "seen": "Esteve aqui ${when}",
+    "never": "Ainda não assistiu a nada",
+    "private": "Perfil privado",
+    "privateHint": "${name} prefere não mostrar o que assiste.",
+    "publicProfile": "Perfil público",
+    "publicOn": "Todo mundo neste servidor vê o que você assiste, suas horas e seus emblemas.",
+    "publicOff": "Os outros só veem seu nome e sua foto.",
+    "publicFailed": "Não foi possível salvar, então nada mudou. Tente de novo.",
+    "notice": "Todo mundo neste servidor agora pode ver o que você assiste. Você pode desativar aqui.",
+    "noticeShort": "Seu perfil agora é público. Você pode desativar em Amigos.",
+    "since": "Assistindo desde ${date}",
+    "inTotal": "assistidas no total",
+    "thisWeek": "nos últimos 7 dias",
+    "films": "filmes",
+    "episodes": "episódios",
+    "series": "Séries",
+    "episodesSeen": "${seen} de ${total} episódios",
+    "allSeen": "Assistiu aos ${total} episódios",
+    "recent": "Assistidos há pouco",
+    "both": "Vocês dois assistiram",
+    "favorites": "Favoritos",
+    "months": "Últimos 12 meses",
+    "genres": "O que mais assiste",
+    "seeTitle": "Ir para ${title}",
+    "emptyProfile": "Ainda não há nada aqui",
+    "emptyProfileHint": "O que ${name} assistir aparece aqui.",
+    "failed": "Não foi possível carregar.",
+    "gone": "Esta pessoa não está mais no servidor.",
+    "notReady": "Os perfis ainda não estão ativados",
+    "notReadyHint": "Quem cuida do servidor pode ativá-los nesta página.",
+    "setUpHint": "Seu servidor precisa de um pequeno complemento para que as contas se vejam. Ele só lê o que as pessoas assistem e não muda nada na sua biblioteca.",
+    "setUp": "Ativar",
+    "setUpQuestion": "Ativar os perfis?",
+    "setUpWarning": "O Jellyfin instala o complemento e reinicia. O que estiver tocando para por cerca de um minuto.",
+    "installing": "Instalando o complemento",
+    "restarting": "Esperando o Jellyfin voltar",
+    "setUpFailed": "Não foi possível instalar o complemento. Veja se o servidor tem acesso à internet e tente de novo.",
+    "setUpLate": "O Jellyfin ainda não voltou. Veja o servidor e tente de novo.",
+    "setUpDone": "Os perfis estão ativados"
+  },
+  "badges": {
+    "title": "Emblemas",
+    "count": "${earned} de ${total}",
+    "none": "Você ainda não tem emblemas",
+    "noneHint": "Eles aparecem sozinhos enquanto você assiste.",
+    "toGet": "Ainda por ganhar",
+    "newOne": "Emblema novo",
+    "newOnes": "${n} emblemas novos",
+    "newOnesHint": "Pelo que você já assistiu e fez até agora",
+    "earned": "Ganho em ${date}",
+    "earnedWith": "Ganho em ${date} com ${title}",
+    "notYet": "Ainda por ganhar",
+    "secret": "Segredo",
+    "secretHint": "Só dá para saber o motivo depois de ganhar.",
+    "yesOrNo": {
+      "name": "Juiz de sofá",
+      "how": "Dizer sim ou não a 100 títulos na página de pedidos."
+    },
+    "seasonInADay": {
+      "name": "Só mais um",
+      "how": "Assistir a uma temporada inteira em 24 horas."
+    },
+    "tripleBill": {
+      "name": "Sessão tripla",
+      "how": "Assistir a três filmes em 24 horas."
+    },
+    "nightOwl": {
+      "name": "Coruja",
+      "how": "Estar assistindo entre as duas e as cinco da manhã."
+    },
+    "earlyBird": {
+      "name": "De pé com as galinhas",
+      "how": "Estar assistindo antes das oito da manhã."
+    },
+    "lightsOn": {
+      "name": "De luz acesa",
+      "how": "Assistir a terror depois da meia-noite."
+    },
+    "ironBladder": {
+      "name": "Bexiga de ferro",
+      "how": "Assistir até o fim a um filme de três horas ou mais."
+    },
+    "olderThanTv": {
+      "name": "Do tempo do onça",
+      "how": "Assistir a um filme de antes de 1970."
+    },
+    "eatsAnything": {
+      "name": "Come de tudo",
+      "how": "Assistir a títulos de 15 gêneros diferentes."
+    },
+    "popcornForDinner": {
+      "name": "Pipoca no jantar",
+      "how": "Assistir a 100 filmes."
+    },
+    "nowWhat": {
+      "name": "E agora?",
+      "how": "Terminar uma série de 40 episódios ou mais."
+    },
+    "makeAWish": {
+      "name": "Faça um pedido",
+      "how": "Pedir dez títulos."
+    },
+    "inGoodCompany": {
+      "name": "Em boa companhia",
+      "how": "Assistir a algo com um amigo em Assistir Juntos."
+    },
+    "likeSardines": {
+      "name": "Sardinhas em lata",
+      "how": "Ser cinco ou mais em uma sala de Assistir Juntos."
+    },
+    "toldYouSo": {
+      "name": "Eu avisei",
+      "how": "Vencer a votação da noite de cinema com a própria sugestão."
+    },
+    "finishItTomorrow": {
+      "name": "Amanhã eu termino",
+      "how": "Deixar dez títulos pela metade."
+    },
+    "theUsual": {
+      "name": "O de sempre",
+      "how": "Dar play no mesmo título dez vezes."
+    },
+    "hidingFromTheFamily": {
+      "name": "Fugindo da família",
+      "how": "Assistir a algo no dia de Natal."
+    }
   }
 }

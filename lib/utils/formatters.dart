@@ -75,6 +75,22 @@ String formatHours(Duration duration) => prettyDuration(
   tersity: DurationTersity.hour,
 );
 
+/// Says how long ago [time] was: in its largest unit within a week ("3h ago"),
+/// as a date before that.
+String formatAgo(DateTime time, {DateTime? now}) {
+  final past = (now ?? DateTime.now()).difference(time);
+  if (past < const Duration(minutes: 1)) return t.people.justNow;
+  if (past >= const Duration(days: 7)) return formatAbbreviatedDate(time.toIso8601String());
+  final (rounded, unit) = past.inDays > 0
+      ? (Duration(days: past.inDays), DurationTersity.day)
+      : past.inHours > 0
+      ? (Duration(hours: past.inHours), DurationTersity.hour)
+      : (Duration(minutes: past.inMinutes), DurationTersity.minute);
+  return t.people.ago(
+    time: prettyDuration(rounded, abbreviated: true, tersity: unit, spacer: '', locale: _getDurationLocale()),
+  );
+}
+
 /// Formats a duration in human-readable textual format with seconds (e.g., "1h 23m 45s").
 /// Uses localized unit names based on the current app locale.
 /// Shows hours, minutes, and seconds.

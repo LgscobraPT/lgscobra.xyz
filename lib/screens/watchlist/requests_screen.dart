@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
+import '../../badges/badge_case.dart';
+import '../../badges/badge_kind.dart';
 import '../../focus/focusable_button.dart';
 import '../../i18n/app_locale_utils.dart';
 import '../../i18n/server_names.dart';
@@ -197,6 +199,9 @@ class _RequestsScreenState extends State<RequestsScreen>
     BrowseKind.comingShows,
   ];
 
+  /// Kept: the pile sends its last answers while the page is being left.
+  BadgeCase? _badges;
+
   _Pages<TitleRequest> _newMine() => _Pages((page) => _desk.ownRequests(page: page), (request) => request.id);
 
   @override
@@ -204,6 +209,7 @@ class _RequestsScreenState extends State<RequestsScreen>
     super.initState();
     _desk.addListener(_deskChanged);
     _asked = _desk.asked;
+    _badges = context.read<BadgeCase?>();
     _renewal = Timer.periodic(_renewEvery, (_) => _renew());
     unawaited(_open());
   }
@@ -454,6 +460,7 @@ class _RequestsScreenState extends State<RequestsScreen>
     final settings = SettingsService.instance;
     final others = settings.read(SettingsService.answeredTitles).where((key) => key != item.identityKey);
     unawaited(settings.write(SettingsService.answeredTitles, [...others, if (answered) item.identityKey]));
+    _badges?.count(BadgeKind.yesOrNo, by: answered ? 1 : -1);
   }
 
   Future<void> _forgetAnswers() async {

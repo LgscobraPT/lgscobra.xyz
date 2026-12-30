@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs><linearGradient id="m" gradientUnits="userSpaceOnUse" x1="30" y1="14" x2="168" y2="190"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.3" stop-color="#BAC4D0"/><stop offset="0.55" stop-color="#66717F"/><stop offset="0.74" stop-color="#EDF2F7"/><stop offset="1" stop-color="#8893A1"/></linearGradient></defs>
+<path d="M20 62C20 54 26 50 34 50L166 50C174 50 180 54 180 62L176 122C175 134 168 140 158 140L130 140C116 140 114 124 108 112C104 104 96 104 92 112C86 124 84 140 70 140L42 140C32 140 25 134 24 122Z" transform="translate(0 5)" fill="#39424E" stroke="#39424E" stroke-width="11" stroke-linejoin="round"/>
+<path d="M20 62C20 54 26 50 34 50L166 50C174 50 180 54 180 62L176 122C175 134 168 140 158 140L130 140C116 140 114 124 108 112C104 104 96 104 92 112C86 124 84 140 70 140L42 140C32 140 25 134 24 122Z" fill="url(#m)" stroke="url(#m)" stroke-width="11" stroke-linejoin="round"/>
+<path d="M20 62C20 54 26 50 34 50L166 50C174 50 180 54 180 62L176 122C175 134 168 140 158 140L130 140C116 140 114 124 108 112C104 104 96 104 92 112C86 124 84 140 70 140L42 140C32 140 25 134 24 122Z" fill="#FFFDF8" stroke="url(#m)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M36 66L88 66L82 104C78 118 76 126 66 126L46 126C40 126 38 122 38 116Z" fill="#D9412F" stroke="url(#m)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M112 66L164 66L162 116C162 122 160 126 154 126L134 126C124 126 122 118 118 104Z" fill="#2BA6C9" stroke="url(#m)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M48 94a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z" fill="#FFFFFF"/><path d="M128 94a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z" fill="#FFFFFF"/><path d="M58.5 95a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z" fill="#14161C"/><path d="M128.5 95a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z" fill="#14161C"/><path d="M48 78q10 -7 22 -2M130 76q12 -5 22 2" fill="none" stroke="#14161C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42 70L56 70L48 120Q43 118 42 112Z" fill="#FFFFFF" fill-opacity="0.3"/>
+<path d="M118 70L132 70L128 112Q122 104 120 92Z" fill="#FFFFFF" fill-opacity="0.3"/>
+</svg>
