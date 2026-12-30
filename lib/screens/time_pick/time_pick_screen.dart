@@ -36,18 +36,41 @@ import '../profile/viewer_accounts.dart';
 import 'evening_line.dart';
 import 'mood_labels.dart';
 
-/// Opens the page that picks something to watch in [available].
-Future<void> openTimePick(BuildContext context, {Duration available = kUsualTime}) =>
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TimePickScreen(available: available)));
+/// Opens the page that picks something to watch in [available], [first] being
+/// what it was opened from.
+Future<void> openTimePick(
+  BuildContext context, {
+  Duration available = kUsualTime,
+  MediaItem? first,
+  MediaServerClient? client,
+}) => Navigator.of(context).push(
+  MaterialPageRoute<void>(
+    builder: (_) => TimePickScreen(available: available, first: first, client: client),
+  ),
+);
 
 const Duration kUsualTime = Duration(minutes: 90);
 
 /// Says what to watch from how much time there is and what one feels like:
 /// always something that ends before the time is up.
 class TimePickScreen extends StatefulWidget {
-  const TimePickScreen({super.key, this.available = kUsualTime, this.load, this.now, this.seed});
+  const TimePickScreen({
+    super.key,
+    this.available = kUsualTime,
+    this.first,
+    this.client,
+    this.load,
+    this.now,
+    this.seed,
+  });
 
   final Duration available;
+
+  /// The first answer, there before the server has said what else there is.
+  final MediaItem? first;
+
+  /// Draws the picture of [first].
+  final MediaServerClient? client;
 
   /// Replaces the server, the clock and chance in tests.
   final Future<TimePicker> Function()? load;
@@ -70,9 +93,9 @@ class _TimePickScreenState extends State<TimePickScreen> with MountedSetStateMix
   Mood _mood = Mood.anything;
   late int _seed = widget.seed ?? math.Random().nextInt(1 << 30);
 
-  MediaServerClient? _client;
+  late MediaServerClient? _client = widget.client;
   TimePicker? _picker;
-  List<TimePick>? _picks;
+  late List<TimePick>? _picks = _first == null ? null : [_first!];
   int _index = 0;
   bool _failed = false;
 
@@ -83,6 +106,14 @@ class _TimePickScreenState extends State<TimePickScreen> with MountedSetStateMix
   late DateTime _now = _clock();
 
   DateTime _clock() => widget.now?.call() ?? DateTime.now();
+
+  /// The title the page was opened from, for as long as nothing else was asked.
+  TimePick? get _first {
+    final first = widget.first;
+    return first == null || _asked ? null : TimePick.of(first, _available);
+  }
+
+  bool _asked = false;
 
   @override
   void initState() {
@@ -152,9 +183,16 @@ class _TimePickScreenState extends State<TimePickScreen> with MountedSetStateMix
     try {
       final picks = await picker.pick(available: _available, mood: _mood, seed: _seed);
       if (turn != _turn) return;
+      final first = _first;
       setStateIfMounted(() {
         _failed = false;
-        _picks = picks;
+        _picks = first == null
+            ? picks
+            : [
+                first,
+                for (final pick in picks)
+                  if (pick.item.id != first.item.id) pick,
+              ];
         _index = 0;
       });
     } catch (error, stackTrace) {
@@ -163,6 +201,7 @@ class _TimePickScreenState extends State<TimePickScreen> with MountedSetStateMix
   }
 
   void _setTime(Duration time) {
+    _asked = true;
     setState(() => _available = time);
     _choosing?.cancel();
     _choosing = Timer(_settle, () => unawaited(_choose()));
@@ -170,6 +209,7 @@ class _TimePickScreenState extends State<TimePickScreen> with MountedSetStateMix
 
   void _setMood(Mood mood) {
     if (mood == _mood) return;
+    _asked = true;
     setState(() => _mood = mood);
     unawaited(_choose());
   }
@@ -182,11 +222,13 @@ class _TimePickScreenState extends State<TimePickScreen> with MountedSetStateMix
     } else {
       // All of them were turned down: from the top, in another order.
       _seed++;
+      _asked = true;
       unawaited(_choose());
     }
   }
 
   Future<void> _play(TimePick pick) async {
+    _asked = true;
     await navigateToMediaItem(context, pick.item, playDirectly: true);
     // What was just watched is no longer an answer.
     if (mounted) await _load();

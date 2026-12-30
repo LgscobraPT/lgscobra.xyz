@@ -1660,6 +1660,7 @@ class _Translations$requests$az extends Translations$requests$en {
 	@override String askFailed({required Object title}) => '${title} istənilə bilmədi';
 	@override String get pileEmpty => 'Hələlik hamısını gördün';
 	@override String get pileAgain => 'Keçilənləri yenidən göstər';
+	@override String get pileSurprise => 'Fərqli bir şey';
 }
 
 // Path: liveTv
@@ -5106,6 +5107,7 @@ extension on TranslationsAz {
 			'requests.askFailed' => ({required Object title}) => '${title} istənilə bilmədi',
 			'requests.pileEmpty' => 'Hələlik hamısını gördün',
 			'requests.pileAgain' => 'Keçilənləri yenidən göstər',
+			'requests.pileSurprise' => 'Fərqli bir şey',
 			'liveTv.title' => 'Canlı TV',
 			'liveTv.guide' => 'Bələdçi',
 			'liveTv.noChannels' => 'Əlçatan kanal yoxdur',
@@ -5159,9 +5161,9 @@ extension on TranslationsAz {
 			'liveTv.noScheduledRecordings' => 'Yazılacaq heç nə planlaşdırılmayıb',
 			'liveTv.manageRecording' => 'Yazmanı idarə et',
 			'liveTv.cancelRecording' => 'Yazmanı ləğv et',
-			'liveTv.cancelRecordingTitle' => 'Bu yazma ləğv edilsin?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.cancelRecordingTitle' => 'Bu yazma ləğv edilsin?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} artıq yazılmayacaq.',
 			'liveTv.deleteRule' => 'Qaydanı sil',
 			'liveTv.deleteRuleTitle' => 'Yazma qaydası silinsin?',
@@ -5673,9 +5675,9 @@ extension on TranslationsAz {
 			'performanceOverlay.tunneling' => 'Tünelləmə',
 			'performanceOverlay.passthrough' => 'Birbaşa ötürmə',
 			'performanceOverlay.aspect' => 'Nisbət',
-			'performanceOverlay.rotation' => 'Dönmə',
 			_ => null,
 		} ?? switch (path) {
+			'performanceOverlay.rotation' => 'Dönmə',
 			'performanceOverlay.dvSource' => 'DV mənbəyi',
 			'performanceOverlay.dvPath' => 'DV yolu',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision çözücüsü',

@@ -6,6 +6,8 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
+import '../../badges/badge_case.dart';
+import '../../badges/badge_kind.dart';
 import '../../focus/focusable_button.dart';
 import '../../i18n/app_locale_utils.dart';
 import '../../i18n/server_names.dart';
@@ -27,6 +29,7 @@ import '../../utils/media_navigation_helper.dart';
 import '../../utils/platform_detector.dart';
 import '../../utils/snackbar_helper.dart';
 import '../../watchlist/library_titles.dart';
+import '../../watchlist/pile_choice.dart';
 import '../../watchlist/request_dealer.dart';
 import '../../watchlist/request_desk.dart';
 import '../../watchlist/watchlist_entry.dart';
@@ -196,6 +199,9 @@ class _RequestsScreenState extends State<RequestsScreen>
     BrowseKind.comingShows,
   ];
 
+  /// Kept: the pile sends its last answers while the page is being left.
+  BadgeCase? _badges;
+
   _Pages<TitleRequest> _newMine() => _Pages((page) => _desk.ownRequests(page: page), (request) => request.id);
 
   @override
@@ -203,6 +209,7 @@ class _RequestsScreenState extends State<RequestsScreen>
     super.initState();
     _desk.addListener(_deskChanged);
     _asked = _desk.asked;
+    _badges = context.read<BadgeCase?>();
     _renewal = Timer.periodic(_renewEvery, (_) => _renew());
     unawaited(_open());
   }
@@ -422,13 +429,14 @@ class _RequestsScreenState extends State<RequestsScreen>
 
   /// Deals what is not on the server, was not asked for and has not been
   /// answered in the pile before.
-  RequestDealer _dealer() {
+  RequestDealer _dealer(PileChoice choice) {
     final settings = SettingsService.instance;
     void connected() {
       if (!mounted || !_desk.isConnected) throw StateError('Requests: not connected');
     }
 
     return RequestDealer(
+      choice: choice,
       browse: (kind, {page = 1, genre, order = SeerrOrder.popular}) async {
         connected();
         return _desk.browse(kind, page: page, genre: genre, order: order);
@@ -437,7 +445,11 @@ class _RequestsScreenState extends State<RequestsScreen>
         connected();
         return [for (final genre in await _desk.genres(kind)) genre.id];
       },
-      wanted: (item) => item.posterUrl != null && (_desk.source?.canRequest(item.kind) ?? false) && _isOpen(item),
+      wanted: (item) =>
+          choice.fits(item) &&
+          item.posterUrl != null &&
+          (_desk.source?.canRequest(item.kind) ?? false) &&
+          _isOpen(item),
       answered: () => settings.read(SettingsService.answeredTitles).toSet(),
       places: settings.read(SettingsService.pilePlaces),
       savePlaces: (places) => unawaited(settings.write(SettingsService.pilePlaces, places)),
@@ -448,6 +460,7 @@ class _RequestsScreenState extends State<RequestsScreen>
     final settings = SettingsService.instance;
     final others = settings.read(SettingsService.answeredTitles).where((key) => key != item.identityKey);
     unawaited(settings.write(SettingsService.answeredTitles, [...others, if (answered) item.identityKey]));
+    _badges?.count(BadgeKind.yesOrNo, by: answered ? 1 : -1);
   }
 
   Future<void> _forgetAnswers() async {
@@ -752,7 +765,13 @@ class _RequestsScreenState extends State<RequestsScreen>
           if (_canAsk)
             Padding(
               padding: EdgeInsets.fromLTRB(gutter, 40, gutter, 8),
-              child: RequestPile(dealer: _dealer, ask: _desk.ask, onAnswered: _noteAnswered, onForget: _forgetAnswers),
+              child: RequestPile(
+                dealer: _dealer,
+                genres: _genres,
+                ask: _desk.ask,
+                onAnswered: _noteAnswered,
+                onForget: _forgetAnswers,
+              ),
             ),
           if (_genres[MediaKind.movie] case final genres?)
             GenreShelf(genres: genres, onSelected: _openGenre, onNavigateLeft: _toSidebar),

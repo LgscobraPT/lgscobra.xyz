@@ -127,12 +127,18 @@ class SeerrCatalogSource implements CatalogSource {
     ];
   }
 
-  /// Anime in [order], series and films taking turns.
-  Future<CatalogPage> fetchAnime({int page = 1, SeerrOrder order = SeerrOrder.popular}) async {
+  /// Anime in [order], series and films taking turns. Series and films have
+  /// numbers of their own for a genre.
+  Future<CatalogPage> fetchAnime({
+    int page = 1,
+    int? showGenre,
+    int? movieGenre,
+    SeerrOrder order = SeerrOrder.popular,
+  }) async {
     const keyword = SeerrConstants.animeKeywordId;
     final (series, films, origin) = await (
-      client.getPopularTv(page: page, keyword: keyword, order: order),
-      client.getPopularMovies(page: page, keyword: keyword, order: order),
+      client.getPopularTv(page: page, keyword: keyword, genre: showGenre, order: order),
+      client.getPopularMovies(page: page, keyword: keyword, genre: movieGenre, order: order),
       _tmdbImageOrigin(),
     ).wait;
     final shows = _toPage(series, origin, anime: true).items;
@@ -239,6 +245,7 @@ class SeerrCatalogSource implements CatalogSource {
     overview: _nonEmpty(m.overview),
     rating: m.voteAverage,
     votes: m.voteCount,
+    genreIds: m.genreIds,
     ids: CatalogItemIds(tmdb: m.id),
     posterUrl: _tmdbImageUrl(imageOrigin, m.posterPath, 'w600_and_h900_bestv2'),
     backdropUrl: _tmdbImageUrl(imageOrigin, m.backdropPath, 'w1920_and_h800_multi_faces'),

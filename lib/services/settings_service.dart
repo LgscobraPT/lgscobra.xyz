@@ -663,6 +663,11 @@ class SettingsService extends BaseSharedPreferencesService {
   static const swipeOnMobileData = BoolPref('swipe_on_mobile_data');
   static const swipeKnown = BoolPref('swipe_known');
   static const swipeShown = StringListPref('swipe_shown');
+
+  /// Profiles that were told on this device that others can see them: in
+  /// passing, and on the page with everyone, where it stays until answered.
+  static const publicProfileTold = StringListPref('public_profile_told');
+  static const publicProfileNoticed = StringListPref('public_profile_noticed');
   static const episodeAlerts = BoolPref('new_episode_alerts', defaultValue: true);
   static const useGlobalHubs = BoolPref('use_global_hubs', defaultValue: true);
   static const showServerNameOnHubs = BoolPref('show_server_name_on_hubs');
@@ -953,6 +958,9 @@ class SettingsService extends BaseSharedPreferencesService {
   /// Titles that got a yes or a no in the pile on the Requests page, oldest
   /// first. All of them are kept, or they would be dealt again.
   static const answeredTitles = StringListPref('requests_skipped_titles');
+
+  /// What the pile deals, as `PileChoice.toList` has it.
+  static const pileChoice = StringListPref('requests_pile_choice');
 
   /// How far the pile has followed each of its lists, as `movies/popular=12`.
   static const pilePlaces = StringListPref('requests_pile_places');

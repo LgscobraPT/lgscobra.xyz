@@ -102,6 +102,8 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$timePick$pt timePick = Translations$timePick$pt.internal(_root);
 	@override late final Translations$swipe$pt swipe = Translations$swipe$pt.internal(_root);
 	@override late final Translations$finishLine$pt finishLine = Translations$finishLine$pt.internal(_root);
+	@override late final Translations$people$pt people = Translations$people$pt.internal(_root);
+	@override late final Translations$badges$pt badges = Translations$badges$pt.internal(_root);
 }
 
 // Path: cinema
@@ -1724,6 +1726,7 @@ class Translations$requests$pt extends Translations$requests$en {
 	@override String askFailed({required Object title}) => 'Não foi possível pedir ${title}';
 	@override String get pileEmpty => 'Por enquanto você já viu todos';
 	@override String get pileAgain => 'Mostrar de novo os que você pulou';
+	@override String get pileSurprise => 'Algo diferente';
 }
 
 // Path: liveTv
@@ -2808,6 +2811,110 @@ class Translations$finishLine$pt extends Translations$finishLine$en {
 	@override String get settingDescription => 'Mostrar na página da série quando você a termina e quanto tempo falta';
 }
 
+// Path: people
+class Translations$people$pt extends Translations$people$en {
+	Translations$people$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Amigos';
+	@override String get profile => 'Meu perfil';
+	@override String get you => 'Você';
+	@override String get watchingNow => 'Assistindo agora';
+	@override String get everyone => 'Todo mundo';
+	@override String get nobodyWatching => 'Ninguém mais está assistindo agora.';
+	@override String open({required Object name}) => 'Abrir o perfil de ${name}';
+	@override String onAccount({required Object name}) => 'Na conta de ${name}';
+	@override String listening({required Object title}) => 'Ouvindo ${title}';
+	@override String get watchingSomething => 'Assistindo a alguma coisa';
+	@override String get paused => 'Em pausa';
+	@override String get online => 'No app';
+	@override String watched({required Object title}) => 'Assistiu a ${title}';
+	@override String stopped({required Object title}) => 'Parou em ${title}';
+	@override String ago({required Object time}) => 'há ${time}';
+	@override String get justNow => 'agora mesmo';
+	@override String seen({required Object when}) => 'Esteve aqui ${when}';
+	@override String get never => 'Ainda não assistiu a nada';
+	@override String get private => 'Perfil privado';
+	@override String privateHint({required Object name}) => '${name} prefere não mostrar o que assiste.';
+	@override String get publicProfile => 'Perfil público';
+	@override String get publicOn => 'Todo mundo neste servidor vê o que você assiste, suas horas e seus emblemas.';
+	@override String get publicOff => 'Os outros só veem seu nome e sua foto.';
+	@override String get publicFailed => 'Não foi possível salvar, então nada mudou. Tente de novo.';
+	@override String get notice => 'Todo mundo neste servidor agora pode ver o que você assiste. Você pode desativar aqui.';
+	@override String get noticeShort => 'Seu perfil agora é público. Você pode desativar em Amigos.';
+	@override String since({required Object date}) => 'Assistindo desde ${date}';
+	@override String get inTotal => 'assistidas no total';
+	@override String get thisWeek => 'nos últimos 7 dias';
+	@override String get films => 'filmes';
+	@override String get episodes => 'episódios';
+	@override String get series => 'Séries';
+	@override String episodesSeen({required Object seen, required Object total}) => '${seen} de ${total} episódios';
+	@override String allSeen({required Object total}) => 'Assistiu aos ${total} episódios';
+	@override String get recent => 'Assistidos há pouco';
+	@override String get both => 'Vocês dois assistiram';
+	@override String get favorites => 'Favoritos';
+	@override String get months => 'Últimos 12 meses';
+	@override String get genres => 'O que mais assiste';
+	@override String seeTitle({required Object title}) => 'Ir para ${title}';
+	@override String get emptyProfile => 'Ainda não há nada aqui';
+	@override String emptyProfileHint({required Object name}) => 'O que ${name} assistir aparece aqui.';
+	@override String get failed => 'Não foi possível carregar.';
+	@override String get gone => 'Esta pessoa não está mais no servidor.';
+	@override String get notReady => 'Os perfis ainda não estão ativados';
+	@override String get notReadyHint => 'Quem cuida do servidor pode ativá-los nesta página.';
+	@override String get setUpHint => 'Seu servidor precisa de um pequeno complemento para que as contas se vejam. Ele só lê o que as pessoas assistem e não muda nada na sua biblioteca.';
+	@override String get setUp => 'Ativar';
+	@override String get setUpQuestion => 'Ativar os perfis?';
+	@override String get setUpWarning => 'O Jellyfin instala o complemento e reinicia. O que estiver tocando para por cerca de um minuto.';
+	@override String get installing => 'Instalando o complemento';
+	@override String get restarting => 'Esperando o Jellyfin voltar';
+	@override String get setUpFailed => 'Não foi possível instalar o complemento. Veja se o servidor tem acesso à internet e tente de novo.';
+	@override String get setUpLate => 'O Jellyfin ainda não voltou. Veja o servidor e tente de novo.';
+	@override String get setUpDone => 'Os perfis estão ativados';
+}
+
+// Path: badges
+class Translations$badges$pt extends Translations$badges$en {
+	Translations$badges$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Emblemas';
+	@override String count({required Object earned, required Object total}) => '${earned} de ${total}';
+	@override String get none => 'Você ainda não tem emblemas';
+	@override String get noneHint => 'Eles aparecem sozinhos enquanto você assiste.';
+	@override String get toGet => 'Ainda por ganhar';
+	@override String get newOne => 'Emblema novo';
+	@override String newOnes({required Object n}) => '${n} emblemas novos';
+	@override String get newOnesHint => 'Pelo que você já assistiu e fez até agora';
+	@override String earned({required Object date}) => 'Ganho em ${date}';
+	@override String earnedWith({required Object date, required Object title}) => 'Ganho em ${date} com ${title}';
+	@override String get notYet => 'Ainda por ganhar';
+	@override String get secret => 'Segredo';
+	@override String get secretHint => 'Só dá para saber o motivo depois de ganhar.';
+	@override late final Translations$badges$yesOrNo$pt yesOrNo = Translations$badges$yesOrNo$pt.internal(_root);
+	@override late final Translations$badges$seasonInADay$pt seasonInADay = Translations$badges$seasonInADay$pt.internal(_root);
+	@override late final Translations$badges$tripleBill$pt tripleBill = Translations$badges$tripleBill$pt.internal(_root);
+	@override late final Translations$badges$nightOwl$pt nightOwl = Translations$badges$nightOwl$pt.internal(_root);
+	@override late final Translations$badges$earlyBird$pt earlyBird = Translations$badges$earlyBird$pt.internal(_root);
+	@override late final Translations$badges$lightsOn$pt lightsOn = Translations$badges$lightsOn$pt.internal(_root);
+	@override late final Translations$badges$ironBladder$pt ironBladder = Translations$badges$ironBladder$pt.internal(_root);
+	@override late final Translations$badges$olderThanTv$pt olderThanTv = Translations$badges$olderThanTv$pt.internal(_root);
+	@override late final Translations$badges$eatsAnything$pt eatsAnything = Translations$badges$eatsAnything$pt.internal(_root);
+	@override late final Translations$badges$popcornForDinner$pt popcornForDinner = Translations$badges$popcornForDinner$pt.internal(_root);
+	@override late final Translations$badges$nowWhat$pt nowWhat = Translations$badges$nowWhat$pt.internal(_root);
+	@override late final Translations$badges$makeAWish$pt makeAWish = Translations$badges$makeAWish$pt.internal(_root);
+	@override late final Translations$badges$inGoodCompany$pt inGoodCompany = Translations$badges$inGoodCompany$pt.internal(_root);
+	@override late final Translations$badges$likeSardines$pt likeSardines = Translations$badges$likeSardines$pt.internal(_root);
+	@override late final Translations$badges$toldYouSo$pt toldYouSo = Translations$badges$toldYouSo$pt.internal(_root);
+	@override late final Translations$badges$finishItTomorrow$pt finishItTomorrow = Translations$badges$finishItTomorrow$pt.internal(_root);
+	@override late final Translations$badges$theUsual$pt theUsual = Translations$badges$theUsual$pt.internal(_root);
+	@override late final Translations$badges$hidingFromTheFamily$pt hidingFromTheFamily = Translations$badges$hidingFromTheFamily$pt.internal(_root);
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$pt extends Translations$appIcon$names$en {
 	Translations$appIcon$names$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
@@ -3802,6 +3909,204 @@ class Translations$finishLine$when$pt extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => 'em ${date}';
 	@override String get today => 'hoje';
 	@override String get tomorrow => 'amanhã';
+}
+
+// Path: badges.yesOrNo
+class Translations$badges$yesOrNo$pt extends Translations$badges$yesOrNo$en {
+	Translations$badges$yesOrNo$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Juiz de sofá';
+	@override String get how => 'Dizer sim ou não a 100 títulos na página de pedidos.';
+}
+
+// Path: badges.seasonInADay
+class Translations$badges$seasonInADay$pt extends Translations$badges$seasonInADay$en {
+	Translations$badges$seasonInADay$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Só mais um';
+	@override String get how => 'Assistir a uma temporada inteira em 24 horas.';
+}
+
+// Path: badges.tripleBill
+class Translations$badges$tripleBill$pt extends Translations$badges$tripleBill$en {
+	Translations$badges$tripleBill$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Sessão tripla';
+	@override String get how => 'Assistir a três filmes em 24 horas.';
+}
+
+// Path: badges.nightOwl
+class Translations$badges$nightOwl$pt extends Translations$badges$nightOwl$en {
+	Translations$badges$nightOwl$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Coruja';
+	@override String get how => 'Estar assistindo entre as duas e as cinco da manhã.';
+}
+
+// Path: badges.earlyBird
+class Translations$badges$earlyBird$pt extends Translations$badges$earlyBird$en {
+	Translations$badges$earlyBird$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'De pé com as galinhas';
+	@override String get how => 'Estar assistindo antes das oito da manhã.';
+}
+
+// Path: badges.lightsOn
+class Translations$badges$lightsOn$pt extends Translations$badges$lightsOn$en {
+	Translations$badges$lightsOn$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'De luz acesa';
+	@override String get how => 'Assistir a terror depois da meia-noite.';
+}
+
+// Path: badges.ironBladder
+class Translations$badges$ironBladder$pt extends Translations$badges$ironBladder$en {
+	Translations$badges$ironBladder$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Bexiga de ferro';
+	@override String get how => 'Assistir até o fim a um filme de três horas ou mais.';
+}
+
+// Path: badges.olderThanTv
+class Translations$badges$olderThanTv$pt extends Translations$badges$olderThanTv$en {
+	Translations$badges$olderThanTv$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Do tempo do onça';
+	@override String get how => 'Assistir a um filme de antes de 1970.';
+}
+
+// Path: badges.eatsAnything
+class Translations$badges$eatsAnything$pt extends Translations$badges$eatsAnything$en {
+	Translations$badges$eatsAnything$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Come de tudo';
+	@override String get how => 'Assistir a títulos de 15 gêneros diferentes.';
+}
+
+// Path: badges.popcornForDinner
+class Translations$badges$popcornForDinner$pt extends Translations$badges$popcornForDinner$en {
+	Translations$badges$popcornForDinner$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Pipoca no jantar';
+	@override String get how => 'Assistir a 100 filmes.';
+}
+
+// Path: badges.nowWhat
+class Translations$badges$nowWhat$pt extends Translations$badges$nowWhat$en {
+	Translations$badges$nowWhat$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'E agora?';
+	@override String get how => 'Terminar uma série de 40 episódios ou mais.';
+}
+
+// Path: badges.makeAWish
+class Translations$badges$makeAWish$pt extends Translations$badges$makeAWish$en {
+	Translations$badges$makeAWish$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Faça um pedido';
+	@override String get how => 'Pedir dez títulos.';
+}
+
+// Path: badges.inGoodCompany
+class Translations$badges$inGoodCompany$pt extends Translations$badges$inGoodCompany$en {
+	Translations$badges$inGoodCompany$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Em boa companhia';
+	@override String get how => 'Assistir a algo com um amigo em Assistir Juntos.';
+}
+
+// Path: badges.likeSardines
+class Translations$badges$likeSardines$pt extends Translations$badges$likeSardines$en {
+	Translations$badges$likeSardines$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Sardinhas em lata';
+	@override String get how => 'Ser cinco ou mais em uma sala de Assistir Juntos.';
+}
+
+// Path: badges.toldYouSo
+class Translations$badges$toldYouSo$pt extends Translations$badges$toldYouSo$en {
+	Translations$badges$toldYouSo$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Eu avisei';
+	@override String get how => 'Vencer a votação da noite de cinema com a própria sugestão.';
+}
+
+// Path: badges.finishItTomorrow
+class Translations$badges$finishItTomorrow$pt extends Translations$badges$finishItTomorrow$en {
+	Translations$badges$finishItTomorrow$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Amanhã eu termino';
+	@override String get how => 'Deixar dez títulos pela metade.';
+}
+
+// Path: badges.theUsual
+class Translations$badges$theUsual$pt extends Translations$badges$theUsual$en {
+	Translations$badges$theUsual$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'O de sempre';
+	@override String get how => 'Dar play no mesmo título dez vezes.';
+}
+
+// Path: badges.hidingFromTheFamily
+class Translations$badges$hidingFromTheFamily$pt extends Translations$badges$hidingFromTheFamily$en {
+	Translations$badges$hidingFromTheFamily$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Fugindo da família';
+	@override String get how => 'Assistir a algo no dia de Natal.';
 }
 
 /// The flat map containing all translations for locale <pt>.
@@ -5362,6 +5667,7 @@ extension on TranslationsPt {
 			'requests.askFailed' => ({required Object title}) => 'Não foi possível pedir ${title}',
 			'requests.pileEmpty' => 'Por enquanto você já viu todos',
 			'requests.pileAgain' => 'Mostrar de novo os que você pulou',
+			'requests.pileSurprise' => 'Algo diferente',
 			'liveTv.title' => 'TV ao Vivo',
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
@@ -5865,9 +6171,9 @@ extension on TranslationsPt {
 			'shaders.importShader' => 'Importar Shader',
 			'shaders.customShaderDescription' => 'Shader GLSL personalizado',
 			'shaders.shaderImported' => 'Shader importado',
-			'shaders.shaderImportFailed' => 'Falha ao importar shader',
 			_ => null,
 		} ?? switch (path) {
+			'shaders.shaderImportFailed' => 'Falha ao importar shader',
 			'shaders.deleteShader' => 'Excluir Shader',
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Excluir "${name}"?',
 			'companionRemote.title' => 'Controle remoto',
@@ -6379,9 +6685,9 @@ extension on TranslationsPt {
 			'finishLine.next' => ({required Object day}) => 'Os próximos: ${day}',
 			'finishLine.noPace' => 'Escolha um ritmo para saber quando termina',
 			'finishLine.setPace' => 'Escolher ritmo',
-			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} dia por semana', other: '${n} dias por semana', ), 
 			_ => null,
 		} ?? switch (path) {
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} dia por semana', other: '${n} dias por semana', ), 
 			'finishLine.episodesPerDay' => 'Episódios por dia',
 			'finishLine.fewer' => 'Um episódio a menos',
 			'finishLine.more' => 'Um episódio a mais',
@@ -6389,6 +6695,110 @@ extension on TranslationsPt {
 			'finishLine.usualPace' => 'Voltar ao meu ritmo',
 			'finishLine.setting' => 'Quando você termina uma série',
 			'finishLine.settingDescription' => 'Mostrar na página da série quando você a termina e quanto tempo falta',
+			'people.title' => 'Amigos',
+			'people.profile' => 'Meu perfil',
+			'people.you' => 'Você',
+			'people.watchingNow' => 'Assistindo agora',
+			'people.everyone' => 'Todo mundo',
+			'people.nobodyWatching' => 'Ninguém mais está assistindo agora.',
+			'people.open' => ({required Object name}) => 'Abrir o perfil de ${name}',
+			'people.onAccount' => ({required Object name}) => 'Na conta de ${name}',
+			'people.listening' => ({required Object title}) => 'Ouvindo ${title}',
+			'people.watchingSomething' => 'Assistindo a alguma coisa',
+			'people.paused' => 'Em pausa',
+			'people.online' => 'No app',
+			'people.watched' => ({required Object title}) => 'Assistiu a ${title}',
+			'people.stopped' => ({required Object title}) => 'Parou em ${title}',
+			'people.ago' => ({required Object time}) => 'há ${time}',
+			'people.justNow' => 'agora mesmo',
+			'people.seen' => ({required Object when}) => 'Esteve aqui ${when}',
+			'people.never' => 'Ainda não assistiu a nada',
+			'people.private' => 'Perfil privado',
+			'people.privateHint' => ({required Object name}) => '${name} prefere não mostrar o que assiste.',
+			'people.publicProfile' => 'Perfil público',
+			'people.publicOn' => 'Todo mundo neste servidor vê o que você assiste, suas horas e seus emblemas.',
+			'people.publicOff' => 'Os outros só veem seu nome e sua foto.',
+			'people.publicFailed' => 'Não foi possível salvar, então nada mudou. Tente de novo.',
+			'people.notice' => 'Todo mundo neste servidor agora pode ver o que você assiste. Você pode desativar aqui.',
+			'people.noticeShort' => 'Seu perfil agora é público. Você pode desativar em Amigos.',
+			'people.since' => ({required Object date}) => 'Assistindo desde ${date}',
+			'people.inTotal' => 'assistidas no total',
+			'people.thisWeek' => 'nos últimos 7 dias',
+			'people.films' => 'filmes',
+			'people.episodes' => 'episódios',
+			'people.series' => 'Séries',
+			'people.episodesSeen' => ({required Object seen, required Object total}) => '${seen} de ${total} episódios',
+			'people.allSeen' => ({required Object total}) => 'Assistiu aos ${total} episódios',
+			'people.recent' => 'Assistidos há pouco',
+			'people.both' => 'Vocês dois assistiram',
+			'people.favorites' => 'Favoritos',
+			'people.months' => 'Últimos 12 meses',
+			'people.genres' => 'O que mais assiste',
+			'people.seeTitle' => ({required Object title}) => 'Ir para ${title}',
+			'people.emptyProfile' => 'Ainda não há nada aqui',
+			'people.emptyProfileHint' => ({required Object name}) => 'O que ${name} assistir aparece aqui.',
+			'people.failed' => 'Não foi possível carregar.',
+			'people.gone' => 'Esta pessoa não está mais no servidor.',
+			'people.notReady' => 'Os perfis ainda não estão ativados',
+			'people.notReadyHint' => 'Quem cuida do servidor pode ativá-los nesta página.',
+			'people.setUpHint' => 'Seu servidor precisa de um pequeno complemento para que as contas se vejam. Ele só lê o que as pessoas assistem e não muda nada na sua biblioteca.',
+			'people.setUp' => 'Ativar',
+			'people.setUpQuestion' => 'Ativar os perfis?',
+			'people.setUpWarning' => 'O Jellyfin instala o complemento e reinicia. O que estiver tocando para por cerca de um minuto.',
+			'people.installing' => 'Instalando o complemento',
+			'people.restarting' => 'Esperando o Jellyfin voltar',
+			'people.setUpFailed' => 'Não foi possível instalar o complemento. Veja se o servidor tem acesso à internet e tente de novo.',
+			'people.setUpLate' => 'O Jellyfin ainda não voltou. Veja o servidor e tente de novo.',
+			'people.setUpDone' => 'Os perfis estão ativados',
+			'badges.title' => 'Emblemas',
+			'badges.count' => ({required Object earned, required Object total}) => '${earned} de ${total}',
+			'badges.none' => 'Você ainda não tem emblemas',
+			'badges.noneHint' => 'Eles aparecem sozinhos enquanto você assiste.',
+			'badges.toGet' => 'Ainda por ganhar',
+			'badges.newOne' => 'Emblema novo',
+			'badges.newOnes' => ({required Object n}) => '${n} emblemas novos',
+			'badges.newOnesHint' => 'Pelo que você já assistiu e fez até agora',
+			'badges.earned' => ({required Object date}) => 'Ganho em ${date}',
+			'badges.earnedWith' => ({required Object date, required Object title}) => 'Ganho em ${date} com ${title}',
+			'badges.notYet' => 'Ainda por ganhar',
+			'badges.secret' => 'Segredo',
+			'badges.secretHint' => 'Só dá para saber o motivo depois de ganhar.',
+			'badges.yesOrNo.name' => 'Juiz de sofá',
+			'badges.yesOrNo.how' => 'Dizer sim ou não a 100 títulos na página de pedidos.',
+			'badges.seasonInADay.name' => 'Só mais um',
+			'badges.seasonInADay.how' => 'Assistir a uma temporada inteira em 24 horas.',
+			'badges.tripleBill.name' => 'Sessão tripla',
+			'badges.tripleBill.how' => 'Assistir a três filmes em 24 horas.',
+			'badges.nightOwl.name' => 'Coruja',
+			'badges.nightOwl.how' => 'Estar assistindo entre as duas e as cinco da manhã.',
+			'badges.earlyBird.name' => 'De pé com as galinhas',
+			'badges.earlyBird.how' => 'Estar assistindo antes das oito da manhã.',
+			'badges.lightsOn.name' => 'De luz acesa',
+			'badges.lightsOn.how' => 'Assistir a terror depois da meia-noite.',
+			'badges.ironBladder.name' => 'Bexiga de ferro',
+			'badges.ironBladder.how' => 'Assistir até o fim a um filme de três horas ou mais.',
+			'badges.olderThanTv.name' => 'Do tempo do onça',
+			'badges.olderThanTv.how' => 'Assistir a um filme de antes de 1970.',
+			'badges.eatsAnything.name' => 'Come de tudo',
+			'badges.eatsAnything.how' => 'Assistir a títulos de 15 gêneros diferentes.',
+			'badges.popcornForDinner.name' => 'Pipoca no jantar',
+			'badges.popcornForDinner.how' => 'Assistir a 100 filmes.',
+			'badges.nowWhat.name' => 'E agora?',
+			'badges.nowWhat.how' => 'Terminar uma série de 40 episódios ou mais.',
+			'badges.makeAWish.name' => 'Faça um pedido',
+			'badges.makeAWish.how' => 'Pedir dez títulos.',
+			'badges.inGoodCompany.name' => 'Em boa companhia',
+			'badges.inGoodCompany.how' => 'Assistir a algo com um amigo em Assistir Juntos.',
+			'badges.likeSardines.name' => 'Sardinhas em lata',
+			'badges.likeSardines.how' => 'Ser cinco ou mais em uma sala de Assistir Juntos.',
+			'badges.toldYouSo.name' => 'Eu avisei',
+			'badges.toldYouSo.how' => 'Vencer a votação da noite de cinema com a própria sugestão.',
+			'badges.finishItTomorrow.name' => 'Amanhã eu termino',
+			'badges.finishItTomorrow.how' => 'Deixar dez títulos pela metade.',
+			'badges.theUsual.name' => 'O de sempre',
+			'badges.theUsual.how' => 'Dar play no mesmo título dez vezes.',
+			'badges.hidingFromTheFamily.name' => 'Fugindo da família',
+			'badges.hidingFromTheFamily.how' => 'Assistir a algo no dia de Natal.',
 			_ => null,
 		};
 	}

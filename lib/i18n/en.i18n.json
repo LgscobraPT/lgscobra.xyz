@@ -1790,7 +1790,8 @@
     "firstSeason": "asks for the first season",
     "askFailed": "${title} could not be requested",
     "pileEmpty": "You have seen them all for now",
-    "pileAgain": "Show the skipped ones again"
+    "pileAgain": "Show the skipped ones again",
+    "pileSurprise": "Something different"
   },
   "alerts": {
     "title": "New episodes",
@@ -2972,5 +2973,149 @@
     "usualPace": "Back to my own pace",
     "setting": "When you finish a series",
     "settingDescription": "Show on a series' page when you finish it and how long that takes"
+  },
+  "people": {
+    "title": "Friends",
+    "profile": "My profile",
+    "you": "You",
+    "watchingNow": "Watching now",
+    "everyone": "Everyone",
+    "nobodyWatching": "Nobody else is watching right now.",
+    "open": "Open ${name}'s profile",
+    "onAccount": "On ${name}'s account",
+    "listening": "Listening to ${title}",
+    "watchingSomething": "Watching something",
+    "paused": "Paused",
+    "online": "In the app",
+    "watched": "Watched ${title}",
+    "stopped": "Stopped in ${title}",
+    "ago": "${time} ago",
+    "justNow": "just now",
+    "seen": "Last here ${when}",
+    "never": "Nothing watched yet",
+    "private": "Private profile",
+    "privateHint": "${name} keeps what they watch to themselves.",
+    "publicProfile": "Public profile",
+    "publicOn": "Everyone on this server sees what you watch, your hours and your badges.",
+    "publicOff": "Others only see your name and picture.",
+    "publicFailed": "That could not be saved, so nothing has changed. Try again.",
+    "notice": "Everyone on this server can now see what you watch. You can turn it off here.",
+    "noticeShort": "Your profile is public now. Turn it off in Friends.",
+    "since": "Watching since ${date}",
+    "inTotal": "watched in total",
+    "thisWeek": "in the last 7 days",
+    "films": "films",
+    "episodes": "episodes",
+    "series": "Series",
+    "episodesSeen": "${seen} of ${total} episodes",
+    "allSeen": "All ${total} episodes watched",
+    "recent": "Recently watched",
+    "both": "You both watched",
+    "favorites": "Favourites",
+    "months": "Last 12 months",
+    "genres": "Watches most",
+    "seeTitle": "Go to ${title}",
+    "emptyProfile": "Nothing here yet",
+    "emptyProfileHint": "What ${name} watches shows up here.",
+    "failed": "This could not be loaded.",
+    "gone": "This person is no longer on the server.",
+    "notReady": "Profiles are not turned on yet",
+    "notReadyHint": "Whoever runs the server can turn them on from this page.",
+    "setUpHint": "Your server needs a small add-on so that accounts can see each other. It only reads what people watch and changes nothing in your library.",
+    "setUp": "Turn on",
+    "setUpQuestion": "Turn on profiles?",
+    "setUpWarning": "Jellyfin installs the add-on and restarts. Anything playing stops for about a minute.",
+    "installing": "Installing the add-on",
+    "restarting": "Waiting for Jellyfin to come back",
+    "setUpFailed": "The add-on could not be installed. Check that your server can reach the internet and try again.",
+    "setUpLate": "Jellyfin has not come back yet. Look at the server, then try again.",
+    "setUpDone": "Profiles are on"
+  },
+  "badges": {
+    "title": "Badges",
+    "count": "${earned} of ${total}",
+    "none": "No badges yet",
+    "noneHint": "They turn up on their own while you watch.",
+    "toGet": "Still to get",
+    "newOne": "New badge",
+    "newOnes": "${n} new badges",
+    "newOnesHint": "For what you have watched and done so far",
+    "earned": "Earned on ${date}",
+    "earnedWith": "Earned on ${date} with ${title}",
+    "notYet": "Not earned yet",
+    "secret": "Secret",
+    "secretHint": "You will know what it is for once you have it.",
+    "yesOrNo": {
+      "name": "Judge and jury",
+      "how": "Say yes or no to 100 titles on the Requests page."
+    },
+    "seasonInADay": {
+      "name": "Just one more",
+      "how": "Watch a whole season in 24 hours."
+    },
+    "tripleBill": {
+      "name": "Triple bill",
+      "how": "Watch three films in 24 hours."
+    },
+    "nightOwl": {
+      "name": "Night owl",
+      "how": "Be watching between two and five in the morning."
+    },
+    "earlyBird": {
+      "name": "Sunny side up",
+      "how": "Be watching before eight in the morning."
+    },
+    "lightsOn": {
+      "name": "Lights on, please",
+      "how": "Watch some horror after midnight."
+    },
+    "ironBladder": {
+      "name": "Iron bladder",
+      "how": "Watch a film of three hours or more to the end."
+    },
+    "olderThanTv": {
+      "name": "Golden oldie",
+      "how": "Watch a film from before 1970."
+    },
+    "eatsAnything": {
+      "name": "Eats anything",
+      "how": "Watch something from 15 different genres."
+    },
+    "popcornForDinner": {
+      "name": "Popcorn for dinner",
+      "how": "Watch 100 films."
+    },
+    "nowWhat": {
+      "name": "Now what?",
+      "how": "Finish a series of 40 episodes or more."
+    },
+    "makeAWish": {
+      "name": "Make a wish",
+      "how": "Request ten titles."
+    },
+    "inGoodCompany": {
+      "name": "In good company",
+      "how": "Watch something with a friend in Watch Together."
+    },
+    "likeSardines": {
+      "name": "Packed like sardines",
+      "how": "Be five or more in one Watch Together room."
+    },
+    "toldYouSo": {
+      "name": "Told you so",
+      "how": "Win a movie night vote with your own suggestion."
+    },
+    "finishItTomorrow": {
+      "name": "I'll finish it tomorrow",
+      "how": "Leave ten titles halfway."
+    },
+    "theUsual": {
+      "name": "The usual",
+      "how": "Press play on the same title ten times."
+    },
+    "hidingFromTheFamily": {
+      "name": "Hiding from the family",
+      "how": "Watch something on Christmas Day."
+    }
   }
 }

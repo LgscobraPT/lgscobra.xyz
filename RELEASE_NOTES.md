@@ -2,6 +2,18 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.48.0
+
+- "How much time do you have?" on Home has a new look. In place of the grey boxes there is one evening, from now on, with pictures of titles from your server standing where each of them ends.
+- Point at a picture and it lights up, with its name and the time it ends. A click opens the page you know, with that title already on it. On a phone, slide along the line and let go.
+- The "Yes or no?" pile on the Requests page lets you choose: everything, or only movies, TV shows or anime, and one or more genres of those. The app remembers it.
+- With genres chosen, a card marked "Something different" comes along now and then.
+- New page Friends, in the card behind your profile picture: every account on the server, what each one is watching and how far in. "Watching now" is on Home too.
+- Everyone has a profile page with badges, hours, series and the episode they are at, favourites and the last 12 months.
+- Your profile is visible to everyone on the server. Turn it off on Friends or in Settings, General, and others only see your name and picture.
+- For whoever runs the server: open Friends and press "Turn on" once. It installs a small Jellyfin add-on, and Jellyfin restarts.
+- Badges: 18 pins for silly things, such as a season in a day or horror after midnight. What you already watched counts. The latest are on your profile card; pick one up and spin it.
+
 ## 2.47.1
 
 - The "Yes or no?" pile on the Requests page no longer runs out. It goes on through tens of thousands of movies, series and anime, first the popular, well rated and new ones, then every genre.

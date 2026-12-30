@@ -4,6 +4,7 @@ import '../media/media_kind.dart';
 import '../models/catalog/catalog_item.dart';
 import '../services/seerr/seerr_client.dart';
 import '../utils/app_logger.dart';
+import 'pile_choice.dart';
 import 'request_desk.dart';
 
 typedef TitlePage = ({List<CatalogItem> items, bool more});
@@ -31,7 +32,8 @@ class _Lane {
 
   String get name => nameOf(kind, order, genre);
 
-  static String nameOf(BrowseKind kind, SeerrOrder order, int? genre) => '${kind.name}/${genre ?? order.name}';
+  static String nameOf(BrowseKind kind, SeerrOrder order, int? genre) =>
+      [kind.name, ?genre, if (genre == null || order != SeerrOrder.popular) order.name].join('/');
 }
 
 /// Deals titles nobody has said yes or no to, and does not run out before
@@ -39,6 +41,9 @@ class _Lane {
 ///
 /// Popular, well rated and new titles are mixed and followed page by page;
 /// once those are through, every genre is. No title is dealt twice.
+///
+/// Where genres were chosen, one card in [surpriseEvery] comes from outside
+/// them: something new that nobody would have looked for.
 class RequestDealer {
   RequestDealer({
     required this.browse,
@@ -47,24 +52,54 @@ class RequestDealer {
     required this.answered,
     required List<String> places,
     required this.savePlaces,
+    this.choice = const PileChoice(),
     Random? random,
   }) : _random = random ?? Random(),
+       _dealt = {},
+       _keepsPlaces = true,
        _places = {
          for (final place in places)
            if (place.split('=') case [final name, final page]) name: int.tryParse(page) ?? 1,
        } {
-    for (final kind in _kinds) {
+    for (final MapEntry(key: kind, value: ids) in choice.lists.entries) {
       _lanes[kind] = [
-        _lane(kind, weight: 6),
-        _lane(kind, order: SeerrOrder.bestRated, weight: 3),
-        _lane(kind, order: SeerrOrder.newest, weight: 1),
+        for (final int? genre in ids.isEmpty ? const <int?>[null] : ids) ...[
+          _lane(kind, genre: genre, weight: 6),
+          _lane(kind, genre: genre, order: SeerrOrder.bestRated, weight: 3),
+          _lane(kind, genre: genre, order: SeerrOrder.newest, weight: 1),
+        ],
+      ];
+      if (ids.isNotEmpty) _withGenres.add(kind);
+    }
+  }
+
+  /// What [chosen] leaves out. It passes over the chosen genres, so how far it
+  /// gets says nothing about what is left in a list.
+  RequestDealer._outside(RequestDealer chosen)
+    : browse = chosen.browse,
+      genres = chosen.genres,
+      answered = chosen.answered,
+      savePlaces = chosen.savePlaces,
+      wanted = ((item) => chosen.wanted(item) && !chosen.choice.genres.any((genre) => genre.has(item))),
+      choice = PileChoice(only: chosen.choice.only),
+      _random = chosen._random,
+      _dealt = chosen._dealt,
+      _keepsPlaces = false,
+      _places = {...chosen._places} {
+    for (final kind in choice.lists.keys) {
+      _lanes[kind] = [
+        _lane(kind, weight: 4),
+        _lane(kind, order: SeerrOrder.bestRated, weight: 4),
+        _lane(kind, order: SeerrOrder.newest, weight: 2),
       ];
     }
   }
 
+  static const surpriseEvery = 8;
+
   /// TMDB, where the titles come from, answers no page after this one.
   static const lastPage = 500;
-  static const _kinds = [BrowseKind.movies, BrowseKind.shows, BrowseKind.anime];
+  final PileChoice choice;
 
   /// Throws when there is no answer.
   final Future<TitlePage> Function(BrowseKind kind, {int page, int? genre, SeerrOrder order}) browse;
@@ -85,7 +120,15 @@ class RequestDealer {
   final Map<String, int> _places;
   final Map<BrowseKind, List<_Lane>> _lanes = {};
   final Set<BrowseKind> _withGenres = {BrowseKind.anime};
-  final Set<String> _dealt = {};
+  final Set<String> _dealt;
+  final bool _keepsPlaces;
+
+  late final _outside = RequestDealer._outside(this);
+  final List<CatalogItem> _waiting = [];
+  final Set<String> _surprises = {};
+
+  /// Whether [item] comes from outside the chosen genres.
+  bool isSurprise(CatalogItem item) => _surprises.contains(item.identityKey);
 
   _Lane _lane(BrowseKind kind, {SeerrOrder order = SeerrOrder.popular, int? genre, required int weight}) {
     final place = _places[_Lane.nameOf(kind, order, genre)] ?? 1;
@@ -95,11 +138,39 @@ class RequestDealer {
   /// The next cards; none when every list is through. Throws when nothing
   /// answers, which is not the end.
   Future<List<CatalogItem>> deal() async {
+    final cards = await _deal();
+    if (choice.genres.isEmpty) return cards;
+    // The genres are through. What is left is still better than nothing.
+    final wished = cards.isEmpty ? surpriseEvery : (cards.length / surpriseEvery).ceil();
+    try {
+      while (_waiting.length < wished) {
+        final more = await _outside._deal();
+        if (more.isEmpty) break;
+        _waiting.addAll(more);
+      }
+    } catch (error) {
+      if (cards.isEmpty) rethrow;
+      appLogger.d('Requests: no surprises for the pile', error: error);
+    }
+    final answered = this.answered();
+    final surprises = _waiting.take(wished).toList();
+    _waiting.removeRange(0, surprises.length);
+    surprises.removeWhere((item) => answered.contains(item.identityKey));
+    _surprises.addAll(surprises.map((item) => item.identityKey));
+    // Spread, and never the first thing after choosing a genre.
+    for (final (index, item) in surprises.indexed) {
+      final from = index * (surpriseEvery + 1) + 2;
+      cards.insert(min(cards.length, from + _random.nextInt(surpriseEvery - 2)), item);
+    }
+    return cards;
+  }
+
+  Future<List<CatalogItem>> _deal() async {
     _savePlaces();
     while (true) {
       Object? failure;
       final lanes = <_Lane>[];
-      for (final kind in _kinds) {
+      for (final kind in _lanes.keys) {
         try {
           if (await _pick(kind) case final lane?) lanes.add(lane);
         } catch (error) {
@@ -107,7 +178,7 @@ class RequestDealer {
           failure = error;
         }
       }
-      if (lanes.isEmpty) return failure == null ? const [] : throw failure;
+      if (lanes.isEmpty) return failure == null ? [] : throw failure;
       final pages = await [
         for (final lane in lanes)
           () async {
@@ -159,6 +230,7 @@ class RequestDealer {
   }
 
   void _savePlaces() {
+    if (!_keepsPlaces) return;
     final answered = this.answered();
     var moved = false;
     for (final lane in _lanes.values.expand((lanes) => lanes)) {

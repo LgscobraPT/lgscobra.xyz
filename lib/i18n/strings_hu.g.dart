@@ -1660,6 +1660,7 @@ class _Translations$requests$hu extends Translations$requests$en {
 	@override String askFailed({required Object title}) => 'Nem sikerült kérni: ${title}';
 	@override String get pileEmpty => 'Egyelőre mindet láttad';
 	@override String get pileAgain => 'A kihagyottak újra';
+	@override String get pileSurprise => 'Valami más';
 }
 
 // Path: liveTv
@@ -5106,6 +5107,7 @@ extension on TranslationsHu {
 			'requests.askFailed' => ({required Object title}) => 'Nem sikerült kérni: ${title}',
 			'requests.pileEmpty' => 'Egyelőre mindet láttad',
 			'requests.pileAgain' => 'A kihagyottak újra',
+			'requests.pileSurprise' => 'Valami más',
 			'liveTv.title' => 'Élő TV',
 			'liveTv.guide' => 'Műsorújság',
 			'liveTv.noChannels' => 'Nincsenek elérhető csatornák',
@@ -5159,9 +5161,9 @@ extension on TranslationsHu {
 			'liveTv.noScheduledRecordings' => 'Nincs semmi felvételre ütemezve',
 			'liveTv.manageRecording' => 'Felvétel kezelése',
 			'liveTv.cancelRecording' => 'Felvétel megszakítása',
-			'liveTv.cancelRecordingTitle' => 'Megszakítod ezt a felvételt?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.cancelRecordingTitle' => 'Megszakítod ezt a felvételt?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => 'A(z) ${title} nem kerül rögzítésre.',
 			'liveTv.deleteRule' => 'Szabály törlése',
 			'liveTv.deleteRuleTitle' => 'Törlöd a felvételi szabályt?',
@@ -5673,9 +5675,9 @@ extension on TranslationsHu {
 			'performanceOverlay.tunneling' => 'Alagutazás',
 			'performanceOverlay.passthrough' => 'Passthrough',
 			'performanceOverlay.aspect' => 'Méretarány',
-			'performanceOverlay.rotation' => 'Forgatás',
 			_ => null,
 		} ?? switch (path) {
+			'performanceOverlay.rotation' => 'Forgatás',
 			'performanceOverlay.dvSource' => 'DV-forrás',
 			'performanceOverlay.dvPath' => 'DV-útvonal',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision-dekóder',

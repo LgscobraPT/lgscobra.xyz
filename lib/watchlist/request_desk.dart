@@ -21,6 +21,7 @@ import '../services/seerr/seerr_client.dart';
 import '../services/trackers/future_coalescer.dart';
 import '../utils/app_logger.dart';
 import '../utils/title_match_candidates.dart';
+import 'pile_choice.dart';
 import 'watchlist.dart';
 import 'watchlist_entry.dart';
 
@@ -279,7 +280,8 @@ class RequestDesk extends ChangeNotifier with DisposableChangeNotifierMixin {
   Future<List<CatalogItem>> trending() async => _remember((await source?.fetchRow(CatalogRowId.trending))?.items);
 
   /// Popular titles, a page at a time. [genre], one of [genres], and [order]
-  /// are for films, series and anime; anime knows no genres.
+  /// are for films, series and anime; anime takes a genre of films that series
+  /// have too.
   Future<({List<CatalogItem> items, bool more})> browse(
     BrowseKind kind, {
     int page = 1,
@@ -292,7 +294,12 @@ class RequestDesk extends ChangeNotifier with DisposableChangeNotifierMixin {
       BrowseKind.all => source.fetchRow(CatalogRowId.trending, page: page),
       BrowseKind.movies => source.fetchTitles(MediaKind.movie, page: page, genre: genre, order: order),
       BrowseKind.shows => source.fetchTitles(MediaKind.show, page: page, genre: genre, order: order),
-      BrowseKind.anime => source.fetchAnime(page: page, order: order),
+      BrowseKind.anime => source.fetchAnime(
+        page: page,
+        movieGenre: genre,
+        showGenre: genre == null ? null : PileGenre.ofMovie(genre).show,
+        order: order,
+      ),
       BrowseKind.comingMovies => source.fetchRow(CatalogRowId.upcomingMovies, page: page),
       BrowseKind.comingShows => source.fetchRow(CatalogRowId.upcomingShows, page: page),
     };

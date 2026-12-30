@@ -1790,7 +1790,8 @@
     "firstSeason": "begär första säsongen",
     "askFailed": "${title} kunde inte begäras",
     "pileEmpty": "Du har sett alla för tillfället",
-    "pileAgain": "Visa de överhoppade igen"
+    "pileAgain": "Visa de överhoppade igen",
+    "pileSurprise": "Något annat"
   },
   "alerts": {
     "title": "",
@@ -2972,5 +2973,149 @@
     "usualPace": "Tillbaka till mitt eget tempo",
     "setting": "När du är klar med en serie",
     "settingDescription": "Visa på en series sida när du är klar och hur lång tid det tar"
+  },
+  "people": {
+    "title": "",
+    "profile": "",
+    "you": "",
+    "watchingNow": "",
+    "everyone": "",
+    "nobodyWatching": "",
+    "open": "",
+    "onAccount": "",
+    "listening": "",
+    "watchingSomething": "",
+    "paused": "",
+    "online": "",
+    "watched": "",
+    "stopped": "",
+    "ago": "",
+    "justNow": "",
+    "seen": "",
+    "never": "",
+    "private": "",
+    "privateHint": "",
+    "publicProfile": "",
+    "publicOn": "",
+    "publicOff": "",
+    "publicFailed": "",
+    "notice": "",
+    "noticeShort": "",
+    "since": "",
+    "inTotal": "",
+    "thisWeek": "",
+    "films": "",
+    "episodes": "",
+    "series": "",
+    "episodesSeen": "",
+    "allSeen": "",
+    "recent": "",
+    "both": "",
+    "favorites": "",
+    "months": "",
+    "genres": "",
+    "seeTitle": "",
+    "emptyProfile": "",
+    "emptyProfileHint": "",
+    "failed": "",
+    "gone": "",
+    "notReady": "",
+    "notReadyHint": "",
+    "setUpHint": "",
+    "setUp": "",
+    "setUpQuestion": "",
+    "setUpWarning": "",
+    "installing": "",
+    "restarting": "",
+    "setUpFailed": "",
+    "setUpLate": "",
+    "setUpDone": ""
+  },
+  "badges": {
+    "title": "",
+    "count": "",
+    "none": "",
+    "noneHint": "",
+    "toGet": "",
+    "newOne": "",
+    "newOnes": "",
+    "newOnesHint": "",
+    "earned": "",
+    "earnedWith": "",
+    "notYet": "",
+    "secret": "",
+    "secretHint": "",
+    "yesOrNo": {
+      "name": "",
+      "how": ""
+    },
+    "seasonInADay": {
+      "name": "",
+      "how": ""
+    },
+    "tripleBill": {
+      "name": "",
+      "how": ""
+    },
+    "nightOwl": {
+      "name": "",
+      "how": ""
+    },
+    "earlyBird": {
+      "name": "",
+      "how": ""
+    },
+    "lightsOn": {
+      "name": "",
+      "how": ""
+    },
+    "ironBladder": {
+      "name": "",
+      "how": ""
+    },
+    "olderThanTv": {
+      "name": "",
+      "how": ""
+    },
+    "eatsAnything": {
+      "name": "",
+      "how": ""
+    },
+    "popcornForDinner": {
+      "name": "",
+      "how": ""
+    },
+    "nowWhat": {
+      "name": "",
+      "how": ""
+    },
+    "makeAWish": {
+      "name": "",
+      "how": ""
+    },
+    "inGoodCompany": {
+      "name": "",
+      "how": ""
+    },
+    "likeSardines": {
+      "name": "",
+      "how": ""
+    },
+    "toldYouSo": {
+      "name": "",
+      "how": ""
+    },
+    "finishItTomorrow": {
+      "name": "",
+      "how": ""
+    },
+    "theUsual": {
+      "name": "",
+      "how": ""
+    },
+    "hidingFromTheFamily": {
+      "name": "",
+      "how": ""
+    }
   }
 }

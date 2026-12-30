@@ -106,6 +106,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$timePick$en timePick = Translations$timePick$en.internal(_root);
 	late final Translations$swipe$en swipe = Translations$swipe$en.internal(_root);
 	late final Translations$finishLine$en finishLine = Translations$finishLine$en.internal(_root);
+	late final Translations$people$en people = Translations$people$en.internal(_root);
+	late final Translations$badges$en badges = Translations$badges$en.internal(_root);
 }
 
 // Path: cinema
@@ -4403,6 +4405,9 @@ class Translations$requests$en {
 
 	/// en: 'Show the skipped ones again'
 	String get pileAgain => 'Show the skipped ones again';
+
+	/// en: 'Something different'
+	String get pileSurprise => 'Something different';
 }
 
 // Path: alerts
@@ -7224,6 +7229,247 @@ class Translations$finishLine$en {
 	String get settingDescription => 'Show on a series\' page when you finish it and how long that takes';
 }
 
+// Path: people
+class Translations$people$en {
+	Translations$people$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Friends'
+	String get title => 'Friends';
+
+	/// en: 'My profile'
+	String get profile => 'My profile';
+
+	/// en: 'You'
+	String get you => 'You';
+
+	/// en: 'Watching now'
+	String get watchingNow => 'Watching now';
+
+	/// en: 'Everyone'
+	String get everyone => 'Everyone';
+
+	/// en: 'Nobody else is watching right now.'
+	String get nobodyWatching => 'Nobody else is watching right now.';
+
+	/// en: 'Open ${name}'s profile'
+	String open({required Object name}) => 'Open ${name}\'s profile';
+
+	/// en: 'On ${name}'s account'
+	String onAccount({required Object name}) => 'On ${name}\'s account';
+
+	/// en: 'Listening to ${title}'
+	String listening({required Object title}) => 'Listening to ${title}';
+
+	/// en: 'Watching something'
+	String get watchingSomething => 'Watching something';
+
+	/// en: 'Paused'
+	String get paused => 'Paused';
+
+	/// en: 'In the app'
+	String get online => 'In the app';
+
+	/// en: 'Watched ${title}'
+	String watched({required Object title}) => 'Watched ${title}';
+
+	/// en: 'Stopped in ${title}'
+	String stopped({required Object title}) => 'Stopped in ${title}';
+
+	/// en: '${time} ago'
+	String ago({required Object time}) => '${time} ago';
+
+	/// en: 'just now'
+	String get justNow => 'just now';
+
+	/// en: 'Last here ${when}'
+	String seen({required Object when}) => 'Last here ${when}';
+
+	/// en: 'Nothing watched yet'
+	String get never => 'Nothing watched yet';
+
+	/// en: 'Private profile'
+	String get private => 'Private profile';
+
+	/// en: '${name} keeps what they watch to themselves.'
+	String privateHint({required Object name}) => '${name} keeps what they watch to themselves.';
+
+	/// en: 'Public profile'
+	String get publicProfile => 'Public profile';
+
+	/// en: 'Everyone on this server sees what you watch, your hours and your badges.'
+	String get publicOn => 'Everyone on this server sees what you watch, your hours and your badges.';
+
+	/// en: 'Others only see your name and picture.'
+	String get publicOff => 'Others only see your name and picture.';
+
+	/// en: 'That could not be saved, so nothing has changed. Try again.'
+	String get publicFailed => 'That could not be saved, so nothing has changed. Try again.';
+
+	/// en: 'Everyone on this server can now see what you watch. You can turn it off here.'
+	String get notice => 'Everyone on this server can now see what you watch. You can turn it off here.';
+
+	/// en: 'Your profile is public now. Turn it off in Friends.'
+	String get noticeShort => 'Your profile is public now. Turn it off in Friends.';
+
+	/// en: 'Watching since ${date}'
+	String since({required Object date}) => 'Watching since ${date}';
+
+	/// en: 'watched in total'
+	String get inTotal => 'watched in total';
+
+	/// en: 'in the last 7 days'
+	String get thisWeek => 'in the last 7 days';
+
+	/// en: 'films'
+	String get films => 'films';
+
+	/// en: 'episodes'
+	String get episodes => 'episodes';
+
+	/// en: 'Series'
+	String get series => 'Series';
+
+	/// en: '${seen} of ${total} episodes'
+	String episodesSeen({required Object seen, required Object total}) => '${seen} of ${total} episodes';
+
+	/// en: 'All ${total} episodes watched'
+	String allSeen({required Object total}) => 'All ${total} episodes watched';
+
+	/// en: 'Recently watched'
+	String get recent => 'Recently watched';
+
+	/// en: 'You both watched'
+	String get both => 'You both watched';
+
+	/// en: 'Favourites'
+	String get favorites => 'Favourites';
+
+	/// en: 'Last 12 months'
+	String get months => 'Last 12 months';
+
+	/// en: 'Watches most'
+	String get genres => 'Watches most';
+
+	/// en: 'Go to ${title}'
+	String seeTitle({required Object title}) => 'Go to ${title}';
+
+	/// en: 'Nothing here yet'
+	String get emptyProfile => 'Nothing here yet';
+
+	/// en: 'What ${name} watches shows up here.'
+	String emptyProfileHint({required Object name}) => 'What ${name} watches shows up here.';
+
+	/// en: 'This could not be loaded.'
+	String get failed => 'This could not be loaded.';
+
+	/// en: 'This person is no longer on the server.'
+	String get gone => 'This person is no longer on the server.';
+
+	/// en: 'Profiles are not turned on yet'
+	String get notReady => 'Profiles are not turned on yet';
+
+	/// en: 'Whoever runs the server can turn them on from this page.'
+	String get notReadyHint => 'Whoever runs the server can turn them on from this page.';
+
+	/// en: 'Your server needs a small add-on so that accounts can see each other. It only reads what people watch and changes nothing in your library.'
+	String get setUpHint => 'Your server needs a small add-on so that accounts can see each other. It only reads what people watch and changes nothing in your library.';
+
+	/// en: 'Turn on'
+	String get setUp => 'Turn on';
+
+	/// en: 'Turn on profiles?'
+	String get setUpQuestion => 'Turn on profiles?';
+
+	/// en: 'Jellyfin installs the add-on and restarts. Anything playing stops for about a minute.'
+	String get setUpWarning => 'Jellyfin installs the add-on and restarts. Anything playing stops for about a minute.';
+
+	/// en: 'Installing the add-on'
+	String get installing => 'Installing the add-on';
+
+	/// en: 'Waiting for Jellyfin to come back'
+	String get restarting => 'Waiting for Jellyfin to come back';
+
+	/// en: 'The add-on could not be installed. Check that your server can reach the internet and try again.'
+	String get setUpFailed => 'The add-on could not be installed. Check that your server can reach the internet and try again.';
+
+	/// en: 'Jellyfin has not come back yet. Look at the server, then try again.'
+	String get setUpLate => 'Jellyfin has not come back yet. Look at the server, then try again.';
+
+	/// en: 'Profiles are on'
+	String get setUpDone => 'Profiles are on';
+}
+
+// Path: badges
+class Translations$badges$en {
+	Translations$badges$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Badges'
+	String get title => 'Badges';
+
+	/// en: '${earned} of ${total}'
+	String count({required Object earned, required Object total}) => '${earned} of ${total}';
+
+	/// en: 'No badges yet'
+	String get none => 'No badges yet';
+
+	/// en: 'They turn up on their own while you watch.'
+	String get noneHint => 'They turn up on their own while you watch.';
+
+	/// en: 'Still to get'
+	String get toGet => 'Still to get';
+
+	/// en: 'New badge'
+	String get newOne => 'New badge';
+
+	/// en: '${n} new badges'
+	String newOnes({required Object n}) => '${n} new badges';
+
+	/// en: 'For what you have watched and done so far'
+	String get newOnesHint => 'For what you have watched and done so far';
+
+	/// en: 'Earned on ${date}'
+	String earned({required Object date}) => 'Earned on ${date}';
+
+	/// en: 'Earned on ${date} with ${title}'
+	String earnedWith({required Object date, required Object title}) => 'Earned on ${date} with ${title}';
+
+	/// en: 'Not earned yet'
+	String get notYet => 'Not earned yet';
+
+	/// en: 'Secret'
+	String get secret => 'Secret';
+
+	/// en: 'You will know what it is for once you have it.'
+	String get secretHint => 'You will know what it is for once you have it.';
+
+	late final Translations$badges$yesOrNo$en yesOrNo = Translations$badges$yesOrNo$en.internal(_root);
+	late final Translations$badges$seasonInADay$en seasonInADay = Translations$badges$seasonInADay$en.internal(_root);
+	late final Translations$badges$tripleBill$en tripleBill = Translations$badges$tripleBill$en.internal(_root);
+	late final Translations$badges$nightOwl$en nightOwl = Translations$badges$nightOwl$en.internal(_root);
+	late final Translations$badges$earlyBird$en earlyBird = Translations$badges$earlyBird$en.internal(_root);
+	late final Translations$badges$lightsOn$en lightsOn = Translations$badges$lightsOn$en.internal(_root);
+	late final Translations$badges$ironBladder$en ironBladder = Translations$badges$ironBladder$en.internal(_root);
+	late final Translations$badges$olderThanTv$en olderThanTv = Translations$badges$olderThanTv$en.internal(_root);
+	late final Translations$badges$eatsAnything$en eatsAnything = Translations$badges$eatsAnything$en.internal(_root);
+	late final Translations$badges$popcornForDinner$en popcornForDinner = Translations$badges$popcornForDinner$en.internal(_root);
+	late final Translations$badges$nowWhat$en nowWhat = Translations$badges$nowWhat$en.internal(_root);
+	late final Translations$badges$makeAWish$en makeAWish = Translations$badges$makeAWish$en.internal(_root);
+	late final Translations$badges$inGoodCompany$en inGoodCompany = Translations$badges$inGoodCompany$en.internal(_root);
+	late final Translations$badges$likeSardines$en likeSardines = Translations$badges$likeSardines$en.internal(_root);
+	late final Translations$badges$toldYouSo$en toldYouSo = Translations$badges$toldYouSo$en.internal(_root);
+	late final Translations$badges$finishItTomorrow$en finishItTomorrow = Translations$badges$finishItTomorrow$en.internal(_root);
+	late final Translations$badges$theUsual$en theUsual = Translations$badges$theUsual$en.internal(_root);
+	late final Translations$badges$hidingFromTheFamily$en hidingFromTheFamily = Translations$badges$hidingFromTheFamily$en.internal(_root);
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$en {
 	Translations$appIcon$names$en.internal(this._root);
@@ -9297,6 +9543,276 @@ class Translations$finishLine$when$en {
 	String get tomorrow => 'tomorrow';
 }
 
+// Path: badges.yesOrNo
+class Translations$badges$yesOrNo$en {
+	Translations$badges$yesOrNo$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Judge and jury'
+	String get name => 'Judge and jury';
+
+	/// en: 'Say yes or no to 100 titles on the Requests page.'
+	String get how => 'Say yes or no to 100 titles on the Requests page.';
+}
+
+// Path: badges.seasonInADay
+class Translations$badges$seasonInADay$en {
+	Translations$badges$seasonInADay$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Just one more'
+	String get name => 'Just one more';
+
+	/// en: 'Watch a whole season in 24 hours.'
+	String get how => 'Watch a whole season in 24 hours.';
+}
+
+// Path: badges.tripleBill
+class Translations$badges$tripleBill$en {
+	Translations$badges$tripleBill$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Triple bill'
+	String get name => 'Triple bill';
+
+	/// en: 'Watch three films in 24 hours.'
+	String get how => 'Watch three films in 24 hours.';
+}
+
+// Path: badges.nightOwl
+class Translations$badges$nightOwl$en {
+	Translations$badges$nightOwl$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Night owl'
+	String get name => 'Night owl';
+
+	/// en: 'Be watching between two and five in the morning.'
+	String get how => 'Be watching between two and five in the morning.';
+}
+
+// Path: badges.earlyBird
+class Translations$badges$earlyBird$en {
+	Translations$badges$earlyBird$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Sunny side up'
+	String get name => 'Sunny side up';
+
+	/// en: 'Be watching before eight in the morning.'
+	String get how => 'Be watching before eight in the morning.';
+}
+
+// Path: badges.lightsOn
+class Translations$badges$lightsOn$en {
+	Translations$badges$lightsOn$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Lights on, please'
+	String get name => 'Lights on, please';
+
+	/// en: 'Watch some horror after midnight.'
+	String get how => 'Watch some horror after midnight.';
+}
+
+// Path: badges.ironBladder
+class Translations$badges$ironBladder$en {
+	Translations$badges$ironBladder$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Iron bladder'
+	String get name => 'Iron bladder';
+
+	/// en: 'Watch a film of three hours or more to the end.'
+	String get how => 'Watch a film of three hours or more to the end.';
+}
+
+// Path: badges.olderThanTv
+class Translations$badges$olderThanTv$en {
+	Translations$badges$olderThanTv$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Golden oldie'
+	String get name => 'Golden oldie';
+
+	/// en: 'Watch a film from before 1970.'
+	String get how => 'Watch a film from before 1970.';
+}
+
+// Path: badges.eatsAnything
+class Translations$badges$eatsAnything$en {
+	Translations$badges$eatsAnything$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Eats anything'
+	String get name => 'Eats anything';
+
+	/// en: 'Watch something from 15 different genres.'
+	String get how => 'Watch something from 15 different genres.';
+}
+
+// Path: badges.popcornForDinner
+class Translations$badges$popcornForDinner$en {
+	Translations$badges$popcornForDinner$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Popcorn for dinner'
+	String get name => 'Popcorn for dinner';
+
+	/// en: 'Watch 100 films.'
+	String get how => 'Watch 100 films.';
+}
+
+// Path: badges.nowWhat
+class Translations$badges$nowWhat$en {
+	Translations$badges$nowWhat$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Now what?'
+	String get name => 'Now what?';
+
+	/// en: 'Finish a series of 40 episodes or more.'
+	String get how => 'Finish a series of 40 episodes or more.';
+}
+
+// Path: badges.makeAWish
+class Translations$badges$makeAWish$en {
+	Translations$badges$makeAWish$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Make a wish'
+	String get name => 'Make a wish';
+
+	/// en: 'Request ten titles.'
+	String get how => 'Request ten titles.';
+}
+
+// Path: badges.inGoodCompany
+class Translations$badges$inGoodCompany$en {
+	Translations$badges$inGoodCompany$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'In good company'
+	String get name => 'In good company';
+
+	/// en: 'Watch something with a friend in Watch Together.'
+	String get how => 'Watch something with a friend in Watch Together.';
+}
+
+// Path: badges.likeSardines
+class Translations$badges$likeSardines$en {
+	Translations$badges$likeSardines$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Packed like sardines'
+	String get name => 'Packed like sardines';
+
+	/// en: 'Be five or more in one Watch Together room.'
+	String get how => 'Be five or more in one Watch Together room.';
+}
+
+// Path: badges.toldYouSo
+class Translations$badges$toldYouSo$en {
+	Translations$badges$toldYouSo$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Told you so'
+	String get name => 'Told you so';
+
+	/// en: 'Win a movie night vote with your own suggestion.'
+	String get how => 'Win a movie night vote with your own suggestion.';
+}
+
+// Path: badges.finishItTomorrow
+class Translations$badges$finishItTomorrow$en {
+	Translations$badges$finishItTomorrow$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'I'll finish it tomorrow'
+	String get name => 'I\'ll finish it tomorrow';
+
+	/// en: 'Leave ten titles halfway.'
+	String get how => 'Leave ten titles halfway.';
+}
+
+// Path: badges.theUsual
+class Translations$badges$theUsual$en {
+	Translations$badges$theUsual$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The usual'
+	String get name => 'The usual';
+
+	/// en: 'Press play on the same title ten times.'
+	String get how => 'Press play on the same title ten times.';
+}
+
+// Path: badges.hidingFromTheFamily
+class Translations$badges$hidingFromTheFamily$en {
+	Translations$badges$hidingFromTheFamily$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Hiding from the family'
+	String get name => 'Hiding from the family';
+
+	/// en: 'Watch something on Christmas Day.'
+	String get how => 'Watch something on Christmas Day.';
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -10924,6 +11440,7 @@ extension on Translations {
 			'requests.askFailed' => ({required Object title}) => '${title} could not be requested',
 			'requests.pileEmpty' => 'You have seen them all for now',
 			'requests.pileAgain' => 'Show the skipped ones again',
+			'requests.pileSurprise' => 'Something different',
 			'alerts.title' => 'New episodes',
 			'alerts.episode' => ({required Object code}) => 'New episode: ${code}',
 			'alerts.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} new episode', other: '${n} new episodes', ), 
@@ -11358,9 +11875,9 @@ extension on Translations {
 			'downloads.deleteSyncRuleDownloadsDescription' => 'Downloads used by another sync rule or profile will be kept.',
 			'downloads.syncRuleCreated' => ({required Object count}) => 'Sync rule created — keeping ${count} unwatched episodes',
 			'downloads.syncRuleUpdated' => 'Sync rule updated',
-			'downloads.syncRuleRemoved' => 'Sync rule removed',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.syncRuleRemoved' => 'Sync rule removed',
 			'downloads.syncRuleAndDownloadsRemoved' => 'Sync rule and associated downloads removed',
 			'downloads.syncRuleCleanupBusy' => 'Sync rules are currently updating. Try again in a moment.',
 			'downloads.syncRuleCleanupUnavailable' => 'Associated downloads could not be identified safely. Reconnect the server and try again, or remove the rule without deleting downloads.',
@@ -11872,9 +12389,9 @@ extension on Translations {
 			'discord.join' => 'Join Watch Together',
 			'discord.offerTitle' => 'Show what you watch on Discord?',
 			'discord.offer' => 'While the app is open, your Discord status shows the title and its poster, how far in you are and when it ends. In a Watch Together room it also has a button to join, for anyone who can see your status. You can change this at any time in Settings, under Services.',
-			'discord.offerAccept' => 'Show it',
 			_ => null,
 		} ?? switch (path) {
+			'discord.offerAccept' => 'Show it',
 			'yearReview.title' => 'Year in review',
 			'yearReview.yours' => ({required Object year}) => 'Your ${year}',
 			'yearReview.everything' => 'Everything so far',
@@ -11978,6 +12495,110 @@ extension on Translations {
 			'finishLine.usualPace' => 'Back to my own pace',
 			'finishLine.setting' => 'When you finish a series',
 			'finishLine.settingDescription' => 'Show on a series\' page when you finish it and how long that takes',
+			'people.title' => 'Friends',
+			'people.profile' => 'My profile',
+			'people.you' => 'You',
+			'people.watchingNow' => 'Watching now',
+			'people.everyone' => 'Everyone',
+			'people.nobodyWatching' => 'Nobody else is watching right now.',
+			'people.open' => ({required Object name}) => 'Open ${name}\'s profile',
+			'people.onAccount' => ({required Object name}) => 'On ${name}\'s account',
+			'people.listening' => ({required Object title}) => 'Listening to ${title}',
+			'people.watchingSomething' => 'Watching something',
+			'people.paused' => 'Paused',
+			'people.online' => 'In the app',
+			'people.watched' => ({required Object title}) => 'Watched ${title}',
+			'people.stopped' => ({required Object title}) => 'Stopped in ${title}',
+			'people.ago' => ({required Object time}) => '${time} ago',
+			'people.justNow' => 'just now',
+			'people.seen' => ({required Object when}) => 'Last here ${when}',
+			'people.never' => 'Nothing watched yet',
+			'people.private' => 'Private profile',
+			'people.privateHint' => ({required Object name}) => '${name} keeps what they watch to themselves.',
+			'people.publicProfile' => 'Public profile',
+			'people.publicOn' => 'Everyone on this server sees what you watch, your hours and your badges.',
+			'people.publicOff' => 'Others only see your name and picture.',
+			'people.publicFailed' => 'That could not be saved, so nothing has changed. Try again.',
+			'people.notice' => 'Everyone on this server can now see what you watch. You can turn it off here.',
+			'people.noticeShort' => 'Your profile is public now. Turn it off in Friends.',
+			'people.since' => ({required Object date}) => 'Watching since ${date}',
+			'people.inTotal' => 'watched in total',
+			'people.thisWeek' => 'in the last 7 days',
+			'people.films' => 'films',
+			'people.episodes' => 'episodes',
+			'people.series' => 'Series',
+			'people.episodesSeen' => ({required Object seen, required Object total}) => '${seen} of ${total} episodes',
+			'people.allSeen' => ({required Object total}) => 'All ${total} episodes watched',
+			'people.recent' => 'Recently watched',
+			'people.both' => 'You both watched',
+			'people.favorites' => 'Favourites',
+			'people.months' => 'Last 12 months',
+			'people.genres' => 'Watches most',
+			'people.seeTitle' => ({required Object title}) => 'Go to ${title}',
+			'people.emptyProfile' => 'Nothing here yet',
+			'people.emptyProfileHint' => ({required Object name}) => 'What ${name} watches shows up here.',
+			'people.failed' => 'This could not be loaded.',
+			'people.gone' => 'This person is no longer on the server.',
+			'people.notReady' => 'Profiles are not turned on yet',
+			'people.notReadyHint' => 'Whoever runs the server can turn them on from this page.',
+			'people.setUpHint' => 'Your server needs a small add-on so that accounts can see each other. It only reads what people watch and changes nothing in your library.',
+			'people.setUp' => 'Turn on',
+			'people.setUpQuestion' => 'Turn on profiles?',
+			'people.setUpWarning' => 'Jellyfin installs the add-on and restarts. Anything playing stops for about a minute.',
+			'people.installing' => 'Installing the add-on',
+			'people.restarting' => 'Waiting for Jellyfin to come back',
+			'people.setUpFailed' => 'The add-on could not be installed. Check that your server can reach the internet and try again.',
+			'people.setUpLate' => 'Jellyfin has not come back yet. Look at the server, then try again.',
+			'people.setUpDone' => 'Profiles are on',
+			'badges.title' => 'Badges',
+			'badges.count' => ({required Object earned, required Object total}) => '${earned} of ${total}',
+			'badges.none' => 'No badges yet',
+			'badges.noneHint' => 'They turn up on their own while you watch.',
+			'badges.toGet' => 'Still to get',
+			'badges.newOne' => 'New badge',
+			'badges.newOnes' => ({required Object n}) => '${n} new badges',
+			'badges.newOnesHint' => 'For what you have watched and done so far',
+			'badges.earned' => ({required Object date}) => 'Earned on ${date}',
+			'badges.earnedWith' => ({required Object date, required Object title}) => 'Earned on ${date} with ${title}',
+			'badges.notYet' => 'Not earned yet',
+			'badges.secret' => 'Secret',
+			'badges.secretHint' => 'You will know what it is for once you have it.',
+			'badges.yesOrNo.name' => 'Judge and jury',
+			'badges.yesOrNo.how' => 'Say yes or no to 100 titles on the Requests page.',
+			'badges.seasonInADay.name' => 'Just one more',
+			'badges.seasonInADay.how' => 'Watch a whole season in 24 hours.',
+			'badges.tripleBill.name' => 'Triple bill',
+			'badges.tripleBill.how' => 'Watch three films in 24 hours.',
+			'badges.nightOwl.name' => 'Night owl',
+			'badges.nightOwl.how' => 'Be watching between two and five in the morning.',
+			'badges.earlyBird.name' => 'Sunny side up',
+			'badges.earlyBird.how' => 'Be watching before eight in the morning.',
+			'badges.lightsOn.name' => 'Lights on, please',
+			'badges.lightsOn.how' => 'Watch some horror after midnight.',
+			'badges.ironBladder.name' => 'Iron bladder',
+			'badges.ironBladder.how' => 'Watch a film of three hours or more to the end.',
+			'badges.olderThanTv.name' => 'Golden oldie',
+			'badges.olderThanTv.how' => 'Watch a film from before 1970.',
+			'badges.eatsAnything.name' => 'Eats anything',
+			'badges.eatsAnything.how' => 'Watch something from 15 different genres.',
+			'badges.popcornForDinner.name' => 'Popcorn for dinner',
+			'badges.popcornForDinner.how' => 'Watch 100 films.',
+			'badges.nowWhat.name' => 'Now what?',
+			'badges.nowWhat.how' => 'Finish a series of 40 episodes or more.',
+			'badges.makeAWish.name' => 'Make a wish',
+			'badges.makeAWish.how' => 'Request ten titles.',
+			'badges.inGoodCompany.name' => 'In good company',
+			'badges.inGoodCompany.how' => 'Watch something with a friend in Watch Together.',
+			'badges.likeSardines.name' => 'Packed like sardines',
+			'badges.likeSardines.how' => 'Be five or more in one Watch Together room.',
+			'badges.toldYouSo.name' => 'Told you so',
+			'badges.toldYouSo.how' => 'Win a movie night vote with your own suggestion.',
+			'badges.finishItTomorrow.name' => 'I\'ll finish it tomorrow',
+			'badges.finishItTomorrow.how' => 'Leave ten titles halfway.',
+			'badges.theUsual.name' => 'The usual',
+			'badges.theUsual.how' => 'Press play on the same title ten times.',
+			'badges.hidingFromTheFamily.name' => 'Hiding from the family',
+			'badges.hidingFromTheFamily.how' => 'Watch something on Christmas Day.',
 			_ => null,
 		};
 	}

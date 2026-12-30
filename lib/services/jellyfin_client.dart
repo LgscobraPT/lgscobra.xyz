@@ -95,6 +95,9 @@ import 'subtitle_preference.dart';
 import 'track_selection_service.dart';
 import 'video_decode_capabilities.dart';
 import '../mpv/mpv.dart';
+import '../app_config.dart';
+import '../people/people.dart';
+import '../people/people_source.dart';
 import '../profiles/viewer_history.dart';
 import '../watch_together/services/vote_board.dart';
 import 'sign_in_posters.dart';
@@ -103,6 +106,7 @@ import '../utils/codec_utils.dart';
 
 part 'jellyfin_client/parts/viewer_profiles.dart';
 part 'jellyfin_client/parts/vote_board.dart';
+part 'jellyfin_client/parts/people.dart';
 part 'jellyfin_client/parts/shelves.dart';
 part 'jellyfin_client/parts/series_progress.dart';
 part 'jellyfin_client/parts/time_pick.dart';
@@ -200,6 +204,7 @@ mixin _JellyfinClientInternals on MediaServerCacheMixin {
   Future<List<Map<String, dynamic>>?> _viewerRows(String path, Map<String, dynamic> query, {AbortController? abort});
   Future<void> _markForViewer(ViewerHistory history, MediaItem item, {required bool played});
   Future<void> _pingPlaySession(String? playSessionId);
+  void _tellPeople(String? itemId, {Duration position, bool isPaused});
 
   /// Row metadata Jellyfin volunteers on `/Items` list responses but Emby
   /// withholds unless it is named in `Fields`.
@@ -293,6 +298,7 @@ class JellyfinClient
         _JellyfinClientInternals,
         _JellyfinViewerMethods,
         _JellyfinVoteBoardMethods,
+        _JellyfinPeopleMethods,
         _JellyfinShelfMethods,
         _JellyfinYearReviewMethods,
         _JellyfinTimePickMethods,
@@ -313,6 +319,7 @@ class JellyfinClient
         SeasonEpisodePagingClient,
         MediaDeletionPermissionClient,
         ScopedMediaServerClient,
+        PeopleSource,
         GracefullyCloseable {
   JellyfinClient._({required this._connection, required this._http, FavoriteChannelsRepository? favoritesRepository})
     : _favoritesRepository = favoritesRepository ?? const SharedPreferencesFavoriteChannelsRepository(),

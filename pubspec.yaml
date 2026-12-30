@@ -1,7 +1,7 @@
 name: plezy
 description: "A beautiful Plex and Jellyfin client for Flutter"
 publish_to: "none"
-version: 2.47.1+190
+version: 2.48.0+191
 
 environment:
   # Dart floor stays 3.12: freezed 3.x emits `final` constructor parameters,
@@ -169,6 +169,8 @@ flutter:
     - assets/trailer/
     - assets/player_icons/
     - assets/rating_icons/
+    # Drawn by scripts/codegen/draw_badges.py.
+    - assets/badges/
     # App icon picker thumbnails; scripts/codegen/generate_app_icons.py renders them from
     # assets/app_icons/source, which stays out of the bundle.
     - assets/app_icons/previews/

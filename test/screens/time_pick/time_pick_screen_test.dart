@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:ui' show PointerDeviceKind;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -5,11 +8,13 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/media_item.dart';
+import 'package:plezy/media/media_item_types.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/media/time_pick.dart';
 import 'package:plezy/screens/time_pick/evening_line.dart';
 import 'package:plezy/screens/time_pick/time_pick_invite.dart';
 import 'package:plezy/screens/time_pick/time_pick_screen.dart';
+import 'package:plezy/widgets/optimized_media_image.dart';
 
 import '../../test_helpers/media_items.dart';
 import '../../test_helpers/prefs.dart';
@@ -60,6 +65,16 @@ Future<TimePicker> _picker() async {
   final server = _Server();
   return TimePicker(source: server, titles: await server.fetchTimedTitles(const []));
 }
+
+MediaItem _title(String name, int minutes, {MediaKind kind = MediaKind.movie}) => testMediaItem(
+  id: name,
+  kind: kind,
+  title: kind == MediaKind.episode ? 'Part 1' : name,
+  grandparentTitle: kind == MediaKind.episode ? name : null,
+  grandparentArtPath: kind == MediaKind.episode ? '/art/$name' : null,
+  artPath: '/art/$name',
+  durationMs: Duration(minutes: minutes).inMilliseconds,
+);
 
 void main() {
   setUpAll(() => initializeDateFormatting('en'));
@@ -227,21 +242,159 @@ void main() {
     expect(find.text('Play'), findsOneWidget);
   });
 
-  testWidgets('home asks how much time there is and says until when', (tester) async {
-    await show(tester, Scaffold(body: TimePickInvite(now: () => DateTime(2026, 12, 30, 23, 15))));
-    expect(find.text('How much time do you have?'), findsOneWidget);
-    expect(find.text('1h 30min'), findsOneWidget);
-    expect(find.text('until 00:45'), findsOneWidget);
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
-
-  testWidgets('home fits a narrow phone', (tester) async {
+  testWidgets('begins with the title it was opened from, before the server has answered', (tester) async {
+    final answer = Completer<TimePicker>();
     await show(
       tester,
-      Scaffold(body: TimePickInvite(now: () => DateTime(2026, 12, 30, 23, 15))),
-      size: const Size(320, 640),
+      TimePickScreen(
+        first: _title('Charlie', 88),
+        load: () => answer.future,
+        now: () => DateTime(2026, 12, 30, 21),
+        seed: 1,
+      ),
     );
-    expect(find.text('30min'), findsOneWidget);
-    await tester.pumpWidget(const SizedBox.shrink());
+    expect(find.text('Charlie'), findsOneWidget);
+    expect(find.text('Ends at 22:28'), findsOneWidget);
+    expect(find.text('Play'), findsOneWidget);
+
+    answer.complete(await _picker());
+    await tester.pumpAndSettle();
+    expect(find.text('Charlie'), findsOneWidget);
+    expect(find.text('Also done in time'), findsOneWidget);
+
+    // It has nothing to say once something else is asked for.
+    await tester.tap(find.text('A laugh'));
+    await tester.pumpAndSettle();
+    expect(find.text('Charlie'), findsNothing);
+  });
+
+  group('home', () {
+    final titles = [
+      _title('Short', 24, kind: MediaKind.episode),
+      _title('Hour', 58),
+      _title('Evening', 88),
+      _title('Long', 140),
+      _title('Longest', 172),
+      _title('Endless', 260),
+    ];
+
+    Future<void> showHome(WidgetTester tester, {Size size = const Size(1440, 810), List<MediaItem>? shown}) async {
+      await show(
+        tester,
+        Scaffold(
+          body: SingleChildScrollView(
+            child: TimePickInvite(
+              titles: shown ?? titles,
+              clientFor: (_) => null,
+              now: () => DateTime(2026, 12, 30, 21, 15),
+              seed: 1,
+            ),
+          ),
+        ),
+        size: size,
+      );
+      addTearDown(() => tester.pumpWidget(const SizedBox.shrink()));
+    }
+
+    Finder picture(String name) =>
+        find.byWidgetPredicate((widget) => widget is OptimizedMediaImage && widget.imagePath == '/art/$name');
+
+    testWidgets('asks how much time there is and shows what ends in it', (tester) async {
+      await showHome(tester);
+      expect(find.text('How much time do you have?'), findsOneWidget);
+      expect(find.text('until 22:45'), findsOneWidget);
+      expect(find.text('Evening'), findsOneWidget);
+      expect(find.text('Ends at 22:43'), findsOneWidget);
+      // Each further along than the one before.
+      final places = [
+        for (final name in ['Short', 'Hour', 'Evening', 'Long', 'Longest']) tester.getCenter(picture(name)).dx,
+      ];
+      expect(places, [...places]..sort());
+      expect(picture('Endless'), findsNothing);
+    });
+
+    testWidgets('pointing at a picture lights it, and a click opens the page with it', (tester) async {
+      await showHome(tester);
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer(location: Offset.zero);
+      addTearDown(mouse.removePointer);
+      for (final (name, end) in [('Long', '23:35'), ('Hour', '22:13'), ('Longest', '00:07')]) {
+        await mouse.moveTo(tester.getCenter(picture(name)));
+        await tester.pumpAndSettle();
+        expect(find.text(name), findsOneWidget);
+        expect(find.text('Ends at $end'), findsOneWidget);
+      }
+      expect(find.byType(TimePickScreen), findsNothing);
+
+      await mouse.moveTo(tester.getCenter(picture('Long')));
+      await tester.pumpAndSettle();
+      await tester.tapAt(tester.getCenter(picture('Long')), kind: PointerDeviceKind.mouse);
+      await tester.pump();
+      final page = tester.widget<TimePickScreen>(find.byType(TimePickScreen, skipOffstage: false));
+      expect(page.first?.id, 'Long');
+      expect(page.available, greaterThanOrEqualTo(const Duration(minutes: 140)));
+      expect(page.available, lessThan(const Duration(minutes: 172)));
+    });
+
+    testWidgets('the words leave the time alone and open the page too', (tester) async {
+      await showHome(tester);
+      await tester.tap(find.text('How much time do you have?'));
+      await tester.pump();
+      final page = tester.widget<TimePickScreen>(find.byType(TimePickScreen, skipOffstage: false));
+      expect(page.available, kUsualTime);
+      expect(page.first?.id, 'Evening');
+    });
+
+    testWidgets('with less time than anything takes it says so', (tester) async {
+      await showHome(tester, shown: titles.where((title) => title.isMovie).toList());
+      final line = tester.getRect(find.byType(EveningLine));
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer(location: line.bottomLeft + const Offset(150, -30));
+      addTearDown(mouse.removePointer);
+      await mouse.moveTo(line.bottomLeft + const Offset(160, -30));
+      await tester.pumpAndSettle();
+      expect(find.text('until 21:40'), findsOneWidget);
+      expect(find.text('Nothing like that ends before 21:40.'), findsOneWidget);
+    });
+
+    testWidgets('a finger scrolls past it, and picks a time by dragging along it', (tester) async {
+      await showHome(tester, size: const Size(390, 300));
+      final knob = tester.getCenter(find.text('until 22:45'));
+      await tester.dragFrom(knob, const Offset(0, -60));
+      await tester.pumpAndSettle();
+      expect(find.text('until 22:45'), findsOneWidget);
+      expect(find.byType(TimePickScreen), findsNothing);
+
+      final finger = await tester.startGesture(tester.getCenter(find.text('until 22:45')));
+      await finger.moveBy(const Offset(40, 0));
+      await finger.moveBy(const Offset(60, 0));
+      await tester.pumpAndSettle();
+      expect(find.text('Evening'), findsNothing);
+      expect(find.byType(TimePickScreen), findsNothing);
+      await finger.up();
+      await tester.pump();
+      expect(find.byType(TimePickScreen, skipOffstage: false), findsOneWidget);
+    });
+
+    testWidgets('without any picture there is still the line', (tester) async {
+      await showHome(tester, shown: const []);
+      expect(find.text('How much time do you have?'), findsOneWidget);
+      expect(find.text('until 22:45'), findsOneWidget);
+      expect(find.byType(OptimizedMediaImage), findsNothing);
+      expect(tester.getSize(find.byType(TimePickInvite)).height, lessThan(190));
+      expect(
+        tester.getRect(find.text('How much time do you have?')).overlaps(tester.getRect(find.text('until 22:45'))),
+        isFalse,
+      );
+    });
+
+    for (final size in const [Size(320, 640), Size(740, 360), Size(800, 600), Size(1280, 720), Size(2560, 1370)]) {
+      testWidgets('fits ${size.width.toInt()} x ${size.height.toInt()}', (tester) async {
+        final long = _title('A name that goes on for a good while and then for a while more, until the end', 88);
+        await showHome(tester, size: size, shown: [long]);
+        expect(find.text(long.title!), findsOneWidget);
+        expect(find.text('Ends at 22:43').hitTestable(), findsOneWidget);
+      });
+    }
   });
 }

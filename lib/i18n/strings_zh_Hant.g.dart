@@ -1653,6 +1653,7 @@ class _Translations$requests$zh_Hant extends Translations$requests$zh {
 	@override String askFailed({required Object title}) => '無法請求${title}';
 	@override String get pileEmpty => '暫時都看完了';
 	@override String get pileAgain => '再次顯示略過的';
+	@override String get pileSurprise => '換個口味';
 }
 
 // Path: liveTv
@@ -5090,6 +5091,7 @@ extension on TranslationsZhHant {
 			'requests.askFailed' => ({required Object title}) => '無法請求${title}',
 			'requests.pileEmpty' => '暫時都看完了',
 			'requests.pileAgain' => '再次顯示略過的',
+			'requests.pileSurprise' => '換個口味',
 			'liveTv.title' => '直播電視',
 			'liveTv.guide' => '節目表指南',
 			'liveTv.noChannels' => '沒有可用的頻道',
@@ -5143,9 +5145,9 @@ extension on TranslationsZhHant {
 			'liveTv.noScheduledRecordings' => '沒有排程的錄製任務',
 			'liveTv.manageRecording' => '管理錄製',
 			'liveTv.cancelRecording' => '取消錄製',
-			'liveTv.cancelRecordingTitle' => '取消此次錄製？',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.cancelRecordingTitle' => '取消此次錄製？',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '將不再錄製 ${title}。',
 			'liveTv.deleteRule' => '刪除規則',
 			'liveTv.deleteRuleTitle' => '刪除錄製規則？',
@@ -5657,9 +5659,9 @@ extension on TranslationsZhHant {
 			'performanceOverlay.tunneling' => '通道模式',
 			'performanceOverlay.passthrough' => '直通',
 			'performanceOverlay.aspect' => '寬高比',
-			'performanceOverlay.rotation' => '旋轉角度',
 			_ => null,
 		} ?? switch (path) {
+			'performanceOverlay.rotation' => '旋轉角度',
 			'performanceOverlay.dvSource' => 'DV 來源',
 			'performanceOverlay.dvPath' => 'DV 路徑',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision 解碼器',

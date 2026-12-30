@@ -1660,6 +1660,7 @@ class _Translations$requests$kk extends Translations$requests$en {
 	@override String askFailed({required Object title}) => '${title} сұралмады';
 	@override String get pileEmpty => 'Әзірге бәрін көрдіңіз';
 	@override String get pileAgain => 'Өткізілгендерді қайта көрсету';
+	@override String get pileSurprise => 'Басқаша бірдеңе';
 }
 
 // Path: liveTv
@@ -5106,6 +5107,7 @@ extension on TranslationsKk {
 			'requests.askFailed' => ({required Object title}) => '${title} сұралмады',
 			'requests.pileEmpty' => 'Әзірге бәрін көрдіңіз',
 			'requests.pileAgain' => 'Өткізілгендерді қайта көрсету',
+			'requests.pileSurprise' => 'Басқаша бірдеңе',
 			'liveTv.title' => 'Тікелей TV',
 			'liveTv.guide' => 'Телебағдарлама',
 			'liveTv.noChannels' => 'Қолжетімді арналар жоқ',
@@ -5159,9 +5161,9 @@ extension on TranslationsKk {
 			'liveTv.noScheduledRecordings' => 'Жоспарланған жазбалар жоқ',
 			'liveTv.manageRecording' => 'Жазбаны басқару',
 			'liveTv.cancelRecording' => 'Жазудан бас тарту',
-			'liveTv.cancelRecordingTitle' => 'Жазу тоқтатылсын ба?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.cancelRecordingTitle' => 'Жазу тоқтатылсын ба?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} енді жазылмайды.',
 			'liveTv.deleteRule' => 'Ережені өшіру',
 			'liveTv.deleteRuleTitle' => 'Жазу ережесі өшірілсін бе?',
@@ -5673,9 +5675,9 @@ extension on TranslationsKk {
 			'performanceOverlay.tunneling' => 'Туннельдеу',
 			'performanceOverlay.passthrough' => 'Тікелей өткізу',
 			'performanceOverlay.aspect' => 'Қатынас',
-			'performanceOverlay.rotation' => 'Бұрылыс',
 			_ => null,
 		} ?? switch (path) {
+			'performanceOverlay.rotation' => 'Бұрылыс',
 			'performanceOverlay.dvSource' => 'DV дереккөзі',
 			'performanceOverlay.dvPath' => 'DV жолы',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision декодері',

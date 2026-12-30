@@ -8,6 +8,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+import 'package:plezy/badges/badge_case.dart';
+import 'package:plezy/badges/badge_kind.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
@@ -218,7 +220,12 @@ void main() {
     }
   }
 
-  Future<RequestDesk> open(WidgetTester tester, {bool connected = true, Size size = const Size(420, 900)}) async {
+  Future<RequestDesk> open(
+    WidgetTester tester, {
+    bool connected = true,
+    Size size = const Size(420, 900),
+    BadgeCase? badges,
+  }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -235,6 +242,7 @@ void main() {
           providers: [
             ChangeNotifierProvider.value(value: list),
             ChangeNotifierProvider.value(value: desk),
+            if (badges != null) ChangeNotifierProvider.value(value: badges),
             Provider(create: (_) => ServerTitles(_Server.new)),
           ],
           child: MaterialApp(theme: monoTheme(MonoPalette.dark), home: const RequestsScreen()),
@@ -332,6 +340,11 @@ void main() {
     return find.byType(RequestPile);
   }
 
+  Finder cardOf(Finder pile) => find.descendant(
+    of: pile,
+    matching: find.byWidgetPredicate((widget) => widget is GestureDetector && widget.onHorizontalDragUpdate != null),
+  );
+
   Iterable<Map<String, Object?>> asked() => requests
       .where((request) => request.method == 'POST' && request.url.path.endsWith('/request'))
       .map((request) => jsonDecode(request.body) as Map<String, Object?>);
@@ -341,7 +354,7 @@ void main() {
   testWidgets('asks for a card thrown to the right, but not at once', (tester) async {
     await open(tester);
     final pile = await showPile(tester);
-    final card = find.descendant(of: pile, matching: find.byType(GestureDetector)).first;
+    final card = cardOf(pile);
     await tester.drag(card, const Offset(220, 0));
     await settle(tester);
     expect(asked(), isEmpty);
@@ -354,6 +367,34 @@ void main() {
     if (body['mediaType'] == 'tv') expect(body['seasons'], [1]);
     // Turned down or not, it is not dealt again.
     expect(answered(), hasLength(1));
+  });
+
+  testWidgets('answers count towards a badge until they are taken back', (tester) async {
+    final badges = BadgeCase(
+      profileId: 'viewer-1',
+      prefs: (await StorageService.getInstance()).prefs,
+      store: () => null,
+    );
+    addTearDown(badges.dispose);
+    await open(tester, badges: badges);
+    await showPile(tester);
+    Future<void> press(String button) async {
+      await tester.tap(find.byTooltip(button));
+      await settle(tester);
+    }
+
+    await press(t.requests.pass);
+    await press(t.requests.pass);
+    expect(badges.countOf(BadgeKind.yesOrNo), 2);
+    await press(t.requests.takeBack);
+    expect(badges.countOf(BadgeKind.yesOrNo), 1);
+    await press(t.seerr.request);
+    expect(badges.countOf(BadgeKind.yesOrNo), 1, reason: 'it can still be taken back');
+    await tester.pump(RequestPile.patience);
+    await settle(tester);
+    expect(badges.countOf(BadgeKind.yesOrNo), 2);
+    // The server hears of it a little later.
+    await tester.pump(const Duration(seconds: 6));
   });
 
   testWidgets('a card that was thrown by mistake can be taken back', (tester) async {
@@ -379,7 +420,7 @@ void main() {
   testWidgets('a card that is only nudged stays, and a tap turns it over', (tester) async {
     await open(tester);
     final pile = await showPile(tester);
-    final card = find.descendant(of: pile, matching: find.byType(GestureDetector)).first;
+    final card = cardOf(pile);
     await tester.timedDrag(card, const Offset(40, 0), const Duration(milliseconds: 600));
     await settle(tester);
     expect(answered(), isEmpty);
@@ -414,6 +455,34 @@ void main() {
     await settle(tester);
     expect(answered(), isEmpty);
     expect(find.text(t.requests.pileEmpty), findsNothing);
+  });
+
+  testWidgets('the pile can be narrowed to films and to a genre, and stays so', (tester) async {
+    pages = 500;
+    await open(tester);
+    final pile = await showPile(tester);
+    Future<void> tap(Finder finder) async {
+      final target = find.descendant(of: pile, matching: finder).first;
+      await tester.ensureVisible(target);
+      await tester.pump();
+      await tester.tap(target);
+      await settle(tester);
+    }
+
+    await tap(find.text(t.libraries.groupings.movies));
+    for (var card = 0; card < 30; card++) {
+      await tap(find.byTooltip(t.requests.pass));
+    }
+    expect(answered(), hasLength(30));
+    expect(answered().every((key) => key.startsWith('movie/')), isTrue);
+
+    requests.clear();
+    await tap(find.text(t.requests.allGenres));
+    await tap(find.text('Horror'));
+    final genres = requests.map((request) => request.url.queryParameters['genre']);
+    expect(genres, contains('27'));
+    expect(requests.every((request) => !request.url.path.endsWith('/discover/tv')), isTrue);
+    expect(SettingsService.instance.read(SettingsService.pileChoice), ['movies', 'm27']);
   });
 
   testWidgets('hundreds of cards in a row, none of them twice', (tester) async {
