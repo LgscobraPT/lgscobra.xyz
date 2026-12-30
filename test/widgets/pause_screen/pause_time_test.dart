@@ -201,28 +201,25 @@ void main() {
     expect(_stop, 23 * 60, reason: 'the keyboard is still on it');
   });
 
-  testWidgets('without an hour the arrow keys go on along the line', (tester) async {
+  testWidgets('without an hour the arrow keys lead to the other end of the line', (tester) async {
     await show(tester, following: 5, isEpisode: true);
-    var scenes = 0;
     var cast = 0;
-    controller
-      ..attachSpot(PauseSpot.scenes, () {
-        scenes++;
-        return true;
-      })
-      ..attachSpot(PauseSpot.cast, () {
-        cast++;
-        return true;
-      });
+    controller.attachSpot(PauseSpot.cast, () {
+      cast++;
+      return true;
+    });
     expect(controller.focusSpot(PauseSpot.time), isTrue);
     await tester.pump();
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'PauseScreenHour', reason: 'it is the last one');
+    expect(cast, 0);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
-    expect((scenes, cast), (1, 0));
+    expect(cast, 1);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    expect(cast, 2);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    expect(left, 1, reason: 'the buttons are below it, not the small button at the other end');
-    expect((scenes, cast), (1, 0));
+    expect(left, 1, reason: 'the buttons are below it');
+    expect(cast, 2);
   });
 
   testWidgets('where not every hour has room, the last one in time stays', (tester) async {
@@ -262,6 +259,24 @@ void main() {
       expect(find.text('50min left'), findsOneWidget);
       expect(find.text('1h 10min before your hour'), findsOneWidget);
     }
+  });
+
+  testWidgets('a film alone on a phone has the hour to stop with its words', (tester) async {
+    final hour = find.text('Hour to stop');
+    await show(tester, shape: PauseTimeShape.beside);
+    final beside = tester.getRect(find.text('50min left'));
+    expect(tester.getRect(hour).left, inInclusiveRange(beside.right + 16, beside.right + 60));
+    expect(tester.getRect(hour).center.dy, closeTo(beside.center.dy, 4));
+
+    await show(tester, shape: PauseTimeShape.stacked);
+    final above = tester.getRect(find.text('50min left'));
+    expect(tester.getRect(hour).top, inInclusiveRange(above.bottom, above.bottom + 12));
+    expect(tester.getRect(hour).left, lessThan(above.left + 24), reason: 'its moon begins where the words do');
+
+    await tester.tap(hour);
+    await tester.pumpAndSettle();
+    expect(_stop, 22 * 60);
+    expect(find.text('10min before your hour'), findsOneWidget);
   });
 
   testWidgets('without room for the line there are the words', (tester) async {
