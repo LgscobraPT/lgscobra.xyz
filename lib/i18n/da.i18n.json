@@ -2869,6 +2869,14 @@
     "next": "",
     "previous": ""
   },
+  "pauseScreen": {
+    "title": "Hvem er med",
+    "close": "Tilbage til hele billedet",
+    "more": "Mere med ${name}",
+    "nothingElse": "Der er ikke mere med denne person endnu.",
+    "setting": "Pauseskærm",
+    "settingDescription": "Sæt en film eller et afsnit på pause for at se, hvem der er med."
+  },
   "timePick": {
     "homeTitle": "Hvor meget tid har du?",
     "have": "Jeg har ${time}",

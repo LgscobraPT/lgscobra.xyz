@@ -2869,6 +2869,14 @@
     "next": "",
     "previous": ""
   },
+  "pauseScreen": {
+    "title": "출연진",
+    "close": "전체 화면으로 돌아가기",
+    "more": "${name}의 다른 작품",
+    "nothingElse": "이 사람이 나온 다른 작품이 아직 없습니다.",
+    "setting": "일시정지 화면",
+    "settingDescription": "영화나 에피소드를 일시정지하면 출연진이 표시됩니다."
+  },
   "timePick": {
     "homeTitle": "시간이 얼마나 있나요?",
     "have": "시간은 ${time}",

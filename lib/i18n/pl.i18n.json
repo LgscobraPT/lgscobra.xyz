@@ -2911,6 +2911,14 @@
     "next": "",
     "previous": ""
   },
+  "pauseScreen": {
+    "title": "Kto występuje",
+    "close": "Wróć do pełnego obrazu",
+    "more": "Więcej: ${name}",
+    "nothingElse": "Nie ma tu jeszcze nic innego z tą osobą.",
+    "setting": "Ekran pauzy",
+    "settingDescription": "Zatrzymaj film lub odcinek, aby zobaczyć, kto w nim występuje."
+  },
   "timePick": {
     "homeTitle": "Ile masz czasu?",
     "have": "Mam ${time}",

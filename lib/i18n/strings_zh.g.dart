@@ -96,6 +96,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$seerr$zh seerr = Translations$seerr$zh.internal(_root);
 	@override late final Translations$services$zh services = Translations$services$zh.internal(_root);
 	@override late final Translations$addServer$zh addServer = Translations$addServer$zh.internal(_root);
+	@override late final Translations$pauseScreen$zh pauseScreen = Translations$pauseScreen$zh.internal(_root);
 	@override late final Translations$timePick$zh timePick = Translations$timePick$zh.internal(_root);
 }
 
@@ -2518,6 +2519,21 @@ class Translations$addServer$zh extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => '服务器重定向到了其他主机。请直接输入最终的 ${product} URL。';
 	@override String get redirectInsecure => '服务器从 HTTPS 重定向到了不安全的 URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '服务器重定向到了不受支持的 URL。请直接输入最终的 ${product} URL。';
+}
+
+// Path: pauseScreen
+class Translations$pauseScreen$zh extends Translations$pauseScreen$en {
+	Translations$pauseScreen$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '演员阵容';
+	@override String get close => '返回完整画面';
+	@override String more({required Object name}) => '${name}的更多作品';
+	@override String get nothingElse => '这里还没有此人的其他作品。';
+	@override String get setting => '暂停画面';
+	@override String get settingDescription => '暂停电影或剧集即可查看演员阵容。';
 }
 
 // Path: timePick
@@ -5850,6 +5866,12 @@ extension on TranslationsZh {
 			'addServer.redirectDifferentHost' => ({required Object product}) => '服务器重定向到了其他主机。请直接输入最终的 ${product} URL。',
 			'addServer.redirectInsecure' => '服务器从 HTTPS 重定向到了不安全的 URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => '服务器重定向到了不受支持的 URL。请直接输入最终的 ${product} URL。',
+			'pauseScreen.title' => '演员阵容',
+			'pauseScreen.close' => '返回完整画面',
+			'pauseScreen.more' => ({required Object name}) => '${name}的更多作品',
+			'pauseScreen.nothingElse' => '这里还没有此人的其他作品。',
+			'pauseScreen.setting' => '暂停画面',
+			'pauseScreen.settingDescription' => '暂停电影或剧集即可查看演员阵容。',
 			'timePick.homeTitle' => '你有多少时间？',
 			'timePick.have' => ({required Object time}) => '我有${time}',
 			'timePick.feelLike' => ({required Object mood}) => '想看${mood}',

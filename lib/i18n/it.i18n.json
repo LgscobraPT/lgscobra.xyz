@@ -2869,6 +2869,14 @@
     "next": "",
     "previous": ""
   },
+  "pauseScreen": {
+    "title": "Chi c'è nel cast",
+    "close": "Torna all'immagine intera",
+    "more": "Altro con ${name}",
+    "nothingElse": "Qui non c'è ancora altro con questa persona.",
+    "setting": "Schermata di pausa",
+    "settingDescription": "Metti in pausa un film o un episodio per vedere chi c'è."
+  },
   "timePick": {
     "homeTitle": "Quanto tempo hai?",
     "have": "Ho ${time}",

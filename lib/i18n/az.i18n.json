@@ -2869,6 +2869,14 @@
     "next": "",
     "previous": ""
   },
+  "pauseScreen": {
+    "title": "Kimlər oynayır",
+    "close": "Bütün görüntüyə qayıt",
+    "more": "${name} ilə daha çox",
+    "nothingElse": "Bu şəxslə hələ başqa heç nə yoxdur.",
+    "setting": "Fasilə ekranı",
+    "settingDescription": "Kimlərin oynadığını görmək üçün filmi və ya bölümü dayandırın."
+  },
   "timePick": {
     "homeTitle": "Nə qədər vaxtın var?",
     "have": "${time} vaxtım var",

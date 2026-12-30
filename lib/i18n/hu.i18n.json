@@ -2869,6 +2869,14 @@
     "next": "",
     "previous": ""
   },
+  "pauseScreen": {
+    "title": "Kik szerepelnek benne",
+    "close": "Vissza a teljes képhez",
+    "more": "Továbbiak: ${name}",
+    "nothingElse": "Egyelőre nincs más ezzel a személlyel.",
+    "setting": "Szünetképernyő",
+    "settingDescription": "Állíts meg egy filmet vagy epizódot, hogy lásd, kik szerepelnek benne."
+  },
   "timePick": {
     "homeTitle": "Mennyi időd van?",
     "have": "Van ${time} időm",

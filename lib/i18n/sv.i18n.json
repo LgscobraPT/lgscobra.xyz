@@ -2869,6 +2869,14 @@
     "next": "",
     "previous": ""
   },
+  "pauseScreen": {
+    "title": "Vilka som är med",
+    "close": "Tillbaka till hela bilden",
+    "more": "Mer med ${name}",
+    "nothingElse": "Det finns inget mer med den här personen ännu.",
+    "setting": "Pausskärm",
+    "settingDescription": "Pausa en film eller ett avsnitt för att se vilka som är med."
+  },
   "timePick": {
     "homeTitle": "Hur mycket tid har du?",
     "have": "Jag har ${time}",

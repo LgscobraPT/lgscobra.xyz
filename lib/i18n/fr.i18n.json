@@ -2869,6 +2869,14 @@
     "next": "",
     "previous": ""
   },
+  "pauseScreen": {
+    "title": "Qui joue dedans",
+    "close": "Revenir à l'image entière",
+    "more": "Plus avec ${name}",
+    "nothingElse": "Rien d'autre avec cette personne pour l'instant.",
+    "setting": "Écran de pause",
+    "settingDescription": "Mettez un film ou un épisode en pause pour voir qui y joue."
+  },
   "timePick": {
     "homeTitle": "Combien de temps avez-vous ?",
     "have": "J’ai ${time}",

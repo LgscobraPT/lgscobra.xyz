@@ -2869,6 +2869,14 @@
     "next": "",
     "previous": ""
   },
+  "pauseScreen": {
+    "title": "Quién sale",
+    "close": "Volver a la imagen completa",
+    "more": "Más con ${name}",
+    "nothingElse": "Aún no hay nada más con esta persona.",
+    "setting": "Pantalla de pausa",
+    "settingDescription": "Pausa una película o un episodio para ver quién sale."
+  },
   "timePick": {
     "homeTitle": "¿Cuánto tiempo tienes?",
     "have": "Tengo ${time}",

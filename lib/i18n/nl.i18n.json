@@ -2869,6 +2869,14 @@
     "next": "",
     "previous": ""
   },
+  "pauseScreen": {
+    "title": "Wie er meespelen",
+    "close": "Terug naar het hele beeld",
+    "more": "Meer met ${name}",
+    "nothingElse": "Hier is nog niets anders met deze persoon.",
+    "setting": "Pauzescherm",
+    "settingDescription": "Pauzeer een film of aflevering om te zien wie erin meespeelt."
+  },
   "timePick": {
     "homeTitle": "Hoeveel tijd heb je?",
     "have": "Ik heb ${time}",

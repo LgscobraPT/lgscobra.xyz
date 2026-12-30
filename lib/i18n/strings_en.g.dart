@@ -102,6 +102,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$deepLinks$en deepLinks = Translations$deepLinks$en.internal(_root);
 	late final Translations$discord$en discord = Translations$discord$en.internal(_root);
 	late final Translations$yearReview$en yearReview = Translations$yearReview$en.internal(_root);
+	late final Translations$pauseScreen$en pauseScreen = Translations$pauseScreen$en.internal(_root);
 	late final Translations$timePick$en timePick = Translations$timePick$en.internal(_root);
 }
 
@@ -6975,6 +6976,33 @@ class Translations$yearReview$en {
 	String get previous => 'Previous';
 }
 
+// Path: pauseScreen
+class Translations$pauseScreen$en {
+	Translations$pauseScreen$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Who's in it'
+	String get title => 'Who\'s in it';
+
+	/// en: 'Back to the whole picture'
+	String get close => 'Back to the whole picture';
+
+	/// en: 'More with ${name}'
+	String more({required Object name}) => 'More with ${name}';
+
+	/// en: 'Nothing else with them here yet.'
+	String get nothingElse => 'Nothing else with them here yet.';
+
+	/// en: 'Pause screen'
+	String get setting => 'Pause screen';
+
+	/// en: 'Pause a film or an episode to see who is in it.'
+	String get settingDescription => 'Pause a film or an episode to see who is in it.';
+}
+
 // Path: timePick
 class Translations$timePick$en {
 	Translations$timePick$en.internal(this._root);
@@ -11684,6 +11712,12 @@ extension on Translations {
 			'yearReview.open' => 'See it',
 			'yearReview.next' => 'Next',
 			'yearReview.previous' => 'Previous',
+			'pauseScreen.title' => 'Who\'s in it',
+			'pauseScreen.close' => 'Back to the whole picture',
+			'pauseScreen.more' => ({required Object name}) => 'More with ${name}',
+			'pauseScreen.nothingElse' => 'Nothing else with them here yet.',
+			'pauseScreen.setting' => 'Pause screen',
+			'pauseScreen.settingDescription' => 'Pause a film or an episode to see who is in it.',
 			'timePick.homeTitle' => 'How much time do you have?',
 			'timePick.have' => ({required Object time}) => 'I have ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'and I feel like ${mood}',

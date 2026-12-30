@@ -236,7 +236,8 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
               // macOS PiP placeholder — video is in PiP window, show background with icon
               // Placed before Video so controls render on top
               if (Platform.isMacOS) const VideoPlayerMacPipPlaceholder(),
-              Center(
+              _withPauseScreen(
+                context,
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final newSize = Size(constraints.maxWidth, constraints.maxHeight);
@@ -353,6 +354,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                             ? _visualEffects.toggleAmbientLighting
                             : null,
                         toastController: _toastController,
+                        pauseScreen: _pauseScreen,
                       ),
                     );
                   },

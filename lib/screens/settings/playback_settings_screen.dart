@@ -277,6 +277,12 @@ class PlaybackSettingsScreen extends StatelessWidget {
         subtitleBuilder: (mode) => '${_specialsOrderingLabel(mode)} · ${t.settings.specialsOrderingDescription}',
         options: SpecialsOrdering.values.map((m) => DialogOption(value: m, title: _specialsOrderingLabel(m))).toList(),
       ),
+      SettingSwitchTile(
+        pref: SettingsService.pauseScreen,
+        icon: Symbols.recent_actors_rounded,
+        title: t.pauseScreen.setting,
+        subtitle: t.pauseScreen.settingDescription,
+      ),
       if (!isMobile)
         SettingSwitchTile(
           pref: SettingsService.clickVideoTogglesPlayback,

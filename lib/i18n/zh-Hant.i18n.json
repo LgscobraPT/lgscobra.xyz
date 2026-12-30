@@ -2869,6 +2869,14 @@
     "next": "",
     "previous": ""
   },
+  "pauseScreen": {
+    "title": "演員陣容",
+    "close": "返回完整畫面",
+    "more": "${name}的更多作品",
+    "nothingElse": "這裡還沒有此人的其他作品。",
+    "setting": "暫停畫面",
+    "settingDescription": "暫停電影或影集即可查看演員陣容。"
+  },
   "timePick": {
     "homeTitle": "你有多少時間？",
     "have": "我有${time}",

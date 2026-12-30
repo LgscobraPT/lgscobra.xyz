@@ -102,6 +102,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$deepLinks$pt_PT deepLinks = _Translations$deepLinks$pt_PT._(_root);
 	@override late final _Translations$discord$pt_PT discord = _Translations$discord$pt_PT._(_root);
 	@override late final _Translations$yearReview$pt_PT yearReview = _Translations$yearReview$pt_PT._(_root);
+	@override late final _Translations$pauseScreen$pt_PT pauseScreen = _Translations$pauseScreen$pt_PT._(_root);
 	@override late final _Translations$timePick$pt_PT timePick = _Translations$timePick$pt_PT._(_root);
 }
 
@@ -2824,6 +2825,21 @@ class _Translations$yearReview$pt_PT extends Translations$yearReview$pt {
 	@override String get open => 'Ver';
 	@override String get next => 'Seguinte';
 	@override String get previous => 'Anterior';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$pt_PT extends Translations$pauseScreen$pt {
+	_Translations$pauseScreen$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Quem entra';
+	@override String get close => 'Voltar à imagem inteira';
+	@override String more({required Object name}) => 'Mais com ${name}';
+	@override String get nothingElse => 'Ainda não há mais nada com esta pessoa.';
+	@override String get setting => 'Ecrã de pausa';
+	@override String get settingDescription => 'Põe um filme ou episódio em pausa para veres quem entra.';
 }
 
 // Path: timePick
@@ -6438,6 +6454,12 @@ extension on TranslationsPtPt {
 			'yearReview.open' => 'Ver',
 			'yearReview.next' => 'Seguinte',
 			'yearReview.previous' => 'Anterior',
+			'pauseScreen.title' => 'Quem entra',
+			'pauseScreen.close' => 'Voltar à imagem inteira',
+			'pauseScreen.more' => ({required Object name}) => 'Mais com ${name}',
+			'pauseScreen.nothingElse' => 'Ainda não há mais nada com esta pessoa.',
+			'pauseScreen.setting' => 'Ecrã de pausa',
+			'pauseScreen.settingDescription' => 'Põe um filme ou episódio em pausa para veres quem entra.',
 			'timePick.homeTitle' => 'Quanto tempo tens?',
 			'timePick.have' => ({required Object time}) => 'Tenho ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'e apetece-me ${mood}',

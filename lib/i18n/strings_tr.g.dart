@@ -96,6 +96,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$tr seerr = _Translations$seerr$tr._(_root);
 	@override late final _Translations$services$tr services = _Translations$services$tr._(_root);
 	@override late final _Translations$addServer$tr addServer = _Translations$addServer$tr._(_root);
+	@override late final _Translations$pauseScreen$tr pauseScreen = _Translations$pauseScreen$tr._(_root);
 	@override late final _Translations$timePick$tr timePick = _Translations$timePick$tr._(_root);
 }
 
@@ -2528,6 +2529,21 @@ class _Translations$addServer$tr extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Sunucu farklı bir ana makineye yönlendirdi. Nihai ${product} URL\'sini doğrudan girin.';
 	@override String get redirectInsecure => 'Sunucu HTTPS\'den güvenli olmayan bir URL\'ye yönlendirdi';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Sunucu desteklenmeyen bir URL\'ye yönlendirdi. Nihai ${product} URL\'sini doğrudan girin.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$tr extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kimler oynuyor';
+	@override String get close => 'Tüm görüntüye dön';
+	@override String more({required Object name}) => '${name} ile daha fazlası';
+	@override String get nothingElse => 'Bu kişiyle başka bir şey henüz yok.';
+	@override String get setting => 'Duraklatma ekranı';
+	@override String get settingDescription => 'Kimlerin oynadığını görmek için bir filmi veya bölümü duraklatın.';
 }
 
 // Path: timePick
@@ -5862,6 +5878,12 @@ extension on TranslationsTr {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Sunucu farklı bir ana makineye yönlendirdi. Nihai ${product} URL\'sini doğrudan girin.',
 			'addServer.redirectInsecure' => 'Sunucu HTTPS\'den güvenli olmayan bir URL\'ye yönlendirdi',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Sunucu desteklenmeyen bir URL\'ye yönlendirdi. Nihai ${product} URL\'sini doğrudan girin.',
+			'pauseScreen.title' => 'Kimler oynuyor',
+			'pauseScreen.close' => 'Tüm görüntüye dön',
+			'pauseScreen.more' => ({required Object name}) => '${name} ile daha fazlası',
+			'pauseScreen.nothingElse' => 'Bu kişiyle başka bir şey henüz yok.',
+			'pauseScreen.setting' => 'Duraklatma ekranı',
+			'pauseScreen.settingDescription' => 'Kimlerin oynadığını görmek için bir filmi veya bölümü duraklatın.',
 			'timePick.homeTitle' => 'Ne kadar vaktin var?',
 			'timePick.have' => ({required Object time}) => '${time} vaktim var',
 			'timePick.feelLike' => ({required Object mood}) => 've canım ${mood} istiyor',

@@ -98,6 +98,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$addServer$pt addServer = Translations$addServer$pt.internal(_root);
 	@override late final Translations$discord$pt discord = Translations$discord$pt.internal(_root);
 	@override late final Translations$yearReview$pt yearReview = Translations$yearReview$pt.internal(_root);
+	@override late final Translations$pauseScreen$pt pauseScreen = Translations$pauseScreen$pt.internal(_root);
 	@override late final Translations$timePick$pt timePick = Translations$timePick$pt.internal(_root);
 }
 
@@ -2686,6 +2687,21 @@ class Translations$yearReview$pt extends Translations$yearReview$en {
 	@override String get open => 'Ver';
 	@override String get next => 'Próximo';
 	@override String get previous => 'Anterior';
+}
+
+// Path: pauseScreen
+class Translations$pauseScreen$pt extends Translations$pauseScreen$en {
+	Translations$pauseScreen$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Quem está no elenco';
+	@override String get close => 'Voltar à imagem inteira';
+	@override String more({required Object name}) => 'Mais com ${name}';
+	@override String get nothingElse => 'Ainda não há mais nada com essa pessoa.';
+	@override String get setting => 'Tela de pausa';
+	@override String get settingDescription => 'Pause um filme ou episódio para ver quem está nele.';
 }
 
 // Path: timePick
@@ -6201,6 +6217,12 @@ extension on TranslationsPt {
 			'yearReview.open' => 'Ver',
 			'yearReview.next' => 'Próximo',
 			'yearReview.previous' => 'Anterior',
+			'pauseScreen.title' => 'Quem está no elenco',
+			'pauseScreen.close' => 'Voltar à imagem inteira',
+			'pauseScreen.more' => ({required Object name}) => 'Mais com ${name}',
+			'pauseScreen.nothingElse' => 'Ainda não há mais nada com essa pessoa.',
+			'pauseScreen.setting' => 'Tela de pausa',
+			'pauseScreen.settingDescription' => 'Pause um filme ou episódio para ver quem está nele.',
 			'timePick.homeTitle' => 'Quanto tempo você tem?',
 			'timePick.have' => ({required Object time}) => 'Tenho ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'e estou a fim de ${mood}',

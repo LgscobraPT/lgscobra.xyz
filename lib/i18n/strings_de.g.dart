@@ -96,6 +96,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$de seerr = _Translations$seerr$de._(_root);
 	@override late final _Translations$services$de services = _Translations$services$de._(_root);
 	@override late final _Translations$addServer$de addServer = _Translations$addServer$de._(_root);
+	@override late final _Translations$pauseScreen$de pauseScreen = _Translations$pauseScreen$de._(_root);
 	@override late final _Translations$timePick$de timePick = _Translations$timePick$de._(_root);
 }
 
@@ -2528,6 +2529,21 @@ class _Translations$addServer$de extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Der Server hat zu einem anderen Host weitergeleitet. Gib die endgültige ${product}-URL direkt ein.';
 	@override String get redirectInsecure => 'Der Server hat von HTTPS zu einer unsicheren URL weitergeleitet';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Der Server hat zu einer nicht unterstützten URL weitergeleitet. Gib die endgültige ${product}-URL direkt ein.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$de extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Wer mitspielt';
+	@override String get close => 'Zurück zum ganzen Bild';
+	@override String more({required Object name}) => 'Mehr mit ${name}';
+	@override String get nothingElse => 'Hier gibt es noch nichts anderes mit dieser Person.';
+	@override String get setting => 'Pausenbildschirm';
+	@override String get settingDescription => 'Pausiere einen Film oder eine Folge, um zu sehen, wer mitspielt.';
 }
 
 // Path: timePick
@@ -5862,6 +5878,12 @@ extension on TranslationsDe {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Der Server hat zu einem anderen Host weitergeleitet. Gib die endgültige ${product}-URL direkt ein.',
 			'addServer.redirectInsecure' => 'Der Server hat von HTTPS zu einer unsicheren URL weitergeleitet',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Der Server hat zu einer nicht unterstützten URL weitergeleitet. Gib die endgültige ${product}-URL direkt ein.',
+			'pauseScreen.title' => 'Wer mitspielt',
+			'pauseScreen.close' => 'Zurück zum ganzen Bild',
+			'pauseScreen.more' => ({required Object name}) => 'Mehr mit ${name}',
+			'pauseScreen.nothingElse' => 'Hier gibt es noch nichts anderes mit dieser Person.',
+			'pauseScreen.setting' => 'Pausenbildschirm',
+			'pauseScreen.settingDescription' => 'Pausiere einen Film oder eine Folge, um zu sehen, wer mitspielt.',
 			'timePick.homeTitle' => 'Wie viel Zeit hast du?',
 			'timePick.have' => ({required Object time}) => 'Ich habe ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'und Lust auf ${mood}',

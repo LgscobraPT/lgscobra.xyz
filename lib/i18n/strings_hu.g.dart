@@ -96,6 +96,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$hu seerr = _Translations$seerr$hu._(_root);
 	@override late final _Translations$services$hu services = _Translations$services$hu._(_root);
 	@override late final _Translations$addServer$hu addServer = _Translations$addServer$hu._(_root);
+	@override late final _Translations$pauseScreen$hu pauseScreen = _Translations$pauseScreen$hu._(_root);
 	@override late final _Translations$timePick$hu timePick = _Translations$timePick$hu._(_root);
 }
 
@@ -2528,6 +2529,21 @@ class _Translations$addServer$hu extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'A szerver egy másik gazdagépre irányított át. Add meg közvetlenül a végleges ${product} URL-t.';
 	@override String get redirectInsecure => 'A szerver HTTPS-ről nem biztonságos URL-re irányított át';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'A szerver nem támogatott URL-re irányított át. Add meg közvetlenül a végleges ${product} URL-t.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$hu extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kik szerepelnek benne';
+	@override String get close => 'Vissza a teljes képhez';
+	@override String more({required Object name}) => 'Továbbiak: ${name}';
+	@override String get nothingElse => 'Egyelőre nincs más ezzel a személlyel.';
+	@override String get setting => 'Szünetképernyő';
+	@override String get settingDescription => 'Állíts meg egy filmet vagy epizódot, hogy lásd, kik szerepelnek benne.';
 }
 
 // Path: timePick
@@ -5862,6 +5878,12 @@ extension on TranslationsHu {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'A szerver egy másik gazdagépre irányított át. Add meg közvetlenül a végleges ${product} URL-t.',
 			'addServer.redirectInsecure' => 'A szerver HTTPS-ről nem biztonságos URL-re irányított át',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'A szerver nem támogatott URL-re irányított át. Add meg közvetlenül a végleges ${product} URL-t.',
+			'pauseScreen.title' => 'Kik szerepelnek benne',
+			'pauseScreen.close' => 'Vissza a teljes képhez',
+			'pauseScreen.more' => ({required Object name}) => 'Továbbiak: ${name}',
+			'pauseScreen.nothingElse' => 'Egyelőre nincs más ezzel a személlyel.',
+			'pauseScreen.setting' => 'Szünetképernyő',
+			'pauseScreen.settingDescription' => 'Állíts meg egy filmet vagy epizódot, hogy lásd, kik szerepelnek benne.',
 			'timePick.homeTitle' => 'Mennyi időd van?',
 			'timePick.have' => ({required Object time}) => 'Van ${time} időm',
 			'timePick.feelLike' => ({required Object mood}) => 'és ehhez van kedvem: ${mood}',

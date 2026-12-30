@@ -96,6 +96,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$da seerr = _Translations$seerr$da._(_root);
 	@override late final _Translations$services$da services = _Translations$services$da._(_root);
 	@override late final _Translations$addServer$da addServer = _Translations$addServer$da._(_root);
+	@override late final _Translations$pauseScreen$da pauseScreen = _Translations$pauseScreen$da._(_root);
 	@override late final _Translations$timePick$da timePick = _Translations$timePick$da._(_root);
 }
 
@@ -2528,6 +2529,21 @@ class _Translations$addServer$da extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Serveren videresendte til en anden vært. Indtast den endelige ${product}-URL direkte.';
 	@override String get redirectInsecure => 'Serveren videresendte fra HTTPS til en usikker URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Serveren videresendte til en URL, der ikke understøttes. Indtast den endelige ${product}-URL direkte.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$da extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Hvem er med';
+	@override String get close => 'Tilbage til hele billedet';
+	@override String more({required Object name}) => 'Mere med ${name}';
+	@override String get nothingElse => 'Der er ikke mere med denne person endnu.';
+	@override String get setting => 'Pauseskærm';
+	@override String get settingDescription => 'Sæt en film eller et afsnit på pause for at se, hvem der er med.';
 }
 
 // Path: timePick
@@ -5862,6 +5878,12 @@ extension on TranslationsDa {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Serveren videresendte til en anden vært. Indtast den endelige ${product}-URL direkte.',
 			'addServer.redirectInsecure' => 'Serveren videresendte fra HTTPS til en usikker URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Serveren videresendte til en URL, der ikke understøttes. Indtast den endelige ${product}-URL direkte.',
+			'pauseScreen.title' => 'Hvem er med',
+			'pauseScreen.close' => 'Tilbage til hele billedet',
+			'pauseScreen.more' => ({required Object name}) => 'Mere med ${name}',
+			'pauseScreen.nothingElse' => 'Der er ikke mere med denne person endnu.',
+			'pauseScreen.setting' => 'Pauseskærm',
+			'pauseScreen.settingDescription' => 'Sæt en film eller et afsnit på pause for at se, hvem der er med.',
 			'timePick.homeTitle' => 'Hvor meget tid har du?',
 			'timePick.have' => ({required Object time}) => 'Jeg har ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'og har lyst til ${mood}',

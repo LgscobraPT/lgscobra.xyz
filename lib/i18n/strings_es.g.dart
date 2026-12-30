@@ -96,6 +96,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$es seerr = _Translations$seerr$es._(_root);
 	@override late final _Translations$services$es services = _Translations$services$es._(_root);
 	@override late final _Translations$addServer$es addServer = _Translations$addServer$es._(_root);
+	@override late final _Translations$pauseScreen$es pauseScreen = _Translations$pauseScreen$es._(_root);
 	@override late final _Translations$timePick$es timePick = _Translations$timePick$es._(_root);
 }
 
@@ -2528,6 +2529,21 @@ class _Translations$addServer$es extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'El servidor redirigió a un host diferente. Introduce directamente la URL final de ${product}.';
 	@override String get redirectInsecure => 'El servidor redirigió de HTTPS a una URL no segura';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'El servidor redirigió a una URL no compatible. Introduce directamente la URL final de ${product}.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$es extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Quién sale';
+	@override String get close => 'Volver a la imagen completa';
+	@override String more({required Object name}) => 'Más con ${name}';
+	@override String get nothingElse => 'Aún no hay nada más con esta persona.';
+	@override String get setting => 'Pantalla de pausa';
+	@override String get settingDescription => 'Pausa una película o un episodio para ver quién sale.';
 }
 
 // Path: timePick
@@ -5862,6 +5878,12 @@ extension on TranslationsEs {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'El servidor redirigió a un host diferente. Introduce directamente la URL final de ${product}.',
 			'addServer.redirectInsecure' => 'El servidor redirigió de HTTPS a una URL no segura',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'El servidor redirigió a una URL no compatible. Introduce directamente la URL final de ${product}.',
+			'pauseScreen.title' => 'Quién sale',
+			'pauseScreen.close' => 'Volver a la imagen completa',
+			'pauseScreen.more' => ({required Object name}) => 'Más con ${name}',
+			'pauseScreen.nothingElse' => 'Aún no hay nada más con esta persona.',
+			'pauseScreen.setting' => 'Pantalla de pausa',
+			'pauseScreen.settingDescription' => 'Pausa una película o un episodio para ver quién sale.',
 			'timePick.homeTitle' => '¿Cuánto tiempo tienes?',
 			'timePick.have' => ({required Object time}) => 'Tengo ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'y me apetece ${mood}',

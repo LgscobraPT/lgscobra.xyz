@@ -96,6 +96,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$bg seerr = _Translations$seerr$bg._(_root);
 	@override late final _Translations$services$bg services = _Translations$services$bg._(_root);
 	@override late final _Translations$addServer$bg addServer = _Translations$addServer$bg._(_root);
+	@override late final _Translations$pauseScreen$bg pauseScreen = _Translations$pauseScreen$bg._(_root);
 	@override late final _Translations$timePick$bg timePick = _Translations$timePick$bg._(_root);
 }
 
@@ -2528,6 +2529,21 @@ class _Translations$addServer$bg extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Сървърът пренасочи към друг хост. Въведете директно крайния URL на ${product}.';
 	@override String get redirectInsecure => 'Сървърът пренасочи от HTTPS към незащитен URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Сървърът пренасочи към неподдържан URL. Въведете директно крайния URL на ${product}.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$bg extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Кой участва';
+	@override String get close => 'Обратно към цялата картина';
+	@override String more({required Object name}) => 'Още с ${name}';
+	@override String get nothingElse => 'Тук още няма нищо друго с този човек.';
+	@override String get setting => 'Екран при пауза';
+	@override String get settingDescription => 'Спрете филм или епизод на пауза, за да видите кой участва.';
 }
 
 // Path: timePick
@@ -5862,6 +5878,12 @@ extension on TranslationsBg {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Сървърът пренасочи към друг хост. Въведете директно крайния URL на ${product}.',
 			'addServer.redirectInsecure' => 'Сървърът пренасочи от HTTPS към незащитен URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Сървърът пренасочи към неподдържан URL. Въведете директно крайния URL на ${product}.',
+			'pauseScreen.title' => 'Кой участва',
+			'pauseScreen.close' => 'Обратно към цялата картина',
+			'pauseScreen.more' => ({required Object name}) => 'Още с ${name}',
+			'pauseScreen.nothingElse' => 'Тук още няма нищо друго с този човек.',
+			'pauseScreen.setting' => 'Екран при пауза',
+			'pauseScreen.settingDescription' => 'Спрете филм или епизод на пауза, за да видите кой участва.',
 			'timePick.homeTitle' => 'С колко време разполагаш?',
 			'timePick.have' => ({required Object time}) => 'Имам ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'и ми се гледа ${mood}',

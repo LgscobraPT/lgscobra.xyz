@@ -2869,6 +2869,14 @@
     "next": "",
     "previous": ""
   },
+  "pauseScreen": {
+    "title": "Wer mitspielt",
+    "close": "Zurück zum ganzen Bild",
+    "more": "Mehr mit ${name}",
+    "nothingElse": "Hier gibt es noch nichts anderes mit dieser Person.",
+    "setting": "Pausenbildschirm",
+    "settingDescription": "Pausiere einen Film oder eine Folge, um zu sehen, wer mitspielt."
+  },
   "timePick": {
     "homeTitle": "Wie viel Zeit hast du?",
     "have": "Ich habe ${time}",

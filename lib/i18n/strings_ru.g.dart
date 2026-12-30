@@ -96,6 +96,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$ru seerr = _Translations$seerr$ru._(_root);
 	@override late final _Translations$services$ru services = _Translations$services$ru._(_root);
 	@override late final _Translations$addServer$ru addServer = _Translations$addServer$ru._(_root);
+	@override late final _Translations$pauseScreen$ru pauseScreen = _Translations$pauseScreen$ru._(_root);
 	@override late final _Translations$timePick$ru timePick = _Translations$timePick$ru._(_root);
 }
 
@@ -2548,6 +2549,21 @@ class _Translations$addServer$ru extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Сервер перенаправил на другой хост. Введите конечный URL ${product} напрямую.';
 	@override String get redirectInsecure => 'Сервер перенаправил с HTTPS на небезопасный URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Сервер перенаправил на неподдерживаемый URL. Введите конечный URL ${product} напрямую.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$ru extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Кто снимался';
+	@override String get close => 'Вернуться к полному кадру';
+	@override String more({required Object name}) => 'Ещё с участием: ${name}';
+	@override String get nothingElse => 'Пока здесь больше ничего нет с этим человеком.';
+	@override String get setting => 'Экран паузы';
+	@override String get settingDescription => 'Поставьте фильм или серию на паузу, чтобы увидеть, кто в нём снимался.';
 }
 
 // Path: timePick
@@ -5886,6 +5902,12 @@ extension on TranslationsRu {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Сервер перенаправил на другой хост. Введите конечный URL ${product} напрямую.',
 			'addServer.redirectInsecure' => 'Сервер перенаправил с HTTPS на небезопасный URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Сервер перенаправил на неподдерживаемый URL. Введите конечный URL ${product} напрямую.',
+			'pauseScreen.title' => 'Кто снимался',
+			'pauseScreen.close' => 'Вернуться к полному кадру',
+			'pauseScreen.more' => ({required Object name}) => 'Ещё с участием: ${name}',
+			'pauseScreen.nothingElse' => 'Пока здесь больше ничего нет с этим человеком.',
+			'pauseScreen.setting' => 'Экран паузы',
+			'pauseScreen.settingDescription' => 'Поставьте фильм или серию на паузу, чтобы увидеть, кто в нём снимался.',
 			'timePick.homeTitle' => 'Сколько у вас времени?',
 			'timePick.have' => ({required Object time}) => 'У меня есть ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'и хочется ${mood}',

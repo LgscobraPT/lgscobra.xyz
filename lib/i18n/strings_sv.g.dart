@@ -96,6 +96,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$sv seerr = _Translations$seerr$sv._(_root);
 	@override late final _Translations$services$sv services = _Translations$services$sv._(_root);
 	@override late final _Translations$addServer$sv addServer = _Translations$addServer$sv._(_root);
+	@override late final _Translations$pauseScreen$sv pauseScreen = _Translations$pauseScreen$sv._(_root);
 	@override late final _Translations$timePick$sv timePick = _Translations$timePick$sv._(_root);
 }
 
@@ -2528,6 +2529,21 @@ class _Translations$addServer$sv extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Servern omdirigerade till en annan värd. Ange den slutliga URL:en för ${product} direkt.';
 	@override String get redirectInsecure => 'Servern omdirigerade från HTTPS till en osäker URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Servern omdirigerade till en URL som inte stöds. Ange den slutliga URL:en för ${product} direkt.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$sv extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Vilka som är med';
+	@override String get close => 'Tillbaka till hela bilden';
+	@override String more({required Object name}) => 'Mer med ${name}';
+	@override String get nothingElse => 'Det finns inget mer med den här personen ännu.';
+	@override String get setting => 'Pausskärm';
+	@override String get settingDescription => 'Pausa en film eller ett avsnitt för att se vilka som är med.';
 }
 
 // Path: timePick
@@ -5862,6 +5878,12 @@ extension on TranslationsSv {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Servern omdirigerade till en annan värd. Ange den slutliga URL:en för ${product} direkt.',
 			'addServer.redirectInsecure' => 'Servern omdirigerade från HTTPS till en osäker URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Servern omdirigerade till en URL som inte stöds. Ange den slutliga URL:en för ${product} direkt.',
+			'pauseScreen.title' => 'Vilka som är med',
+			'pauseScreen.close' => 'Tillbaka till hela bilden',
+			'pauseScreen.more' => ({required Object name}) => 'Mer med ${name}',
+			'pauseScreen.nothingElse' => 'Det finns inget mer med den här personen ännu.',
+			'pauseScreen.setting' => 'Pausskärm',
+			'pauseScreen.settingDescription' => 'Pausa en film eller ett avsnitt för att se vilka som är med.',
 			'timePick.homeTitle' => 'Hur mycket tid har du?',
 			'timePick.have' => ({required Object time}) => 'Jag har ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'och känner för ${mood}',

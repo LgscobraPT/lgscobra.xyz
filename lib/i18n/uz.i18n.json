@@ -2869,6 +2869,14 @@
     "next": "",
     "previous": ""
   },
+  "pauseScreen": {
+    "title": "Kimlar o‘ynagan",
+    "close": "To‘liq tasvirga qaytish",
+    "more": "${name} bilan yana",
+    "nothingElse": "Bu odam bilan hozircha boshqa hech narsa yo‘q.",
+    "setting": "Pauza ekrani",
+    "settingDescription": "Kimlar o‘ynaganini ko‘rish uchun film yoki qismni pauza qiling."
+  },
   "timePick": {
     "homeTitle": "Qancha vaqtingiz bor?",
     "have": "${time} vaqtim bor",

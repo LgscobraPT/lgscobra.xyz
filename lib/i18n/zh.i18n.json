@@ -2869,6 +2869,14 @@
     "next": "",
     "previous": ""
   },
+  "pauseScreen": {
+    "title": "演员阵容",
+    "close": "返回完整画面",
+    "more": "${name}的更多作品",
+    "nothingElse": "这里还没有此人的其他作品。",
+    "setting": "暂停画面",
+    "settingDescription": "暂停电影或剧集即可查看演员阵容。"
+  },
   "timePick": {
     "homeTitle": "你有多少时间？",
     "have": "我有${time}",
