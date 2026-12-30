@@ -123,6 +123,14 @@ void main() {
         await pause.settle();
         expect(marta, findsOneWidget);
 
+        // A menu of the player has the picture to itself.
+        await tester.tap(find.byIcon(Symbols.tune_rounded), kind: PointerDeviceKind.mouse);
+        await pause.settle();
+        expect(marta, findsNothing);
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await pause.settle();
+        expect(marta, findsOneWidget);
+
         // Switched off in the settings it goes, and stays away.
         await SettingsService.instance.write(SettingsService.pauseScreen, false);
         await pause.settle();

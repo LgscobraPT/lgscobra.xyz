@@ -1001,10 +1001,8 @@ class _Translations$videoControls$pt_PT extends Translations$videoControls$pt {
 	@override String get stretch => 'Esticar';
 	@override String get lockRotation => 'Bloquear rotação';
 	@override String get unlockRotation => 'Desbloquear rotação';
-	@override String get timerActive => 'Temporizador ativo';
 	@override String playbackWillPauseIn({required Object duration}) => 'A reprodução será pausada dentro de ${duration}';
 	@override String get sleepTimerEndOfVideo => 'Fim do vídeo atual';
-	@override String get sleepTimerStopAtHeader => 'Parar em';
 	@override String get sleepTimerDurationHeader => 'Temporizador';
 	@override String get playbackWillPauseAtEnd => 'A reprodução será pausada no final deste vídeo';
 	@override String get stillWatching => 'Ainda está a ver?';
@@ -2363,6 +2361,16 @@ class _Translations$videoSettings$pt_PT extends Translations$videoSettings$pt {
 	@override String get audioOutputStereo => 'Estéreo';
 	@override String get audioNormalization => 'Normalizar intensidade sonora';
 	@override String get audioNormalizationDisablesPassthrough => 'Descodifica o áudio para PCM; a passagem direta fica desativada enquanto esta opção estiver ativa';
+	@override String get on => 'Ligado';
+	@override String get playback => 'Reprodução';
+	@override String get picture => 'Imagem';
+	@override String get sound => 'Som';
+	@override String get moreSpeeds => 'Mais velocidades';
+	@override String get fewerSpeeds => 'Menos velocidades';
+	@override String get fit => 'Ajustar';
+	@override String get fill => 'Preencher';
+	@override String get subtitleSize => 'Tamanho das legendas';
+	@override String get subtitleTiming => 'Tempo das legendas';
 }
 
 // Path: performanceOverlay
@@ -4645,10 +4653,8 @@ extension on TranslationsPtPt {
 			'videoControls.stretch' => 'Esticar',
 			'videoControls.lockRotation' => 'Bloquear rotação',
 			'videoControls.unlockRotation' => 'Desbloquear rotação',
-			'videoControls.timerActive' => 'Temporizador ativo',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'A reprodução será pausada dentro de ${duration}',
 			'videoControls.sleepTimerEndOfVideo' => 'Fim do vídeo atual',
-			'videoControls.sleepTimerStopAtHeader' => 'Parar em',
 			'videoControls.sleepTimerDurationHeader' => 'Temporizador',
 			'videoControls.playbackWillPauseAtEnd' => 'A reprodução será pausada no final deste vídeo',
 			'videoControls.stillWatching' => 'Ainda está a ver?',
@@ -4876,10 +4882,10 @@ extension on TranslationsPtPt {
 			'profiles.connectionsLabel' => 'Ligações',
 			'profiles.add' => 'Adicionar',
 			'profiles.deleteProfileButton' => 'Eliminar perfil',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.noConnectionsHint' => 'Sem ligações — adicione uma para usar este perfil.',
 			'profiles.noConnections' => 'Sem ligações',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.plexHomeAccount' => 'Conta Plex Home',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Conta Plex: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
@@ -5390,10 +5396,10 @@ extension on TranslationsPtPt {
 			'watchlist.emptyMessage' => 'Adiciona filmes, séries e animes que queres ver, mesmo os que não estão no servidor, ou traz a tua lista do MyAnimeList.',
 			'watchlist.emptyFilter' => 'Ainda não há nada deste tipo na tua lista',
 			'watchlist.checkFailed' => 'Não foi possível consultar o servidor, por isso o que já lá está não aparece assinalado.',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.searchHint' => 'Procurar qualquer filme, série ou anime',
 			'watchlist.trending' => 'Populares neste momento',
+			_ => null,
+		} ?? switch (path) {
 			'watchlist.searchFailed' => 'A pesquisa não funcionou. Tenta outra vez.',
 			'watchlist.alreadyRequested' => 'Alguém já pediu este título.',
 			'watchlist.requestNotAllowed' => 'A tua conta não pode pedir títulos.',
@@ -5904,10 +5910,10 @@ extension on TranslationsPtPt {
 			'downloads.deleteSyncRuleDownloads' => 'Eliminar também as transferências associadas',
 			'downloads.deleteSyncRuleDownloadsDescription' => 'As transferências usadas por outra regra de sincronização ou perfil serão mantidas.',
 			'downloads.syncRuleCreated' => ({required Object count}) => 'Regra de sincronização criada — a manter ${count} episódios não vistos',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.syncRuleUpdated' => 'Regra de sincronização atualizada',
 			'downloads.syncRuleRemoved' => 'Regra de sincronização removida',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.syncRuleAndDownloadsRemoved' => 'Regra de sincronização e transferências associadas removidas',
 			'downloads.syncRuleCleanupBusy' => 'As regras de sincronização estão a ser atualizadas. Tente novamente daqui a pouco.',
 			'downloads.syncRuleCleanupUnavailable' => 'Não foi possível identificar com segurança as transferências associadas. Volte a ligar o servidor e tente novamente, ou remova a regra sem eliminar as transferências.',
@@ -6078,6 +6084,16 @@ extension on TranslationsPtPt {
 			'videoSettings.audioOutputStereo' => 'Estéreo',
 			'videoSettings.audioNormalization' => 'Normalizar intensidade sonora',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Descodifica o áudio para PCM; a passagem direta fica desativada enquanto esta opção estiver ativa',
+			'videoSettings.on' => 'Ligado',
+			'videoSettings.playback' => 'Reprodução',
+			'videoSettings.picture' => 'Imagem',
+			'videoSettings.sound' => 'Som',
+			'videoSettings.moreSpeeds' => 'Mais velocidades',
+			'videoSettings.fewerSpeeds' => 'Menos velocidades',
+			'videoSettings.fit' => 'Ajustar',
+			'videoSettings.fill' => 'Preencher',
+			'videoSettings.subtitleSize' => 'Tamanho das legendas',
+			'videoSettings.subtitleTiming' => 'Tempo das legendas',
 			'performanceOverlay.color' => 'Cor',
 			'performanceOverlay.performance' => 'Desempenho',
 			'performanceOverlay.buffer' => 'Buffer',
@@ -6410,6 +6426,8 @@ extension on TranslationsPtPt {
 			'discord.offerTitle' => 'Mostrar no Discord o que está a ver?',
 			'discord.offer' => 'Com a aplicação aberta, o seu estado no Discord mostra o título e a capa, em que ponto vai e a que horas termina. Numa sala de Ver juntos tem também um botão para entrar, para quem conseguir ver o seu estado. Pode mudar isto em qualquer altura nas Definições, em Serviços.',
 			'discord.offerAccept' => 'Mostrar',
+			_ => null,
+		} ?? switch (path) {
 			'yearReview.title' => 'O teu ano',
 			'yearReview.yours' => ({required Object year}) => 'O teu ${year}',
 			'yearReview.everything' => 'Tudo até agora',
@@ -6418,8 +6436,6 @@ extension on TranslationsPtPt {
 			'yearReview.minutesWatched' => 'minutos vistos',
 			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} hora', other: '${n} horas', ), 
 			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} filme', other: '${n} filmes', ), 
-			_ => null,
-		} ?? switch (path) {
 			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio', other: '${n} episódios', ), 
 			'yearReview.fullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'É ${n} dia e noite inteiro.', other: 'São ${n} dias e noites inteiros.', ), 
 			'yearReview.busiestMonth' => ({required Object month}) => 'O teu maior mês foi ${month}',

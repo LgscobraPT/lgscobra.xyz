@@ -2,26 +2,22 @@ import 'dart:async' show Stream, unawaited;
 import '../../../media/ids.dart';
 
 import 'package:flutter/material.dart';
-import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../i18n/strings.g.dart';
 import '../../../media/media_server_client.dart';
 import '../../../mpv/mpv.dart';
 import '../../../services/download_storage_service.dart';
 import '../../../media/media_source_info.dart';
-import '../../../theme/mono_tokens.dart';
 import '../../../utils/formatters.dart';
 import '../../../utils/player_utils.dart';
 import '../../../utils/provider_extensions.dart';
 import '../../../utils/scroll_utils.dart';
-import '../../../widgets/focusable_list_tile.dart';
 import '../../../widgets/overlay_sheet.dart';
-import '../widgets/media_selector_thumbnail.dart';
-import 'base_video_control_sheet.dart';
+import 'player_card_page.dart';
+import 'player_card_parts.dart';
 import '../../optimized_media_image.dart';
 
-/// Bottom sheet for selecting chapters
+/// The card with the chapters of a film.
 class ChapterSheet extends StatefulWidget {
   final Player player;
   final List<MediaChapter> chapters;
@@ -98,82 +94,63 @@ class _ChapterSheetState extends State<ChapterSheet> {
       initialData: MediaChapter.indexAtPosition(widget.player.state.position, widget.chapters),
       builder: (context, chapterSnapshot) {
         final currentChapterIndex = chapterSnapshot.data;
-        Widget content;
+        final Widget content;
         if (!widget.chaptersLoaded) {
-          content = const Padding(
-            padding: EdgeInsets.symmetric(vertical: 32),
-            child: Center(heightFactor: 1, child: CircularProgressIndicator()),
-          );
+          content = const PlayerCardNotice.waiting();
         } else if (widget.chapters.isEmpty) {
-          content = Padding(
-            padding: const EdgeInsets.symmetric(vertical: 32),
-            child: Center(
-              heightFactor: 1,
-              child: Text(t.videoControls.noChaptersAvailable, style: TextStyle(color: tokens(context).textMuted)),
-            ),
-          );
+          content = PlayerCardNotice(t.videoControls.noChaptersAvailable);
         } else {
           _initialScroll.maybeScrollTo(currentChapterIndex);
 
           content = ListView.builder(
             shrinkWrap: true,
             controller: _initialScroll.controller,
+            padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
             itemCount: widget.chapters.length,
             itemBuilder: (context, index) {
               final chapter = widget.chapters[index];
-              final isCurrentChapter = currentChapterIndex == index;
-
-              final localThumbPath = widget.serverId != null && chapter.thumb != null
-                  ? DownloadStorageService.instance.getArtworkPathSync(ServerId(widget.serverId!), chapter.thumb!)
-                  : null;
-
-              return FocusableListTile(
+              final isCurrent = currentChapterIndex == index;
+              return PlayerCardOption(
                 key: index == 0 ? _initialScroll.firstItemKey : null,
-                leading: chapter.thumb != null
-                    ? MediaSelectorThumbnail(
-                        width: 60,
-                        height: 34,
-                        thumbnail: OptimizedMediaImage.thumb(
-                          client: _tryGetClientForChapters(context),
-                          imagePath: chapter.thumb,
-                          localFilePath: localThumbPath,
-                          width: 60,
-                          height: 34,
-                          fit: BoxFit.cover,
-                          errorWidget: (context, url, error) =>
-                              const AppIcon(Symbols.image_rounded, fill: 1, color: Colors.white54, size: 34),
-                        ),
-                        isCurrent: isCurrentChapter,
-                        borderColor: Theme.of(context).colorScheme.primary,
-                      )
-                    : null,
-                title: Text(
-                  chapter.label,
-                  style: TextStyle(
-                    color: isCurrentChapter ? Theme.of(context).colorScheme.primary : null,
-                    fontWeight: isCurrentChapter ? FontWeight.bold : FontWeight.normal,
-                  ),
-                ),
-                subtitle: Text(
-                  formatDurationTimestamp(chapter.startTime),
-                  style: TextStyle(
-                    color: isCurrentChapter
-                        ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.7)
-                        : tokens(context).textMuted,
-                    fontSize: 12,
-                  ),
-                ),
-                trailing: isCurrentChapter
-                    ? AppIcon(Symbols.play_circle_rounded, fill: 1, color: Theme.of(context).colorScheme.primary)
-                    : null,
+                leading: chapter.thumb == null ? null : _buildPicture(context, chapter, isCurrent: isCurrent),
+                label: chapter.label,
+                detail: formatDurationTimestamp(chapter.startTime),
+                selected: isCurrent,
                 onTap: widget.canControl ? () => unawaited(_handleChapterTap(chapter.startTime)) : null,
               );
             },
           );
         }
 
-        return BaseVideoControlSheet(title: t.videoControls.chapters, icon: Symbols.bookmarks_rounded, child: content);
+        return PlayerCardPage(title: t.videoControls.chapters, child: content);
       },
+    );
+  }
+
+  Widget _buildPicture(BuildContext context, MediaChapter chapter, {required bool isCurrent}) {
+    final thumbnail = OptimizedMediaImage.thumb(
+      client: _tryGetClientForChapters(context),
+      imagePath: chapter.thumb,
+      localFilePath: widget.serverId == null
+          ? null
+          : DownloadStorageService.instance.getArtworkPathSync(ServerId(widget.serverId!), chapter.thumb!),
+      width: PlayerCardPicture.width,
+      height: PlayerCardPicture.height,
+      fit: BoxFit.cover,
+      errorWidget: (context, url, error) => const PlayerCardPictureMissing(),
+    );
+    if (!isCurrent) return PlayerCardPicture(thumbnail: thumbnail);
+    final start = chapter.startTime;
+    final length = (chapter.endTime ?? widget.player.state.duration) - start;
+    if (length <= Duration.zero) return PlayerCardPicture(thumbnail: thumbnail);
+    // How far into the chapter the film is.
+    return StreamBuilder<Duration>(
+      stream: widget.player.streams.position,
+      initialData: widget.player.state.position,
+      builder: (context, snapshot) => PlayerCardPicture(
+        thumbnail: thumbnail,
+        progress: ((snapshot.data ?? start) - start).inMilliseconds / length.inMilliseconds,
+      ),
     );
   }
 }

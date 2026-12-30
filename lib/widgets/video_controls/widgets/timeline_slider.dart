@@ -30,6 +30,9 @@ class TimelineSlider extends StatefulWidget {
   final VoidCallback? onScrubStart;
   final VoidCallback? onScrubEnd;
 
+  /// The time under the mouse, while it moves over the bar.
+  final ValueChanged<Duration>? onHover;
+
   /// Optional FocusNode for D-pad/keyboard navigation.
   final FocusNode? focusNode;
 
@@ -64,6 +67,7 @@ class TimelineSlider extends StatefulWidget {
     required this.onSeekEnd,
     this.onScrubStart,
     this.onScrubEnd,
+    this.onHover,
     this.focusNode,
     this.onKeyEvent,
     this.onFocusChange,
@@ -187,6 +191,7 @@ class _TimelineSliderState extends State<TimelineSlider> {
 
     final fraction = ((pixelX - _sliderPadding) / trackWidth).clamp(0.0, 1.0);
     final timeMs = (fraction * durationMs).round();
+    widget.onHover?.call(Duration(milliseconds: timeMs));
     final frame = widget.thumbnailDataBuilder?.call(Duration(milliseconds: timeMs));
     final frameKey = _scrubFrameKey(frame);
     final labelSecond = timeMs ~/ 1000;

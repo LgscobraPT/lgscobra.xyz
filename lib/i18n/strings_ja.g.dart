@@ -969,10 +969,8 @@ class _Translations$videoControls$ja extends Translations$videoControls$en {
 	@override String get stretch => '引き延ばす';
 	@override String get lockRotation => '回転をロック';
 	@override String get unlockRotation => '回転のロックを解除';
-	@override String get timerActive => 'タイマー動作中';
 	@override String playbackWillPauseIn({required Object duration}) => '再生は${duration}後に一時停止します';
 	@override String get sleepTimerEndOfVideo => '現在の動画の最後';
-	@override String get sleepTimerStopAtHeader => '停止のタイミング';
 	@override String get sleepTimerDurationHeader => 'タイマー';
 	@override String get playbackWillPauseAtEnd => '再生はこの動画の最後に一時停止します';
 	@override String get stillWatching => 'まだ視聴中ですか？';
@@ -2149,6 +2147,16 @@ class _Translations$videoSettings$ja extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => 'ステレオ';
 	@override String get audioNormalization => 'ラウドネス正規化';
 	@override String get audioNormalizationDisablesPassthrough => '音声をPCMにデコードします。オンの間はパススルーがオフになります';
+	@override String get on => 'オン';
+	@override String get playback => '再生';
+	@override String get picture => '映像';
+	@override String get sound => '音声';
+	@override String get moreSpeeds => '速度をもっと見る';
+	@override String get fewerSpeeds => '速度を減らす';
+	@override String get fit => 'フィット';
+	@override String get fill => 'フィル';
+	@override String get subtitleSize => '字幕のサイズ';
+	@override String get subtitleTiming => '字幕のタイミング';
 }
 
 // Path: performanceOverlay
@@ -4279,10 +4287,8 @@ extension on TranslationsJa {
 			'videoControls.stretch' => '引き延ばす',
 			'videoControls.lockRotation' => '回転をロック',
 			'videoControls.unlockRotation' => '回転のロックを解除',
-			'videoControls.timerActive' => 'タイマー動作中',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => '再生は${duration}後に一時停止します',
 			'videoControls.sleepTimerEndOfVideo' => '現在の動画の最後',
-			'videoControls.sleepTimerStopAtHeader' => '停止のタイミング',
 			'videoControls.sleepTimerDurationHeader' => 'タイマー',
 			'videoControls.playbackWillPauseAtEnd' => '再生はこの動画の最後に一時停止します',
 			'videoControls.stillWatching' => 'まだ視聴中ですか？',
@@ -4533,10 +4539,10 @@ extension on TranslationsJa {
 			'profiles.profileNameHint' => '例：ゲスト、キッズ、ファミリールーム',
 			'profiles.pinExplain' => 'プロフィール切り替えには4桁のPINが必要です。',
 			'profiles.continueButton' => '続ける',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PINが一致しません',
 			'profiles.tokenIdentityMismatch' => 'Plexプロフィールのトークンから予期しないサーバーが特定されました',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => '接続',
 			'connections.addConnection' => '接続を追加',
 			'connections.addConnectionSubtitleNoProfile' => 'Plexでサインインするか、JellyfinまたはEmbyサーバーに接続',
@@ -5047,10 +5053,10 @@ extension on TranslationsJa {
 			'liveTv.recordingRules' => '録画ルール',
 			'liveTv.noScheduledRecordings' => '予約された録画はありません',
 			'liveTv.manageRecording' => '録画を管理',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecording' => '録画をキャンセル',
 			'liveTv.cancelRecordingTitle' => 'この録画をキャンセルしますか？',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title}は録画されなくなります。',
 			'liveTv.deleteRule' => 'ルールを削除',
 			'liveTv.deleteRuleTitle' => '録画ルールを削除しますか？',
@@ -5543,6 +5549,16 @@ extension on TranslationsJa {
 			'videoSettings.audioOutputStereo' => 'ステレオ',
 			'videoSettings.audioNormalization' => 'ラウドネス正規化',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '音声をPCMにデコードします。オンの間はパススルーがオフになります',
+			'videoSettings.on' => 'オン',
+			'videoSettings.playback' => '再生',
+			'videoSettings.picture' => '映像',
+			'videoSettings.sound' => '音声',
+			'videoSettings.moreSpeeds' => '速度をもっと見る',
+			'videoSettings.fewerSpeeds' => '速度を減らす',
+			'videoSettings.fit' => 'フィット',
+			'videoSettings.fill' => 'フィル',
+			'videoSettings.subtitleSize' => '字幕のサイズ',
+			'videoSettings.subtitleTiming' => '字幕のタイミング',
 			'performanceOverlay.color' => '色',
 			'performanceOverlay.performance' => 'パフォーマンス',
 			'performanceOverlay.buffer' => 'バッファ',
@@ -5553,6 +5569,8 @@ extension on TranslationsJa {
 			'performanceOverlay.passthrough' => 'パススルー',
 			'performanceOverlay.aspect' => 'アスペクト',
 			'performanceOverlay.rotation' => '回転',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'DV ソース',
 			'performanceOverlay.dvPath' => 'DV パス',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision デコーダー',
@@ -5561,8 +5579,6 @@ extension on TranslationsJa {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10 ベースレイヤー',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG ベースレイヤー',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR ベースレイヤー',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU リシェイプ（gpu-next）',
 			'performanceOverlay.p7Conversion' => 'P7 変換',
 			'performanceOverlay.sampleRate' => 'サンプルレート',

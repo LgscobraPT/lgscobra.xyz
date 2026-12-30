@@ -7,7 +7,7 @@ import 'package:flutter/material.dart'
 import '../window_frame.dart';
 
 /// Reasons that keep the video-player chrome visible and suppress auto-hide.
-enum PlayerChromeHold { pip, contentStrip, promptInteraction, scrub, pointerPress, windowFrame, pauseScreen }
+enum PlayerChromeHold { pip, contentStrip, promptInteraction, scrub, pointerPress, windowFrame, card, pauseScreen }
 
 /// Owns video-player chrome visibility and auto-hide policy for one player route.
 class PlayerChromeController extends ChangeNotifier implements ValueListenable<bool> {
@@ -203,7 +203,9 @@ class PlayerChromeController extends ChangeNotifier implements ValueListenable<b
   /// not unmounted under the pointer. The pause screen is there to be looked at
   /// and keeps it too.
   void hideForPointerExit() {
-    if (_holds.contains(PlayerChromeHold.pip) || _holds.contains(PlayerChromeHold.pauseScreen)) return;
+    // A card lies over the player: a pointer on it has not left.
+    const keepers = {PlayerChromeHold.pip, PlayerChromeHold.card, PlayerChromeHold.pauseScreen};
+    if (_holds.any(keepers.contains)) return;
     if (_holds.contains(PlayerChromeHold.pointerPress)) {
       _pointerLeftWhilePressed = true;
       return;

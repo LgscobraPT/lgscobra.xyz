@@ -972,10 +972,8 @@ class _Translations$videoControls$fr extends Translations$videoControls$en {
 	@override String get stretch => 'Étirer';
 	@override String get lockRotation => 'Verrouiller la rotation';
 	@override String get unlockRotation => 'Déverrouiller la rotation';
-	@override String get timerActive => 'Minuterie active';
 	@override String playbackWillPauseIn({required Object duration}) => 'La lecture sera mise en pause dans ${duration}';
 	@override String get sleepTimerEndOfVideo => 'Fin de la vidéo actuelle';
-	@override String get sleepTimerStopAtHeader => 'Arrêter à';
 	@override String get sleepTimerDurationHeader => 'Minuterie';
 	@override String get playbackWillPauseAtEnd => 'La lecture sera mise en pause à la fin de cette vidéo';
 	@override String get stillWatching => 'Toujours en train de regarder ?';
@@ -2159,6 +2157,16 @@ class _Translations$videoSettings$fr extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => 'Stéréo';
 	@override String get audioNormalization => 'Normaliser le volume';
 	@override String get audioNormalizationDisablesPassthrough => 'Décode l’audio en PCM ; la transmission directe est désactivée tant que cette option est active';
+	@override String get on => 'Activé';
+	@override String get playback => 'Lecture';
+	@override String get picture => 'Image';
+	@override String get sound => 'Son';
+	@override String get moreSpeeds => 'Plus de vitesses';
+	@override String get fewerSpeeds => 'Moins de vitesses';
+	@override String get fit => 'Ajuster';
+	@override String get fill => 'Remplir';
+	@override String get subtitleSize => 'Taille des sous-titres';
+	@override String get subtitleTiming => 'Décalage des sous-titres';
 }
 
 // Path: performanceOverlay
@@ -4291,10 +4299,8 @@ extension on TranslationsFr {
 			'videoControls.stretch' => 'Étirer',
 			'videoControls.lockRotation' => 'Verrouiller la rotation',
 			'videoControls.unlockRotation' => 'Déverrouiller la rotation',
-			'videoControls.timerActive' => 'Minuterie active',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'La lecture sera mise en pause dans ${duration}',
 			'videoControls.sleepTimerEndOfVideo' => 'Fin de la vidéo actuelle',
-			'videoControls.sleepTimerStopAtHeader' => 'Arrêter à',
 			'videoControls.sleepTimerDurationHeader' => 'Minuterie',
 			'videoControls.playbackWillPauseAtEnd' => 'La lecture sera mise en pause à la fin de cette vidéo',
 			'videoControls.stillWatching' => 'Toujours en train de regarder ?',
@@ -4545,10 +4551,10 @@ extension on TranslationsFr {
 			'profiles.profileNameHint' => 'ex. Invités, Enfants, Salon familial',
 			'profiles.pinExplain' => 'PIN à 4 chiffres requis pour changer de profil.',
 			'profiles.continueButton' => 'Continuer',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'Les PIN ne correspondent pas',
 			'profiles.tokenIdentityMismatch' => 'Le jeton du profil Plex correspond à un serveur inattendu',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => 'Connexions',
 			'connections.addConnection' => 'Ajouter une connexion',
 			'connections.addConnectionSubtitleNoProfile' => 'Connectez-vous avec Plex ou connectez un serveur Jellyfin ou Emby',
@@ -5059,10 +5065,10 @@ extension on TranslationsFr {
 			'liveTv.recordingRules' => 'Règles d\'enregistrement',
 			'liveTv.noScheduledRecordings' => 'Aucun enregistrement programmé',
 			'liveTv.manageRecording' => 'Gérer l\'enregistrement',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Annuler l\'enregistrement',
 			'liveTv.cancelRecordingTitle' => 'Annuler cet enregistrement ?',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} ne sera plus enregistré.',
 			'liveTv.deleteRule' => 'Supprimer la règle',
 			'liveTv.deleteRuleTitle' => 'Supprimer la règle d\'enregistrement ?',
@@ -5555,6 +5561,16 @@ extension on TranslationsFr {
 			'videoSettings.audioOutputStereo' => 'Stéréo',
 			'videoSettings.audioNormalization' => 'Normaliser le volume',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Décode l’audio en PCM ; la transmission directe est désactivée tant que cette option est active',
+			'videoSettings.on' => 'Activé',
+			'videoSettings.playback' => 'Lecture',
+			'videoSettings.picture' => 'Image',
+			'videoSettings.sound' => 'Son',
+			'videoSettings.moreSpeeds' => 'Plus de vitesses',
+			'videoSettings.fewerSpeeds' => 'Moins de vitesses',
+			'videoSettings.fit' => 'Ajuster',
+			'videoSettings.fill' => 'Remplir',
+			'videoSettings.subtitleSize' => 'Taille des sous-titres',
+			'videoSettings.subtitleTiming' => 'Décalage des sous-titres',
 			'performanceOverlay.color' => 'Couleur',
 			'performanceOverlay.performance' => 'Performances',
 			'performanceOverlay.buffer' => 'Tampon',
@@ -5565,6 +5581,8 @@ extension on TranslationsFr {
 			'performanceOverlay.passthrough' => 'Transmission directe',
 			'performanceOverlay.aspect' => 'Format',
 			'performanceOverlay.rotation' => 'Rotation',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'Source DV',
 			'performanceOverlay.dvPath' => 'Chemin DV',
 			'performanceOverlay.dvRouteDecoder' => 'Décodeur Dolby Vision',
@@ -5573,8 +5591,6 @@ extension on TranslationsFr {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'Couche de base HDR10',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'Couche de base HLG',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'Couche de base SDR',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'Remodelage RPU (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'Conv. P7',
 			'performanceOverlay.sampleRate' => 'Fréquence d’échantillonnage',

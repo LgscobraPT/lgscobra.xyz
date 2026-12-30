@@ -1,7 +1,5 @@
 import 'dart:async';
 
-import 'dart:ui' show Tristate;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -10,17 +8,23 @@ import 'package:plezy/media/media_source_info.dart';
 import 'package:plezy/mpv/mpv.dart';
 import 'package:plezy/services/playback_subtitle_resolver.dart';
 import 'package:plezy/services/playback_initialization_types.dart';
+import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/widgets/overlay_sheet.dart';
 import 'package:plezy/widgets/video_controls/models/track_controls_state.dart';
+import 'package:plezy/widgets/video_controls/sheets/player_card_parts.dart';
 import 'package:plezy/widgets/video_controls/sheets/track_sheet.dart';
 
+import '../test_helpers/prefs.dart';
 import '../test_helpers/theme.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  setUp(() {
+  setUp(() async {
     LocaleSettings.setLocaleSync(AppLocale.en);
+    resetSharedPreferencesForTest();
+    SettingsService.resetForTesting();
+    await SettingsService.getInstance();
   });
 
   group('TrackSheet subtitle controls', () {
@@ -503,6 +507,77 @@ void main() {
     });
   });
 
+  group('TrackSheet subtitle look', () {
+    const english = SubtitleTrack(id: 's1', language: 'eng', codec: 'srt');
+    const swedish = SubtitleTrack(id: 's2', language: 'swe', codec: 'srt');
+
+    Future<_FakeTrackSheetPlayer> open(
+      WidgetTester tester, {
+      SubtitleTrack selected = english,
+      List<SubtitleTrack> tracks = const [english, swedish],
+      bool supportsSecondarySubtitles = false,
+      ValueChanged<SubtitleTrack>? onSecondary,
+    }) async {
+      final player = _FakeTrackSheetPlayer(
+        supportsSecondarySubtitles: supportsSecondarySubtitles,
+        tracks: Tracks(subtitle: tracks),
+        track: TrackSelection(subtitle: selected),
+      );
+      await _pumpTrackSheet(
+        tester,
+        player: player,
+        trackControlsState: TrackControlsState(
+          subtitleSearchSupported: false,
+          onSecondarySubtitleTrackChanged: onSecondary,
+        ),
+      );
+      return player;
+    }
+
+    testWidgets('changes the size on the spot and puts the usual one back', (tester) async {
+      final player = await open(tester);
+      expect(find.text(t.videoSettings.subtitleTiming), findsOneWidget);
+
+      await tester.tap(find.byIcon(Symbols.add_rounded));
+      await tester.pumpAndSettle();
+      expect(find.text('110%'), findsOneWidget);
+      expect(player.properties['sub-scale'], '1.1');
+      expect(SettingsService.instance.read(SettingsService.subtitleScale), 110);
+
+      await tester.tap(find.text('110%'));
+      await tester.pumpAndSettle();
+      expect(find.text('100%'), findsOneWidget);
+      expect(player.properties['sub-scale'], '1.0');
+    });
+
+    testWidgets('offers neither size nor timing while subtitles are off', (tester) async {
+      await open(tester, selected: SubtitleTrack.off);
+
+      expect(find.text('English'), findsOneWidget);
+      expect(find.text(t.videoSettings.subtitleSize), findsNothing);
+      expect(find.text(t.videoSettings.subtitleTiming), findsNothing);
+    });
+
+    testWidgets('offers no size for subtitles that are pictures', (tester) async {
+      const pictures = SubtitleTrack(id: 's3', language: 'eng', codec: 'hdmv_pgs_subtitle');
+      await open(tester, selected: pictures, tracks: const [pictures]);
+
+      expect(find.text(t.videoSettings.subtitleSize), findsNothing);
+      expect(find.text(t.videoSettings.subtitleTiming), findsOneWidget);
+    });
+
+    testWidgets('holding a second track shows it along with the first', (tester) async {
+      final secondary = <SubtitleTrack>[];
+      await open(tester, supportsSecondarySubtitles: true, onSecondary: secondary.add);
+
+      await tester.longPress(find.text('Swedish'));
+      await tester.pumpAndSettle();
+
+      expect(secondary, [swedish]);
+      expect(find.byType(TrackSheet), findsOneWidget);
+    });
+  });
+
   group('TrackSheet source audio controls', () {
     testWidgets('ticks the source row the engine is playing on a direct play', (tester) async {
       final player = _FakeTrackSheetPlayer(
@@ -597,10 +672,11 @@ void main() {
       expect(find.text('Tamil'), findsOneWidget);
       expect(find.text('Dolby Digital Plus 5.1 with Atmos · E-AC3 · 5.1'), findsOneWidget);
 
-      final englishTile = find.ancestor(of: find.text('English'), matching: find.byType(ListTile));
-      final tamilTile = find.ancestor(of: find.text('Tamil'), matching: find.byType(ListTile));
-      expect(tester.getSemantics(englishTile).getSemanticsData().flagsCollection.isSelected, Tristate.isTrue);
-      expect(tester.getSemantics(tamilTile).getSemanticsData().flagsCollection.isSelected, Tristate.isFalse);
+      expect(
+        tester.getSemantics(find.text('English')),
+        isSemantics(label: 'English', value: 'AAC · Stereo', isButton: true, isChecked: true),
+      );
+      expect(tester.getSemantics(find.text('Tamil')), isSemantics(label: 'Tamil', isButton: true, isChecked: false));
     });
 
     testWidgets('tells a DTS-HD MA track from its DTS core by mpv codec-profile (#2603)', (tester) async {
@@ -712,7 +788,7 @@ void main() {
 
 /// The selection tick on the row whose primary label is [label].
 Finder _rowCheck(String label) => find.descendant(
-  of: find.ancestor(of: find.text(label), matching: find.byType(ListTile)).first,
+  of: find.ancestor(of: find.text(label), matching: find.byType(PlayerCardOption)).first,
   matching: find.byIcon(Symbols.check_rounded),
 );
 
@@ -768,6 +844,16 @@ class _FakeTrackSheetPlayer implements Player {
   final PlayerState _state;
   final PlayerStreams _streams;
   SubtitleTrack? lastSelectedSubtitle;
+  final properties = <String, String>{};
+
+  @override
+  String get playerType => 'mpv';
+
+  @override
+  Future<void> setProperty(String name, String value) async => properties[name] = value;
+
+  @override
+  Future<void> selectSecondarySubtitleTrack(SubtitleTrack track) async {}
 
   @override
   final bool supportsSecondarySubtitles;

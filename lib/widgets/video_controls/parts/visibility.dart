@@ -115,6 +115,15 @@ extension _PlexVideoControlsVisibilityMethods on _PlexVideoControlsState {
     widget.chromeController.startAutoHide();
   }
 
+  void _onCardOpenChanged(bool open) {
+    if (!mounted) return;
+    if (open) {
+      widget.chromeController.hold(PlayerChromeHold.card);
+    } else {
+      widget.chromeController.release(PlayerChromeHold.card);
+    }
+  }
+
   /// Restart the hide timer on user interaction for the current playback state.
   void _restartHideTimerForCurrentPlaybackState() => widget.chromeController.restartAutoHideForCurrentPlaybackState();
 

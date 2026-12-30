@@ -972,10 +972,8 @@ class _Translations$videoControls$sv extends Translations$videoControls$en {
 	@override String get stretch => 'Sträck ut';
 	@override String get lockRotation => 'Lås skärmrotationen';
 	@override String get unlockRotation => 'Lås upp skärmrotationen';
-	@override String get timerActive => 'Timer aktiv';
 	@override String playbackWillPauseIn({required Object duration}) => 'Uppspelningen pausas om ${duration}';
 	@override String get sleepTimerEndOfVideo => 'Slutet av aktuell video';
-	@override String get sleepTimerStopAtHeader => 'Stoppa vid';
 	@override String get sleepTimerDurationHeader => 'Timer';
 	@override String get playbackWillPauseAtEnd => 'Uppspelningen pausas i slutet av denna video';
 	@override String get stillWatching => 'Tittar du fortfarande?';
@@ -2159,6 +2157,16 @@ class _Translations$videoSettings$sv extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => 'Stereo';
 	@override String get audioNormalization => 'Normalisera ljudstyrka';
 	@override String get audioNormalizationDisablesPassthrough => 'Avkodar ljudet till PCM; genomströmning är av medan detta är på';
+	@override String get on => 'På';
+	@override String get playback => 'Uppspelning';
+	@override String get picture => 'Bild';
+	@override String get sound => 'Ljud';
+	@override String get moreSpeeds => 'Fler hastigheter';
+	@override String get fewerSpeeds => 'Färre hastigheter';
+	@override String get fit => 'Anpassa';
+	@override String get fill => 'Fyll';
+	@override String get subtitleSize => 'Undertextstorlek';
+	@override String get subtitleTiming => 'Undertexttiming';
 }
 
 // Path: performanceOverlay
@@ -4291,10 +4299,8 @@ extension on TranslationsSv {
 			'videoControls.stretch' => 'Sträck ut',
 			'videoControls.lockRotation' => 'Lås skärmrotationen',
 			'videoControls.unlockRotation' => 'Lås upp skärmrotationen',
-			'videoControls.timerActive' => 'Timer aktiv',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'Uppspelningen pausas om ${duration}',
 			'videoControls.sleepTimerEndOfVideo' => 'Slutet av aktuell video',
-			'videoControls.sleepTimerStopAtHeader' => 'Stoppa vid',
 			'videoControls.sleepTimerDurationHeader' => 'Timer',
 			'videoControls.playbackWillPauseAtEnd' => 'Uppspelningen pausas i slutet av denna video',
 			'videoControls.stillWatching' => 'Tittar du fortfarande?',
@@ -4545,10 +4551,10 @@ extension on TranslationsSv {
 			'profiles.profileNameHint' => 't.ex. Gäster, Barn eller Familjerum',
 			'profiles.pinExplain' => 'En fyrsiffrig PIN-kod krävs för att byta profil.',
 			'profiles.continueButton' => 'Fortsätt',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PIN-koderna stämmer inte överens',
 			'profiles.tokenIdentityMismatch' => 'Plex-profiltoken kopplades till en oväntad server',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => 'Anslutningar',
 			'connections.addConnection' => 'Lägg till anslutning',
 			'connections.addConnectionSubtitleNoProfile' => 'Logga in med Plex eller anslut en Jellyfin- eller Emby-server',
@@ -5059,10 +5065,10 @@ extension on TranslationsSv {
 			'liveTv.recordingRules' => 'Inspelningsregler',
 			'liveTv.noScheduledRecordings' => 'Inga schemalagda inspelningar',
 			'liveTv.manageRecording' => 'Hantera inspelning',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Avbryt inspelning',
 			'liveTv.cancelRecordingTitle' => 'Avbryt denna inspelning?',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} kommer inte längre att spelas in.',
 			'liveTv.deleteRule' => 'Ta bort regel',
 			'liveTv.deleteRuleTitle' => 'Ta bort inspelningsregel?',
@@ -5555,6 +5561,16 @@ extension on TranslationsSv {
 			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Normalisera ljudstyrka',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Avkodar ljudet till PCM; genomströmning är av medan detta är på',
+			'videoSettings.on' => 'På',
+			'videoSettings.playback' => 'Uppspelning',
+			'videoSettings.picture' => 'Bild',
+			'videoSettings.sound' => 'Ljud',
+			'videoSettings.moreSpeeds' => 'Fler hastigheter',
+			'videoSettings.fewerSpeeds' => 'Färre hastigheter',
+			'videoSettings.fit' => 'Anpassa',
+			'videoSettings.fill' => 'Fyll',
+			'videoSettings.subtitleSize' => 'Undertextstorlek',
+			'videoSettings.subtitleTiming' => 'Undertexttiming',
 			'performanceOverlay.color' => 'Färg',
 			'performanceOverlay.performance' => 'Prestanda',
 			'performanceOverlay.buffer' => 'Buffert',
@@ -5565,6 +5581,8 @@ extension on TranslationsSv {
 			'performanceOverlay.passthrough' => 'Genomströmning',
 			'performanceOverlay.aspect' => 'Bildformat',
 			'performanceOverlay.rotation' => 'Rotation',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'DV-källa',
 			'performanceOverlay.dvPath' => 'DV-sökväg',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision-dekoder',
@@ -5573,8 +5591,6 @@ extension on TranslationsSv {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10-baslager',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG-baslager',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR-baslager',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU-omformad (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'P7-konv.',
 			'performanceOverlay.sampleRate' => 'Samplingsfrekvens',

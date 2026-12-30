@@ -5,155 +5,113 @@ import '../../../i18n/strings.g.dart';
 import '../../../services/sleep_timer_service.dart';
 import '../../../utils/formatters.dart';
 import '../../../utils/snackbar_helper.dart';
-import '../../../widgets/app_icon.dart';
-import '../../../widgets/focusable_list_tile.dart';
 import '../../../widgets/overlay_sheet.dart';
-import '../sheets/sheet_column_header.dart';
-import '../sheets/sheet_split_columns.dart';
-import 'sleep_timer_active_status.dart';
+import '../sheets/player_card_parts.dart';
 
-/// Shared UI for sleep timer selection and active status.
-///
-/// Layout mirrors the audio/subtitle [TrackSheet]: two side-by-side columns
-/// inside a [SheetSplitColumns], each in its own [FocusTraversalGroup] so
-/// D-pad navigation stays inside the column the user is acting on.
-///
-///   * Left column ("Stop at") — event-based stop options. Today this is just
-///     "End of current video"; the column is intentionally open-ended for
-///     future event triggers (end of next episode, end of chapter, …).
-///   * Right column ("Timer") — fixed-duration options (5/10/15/30/45/60/90/120
-///     minutes, plus an optional default duration injected from settings).
+/// The sleep timer on a player card: how long is left while it runs, stopping
+/// at the end of the film, or after a number of minutes.
 class SleepTimerContent extends StatelessWidget {
   final SleepTimerService sleepTimer;
-  final int? defaultDuration;
-  final VoidCallback? onCancel;
 
-  const SleepTimerContent({super.key, required this.sleepTimer, this.defaultDuration, this.onCancel});
+  const SleepTimerContent({super.key, required this.sleepTimer});
+
+  static const List<int> _minutes = [5, 10, 15, 30, 45, 60, 90, 120];
+  static const int _perLine = 4;
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: sleepTimer,
       builder: (context, _) {
-        final remainingTime = sleepTimer.remainingTime;
-        // Active status renders either with a countdown (duration timer) or
-        // without (end-of-video mode). Both share the same widget.
-        final showActiveStatus = sleepTimer.isActive && (remainingTime != null || sleepTimer.isEndOfVideoMode);
+        final atEnd = sleepTimer.isEndOfVideoMode;
+        final taken = sleepTimer.isActive && !atEnd ? sleepTimer.originalDuration?.inMinutes : null;
 
-        return Column(
-          mainAxisSize: .min,
+        return ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(playerCardPadding, 0, playerCardPadding, playerCardPadding),
           children: [
-            if (showActiveStatus) ...[
-              SleepTimerActiveStatus(sleepTimer: sleepTimer, remainingTime: remainingTime, onCancel: onCancel),
-              Divider(color: Theme.of(context).dividerColor, height: 1),
-            ],
-            Flexible(
-              child: SheetSplitColumns(
-                start: FocusTraversalGroup(child: _SleepTimerEventColumn(sleepTimer: sleepTimer)),
-                end: FocusTraversalGroup(
-                  child: _SleepTimerDurationColumn(sleepTimer: sleepTimer, defaultDuration: defaultDuration),
+            PlayerCardGrid(
+              children: [
+                if (sleepTimer.isActive) PlayerCardWide(child: _buildRunning(context)),
+                PlayerCardWide(
+                  child: PlayerCardBlock(
+                    icon: Symbols.timer_rounded,
+                    label: t.videoControls.sleepTimerDurationHeader,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (var i = 0; i < _minutes.length; i += _perLine)
+                          PlayerCardChoice<int>(
+                            values: _minutes.sublist(i, i + _perLine),
+                            selected: taken,
+                            label: _short,
+                            meaning: _long,
+                            onChanged: (minutes) {
+                              sleepTimer.startTimer(Duration(minutes: minutes));
+                              _confirm(context, _long(minutes));
+                            },
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
+                PlayerCardWide(
+                  child: PlayerCardTile(
+                    icon: Symbols.hourglass_bottom_rounded,
+                    label: t.videoControls.sleepTimerEndOfVideo,
+                    on: atEnd,
+                    turn: 0.5,
+                    onTap: () {
+                      if (atEnd) return sleepTimer.cancelTimer();
+                      sleepTimer.armEndOfVideo();
+                      _confirm(context, t.videoControls.sleepTimerEndOfVideo);
+                    },
+                  ),
+                ),
+              ],
             ),
           ],
         );
       },
     );
   }
-}
 
-class _SleepTimerEventColumn extends StatelessWidget {
-  final SleepTimerService sleepTimer;
-
-  const _SleepTimerEventColumn({required this.sleepTimer});
-
-  @override
-  Widget build(BuildContext context) {
-    final label = t.videoControls.sleepTimerEndOfVideo;
-
-    return Column(
-      mainAxisSize: .min,
-      children: [
-        SheetColumnHeader(label: t.videoControls.sleepTimerStopAtHeader),
-        Flexible(
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              FocusableListTile(
-                leading: AppIcon(
-                  Symbols.hourglass_bottom_rounded,
-                  fill: 1,
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-                title: Text(label),
-                selected: sleepTimer.isEndOfVideoMode,
-                onTap: () {
-                  sleepTimer.armEndOfVideo();
-                  OverlaySheetController.closeAdaptive(context);
-
-                  showSuccessSnackBar(context, t.messages.sleepTimerSet(label: label));
-                },
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _SleepTimerDurationColumn extends StatelessWidget {
-  final SleepTimerService sleepTimer;
-  final int? defaultDuration;
-
-  const _SleepTimerDurationColumn({required this.sleepTimer, this.defaultDuration});
-
-  @override
-  Widget build(BuildContext context) {
-    final durations = [5, 10, 15, 30, 45, 60, 90, 120];
-    // Add default duration if provided and not already in list
-    if (defaultDuration != null && !durations.contains(defaultDuration)) {
-      durations.add(defaultDuration!);
-      durations.sort();
-    }
-
-    // Highlight the currently running duration timer (end-of-video mode is
-    // handled by the event column and intentionally does not light up here).
-    final activeMinutes = sleepTimer.isActive && !sleepTimer.isEndOfVideoMode
-        ? sleepTimer.originalDuration?.inMinutes
-        : null;
-
-    return Column(
-      mainAxisSize: .min,
-      children: [
-        SheetColumnHeader(label: t.videoControls.sleepTimerDurationHeader),
-        Flexible(
-          child: ListView.builder(
-            shrinkWrap: true,
-            itemCount: durations.length,
-            itemBuilder: (context, index) {
-              final minutes = durations[index];
-              final label = formatDurationTextual(
-                minutes * 60 * 1000, // Convert minutes to milliseconds
-                abbreviated: false, // Use full format for better readability
-              );
-
-              return FocusableListTile(
-                leading: AppIcon(Symbols.timer_rounded, fill: 1, color: Theme.of(context).colorScheme.onSurfaceVariant),
-                title: Text(label),
-                selected: minutes == activeMinutes,
-                onTap: () {
-                  sleepTimer.startTimer(Duration(minutes: minutes));
-                  OverlaySheetController.closeAdaptive(context);
-
-                  // Show confirmation snackbar
-                  showSuccessSnackBar(context, t.messages.sleepTimerSet(label: label));
-                },
-              );
+  Widget _buildRunning(BuildContext context) {
+    final left = sleepTimer.remainingTime;
+    return PlayerCardBlock(
+      icon: Symbols.bedtime_rounded,
+      label: left == null
+          ? t.videoControls.playbackWillPauseAtEnd
+          : t.videoControls.playbackWillPauseIn(duration: formatDurationWithSeconds(left)),
+      child: Row(
+        children: [
+          PlayerCardLink(
+            icon: Symbols.close_rounded,
+            label: t.common.cancel,
+            onTap: () {
+              sleepTimer.cancelTimer();
+              OverlaySheetController.of(context).close();
             },
           ),
-        ),
-      ],
+          // The end of the film can't be put off.
+          if (left != null)
+            PlayerCardLink(
+              icon: Symbols.more_time_rounded,
+              label: t.videoControls.addTime(amount: '15', unit: ' min'),
+              onTap: () => sleepTimer.extendTimer(const Duration(minutes: 15)),
+            ),
+        ],
+      ),
     );
   }
+
+  void _confirm(BuildContext context, String label) {
+    OverlaySheetController.closeAdaptive(context);
+    showSuccessSnackBar(context, t.messages.sleepTimerSet(label: label));
+  }
+
+  static String _short(int minutes) => formatDurationTextual(minutes * Duration.millisecondsPerMinute);
+
+  static String _long(int minutes) =>
+      formatDurationTextual(minutes * Duration.millisecondsPerMinute, abbreviated: false);
 }

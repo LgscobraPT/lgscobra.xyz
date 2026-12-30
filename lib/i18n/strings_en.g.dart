@@ -2411,17 +2411,11 @@ class Translations$videoControls$en {
 	/// en: 'Unlock rotation'
 	String get unlockRotation => 'Unlock rotation';
 
-	/// en: 'Timer Active'
-	String get timerActive => 'Timer Active';
-
 	/// en: 'Playback will pause in ${duration}'
 	String playbackWillPauseIn({required Object duration}) => 'Playback will pause in ${duration}';
 
 	/// en: 'End of current video'
 	String get sleepTimerEndOfVideo => 'End of current video';
-
-	/// en: 'Stop at'
-	String get sleepTimerStopAtHeader => 'Stop at';
 
 	/// en: 'Timer'
 	String get sleepTimerDurationHeader => 'Timer';
@@ -5839,6 +5833,36 @@ class Translations$videoSettings$en {
 
 	/// en: 'Decodes audio to PCM; passthrough is off while this is on'
 	String get audioNormalizationDisablesPassthrough => 'Decodes audio to PCM; passthrough is off while this is on';
+
+	/// en: 'On'
+	String get on => 'On';
+
+	/// en: 'Playback'
+	String get playback => 'Playback';
+
+	/// en: 'Picture'
+	String get picture => 'Picture';
+
+	/// en: 'Sound'
+	String get sound => 'Sound';
+
+	/// en: 'More speeds'
+	String get moreSpeeds => 'More speeds';
+
+	/// en: 'Fewer speeds'
+	String get fewerSpeeds => 'Fewer speeds';
+
+	/// en: 'Fit'
+	String get fit => 'Fit';
+
+	/// en: 'Fill'
+	String get fill => 'Fill';
+
+	/// en: 'Subtitle size'
+	String get subtitleSize => 'Subtitle size';
+
+	/// en: 'Subtitle timing'
+	String get subtitleTiming => 'Subtitle timing';
 }
 
 // Path: performanceOverlay
@@ -9887,10 +9911,8 @@ extension on Translations {
 			'videoControls.stretch' => 'Stretch',
 			'videoControls.lockRotation' => 'Lock rotation',
 			'videoControls.unlockRotation' => 'Unlock rotation',
-			'videoControls.timerActive' => 'Timer Active',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'Playback will pause in ${duration}',
 			'videoControls.sleepTimerEndOfVideo' => 'End of current video',
-			'videoControls.sleepTimerStopAtHeader' => 'Stop at',
 			'videoControls.sleepTimerDurationHeader' => 'Timer',
 			'videoControls.playbackWillPauseAtEnd' => 'Playback will pause at the end of this video',
 			'videoControls.stillWatching' => 'Still watching?',
@@ -10118,10 +10140,10 @@ extension on Translations {
 			'profiles.connectionsLabel' => 'Connections',
 			'profiles.add' => 'Add',
 			'profiles.deleteProfileButton' => 'Delete profile',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.noConnectionsHint' => 'No connections — add one to use this profile.',
 			'profiles.noConnections' => 'No connections',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.plexHomeAccount' => 'Plex Home account',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex account: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
@@ -10632,10 +10654,10 @@ extension on Translations {
 			'watchlist.emptyMessage' => 'Add films, series and anime you want to watch, even ones that are not on the server, or bring your list from MyAnimeList.',
 			'watchlist.emptyFilter' => 'Nothing of this kind on your list yet',
 			'watchlist.checkFailed' => 'The server could not be checked, so what is already on it is not marked.',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.searchHint' => 'Search any film, series or anime',
 			'watchlist.trending' => 'Popular right now',
+			_ => null,
+		} ?? switch (path) {
 			'watchlist.searchFailed' => 'The search did not work. Try again.',
 			'watchlist.alreadyRequested' => 'Someone already asked for this one.',
 			'watchlist.requestNotAllowed' => 'Your account is not allowed to ask for titles.',
@@ -11146,10 +11168,10 @@ extension on Translations {
 			'downloads.deleteSyncRuleDownloads' => 'Also delete associated downloads',
 			'downloads.deleteSyncRuleDownloadsDescription' => 'Downloads used by another sync rule or profile will be kept.',
 			'downloads.syncRuleCreated' => ({required Object count}) => 'Sync rule created — keeping ${count} unwatched episodes',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.syncRuleUpdated' => 'Sync rule updated',
 			'downloads.syncRuleRemoved' => 'Sync rule removed',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.syncRuleAndDownloadsRemoved' => 'Sync rule and associated downloads removed',
 			'downloads.syncRuleCleanupBusy' => 'Sync rules are currently updating. Try again in a moment.',
 			'downloads.syncRuleCleanupUnavailable' => 'Associated downloads could not be identified safely. Reconnect the server and try again, or remove the rule without deleting downloads.',
@@ -11320,6 +11342,16 @@ extension on Translations {
 			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Normalize Loudness',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Decodes audio to PCM; passthrough is off while this is on',
+			'videoSettings.on' => 'On',
+			'videoSettings.playback' => 'Playback',
+			'videoSettings.picture' => 'Picture',
+			'videoSettings.sound' => 'Sound',
+			'videoSettings.moreSpeeds' => 'More speeds',
+			'videoSettings.fewerSpeeds' => 'Fewer speeds',
+			'videoSettings.fit' => 'Fit',
+			'videoSettings.fill' => 'Fill',
+			'videoSettings.subtitleSize' => 'Subtitle size',
+			'videoSettings.subtitleTiming' => 'Subtitle timing',
 			'performanceOverlay.color' => 'Color',
 			'performanceOverlay.performance' => 'Performance',
 			'performanceOverlay.buffer' => 'Buffer',
@@ -11652,6 +11684,8 @@ extension on Translations {
 			'discord.offerTitle' => 'Show what you watch on Discord?',
 			'discord.offer' => 'While the app is open, your Discord status shows the title and its poster, how far in you are and when it ends. In a Watch Together room it also has a button to join, for anyone who can see your status. You can change this at any time in Settings, under Services.',
 			'discord.offerAccept' => 'Show it',
+			_ => null,
+		} ?? switch (path) {
 			'yearReview.title' => 'Year in review',
 			'yearReview.yours' => ({required Object year}) => 'Your ${year}',
 			'yearReview.everything' => 'Everything so far',
@@ -11660,8 +11694,6 @@ extension on Translations {
 			'yearReview.minutesWatched' => 'minutes watched',
 			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} hour', other: '${n} hours', ), 
 			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} film', other: '${n} films', ), 
-			_ => null,
-		} ?? switch (path) {
 			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} episode', other: '${n} episodes', ), 
 			'yearReview.fullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'That is ${n} full day and night.', other: 'That is ${n} full days and nights.', ), 
 			'yearReview.busiestMonth' => ({required Object month}) => '${month} was your biggest month',
