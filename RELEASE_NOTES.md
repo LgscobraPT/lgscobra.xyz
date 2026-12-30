@@ -2,6 +2,12 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.46.1
+
+- The pause screen is simpler. The outline around the picture and the small pictures of the last scenes are gone, and the film keeps its full size.
+- What is left and when it ends now stands at the end of the title's line, right above the bar. It is in the same place for every shape of film.
+- The app no longer takes pictures of what you are watching, and it deletes the ones it kept.
+
 ## 2.46.0
 
 - A new pause screen. The film's picture stays where it is, with the last scenes below it: choose one to go back to it. The next pause then offers the way back to where you were.

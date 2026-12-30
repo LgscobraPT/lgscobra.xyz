@@ -11,11 +11,7 @@ const _cast = [
 
 void main() {
   late PauseScreenController screen;
-  void sync({required bool paused, bool allowed = true, int at = 0}) => screen.sync(
-    paused: paused,
-    allowed: allowed,
-    position: Duration(seconds: at),
-  );
+  void sync({required bool paused, bool allowed = true}) => screen.sync(paused: paused, allowed: allowed);
 
   void run(void Function(FakeAsync time) body) => fakeAsync((time) {
     screen = PauseScreenController()..setCast(_cast, directors: ['Greta']);
@@ -83,7 +79,7 @@ void main() {
     });
   });
 
-  test('goes from the scenes to the cast to a person, and back the same way', () {
+  test('goes from the time to the cast to a person, and back the same way', () {
     run((time) {
       screen.showCast();
       expect(screen.castShown, isFalse, reason: 'not open yet');
@@ -115,7 +111,7 @@ void main() {
       expect(screen.person, isNull);
       sync(paused: true);
       time.elapse(PauseScreenController.delay);
-      expect(screen.castShown, isFalse, reason: 'every pause starts with the scenes');
+      expect(screen.castShown, isFalse, reason: 'every pause starts with the time');
     });
   });
 
@@ -130,70 +126,33 @@ void main() {
     });
   });
 
-  test('remembers where the viewer was until the film is there again', () {
-    run((time) {
-      Duration at(int seconds) => Duration(seconds: seconds);
-      sync(paused: true, at: 600);
-      time.elapse(PauseScreenController.delay);
-      screen.leaveFor(at(500), position: at(600));
-      expect(screen.isComing, isFalse, reason: 'it does not wait for the film to be there');
-      expect(screen.cameFrom, at(600));
-      sync(paused: true, at: 600);
-      expect(screen.cameFrom, at(600), reason: 'a jump takes a moment');
-      expect(screen.isComing, isFalse);
-      sync(paused: false, at: 500);
-      screen.leaveFor(at(300), position: at(520));
-      expect(screen.cameFrom, at(600), reason: 'looking for a scene can take more than one try');
-      sync(paused: false, at: 589);
-      expect(screen.cameFrom, at(600));
-      sync(paused: false, at: 591);
-      expect(screen.cameFrom, isNull);
-
-      screen.leaveFor(at(500), position: at(700));
-      screen.leaveFor(at(700), position: at(510));
-      expect(screen.cameFrom, isNull, reason: 'back by hand');
-
-      screen.leaveFor(at(691), position: at(700));
-      expect(screen.cameFrom, isNull, reason: 'a few seconds are not worth a way back');
-      screen
-        ..leaveFor(at(500), position: at(700))
-        ..leaveFor(at(491), position: at(500));
-      expect(screen.cameFrom, at(700));
-
-      screen.leaveFor(at(500), position: at(700));
-      screen.forget();
-      expect(screen.cameFrom, isNull);
-      expect(screen.cast, isEmpty);
-    });
-  });
-
-  test('a remote goes up from the scenes, past what is not there', () {
+  test('a remote comes to the small button first, or to what is there', () {
     run((time) {
       final reached = <PauseSpot>[];
-      bool Function() spot(PauseSpot spot, {bool takes = true}) => () {
-        if (takes) reached.add(spot);
-        return takes;
+      bool Function() spot(PauseSpot spot) => () {
+        reached.add(spot);
+        return true;
       };
-      final scenes = spot(PauseSpot.scenes);
+      final cast = spot(PauseSpot.cast);
       screen
-        ..attachSpot(PauseSpot.scenes, scenes)
-        ..attachSpot(PauseSpot.cast, spot(PauseSpot.cast, takes: false))
-        ..attachSpot(PauseSpot.time, spot(PauseSpot.time));
+        ..attachSpot(PauseSpot.time, spot(PauseSpot.time))
+        ..attachSpot(PauseSpot.cast, cast);
       expect(screen.requestFocus(), isFalse, reason: 'not open');
 
       sync(paused: true);
       time.elapse(PauseScreenController.delay);
       expect(screen.requestFocus(), isTrue);
-      expect(screen.focusAbove(PauseSpot.scenes), isTrue);
-      expect(screen.focusAbove(PauseSpot.time), isFalse);
-      expect(screen.focusBelow(PauseSpot.time), isTrue);
-      expect(screen.focusBelow(PauseSpot.scenes), isFalse);
-      expect(reached, [PauseSpot.scenes, PauseSpot.time, PauseSpot.scenes]);
+      expect(screen.focusSpot(PauseSpot.time), isTrue);
+      expect(reached, [PauseSpot.cast, PauseSpot.time]);
 
-      screen.detachSpot(PauseSpot.scenes, scenes);
       reached.clear();
+      screen.attachSpot(PauseSpot.cast, () => false);
       expect(screen.requestFocus(), isTrue);
-      expect(reached, [PauseSpot.time], reason: 'the lowest one that is there');
+      screen.attachSpot(PauseSpot.cast, cast);
+      screen.detachSpot(PauseSpot.cast, cast);
+      expect(screen.focusSpot(PauseSpot.cast), isFalse);
+      expect(screen.requestFocus(), isTrue);
+      expect(reached, [PauseSpot.time, PauseSpot.time]);
 
       var panel = 0;
       screen
@@ -201,7 +160,7 @@ void main() {
         ..showCast();
       expect(screen.requestFocus(), isTrue);
       expect(panel, 1);
-      expect(screen.focusSpot(PauseSpot.time), isFalse);
+      expect(screen.focusSpot(PauseSpot.time), isFalse, reason: 'the list is in its place');
     });
   });
 

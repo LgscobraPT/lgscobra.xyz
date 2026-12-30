@@ -3,7 +3,6 @@
 #include <windows.h>
 
 #include <cstring>
-#include <cwchar>
 #include <string>
 
 #include "flutter_window.h"
@@ -39,16 +38,6 @@ wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev, _In_ wchar_t* command
   // hack, and min/max animations are native. Must be set before the engine is
   // created. (On a stock engine the flag is a no-op and compositing breaks.)
   ::SetEnvironmentVariableW(L"FLUTTER_WINDOWS_DCOMP", L"1");
-
-  // Setup holds this while it replaces the files. It opens the app itself when
-  // it is done, with this argument; any other start would only be in its way.
-  if (wcsstr(command_line, L"--updated") == nullptr) {
-    HANDLE updating = OpenMutex(SYNCHRONIZE, FALSE, L"xyz.lgscobra.Updating");
-    if (updating != nullptr) {
-      CloseHandle(updating);
-      return EXIT_SUCCESS;
-    }
-  }
 
   const std::string link = LinkFromCommandLine();
 

@@ -248,14 +248,4 @@ void main() {
       expect(KeyframeIndex([5000]).aim(_s * 2, isLoaded: (_, _) => false), _s * 2);
     });
   });
-
-  test('knows the last keyframe before a moment, as a jump would aim for it', () {
-    final index = KeyframeIndex([0, 10000, 20000], margin: const Duration(milliseconds: 4));
-    expect(index.lastBefore(_s * 14), const Duration(milliseconds: 10004));
-    expect(index.lastBefore(_s * 500), const Duration(milliseconds: 20004));
-    // One just aimed for is not taken for the one before it.
-    expect(index.lastBefore(const Duration(milliseconds: 10004)), const Duration(milliseconds: 10004));
-    expect(index.lastBefore(const Duration(milliseconds: 9999)), const Duration(milliseconds: 4));
-    expect(KeyframeIndex([5000]).lastBefore(_s * 2), isNull);
-  });
 }

@@ -2539,14 +2539,11 @@ class _Translations$pauseScreen$hu extends Translations$pauseScreen$en {
 
 	// Translations
 	@override String get title => 'Kik szerepelnek benne';
-	@override String get close => 'Vissza a teljes képhez';
+	@override String get close => 'Csak a film';
 	@override String more({required Object name}) => 'Továbbiak: ${name}';
 	@override String get nothingElse => 'Egyelőre nincs más ezzel a személlyel.';
 	@override String get setting => 'Szünetképernyő';
-	@override String get settingDescription => 'Szünetben látod az utolsó jeleneteket, mikor ér véget, és kik szerepelnek benne.';
-	@override String ago({required Object time}) => '${time} ezelőtt';
-	@override String backTo({required Object time}) => 'Vissza ide: ${time}';
-	@override String get whereYouWere => 'Ahol jártál';
+	@override String get settingDescription => 'Szünetben látod, mikor ér véget, és kik szerepelnek benne.';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
 		one: 'Még egy epizód belefér',
 		other: 'Még ${n} epizód belefér',
@@ -5891,14 +5888,11 @@ extension on TranslationsHu {
 			'addServer.redirectInsecure' => 'A szerver HTTPS-ről nem biztonságos URL-re irányított át',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'A szerver nem támogatott URL-re irányított át. Add meg közvetlenül a végleges ${product} URL-t.',
 			'pauseScreen.title' => 'Kik szerepelnek benne',
-			'pauseScreen.close' => 'Vissza a teljes képhez',
+			'pauseScreen.close' => 'Csak a film',
 			'pauseScreen.more' => ({required Object name}) => 'Továbbiak: ${name}',
 			'pauseScreen.nothingElse' => 'Egyelőre nincs más ezzel a személlyel.',
 			'pauseScreen.setting' => 'Szünetképernyő',
-			'pauseScreen.settingDescription' => 'Szünetben látod az utolsó jeleneteket, mikor ér véget, és kik szerepelnek benne.',
-			'pauseScreen.ago' => ({required Object time}) => '${time} ezelőtt',
-			'pauseScreen.backTo' => ({required Object time}) => 'Vissza ide: ${time}',
-			'pauseScreen.whereYouWere' => 'Ahol jártál',
+			'pauseScreen.settingDescription' => 'Szünetben látod, mikor ér véget, és kik szerepelnek benne.',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'Még egy epizód belefér', other: 'Még ${n} epizód belefér', ), 
 			'pauseScreen.lastOne' => 'Mára ez az utolsó',
 			'pauseScreen.before' => ({required Object time}) => '${time} a megadott idő előtt',

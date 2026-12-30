@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "Hvem er med",
-    "close": "Tilbake til hele bildet",
+    "close": "Bare filmen",
     "more": "Mer med ${name}",
     "nothingElse": "Det er ikke noe mer med denne personen ennå.",
     "setting": "Pauseskjerm",
-    "settingDescription": "Sett på pause for å se de siste scenene, når det slutter og hvem som er med.",
-    "ago": "for ${time} siden",
-    "backTo": "Tilbake til ${time}",
-    "whereYouWere": "Der du var",
+    "settingDescription": "Sett på pause for å se når det slutter og hvem som er med.",
     "fits": {
       "one": "Tid til én episode til",
       "other": "Tid til ${n} episoder til"

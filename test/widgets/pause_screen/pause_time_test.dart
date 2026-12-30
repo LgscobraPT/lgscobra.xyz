@@ -35,14 +35,14 @@ void main() {
   });
   tearDown(() => controller.dispose());
 
-  /// The time corner of a pause at nine, with [following] episodes of fifty
-  /// minutes to go. Its line stands for 400 pixels.
+  /// The time of a pause at nine, with [following] episodes of fifty minutes to
+  /// go. Its line stands for 400 pixels.
   Future<void> show(
     WidgetTester tester, {
     int following = 0,
     bool isEpisode = false,
     PlayerState state = _paused,
-    PauseTimeShape shape = PauseTimeShape.corner,
+    PauseTimeShape shape = PauseTimeShape.end,
     double width = 412,
   }) async {
     final player = _StillPlayer(state);
@@ -201,6 +201,50 @@ void main() {
     expect(_stop, 23 * 60, reason: 'the keyboard is still on it');
   });
 
+  testWidgets('without an hour the arrow keys lead to the other end of the line', (tester) async {
+    await show(tester, following: 5, isEpisode: true);
+    var cast = 0;
+    controller.attachSpot(PauseSpot.cast, () {
+      cast++;
+      return true;
+    });
+    expect(controller.focusSpot(PauseSpot.time), isTrue);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'PauseScreenHour', reason: 'it is the last one');
+    expect(cast, 0);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    expect(cast, 1);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    expect(cast, 2);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    expect(left, 1, reason: 'the buttons are below it');
+    expect(cast, 2);
+  });
+
+  testWidgets('where not every hour has room, the last one in time stays', (tester) async {
+    await SettingsService.instance.write(SettingsService.pauseStopAt, 22 * 60 + 45);
+    // The line ends with the first episode past the hour, at 23:30.
+    await show(tester, following: 5, isEpisode: true, width: 92);
+    expect(find.text('22:40'), findsOneWidget);
+    expect(find.text('21:50'), findsNothing);
+    expect(find.text('23:30'), findsNothing);
+
+    await show(tester, following: 5, isEpisode: true, width: 162);
+    expect(find.text('23:30'), findsNothing);
+    final apart = tester.getCenter(find.text('22:40')).dx - tester.getCenter(find.text('21:50')).dx;
+    expect(apart, greaterThanOrEqualTo(41));
+  });
+
+  testWidgets('the hours stay between the ends of the line', (tester) async {
+    // This one ends in a minute.
+    const over = PlayerState(position: Duration(minutes: 54), duration: Duration(minutes: 55));
+    await show(tester, following: 5, isEpisode: true, state: over);
+    final line = tester.getRect(find.byType(PauseTime));
+    expect(tester.getCenter(find.text('21:01')).dx, closeTo(line.left + 17.5, 0.01));
+    expect(tester.getCenter(find.text('22:41')).dx, closeTo(line.right - PauseTime.beyond - 17.5, 0.01));
+  });
+
   testWidgets('a phone leaves out what stands next to its timeline', (tester) async {
     await SettingsService.instance.write(SettingsService.pauseStopAt, 23 * 60);
     for (final shape in [PauseTimeShape.stacked, PauseTimeShape.beside]) {
@@ -215,6 +259,24 @@ void main() {
       expect(find.text('50min left'), findsOneWidget);
       expect(find.text('1h 10min before your hour'), findsOneWidget);
     }
+  });
+
+  testWidgets('a film alone on a phone has the hour to stop with its words', (tester) async {
+    final hour = find.text('Hour to stop');
+    await show(tester, shape: PauseTimeShape.beside);
+    final beside = tester.getRect(find.text('50min left'));
+    expect(tester.getRect(hour).left, inInclusiveRange(beside.right + 16, beside.right + 60));
+    expect(tester.getRect(hour).center.dy, closeTo(beside.center.dy, 4));
+
+    await show(tester, shape: PauseTimeShape.stacked);
+    final above = tester.getRect(find.text('50min left'));
+    expect(tester.getRect(hour).top, inInclusiveRange(above.bottom, above.bottom + 12));
+    expect(tester.getRect(hour).left, lessThan(above.left + 24), reason: 'its moon begins where the words do');
+
+    await tester.tap(hour);
+    await tester.pumpAndSettle();
+    expect(_stop, 22 * 60);
+    expect(find.text('10min before your hour'), findsOneWidget);
   });
 
   testWidgets('without room for the line there are the words', (tester) async {

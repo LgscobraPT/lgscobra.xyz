@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "Chi c'è nel cast",
-    "close": "Torna all'immagine intera",
+    "close": "Solo il film",
     "more": "Altro con ${name}",
     "nothingElse": "Qui non c'è ancora altro con questa persona.",
     "setting": "Schermata di pausa",
-    "settingDescription": "In pausa vedi le ultime scene, a che ora finisce e chi c'è.",
-    "ago": "${time} fa",
-    "backTo": "Torna a ${time}",
-    "whereYouWere": "Dov'eri",
+    "settingDescription": "In pausa vedi a che ora finisce e chi c'è.",
     "fits": {
       "one": "C'è tempo per un altro episodio",
       "other": "C'è tempo per altri ${n} episodi"
