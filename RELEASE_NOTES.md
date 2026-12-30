@@ -7,6 +7,7 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 - The pause screen is simpler. The outline around the picture and the small pictures of the last scenes are gone, and the film keeps its full size.
 - What is left and when it ends now stands at the end of the title's line, right above the bar. It is in the same place for every shape of film.
 - The app no longer takes pictures of what you are watching, and it deletes the ones it kept.
+- On Windows, updating no longer shows the installer: the app closes and comes back by itself.
 
 ## 2.46.0
 
