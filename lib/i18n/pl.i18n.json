@@ -2957,6 +2957,19 @@
     "giveTime": "Ustaw ${time}",
     "failed": "Nie udało się wczytać tytułów."
   },
+  "swipe": {
+    "title": "Przesuwaj i odkrywaj",
+    "homeHint": "Każdy gest pokazuje fragment innego tytułu",
+    "everything": "Wszystko",
+    "next": "Przesuń w górę, aby zobaczyć kolejny",
+    "picturesOnly": "Tylko obrazy, aby oszczędzać dane komórkowe.",
+    "playAnyway": "Odtwarzaj fragmenty",
+    "mobileData": "Fragmenty przez dane komórkowe",
+    "mobileDataHint": "Podczas przeglądania tytułów bez Wi-Fi. Fragment zużywa około 5 MB.",
+    "nothing": "Nie ma tu jeszcze nic do odkrycia.",
+    "soundOn": "Włącz dźwięk",
+    "soundOff": "Wyłącz dźwięk"
+  },
   "finishLine": {
     "when": {
       "on": "${date}",

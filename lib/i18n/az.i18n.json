@@ -2913,6 +2913,19 @@
     "giveTime": "${time} et",
     "failed": "Başlıqlar yüklənmədi."
   },
+  "swipe": {
+    "title": "Sürüşdür və kəşf et",
+    "homeHint": "Hər sürüşdürmə başqa bir addan parça göstərir",
+    "everything": "Hamısı",
+    "next": "Növbətisi üçün yuxarı sürüşdür",
+    "picturesOnly": "Mobil datanı qorumaq üçün yalnız şəkillər.",
+    "playAnyway": "Parçaları oynat",
+    "mobileData": "Mobil data ilə parçalar",
+    "mobileDataHint": "Wi-Fi olmadan adlar arasında sürüşdürəndə. Bir parça təxminən 5 MB aparır.",
+    "nothing": "Burada hələ kəşf ediləcək bir şey yoxdur.",
+    "soundOn": "Səsi aç",
+    "soundOff": "Səsi bağla"
+  },
   "finishLine": {
     "when": {
       "on": "${date}",

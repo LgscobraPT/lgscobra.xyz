@@ -98,6 +98,7 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$fr addServer = _Translations$addServer$fr._(_root);
 	@override late final _Translations$pauseScreen$fr pauseScreen = _Translations$pauseScreen$fr._(_root);
 	@override late final _Translations$timePick$fr timePick = _Translations$timePick$fr._(_root);
+	@override late final _Translations$swipe$fr swipe = _Translations$swipe$fr._(_root);
 	@override late final _Translations$finishLine$fr finishLine = _Translations$finishLine$fr._(_root);
 }
 
@@ -2577,6 +2578,26 @@ class _Translations$timePick$fr extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'Le plus court dure ${time}.';
 	@override String giveTime({required Object time}) => 'Passer à ${time}';
 	@override String get failed => 'Impossible de charger les titres.';
+}
+
+// Path: swipe
+class _Translations$swipe$fr extends Translations$swipe$en {
+	_Translations$swipe$fr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Balayer et découvrir';
+	@override String get homeHint => 'Chaque geste montre un bout d\'un autre titre';
+	@override String get everything => 'Tout';
+	@override String get next => 'Balayez vers le haut pour en voir un autre';
+	@override String get picturesOnly => 'Images seulement, pour économiser vos données mobiles.';
+	@override String get playAnyway => 'Lire les extraits';
+	@override String get mobileData => 'Extraits en données mobiles';
+	@override String get mobileDataHint => 'Quand vous parcourez les titres sans Wi-Fi. Un extrait utilise environ 5 Mo.';
+	@override String get nothing => 'Il n\'y a encore rien à découvrir ici.';
+	@override String get soundOn => 'Activer le son';
+	@override String get soundOff => 'Couper le son';
 }
 
 // Path: finishLine
@@ -5985,6 +6006,17 @@ extension on TranslationsFr {
 			'timePick.shortest' => ({required Object time}) => 'Le plus court dure ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Passer à ${time}',
 			'timePick.failed' => 'Impossible de charger les titres.',
+			'swipe.title' => 'Balayer et découvrir',
+			'swipe.homeHint' => 'Chaque geste montre un bout d\'un autre titre',
+			'swipe.everything' => 'Tout',
+			'swipe.next' => 'Balayez vers le haut pour en voir un autre',
+			'swipe.picturesOnly' => 'Images seulement, pour économiser vos données mobiles.',
+			'swipe.playAnyway' => 'Lire les extraits',
+			'swipe.mobileData' => 'Extraits en données mobiles',
+			'swipe.mobileDataHint' => 'Quand vous parcourez les titres sans Wi-Fi. Un extrait utilise environ 5 Mo.',
+			'swipe.nothing' => 'Il n\'y a encore rien à découvrir ici.',
+			'swipe.soundOn' => 'Activer le son',
+			'swipe.soundOff' => 'Couper le son',
 			'finishLine.when.on' => ({required Object date}) => 'le ${date}',
 			'finishLine.when.today' => 'aujourd\'hui',
 			'finishLine.when.tomorrow' => 'demain',

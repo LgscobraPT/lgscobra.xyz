@@ -66,4 +66,18 @@ void main() {
     );
     expect(streams.first.url, contains('/Videos/episode/stream'));
   });
+
+  test('makes the small version as small, and starts as far in, as it is asked to', () async {
+    final client = testJellyfinClient(httpClient: MockClient((_) async => jsonResponse({}, status: 500)));
+    final streams = await client.resolvePreviewStreams(
+      testMediaItem(id: 'film', title: 'Film', durationMs: 600000),
+      smallWidth: 854,
+      smallKbps: 1500,
+      into: 0.2,
+    );
+    expect(streams.first.start, const Duration(minutes: 2));
+    final small = Uri.parse(streams.last.url).queryParameters;
+    expect(small, containsPair('MaxWidth', '854'));
+    expect(small, containsPair('VideoBitRate', '1500000'));
+  });
 }

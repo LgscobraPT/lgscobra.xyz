@@ -98,6 +98,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$kk addServer = _Translations$addServer$kk._(_root);
 	@override late final _Translations$pauseScreen$kk pauseScreen = _Translations$pauseScreen$kk._(_root);
 	@override late final _Translations$timePick$kk timePick = _Translations$timePick$kk._(_root);
+	@override late final _Translations$swipe$kk swipe = _Translations$swipe$kk._(_root);
 	@override late final _Translations$finishLine$kk finishLine = _Translations$finishLine$kk._(_root);
 }
 
@@ -2577,6 +2578,26 @@ class _Translations$timePick$kk extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'Ең қысқасы ${time} созылады.';
 	@override String giveTime({required Object time}) => '${time} ету';
 	@override String get failed => 'Атауларды жүктеу мүмкін болмады.';
+}
+
+// Path: swipe
+class _Translations$swipe$kk extends Translations$swipe$en {
+	_Translations$swipe$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Сырғытып, жаңасын тап';
+	@override String get homeHint => 'Әр сырғыту басқа туындыдан үзінді көрсетеді';
+	@override String get everything => 'Барлығы';
+	@override String get next => 'Келесісі үшін жоғары сырғыт';
+	@override String get picturesOnly => 'Мобильді деректі үнемдеу үшін тек суреттер.';
+	@override String get playAnyway => 'Үзінділерді ойнату';
+	@override String get mobileData => 'Мобильді деректегі үзінділер';
+	@override String get mobileDataHint => 'Wi-Fi жоқ кезде туындыларды сырғытқанда. Бір үзінді шамамен 5 МБ жұмсайды.';
+	@override String get nothing => 'Мұнда әзірге ашатын ештеңе жоқ.';
+	@override String get soundOn => 'Дыбысты қосу';
+	@override String get soundOff => 'Дыбысты өшіру';
 }
 
 // Path: finishLine
@@ -5985,6 +6006,17 @@ extension on TranslationsKk {
 			'timePick.shortest' => ({required Object time}) => 'Ең қысқасы ${time} созылады.',
 			'timePick.giveTime' => ({required Object time}) => '${time} ету',
 			'timePick.failed' => 'Атауларды жүктеу мүмкін болмады.',
+			'swipe.title' => 'Сырғытып, жаңасын тап',
+			'swipe.homeHint' => 'Әр сырғыту басқа туындыдан үзінді көрсетеді',
+			'swipe.everything' => 'Барлығы',
+			'swipe.next' => 'Келесісі үшін жоғары сырғыт',
+			'swipe.picturesOnly' => 'Мобильді деректі үнемдеу үшін тек суреттер.',
+			'swipe.playAnyway' => 'Үзінділерді ойнату',
+			'swipe.mobileData' => 'Мобильді деректегі үзінділер',
+			'swipe.mobileDataHint' => 'Wi-Fi жоқ кезде туындыларды сырғытқанда. Бір үзінді шамамен 5 МБ жұмсайды.',
+			'swipe.nothing' => 'Мұнда әзірге ашатын ештеңе жоқ.',
+			'swipe.soundOn' => 'Дыбысты қосу',
+			'swipe.soundOff' => 'Дыбысты өшіру',
 			'finishLine.when.on' => ({required Object date}) => '${date}',
 			'finishLine.when.today' => 'бүгін',
 			'finishLine.when.tomorrow' => 'ертең',

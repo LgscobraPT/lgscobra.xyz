@@ -47,6 +47,8 @@ String buildJellyfinSmallStreamUrl({
   required String itemId,
   required Duration start,
   required String container,
+  required int width,
+  required int kbps,
 }) {
   final params = <String, String>{
     'Static': 'false',
@@ -54,8 +56,8 @@ String buildJellyfinSmallStreamUrl({
     'DeviceId': deviceId,
     'PlaySessionId': 'clip-$itemId',
     'VideoCodec': 'h264',
-    'VideoBitRate': '4000000',
-    'MaxWidth': '1280',
+    'VideoBitRate': '${kbps * 1000}',
+    'MaxWidth': '$width',
     'AudioCodec': 'aac',
     'AudioBitRate': '128000',
     'MaxAudioChannels': '2',

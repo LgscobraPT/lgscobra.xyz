@@ -181,6 +181,17 @@ class ExoPlayerCore(private val activity: Activity) :
       }
     }
     private val cronetExecutor by lazy { Executors.newSingleThreadExecutor() }
+
+    /** Cronet for HTTP/2 multiplexing, or the platform's own where a device's provider crashes during init. */
+    internal fun httpDataSourceFactory(context: Context): HttpDataSource.Factory {
+      val cronetEngine = getCronetEngine(context)
+        ?: return DefaultHttpDataSource.Factory()
+          .setConnectTimeoutMs(15_000)
+          .setReadTimeoutMs(10_000)
+      return CronetDataSource.Factory(cronetEngine, cronetExecutor)
+        .setConnectionTimeoutMs(15_000)
+        .setReadTimeoutMs(10_000)
+    }
   }
 
   private var surfaceView: SurfaceView? = null
@@ -714,21 +725,8 @@ class ExoPlayerCore(private val activity: Activity) :
       this.renderersFactory = renderersFactory
       updateAudioDecoderPolicy("initialize")
 
-      // Prefer Cronet for HTTP/2 multiplexing; fall back when a device's provider crashes during init.
-      val cronetEngine = getCronetEngine(activity)
-      val dataSourceLabel: String
-      val httpFactory: HttpDataSource.Factory
-      if (cronetEngine != null) {
-        dataSourceLabel = "Cronet"
-        httpFactory = CronetDataSource.Factory(cronetEngine, cronetExecutor)
-          .setConnectionTimeoutMs(15_000)
-          .setReadTimeoutMs(10_000)
-      } else {
-        dataSourceLabel = "DefaultHttp"
-        httpFactory = DefaultHttpDataSource.Factory()
-          .setConnectTimeoutMs(15_000)
-          .setReadTimeoutMs(10_000)
-      }
+      val httpFactory = httpDataSourceFactory(activity)
+      val dataSourceLabel = if (httpFactory is CronetDataSource.Factory) "Cronet" else "DefaultHttp"
       httpDataSourceFactory = httpFactory
       dataSourceFactory = DefaultDataSource.Factory(activity, httpFactory)
       val extractorsFactory = DefaultExtractorsFactory()

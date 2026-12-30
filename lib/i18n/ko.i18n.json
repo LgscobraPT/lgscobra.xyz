@@ -2913,6 +2913,19 @@
     "giveTime": "${time}(으)로 변경",
     "failed": "작품을 불러오지 못했습니다."
   },
+  "swipe": {
+    "title": "넘기며 찾아보기",
+    "homeHint": "넘길 때마다 다른 작품의 한 장면이 나옵니다",
+    "everything": "전체",
+    "next": "위로 넘기면 다음 작품이 나옵니다",
+    "picturesOnly": "모바일 데이터를 아끼려고 이미지만 표시합니다.",
+    "playAnyway": "클립 재생",
+    "mobileData": "모바일 데이터로 클립 재생",
+    "mobileDataHint": "Wi-Fi 없이 작품을 넘겨볼 때 적용됩니다. 클립 하나에 약 5MB가 듭니다.",
+    "nothing": "아직 찾아볼 작품이 없습니다.",
+    "soundOn": "소리 켜기",
+    "soundOff": "소리 끄기"
+  },
   "finishLine": {
     "when": {
       "on": "${date}",

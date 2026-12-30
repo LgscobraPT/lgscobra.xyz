@@ -2913,6 +2913,19 @@
     "giveTime": "改为${time}",
     "failed": "无法加载影片。"
   },
+  "swipe": {
+    "title": "滑动发现",
+    "homeHint": "每次滑动都会播放另一部作品的片段",
+    "everything": "全部",
+    "next": "向上滑动查看下一部",
+    "picturesOnly": "仅显示图片，以节省移动数据。",
+    "playAnyway": "播放片段",
+    "mobileData": "使用移动数据播放片段",
+    "mobileDataHint": "在没有 Wi-Fi 时滑动浏览作品。一个片段约 5 MB。",
+    "nothing": "这里还没有可发现的内容。",
+    "soundOn": "打开声音",
+    "soundOff": "关闭声音"
+  },
   "finishLine": {
     "when": {
       "on": "${date}",

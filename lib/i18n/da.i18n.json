@@ -2913,6 +2913,19 @@
     "giveTime": "Skift til ${time}",
     "failed": "Titlerne kunne ikke indlæses."
   },
+  "swipe": {
+    "title": "Stryg og opdag",
+    "homeHint": "Hvert strøg viser et stykke af en anden titel",
+    "everything": "Alle",
+    "next": "Stryg op for at se en ny",
+    "picturesOnly": "Kun billeder for at spare på mobildata.",
+    "playAnyway": "Afspil klip",
+    "mobileData": "Klip på mobildata",
+    "mobileDataHint": "Når du stryger gennem titler uden Wi-Fi. Et klip bruger omkring 5 MB.",
+    "nothing": "Der er intet at opdage her endnu.",
+    "soundOn": "Slå lyden til",
+    "soundOff": "Slå lyden fra"
+  },
   "finishLine": {
     "when": {
       "on": "den ${date}",

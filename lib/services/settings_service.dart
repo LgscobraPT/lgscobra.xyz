@@ -660,6 +660,9 @@ class SettingsService extends BaseSharedPreferencesService {
   static const autoplayTrailers = BoolPref('autoplay_trailers', defaultValue: true);
   static const trailerSound = BoolPref('trailer_sound');
   static const showFinishLine = BoolPref('show_finish_line', defaultValue: true);
+  static const swipeOnMobileData = BoolPref('swipe_on_mobile_data');
+  static const swipeKnown = BoolPref('swipe_known');
+  static const swipeShown = StringListPref('swipe_shown');
   static const episodeAlerts = BoolPref('new_episode_alerts', defaultValue: true);
   static const useGlobalHubs = BoolPref('use_global_hubs', defaultValue: true);
   static const showServerNameOnHubs = BoolPref('show_server_name_on_hubs');

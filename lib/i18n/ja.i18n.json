@@ -2913,6 +2913,19 @@
     "giveTime": "${time}にする",
     "failed": "作品を読み込めませんでした。"
   },
+  "swipe": {
+    "title": "スワイプして見つける",
+    "homeHint": "スワイプするたびに別の作品の一場面が流れます",
+    "everything": "すべて",
+    "next": "上にスワイプして次の作品へ",
+    "picturesOnly": "モバイルデータ節約のため、画像のみ表示しています。",
+    "playAnyway": "クリップを再生",
+    "mobileData": "モバイルデータでクリップを再生",
+    "mobileDataHint": "Wi-Fiなしで作品をスワイプするとき。クリップ1本で約5 MBです。",
+    "nothing": "ここにはまだ見つけるものがありません。",
+    "soundOn": "音声をオンにする",
+    "soundOff": "音声をオフにする"
+  },
   "finishLine": {
     "when": {
       "on": "${date}",

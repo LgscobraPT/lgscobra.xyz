@@ -98,6 +98,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$nl addServer = _Translations$addServer$nl._(_root);
 	@override late final _Translations$pauseScreen$nl pauseScreen = _Translations$pauseScreen$nl._(_root);
 	@override late final _Translations$timePick$nl timePick = _Translations$timePick$nl._(_root);
+	@override late final _Translations$swipe$nl swipe = _Translations$swipe$nl._(_root);
 	@override late final _Translations$finishLine$nl finishLine = _Translations$finishLine$nl._(_root);
 }
 
@@ -2577,6 +2578,26 @@ class _Translations$timePick$nl extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'De kortste duurt ${time}.';
 	@override String giveTime({required Object time}) => 'Maak er ${time} van';
 	@override String get failed => 'De titels konden niet worden geladen.';
+}
+
+// Path: swipe
+class _Translations$swipe$nl extends Translations$swipe$en {
+	_Translations$swipe$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Veeg en ontdek';
+	@override String get homeHint => 'Elke veeg toont een stukje van een andere titel';
+	@override String get everything => 'Alles';
+	@override String get next => 'Veeg omhoog voor de volgende';
+	@override String get picturesOnly => 'Alleen beelden, om mobiele data te sparen.';
+	@override String get playAnyway => 'Fragmenten afspelen';
+	@override String get mobileData => 'Fragmenten via mobiele data';
+	@override String get mobileDataHint => 'Als je zonder wifi door titels veegt. Een fragment kost ongeveer 5 MB.';
+	@override String get nothing => 'Hier valt nog niets te ontdekken.';
+	@override String get soundOn => 'Geluid aanzetten';
+	@override String get soundOff => 'Geluid uitzetten';
 }
 
 // Path: finishLine
@@ -5985,6 +6006,17 @@ extension on TranslationsNl {
 			'timePick.shortest' => ({required Object time}) => 'De kortste duurt ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Maak er ${time} van',
 			'timePick.failed' => 'De titels konden niet worden geladen.',
+			'swipe.title' => 'Veeg en ontdek',
+			'swipe.homeHint' => 'Elke veeg toont een stukje van een andere titel',
+			'swipe.everything' => 'Alles',
+			'swipe.next' => 'Veeg omhoog voor de volgende',
+			'swipe.picturesOnly' => 'Alleen beelden, om mobiele data te sparen.',
+			'swipe.playAnyway' => 'Fragmenten afspelen',
+			'swipe.mobileData' => 'Fragmenten via mobiele data',
+			'swipe.mobileDataHint' => 'Als je zonder wifi door titels veegt. Een fragment kost ongeveer 5 MB.',
+			'swipe.nothing' => 'Hier valt nog niets te ontdekken.',
+			'swipe.soundOn' => 'Geluid aanzetten',
+			'swipe.soundOff' => 'Geluid uitzetten',
 			'finishLine.when.on' => ({required Object date}) => 'op ${date}',
 			'finishLine.when.today' => 'vandaag',
 			'finishLine.when.tomorrow' => 'morgen',

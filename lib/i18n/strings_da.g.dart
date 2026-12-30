@@ -98,6 +98,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$da addServer = _Translations$addServer$da._(_root);
 	@override late final _Translations$pauseScreen$da pauseScreen = _Translations$pauseScreen$da._(_root);
 	@override late final _Translations$timePick$da timePick = _Translations$timePick$da._(_root);
+	@override late final _Translations$swipe$da swipe = _Translations$swipe$da._(_root);
 	@override late final _Translations$finishLine$da finishLine = _Translations$finishLine$da._(_root);
 }
 
@@ -2577,6 +2578,26 @@ class _Translations$timePick$da extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'Den korteste varer ${time}.';
 	@override String giveTime({required Object time}) => 'Skift til ${time}';
 	@override String get failed => 'Titlerne kunne ikke indlæses.';
+}
+
+// Path: swipe
+class _Translations$swipe$da extends Translations$swipe$en {
+	_Translations$swipe$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Stryg og opdag';
+	@override String get homeHint => 'Hvert strøg viser et stykke af en anden titel';
+	@override String get everything => 'Alle';
+	@override String get next => 'Stryg op for at se en ny';
+	@override String get picturesOnly => 'Kun billeder for at spare på mobildata.';
+	@override String get playAnyway => 'Afspil klip';
+	@override String get mobileData => 'Klip på mobildata';
+	@override String get mobileDataHint => 'Når du stryger gennem titler uden Wi-Fi. Et klip bruger omkring 5 MB.';
+	@override String get nothing => 'Der er intet at opdage her endnu.';
+	@override String get soundOn => 'Slå lyden til';
+	@override String get soundOff => 'Slå lyden fra';
 }
 
 // Path: finishLine
@@ -5985,6 +6006,17 @@ extension on TranslationsDa {
 			'timePick.shortest' => ({required Object time}) => 'Den korteste varer ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Skift til ${time}',
 			'timePick.failed' => 'Titlerne kunne ikke indlæses.',
+			'swipe.title' => 'Stryg og opdag',
+			'swipe.homeHint' => 'Hvert strøg viser et stykke af en anden titel',
+			'swipe.everything' => 'Alle',
+			'swipe.next' => 'Stryg op for at se en ny',
+			'swipe.picturesOnly' => 'Kun billeder for at spare på mobildata.',
+			'swipe.playAnyway' => 'Afspil klip',
+			'swipe.mobileData' => 'Klip på mobildata',
+			'swipe.mobileDataHint' => 'Når du stryger gennem titler uden Wi-Fi. Et klip bruger omkring 5 MB.',
+			'swipe.nothing' => 'Der er intet at opdage her endnu.',
+			'swipe.soundOn' => 'Slå lyden til',
+			'swipe.soundOff' => 'Slå lyden fra',
 			'finishLine.when.on' => ({required Object date}) => 'den ${date}',
 			'finishLine.when.today' => 'i dag',
 			'finishLine.when.tomorrow' => 'i morgen',

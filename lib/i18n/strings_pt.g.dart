@@ -100,6 +100,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$yearReview$pt yearReview = Translations$yearReview$pt.internal(_root);
 	@override late final Translations$pauseScreen$pt pauseScreen = Translations$pauseScreen$pt.internal(_root);
 	@override late final Translations$timePick$pt timePick = Translations$timePick$pt.internal(_root);
+	@override late final Translations$swipe$pt swipe = Translations$swipe$pt.internal(_root);
 	@override late final Translations$finishLine$pt finishLine = Translations$finishLine$pt.internal(_root);
 }
 
@@ -2735,6 +2736,26 @@ class Translations$timePick$pt extends Translations$timePick$en {
 	@override String shortest({required Object time}) => 'O mais curto dura ${time}.';
 	@override String giveTime({required Object time}) => 'Mudar para ${time}';
 	@override String get failed => 'Não foi possível carregar os títulos.';
+}
+
+// Path: swipe
+class Translations$swipe$pt extends Translations$swipe$en {
+	Translations$swipe$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Deslize e descubra';
+	@override String get homeHint => 'Cada gesto mostra um pedaço de outro título';
+	@override String get everything => 'Tudo';
+	@override String get next => 'Deslize para cima para ver outro';
+	@override String get picturesOnly => 'Só imagens, para poupar seus dados móveis.';
+	@override String get playAnyway => 'Ver trechos';
+	@override String get mobileData => 'Trechos com dados móveis';
+	@override String get mobileDataHint => 'Ao deslizar pelos títulos sem Wi-Fi. Um trecho gasta cerca de 5 MB.';
+	@override String get nothing => 'Ainda não há nada para descobrir aqui.';
+	@override String get soundOn => 'Ligar o som';
+	@override String get soundOff => 'Desligar o som';
 }
 
 // Path: finishLine
@@ -6324,6 +6345,17 @@ extension on TranslationsPt {
 			'timePick.shortest' => ({required Object time}) => 'O mais curto dura ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Mudar para ${time}',
 			'timePick.failed' => 'Não foi possível carregar os títulos.',
+			'swipe.title' => 'Deslize e descubra',
+			'swipe.homeHint' => 'Cada gesto mostra um pedaço de outro título',
+			'swipe.everything' => 'Tudo',
+			'swipe.next' => 'Deslize para cima para ver outro',
+			'swipe.picturesOnly' => 'Só imagens, para poupar seus dados móveis.',
+			'swipe.playAnyway' => 'Ver trechos',
+			'swipe.mobileData' => 'Trechos com dados móveis',
+			'swipe.mobileDataHint' => 'Ao deslizar pelos títulos sem Wi-Fi. Um trecho gasta cerca de 5 MB.',
+			'swipe.nothing' => 'Ainda não há nada para descobrir aqui.',
+			'swipe.soundOn' => 'Ligar o som',
+			'swipe.soundOff' => 'Desligar o som',
 			'finishLine.when.on' => ({required Object date}) => 'em ${date}',
 			'finishLine.when.today' => 'hoje',
 			'finishLine.when.tomorrow' => 'amanhã',
@@ -6348,6 +6380,8 @@ extension on TranslationsPt {
 			'finishLine.noPace' => 'Escolha um ritmo para saber quando termina',
 			'finishLine.setPace' => 'Escolher ritmo',
 			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} dia por semana', other: '${n} dias por semana', ), 
+			_ => null,
+		} ?? switch (path) {
 			'finishLine.episodesPerDay' => 'Episódios por dia',
 			'finishLine.fewer' => 'Um episódio a menos',
 			'finishLine.more' => 'Um episódio a mais',

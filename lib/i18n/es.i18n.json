@@ -2913,6 +2913,19 @@
     "giveTime": "Poner ${time}",
     "failed": "No se pudieron cargar los títulos."
   },
+  "swipe": {
+    "title": "Desliza y descubre",
+    "homeHint": "Cada gesto muestra un trozo de otro título",
+    "everything": "Todo",
+    "next": "Desliza hacia arriba para ver otro",
+    "picturesOnly": "Solo imágenes, para ahorrar tus datos móviles.",
+    "playAnyway": "Ver fragmentos",
+    "mobileData": "Fragmentos con datos móviles",
+    "mobileDataHint": "Al deslizar por los títulos sin wifi. Un fragmento gasta unos 5 MB.",
+    "nothing": "Todavía no hay nada que descubrir aquí.",
+    "soundOn": "Activar el sonido",
+    "soundOff": "Quitar el sonido"
+  },
   "finishLine": {
     "when": {
       "on": "el ${date}",

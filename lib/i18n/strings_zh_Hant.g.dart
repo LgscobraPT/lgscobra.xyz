@@ -99,6 +99,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$addServer$zh_Hant addServer = _Translations$addServer$zh_Hant._(_root);
 	@override late final _Translations$pauseScreen$zh_Hant pauseScreen = _Translations$pauseScreen$zh_Hant._(_root);
 	@override late final _Translations$timePick$zh_Hant timePick = _Translations$timePick$zh_Hant._(_root);
+	@override late final _Translations$swipe$zh_Hant swipe = _Translations$swipe$zh_Hant._(_root);
 	@override late final _Translations$finishLine$zh_Hant finishLine = _Translations$finishLine$zh_Hant._(_root);
 }
 
@@ -2567,6 +2568,26 @@ class _Translations$timePick$zh_Hant extends Translations$timePick$zh {
 	@override String shortest({required Object time}) => '最短的一部要${time}。';
 	@override String giveTime({required Object time}) => '改為${time}';
 	@override String get failed => '無法載入影片。';
+}
+
+// Path: swipe
+class _Translations$swipe$zh_Hant extends Translations$swipe$zh {
+	_Translations$swipe$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '滑動探索';
+	@override String get homeHint => '每次滑動都會播放另一部作品的片段';
+	@override String get everything => '全部';
+	@override String get next => '向上滑動查看下一部';
+	@override String get picturesOnly => '僅顯示圖片，以節省行動數據。';
+	@override String get playAnyway => '播放片段';
+	@override String get mobileData => '使用行動數據播放片段';
+	@override String get mobileDataHint => '在沒有 Wi-Fi 時滑動瀏覽作品。一個片段約 5 MB。';
+	@override String get nothing => '這裡還沒有可探索的內容。';
+	@override String get soundOn => '開啟聲音';
+	@override String get soundOff => '關閉聲音';
 }
 
 // Path: finishLine
@@ -5969,6 +5990,17 @@ extension on TranslationsZhHant {
 			'timePick.shortest' => ({required Object time}) => '最短的一部要${time}。',
 			'timePick.giveTime' => ({required Object time}) => '改為${time}',
 			'timePick.failed' => '無法載入影片。',
+			'swipe.title' => '滑動探索',
+			'swipe.homeHint' => '每次滑動都會播放另一部作品的片段',
+			'swipe.everything' => '全部',
+			'swipe.next' => '向上滑動查看下一部',
+			'swipe.picturesOnly' => '僅顯示圖片，以節省行動數據。',
+			'swipe.playAnyway' => '播放片段',
+			'swipe.mobileData' => '使用行動數據播放片段',
+			'swipe.mobileDataHint' => '在沒有 Wi-Fi 時滑動瀏覽作品。一個片段約 5 MB。',
+			'swipe.nothing' => '這裡還沒有可探索的內容。',
+			'swipe.soundOn' => '開啟聲音',
+			'swipe.soundOff' => '關閉聲音',
 			'finishLine.when.on' => ({required Object date}) => '${date}',
 			'finishLine.when.today' => '今天',
 			'finishLine.when.tomorrow' => '明天',

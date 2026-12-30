@@ -2913,6 +2913,19 @@
     "giveTime": "改為${time}",
     "failed": "無法載入影片。"
   },
+  "swipe": {
+    "title": "滑動探索",
+    "homeHint": "每次滑動都會播放另一部作品的片段",
+    "everything": "全部",
+    "next": "向上滑動查看下一部",
+    "picturesOnly": "僅顯示圖片，以節省行動數據。",
+    "playAnyway": "播放片段",
+    "mobileData": "使用行動數據播放片段",
+    "mobileDataHint": "在沒有 Wi-Fi 時滑動瀏覽作品。一個片段約 5 MB。",
+    "nothing": "這裡還沒有可探索的內容。",
+    "soundOn": "開啟聲音",
+    "soundOff": "關閉聲音"
+  },
   "finishLine": {
     "when": {
       "on": "${date}",
