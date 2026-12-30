@@ -52,6 +52,17 @@ public sealed partial class Diary
             .ToDictionary(g => g.Key, g => g.First().SeriesId!.Value);
     }
 
+    /// <summary>The same without what was taken off the page.</summary>
+    public Diary Without(IReadOnlyDictionary<Guid, DateTime> removed) =>
+        removed.Count == 0 ? this : new Diary(Titles.Where(t => !IsRemoved(removed, t.Id, t.SeriesId, t.At)));
+
+    /// <summary>Watching a title again, after it was taken off, puts it back.</summary>
+    public static bool IsRemoved(IReadOnlyDictionary<Guid, DateTime> removed, Guid id, Guid? seriesId, DateTime? at)
+    {
+        bool Off(Guid key) => removed.TryGetValue(key, out var since) && !(at > since);
+        return Off(id) || (seriesId is { } series && Off(series));
+    }
+
     /// <summary>Latest first; those without a date at the end.</summary>
     public IReadOnlyList<WatchedTitle> Titles { get; }
 
@@ -110,6 +121,9 @@ public sealed partial class Diary
         a.Finished != b.Finished ? a.Finished : b.At is null ? a.At is not null : a.At is not null && a.At > b.At;
 }
 
+/// <summary>One of the titles a person was at last.</summary>
+public sealed record LatestTitle(Guid Id, Guid? SeriesId, bool Finished, DateTime At);
+
 /// <summary>
 /// Diaries read a moment ago. Reading one goes through a whole history, and
 /// people open the same profiles over and over.
@@ -123,16 +137,29 @@ public sealed class DiaryCache : IDisposable
     private static readonly TimeSpan ExtraFor = TimeSpan.FromMinutes(1);
 
     private readonly ConcurrentDictionary<string, (Lazy<Diary> Diary, DateTime Until)> _diaries = new();
-    private readonly ConcurrentDictionary<string, (LastWatched? Latest, DateTime Until)> _latest = new();
+    private readonly ConcurrentDictionary<string, (IReadOnlyList<LatestTitle> Latest, DateTime Until)> _latest = new();
     private readonly IUserDataManager _userData;
+    private readonly Glances _glances;
 
-    public DiaryCache(IUserDataManager userData)
+    public DiaryCache(IUserDataManager userData, Glances glances)
     {
         _userData = userData;
+        _glances = glances;
         _userData.UserDataSaved += OnSaved;
+        _glances.Changed += Forget;
     }
 
-    public void Dispose() => _userData.UserDataSaved -= OnSaved;
+    public void Dispose()
+    {
+        _userData.UserDataSaved -= OnSaved;
+        _glances.Changed -= Forget;
+    }
+
+    private void Forget(PersonKey key)
+    {
+        _latest.TryRemove(key.ToString(), out _);
+        _diaries.TryRemove(key.ToString(), out _);
+    }
 
     public Diary Get(PersonKey key, Func<Diary> read)
     {
@@ -157,7 +184,7 @@ public sealed class DiaryCache : IDisposable
         }
     }
 
-    public LastWatched? Latest(PersonKey key, Func<LastWatched?> read)
+    public IReadOnlyList<LatestTitle> Latest(PersonKey key, Func<IReadOnlyList<LatestTitle>> read)
     {
         var id = key.ToString();
         var now = DateTime.UtcNow;

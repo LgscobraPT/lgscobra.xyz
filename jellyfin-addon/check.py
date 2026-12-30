@@ -72,11 +72,13 @@ a, b = Account("addon-a"), Account("addon-b")
 for account in (a, b):
     account.row("privacy-main", {})
     account.row("viewer-profiles", {})
+    account.row("look-main", {})
 episodes = a.call(
     "GET", f"/Items?userId={a.id}&Recursive=true&IncludeItemTypes=Episode&SortBy=SeriesSortName,ParentIndexNumber,IndexNumber"
 )[1]["Items"]
 first, second, third = episodes[:3]
-for episode in (first, second, third):
+slipped, skipped, seen_out, taken_off = episodes[3:7]
+for episode in episodes[:7]:
     a.call("DELETE", f"/UserPlayedItems/{episode['Id']}?userId={a.id}")
 
 check("nobody without an account gets in", call("GET", "/Lgscobra/People", ok=False)[0] == 401)
@@ -100,6 +102,59 @@ check("the series says which episode", (place["EpisodeId"], place["Number"], pla
 b.call("POST", f"/UserPlayedItems/{second['Id']}?userId={b.id}")
 check("what both watched is found", b.profile(a.id)["Shared"]["Series"] == 1)
 
+# Opened by mistake. The server itself says "never watched, played just now".
+OLD = "2026-01-10T20:00:00Z"
+SECOND = 10_000_000
+
+
+def play(account, episode, start, end, seconds):
+    account.call("POST", "/Sessions/Playing", {"ItemId": episode["Id"], "PositionTicks": start})
+    time.sleep(seconds)
+    account.call("POST", "/Sessions/Playing/Progress", {"ItemId": episode["Id"], "PositionTicks": end})
+    account.call("POST", "/Sessions/Playing/Stopped", {"ItemId": episode["Id"], "PositionTicks": end})
+
+
+a.call("POST", f"/UserPlayedItems/{slipped['Id']}?userId={a.id}&datePlayed={OLD}")
+before, listed = a.profile(a.id), b.people()["addon-a"]
+play(a, slipped, 0, 2 * SECOND, 1)
+own = a.call("GET", f"/UserItems/{slipped['Id']}/UserData?userId={a.id}")[1]
+check("the server forgets a watched title that is opened again", not own["Played"] and own["LastPlayedDate"] > OLD)
+after = a.profile(a.id)
+check("their page does not", after["Totals"] == before["Totals"] and after["Days"] == before["Days"])
+check("and nothing moves to the top", (after["Recent"], b.people()["addon-a"]["Latest"]) == (before["Recent"], listed["Latest"]))
+play(a, skipped, 0, int(skipped["RunTimeTicks"] * 0.97), 1)
+own = a.call("GET", f"/UserItems/{skipped['Id']}/UserData?userId={a.id}")[1]
+check("one skipped to its end is no watched one", own["Played"] and a.profile(a.id)["Totals"] == before["Totals"])
+play(a, seen_out, seen_out["RunTimeTicks"] - 10 * SECOND, seen_out["RunTimeTicks"] - 4 * SECOND, 6)
+check("one whose end was watched is", a.profile(a.id)["Totals"]["Episodes"] == before["Totals"]["Episodes"] + 1)
+a.call("POST", f"/UserPlayedItems/{skipped['Id']}?userId={a.id}")
+check("and so is one marked by hand", a.profile(a.id)["Totals"]["Episodes"] == before["Totals"]["Episodes"] + 2)
+
+# Their own look, and what they take off their page.
+page = b.profile(a.id)
+dated = sum(m["WatchedTicks"] for m in page["Months"])
+check("hours and days add up to the months", len(page["Hours"]) == 24 and sum(page["Hours"]) == dated == sum(d["WatchedTicks"] for d in page["Days"]))
+films = b.call("GET", f"/Items?userId={b.id}&Recursive=true&IncludeItemTypes=Movie&Limit=5")[1]["Items"]
+for month, film in enumerate(films[:2], 2):
+    a.call("POST", f"/UserPlayedItems/{film['Id']}?userId={a.id}&datePlayed=2026-{month:02}-01T20:00:00Z")
+    b.call("DELETE", f"/UserPlayedItems/{film['Id']}?userId={b.id}")
+check("what they saw and the other did not is a tip", {f["Id"] for f in films[:2]} <= set(b.profile(a.id)["Tips"]))
+check("their own page has none", not {"Tips", "Shared"} & set(a.profile(a.id)))
+a.row("look-main", {"line": "  Hello\n there " + "x" * 200, "light": "teal", "picks": f"{films[0]['Id']},nonsense,{films[1]['Id']}"})
+page = b.profile(a.id)
+check("their line is one line, and short", page["Person"]["Line"].startswith("Hello there x") and len(page["Person"]["Line"]) == 100)
+check("so are light and picks passed on", (page["Person"]["Light"], page["Picks"]) == ("teal", [f["Id"] for f in films[:2]]))
+a.row("look-main", {"light": "<b>", "removed": json.dumps({films[0]["Id"]: int(time.time() * 1000), second["SeriesId"]: int(time.time() * 1000)})})
+page, person = b.profile(a.id), b.people()["addon-a"]
+off = {films[0]["Id"], first["Id"], second["Id"]}
+check("a title taken off is gone everywhere", not off & ({r["ItemId"] for r in page["Recent"]} | set(page["Tips"])) and second["SeriesId"] not in {s["SeriesId"] for s in page["Series"]} and person["Latest"]["ItemId"] not in off)
+check("only its owner is told", "Removed" not in page and films[0]["Id"] in a.profile(a.id)["Removed"] and "Light" not in person)
+# Apart from the others: titles marked in one go carry no date.
+again = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 60))
+a.call("POST", f"/UserPlayedItems/{films[0]['Id']}?userId={a.id}&datePlayed={again}")
+check("watched again, it is back", films[0]["Id"] in {r["ItemId"] for r in b.profile(a.id)["Recent"]})
+a.row("look-main", {})
+
 badges = {"night-owl": [1, first["SeriesName"]], "triple-bill": [2, "Not on this server"], "early-bird": [3]}
 a.row("badges-main", {"badges": json.dumps(badges)})
 seen = json.loads(b.profile(a.id)["Badges"])
@@ -109,10 +164,12 @@ check("their owner gets them whole", json.loads(a.profile(a.id)["Badges"]) == ba
 # Turning it off.
 a.call("POST", "/Sessions/Playing", {"ItemId": first["Id"], "PositionTicks": 0})
 a.row("privacy-main", {"public": "false"})
+a.row("look-main", {"line": "Hi", "light": "teal"})
 hidden, page = b.people()["addon-a"], b.profile(a.id)
 check("a private person shows a name alone", hidden["Private"] and not hidden["Online"] and not {"Now", "Latest", "LastSeen"} & set(hidden))
 check("and an empty page", set(page) == {"Person"} and not {"Now", "Latest", "LastSeen"} & set(page["Person"]))
 check("the administrator sees no more", set(admin.profile(a.id)) == {"Person"})
+check("nor their line", not {"Line", "Light"} & set(hidden))
 check("they still see their own", "Now" in a.people()["addon-a"] and "Totals" in a.profile(a.id))
 a.row("privacy-main", {"public": "true"})
 check("and can turn it on again", "Now" in b.people()["addon-a"])
@@ -131,6 +188,11 @@ check("extra profiles are listed under their account", people["Kid"]["Account"] 
 kid = people["Kid"]["Id"]
 check("with their own history", [s["EpisodeId"] for s in b.profile(kid)["Series"]] == [third["Id"]])
 check("and photo, open to the app's picture loader", call("GET", f"/Lgscobra/People/{kid}/Photo")[1][:4] == b"\x89PNG")
+a.call("POST", "/Lgscobra/Here", {"Profile": extra, "ItemId": first["Id"], "PositionTicks": 0, "Paused": False})
+a.call("POST", "/Lgscobra/Here", {"Profile": extra, "PositionTicks": 0})
+a.row(f"history-{extra}", {"history": json.dumps({third["Id"]: [0, 1, stamp, third["SeriesId"], third["SeasonId"]], first["Id"]: [600_000, 0, int(time.time() * 1000), first["SeriesId"], first["SeasonId"]]})})
+people = b.people()
+check("what they opened by mistake stays out as well", people["Kid"]["Latest"]["ItemId"] == third["Id"])
 a.call("POST", "/Lgscobra/Here", {"Profile": extra, "ItemId": third["Id"], "PositionTicks": 50, "Paused": False})
 people = b.people()
 check("what they play is theirs, not the account's", people["Kid"]["Now"]["ItemId"] == third["Id"] and "Now" not in people["Ana"])

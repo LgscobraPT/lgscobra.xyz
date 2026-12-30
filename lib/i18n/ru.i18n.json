@@ -3081,7 +3081,104 @@
     "restarting": "",
     "setUpFailed": "",
     "setUpLate": "",
-    "setUpDone": ""
+    "setUpDone": "",
+    "newer": "",
+    "older": "",
+    "takeOff": "",
+    "takenOff": "",
+    "putBack": "",
+    "notTakenOff": "",
+    "picksOf": "",
+    "myPicks": "",
+    "addPicks": "",
+    "filmCount": {
+      "one": "",
+      "other": ""
+    },
+    "seriesCount": {
+      "one": "",
+      "other": ""
+    },
+    "behind": {
+      "one": "",
+      "other": ""
+    },
+    "ahead": {
+      "one": "",
+      "other": ""
+    },
+    "even": "",
+    "notStarted": "",
+    "pair": "",
+    "alike": "",
+    "bothLike": "",
+    "inCommon": "",
+    "and": "",
+    "tips": "",
+    "nonstop": "",
+    "clock": "",
+    "earlyBird": "",
+    "dayViewer": "",
+    "eveningViewer": "",
+    "nightOwl": "",
+    "year": "",
+    "longestDay": "",
+    "inARow": {
+      "one": "",
+      "other": ""
+    },
+    "onDay": "",
+    "nothingOn": "",
+    "update": "",
+    "updateReady": "",
+    "updateHint": "",
+    "updateQuestion": "",
+    "updateDone": "",
+    "unfinished": "",
+    "hoursWatched": {
+      "one": "",
+      "other": ""
+    },
+    "minutesWatched": {
+      "one": "",
+      "other": ""
+    },
+    "hoursThisWeek": {
+      "one": "",
+      "other": ""
+    },
+    "showAll": "",
+    "minutesThisWeek": {
+      "one": "",
+      "other": ""
+    },
+    "look": {
+      "title": "",
+      "open": "",
+      "line": "",
+      "lineHint": "",
+      "light": "",
+      "appLight": "",
+      "teal": "",
+      "green": "",
+      "amber": "",
+      "orange": "",
+      "red": "",
+      "pink": "",
+      "silver": "",
+      "picks": "",
+      "picksHint": "",
+      "choose": "",
+      "search": "",
+      "nothingFound": "",
+      "takeDown": "",
+      "removed": {
+        "one": "",
+        "other": ""
+      },
+      "putBack": "",
+      "failed": ""
+    }
   },
   "badges": {
     "title": "",

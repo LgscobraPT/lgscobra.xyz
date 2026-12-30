@@ -22,6 +22,8 @@ class Person {
     this.lastSeen,
     this.now,
     this.latest,
+    this.line,
+    this.light,
   });
 
   /// The account, and for an extra profile a dot and its own id.
@@ -39,6 +41,12 @@ class Person {
   final DateTime? lastSeen;
   final NowWatching? now;
   final LastWatched? latest;
+
+  /// What they say about themselves.
+  final String? line;
+
+  /// Name of the colour of their page; see `PersonLight`.
+  final String? light;
 
   /// For the widgets that draw a profile's picture.
   Profile get asProfile =>
@@ -59,6 +67,8 @@ class Person {
         lastSeen: _date(json['LastSeen']),
         now: NowWatching.fromJson(json['Now']),
         latest: LastWatched.fromJson(json['Latest']),
+        line: json['Line'] as String?,
+        light: json['Light'] as String?,
       );
     }
     return null;
@@ -148,6 +158,7 @@ class SeriesPlace {
     this.seen = 0,
     this.episodes = 0,
     this.at,
+    this.seasons = const [],
   });
 
   final String seriesId;
@@ -168,6 +179,14 @@ class SeriesPlace {
   final int episodes;
   final DateTime? at;
 
+  /// Empty when the server's add-on is an older one.
+  final List<SeasonMarks> seasons;
+
+  /// Episodes whoever is looking has watched; null on their own page.
+  int? get mySeen => seasons.isEmpty || seasons.first.mine == null
+      ? null
+      : seasons.fold<int>(0, (sum, season) => sum + season.mine!.where((seen) => seen).length);
+
   bool get isComplete => episodes > 0 && seen >= episodes;
   double get share => episodes > 0 ? (seen / episodes).clamp(0, 1) : 0;
 
@@ -182,9 +201,39 @@ class SeriesPlace {
       seen: flexibleInt(json['Seen']) ?? 0,
       episodes: flexibleInt(json['Episodes']) ?? 0,
       at: _date(json['At']),
+      seasons: SeasonMarks.listFrom(json as Map<String, dynamic>),
     ),
     _ => null,
   };
+}
+
+/// Which episodes of a season were watched, in their order.
+@immutable
+class SeasonMarks {
+  const SeasonMarks({required this.number, required this.seen, this.mine});
+
+  final int number;
+  final List<bool> seen;
+
+  /// By whoever is looking; null on their own page.
+  final List<bool>? mine;
+
+  static List<SeasonMarks> listFrom(Map<String, dynamic> json) {
+    final numbers = _list(json['Seasons']);
+    final marks = _list(json['Marks']);
+    final mine = json['Mine'] is List ? _list(json['Mine']) : null;
+    if (marks.length != numbers.length || (mine != null && mine.length != marks.length)) return const [];
+    return [
+      for (final (i, number) in numbers.indexed)
+        SeasonMarks(
+          number: flexibleInt(number) ?? 0,
+          seen: _marks(marks[i]),
+          mine: mine == null ? null : _marks(mine[i]),
+        ),
+    ];
+  }
+
+  static List<bool> _marks(Object? text) => [for (final mark in '$text'.codeUnits) mark == 0x31];
 }
 
 /// What someone's profile page shows. Only [person] when it is private.
@@ -204,6 +253,15 @@ class PersonProfile {
     this.shared = const [],
     this.since,
     this.badges,
+    this.days = const [],
+    this.hours = const [],
+    this.picks = const [],
+    this.alike,
+    this.commonGenres = const [],
+    this.sharedFilms = 0,
+    this.sharedSeries = 0,
+    this.tips = const [],
+    this.removed = const [],
   });
 
   final Person person;
@@ -229,6 +287,31 @@ class PersonProfile {
 
   /// As the badges save it (`badges-…` in the account's own rows).
   final String? badges;
+
+  /// Days of the last year with something in them, first to last.
+  final List<({DateTime day, Duration watched})> days;
+
+  /// Watched in each hour of the day, midnight first. Empty when the server's
+  /// add-on is an older one.
+  final List<Duration> hours;
+
+  /// The few titles they put up on their page.
+  final List<String> picks;
+
+  /// How near their taste is to that of whoever is looking, 1 to 99; null
+  /// while there is too little to tell.
+  final int? alike;
+
+  /// What both watch most.
+  final List<String> commonGenres;
+  final int sharedFilms;
+  final int sharedSeries;
+
+  /// Watched by them and not by whoever is looking.
+  final List<String> tips;
+
+  /// Titles they took off their page; only on their own.
+  final List<String> removed;
 
   bool get isEmpty => films == 0 && episodes == 0 && watched < const Duration(minutes: 1);
 
@@ -259,6 +342,22 @@ class PersonProfile {
       shared: _list(shared['ItemIds']).whereType<String>().toList(),
       since: _date(json['Since']),
       badges: json['Badges'] as String?,
+      days: [
+        for (final day in _list(json['Days']))
+          if (day case {'Day': final String text})
+            if (DateTime.tryParse(text) case final date?) (day: date, watched: _ticks(day['WatchedTicks'])),
+      ],
+      hours: switch (_list(json['Hours'])) {
+        final hours when hours.length == 24 => [for (final hour in hours) _ticks(hour)],
+        _ => const [],
+      },
+      picks: _list(json['Picks']).whereType<String>().toList(),
+      alike: flexibleInt(shared['Alike']),
+      commonGenres: _list(shared['Genres']).whereType<String>().toList(),
+      sharedFilms: flexibleInt(shared['Films']) ?? 0,
+      sharedSeries: flexibleInt(shared['Series']) ?? 0,
+      tips: _list(json['Tips']).whereType<String>().toList(),
+      removed: _list(json['Removed']).whereType<String>().toList(),
     );
   }
 }

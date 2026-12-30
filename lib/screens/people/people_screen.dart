@@ -187,6 +187,11 @@ class _PeopleScreenState extends State<PeopleScreen> {
           padding: EdgeInsets.fromLTRB(edge, 22, edge, 0),
           sliver: SliverToBoxAdapter(child: _Notice(onClose: () => _closeNotice(board))),
         ),
+      if (board.isOutdated)
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(edge, 22, edge, 0),
+          sliver: const SliverToBoxAdapter(child: PeopleUpdate()),
+        ),
       _heading(context, t.people.watchingNow, edge),
       if (watching.isEmpty)
         SliverPadding(

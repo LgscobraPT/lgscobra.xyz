@@ -48,6 +48,17 @@ class WatchedTitle {
 
   Duration get watched => finished ? runtime : position;
 
+  /// What has to be watched for a title to count: opened by mistake it does
+  /// not. The server's add-on goes by the same rule (Glances.cs).
+  static const _enough = Duration(minutes: 5);
+  static const _enoughShare = 0.1;
+
+  bool get counts {
+    if (finished) return true;
+    final share = runtime * _enoughShare;
+    return watched > Duration.zero && watched >= (runtime > Duration.zero && share < _enough ? share : _enough);
+  }
+
   WatchedTitle withoutDate() => WatchedTitle(
     id: id,
     name: name,
@@ -103,7 +114,7 @@ class WatchDiary {
   static List<WatchedTitle> _tidy(Iterable<WatchedTitle> titles) {
     final copies = <Object, WatchedTitle>{};
     for (final title in titles) {
-      if (title.watched <= Duration.zero && !title.finished) continue;
+      if (!title.counts) continue;
       final known = copies[title._copyKey];
       if (known == null || _isBetter(title, known)) copies[title._copyKey] = title;
     }

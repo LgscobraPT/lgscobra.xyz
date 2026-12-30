@@ -25,6 +25,7 @@ public sealed class PeopleReader(
     IUserDataManager userData,
     IDisplayPreferencesManager preferences,
     Presence presence,
+    Glances glances,
     DiaryCache diaries)
 {
     /// <summary>The app's own rows among an account's preferences.</summary>
@@ -35,7 +36,16 @@ public sealed class PeopleReader(
     private const int MostRecent = 24;
     private const int MostFavorites = 24;
     private const int MostShared = 24;
-    private const int MostGenres = 5;
+    private const int MostGenres = 8;
+    private const int MostTips = 16;
+    private const int MostPicks = 4;
+    private const int LongestLine = 100;
+
+    /// <summary>Of the titles someone was at last, some may not count.</summary>
+    private const int LatestLookedAt = 16;
+
+    /// <summary>With less than this on either side, tastes say nothing.</summary>
+    private const int FewestToCompare = 3;
     private const int ItemsAtOnce = 500;
 
     private static readonly TimeSpan OnlineFor = TimeSpan.FromMinutes(3);
@@ -54,31 +64,61 @@ public sealed class PeopleReader(
             return null;
         }
 
-        var person = Describe(user, entry, viewer);
+        var look = Row(user.Id, $"look-{key.Profile}");
+        var person = Describe(user, entry, viewer, look);
         if (person.Private && !person.Me)
         {
-            return new ProfileAnswer(person, null, null, null, null, null, null, null, null, null);
+            return new ProfileAnswer(person);
         }
 
-        var diary = DiaryOf(user, key);
+        var removed = Removed(look);
+        var diary = DiaryOf(user, key).Without(removed);
+        var mine = person.Me || users.GetUserById(viewer.User) is not { } asker ? null : DiaryOf(asker, viewer);
         var now = DateTime.UtcNow;
         var titles = diary.Titles;
-        return new ProfileAnswer(
-            person,
-            new Totals(
+        var picks = Ids(look.GetValueOrDefault("picks")).Take(MostPicks).ToList();
+        var favorites = key.IsAccount ? Favorites(user) : [];
+        return new ProfileAnswer(person)
+        {
+            Totals = new Totals(
                 titles.Sum(t => t.WatchedTicks),
                 titles.Where(t => t.At > now.AddDays(-7)).Sum(t => t.WatchedTicks),
                 titles.Count(t => t.Finished && !t.IsEpisode),
                 titles.Count(t => t.Finished && t.IsEpisode),
                 diary.SeriesKeys.Count),
-            Months(titles, now),
-            Series(user, titles),
-            Recent(titles),
-            key.IsAccount ? Favorites(user) : [],
-            Genres(titles),
-            person.Me ? null : SharedWith(diary, viewer),
-            titles.Where(t => t.At is not null).Select(t => t.At).LastOrDefault(),
-            Badges(Row(user.Id, $"badges-{key.Profile}").GetValueOrDefault("badges"), person.Me ? null : viewer));
+            Months = Months(titles, now),
+            Days = Days(titles, now),
+            Hours = Hours(titles, key.IsAccount),
+            Series = Series(user, titles, mine),
+            Recent = Recent(titles),
+            Favorites = favorites,
+            Picks = [.. picks.Select(Id)],
+            Genres = Genres(titles),
+            Shared = mine is null ? null : SharedWith(diary, mine),
+            Tips = mine is null ? null : Tips(diary, mine, [.. picks.Select(Id), .. favorites]),
+            Since = titles.Where(t => t.At is not null).Select(t => t.At).LastOrDefault(),
+            Badges = Badges(Row(user.Id, $"badges-{key.Profile}").GetValueOrDefault("badges"), person.Me ? null : viewer),
+            Removed = person.Me && removed.Count > 0 ? [.. removed.Keys.Select(Id)] : null,
+        };
+    }
+
+    /// <summary>An extra profile's device says what it plays, or that it stopped.</summary>
+    public void Tell(User user, string device, HereNote here, string profile)
+    {
+        if (profile == PersonKey.Main)
+        {
+            return;
+        }
+
+        var key = new PersonKey(user.Id, profile);
+        if (here.ItemId is not { } id || library.GetItemById(id) is not { } item)
+        {
+            glances.Stop(key, device);
+            return;
+        }
+
+        glances.Report(key, device, id, item.RunTimeTicks ?? 0, here.PositionTicks, here.Paused, () =>
+            History(key).Where(e => e.ItemId == id).Select(StandingOf).FirstOrDefault(Standing.Never));
     }
 
     /// <summary>
@@ -200,7 +240,7 @@ public sealed class PeopleReader(
         return [main, .. extras.OrderBy(e => e.Name, StringComparer.OrdinalIgnoreCase)];
     }
 
-    private Person Describe(User user, Entry entry, PersonKey viewer)
+    private Person Describe(User user, Entry entry, PersonKey viewer, Dictionary<string, string?>? look = null)
     {
         var key = new PersonKey(user.Id, entry.Profile);
         var me = key == viewer;
@@ -220,6 +260,8 @@ public sealed class PeopleReader(
             false,
             null,
             null,
+            null,
+            null,
             null);
         if (isPrivate && !me)
         {
@@ -227,14 +269,27 @@ public sealed class PeopleReader(
         }
 
         var (online, now, seen) = Doing(user, entry.Profile);
-        var latest = Latest(user, key);
+        look ??= Row(user.Id, $"look-{entry.Profile}");
+        var removed = Removed(look);
+        var latest = Latest(user, key)
+            .Where(t => !Diary.IsRemoved(removed, t.Id, t.SeriesId, t.At))
+            .Select(t => new LastWatched(Id(t.Id), t.Finished, t.At))
+            .FirstOrDefault();
         // An account's own date says nothing about who used it.
         if (key.IsAccount && !HasExtras(user))
         {
             seen = Later(seen, user.LastActivityDate);
         }
 
-        return person with { Online = online, Now = now, Latest = latest, LastSeen = Later(seen, latest?.At) };
+        return person with
+        {
+            Online = online,
+            Now = now,
+            Latest = latest,
+            LastSeen = Later(seen, latest?.At),
+            Line = Line(look.GetValueOrDefault("line")),
+            Light = look.GetValueOrDefault("light") is { Length: > 0 and < 16 } light && light.All(char.IsAsciiLetter) ? light : null,
+        };
     }
 
     private bool HasExtras(User user) => On(user).Count > 1;
@@ -291,26 +346,41 @@ public sealed class PeopleReader(
             : null;
     }
 
-    private LastWatched? Latest(User user, PersonKey key) => diaries.Latest(key, () =>
+    /// <summary>What they were at last and really watched, latest first.</summary>
+    private IReadOnlyList<LatestTitle> Latest(User user, PersonKey key) => diaries.Latest(key, () =>
     {
-        if (!key.IsAccount)
+        List<(BaseItem Item, Standing Said)> last;
+        if (key.IsAccount)
         {
-            return History(key)
-                .Where(e => e.Played || e.PositionMs > 0)
-                .OrderByDescending(e => e.At)
-                .Select(e => new LastWatched(Id(e.ItemId), e.Played && e.PositionMs == 0, e.At))
-                .FirstOrDefault();
+            last =
+            [
+                .. library.GetItemList(Query(user, query =>
+                {
+                    query.OrderBy = [(ItemSortBy.DatePlayed, SortOrder.Descending)];
+                    query.Limit = LatestLookedAt;
+                })).Select(item => (item, StandingOf(userData.GetUserData(user, item)))),
+            ];
+        }
+        else
+        {
+            var entries = History(key).OrderByDescending(e => e.At).Take(LatestLookedAt).ToDictionary(e => e.ItemId, StandingOf);
+            last = entries.Count == 0
+                ? []
+                : [.. library.GetItemList(Query(null, query => query.ItemIds = [.. entries.Keys])).Select(item => (item, entries[item.Id]))];
         }
 
-        var item = library.GetItemList(Query(user, query =>
-        {
-            query.OrderBy = [(ItemSortBy.DatePlayed, SortOrder.Descending)];
-            query.Limit = 1;
-        })).FirstOrDefault();
-        return item is not null && userData.GetUserData(user, item) is { LastPlayedDate: { } at } data
-            && (data.Played || data.PlaybackPositionTicks > 0)
-            ? new LastWatched(Id(item.Id), data.Played && data.PlaybackPositionTicks == 0, Utc(at))
-            : null;
+        return
+        [
+            .. last
+                .Select(t => (t.Item, Stands: glances.Judge(key, t.Item.Id, t.Item.RunTimeTicks ?? 0, t.Said)))
+                .Where(t => t.Stands?.At is not null)
+                .OrderByDescending(t => t.Stands!.At)
+                .Select(t => new LatestTitle(
+                    t.Item.Id,
+                    (t.Item as Episode)?.SeriesId,
+                    t.Stands!.Finished && t.Stands.PositionTicks == 0,
+                    t.Stands.At!.Value)),
+        ];
     });
 
     private Diary DiaryOf(User user, PersonKey key) =>
@@ -318,14 +388,19 @@ public sealed class PeopleReader(
 
     private IEnumerable<WatchedTitle> AccountTitles(User user)
     {
+        var key = new PersonKey(user.Id, PersonKey.Main);
         var genres = new Dictionary<Guid, IReadOnlyList<string>>();
         var played = library.GetItemList(Query(user, query => query.IsPlayed = true));
         var started = library.GetItemList(Query(user, query => query.IsResumable = true));
-        foreach (var item in played.Concat(started).DistinctBy(item => item.Id))
+        // Opening a title takes "watched" away from it.
+        var opened = glances.OpenedBy(key) is { Count: > 0 } ids
+            ? library.GetItemList(Query(user, query => query.ItemIds = [.. ids]))
+            : [];
+        foreach (var item in played.Concat(started).Concat(opened).DistinctBy(item => item.Id))
         {
-            if (userData.GetUserData(user, item) is { } data)
+            if (glances.Judge(key, item.Id, item.RunTimeTicks ?? 0, StandingOf(userData.GetUserData(user, item))) is { } stands)
             {
-                yield return Title(item, genres, data.Played, data.PlaybackPositionTicks, data.LastPlayedDate);
+                yield return Title(item, genres, stands);
             }
         }
     }
@@ -333,23 +408,27 @@ public sealed class PeopleReader(
     private IEnumerable<WatchedTitle> ExtraTitles(PersonKey key)
     {
         var genres = new Dictionary<Guid, IReadOnlyList<string>>();
-        var entries = History(key).Where(e => e.Played || e.PositionMs > 0).ToDictionary(e => e.ItemId);
+        var entries = History(key).ToDictionary(e => e.ItemId);
         foreach (var ids in entries.Keys.Chunk(ItemsAtOnce))
         {
             foreach (var item in library.GetItemList(Query(null, query => query.ItemIds = ids)))
             {
-                var entry = entries[item.Id];
-                yield return Title(item, genres, entry.Played, TimeSpan.FromMilliseconds(entry.PositionMs).Ticks, entry.At);
+                if (glances.Judge(key, item.Id, item.RunTimeTicks ?? 0, StandingOf(entries[item.Id])) is { } stands)
+                {
+                    yield return Title(item, genres, stands);
+                }
             }
         }
     }
 
-    private WatchedTitle Title(
-        BaseItem item,
-        Dictionary<Guid, IReadOnlyList<string>> genres,
-        bool finished,
-        long position,
-        DateTime? at)
+    private static Standing StandingOf(UserItemData? data) => data is null
+        ? Standing.Never
+        : new Standing(data.Played, data.PlaybackPositionTicks, data.LastPlayedDate is { } at ? Utc(at) : null);
+
+    private static Standing StandingOf(HistoryEntry entry) =>
+        new(entry.Played, TimeSpan.FromMilliseconds(entry.PositionMs).Ticks, entry.At);
+
+    private WatchedTitle Title(BaseItem item, Dictionary<Guid, IReadOnlyList<string>> genres, Standing stands)
     {
         var episode = item as Episode;
         Guid? seriesId = episode is null || episode.SeriesId == Guid.Empty ? null : episode.SeriesId;
@@ -365,9 +444,9 @@ public sealed class PeopleReader(
             episode is not null,
             item.Name ?? string.Empty,
             item.RunTimeTicks ?? 0,
-            finished,
-            position,
-            at is { } date ? Utc(date) : null,
+            stands.Finished,
+            stands.PositionTicks,
+            stands.At,
             item.ProductionYear,
             own,
             seriesId,
@@ -391,8 +470,50 @@ public sealed class PeopleReader(
         ];
     }
 
+    private static List<DayTotal> Days(IReadOnlyList<WatchedTitle> titles, DateTime now)
+    {
+        var first = now.ToLocalTime().Date.AddDays(-370);
+        return
+        [
+            .. titles
+                .Where(t => t.At is not null)
+                .GroupBy(t => t.At!.Value.ToLocalTime().Date)
+                .Where(g => g.Key >= first)
+                .OrderBy(g => g.Key)
+                .Select(g => new DayTotal(g.Key.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), g.Sum(t => t.WatchedTicks))),
+        ];
+    }
+
+    /// <summary>
+    /// Which hours of the day they watch in. The server's date is when a title
+    /// was started, an extra profile's when it was last heard of.
+    /// </summary>
+    private static long[] Hours(IReadOnlyList<WatchedTitle> titles, bool fromStart)
+    {
+        var hours = new long[24];
+        foreach (var title in titles)
+        {
+            if (title.At is not { } at)
+            {
+                continue;
+            }
+
+            var left = Math.Min(title.WatchedTicks, TimeSpan.TicksPerDay);
+            var clock = (fromStart ? at : at.AddTicks(-left)).ToLocalTime().TimeOfDay.Ticks;
+            while (left > 0)
+            {
+                var part = Math.Min(left, TimeSpan.TicksPerHour - (clock % TimeSpan.TicksPerHour));
+                hours[clock / TimeSpan.TicksPerHour % 24] += part;
+                clock += part;
+                left -= part;
+            }
+        }
+
+        return hours;
+    }
+
     /// <summary>The series they were at last, and how far into each they are.</summary>
-    private List<SeriesPlace> Series(User user, IReadOnlyList<WatchedTitle> titles) =>
+    private List<SeriesPlace> Series(User user, IReadOnlyList<WatchedTitle> titles, Diary? viewer) =>
     [
         .. titles
             .Where(t => t.IsEpisode && t.SeriesId is not null)
@@ -405,15 +526,28 @@ public sealed class PeopleReader(
                 var at = g.First().At is not null
                     ? g.First()
                     : g.OrderByDescending(t => (t.Season, t.Number)).First();
-                var all = library.GetItemIds(new InternalItemsQuery(user)
+                var seasons = library.GetItemList(new InternalItemsQuery(user)
                 {
                     AncestorIds = [g.Key],
                     IncludeItemTypes = [BaseItemKind.Episode],
                     ParentIndexNumberNotEquals = 0,
                     IsVirtualItem = false,
                     Recursive = true,
-                }).Count;
-                var seen = g.Count(t => t.Finished && t.Season != 0);
+                    EnableTotalRecordCount = false,
+                    DtoOptions = new DtoOptions(false) { EnableImages = false, EnableUserData = false },
+                })
+                    .Select(item => new Place(item.ParentIndexNumber ?? 0, item.IndexNumber ?? 0, item.Id))
+                    // Two copies of an episode are one.
+                    .DistinctBy(place => place.Number == 0 ? (object)place.Id : (place.Season, place.Number))
+                    .OrderBy(place => place.Number)
+                    .GroupBy(place => place.Season)
+                    .OrderBy(season => season.Key)
+                    .ToList();
+                var theirs = Seen(g);
+                var name = Diary.Fold(at.SeriesName ?? string.Empty);
+                var mine = viewer is null
+                    ? null
+                    : Seen(viewer.Titles.Where(t => t.IsEpisode && t.SeriesName is not null && Diary.Fold(t.SeriesName) == name));
                 return new SeriesPlace(
                     Id(g.Key),
                     Id(at.Id),
@@ -423,11 +557,26 @@ public sealed class PeopleReader(
                     at.RunTimeTicks > 0 && at.PositionTicks > 0
                         ? Math.Clamp((double)at.PositionTicks / at.RunTimeTicks, 0, 1)
                         : at.Finished ? 1 : 0,
-                    Math.Min(seen, all),
-                    all,
-                    at.At);
+                    seasons.Sum(season => season.Count(theirs)),
+                    seasons.Sum(season => season.Count()),
+                    at.At,
+                    [.. seasons.Select(season => season.Key)],
+                    [.. seasons.Select(season => Marks(season, theirs))],
+                    mine is null ? null : [.. seasons.Select(season => Marks(season, mine))]);
             }),
     ];
+
+    /// <summary>Tells which episodes are among those someone finished.</summary>
+    private static Func<Place, bool> Seen(IEnumerable<WatchedTitle> episodes)
+    {
+        var finished = episodes.Where(t => t.Finished).ToList();
+        var ids = finished.Select(t => t.Id).ToHashSet();
+        var numbers = finished.Where(t => t.Number > 0).Select(t => (t.Season ?? 0, t.Number ?? 0)).ToHashSet();
+        return place => ids.Contains(place.Id) || (place.Number > 0 && numbers.Contains((place.Season, place.Number)));
+    }
+
+    private static string Marks(IEnumerable<Place> season, Func<Place, bool> seen) =>
+        string.Concat(season.Select(place => seen(place) ? '1' : '0'));
 
     /// <summary>Films and series by when they were last watched, each once.</summary>
     private static List<LastWatched> Recent(IReadOnlyList<WatchedTitle> titles) =>
@@ -461,20 +610,60 @@ public sealed class PeopleReader(
             .Take(MostGenres),
     ];
 
-    private Shared? SharedWith(Diary theirs, PersonKey viewer)
+    private static Shared SharedWith(Diary theirs, Diary mine)
     {
-        if (users.GetUserById(viewer.User) is not { } user)
-        {
-            return null;
-        }
-
-        var mine = DiaryOf(user, viewer);
         var films = theirs.Keys.Where(pair => mine.Keys.ContainsKey(pair.Key)).Select(pair => pair.Value).ToList();
         var series = theirs.SeriesKeys.Where(pair => mine.SeriesKeys.ContainsKey(pair.Key)).Select(pair => pair.Value).ToList();
+        var fewer = Math.Min(theirs.Keys.Count + theirs.SeriesKeys.Count, mine.Keys.Count + mine.SeriesKeys.Count);
+        var a = Tastes(theirs);
+        var b = Tastes(mine);
+        // The angle between what they watch, by genre, and then how much of
+        // it is the very same.
+        var along = a.Sum(pair => pair.Value * b.GetValueOrDefault(pair.Key));
+        var alike = fewer < FewestToCompare || along <= 0
+            ? (int?)null
+            : (int)Math.Clamp(
+                Math.Round(100 * ((0.7 * along) + (0.3 * Math.Sqrt((double)(films.Count + series.Count) / fewer)))),
+                1,
+                99);
         return new Shared(
             films.Count,
             series.Count,
-            [.. series.Concat(films.Select(film => film.Id)).Take(MostShared).Select(Id)]);
+            [.. series.Concat(films.Select(film => film.Id)).Take(MostShared).Select(Id)],
+            alike,
+            [.. a.Where(pair => b.ContainsKey(pair.Key)).OrderByDescending(pair => pair.Value * b[pair.Key]).Take(3).Select(pair => pair.Key)]);
+    }
+
+    /// <summary>How much of each genre someone watches, as a direction.</summary>
+    private static Dictionary<string, double> Tastes(Diary diary)
+    {
+        var hours = diary.Titles
+            .SelectMany(t => t.Genres.Distinct().Select(genre => (genre, t.WatchedTicks)))
+            .GroupBy(pair => pair.genre)
+            .ToDictionary(g => g.Key, g => TimeSpan.FromTicks(g.Sum(pair => pair.WatchedTicks)).TotalHours);
+        var length = Math.Sqrt(hours.Values.Sum(h => h * h));
+        return length <= 0 ? [] : hours.ToDictionary(pair => pair.Key, pair => pair.Value / length);
+    }
+
+    /// <summary>
+    /// What they watched to the end and whoever is looking never began: what
+    /// they like best, then the latest.
+    /// </summary>
+    private static List<string> Tips(Diary theirs, Diary mine, IReadOnlyList<string> liked)
+    {
+        var films = mine.Titles.Where(t => !t.IsEpisode).Select(t => t.CopyKey).ToHashSet();
+        var series = mine.Titles.Where(t => t.SeriesName is not null).Select(t => Diary.Fold(t.SeriesName!)).ToHashSet();
+        return
+        [
+            .. theirs.Titles
+                .Where(t => t.Finished && (t.IsEpisode
+                    ? t.SeriesId is not null && t.SeriesName is not null && !series.Contains(Diary.Fold(t.SeriesName))
+                    : !films.Contains(t.CopyKey)))
+                .Select(t => Id(t.SeriesId ?? t.Id))
+                .Distinct()
+                .OrderByDescending(liked.Contains)
+                .Take(MostTips),
+        ];
     }
 
     private static InternalItemsQuery Query(User? user, Action<InternalItemsQuery> narrow)
@@ -486,6 +675,48 @@ public sealed class PeopleReader(
         query.DtoOptions = new DtoOptions(false) { EnableImages = false, EnableUserData = true };
         narrow(query);
         return query;
+    }
+
+    // How they made their page (`look-…`).
+
+    private static string? Line(string? text)
+    {
+        var line = string.Join(' ', (text ?? string.Empty).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+        return line.Length == 0 ? null : line.Length <= LongestLine ? line : line[..LongestLine];
+    }
+
+    private static IEnumerable<Guid> Ids(string? text) => (text ?? string.Empty)
+        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+        .Select(part => Guid.TryParse(part, out var id) ? id : Guid.Empty)
+        .Where(id => id != Guid.Empty)
+        .Distinct();
+
+    /// <summary>Titles they took off their page, and when.</summary>
+    private static Dictionary<Guid, DateTime> Removed(Dictionary<string, string?> look)
+    {
+        var removed = new Dictionary<Guid, DateTime>();
+        if (look.GetValueOrDefault("removed") is not { Length: > 0 } text)
+        {
+            return removed;
+        }
+
+        try
+        {
+            using var json = JsonDocument.Parse(text);
+            foreach (var entry in json.RootElement.EnumerateObject())
+            {
+                if (Guid.TryParse(entry.Name, out var id) && entry.Value.TryGetInt64(out var at))
+                {
+                    removed[id] = DateTimeOffset.FromUnixTimeMilliseconds(at).UtcDateTime;
+                }
+            }
+        }
+        catch (Exception e) when (e is JsonException or InvalidOperationException or ArgumentOutOfRangeException)
+        {
+            // Unreadable, so nothing is off.
+        }
+
+        return removed;
     }
 
     private Dictionary<string, string?> Row(Guid user, string id) =>
@@ -529,7 +760,7 @@ public sealed class PeopleReader(
 
     private static string Id(Guid id) => id.ToString("N");
 
-    private static DateTime Utc(DateTime date) =>
+    internal static DateTime Utc(DateTime date) =>
         date.Kind == DateTimeKind.Unspecified ? DateTime.SpecifyKind(date, DateTimeKind.Utc) : date.ToUniversalTime();
 
     private static string? Text(JsonElement json, string name) =>
@@ -541,6 +772,9 @@ public sealed class PeopleReader(
         json.ValueKind == JsonValueKind.Object && json.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.True;
 
     private sealed record Entry(string Profile, string Name, string? Avatar);
+
+    /// <summary>An episode by its place in the series.</summary>
+    private readonly record struct Place(int Season, int Number, Guid Id);
 
     private readonly record struct HistoryEntry(Guid ItemId, long PositionMs, bool Played, DateTime At);
 }

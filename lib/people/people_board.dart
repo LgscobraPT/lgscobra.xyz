@@ -8,6 +8,7 @@ import '../profiles/viewer_history.dart';
 import '../utils/app_logger.dart';
 import 'people.dart';
 import 'people_source.dart';
+import 'person_look.dart';
 
 /// Everyone on the server and what they are doing, for the open profile.
 ///
@@ -35,6 +36,7 @@ class PeopleBoard extends ChangeNotifier with DisposableChangeNotifierMixin, Wid
 
   List<Person>? _people;
   bool? _available;
+  String? _version;
   bool _failed = false;
   DateTime _askedAt = DateTime.now();
   final Map<String, MediaItem> _titles = {};
@@ -49,6 +51,24 @@ class PeopleBoard extends ChangeNotifier with DisposableChangeNotifierMixin, Wid
 
   /// Whether the server has the add-on; null until it has answered.
   bool? get isAvailable => _available;
+
+  /// Whether that add-on is older than the pages of this app, which then leave
+  /// some of themselves out.
+  bool get isOutdated => _version != null && _isBefore(_version!, addOnVersion);
+
+  /// The version of the add-on that this app was made with.
+  static const addOnVersion = '1.1.0';
+
+  static bool _isBefore(String a, String b) {
+    List<int> parts(String version) => [for (final part in version.split('.')) int.tryParse(part) ?? 0];
+    final left = parts(a);
+    final right = parts(b);
+    for (var i = 0; i < right.length; i++) {
+      final mine = i < left.length ? left[i] : 0;
+      if (mine != right[i]) return mine < right[i];
+    }
+    return false;
+  }
 
   /// Whether the last question went unanswered.
   bool get hasFailed => _failed;
@@ -129,6 +149,7 @@ class PeopleBoard extends ChangeNotifier with DisposableChangeNotifierMixin, Wid
       if (isDisposed) return;
       _available = people != null;
       _people = people;
+      _version = source.peopleVersion;
       _askedAt = asked;
       _failed = false;
     } catch (error, stackTrace) {
@@ -151,6 +172,8 @@ class PeopleBoard extends ChangeNotifier with DisposableChangeNotifierMixin, Wid
         for (final title in profile.recent) title.itemId,
         ...profile.favorites,
         ...profile.shared,
+        ...profile.picks,
+        ...profile.tips,
       ]);
       await _loadTitles(source, [for (final title in profile.recent) ?_titles[title.itemId]?.grandparentId]);
     }
@@ -181,6 +204,34 @@ class PeopleBoard extends ChangeNotifier with DisposableChangeNotifierMixin, Wid
     await _asking;
     await refresh();
   }
+
+  static String _lookRowFor(String profileId) => 'look-${ViewerHistory.isViewer(profileId) ? profileId : 'main'}';
+
+  /// How the open profile made its page.
+  Future<PersonLook> look() async {
+    final store = _store();
+    if (store == null) throw StateError('No server that keeps the page');
+    return PersonLook.fromRow(await store.readViewerRow(_lookRowFor(profileId)));
+  }
+
+  /// Changes how the open profile's page looks, from how it stands on the
+  /// server: another device may have changed it since.
+  Future<PersonLook> changeLook(PersonLook Function(PersonLook look) change) async {
+    final store = _store();
+    if (store == null) throw StateError('No server that keeps the page');
+    final look = change(await this.look());
+    await store.writeViewerRow(_lookRowFor(profileId), look.toRow());
+    await _asking;
+    await refresh();
+    return look;
+  }
+
+  /// Takes a film or a series off the open profile's page.
+  Future<void> takeOff(String itemId) =>
+      changeLook((look) => look.copyWith(removed: {...look.removed, itemId: DateTime.now().millisecondsSinceEpoch}));
+
+  Future<void> putBack(Iterable<String> itemIds) =>
+      changeLook((look) => look.copyWith(removed: {...look.removed}..removeWhere((id, _) => itemIds.contains(id))));
 
   @override
   void dispose() {

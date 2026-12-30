@@ -3029,7 +3029,104 @@
     "restarting": "À espera que o Jellyfin volte",
     "setUpFailed": "Não foi possível instalar o extra. Vê se o servidor tem acesso à internet e tenta outra vez.",
     "setUpLate": "O Jellyfin ainda não voltou. Vê o servidor e tenta outra vez.",
-    "setUpDone": "Os perfis estão ligados"
+    "setUpDone": "Os perfis estão ligados",
+    "newer": "Mais recente",
+    "older": "Mais antigo",
+    "takeOff": "Tirar do meu perfil",
+    "takenOff": "${title} já não está no teu perfil",
+    "putBack": "Repor",
+    "notTakenOff": "Não foi possível guardar. Tenta de novo.",
+    "picksOf": "Escolhas de ${name}",
+    "myPicks": "As tuas escolhas",
+    "addPicks": "Põe aqui até quatro títulos que digam quem és.",
+    "filmCount": {
+      "one": "${n} filme",
+      "other": "${n} filmes"
+    },
+    "seriesCount": {
+      "one": "${n} série",
+      "other": "${n} séries"
+    },
+    "behind": {
+      "one": "Estás 1 episódio atrás",
+      "other": "Estás ${n} episódios atrás"
+    },
+    "ahead": {
+      "one": "Estás 1 episódio à frente",
+      "other": "Estás ${n} episódios à frente"
+    },
+    "even": "Viste os mesmos episódios",
+    "notStarted": "Ainda não começaste",
+    "pair": "Tu e ${name}",
+    "alike": "parecidos",
+    "bothLike": "Ambos veem muito ${genres}.",
+    "inCommon": "${what} em comum.",
+    "and": "${list} e ${last}",
+    "tips": "${name} já viu, tu ainda não",
+    "nonstop": "São ${time} sem parar.",
+    "clock": "Hora do dia",
+    "earlyBird": "Madrugador",
+    "dayViewer": "Pessoa da tarde",
+    "eveningViewer": "Pessoa da noite",
+    "nightOwl": "Coruja",
+    "year": "O último ano",
+    "longestDay": "Dia mais longo: ${date}, ${time}",
+    "inARow": {
+      "one": "1 dia seguido",
+      "other": "${n} dias seguidos"
+    },
+    "onDay": "${date}: ${time}",
+    "nothingOn": "${date}: nada",
+    "update": "Atualizar",
+    "updateReady": "Há mais para ver aqui",
+    "updateHint": "O extra no teu servidor precisa de uma atualização. O Jellyfin reinicia, e o que estiver a dar para durante cerca de um minuto.",
+    "updateQuestion": "Atualizar os perfis?",
+    "updateDone": "Os perfis estão atualizados",
+    "unfinished": "Por acabar",
+    "hoursWatched": {
+      "one": "hora vista",
+      "other": "horas vistas"
+    },
+    "minutesWatched": {
+      "one": "minuto visto",
+      "other": "minutos vistos"
+    },
+    "hoursThisWeek": {
+      "one": "hora nos últimos 7 dias",
+      "other": "horas nos últimos 7 dias"
+    },
+    "showAll": "Mostrar todas",
+    "minutesThisWeek": {
+      "one": "minuto nos últimos 7 dias",
+      "other": "minutos nos últimos 7 dias"
+    },
+    "look": {
+      "title": "Torna-o teu",
+      "open": "Personalizar",
+      "line": "Uma frase sobre ti",
+      "lineHint": "Diz o que quiseres",
+      "light": "Cor",
+      "appLight": "A da aplicação",
+      "teal": "Verde-azulado",
+      "green": "Verde",
+      "amber": "Âmbar",
+      "orange": "Laranja",
+      "red": "Vermelho",
+      "pink": "Rosa",
+      "silver": "Prata",
+      "picks": "As tuas escolhas",
+      "picksHint": "Até quatro filmes ou séries, em grande no teu perfil.",
+      "choose": "Escolher um título",
+      "search": "Procurar filmes e séries",
+      "nothingFound": "Nada encontrado.",
+      "takeDown": "Tirar ${title}",
+      "removed": {
+        "one": "1 título fora do teu perfil",
+        "other": "${n} títulos fora do teu perfil"
+      },
+      "putBack": "Repor todos",
+      "failed": "Não foi possível guardar o teu perfil. Tenta de novo."
+    }
   },
   "badges": {
     "title": "Crachás",

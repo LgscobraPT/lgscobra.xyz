@@ -75,6 +75,15 @@ String formatHours(Duration duration) => prettyDuration(
   tersity: DurationTersity.hour,
 );
 
+/// "2 days, 23 hours", for lengths that nobody pictures in hours.
+String formatDays(Duration duration) => prettyDuration(
+  Duration(hours: (duration.inMinutes / 60).round()),
+  locale: _getDurationLocale(),
+  upperTersity: DurationTersity.day,
+  tersity: DurationTersity.hour,
+  delimiter: ', ',
+);
+
 /// Says how long ago [time] was: in its largest unit within a week ("3h ago"),
 /// as a date before that.
 String formatAgo(DateTime time, {DateTime? now}) {
