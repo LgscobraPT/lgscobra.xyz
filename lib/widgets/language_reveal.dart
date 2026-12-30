@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -12,9 +11,6 @@ import '../services/settings_service.dart';
 import '../theme/aurora.dart';
 import '../theme/mono_tokens.dart';
 import '../utils/app_logger.dart';
-
-/// Temporary, for finding a crash.
-final String _trial = Platform.environment['LGS_WAVE'] ?? 'sync';
 
 /// Changes the app's language in place: the page stays where it is, and flutters
 /// once like the flag that was pressed. The language changes in the folds.
@@ -84,11 +80,15 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
     if (_switching) return;
     _switching = true;
     try {
-      if (_trial != 'none' && !MediaQuery.disableAnimationsOf(context)) {
+      if (!MediaQuery.disableAnimationsOf(context)) {
         WidgetsBinding.instance.scheduleFrame();
         await WidgetsBinding.instance.endOfFrame;
         if (!mounted) return;
         final before = await _takePicture();
+        if (!mounted) {
+          before?.dispose();
+          return;
+        }
         if (before != null) {
           setState(() {
             _before = before;
@@ -103,6 +103,10 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
       await WidgetsBinding.instance.endOfFrame;
       if (!mounted) return;
       final after = await _takePicture();
+      if (!mounted) {
+        after?.dispose();
+        return;
+      }
       if (after == null) return;
       setState(() => _after = after);
       await _progress.forward(from: 0).orCancel;
@@ -114,7 +118,7 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
         final pictures = [_before, _after];
         setState(() => _before = _after = null);
         _progress.value = 0;
-        for (final picture in _trial == 'keep' ? <ui.Image?>[] : pictures) {
+        for (final picture in pictures) {
           picture?.dispose();
         }
       }
@@ -126,12 +130,17 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
     return page is RenderBox ? page.globalToLocal(global.topLeft) & global.size : global;
   }
 
+  /// The page as a picture in ordinary memory.
+  ///
+  /// Not with `toImageSync`: such a picture stays with the graphics thread, and
+  /// drawing two of them through shaders makes the engine compare them on this
+  /// one. With Skia, as on Windows, that broke the memory of the graphics
+  /// thread now and then and closed the app.
   Future<ui.Image?> _takePicture() async {
     final page = _pageKey.currentContext?.findRenderObject();
     if (page is! RenderRepaintBoundary || !page.hasSize) return null;
     try {
-      if (_trial == 'toimage') return await page.toImage(pixelRatio: MediaQuery.devicePixelRatioOf(context));
-      return page.toImageSync(pixelRatio: MediaQuery.devicePixelRatioOf(context));
+      return await page.toImage(pixelRatio: MediaQuery.devicePixelRatioOf(context));
     } catch (error, stackTrace) {
       // The language still changes, only without the motion.
       appLogger.w('No picture for the language switch', error: error, stackTrace: stackTrace);
@@ -223,9 +232,9 @@ class LanguageWavePainter extends CustomPainter {
         ..fillType = PathFillType.evenOdd;
     }
     canvas.clipPath(cloth);
-    if (after == null || progress.value == 0 || _trial == 'flat') {
+    if (after == null || progress.value == 0) {
       canvas.drawImageRect(
-        after != null && progress.value > 0.5 ? after : before,
+        before,
         Offset.zero & Size(before.width.toDouble(), before.height.toDouble()),
         page,
         Paint()..filterQuality = FilterQuality.none,

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -94,6 +95,13 @@ void main() {
     expect(LocaleSettings.currentLocale, AppLocale.en);
     expect(find.text(english), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  test('the pictures of the page do not stay with the graphics thread', () {
+    // No test here can see the crash this caused on Windows in 2.42.0.
+    final source = File('lib/widgets/language_reveal.dart').readAsStringSync();
+    expect(source, contains('.toImage('));
+    expect(source, isNot(contains('.toImageSync(')));
   });
 
   testWidgets('presses during a switch do not start another', (tester) async {
