@@ -379,6 +379,8 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     setState(() {
       _contentStripVisible = true;
     });
+    // It takes the timeline's place, and the mouse is no longer on that.
+    _tellTimeShown(onTimeline: false);
     widget.onContentStripVisibilityChanged?.call(true);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -780,16 +782,21 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                 ),
               ),
             ),
-            if (pause?.scenes case final scenes?) ...[
-              const SizedBox(width: 32),
+            if (pause?.scenes case final scenes?)
               Expanded(
-                child: ValueListenableBuilder(
-                  valueListenable: _timeShown,
-                  builder: (context, shown, child) => TimelineTimeShown(shown: shown, child: child!),
-                  child: scenes,
+                child: Padding(
+                  // Inside of what the title leaves, which can be less.
+                  padding: const EdgeInsets.only(left: 32),
+                  child: ValueListenableBuilder(
+                    valueListenable: _timeShown,
+                    builder: (context, shown, child) => TimelineTimeShown(
+                      shown: shown || (_showKeyRepeatThumbnail && widget.thumbnailDataBuilder != null),
+                      child: child!,
+                    ),
+                    child: scenes,
+                  ),
                 ),
               ),
-            ],
           ],
         );
       },

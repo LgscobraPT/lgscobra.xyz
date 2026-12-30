@@ -63,13 +63,16 @@ class PauseScenes extends StatefulWidget {
   final bool wordsInside;
   final EdgeInsets padding;
 
+  /// A shot that lasts leaves a scene no more often than this.
+  static const Duration _near = Duration(minutes: 1);
+
   /// The scene to go back to, once the film was taken back from it.
   static FilmScene? returnOf(Duration? cameFrom, Duration at, List<FilmScene> kept) {
     if (cameFrom == null || cameFrom <= at) return null;
     FilmScene? nearest;
     for (final scene in kept) {
       final away = (scene.time - cameFrom).abs();
-      if (away > const Duration(seconds: 30) || scene.time <= at) continue;
+      if (away > _near || scene.time <= at) continue;
       if (nearest == null || away < (nearest.time - cameFrom).abs()) nearest = scene;
     }
     return nearest;
@@ -366,7 +369,7 @@ class _SceneCardState extends State<_SceneCard> {
     final words = FadeTransition(
       opacity: widget.arrival.drive(_wordsIn),
       child: AnimatedOpacity(
-        opacity: TimelineTimeShown.of(context) ? 0 : 1,
+        opacity: TimelineTimeShown.of(context) && !lit ? 0 : 1,
         duration: const Duration(milliseconds: 120),
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 140),

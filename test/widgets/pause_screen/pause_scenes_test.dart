@@ -7,6 +7,7 @@ import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/services/film_scenes/film_scene.dart';
 import 'package:plezy/widgets/video_controls/pause_screen/pause_scenes.dart';
 import 'package:plezy/widgets/video_controls/pause_screen/pause_screen_controller.dart';
+import 'package:plezy/widgets/video_controls/pause_screen/pause_screen_scope.dart';
 
 import '../../test_helpers/scene_pictures.dart';
 
@@ -35,6 +36,7 @@ void main() {
     double width = 690,
     bool scrolls = false,
     bool mayMove = true,
+    bool timeShown = false,
   }) async {
     controller.sync(paused: true, allowed: true, position: _at);
     await tester.pumpWidget(
@@ -43,15 +45,18 @@ void main() {
           alignment: Alignment.bottomRight,
           child: SizedBox(
             width: width,
-            child: PauseScenes(
-              controller: controller,
-              at: _at,
-              kept: kept,
-              cardOf: (_) => _card,
-              arrival: const AlwaysStoppedAnimation(1),
-              scrolls: scrolls,
-              onChoose: mayMove ? chosen.add : null,
-              onLeave: () => left++,
+            child: TimelineTimeShown(
+              shown: timeShown,
+              child: PauseScenes(
+                controller: controller,
+                at: _at,
+                kept: kept,
+                cardOf: (_) => _card,
+                arrival: const AlwaysStoppedAnimation(1),
+                scrolls: scrolls,
+                onChoose: mayMove ? chosen.add : null,
+                onLeave: () => left++,
+              ),
             ),
           ),
         ),
@@ -152,6 +157,28 @@ void main() {
     await tester.tap(find.text('Where you were'));
     expect(chosen.single.time, const Duration(seconds: 910), reason: 'to the second, not to the scene kept near it');
     expect(chosen.single.scene, same(kept.last));
+  });
+
+  testWidgets('also from a long shot, whose scene is that of its start', (tester) async {
+    controller.leaveFor(_at, position: const Duration(seconds: 910));
+    await show(tester, [
+      for (final at in const [540, 585, 855]) sceneAt(at),
+    ]);
+    expect(find.text('Where you were'), findsOneWidget);
+  });
+
+  testWidgets('the bar takes the words of all scenes but the one a remote stands on', (tester) async {
+    await show(tester, [
+      for (final at in const [540, 585]) sceneAt(at),
+    ], timeShown: true);
+    double seen(String words) => tester
+        .widgetList<AnimatedOpacity>(find.ancestor(of: find.text(words), matching: find.byType(AnimatedOpacity)))
+        .fold(1, (all, one) => all * one.opacity);
+    expect(seen('15s ago'), 0);
+    controller.requestFocus();
+    await tester.pumpAndSettle();
+    expect(seen('Back to 9:45'), 1);
+    expect(seen('1min ago'), 0);
   });
 
   testWidgets('somebody who may not move the film only looks at them', (tester) async {
