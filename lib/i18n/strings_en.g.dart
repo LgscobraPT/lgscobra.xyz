@@ -7255,9 +7255,6 @@ class Translations$people$en {
 	/// en: 'Nobody else is watching right now.'
 	String get nobodyWatching => 'Nobody else is watching right now.';
 
-	/// en: 'Open ${name}'s profile'
-	String open({required Object name}) => 'Open ${name}\'s profile';
-
 	/// en: 'On ${name}'s account'
 	String onAccount({required Object name}) => 'On ${name}\'s account';
 
@@ -7318,12 +7315,6 @@ class Translations$people$en {
 	/// en: 'Watching since ${date}'
 	String since({required Object date}) => 'Watching since ${date}';
 
-	/// en: 'watched in total'
-	String get inTotal => 'watched in total';
-
-	/// en: 'in the last 7 days'
-	String get thisWeek => 'in the last 7 days';
-
 	/// en: 'films'
 	String get films => 'films';
 
@@ -7347,9 +7338,6 @@ class Translations$people$en {
 
 	/// en: 'Favourites'
 	String get favorites => 'Favourites';
-
-	/// en: 'Last 12 months'
-	String get months => 'Last 12 months';
 
 	/// en: 'Watches most'
 	String get genres => 'Watches most';
@@ -12737,7 +12725,6 @@ extension on Translations {
 			'people.watchingNow' => 'Watching now',
 			'people.everyone' => 'Everyone',
 			'people.nobodyWatching' => 'Nobody else is watching right now.',
-			'people.open' => ({required Object name}) => 'Open ${name}\'s profile',
 			'people.onAccount' => ({required Object name}) => 'On ${name}\'s account',
 			'people.listening' => ({required Object title}) => 'Listening to ${title}',
 			'people.watchingSomething' => 'Watching something',
@@ -12758,8 +12745,6 @@ extension on Translations {
 			'people.notice' => 'Everyone on this server can now see what you watch. You can turn it off here.',
 			'people.noticeShort' => 'Your profile is public now. Turn it off in Friends.',
 			'people.since' => ({required Object date}) => 'Watching since ${date}',
-			'people.inTotal' => 'watched in total',
-			'people.thisWeek' => 'in the last 7 days',
 			'people.films' => 'films',
 			'people.episodes' => 'episodes',
 			'people.series' => 'Series',
@@ -12768,7 +12753,6 @@ extension on Translations {
 			'people.recent' => 'Recently watched',
 			'people.both' => 'You both watched',
 			'people.favorites' => 'Favourites',
-			'people.months' => 'Last 12 months',
 			'people.genres' => 'Watches most',
 			'people.seeTitle' => ({required Object title}) => 'Go to ${title}',
 			'people.emptyProfile' => 'Nothing here yet',

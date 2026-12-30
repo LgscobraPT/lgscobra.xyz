@@ -2824,7 +2824,6 @@ class Translations$people$pt extends Translations$people$en {
 	@override String get watchingNow => 'Assistindo agora';
 	@override String get everyone => 'Todo mundo';
 	@override String get nobodyWatching => 'Ninguém mais está assistindo agora.';
-	@override String open({required Object name}) => 'Abrir o perfil de ${name}';
 	@override String onAccount({required Object name}) => 'Na conta de ${name}';
 	@override String listening({required Object title}) => 'Ouvindo ${title}';
 	@override String get watchingSomething => 'Assistindo a alguma coisa';
@@ -2845,8 +2844,6 @@ class Translations$people$pt extends Translations$people$en {
 	@override String get notice => 'Todo mundo neste servidor agora pode ver o que você assiste. Você pode desativar aqui.';
 	@override String get noticeShort => 'Seu perfil agora é público. Você pode desativar em Amigos.';
 	@override String since({required Object date}) => 'Assistindo desde ${date}';
-	@override String get inTotal => 'assistidas no total';
-	@override String get thisWeek => 'nos últimos 7 dias';
 	@override String get films => 'filmes';
 	@override String get episodes => 'episódios';
 	@override String get series => 'Séries';
@@ -2855,7 +2852,6 @@ class Translations$people$pt extends Translations$people$en {
 	@override String get recent => 'Assistidos há pouco';
 	@override String get both => 'Vocês dois assistiram';
 	@override String get favorites => 'Favoritos';
-	@override String get months => 'Últimos 12 meses';
 	@override String get genres => 'O que mais assiste';
 	@override String seeTitle({required Object title}) => 'Ir para ${title}';
 	@override String get emptyProfile => 'Ainda não há nada aqui';
@@ -6806,7 +6802,6 @@ extension on TranslationsPt {
 			'people.watchingNow' => 'Assistindo agora',
 			'people.everyone' => 'Todo mundo',
 			'people.nobodyWatching' => 'Ninguém mais está assistindo agora.',
-			'people.open' => ({required Object name}) => 'Abrir o perfil de ${name}',
 			'people.onAccount' => ({required Object name}) => 'Na conta de ${name}',
 			'people.listening' => ({required Object title}) => 'Ouvindo ${title}',
 			'people.watchingSomething' => 'Assistindo a alguma coisa',
@@ -6827,8 +6822,6 @@ extension on TranslationsPt {
 			'people.notice' => 'Todo mundo neste servidor agora pode ver o que você assiste. Você pode desativar aqui.',
 			'people.noticeShort' => 'Seu perfil agora é público. Você pode desativar em Amigos.',
 			'people.since' => ({required Object date}) => 'Assistindo desde ${date}',
-			'people.inTotal' => 'assistidas no total',
-			'people.thisWeek' => 'nos últimos 7 dias',
 			'people.films' => 'filmes',
 			'people.episodes' => 'episódios',
 			'people.series' => 'Séries',
@@ -6837,7 +6830,6 @@ extension on TranslationsPt {
 			'people.recent' => 'Assistidos há pouco',
 			'people.both' => 'Vocês dois assistiram',
 			'people.favorites' => 'Favoritos',
-			'people.months' => 'Últimos 12 meses',
 			'people.genres' => 'O que mais assiste',
 			'people.seeTitle' => ({required Object title}) => 'Ir para ${title}',
 			'people.emptyProfile' => 'Ainda não há nada aqui',

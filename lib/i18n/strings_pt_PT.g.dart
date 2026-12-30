@@ -2962,7 +2962,6 @@ class _Translations$people$pt_PT extends Translations$people$pt {
 	@override String get watchingNow => 'A ver agora';
 	@override String get everyone => 'Toda a gente';
 	@override String get nobodyWatching => 'Mais ninguém está a ver nada agora.';
-	@override String open({required Object name}) => 'Abrir o perfil de ${name}';
 	@override String onAccount({required Object name}) => 'Na conta de ${name}';
 	@override String listening({required Object title}) => 'A ouvir ${title}';
 	@override String get watchingSomething => 'A ver alguma coisa';
@@ -2983,8 +2982,6 @@ class _Translations$people$pt_PT extends Translations$people$pt {
 	@override String get notice => 'Toda a gente deste servidor pode agora ver o que vês. Podes desligar aqui.';
 	@override String get noticeShort => 'O teu perfil agora é público. Podes desligá-lo em Amigos.';
 	@override String since({required Object date}) => 'A ver desde ${date}';
-	@override String get inTotal => 'vistas no total';
-	@override String get thisWeek => 'nos últimos 7 dias';
 	@override String get films => 'filmes';
 	@override String get episodes => 'episódios';
 	@override String get series => 'Séries';
@@ -2993,7 +2990,6 @@ class _Translations$people$pt_PT extends Translations$people$pt {
 	@override String get recent => 'Visto há pouco';
 	@override String get both => 'Os dois viram';
 	@override String get favorites => 'Favoritos';
-	@override String get months => 'Últimos 12 meses';
 	@override String get genres => 'O que mais vê';
 	@override String seeTitle({required Object title}) => 'Ir para ${title}';
 	@override String get emptyProfile => 'Ainda não há nada aqui';
@@ -7041,7 +7037,6 @@ extension on TranslationsPtPt {
 			'people.watchingNow' => 'A ver agora',
 			'people.everyone' => 'Toda a gente',
 			'people.nobodyWatching' => 'Mais ninguém está a ver nada agora.',
-			'people.open' => ({required Object name}) => 'Abrir o perfil de ${name}',
 			'people.onAccount' => ({required Object name}) => 'Na conta de ${name}',
 			'people.listening' => ({required Object title}) => 'A ouvir ${title}',
 			'people.watchingSomething' => 'A ver alguma coisa',
@@ -7062,8 +7057,6 @@ extension on TranslationsPtPt {
 			'people.notice' => 'Toda a gente deste servidor pode agora ver o que vês. Podes desligar aqui.',
 			'people.noticeShort' => 'O teu perfil agora é público. Podes desligá-lo em Amigos.',
 			'people.since' => ({required Object date}) => 'A ver desde ${date}',
-			'people.inTotal' => 'vistas no total',
-			'people.thisWeek' => 'nos últimos 7 dias',
 			'people.films' => 'filmes',
 			'people.episodes' => 'episódios',
 			'people.series' => 'Séries',
@@ -7072,7 +7065,6 @@ extension on TranslationsPtPt {
 			'people.recent' => 'Visto há pouco',
 			'people.both' => 'Os dois viram',
 			'people.favorites' => 'Favoritos',
-			'people.months' => 'Últimos 12 meses',
 			'people.genres' => 'O que mais vê',
 			'people.seeTitle' => ({required Object title}) => 'Ir para ${title}',
 			'people.emptyProfile' => 'Ainda não há nada aqui',
