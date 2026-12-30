@@ -77,6 +77,7 @@ jobs:
           path: setups
           if-no-files-found: error
   try:
+    if: false
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
@@ -96,12 +97,11 @@ jobs:
           & $iscc.FullName /Q /DVersion=1.0 "/O$PWD\setups" /Ftry windows\try.iss
           python tool/updatecheck/try.py
   check:
-    if: false
     needs: build
     strategy:
       fail-fast: false
       matrix:
-        what: [before, first, later, opened, broken, locked]
+        what: [before, first, keys, later, opened, broken, locked]
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
@@ -118,5 +118,15 @@ jobs:
       - shell: pwsh
         run: |
           python -m pip install -q pillow
+          # With the installer as it is now, around the app that was built before.
+          $release = 'build\windows\x64\runner\Release'
+          $iscc = Get-ChildItem "$env:ProgramFiles*\Inno Setup *\ISCC.exe" | Select-Object -First 1
+          foreach ($one in @{ before = @(); first = @('new'); keys = @('new'); broken = @() }['${{ matrix.what }}'] ?? @('new', 'next')) {
+            Remove-Item $release -Recurse -Force -ErrorAction Ignore
+            New-Item (Split-Path $release) -ItemType Directory -Force | Out-Null
+            Copy-Item setups\$one $release -Recurse
+            & $iscc.FullName /Q "/DVersion=$(if ($one -eq 'new') { '2.47.0' } else { '2.48.0' })" "/O$PWD\setups" "/F$one" windows\lgscobra.iss
+            if ($LASTEXITCODE -ne 0) { throw 'No installer' }
+          }
           .\tool\updatecheck\server.ps1
           python tool/updatecheck/check.py setups ${{ matrix.what }}

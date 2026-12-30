@@ -5,7 +5,7 @@ from drive import *
 from PIL import Image, ImageDraw, ImageGrab
 
 setups, what = os.path.abspath(sys.argv[1]), sys.argv[2]
-FROM, TO = {'before': ('old', 'old'), 'first': ('old', 'new'), 'later': ('new', 'next'), 'opened': ('new', 'next'),
+FROM, TO = {'before': ('old', 'old'), 'first': ('old', 'new'), 'keys': ('old', 'new'), 'later': ('new', 'next'), 'opened': ('new', 'next'),
             'broken': ('new', 'broken'), 'locked': ('new', 'next')}[what]
 home = os.path.expandvars(r'%LOCALAPPDATA%\Programs\lgscobra.xyz')
 exe = os.path.join(home, 'lgscobra.exe')
@@ -234,6 +234,12 @@ while time.time() - pressed < 90:
     back = [at for at, text in shown if text.startswith('SHOWN')]
     if gone and not closed:
         closed = gone[0]
+    if closed and what == 'keys' and not back:
+        # Whatever has the keyboard now must not do anything with it.
+        key(ENTER)
+        key(27)
+        key(32)
+        time.sleep(0.2)
     if closed and what == 'opened' and not back:
         # Someone who cannot wait.
         tries.append(subprocess.Popen([exe]).pid)
@@ -251,7 +257,7 @@ for at, text in events:
 print('---', flush=True)
 if closed:
     sheet('press', pressed - 0.2, closed + 0.3, 10)
-    sheet('gap', closed - 0.5, (came or closed + 10) + 1.5, 20)
+    sheet('gap', closed - 0.3, (came or closed + 10) + 0.7, 12, 3)
 look('end')
 now = copies()
 h = u.GetForegroundWindow()
