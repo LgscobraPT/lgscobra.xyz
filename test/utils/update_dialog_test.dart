@@ -55,6 +55,11 @@ void main() {
     expect(find.text(t.update.downloading(percent: 43)), findsOneWidget);
     expect(find.text(t.update.now), findsNothing);
 
+    report(1);
+    await tester.pump();
+    expect(find.text(t.update.installing), findsOneWidget);
+    expect(find.text(t.common.cancel), findsNothing, reason: 'the installer cannot be stopped');
+
     done.complete();
     await tester.pump();
     await tester.pumpAndSettle();
