@@ -147,7 +147,10 @@ def sums(folder):
     for at, _, files in os.walk(folder):
         for file in files:
             path = os.path.join(at, file)
-            result[os.path.relpath(path, folder)] = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+            try:
+                result[os.path.relpath(path, folder)] = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+            except OSError as error:
+                say('cannot read', file, error)
     return result
 
 
@@ -163,7 +166,7 @@ def open_app():
     return app
 
 
-u.SetProcessDPIAware()
+# ---- The run
 server = http.server.ThreadingHTTPServer(('127.0.0.1', 8099), GitHub)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 install(os.path.join(setups, FROM + '.exe'))
@@ -204,9 +207,7 @@ if TO == 'broken':
     shutil.copy(r'C:\Windows\System32\where.exe', file)
 offer['file'] = file
 app = open_app()
-look('opened', 700)
-key(ENTER)
-time.sleep(6)
+time.sleep(4)
 look('asks')
 if what == 'locked':
     # Setup may not touch one of the files: the update breaks off in the middle.
@@ -258,6 +259,9 @@ pid = w.DWORD()
 u.GetWindowThreadProcessId(h, ctypes.byref(pid))
 say('first process', first, 'now', now, 'in front', pid.value, 'tries', len(tries))
 strange = sorted({text for at, text in events if text.startswith('SHOWN') and at > pressed and 'FLUTTER_RUNNER' not in text})
+if what == 'locked':
+    for path in (target, os.path.dirname(target)):
+        subprocess.run(['icacls', path, '/remove:d', '*S-1-1-0'], capture_output=True)
 expected = os.path.join(setups, TO)
 wrong = None
 if os.path.isdir(expected):

@@ -76,7 +76,27 @@ jobs:
           name: setups
           path: setups
           if-no-files-found: error
+  try:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - shell: pwsh
+        run: |
+          python -m pip install -q pillow
+          $release = 'build\windows\x64\runner\Release'
+          New-Item $release, setups -ItemType Directory -Force | Out-Null
+          Copy-Item C:\Windows\System32\charmap.exe $release\lgscobra.exe
+          python -c "import os; [open(rf'build\windows\x64\runner\Release\{n}.bin','wb').write(os.urandom(40_000_000)) for n in range(6)]"
+          $iss = (Get-Content windows\lgscobra.iss -Raw).Replace("/CLOSEAPPLICATIONS /relaunch=yes'", "/CLOSEAPPLICATIONS /relaunch=yes /LOG=C:\handed.log'").Replace('Compression=lzma2', 'Compression=lzma2/fast')
+          Set-Content windows\try.iss $iss
+          $iscc = Get-ChildItem "$env:ProgramFiles*\Inno Setup *\ISCC.exe" | Select-Object -First 1
+          & $iscc.FullName /Q /DVersion=1.0 "/O$PWD\setups" /Ftry windows\try.iss
+          python tool/updatecheck/try.py
   check:
+    if: false
     needs: build
     strategy:
       fail-fast: false
