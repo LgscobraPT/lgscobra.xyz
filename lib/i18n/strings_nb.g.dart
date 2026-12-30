@@ -98,6 +98,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$nb addServer = _Translations$addServer$nb._(_root);
 	@override late final _Translations$pauseScreen$nb pauseScreen = _Translations$pauseScreen$nb._(_root);
 	@override late final _Translations$timePick$nb timePick = _Translations$timePick$nb._(_root);
+	@override late final _Translations$finishLine$nb finishLine = _Translations$finishLine$nb._(_root);
 }
 
 // Path: cinema
@@ -2578,6 +2579,56 @@ class _Translations$timePick$nb extends Translations$timePick$en {
 	@override String get failed => 'Titlene kunne ikke lastes inn.';
 }
 
+// Path: finishLine
+class _Translations$finishLine$nb extends Translations$finishLine$en {
+	_Translations$finishLine$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$finishLine$when$nb when = _Translations$finishLine$when$nb._(_root);
+	@override String finish({required Object when}) => 'Du er ferdig ${when}';
+	@override String finishIfStarted({required Object when}) => 'Begynn nå, så er du ferdig ${when}';
+	@override String finishIfResumed({required Object when}) => 'Fortsett nå, så er du ferdig ${when}';
+	@override String catchUp({required Object when}) => 'Du er à jour ${when}';
+	@override String catchUpIfStarted({required Object when}) => 'Begynn nå, så er du à jour ${when}';
+	@override String catchUpIfResumed({required Object when}) => 'Fortsett nå, så er du à jour ${when}';
+	@override String finished({required Object when}) => 'Du ble ferdig ${when}';
+	@override String get caughtUp => 'Du er à jour';
+	@override String left({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} episode igjen',
+		other: '${n} episoder igjen',
+	);
+	@override String about({required Object episodes, required Object time}) => '${episodes}, omtrent ${time}';
+	@override String habit({required Object pace}) => 'Du ser omtrent ${pace}';
+	@override String habitBefore({required Object pace}) => 'Du så omtrent ${pace}';
+	@override String habitOthers({required Object pace}) => 'Av andre serier ser du omtrent ${pace}';
+	@override String perDay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} om dagen',
+		other: '${n} om dagen',
+	);
+	@override String perWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} i uken',
+		other: '${n} i uken',
+	);
+	@override String tonight({required Object episodes, required Object time}) => 'I dag: ${episodes}, ${time}';
+	@override String get doneToday => 'Ferdig for i dag';
+	@override String next({required Object day}) => 'De neste: ${day}';
+	@override String get noPace => 'Velg et tempo for å se når du er ferdig';
+	@override String get setPace => 'Velg tempo';
+	@override String daysPerWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: '${n} dag i uken',
+		other: '${n} dager i uken',
+	);
+	@override String get episodesPerDay => 'Episoder om dagen';
+	@override String get fewer => 'Én episode mindre';
+	@override String get more => 'Én episode til';
+	@override String get days => 'På disse dagene';
+	@override String get usualPace => 'Tilbake til mitt eget tempo';
+	@override String get setting => 'Når du er ferdig med en serie';
+	@override String get settingDescription => 'Vis på siden til en serie når du er ferdig og hvor lang tid det tar';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$nb extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$nb._(TranslationsNb root) : this._root = root, super.internal(root);
@@ -3526,6 +3577,18 @@ class _Translations$timePick$moods$nb extends Translations$timePick$moods$en {
 	@override String get otherWorld => 'en annen verden';
 	@override String get family => 'en familiefilm';
 	@override String get trueStory => 'en sann historie';
+}
+
+// Path: finishLine.when
+class _Translations$finishLine$when$nb extends Translations$finishLine$when$en {
+	_Translations$finishLine$when$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String on({required Object date}) => '${date}';
+	@override String get today => 'i dag';
+	@override String get tomorrow => 'i morgen';
 }
 
 /// The flat map containing all translations for locale <nb>.
@@ -5922,6 +5985,37 @@ extension on TranslationsNb {
 			'timePick.shortest' => ({required Object time}) => 'Den korteste varer ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Endre til ${time}',
 			'timePick.failed' => 'Titlene kunne ikke lastes inn.',
+			'finishLine.when.on' => ({required Object date}) => '${date}',
+			'finishLine.when.today' => 'i dag',
+			'finishLine.when.tomorrow' => 'i morgen',
+			'finishLine.finish' => ({required Object when}) => 'Du er ferdig ${when}',
+			'finishLine.finishIfStarted' => ({required Object when}) => 'Begynn nå, så er du ferdig ${when}',
+			'finishLine.finishIfResumed' => ({required Object when}) => 'Fortsett nå, så er du ferdig ${when}',
+			'finishLine.catchUp' => ({required Object when}) => 'Du er à jour ${when}',
+			'finishLine.catchUpIfStarted' => ({required Object when}) => 'Begynn nå, så er du à jour ${when}',
+			'finishLine.catchUpIfResumed' => ({required Object when}) => 'Fortsett nå, så er du à jour ${when}',
+			'finishLine.finished' => ({required Object when}) => 'Du ble ferdig ${when}',
+			'finishLine.caughtUp' => 'Du er à jour',
+			'finishLine.left' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} episode igjen', other: '${n} episoder igjen', ), 
+			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, omtrent ${time}',
+			'finishLine.habit' => ({required Object pace}) => 'Du ser omtrent ${pace}',
+			'finishLine.habitBefore' => ({required Object pace}) => 'Du så omtrent ${pace}',
+			'finishLine.habitOthers' => ({required Object pace}) => 'Av andre serier ser du omtrent ${pace}',
+			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} om dagen', other: '${n} om dagen', ), 
+			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} i uken', other: '${n} i uken', ), 
+			'finishLine.tonight' => ({required Object episodes, required Object time}) => 'I dag: ${episodes}, ${time}',
+			'finishLine.doneToday' => 'Ferdig for i dag',
+			'finishLine.next' => ({required Object day}) => 'De neste: ${day}',
+			'finishLine.noPace' => 'Velg et tempo for å se når du er ferdig',
+			'finishLine.setPace' => 'Velg tempo',
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} dag i uken', other: '${n} dager i uken', ), 
+			'finishLine.episodesPerDay' => 'Episoder om dagen',
+			'finishLine.fewer' => 'Én episode mindre',
+			'finishLine.more' => 'Én episode til',
+			'finishLine.days' => 'På disse dagene',
+			'finishLine.usualPace' => 'Tilbake til mitt eget tempo',
+			'finishLine.setting' => 'Når du er ferdig med en serie',
+			'finishLine.settingDescription' => 'Vis på siden til en serie når du er ferdig og hvor lang tid det tar',
 			_ => null,
 		};
 	}

@@ -2912,5 +2912,52 @@
     "shortest": "Ən qısası ${time} çəkir.",
     "giveTime": "${time} et",
     "failed": "Başlıqlar yüklənmədi."
+  },
+  "finishLine": {
+    "when": {
+      "on": "${date}",
+      "today": "bu gün",
+      "tomorrow": "sabah"
+    },
+    "finish": "Bitirirsən: ${when}",
+    "finishIfStarted": "İndi başlasan, bitirirsən: ${when}",
+    "finishIfResumed": "İndi davam etsən, bitirirsən: ${when}",
+    "catchUp": "Çatırsan: ${when}",
+    "catchUpIfStarted": "İndi başlasan, çatırsan: ${when}",
+    "catchUpIfResumed": "İndi davam etsən, çatırsan: ${when}",
+    "finished": "Bitirdin: ${when}",
+    "caughtUp": "Hamısına baxmısan",
+    "left": {
+      "one": "${n} seriya qalıb",
+      "other": "${n} seriya qalıb"
+    },
+    "about": "${episodes}, təxminən ${time}",
+    "habit": "Təxminən ${pace} baxırsan",
+    "habitBefore": "Təxminən ${pace} baxırdın",
+    "habitOthers": "Başqa seriallardan təxminən ${pace} baxırsan",
+    "perDay": {
+      "one": "gündə ${n}",
+      "other": "gündə ${n}"
+    },
+    "perWeek": {
+      "one": "həftədə ${n}",
+      "other": "həftədə ${n}"
+    },
+    "tonight": "Bu gün: ${episodes}, ${time}",
+    "doneToday": "Bu günlük bəsdir",
+    "next": "Növbətilər: ${day}",
+    "noPace": "Nə vaxt bitirəcəyini görmək üçün temp seç",
+    "setPace": "Temp seç",
+    "daysPerWeek": {
+      "one": "həftədə ${n} gün",
+      "other": "həftədə ${n} gün"
+    },
+    "episodesPerDay": "Gündə seriya",
+    "fewer": "Bir seriya az",
+    "more": "Bir seriya çox",
+    "days": "Bu günlərdə",
+    "usualPace": "Öz tempimə qayıt",
+    "setting": "Serialı nə vaxt bitirirsən",
+    "settingDescription": "Serialın səhifəsində onu nə vaxt bitirəcəyini və nə qədər qaldığını göstər"
   }
 }

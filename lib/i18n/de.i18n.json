@@ -2912,5 +2912,52 @@
     "shortest": "Der kürzeste Titel dauert ${time}.",
     "giveTime": "Auf ${time} stellen",
     "failed": "Die Titel konnten nicht geladen werden."
+  },
+  "finishLine": {
+    "when": {
+      "on": "am ${date}",
+      "today": "heute",
+      "tomorrow": "morgen"
+    },
+    "finish": "Du bist ${when} fertig",
+    "finishIfStarted": "Fang jetzt an, dann bist du ${when} fertig",
+    "finishIfResumed": "Mach jetzt weiter, dann bist du ${when} fertig",
+    "catchUp": "Du bist ${when} auf dem neuesten Stand",
+    "catchUpIfStarted": "Fang jetzt an, dann bist du ${when} auf dem neuesten Stand",
+    "catchUpIfResumed": "Mach jetzt weiter, dann bist du ${when} auf dem neuesten Stand",
+    "finished": "Du bist ${when} fertig geworden",
+    "caughtUp": "Du bist auf dem neuesten Stand",
+    "left": {
+      "one": "Noch ${n} Folge",
+      "other": "Noch ${n} Folgen"
+    },
+    "about": "${episodes}, etwa ${time}",
+    "habit": "Du schaust etwa ${pace}",
+    "habitBefore": "Du hast etwa ${pace} geschaut",
+    "habitOthers": "Von anderen Serien schaust du etwa ${pace}",
+    "perDay": {
+      "one": "${n} am Tag",
+      "other": "${n} am Tag"
+    },
+    "perWeek": {
+      "one": "${n} pro Woche",
+      "other": "${n} pro Woche"
+    },
+    "tonight": "Heute: ${episodes}, ${time}",
+    "doneToday": "Für heute geschafft",
+    "next": "Die nächsten: ${day}",
+    "noPace": "Wähle ein Tempo, um zu sehen, wann du fertig bist",
+    "setPace": "Tempo wählen",
+    "daysPerWeek": {
+      "one": "${n} Tag pro Woche",
+      "other": "${n} Tage pro Woche"
+    },
+    "episodesPerDay": "Folgen am Tag",
+    "fewer": "Eine Folge weniger",
+    "more": "Eine Folge mehr",
+    "days": "An diesen Tagen",
+    "usualPace": "Zurück zu meinem Tempo",
+    "setting": "Wann du eine Serie beendest",
+    "settingDescription": "Auf der Seite einer Serie zeigen, wann du fertig bist und wie lange es noch dauert"
   }
 }

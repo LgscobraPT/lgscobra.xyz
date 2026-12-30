@@ -32,7 +32,16 @@ class MediaDetailsSheet extends StatefulWidget {
   /// itself no longer renders them (#2217).
   final List<String> genres;
 
-  const MediaDetailsSheet({super.key, required this.item, this.description, this.genres = const []});
+  /// When the series is finished and what is left of it, a line for each.
+  final List<String> finishLine;
+
+  const MediaDetailsSheet({
+    super.key,
+    required this.item,
+    this.description,
+    this.genres = const [],
+    this.finishLine = const [],
+  });
 
   @override
   State<MediaDetailsSheet> createState() => _MediaDetailsSheetState();
@@ -133,6 +142,18 @@ class _MediaDetailsSheetState extends State<MediaDetailsSheet> {
                   genres.join(FittedMetadataLine.separator),
                   style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                 ),
+              ],
+              if (widget.finishLine case [final first, ...final others]) ...[
+                const SizedBox(height: 16),
+                Text(first, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                for (final words in others)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Text(
+                      words,
+                      style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                    ),
+                  ),
               ],
               if (description != null && description.isNotEmpty) ...[
                 const SizedBox(height: 16),

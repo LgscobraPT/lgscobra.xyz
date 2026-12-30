@@ -98,6 +98,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$nl addServer = _Translations$addServer$nl._(_root);
 	@override late final _Translations$pauseScreen$nl pauseScreen = _Translations$pauseScreen$nl._(_root);
 	@override late final _Translations$timePick$nl timePick = _Translations$timePick$nl._(_root);
+	@override late final _Translations$finishLine$nl finishLine = _Translations$finishLine$nl._(_root);
 }
 
 // Path: cinema
@@ -2578,6 +2579,56 @@ class _Translations$timePick$nl extends Translations$timePick$en {
 	@override String get failed => 'De titels konden niet worden geladen.';
 }
 
+// Path: finishLine
+class _Translations$finishLine$nl extends Translations$finishLine$en {
+	_Translations$finishLine$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$finishLine$when$nl when = _Translations$finishLine$when$nl._(_root);
+	@override String finish({required Object when}) => 'Je bent ${when} klaar';
+	@override String finishIfStarted({required Object when}) => 'Begin nu en je bent ${when} klaar';
+	@override String finishIfResumed({required Object when}) => 'Ga nu verder en je bent ${when} klaar';
+	@override String catchUp({required Object when}) => 'Je bent ${when} bij';
+	@override String catchUpIfStarted({required Object when}) => 'Begin nu en je bent ${when} bij';
+	@override String catchUpIfResumed({required Object when}) => 'Ga nu verder en je bent ${when} bij';
+	@override String finished({required Object when}) => 'Je was ${when} klaar';
+	@override String get caughtUp => 'Je bent helemaal bij';
+	@override String left({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
+		one: 'Nog ${n} aflevering',
+		other: 'Nog ${n} afleveringen',
+	);
+	@override String about({required Object episodes, required Object time}) => '${episodes}, ongeveer ${time}';
+	@override String habit({required Object pace}) => 'Je kijkt er ongeveer ${pace}';
+	@override String habitBefore({required Object pace}) => 'Je keek er ongeveer ${pace}';
+	@override String habitOthers({required Object pace}) => 'Van andere series kijk je er ongeveer ${pace}';
+	@override String perDay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
+		one: '${n} per dag',
+		other: '${n} per dag',
+	);
+	@override String perWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
+		one: '${n} per week',
+		other: '${n} per week',
+	);
+	@override String tonight({required Object episodes, required Object time}) => 'Vandaag: ${episodes}, ${time}';
+	@override String get doneToday => 'Klaar voor vandaag';
+	@override String next({required Object day}) => 'De volgende: ${day}';
+	@override String get noPace => 'Kies een tempo om te zien wanneer je klaar bent';
+	@override String get setPace => 'Tempo kiezen';
+	@override String daysPerWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
+		one: '${n} dag per week',
+		other: '${n} dagen per week',
+	);
+	@override String get episodesPerDay => 'Afleveringen per dag';
+	@override String get fewer => 'Eén aflevering minder';
+	@override String get more => 'Eén aflevering meer';
+	@override String get days => 'Op deze dagen';
+	@override String get usualPace => 'Terug naar mijn eigen tempo';
+	@override String get setting => 'Wanneer je een serie uit hebt';
+	@override String get settingDescription => 'Toon op de pagina van een serie wanneer je klaar bent en hoelang dat duurt';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$nl extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -3526,6 +3577,18 @@ class _Translations$timePick$moods$nl extends Translations$timePick$moods$en {
 	@override String get otherWorld => 'een andere wereld';
 	@override String get family => 'iets voor het gezin';
 	@override String get trueStory => 'een waargebeurd verhaal';
+}
+
+// Path: finishLine.when
+class _Translations$finishLine$when$nl extends Translations$finishLine$when$en {
+	_Translations$finishLine$when$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String on({required Object date}) => 'op ${date}';
+	@override String get today => 'vandaag';
+	@override String get tomorrow => 'morgen';
 }
 
 /// The flat map containing all translations for locale <nl>.
@@ -5922,6 +5985,37 @@ extension on TranslationsNl {
 			'timePick.shortest' => ({required Object time}) => 'De kortste duurt ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Maak er ${time} van',
 			'timePick.failed' => 'De titels konden niet worden geladen.',
+			'finishLine.when.on' => ({required Object date}) => 'op ${date}',
+			'finishLine.when.today' => 'vandaag',
+			'finishLine.when.tomorrow' => 'morgen',
+			'finishLine.finish' => ({required Object when}) => 'Je bent ${when} klaar',
+			'finishLine.finishIfStarted' => ({required Object when}) => 'Begin nu en je bent ${when} klaar',
+			'finishLine.finishIfResumed' => ({required Object when}) => 'Ga nu verder en je bent ${when} klaar',
+			'finishLine.catchUp' => ({required Object when}) => 'Je bent ${when} bij',
+			'finishLine.catchUpIfStarted' => ({required Object when}) => 'Begin nu en je bent ${when} bij',
+			'finishLine.catchUpIfResumed' => ({required Object when}) => 'Ga nu verder en je bent ${when} bij',
+			'finishLine.finished' => ({required Object when}) => 'Je was ${when} klaar',
+			'finishLine.caughtUp' => 'Je bent helemaal bij',
+			'finishLine.left' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Nog ${n} aflevering', other: 'Nog ${n} afleveringen', ), 
+			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, ongeveer ${time}',
+			'finishLine.habit' => ({required Object pace}) => 'Je kijkt er ongeveer ${pace}',
+			'finishLine.habitBefore' => ({required Object pace}) => 'Je keek er ongeveer ${pace}',
+			'finishLine.habitOthers' => ({required Object pace}) => 'Van andere series kijk je er ongeveer ${pace}',
+			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} per dag', other: '${n} per dag', ), 
+			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} per week', other: '${n} per week', ), 
+			'finishLine.tonight' => ({required Object episodes, required Object time}) => 'Vandaag: ${episodes}, ${time}',
+			'finishLine.doneToday' => 'Klaar voor vandaag',
+			'finishLine.next' => ({required Object day}) => 'De volgende: ${day}',
+			'finishLine.noPace' => 'Kies een tempo om te zien wanneer je klaar bent',
+			'finishLine.setPace' => 'Tempo kiezen',
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} dag per week', other: '${n} dagen per week', ), 
+			'finishLine.episodesPerDay' => 'Afleveringen per dag',
+			'finishLine.fewer' => 'Eén aflevering minder',
+			'finishLine.more' => 'Eén aflevering meer',
+			'finishLine.days' => 'Op deze dagen',
+			'finishLine.usualPace' => 'Terug naar mijn eigen tempo',
+			'finishLine.setting' => 'Wanneer je een serie uit hebt',
+			'finishLine.settingDescription' => 'Toon op de pagina van een serie wanneer je klaar bent en hoelang dat duurt',
 			_ => null,
 		};
 	}

@@ -659,6 +659,7 @@ class SettingsService extends BaseSharedPreferencesService {
   static const focusGlow = BoolPref('focus_glow', defaultValue: true);
   static const autoplayTrailers = BoolPref('autoplay_trailers', defaultValue: true);
   static const trailerSound = BoolPref('trailer_sound');
+  static const showFinishLine = BoolPref('show_finish_line', defaultValue: true);
   static const episodeAlerts = BoolPref('new_episode_alerts', defaultValue: true);
   static const useGlobalHubs = BoolPref('use_global_hubs', defaultValue: true);
   static const showServerNameOnHubs = BoolPref('show_server_name_on_hubs');

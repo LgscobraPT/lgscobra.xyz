@@ -98,6 +98,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$ja addServer = _Translations$addServer$ja._(_root);
 	@override late final _Translations$pauseScreen$ja pauseScreen = _Translations$pauseScreen$ja._(_root);
 	@override late final _Translations$timePick$ja timePick = _Translations$timePick$ja._(_root);
+	@override late final _Translations$finishLine$ja finishLine = _Translations$finishLine$ja._(_root);
 }
 
 // Path: cinema
@@ -2567,6 +2568,52 @@ class _Translations$timePick$ja extends Translations$timePick$en {
 	@override String get failed => '作品を読み込めませんでした。';
 }
 
+// Path: finishLine
+class _Translations$finishLine$ja extends Translations$finishLine$en {
+	_Translations$finishLine$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$finishLine$when$ja when = _Translations$finishLine$when$ja._(_root);
+	@override String finish({required Object when}) => '${when}に見終わります';
+	@override String finishIfStarted({required Object when}) => '今始めると、${when}に見終わります';
+	@override String finishIfResumed({required Object when}) => '今再開すると、${when}に見終わります';
+	@override String catchUp({required Object when}) => '${when}に最新話に追いつきます';
+	@override String catchUpIfStarted({required Object when}) => '今始めると、${when}に最新話に追いつきます';
+	@override String catchUpIfResumed({required Object when}) => '今再開すると、${when}に最新話に追いつきます';
+	@override String finished({required Object when}) => '${when}に見終わりました';
+	@override String get caughtUp => '最新話まで見ました';
+	@override String left({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '残り${n}話',
+	);
+	@override String about({required Object episodes, required Object time}) => '${episodes}、約${time}';
+	@override String habit({required Object pace}) => 'およそ${pace}のペースです';
+	@override String habitBefore({required Object pace}) => '以前はおよそ${pace}のペースでした';
+	@override String habitOthers({required Object pace}) => 'ほかのシリーズはおよそ${pace}のペースです';
+	@override String perDay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '1日${n}話',
+	);
+	@override String perWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '週${n}話',
+	);
+	@override String tonight({required Object episodes, required Object time}) => '今日：${episodes}、${time}';
+	@override String get doneToday => '今日の分は終わりました';
+	@override String next({required Object day}) => '次回：${day}';
+	@override String get noPace => 'ペースを決めると、見終わる日がわかります';
+	@override String get setPace => 'ペースを決める';
+	@override String daysPerWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '週${n}日',
+	);
+	@override String get episodesPerDay => '1日の話数';
+	@override String get fewer => '1話減らす';
+	@override String get more => '1話増やす';
+	@override String get days => '見る曜日';
+	@override String get usualPace => '自分のペースに戻す';
+	@override String get setting => 'シリーズを見終わる日';
+	@override String get settingDescription => 'シリーズのページに、見終わる日と残り時間を表示します';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$ja extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -3513,6 +3560,18 @@ class _Translations$timePick$moods$ja extends Translations$timePick$moods$en {
 	@override String get otherWorld => '別世界へ行きたい';
 	@override String get family => '家族向け';
 	@override String get trueStory => '実話';
+}
+
+// Path: finishLine.when
+class _Translations$finishLine$when$ja extends Translations$finishLine$when$en {
+	_Translations$finishLine$when$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String on({required Object date}) => '${date}';
+	@override String get today => '今日';
+	@override String get tomorrow => '明日';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -5909,6 +5968,37 @@ extension on TranslationsJa {
 			'timePick.shortest' => ({required Object time}) => 'いちばん短い作品は${time}です。',
 			'timePick.giveTime' => ({required Object time}) => '${time}にする',
 			'timePick.failed' => '作品を読み込めませんでした。',
+			'finishLine.when.on' => ({required Object date}) => '${date}',
+			'finishLine.when.today' => '今日',
+			'finishLine.when.tomorrow' => '明日',
+			'finishLine.finish' => ({required Object when}) => '${when}に見終わります',
+			'finishLine.finishIfStarted' => ({required Object when}) => '今始めると、${when}に見終わります',
+			'finishLine.finishIfResumed' => ({required Object when}) => '今再開すると、${when}に見終わります',
+			'finishLine.catchUp' => ({required Object when}) => '${when}に最新話に追いつきます',
+			'finishLine.catchUpIfStarted' => ({required Object when}) => '今始めると、${when}に最新話に追いつきます',
+			'finishLine.catchUpIfResumed' => ({required Object when}) => '今再開すると、${when}に最新話に追いつきます',
+			'finishLine.finished' => ({required Object when}) => '${when}に見終わりました',
+			'finishLine.caughtUp' => '最新話まで見ました',
+			'finishLine.left' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '残り${n}話', ), 
+			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}、約${time}',
+			'finishLine.habit' => ({required Object pace}) => 'およそ${pace}のペースです',
+			'finishLine.habitBefore' => ({required Object pace}) => '以前はおよそ${pace}のペースでした',
+			'finishLine.habitOthers' => ({required Object pace}) => 'ほかのシリーズはおよそ${pace}のペースです',
+			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '1日${n}話', ), 
+			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '週${n}話', ), 
+			'finishLine.tonight' => ({required Object episodes, required Object time}) => '今日：${episodes}、${time}',
+			'finishLine.doneToday' => '今日の分は終わりました',
+			'finishLine.next' => ({required Object day}) => '次回：${day}',
+			'finishLine.noPace' => 'ペースを決めると、見終わる日がわかります',
+			'finishLine.setPace' => 'ペースを決める',
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '週${n}日', ), 
+			'finishLine.episodesPerDay' => '1日の話数',
+			'finishLine.fewer' => '1話減らす',
+			'finishLine.more' => '1話増やす',
+			'finishLine.days' => '見る曜日',
+			'finishLine.usualPace' => '自分のペースに戻す',
+			'finishLine.setting' => 'シリーズを見終わる日',
+			'finishLine.settingDescription' => 'シリーズのページに、見終わる日と残り時間を表示します',
 			_ => null,
 		};
 	}

@@ -1,5 +1,6 @@
 import 'media_kind.dart';
 import 'title_copies.dart';
+import 'viewing_pace.dart';
 
 /// One film or episode as a profile's history has it.
 class WatchedTitle {
@@ -87,11 +88,6 @@ class ReviewedSeries {
 class WatchDiary {
   WatchDiary(Iterable<WatchedTitle> titles) : titles = _tidy(titles);
 
-  /// Titles marked as watched in one go carry the moment of the marking, not
-  /// of the watching: nobody finishes three within seconds of each other.
-  static const _markedTogether = Duration(seconds: 10);
-  static const _fewestMarked = 3;
-
   final List<WatchedTitle> titles;
 
   /// Years with something in them, latest first.
@@ -119,16 +115,11 @@ class WatchDiary {
       for (final title in copies.values)
         if (title.at == null) title,
     ];
-    for (var start = 0; start < dated.length;) {
-      var end = start + 1;
-      while (end < dated.length && dated[end].at!.difference(dated[end - 1].at!) < _markedTogether) {
-        end++;
-      }
-      final marked = end - start >= _fewestMarked;
+    // The date of titles marked in one go is that of the marking.
+    for (final (:start, :end, :marked) in markedTogether([for (final title in dated) title.at!])) {
       for (final title in dated.getRange(start, end)) {
         tidy.add(marked ? title.withoutDate() : title);
       }
-      start = end;
     }
     return tidy;
   }

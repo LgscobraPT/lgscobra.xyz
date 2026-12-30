@@ -104,6 +104,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$yearReview$en yearReview = Translations$yearReview$en.internal(_root);
 	late final Translations$pauseScreen$en pauseScreen = Translations$pauseScreen$en.internal(_root);
 	late final Translations$timePick$en timePick = Translations$timePick$en.internal(_root);
+	late final Translations$finishLine$en finishLine = Translations$finishLine$en.internal(_root);
 }
 
 // Path: cinema
@@ -7074,6 +7075,112 @@ class Translations$timePick$en {
 	String get failed => 'The titles could not be loaded.';
 }
 
+// Path: finishLine
+class Translations$finishLine$en {
+	Translations$finishLine$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$finishLine$when$en when = Translations$finishLine$when$en.internal(_root);
+
+	/// en: 'You finish ${when}'
+	String finish({required Object when}) => 'You finish ${when}';
+
+	/// en: 'Start now and you finish ${when}'
+	String finishIfStarted({required Object when}) => 'Start now and you finish ${when}';
+
+	/// en: 'Pick it up now and you finish ${when}'
+	String finishIfResumed({required Object when}) => 'Pick it up now and you finish ${when}';
+
+	/// en: 'You're caught up ${when}'
+	String catchUp({required Object when}) => 'You\'re caught up ${when}';
+
+	/// en: 'Start now and you're caught up ${when}'
+	String catchUpIfStarted({required Object when}) => 'Start now and you\'re caught up ${when}';
+
+	/// en: 'Pick it up now and you're caught up ${when}'
+	String catchUpIfResumed({required Object when}) => 'Pick it up now and you\'re caught up ${when}';
+
+	/// en: 'You finished ${when}'
+	String finished({required Object when}) => 'You finished ${when}';
+
+	/// en: 'You're all caught up'
+	String get caughtUp => 'You\'re all caught up';
+
+	/// en: '(one) {${n} episode left} (other) {${n} episodes left}'
+	String left({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} episode left',
+		other: '${n} episodes left',
+	);
+
+	/// en: '${episodes}, about ${time}'
+	String about({required Object episodes, required Object time}) => '${episodes}, about ${time}';
+
+	/// en: 'You watch about ${pace}'
+	String habit({required Object pace}) => 'You watch about ${pace}';
+
+	/// en: 'You used to watch about ${pace}'
+	String habitBefore({required Object pace}) => 'You used to watch about ${pace}';
+
+	/// en: 'Other series you watch at about ${pace}'
+	String habitOthers({required Object pace}) => 'Other series you watch at about ${pace}';
+
+	/// en: '(one) {${n} a day} (other) {${n} a day}'
+	String perDay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} a day',
+		other: '${n} a day',
+	);
+
+	/// en: '(one) {${n} a week} (other) {${n} a week}'
+	String perWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} a week',
+		other: '${n} a week',
+	);
+
+	/// en: 'Today: ${episodes}, ${time}'
+	String tonight({required Object episodes, required Object time}) => 'Today: ${episodes}, ${time}';
+
+	/// en: 'Done for today'
+	String get doneToday => 'Done for today';
+
+	/// en: 'Next ones: ${day}'
+	String next({required Object day}) => 'Next ones: ${day}';
+
+	/// en: 'Set a pace to see when you finish'
+	String get noPace => 'Set a pace to see when you finish';
+
+	/// en: 'Set a pace'
+	String get setPace => 'Set a pace';
+
+	/// en: '(one) {${n} day a week} (other) {${n} days a week}'
+	String daysPerWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} day a week',
+		other: '${n} days a week',
+	);
+
+	/// en: 'Episodes a day'
+	String get episodesPerDay => 'Episodes a day';
+
+	/// en: 'One episode less'
+	String get fewer => 'One episode less';
+
+	/// en: 'One episode more'
+	String get more => 'One episode more';
+
+	/// en: 'On these days'
+	String get days => 'On these days';
+
+	/// en: 'Back to my own pace'
+	String get usualPace => 'Back to my own pace';
+
+	/// en: 'When you finish a series'
+	String get setting => 'When you finish a series';
+
+	/// en: 'Show on a series' page when you finish it and how long that takes'
+	String get settingDescription => 'Show on a series\' page when you finish it and how long that takes';
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$en {
 	Translations$appIcon$names$en.internal(this._root);
@@ -9127,6 +9234,24 @@ class Translations$timePick$moods$en {
 
 	/// en: 'a true story'
 	String get trueStory => 'a true story';
+}
+
+// Path: finishLine.when
+class Translations$finishLine$when$en {
+	Translations$finishLine$when$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'on ${date}'
+	String on({required Object date}) => 'on ${date}';
+
+	/// en: 'today'
+	String get today => 'today';
+
+	/// en: 'tomorrow'
+	String get tomorrow => 'tomorrow';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -11768,6 +11893,37 @@ extension on Translations {
 			'timePick.shortest' => ({required Object time}) => 'The shortest one takes ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Make it ${time}',
 			'timePick.failed' => 'The titles could not be loaded.',
+			'finishLine.when.on' => ({required Object date}) => 'on ${date}',
+			'finishLine.when.today' => 'today',
+			'finishLine.when.tomorrow' => 'tomorrow',
+			'finishLine.finish' => ({required Object when}) => 'You finish ${when}',
+			'finishLine.finishIfStarted' => ({required Object when}) => 'Start now and you finish ${when}',
+			'finishLine.finishIfResumed' => ({required Object when}) => 'Pick it up now and you finish ${when}',
+			'finishLine.catchUp' => ({required Object when}) => 'You\'re caught up ${when}',
+			'finishLine.catchUpIfStarted' => ({required Object when}) => 'Start now and you\'re caught up ${when}',
+			'finishLine.catchUpIfResumed' => ({required Object when}) => 'Pick it up now and you\'re caught up ${when}',
+			'finishLine.finished' => ({required Object when}) => 'You finished ${when}',
+			'finishLine.caughtUp' => 'You\'re all caught up',
+			'finishLine.left' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} episode left', other: '${n} episodes left', ), 
+			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, about ${time}',
+			'finishLine.habit' => ({required Object pace}) => 'You watch about ${pace}',
+			'finishLine.habitBefore' => ({required Object pace}) => 'You used to watch about ${pace}',
+			'finishLine.habitOthers' => ({required Object pace}) => 'Other series you watch at about ${pace}',
+			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} a day', other: '${n} a day', ), 
+			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} a week', other: '${n} a week', ), 
+			'finishLine.tonight' => ({required Object episodes, required Object time}) => 'Today: ${episodes}, ${time}',
+			'finishLine.doneToday' => 'Done for today',
+			'finishLine.next' => ({required Object day}) => 'Next ones: ${day}',
+			'finishLine.noPace' => 'Set a pace to see when you finish',
+			'finishLine.setPace' => 'Set a pace',
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day a week', other: '${n} days a week', ), 
+			'finishLine.episodesPerDay' => 'Episodes a day',
+			'finishLine.fewer' => 'One episode less',
+			'finishLine.more' => 'One episode more',
+			'finishLine.days' => 'On these days',
+			'finishLine.usualPace' => 'Back to my own pace',
+			'finishLine.setting' => 'When you finish a series',
+			'finishLine.settingDescription' => 'Show on a series\' page when you finish it and how long that takes',
 			_ => null,
 		};
 	}

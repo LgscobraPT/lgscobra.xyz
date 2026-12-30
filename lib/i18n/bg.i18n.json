@@ -2912,5 +2912,52 @@
     "shortest": "Най-краткото е ${time}.",
     "giveTime": "Задай ${time}",
     "failed": "Заглавията не можаха да се заредят."
+  },
+  "finishLine": {
+    "when": {
+      "on": "на ${date}",
+      "today": "днес",
+      "tomorrow": "утре"
+    },
+    "finish": "Свършваш ${when}",
+    "finishIfStarted": "Започни сега и свършваш ${when}",
+    "finishIfResumed": "Продължи сега и свършваш ${when}",
+    "catchUp": "Наваксваш ${when}",
+    "catchUpIfStarted": "Започни сега и наваксваш ${when}",
+    "catchUpIfResumed": "Продължи сега и наваксваш ${when}",
+    "finished": "Свърши ${when}",
+    "caughtUp": "Няма повече за гледане засега",
+    "left": {
+      "one": "Остава ${n} епизод",
+      "other": "Остават ${n} епизода"
+    },
+    "about": "${episodes}, около ${time}",
+    "habit": "Гледаш около ${pace}",
+    "habitBefore": "Гледаше около ${pace}",
+    "habitOthers": "От други сериали гледаш около ${pace}",
+    "perDay": {
+      "one": "${n} на ден",
+      "other": "${n} на ден"
+    },
+    "perWeek": {
+      "one": "${n} на седмица",
+      "other": "${n} на седмица"
+    },
+    "tonight": "Днес: ${episodes}, ${time}",
+    "doneToday": "Готово за днес",
+    "next": "Следващите: ${day}",
+    "noPace": "Избери темпо, за да видиш кога свършваш",
+    "setPace": "Избери темпо",
+    "daysPerWeek": {
+      "one": "${n} ден в седмицата",
+      "other": "${n} дни в седмицата"
+    },
+    "episodesPerDay": "Епизоди на ден",
+    "fewer": "Един епизод по-малко",
+    "more": "Един епизод повече",
+    "days": "В тези дни",
+    "usualPace": "Обратно към моето темпо",
+    "setting": "Кога свършваш сериал",
+    "settingDescription": "Показвай на страницата на сериала кога го свършваш и колко време остава"
   }
 }

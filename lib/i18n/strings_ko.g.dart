@@ -98,6 +98,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$ko addServer = _Translations$addServer$ko._(_root);
 	@override late final _Translations$pauseScreen$ko pauseScreen = _Translations$pauseScreen$ko._(_root);
 	@override late final _Translations$timePick$ko timePick = _Translations$timePick$ko._(_root);
+	@override late final _Translations$finishLine$ko finishLine = _Translations$finishLine$ko._(_root);
 }
 
 // Path: cinema
@@ -2567,6 +2568,52 @@ class _Translations$timePick$ko extends Translations$timePick$en {
 	@override String get failed => '작품을 불러오지 못했습니다.';
 }
 
+// Path: finishLine
+class _Translations$finishLine$ko extends Translations$finishLine$en {
+	_Translations$finishLine$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$finishLine$when$ko when = _Translations$finishLine$when$ko._(_root);
+	@override String finish({required Object when}) => '${when} 다 봅니다';
+	@override String finishIfStarted({required Object when}) => '지금 시작하면 ${when} 다 봅니다';
+	@override String finishIfResumed({required Object when}) => '지금 다시 시작하면 ${when} 다 봅니다';
+	@override String catchUp({required Object when}) => '${when} 최신 화까지 따라잡습니다';
+	@override String catchUpIfStarted({required Object when}) => '지금 시작하면 ${when} 최신 화까지 따라잡습니다';
+	@override String catchUpIfResumed({required Object when}) => '지금 다시 시작하면 ${when} 최신 화까지 따라잡습니다';
+	@override String finished({required Object when}) => '${when} 다 봤습니다';
+	@override String get caughtUp => '최신 화까지 다 봤습니다';
+	@override String left({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '${n}화 남음',
+	);
+	@override String about({required Object episodes, required Object time}) => '${episodes}, 약 ${time}';
+	@override String habit({required Object pace}) => '보통 ${pace} 정도 봅니다';
+	@override String habitBefore({required Object pace}) => '전에는 ${pace} 정도 봤습니다';
+	@override String habitOthers({required Object pace}) => '다른 시리즈는 ${pace} 정도 봅니다';
+	@override String perDay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '하루 ${n}화',
+	);
+	@override String perWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '일주일에 ${n}화',
+	);
+	@override String tonight({required Object episodes, required Object time}) => '오늘: ${episodes}, ${time}';
+	@override String get doneToday => '오늘 분량은 끝났습니다';
+	@override String next({required Object day}) => '다음: ${day}';
+	@override String get noPace => '속도를 정하면 언제 다 보는지 알 수 있습니다';
+	@override String get setPace => '속도 정하기';
+	@override String daysPerWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '일주일에 ${n}일',
+	);
+	@override String get episodesPerDay => '하루 화수';
+	@override String get fewer => '한 화 줄이기';
+	@override String get more => '한 화 늘리기';
+	@override String get days => '보는 요일';
+	@override String get usualPace => '내 속도로 돌아가기';
+	@override String get setting => '시리즈를 다 보는 날';
+	@override String get settingDescription => '시리즈 페이지에 다 보는 날과 남은 시간을 표시합니다';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$ko extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -3513,6 +3560,18 @@ class _Translations$timePick$moods$ko extends Translations$timePick$moods$en {
 	@override String get otherWorld => '다른 세계';
 	@override String get family => '가족 영화';
 	@override String get trueStory => '실화';
+}
+
+// Path: finishLine.when
+class _Translations$finishLine$when$ko extends Translations$finishLine$when$en {
+	_Translations$finishLine$when$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String on({required Object date}) => '${date}';
+	@override String get today => '오늘';
+	@override String get tomorrow => '내일';
 }
 
 /// The flat map containing all translations for locale <ko>.
@@ -5909,6 +5968,37 @@ extension on TranslationsKo {
 			'timePick.shortest' => ({required Object time}) => '가장 짧은 작품은 ${time}입니다.',
 			'timePick.giveTime' => ({required Object time}) => '${time}(으)로 변경',
 			'timePick.failed' => '작품을 불러오지 못했습니다.',
+			'finishLine.when.on' => ({required Object date}) => '${date}',
+			'finishLine.when.today' => '오늘',
+			'finishLine.when.tomorrow' => '내일',
+			'finishLine.finish' => ({required Object when}) => '${when} 다 봅니다',
+			'finishLine.finishIfStarted' => ({required Object when}) => '지금 시작하면 ${when} 다 봅니다',
+			'finishLine.finishIfResumed' => ({required Object when}) => '지금 다시 시작하면 ${when} 다 봅니다',
+			'finishLine.catchUp' => ({required Object when}) => '${when} 최신 화까지 따라잡습니다',
+			'finishLine.catchUpIfStarted' => ({required Object when}) => '지금 시작하면 ${when} 최신 화까지 따라잡습니다',
+			'finishLine.catchUpIfResumed' => ({required Object when}) => '지금 다시 시작하면 ${when} 최신 화까지 따라잡습니다',
+			'finishLine.finished' => ({required Object when}) => '${when} 다 봤습니다',
+			'finishLine.caughtUp' => '최신 화까지 다 봤습니다',
+			'finishLine.left' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}화 남음', ), 
+			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, 약 ${time}',
+			'finishLine.habit' => ({required Object pace}) => '보통 ${pace} 정도 봅니다',
+			'finishLine.habitBefore' => ({required Object pace}) => '전에는 ${pace} 정도 봤습니다',
+			'finishLine.habitOthers' => ({required Object pace}) => '다른 시리즈는 ${pace} 정도 봅니다',
+			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '하루 ${n}화', ), 
+			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '일주일에 ${n}화', ), 
+			'finishLine.tonight' => ({required Object episodes, required Object time}) => '오늘: ${episodes}, ${time}',
+			'finishLine.doneToday' => '오늘 분량은 끝났습니다',
+			'finishLine.next' => ({required Object day}) => '다음: ${day}',
+			'finishLine.noPace' => '속도를 정하면 언제 다 보는지 알 수 있습니다',
+			'finishLine.setPace' => '속도 정하기',
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '일주일에 ${n}일', ), 
+			'finishLine.episodesPerDay' => '하루 화수',
+			'finishLine.fewer' => '한 화 줄이기',
+			'finishLine.more' => '한 화 늘리기',
+			'finishLine.days' => '보는 요일',
+			'finishLine.usualPace' => '내 속도로 돌아가기',
+			'finishLine.setting' => '시리즈를 다 보는 날',
+			'finishLine.settingDescription' => '시리즈 페이지에 다 보는 날과 남은 시간을 표시합니다',
 			_ => null,
 		};
 	}

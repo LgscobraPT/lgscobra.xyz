@@ -98,6 +98,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$addServer$zh addServer = Translations$addServer$zh.internal(_root);
 	@override late final Translations$pauseScreen$zh pauseScreen = Translations$pauseScreen$zh.internal(_root);
 	@override late final Translations$timePick$zh timePick = Translations$timePick$zh.internal(_root);
+	@override late final Translations$finishLine$zh finishLine = Translations$finishLine$zh.internal(_root);
 }
 
 // Path: cinema
@@ -2567,6 +2568,52 @@ class Translations$timePick$zh extends Translations$timePick$en {
 	@override String get failed => '无法加载影片。';
 }
 
+// Path: finishLine
+class Translations$finishLine$zh extends Translations$finishLine$en {
+	Translations$finishLine$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$finishLine$when$zh when = Translations$finishLine$when$zh.internal(_root);
+	@override String finish({required Object when}) => '你将在${when}看完';
+	@override String finishIfStarted({required Object when}) => '现在开始，${when}就能看完';
+	@override String finishIfResumed({required Object when}) => '现在继续，${when}就能看完';
+	@override String catchUp({required Object when}) => '你将在${when}追平';
+	@override String catchUpIfStarted({required Object when}) => '现在开始，${when}就能追平';
+	@override String catchUpIfResumed({required Object when}) => '现在继续，${when}就能追平';
+	@override String finished({required Object when}) => '你在${when}看完了';
+	@override String get caughtUp => '已追到最新';
+	@override String left({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '还剩 ${n} 集',
+	);
+	@override String about({required Object episodes, required Object time}) => '${episodes}，约 ${time}';
+	@override String habit({required Object pace}) => '你大约${pace}';
+	@override String habitBefore({required Object pace}) => '你之前大约${pace}';
+	@override String habitOthers({required Object pace}) => '其他剧集你大约${pace}';
+	@override String perDay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '每天 ${n} 集',
+	);
+	@override String perWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '每周 ${n} 集',
+	);
+	@override String tonight({required Object episodes, required Object time}) => '今天：${episodes}，${time}';
+	@override String get doneToday => '今天的看完了';
+	@override String next({required Object day}) => '下次：${day}';
+	@override String get noPace => '设定节奏，看看什么时候能看完';
+	@override String get setPace => '设定节奏';
+	@override String daysPerWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '每周 ${n} 天',
+	);
+	@override String get episodesPerDay => '每天集数';
+	@override String get fewer => '减少一集';
+	@override String get more => '增加一集';
+	@override String get days => '在这些日子';
+	@override String get usualPace => '恢复我自己的节奏';
+	@override String get setting => '何时看完一部剧';
+	@override String get settingDescription => '在剧集页面显示何时看完以及还需多久';
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$zh extends Translations$appIcon$names$en {
 	Translations$appIcon$names$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -3513,6 +3560,18 @@ class Translations$timePick$moods$zh extends Translations$timePick$moods$en {
 	@override String get otherWorld => '另一个世界';
 	@override String get family => '合家欢的';
 	@override String get trueStory => '真实故事';
+}
+
+// Path: finishLine.when
+class Translations$finishLine$when$zh extends Translations$finishLine$when$en {
+	Translations$finishLine$when$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String on({required Object date}) => '${date}';
+	@override String get today => '今天';
+	@override String get tomorrow => '明天';
 }
 
 /// The flat map containing all translations for locale <zh>.
@@ -5909,6 +5968,37 @@ extension on TranslationsZh {
 			'timePick.shortest' => ({required Object time}) => '最短的一部要${time}。',
 			'timePick.giveTime' => ({required Object time}) => '改为${time}',
 			'timePick.failed' => '无法加载影片。',
+			'finishLine.when.on' => ({required Object date}) => '${date}',
+			'finishLine.when.today' => '今天',
+			'finishLine.when.tomorrow' => '明天',
+			'finishLine.finish' => ({required Object when}) => '你将在${when}看完',
+			'finishLine.finishIfStarted' => ({required Object when}) => '现在开始，${when}就能看完',
+			'finishLine.finishIfResumed' => ({required Object when}) => '现在继续，${when}就能看完',
+			'finishLine.catchUp' => ({required Object when}) => '你将在${when}追平',
+			'finishLine.catchUpIfStarted' => ({required Object when}) => '现在开始，${when}就能追平',
+			'finishLine.catchUpIfResumed' => ({required Object when}) => '现在继续，${when}就能追平',
+			'finishLine.finished' => ({required Object when}) => '你在${when}看完了',
+			'finishLine.caughtUp' => '已追到最新',
+			'finishLine.left' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '还剩 ${n} 集', ), 
+			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}，约 ${time}',
+			'finishLine.habit' => ({required Object pace}) => '你大约${pace}',
+			'finishLine.habitBefore' => ({required Object pace}) => '你之前大约${pace}',
+			'finishLine.habitOthers' => ({required Object pace}) => '其他剧集你大约${pace}',
+			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '每天 ${n} 集', ), 
+			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '每周 ${n} 集', ), 
+			'finishLine.tonight' => ({required Object episodes, required Object time}) => '今天：${episodes}，${time}',
+			'finishLine.doneToday' => '今天的看完了',
+			'finishLine.next' => ({required Object day}) => '下次：${day}',
+			'finishLine.noPace' => '设定节奏，看看什么时候能看完',
+			'finishLine.setPace' => '设定节奏',
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '每周 ${n} 天', ), 
+			'finishLine.episodesPerDay' => '每天集数',
+			'finishLine.fewer' => '减少一集',
+			'finishLine.more' => '增加一集',
+			'finishLine.days' => '在这些日子',
+			'finishLine.usualPace' => '恢复我自己的节奏',
+			'finishLine.setting' => '何时看完一部剧',
+			'finishLine.settingDescription' => '在剧集页面显示何时看完以及还需多久',
 			_ => null,
 		};
 	}

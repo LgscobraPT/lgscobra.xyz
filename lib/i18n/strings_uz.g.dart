@@ -98,6 +98,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$uz addServer = _Translations$addServer$uz._(_root);
 	@override late final _Translations$pauseScreen$uz pauseScreen = _Translations$pauseScreen$uz._(_root);
 	@override late final _Translations$timePick$uz timePick = _Translations$timePick$uz._(_root);
+	@override late final _Translations$finishLine$uz finishLine = _Translations$finishLine$uz._(_root);
 }
 
 // Path: cinema
@@ -2578,6 +2579,56 @@ class _Translations$timePick$uz extends Translations$timePick$en {
 	@override String get failed => 'Nomlarni yuklab bo‘lmadi.';
 }
 
+// Path: finishLine
+class _Translations$finishLine$uz extends Translations$finishLine$en {
+	_Translations$finishLine$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$finishLine$when$uz when = _Translations$finishLine$when$uz._(_root);
+	@override String finish({required Object when}) => 'Tugatasiz: ${when}';
+	@override String finishIfStarted({required Object when}) => 'Hozir boshlasangiz, tugatasiz: ${when}';
+	@override String finishIfResumed({required Object when}) => 'Hozir davom etsangiz, tugatasiz: ${when}';
+	@override String catchUp({required Object when}) => 'Yetib olasiz: ${when}';
+	@override String catchUpIfStarted({required Object when}) => 'Hozir boshlasangiz, yetib olasiz: ${when}';
+	@override String catchUpIfResumed({required Object when}) => 'Hozir davom etsangiz, yetib olasiz: ${when}';
+	@override String finished({required Object when}) => 'Tugatdingiz: ${when}';
+	@override String get caughtUp => 'Hammasini ko‘rib bo‘ldingiz';
+	@override String left({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n,
+		one: '${n} ta qism qoldi',
+		other: '${n} ta qism qoldi',
+	);
+	@override String about({required Object episodes, required Object time}) => '${episodes}, taxminan ${time}';
+	@override String habit({required Object pace}) => 'Taxminan ${pace} ko‘rasiz';
+	@override String habitBefore({required Object pace}) => 'Taxminan ${pace} ko‘rardingiz';
+	@override String habitOthers({required Object pace}) => 'Boshqa seriallardan taxminan ${pace} ko‘rasiz';
+	@override String perDay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n,
+		one: 'kuniga ${n} ta',
+		other: 'kuniga ${n} ta',
+	);
+	@override String perWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n,
+		one: 'haftasiga ${n} ta',
+		other: 'haftasiga ${n} ta',
+	);
+	@override String tonight({required Object episodes, required Object time}) => 'Bugun: ${episodes}, ${time}';
+	@override String get doneToday => 'Bugunga yetarli';
+	@override String next({required Object day}) => 'Keyingilari: ${day}';
+	@override String get noPace => 'Qachon tugatishingizni bilish uchun sur’at tanlang';
+	@override String get setPace => 'Sur’at tanlash';
+	@override String daysPerWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n,
+		one: 'haftada ${n} kun',
+		other: 'haftada ${n} kun',
+	);
+	@override String get episodesPerDay => 'Kuniga qismlar';
+	@override String get fewer => 'Bitta qism kam';
+	@override String get more => 'Bitta qism ko‘p';
+	@override String get days => 'Shu kunlarda';
+	@override String get usualPace => 'O‘z sur’atimga qaytish';
+	@override String get setting => 'Serialni qachon tugatasiz';
+	@override String get settingDescription => 'Serial sahifasida uni qachon tugatishingiz va qancha qolganini ko‘rsatish';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$uz extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$uz._(TranslationsUz root) : this._root = root, super.internal(root);
@@ -3526,6 +3577,18 @@ class _Translations$timePick$moods$uz extends Translations$timePick$moods$en {
 	@override String get otherWorld => 'boshqa dunyoni';
 	@override String get family => 'oilaviy filmni';
 	@override String get trueStory => 'haqiqiy voqeani';
+}
+
+// Path: finishLine.when
+class _Translations$finishLine$when$uz extends Translations$finishLine$when$en {
+	_Translations$finishLine$when$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String on({required Object date}) => '${date}';
+	@override String get today => 'bugun';
+	@override String get tomorrow => 'ertaga';
 }
 
 /// The flat map containing all translations for locale <uz>.
@@ -5922,6 +5985,37 @@ extension on TranslationsUz {
 			'timePick.shortest' => ({required Object time}) => 'Eng qisqasi ${time} davom etadi.',
 			'timePick.giveTime' => ({required Object time}) => '${time} qilish',
 			'timePick.failed' => 'Nomlarni yuklab bo‘lmadi.',
+			'finishLine.when.on' => ({required Object date}) => '${date}',
+			'finishLine.when.today' => 'bugun',
+			'finishLine.when.tomorrow' => 'ertaga',
+			'finishLine.finish' => ({required Object when}) => 'Tugatasiz: ${when}',
+			'finishLine.finishIfStarted' => ({required Object when}) => 'Hozir boshlasangiz, tugatasiz: ${when}',
+			'finishLine.finishIfResumed' => ({required Object when}) => 'Hozir davom etsangiz, tugatasiz: ${when}',
+			'finishLine.catchUp' => ({required Object when}) => 'Yetib olasiz: ${when}',
+			'finishLine.catchUpIfStarted' => ({required Object when}) => 'Hozir boshlasangiz, yetib olasiz: ${when}',
+			'finishLine.catchUpIfResumed' => ({required Object when}) => 'Hozir davom etsangiz, yetib olasiz: ${when}',
+			'finishLine.finished' => ({required Object when}) => 'Tugatdingiz: ${when}',
+			'finishLine.caughtUp' => 'Hammasini ko‘rib bo‘ldingiz',
+			'finishLine.left' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n, one: '${n} ta qism qoldi', other: '${n} ta qism qoldi', ), 
+			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, taxminan ${time}',
+			'finishLine.habit' => ({required Object pace}) => 'Taxminan ${pace} ko‘rasiz',
+			'finishLine.habitBefore' => ({required Object pace}) => 'Taxminan ${pace} ko‘rardingiz',
+			'finishLine.habitOthers' => ({required Object pace}) => 'Boshqa seriallardan taxminan ${pace} ko‘rasiz',
+			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n, one: 'kuniga ${n} ta', other: 'kuniga ${n} ta', ), 
+			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n, one: 'haftasiga ${n} ta', other: 'haftasiga ${n} ta', ), 
+			'finishLine.tonight' => ({required Object episodes, required Object time}) => 'Bugun: ${episodes}, ${time}',
+			'finishLine.doneToday' => 'Bugunga yetarli',
+			'finishLine.next' => ({required Object day}) => 'Keyingilari: ${day}',
+			'finishLine.noPace' => 'Qachon tugatishingizni bilish uchun sur’at tanlang',
+			'finishLine.setPace' => 'Sur’at tanlash',
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n, one: 'haftada ${n} kun', other: 'haftada ${n} kun', ), 
+			'finishLine.episodesPerDay' => 'Kuniga qismlar',
+			'finishLine.fewer' => 'Bitta qism kam',
+			'finishLine.more' => 'Bitta qism ko‘p',
+			'finishLine.days' => 'Shu kunlarda',
+			'finishLine.usualPace' => 'O‘z sur’atimga qaytish',
+			'finishLine.setting' => 'Serialni qachon tugatasiz',
+			'finishLine.settingDescription' => 'Serial sahifasida uni qachon tugatishingiz va qancha qolganini ko‘rsatish',
 			_ => null,
 		};
 	}

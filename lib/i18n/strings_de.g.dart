@@ -98,6 +98,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$de addServer = _Translations$addServer$de._(_root);
 	@override late final _Translations$pauseScreen$de pauseScreen = _Translations$pauseScreen$de._(_root);
 	@override late final _Translations$timePick$de timePick = _Translations$timePick$de._(_root);
+	@override late final _Translations$finishLine$de finishLine = _Translations$finishLine$de._(_root);
 }
 
 // Path: cinema
@@ -2578,6 +2579,56 @@ class _Translations$timePick$de extends Translations$timePick$en {
 	@override String get failed => 'Die Titel konnten nicht geladen werden.';
 }
 
+// Path: finishLine
+class _Translations$finishLine$de extends Translations$finishLine$en {
+	_Translations$finishLine$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$finishLine$when$de when = _Translations$finishLine$when$de._(_root);
+	@override String finish({required Object when}) => 'Du bist ${when} fertig';
+	@override String finishIfStarted({required Object when}) => 'Fang jetzt an, dann bist du ${when} fertig';
+	@override String finishIfResumed({required Object when}) => 'Mach jetzt weiter, dann bist du ${when} fertig';
+	@override String catchUp({required Object when}) => 'Du bist ${when} auf dem neuesten Stand';
+	@override String catchUpIfStarted({required Object when}) => 'Fang jetzt an, dann bist du ${when} auf dem neuesten Stand';
+	@override String catchUpIfResumed({required Object when}) => 'Mach jetzt weiter, dann bist du ${when} auf dem neuesten Stand';
+	@override String finished({required Object when}) => 'Du bist ${when} fertig geworden';
+	@override String get caughtUp => 'Du bist auf dem neuesten Stand';
+	@override String left({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: 'Noch ${n} Folge',
+		other: 'Noch ${n} Folgen',
+	);
+	@override String about({required Object episodes, required Object time}) => '${episodes}, etwa ${time}';
+	@override String habit({required Object pace}) => 'Du schaust etwa ${pace}';
+	@override String habitBefore({required Object pace}) => 'Du hast etwa ${pace} geschaut';
+	@override String habitOthers({required Object pace}) => 'Von anderen Serien schaust du etwa ${pace}';
+	@override String perDay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} am Tag',
+		other: '${n} am Tag',
+	);
+	@override String perWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} pro Woche',
+		other: '${n} pro Woche',
+	);
+	@override String tonight({required Object episodes, required Object time}) => 'Heute: ${episodes}, ${time}';
+	@override String get doneToday => 'Für heute geschafft';
+	@override String next({required Object day}) => 'Die nächsten: ${day}';
+	@override String get noPace => 'Wähle ein Tempo, um zu sehen, wann du fertig bist';
+	@override String get setPace => 'Tempo wählen';
+	@override String daysPerWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} Tag pro Woche',
+		other: '${n} Tage pro Woche',
+	);
+	@override String get episodesPerDay => 'Folgen am Tag';
+	@override String get fewer => 'Eine Folge weniger';
+	@override String get more => 'Eine Folge mehr';
+	@override String get days => 'An diesen Tagen';
+	@override String get usualPace => 'Zurück zu meinem Tempo';
+	@override String get setting => 'Wann du eine Serie beendest';
+	@override String get settingDescription => 'Auf der Seite einer Serie zeigen, wann du fertig bist und wie lange es noch dauert';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$de extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$de._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -3526,6 +3577,18 @@ class _Translations$timePick$moods$de extends Translations$timePick$moods$en {
 	@override String get otherWorld => 'eine andere Welt';
 	@override String get family => 'etwas für die Familie';
 	@override String get trueStory => 'eine wahre Geschichte';
+}
+
+// Path: finishLine.when
+class _Translations$finishLine$when$de extends Translations$finishLine$when$en {
+	_Translations$finishLine$when$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String on({required Object date}) => 'am ${date}';
+	@override String get today => 'heute';
+	@override String get tomorrow => 'morgen';
 }
 
 /// The flat map containing all translations for locale <de>.
@@ -5922,6 +5985,37 @@ extension on TranslationsDe {
 			'timePick.shortest' => ({required Object time}) => 'Der kürzeste Titel dauert ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Auf ${time} stellen',
 			'timePick.failed' => 'Die Titel konnten nicht geladen werden.',
+			'finishLine.when.on' => ({required Object date}) => 'am ${date}',
+			'finishLine.when.today' => 'heute',
+			'finishLine.when.tomorrow' => 'morgen',
+			'finishLine.finish' => ({required Object when}) => 'Du bist ${when} fertig',
+			'finishLine.finishIfStarted' => ({required Object when}) => 'Fang jetzt an, dann bist du ${when} fertig',
+			'finishLine.finishIfResumed' => ({required Object when}) => 'Mach jetzt weiter, dann bist du ${when} fertig',
+			'finishLine.catchUp' => ({required Object when}) => 'Du bist ${when} auf dem neuesten Stand',
+			'finishLine.catchUpIfStarted' => ({required Object when}) => 'Fang jetzt an, dann bist du ${when} auf dem neuesten Stand',
+			'finishLine.catchUpIfResumed' => ({required Object when}) => 'Mach jetzt weiter, dann bist du ${when} auf dem neuesten Stand',
+			'finishLine.finished' => ({required Object when}) => 'Du bist ${when} fertig geworden',
+			'finishLine.caughtUp' => 'Du bist auf dem neuesten Stand',
+			'finishLine.left' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Noch ${n} Folge', other: 'Noch ${n} Folgen', ), 
+			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, etwa ${time}',
+			'finishLine.habit' => ({required Object pace}) => 'Du schaust etwa ${pace}',
+			'finishLine.habitBefore' => ({required Object pace}) => 'Du hast etwa ${pace} geschaut',
+			'finishLine.habitOthers' => ({required Object pace}) => 'Von anderen Serien schaust du etwa ${pace}',
+			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} am Tag', other: '${n} am Tag', ), 
+			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} pro Woche', other: '${n} pro Woche', ), 
+			'finishLine.tonight' => ({required Object episodes, required Object time}) => 'Heute: ${episodes}, ${time}',
+			'finishLine.doneToday' => 'Für heute geschafft',
+			'finishLine.next' => ({required Object day}) => 'Die nächsten: ${day}',
+			'finishLine.noPace' => 'Wähle ein Tempo, um zu sehen, wann du fertig bist',
+			'finishLine.setPace' => 'Tempo wählen',
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Tag pro Woche', other: '${n} Tage pro Woche', ), 
+			'finishLine.episodesPerDay' => 'Folgen am Tag',
+			'finishLine.fewer' => 'Eine Folge weniger',
+			'finishLine.more' => 'Eine Folge mehr',
+			'finishLine.days' => 'An diesen Tagen',
+			'finishLine.usualPace' => 'Zurück zu meinem Tempo',
+			'finishLine.setting' => 'Wann du eine Serie beendest',
+			'finishLine.settingDescription' => 'Auf der Seite einer Serie zeigen, wann du fertig bist und wie lange es noch dauert',
 			_ => null,
 		};
 	}

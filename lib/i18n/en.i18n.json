@@ -2912,5 +2912,52 @@
     "shortest": "The shortest one takes ${time}.",
     "giveTime": "Make it ${time}",
     "failed": "The titles could not be loaded."
+  },
+  "finishLine": {
+    "when": {
+      "on": "on ${date}",
+      "today": "today",
+      "tomorrow": "tomorrow"
+    },
+    "finish": "You finish ${when}",
+    "finishIfStarted": "Start now and you finish ${when}",
+    "finishIfResumed": "Pick it up now and you finish ${when}",
+    "catchUp": "You're caught up ${when}",
+    "catchUpIfStarted": "Start now and you're caught up ${when}",
+    "catchUpIfResumed": "Pick it up now and you're caught up ${when}",
+    "finished": "You finished ${when}",
+    "caughtUp": "You're all caught up",
+    "left": {
+      "one": "${n} episode left",
+      "other": "${n} episodes left"
+    },
+    "about": "${episodes}, about ${time}",
+    "habit": "You watch about ${pace}",
+    "habitBefore": "You used to watch about ${pace}",
+    "habitOthers": "Other series you watch at about ${pace}",
+    "perDay": {
+      "one": "${n} a day",
+      "other": "${n} a day"
+    },
+    "perWeek": {
+      "one": "${n} a week",
+      "other": "${n} a week"
+    },
+    "tonight": "Today: ${episodes}, ${time}",
+    "doneToday": "Done for today",
+    "next": "Next ones: ${day}",
+    "noPace": "Set a pace to see when you finish",
+    "setPace": "Set a pace",
+    "daysPerWeek": {
+      "one": "${n} day a week",
+      "other": "${n} days a week"
+    },
+    "episodesPerDay": "Episodes a day",
+    "fewer": "One episode less",
+    "more": "One episode more",
+    "days": "On these days",
+    "usualPace": "Back to my own pace",
+    "setting": "When you finish a series",
+    "settingDescription": "Show on a series' page when you finish it and how long that takes"
   }
 }
