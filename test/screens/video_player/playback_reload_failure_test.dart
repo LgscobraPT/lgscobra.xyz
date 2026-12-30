@@ -62,8 +62,14 @@ void main() {
   late PathProviderPlatform previousPathProvider;
   late AppDatabase db;
 
+  // The controls ask the window whether it stays on top; an unmocked channel
+  // reports its MissingPluginException as a failure of whichever test runs.
+  const windowChannel = MethodChannel('window_manager');
+  final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+
   setUp(() async {
     resetSharedPreferencesForTest();
+    messenger.setMockMethodCallHandler(windowChannel, (call) async => call.method.startsWith('is') ? false : null);
     SettingsService.resetForTesting();
     DownloadStorageService.resetForTesting();
     await SettingsService.getInstance();
@@ -76,6 +82,7 @@ void main() {
 
   tearDown(() async {
     await db.close();
+    messenger.setMockMethodCallHandler(windowChannel, null);
     DownloadStorageService.resetForTesting();
     SettingsService.resetForTesting();
     PathProviderPlatform.instance = previousPathProvider;
