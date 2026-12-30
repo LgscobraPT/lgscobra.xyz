@@ -216,7 +216,7 @@ class LanguageFlagPainter extends CustomPainter {
       final shade = lean < 0
           ? Colors.black.withValues(alpha: -lean * 0.5)
           : Colors.white.withValues(alpha: lean * 0.24);
-      final end = ((along - 0.5) / 0.46).clamp(0.0, 1.0);
+      final end = ((along - 0.5) / 0.4).clamp(0.0, 1.0);
       paint
         ..color = Colors.white.withValues(alpha: strength * (1 - Curves.easeInOut.transform(end)))
         ..colorFilter = ColorFilter.mode(shade, BlendMode.srcATop);

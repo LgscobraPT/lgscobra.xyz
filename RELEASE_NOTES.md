@@ -2,6 +2,13 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.43.0
+
+- The language moved into the card behind your profile picture. English and Português stand side by side there, each under its own flag that waves when you point at it or choose it.
+- The card stays open while the page ripples into the other language around it.
+- The button in the top left corner is gone, which leaves more room for the names in the top bar.
+- The sign-in page has the same two flags below its form.
+
 ## 2.42.1
 
 - Fixed: on Windows the app could close by itself while the page rippled into the other language.

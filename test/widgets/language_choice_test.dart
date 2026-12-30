@@ -52,7 +52,8 @@ void main() {
     }
   }
 
-  Future<void> pump(WidgetTester tester, {bool still = false}) async {
+  Future<void> pump(WidgetTester tester, {bool still = false, double zoom = 1}) async {
+    final size = tester.view.physicalSize / tester.view.devicePixelRatio / zoom;
     await tester.runAsync(LanguageFlag.weave);
     await tester.pumpWidget(
       TranslationProvider(
@@ -61,7 +62,12 @@ void main() {
             theme: monoTheme(MonoPalette.cobra),
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(context).copyWith(disableAnimations: still),
-              child: LanguageReveal(child: child!),
+              child: FittedBox(
+                child: SizedBox.fromSize(
+                  size: size,
+                  child: LanguageReveal(child: child!),
+                ),
+              ),
             ),
             home: Scaffold(body: Column(children: [const LanguageChoice(), const _Greeting(), const TextField()])),
           ),
@@ -104,6 +110,16 @@ void main() {
     expect(LocaleSettings.currentLocale, AppLocale.en);
     expect(find.text(english), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the flags stay in front of the wave, also on a television, which enlarges the app', (tester) async {
+    await pump(tester, zoom: 2);
+    await tester.tap(inPortuguese);
+    await pass(tester, frames: 12);
+    final wave = tester.widget<CustomPaint>(reveal()).painter! as LanguageWavePainter;
+    final shown = tester.getRect(find.byType(LanguageChoice));
+    expect(wave.inFront!.outerRect, Rect.fromLTRB(shown.left / 2, shown.top / 2, shown.right / 2, shown.bottom / 2));
+    await pass(tester);
   });
 
   testWidgets('the wave does not get the picture that stays with the graphics thread', (tester) async {
