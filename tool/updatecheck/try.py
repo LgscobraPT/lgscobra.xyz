@@ -29,7 +29,9 @@ for how in ('/SILENT', '/VERYSILENT'):
         t.start()
     time.sleep(1)
     subprocess.Popen([setup, how, '/SUPPRESSMSGBOXES', '/NORESTART', '/CLOSEAPPLICATIONS', '/relaunch=yes', rf'/LOG=C:\{how[1:]}.log'])
-    time.sleep(12)
+    time.sleep(2.5)
+    look(f'try-{how[1:]}', 800)
+    time.sleep(9)
     watching = False
     for t in threads:
         t.join()

@@ -60,19 +60,30 @@ end;
 
 // Up to 2.46.0 the app asks for /SILENT, which still shows a window with the
 // progress. Setup starts itself again without one.
+function GetWindowLong(Wnd: HWND; Index: Integer): Integer; external 'GetWindowLongW@user32.dll stdcall';
+function SetWindowLong(Wnd: HWND; Index, Value: Integer): Integer; external 'SetWindowLongW@user32.dll stdcall';
+function SetLayeredWindowAttributes(Wnd: HWND; Key: Integer; Alpha: Byte; Flags: Integer): BOOL; external 'SetLayeredWindowAttributes@user32.dll stdcall';
+
+procedure InitializeWizard;
+begin
+  if Relaunch and WizardSilent then begin
+    SetWindowLong(WizardForm.Handle, -20, GetWindowLong(WizardForm.Handle, -20) or $80000);
+    SetLayeredWindowAttributes(WizardForm.Handle, 0, 0, 2);
+    Log('HIDDEN');
+  end;
+end;
+
 function InitializeSetup: Boolean;
 var
   Code: Integer;
 begin
-  Log('TAIL ' + GetCmdTail);
-  Log('POS ' + IntToStr(Pos('/VERYSILENT', Uppercase(GetCmdTail))));
-  if Relaunch then Log('RELAUNCH');
-  if Exec(ExpandConstant('{cmd}'), '/c echo hello', '', SW_HIDE, ewWaitUntilTerminated, Code) then Log('CMD yes ' + IntToStr(Code)) else Log('CMD no ' + IntToStr(Code));
-  Log('EXE ' + ExpandConstant('{srcexe}'));
-  HandedOver := Relaunch and (Pos('/VERYSILENT', Uppercase(GetCmdTail)) = 0) and
-    Exec(ExpandConstant('{srcexe}'), '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /relaunch=yes',
-      '', SW_SHOWNORMAL, ewNoWait, Code);
-  Log('CODE ' + IntToStr(Code));
+  if Relaunch and WizardSilent and (Pos('/VERYSILENT', Uppercase(GetCmdTail)) = 0) then begin
+    if ShellExec('', ExpandConstant('{srcexe}'), '/VERYSILENT /relaunch=no', '', SW_SHOWNORMAL, ewNoWait, Code) then Log('SHELL yes') else Log('SHELL no ' + IntToStr(Code) + ' ' + SysErrorMessage(Code));
+    if Exec(ExpandConstant('{srcexe}'), '/VERYSILENT /relaunch=no', ExpandConstant('{sys}'), SW_SHOWNORMAL, ewNoWait, Code) then Log('DIR yes') else Log('DIR no ' + IntToStr(Code) + ' ' + SysErrorMessage(Code));
+    if CopyFile(ExpandConstant('{srcexe}'), ExpandConstant('{src}\copy.exe'), False) then Log('COPY yes') else Log('COPY no');
+    if Exec(ExpandConstant('{src}\copy.exe'), '/VERYSILENT /relaunch=no', '', SW_SHOWNORMAL, ewNoWait, Code) then Log('COPIED yes') else Log('COPIED no ' + IntToStr(Code) + ' ' + SysErrorMessage(Code));
+    if Exec(ExpandConstant('{sys}\charmap.exe'), '', '', SW_SHOWNORMAL, ewNoWait, Code) then Log('CHARMAP yes') else Log('CHARMAP no ' + IntToStr(Code) + ' ' + SysErrorMessage(Code));
+  end;
   Result := not HandedOver;
 end;
 
