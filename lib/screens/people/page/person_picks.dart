@@ -81,8 +81,9 @@ class _PersonPicksState extends State<PersonPicks> {
                       builder: (context, child) {
                         final open = part(shown.value, 0.06 * i, 0.6 + 0.1 * i, Curves.easeOutBack);
                         final away = (i - middle) * open;
+                        // Dealt from the left, where a remote control comes looking for them.
                         return Positioned(
-                          left: width * 0.18 + middle * step + away * step,
+                          left: width * 0.18 + i * open * step,
                           top: 14 + away * away * width * 0.028 + (1 - open) * 40,
                           child: Opacity(
                             opacity: part(shown.value, 0, 0.3),

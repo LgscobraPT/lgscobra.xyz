@@ -188,7 +188,6 @@ class SeriesPlace {
       : seasons.fold<int>(0, (sum, season) => sum + season.mine!.where((seen) => seen).length);
 
   bool get isComplete => episodes > 0 && seen >= episodes;
-  double get share => episodes > 0 ? (seen / episodes).clamp(0, 1) : 0;
 
   static SeriesPlace? fromJson(Object? json) => switch (json) {
     {'SeriesId': final String series, 'EpisodeId': final String episode} => SeriesPlace(
@@ -245,7 +244,6 @@ class PersonProfile {
     this.thisWeek = Duration.zero,
     this.films = 0,
     this.episodes = 0,
-    this.months = const [],
     this.series = const [],
     this.recent = const [],
     this.favorites = const [],
@@ -272,8 +270,6 @@ class PersonProfile {
   final int films;
   final int episodes;
 
-  /// The last twelve, the current one at the end.
-  final List<({DateTime month, Duration watched})> months;
   final List<SeriesPlace> series;
   final List<LastWatched> recent;
   final List<String> favorites;
@@ -327,11 +323,6 @@ class PersonProfile {
       thisWeek: _ticks(totals['WeekTicks']),
       films: flexibleInt(totals['Films']) ?? 0,
       episodes: flexibleInt(totals['Episodes']) ?? 0,
-      months: [
-        for (final month in _list(json['Months']))
-          if (month case {'Year': final int year, 'Month': final int number})
-            (month: DateTime(year, number), watched: _ticks(month['WatchedTicks'])),
-      ],
       series: [for (final place in _list(json['Series'])) ?SeriesPlace.fromJson(place)],
       recent: [for (final title in _list(json['Recent'])) ?LastWatched.fromJson(title)],
       favorites: _list(json['Favorites']).whereType<String>().toList(),

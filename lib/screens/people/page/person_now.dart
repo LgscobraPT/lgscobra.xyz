@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../i18n/strings.g.dart';
@@ -79,22 +80,26 @@ class _PersonNowState extends State<PersonNow> {
             const SizedBox(height: 11),
             _Line(value: position.inMilliseconds / now.runtime.inMilliseconds, tone: widget.tone, muted: now.isPaused),
             const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text('${formatDurationTimestamp(position)} / ${formatDurationTimestamp(now.runtime)}', style: digits),
-                Text(
-                  now.isPaused
-                      ? t.people.paused
-                      : t.videoControls.endsAt(
-                          time: formatClockTime(
-                            DateTime.now().add(now.runtime - position),
-                            is24Hour: MediaQuery.alwaysUse24HourFormatOf(context),
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: 12,
+                children: [
+                  Text('${formatDurationTimestamp(position)} / ${formatDurationTimestamp(now.runtime)}', style: digits),
+                  Text(
+                    now.isPaused
+                        ? t.people.paused
+                        : t.videoControls.endsAt(
+                            time: formatClockTime(
+                              DateTime.now().add(now.runtime - position),
+                              is24Hour: MediaQuery.alwaysUse24HourFormatOf(context),
+                            ),
                           ),
-                        ),
-                  style: digits,
-                ),
-              ],
+                    style: digits,
+                  ),
+                ],
+              ),
             ),
           ],
         ],
@@ -133,7 +138,8 @@ class _Line extends StatelessWidget {
   }
 }
 
-/// Three bars that go up and down while something plays.
+/// Three bars that go up and down while something plays. They rest while they
+/// are scrolled away, which is found out whenever this is built again.
 class SoundBars extends StatefulWidget {
   const SoundBars({super.key, required this.color, this.moving = true, this.size = 16});
 
@@ -145,8 +151,14 @@ class SoundBars extends StatefulWidget {
   State<SoundBars> createState() => _SoundBarsState();
 }
 
-class _SoundBarsState extends State<SoundBars> with SingleTickerProviderStateMixin {
-  late final AnimationController _beat = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+class _SoundBarsState extends State<SoundBars> {
+  static const _round = Duration(milliseconds: 1400);
+
+  /// Enough for something this small: every step draws the page again.
+  static const _step = Duration(milliseconds: 42);
+
+  final ValueNotifier<double> _beat = ValueNotifier(0);
+  Timer? _timer;
 
   @override
   void didChangeDependencies() {
@@ -157,19 +169,24 @@ class _SoundBarsState extends State<SoundBars> with SingleTickerProviderStateMix
   @override
   void didUpdateWidget(SoundBars old) {
     super.didUpdateWidget(old);
-    _run();
+    _run(inView: isInView(context));
   }
 
-  void _run() {
-    if (widget.moving && canMove(context)) {
-      if (!_beat.isAnimating) _beat.repeat();
+  void _run({bool inView = true}) {
+    if (widget.moving && inView && canMove(context) && TickerMode.valuesOf(context).enabled) {
+      _timer ??= Timer.periodic(
+        _step,
+        (_) => _beat.value = (_beat.value + _step.inMilliseconds / _round.inMilliseconds) % 1,
+      );
     } else {
-      _beat.stop();
+      _timer?.cancel();
+      _timer = null;
     }
   }
 
   @override
   void dispose() {
+    _timer?.cancel();
     _beat.dispose();
     super.dispose();
   }
@@ -183,7 +200,7 @@ class _SoundBarsState extends State<SoundBars> with SingleTickerProviderStateMix
 class _BarsPainter extends CustomPainter {
   const _BarsPainter(this.beat, this.color) : super(repaint: beat);
 
-  final Animation<double> beat;
+  final ValueListenable<double> beat;
   final Color color;
 
   /// How often each goes up and down in a round, and where it starts.

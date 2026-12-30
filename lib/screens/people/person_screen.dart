@@ -372,7 +372,7 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
             titles: _ring,
             client: client,
             tone: tone,
-            posterHeight: compact ? 230 : (size.height * 0.44).clamp(270.0, 470.0),
+            posterHeight: compact ? 230 : (size.height * 0.44).clamp(240.0, 560.0),
             onOpen: (title) => _openTitle(title.item),
             onTurn: (at) => _ringAt.value = at,
             onTakeOff: person.isMe ? (title) => unawaited(_takeOff(title)) : null,
@@ -465,7 +465,10 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
         ],
       );
     }
-    final height = (size.height * 0.88).clamp(620.0, 1200.0);
+    // All of it is on screen, with a little of what follows where that fits.
+    final double least = math.min(620, math.max(440, size.height - 10));
+    final height = (size.height * 0.88).clamp(least, 1200.0);
+    final isLow = _isLow(size);
     final split = size.width * 0.385;
     return SizedBox(
       height: height,
@@ -478,8 +481,8 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
           Positioned(
             left: edge,
             width: split - edge,
-            top: top + 84,
-            bottom: height * 0.1,
+            top: top + (isLow ? 72 : 84),
+            bottom: isLow ? 24 : height * 0.1,
             child: FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
@@ -491,6 +494,9 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
       ),
     );
   }
+
+  /// Such as a television, whose pages are drawn large.
+  static bool _isLow(Size size) => size.height < 640;
 
   Widget _buildBack(BuildContext context) {
     void leave() => Navigator.of(context).maybePop();
@@ -519,6 +525,7 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
         t.people.since(date: DateFormat.yMMMM(LocaleSettings.currentLocale.intlLocaleName).format(since)),
     ];
     final title = hidden || person.now == null ? null : board.wholeTitleOf(person.now!.itemId);
+    final isLow = _isLow(MediaQuery.sizeOf(context));
     final face = AnimatedBuilder(
       animation: _arrival,
       builder: (context, child) {
@@ -530,7 +537,7 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
       },
       child: PersonFace(
         person: person,
-        size: compact ? 104 : 148,
+        size: compact || isLow ? 104 : 148,
         progress: progressOf(person, board),
         line: tone.line,
         flush: true,
@@ -541,7 +548,7 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         face,
-        SizedBox(height: compact ? 14 : 22),
+        SizedBox(height: compact || isLow ? 14 : 22),
         Rise(
           shown: _arrival,
           from: 0.12,
@@ -549,7 +556,11 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
             person.name,
             style: TextStyle(
               color: tk.text,
-              fontSize: compact ? 42 : 72,
+              fontSize: compact
+                  ? 42
+                  : isLow
+                  ? 52
+                  : 72,
               height: 1.04,
               fontWeight: FontWeight.w800,
               letterSpacing: compact ? -1.2 : -2.4,
@@ -568,14 +579,14 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: tone.mark,
-                fontSize: compact ? 17 : 21,
+                fontSize: compact || isLow ? 17 : 21,
                 height: 1.35,
                 fontWeight: FontWeight.w500,
               ),
             ),
           ),
         ],
-        SizedBox(height: compact ? 12 : 18),
+        SizedBox(height: compact || isLow ? 12 : 18),
         Rise(
           shown: _arrival,
           from: 0.32,
@@ -829,11 +840,13 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
         if (board.titleOf(place.seriesId) case final series?) (place: place, series: series),
     ];
     if (places.isEmpty) return const [];
+    final edge = peopleEdge(context);
     return [
       inset(PeopleHeading(t.people.series), top: 72),
       for (final (:place, :series) in _allSeries ? places : places.take(_fewSeries))
-        inset(
-          SeriesTrack(
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: edge - SeriesTrack.outside),
+          child: SeriesTrack(
             key: ValueKey(place.seriesId),
             place: place,
             series: series,
@@ -843,7 +856,6 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
             tone: tone,
             onTap: () => _openTitle(series),
           ),
-          top: 0,
         ),
       if (places.length > _fewSeries && !_allSeries)
         inset(

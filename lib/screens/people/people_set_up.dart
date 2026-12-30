@@ -193,8 +193,9 @@ class _PeopleUpdateState extends State<PeopleUpdate> with PeopleInstall {
   @override
   Widget build(BuildContext context) {
     final outdated = context.select<PeopleBoard, bool>((board) => board.isOutdated);
+    if (!outdated && step == PeopleInstallStep.waiting) return const SizedBox.shrink();
     final runsServer = widget.isAdministrator ?? administratorClient(context) != null;
-    if (!runsServer || (!outdated && step == PeopleInstallStep.waiting)) return const SizedBox.shrink();
+    if (!runsServer) return const SizedBox.shrink();
     final tk = tokens(context);
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,

@@ -259,7 +259,7 @@ class BallRoom {
   /// through the ceiling.
   factory BallRoom.fitting(Size size, List<double> radii) {
     var fitting = radii;
-    for (var i = 0; i < 6; i++) {
+    for (var i = 0; i < 12; i++) {
       final trial = BallRoom(size, fitting)
         ..isOpen = true
         ..settle();
@@ -282,9 +282,37 @@ class BallRoom {
   bool isOpen = false;
   int? _held;
   Offset _hand = Offset.zero;
-  double _quiet = 0;
 
-  bool get isAtRest => _quiet > 0.4 && _held == null;
+  /// Since they were let go, in seconds, and where they were at the last look.
+  double _free = 0;
+  double _looked = 0;
+  List<Offset> _were = const [];
+  bool _still = false;
+
+  bool get isAtRest => _still && _held == null;
+
+  /// Whether they stay where they are is told by where they were a moment ago:
+  /// pressed against each other they never lose all of their speed.
+  void _look() {
+    if (_free - _looked < 0.3) return;
+    _looked = _free;
+    var furthest = double.infinity;
+    if (_were.length == places.length) {
+      furthest = 0;
+      for (final (i, place) in places.indexed) {
+        furthest = math.max(furthest, (place - _were[i]).distance);
+      }
+    }
+    _were = [...places];
+    _still = furthest < 0.8 || _free > 5;
+  }
+
+  void _stir() {
+    _free = 0;
+    _looked = 0;
+    _were = const [];
+    _still = false;
+  }
 
   static const _tick = 1 / 120;
   static const _pull = 13.0;
@@ -309,15 +337,16 @@ class BallRoom {
   void _step() {
     final middle = size.center(Offset.zero);
     // A wide room is filled to its sides rather than to a heap.
+    // They tire, or some would tremble on.
+    final keep = lerpDouble(0.982, 0.86, ((_free - 1.5) / 2.5).clamp(0, 1))!;
     final sideways = size.width <= size.height ? _pull : _pull * math.pow(size.height / size.width, 1.5);
-    var fastest = 0.0;
     for (var i = 0; i < places.length; i++) {
       if (i == _held) {
         final pull = (_hand - places[i]) * 14;
         _speeds[i] = Offset.lerp(_speeds[i], pull, 0.35)!;
       } else {
         final pull = Offset((middle.dx - places[i].dx) * sideways, (middle.dy - places[i].dy) * _pull);
-        _speeds[i] = (_speeds[i] + pull * _tick) * 0.982;
+        _speeds[i] = (_speeds[i] + pull * _tick) * keep;
       }
       places[i] += _speeds[i] * _tick;
     }
@@ -358,10 +387,8 @@ class BallRoom {
         }
       }
     }
-    for (final speed in _speeds) {
-      fastest = math.max(fastest, speed.distance);
-    }
-    _quiet = fastest < 7 ? _quiet + _tick : 0;
+    _free += _tick;
+    _look();
   }
 
   int? at(Offset point) {
@@ -374,12 +401,12 @@ class BallRoom {
   void drag(int ball, Offset to) {
     _held = ball;
     _hand = to;
-    _quiet = 0;
+    _stir();
   }
 
   void release(int ball) {
     _held = null;
-    _quiet = 0;
+    _stir();
     _speeds[ball] = Offset(
       lerpDouble(0, _speeds[ball].dx, 0.9)!.clamp(-2400, 2400),
       lerpDouble(0, _speeds[ball].dy, 0.9)!.clamp(-2400, 2400),

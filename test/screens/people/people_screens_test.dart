@@ -6,6 +6,13 @@ import 'package:plezy/badges/badge_shelf.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/people/people.dart';
 import 'package:plezy/people/people_board.dart';
+import 'package:plezy/people/person_look.dart';
+import 'package:plezy/profiles/active_profile_provider.dart';
+import 'package:plezy/profiles/profile.dart';
+import 'package:plezy/screens/people/page/person_pair.dart';
+import 'package:plezy/screens/people/page/person_picks.dart';
+import 'package:plezy/screens/people/page/person_ring.dart';
+import 'package:plezy/screens/people/page/rolling_number.dart';
 import 'package:plezy/screens/people/people_screen.dart';
 import 'package:plezy/screens/people/people_set_up.dart';
 import 'package:plezy/screens/people/person_face.dart';
@@ -38,24 +45,60 @@ final _duarte = Person(
 );
 const _hidden = Person(id: 'h', name: 'Hugo', isPrivate: true);
 
-PersonProfile _profile(Person person, {bool rows = true}) => PersonProfile(
+/// [isOld]: as an add-on before 1.1 tells of it.
+PersonProfile _profile(Person person, {bool rows = true, bool isOld = false}) => PersonProfile(
   person: person,
   watched: const Duration(hours: 26),
   thisWeek: const Duration(minutes: 50),
   films: 5,
   episodes: 26,
-  months: [for (var i = 0; i < 12; i++) (month: DateTime(2026, i + 1), watched: Duration(hours: i))],
-  series: const [
-    SeriesPlace(seriesId: 's1', episodeId: 'e1', season: 1, number: 6, seen: 5, episodes: 16),
-    SeriesPlace(seriesId: 'not on this account', episodeId: 'x', season: 1, number: 1),
+  series: [
+    SeriesPlace(
+      seriesId: 's1',
+      episodeId: 'e1',
+      season: 1,
+      number: 6,
+      seen: 5,
+      episodes: 16,
+      seasons: [
+        if (!isOld)
+          SeasonMarks(
+            number: 1,
+            seen: [for (var i = 0; i < 16; i++) i < 5],
+            mine: person.isMe ? null : [for (var i = 0; i < 16; i++) i < 3],
+          ),
+      ],
+    ),
+    const SeriesPlace(seriesId: 'not on this account', episodeId: 'x', season: 1, number: 1),
   ],
-  recent: [if (rows) LastWatched(itemId: 'f1', finished: true, at: _now)],
+  recent: [
+    if (rows) LastWatched(itemId: 'f1', finished: true, at: _now),
+    for (var i = 0; i < 3; i++)
+      LastWatched(
+        itemId: 'g$i',
+        finished: i > 0,
+        at: _now.subtract(Duration(days: i + 1)),
+      ),
+  ],
+  days: [
+    for (var i = 0; i < 40; i++)
+      (day: DateUtils.dateOnly(_now).subtract(Duration(days: 3 * i)), watched: Duration(minutes: 40 + i)),
+  ],
+  hours: isOld ? const [] : [for (var i = 0; i < 24; i++) Duration(minutes: i * 7)],
+  picks: isOld ? const [] : const ['g0', 'g1'],
+  alike: person.isMe ? null : 76,
+  commonGenres: person.isMe ? const [] : const ['Crime', 'Drama'],
+  sharedFilms: person.isMe ? 0 : 1,
+  tips: person.isMe || !rows ? const [] : const ['g2'],
   favorites: [if (rows) 'f1'],
   genres: const [(name: 'Crime', watched: Duration(hours: 10))],
-  shared: person.isMe ? const [] : const ['f1'],
+  shared: person.isMe || !rows ? const [] : const ['f1'],
   since: DateTime(2026, 11, 2),
   badges: '{"night-owl":[1],"triple-bill":[2,"Film"]}',
 );
+
+List<String> _numbers(WidgetTester tester) =>
+    [for (final number in tester.widgetList<RollingNumber>(find.byType(RollingNumber))) number.text].take(4).toList();
 
 void main() {
   late FakePeopleSource source;
@@ -80,8 +123,11 @@ void main() {
     board = PeopleBoard(profileId: 'local-main', source: () => source, store: () => store);
     await tester.pumpWidget(
       TranslationProvider(
-        child: ChangeNotifierProvider.value(
-          value: board,
+        child: MultiProvider(
+          providers: [
+            ChangeNotifierProvider.value(value: board),
+            ChangeNotifierProvider<ActiveProfileProvider>.value(value: _NoAccount()),
+          ],
           child: MaterialApp(
             theme: monoTheme(MonoPalette.cobra),
             builder: (context, child) => MediaQuery(
@@ -221,11 +267,15 @@ void main() {
     pageTest('shows hours, badges, series and where they are', (tester) async {
       source.profile = _profile(_rita);
       await show(tester, PersonScreen(person: _rita));
-      expect(find.text('26 hours'), findsOneWidget);
-      expect(find.text('50min'), findsOneWidget);
+      expect(_numbers(tester), ['26', '50', '5', '26']);
+      expect(find.text(t.people.minutesThisWeek(n: 50)), findsOneWidget);
       expect(find.byType(BadgeSpot), findsNWidgets(2));
       expect(find.text('S1 E6'), findsOneWidget);
       expect(find.text('5 of 16 episodes'), findsOneWidget);
+      expect(find.text('You are 2 episodes behind'), findsOneWidget);
+      expect(find.byType(PersonPicks), findsOneWidget);
+      expect(find.byType(PersonPair), findsOneWidget);
+      expect(find.text(t.people.tips(name: 'Rita')), findsOneWidget);
       expect(find.text(t.people.both), findsOneWidget);
       expect(find.text(t.people.favorites), findsOneWidget);
       expect(find.text('Watching since November 2026'), findsOneWidget);
@@ -238,7 +288,7 @@ void main() {
       expect(find.text('Hugo'), findsOneWidget);
       expect(find.byType(PersonFace), findsOneWidget);
       expect(find.text(t.people.privateHint(name: 'Hugo')), findsOneWidget);
-      expect(find.text(t.people.inTotal), findsNothing);
+      expect(find.byType(RollingNumber), findsNothing);
     });
 
     pageTest('my own has the switch', (tester) async {
@@ -246,18 +296,20 @@ void main() {
       await show(tester, const PersonScreen(person: _alex));
       expect(find.text(t.people.publicOn), findsOneWidget);
       source.people = [const Person(id: 'a', name: 'Alex', isMe: true, isPrivate: true)];
+      await tester.ensureVisible(find.byType(PublicProfileSwitch));
       await tester.tap(find.byType(PublicProfileSwitch));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
       expect(store.rows['privacy-main'], {'public': 'false'});
       expect(find.text(t.people.publicOff), findsWidgets);
-      expect(find.text('26 hours'), findsOneWidget, reason: 'they still see their own');
+      expect(_numbers(tester).first, '26', reason: 'they still see their own');
     });
 
     pageTest('the switch goes back when the server was not told', (tester) async {
       store = MemoryViewerStore(broken: true);
       source.profile = _profile(_alex);
       await show(tester, const PersonScreen(person: _alex));
+      await tester.ensureVisible(find.byType(PublicProfileSwitch));
       await tester.tap(find.byType(PublicProfileSwitch));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
@@ -278,7 +330,107 @@ void main() {
       await tester.tap(find.text(t.common.retry));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      expect(find.text('26 hours'), findsOneWidget);
+      expect(_numbers(tester).first, '26');
+    });
+
+    pageTest('the ring turns by the arrows and opens what is in front', (tester) async {
+      source.profile = _profile(_rita);
+      await show(tester, PersonScreen(person: _rita));
+      await tester.pump(const Duration(seconds: 3));
+      final names = [for (final title in tester.widget<PersonRing>(find.byType(PersonRing)).titles) title.name];
+      expect(names, ['Harbour Lights', 'Film', 'Film with a name 0', 'Film with a name 1', 'Film with a name 2']);
+      expect(find.text('S1 E6 · Watching now'), findsOneWidget);
+      await tester.tap(find.byTooltip(t.people.older));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text('just now'), findsOneWidget);
+      await tester.tap(find.byTooltip(t.people.older));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text('Not finished · 1d ago'), findsOneWidget);
+      expect(find.byTooltip(t.people.takeOff), findsNothing, reason: 'it is not my page');
+    });
+
+    pageTest('I can take a title off my page, and put it back', (tester) async {
+      source.profile = _profile(_alex);
+      await show(tester, const PersonScreen(person: _alex));
+      await tester.pump(const Duration(seconds: 3));
+      await tester.tap(find.byTooltip(t.people.takeOff));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(PersonLook.fromRow(store.rows['look-main']!).removed.keys, ['f1']);
+      expect(find.text(t.people.takenOff(title: 'Film')), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.text(t.people.putBack));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(PersonLook.fromRow(store.rows['look-main']!).removed, isEmpty);
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    pageTest('I can make it mine', (tester) async {
+      source.profile = _profile(_alex);
+      store.rows['look-main'] = {'picks': 'g0', 'removed': '{"f1":5}'};
+      await show(tester, const PersonScreen(person: _alex));
+      await tester.tap(find.text(t.people.look.open));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.enterText(find.byType(TextField), 'One more episode');
+      await tester.tap(find.byTooltip(t.people.look.amber));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('One more episode'), findsNWidgets(2), reason: 'the page shows it at once');
+      expect(store.writes, 0);
+      await tester.tap(find.text(t.common.save));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(store.rows['look-main'], {
+        'line': 'One more episode',
+        'light': 'amber',
+        'picks': 'g0',
+        'removed': '{"f1":5}',
+      });
+    });
+
+    pageTest('with an older add-on it is the page of before, and its administrator can renew it', (tester) async {
+      source
+        ..peopleVersion = '1.0.0'
+        ..profile = _profile(_alex, isOld: true);
+      await show(tester, const PersonScreen(person: _alex));
+      expect(_numbers(tester).first, '26');
+      expect(find.text(t.people.look.open), findsNothing);
+      expect(find.text(t.people.addPicks), findsNothing);
+      expect(find.text(t.people.updateReady), findsNothing, reason: 'this one is no administrator');
+      await close(tester);
+
+      await show(
+        tester,
+        Scaffold(body: PeopleUpdate(isAdministrator: true, install: () async => source.peopleVersion = '1.1.0')),
+      );
+      await board.refresh();
+      await tester.pump();
+      await tester.tap(find.text(t.people.update));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.text(t.people.update).last);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text(t.people.restarting), findsOneWidget);
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(board.isOutdated, isFalse);
+      expect(find.text(t.people.updateReady), findsNothing);
+    });
+
+    pageTest('nothing moves for those who want it still', (tester) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
+        disableAnimations: true,
+      );
+      addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      source.profile = _profile(_rita);
+      await show(tester, PersonScreen(person: _rita));
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.binding.transientCallbackCount, 0);
+      expect(find.text('5 of 16 episodes'), findsOneWidget);
     });
 
     pageTest('the arrow keys go all the way down, and back up', (tester) async {
@@ -302,22 +454,30 @@ void main() {
       (Size(320, 640), 1.0),
       (Size(390, 844), 1.6),
       (Size(844, 390), 1.0),
+      (Size(960, 540), 1.0),
       (Size(1920, 1080), 1.3),
     ]) {
-      pageTest('fits ${size.width.round()}x${size.height.round()} with text at $text', (tester) async {
-        // The rows are the app's own, and too low for large text everywhere.
-        source.profile = _profile(_alex, rows: text == 1);
-        await show(
+      for (final person in [_alex, _rita]) {
+        pageTest('of ${person.name} fits ${size.width.round()}x${size.height.round()} with text at $text', (
           tester,
-          const PersonScreen(person: _alex),
-          size: size,
-          text: text,
-        );
-        expect(tester.takeException(), isNull);
-        await tester.drag(find.byType(PersonScreen), const Offset(0, -3000));
-        await tester.pump(const Duration(milliseconds: 500));
-        expect(tester.takeException(), isNull);
-      });
+        ) async {
+          // The rows are the app's own, and too low for large text everywhere.
+          source.profile = _profile(person, rows: text == 1);
+          await show(
+            tester,
+            PersonScreen(person: person),
+            size: size,
+            text: text,
+          );
+          expect(tester.takeException(), isNull);
+          for (var i = 0; i < 4; i++) {
+            await tester.drag(find.byType(PersonScreen), Offset(0, -size.height), warnIfMissed: false);
+            await tester.pump(const Duration(milliseconds: 500));
+            await tester.pump(const Duration(seconds: 2));
+            expect(tester.takeException(), isNull);
+          }
+        });
+      }
     }
   });
 
@@ -334,6 +494,15 @@ void main() {
       expect(find.text('Harbour Lights · S1 E6'), findsOneWidget);
     });
   });
+}
+
+/// Whoever watches runs no server.
+class _NoAccount extends ChangeNotifier implements ActiveProfileProvider {
+  @override
+  List<Profile> get profiles => const [];
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
 }
 
 extension on Person {

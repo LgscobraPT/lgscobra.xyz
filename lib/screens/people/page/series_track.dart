@@ -37,6 +37,10 @@ class SeriesTrack extends StatelessWidget {
   final LightTone tone;
   final VoidCallback onTap;
 
+  /// It reaches this far past the margins of the page, for the frame around
+  /// it when a remote control is on it.
+  static const outside = 14.0;
+
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
@@ -49,90 +53,93 @@ class SeriesTrack extends StatelessWidget {
       label: [series.displayTitle, ?at, count, ?beside].join(', '),
       onTap: onTap,
       radius: 18,
-      builder: (context, lit) => LayoutBuilder(
-        builder: (context, constraints) {
-          final narrow = constraints.maxWidth < 560;
-          final still = narrow ? 104.0 : (constraints.maxWidth * 0.21).clamp(150.0, 208.0);
-          final muted = TextStyle(color: tk.text.withValues(alpha: 0.62), fontSize: 13.5, height: 1.35);
-          final head = Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Expanded(
-                child: Text(
-                  series.displayTitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: tk.text,
-                    fontSize: narrow ? 16 : 19,
-                    height: 1.25,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.3,
+      builder: (context, lit) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: outside),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final narrow = constraints.maxWidth < 560;
+            final still = narrow ? 104.0 : (constraints.maxWidth * 0.21).clamp(150.0, 208.0);
+            final muted = TextStyle(color: tk.text.withValues(alpha: 0.62), fontSize: 13.5, height: 1.35);
+            final head = Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Expanded(
+                  child: Text(
+                    series.displayTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: tk.text,
+                      fontSize: narrow ? 16 : 19,
+                      height: 1.25,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.3,
+                    ),
                   ),
                 ),
-              ),
-              if (at != null && !place.isComplete) ...[
-                const SizedBox(width: 12),
-                Text(
-                  at,
-                  style: TextStyle(color: tone.mark, fontSize: narrow ? 14 : 16, fontWeight: FontWeight.w700),
-                ),
+                if (at != null && !place.isComplete) ...[
+                  const SizedBox(width: 12),
+                  Text(
+                    at,
+                    style: TextStyle(color: tone.mark, fontSize: narrow ? 14 : 16, fontWeight: FontWeight.w700),
+                  ),
+                ],
               ],
-            ],
-          );
-          final track = Reveal(
-            duration: const Duration(milliseconds: 1700),
-            builder: (context, shown) => _Track(place: place, person: person, me: me, tone: tone, shown: shown),
-          );
-          final foot = Wrap(
-            spacing: 14,
-            children: [
-              Text(count, style: muted),
-              if (beside != null) Text(beside, style: muted.copyWith(color: tk.text.withValues(alpha: 0.86))),
-            ],
-          );
-          final picture = StillWithProgress(title: series, client: client, width: still, lit: lit, radius: 12);
-          return AnimatedContainer(
-            duration: tk.normal,
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: tk.text.withValues(alpha: 0.07))),
-            ),
-            child: narrow
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          picture,
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [head, const SizedBox(height: 4), foot],
+            );
+            final track = Reveal(
+              duration: const Duration(milliseconds: 1700),
+              builder: (context, shown) => _Track(place: place, person: person, me: me, tone: tone, shown: shown),
+            );
+            final foot = Wrap(
+              spacing: 14,
+              children: [
+                Text(count, style: muted),
+                if (beside != null) Text(beside, style: muted.copyWith(color: tk.text.withValues(alpha: 0.86))),
+              ],
+            );
+            final picture = StillWithProgress(title: series, client: client, width: still, lit: lit, radius: 12);
+            return AnimatedContainer(
+              duration: tk.normal,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(color: tk.text.withValues(alpha: 0.07))),
+              ),
+              child: narrow
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            picture,
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [head, const SizedBox(height: 4), foot],
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      track,
-                    ],
-                  )
-                : Row(
-                    children: [
-                      picture,
-                      const SizedBox(width: 26),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [head, const SizedBox(height: 6), track, const SizedBox(height: 4), foot],
+                          ],
                         ),
-                      ),
-                    ],
-                  ),
-          );
-        },
+                        const SizedBox(height: 10),
+                        track,
+                      ],
+                    )
+                  : Row(
+                      children: [
+                        picture,
+                        const SizedBox(width: 26),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [head, const SizedBox(height: 6), track, const SizedBox(height: 4), foot],
+                          ),
+                        ),
+                      ],
+                    ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -182,6 +189,8 @@ class _Track extends StatelessWidget {
           final road = _Road(seasons, constraints.maxWidth);
           final there = road.at(_standing(seasons));
           final here = withMe ? road.at(_mineStanding(seasons)) : 0.0;
+          // Going through it again, they are before the end of what they saw.
+          final end = math.max(there, road.lastSeen);
           double inside(double x, double size) => (x - size / 2).clamp(0, constraints.maxWidth - size);
           return AnimatedBuilder(
             animation: shown,
@@ -197,7 +206,7 @@ class _Track extends StatelessWidget {
                       painter: _TrackPainter(
                         road: road,
                         top: _theirs + _stem,
-                        reach: there * go,
+                        reach: end * go,
                         reachMine: withMe ? here * goMine : null,
                         tone: tone,
                         ink: tk.text,
@@ -288,6 +297,15 @@ class _Road {
       x += season.seen.length * each + _break;
     }
     return width;
+  }
+
+  /// The middle of the last episode that was seen.
+  double get lastSeen {
+    var last = 0.0;
+    for (final episode in episodes) {
+      if (episode.seen) last = episode.x + each / 2;
+    }
+    return last;
   }
 
   Iterable<({double x, bool seen, bool mine})> get episodes sync* {

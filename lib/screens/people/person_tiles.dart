@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../../focus/focusable_wrapper.dart';
+import '../../focus/input_mode_tracker.dart';
 import '../../i18n/strings.g.dart';
 import '../../media/media_item.dart';
 import '../../media/media_server_client.dart';
@@ -46,12 +47,14 @@ class LitTile extends StatefulWidget {
 
 class _LitTileState extends State<LitTile> {
   bool _hovered = false;
+  bool _focused = false;
 
   @override
   Widget build(BuildContext context) => FocusableWrapper(
     focusNode: widget.focusNode,
     autofocus: widget.autofocus,
     onSelect: widget.onTap,
+    onFocusChange: (focused) => setState(() => _focused = focused),
     borderRadius: widget.radius,
     semanticLabel: widget.label,
     descendantsAreFocusable: false,
@@ -63,7 +66,7 @@ class _LitTileState extends State<LitTile> {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: widget.onTap,
-        child: widget.builder(context, _hovered),
+        child: widget.builder(context, _hovered || (_focused && InputModeTracker.isKeyboardMode(context))),
       ),
     ),
   );

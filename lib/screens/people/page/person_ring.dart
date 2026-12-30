@@ -402,35 +402,39 @@ class _PersonRingState extends State<PersonRing> with TickerProviderStateMixin {
           children: [
             if (many) _step1(Symbols.chevron_left_rounded, t.people.newer, -1, _isClosed || front > 0),
             const SizedBox(width: 10),
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 270, minWidth: 190),
-              child: AnimatedSwitcher(
-                duration: canMove(context) ? const Duration(milliseconds: 260) : Duration.zero,
-                child: Column(
-                  key: ValueKey(title.item.globalKey),
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      title.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: tk.text, fontSize: 17, height: 1.3, fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      title.note,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: title.isLive ? widget.tone.mark : tk.text.withValues(alpha: 0.68),
-                        fontSize: 13.5,
-                        height: 1.35,
-                        fontWeight: title.isLive ? FontWeight.w600 : FontWeight.w400,
+            // As wide for every title, so that the arrows stay where they are.
+            Flexible(
+              child: Container(
+                width: 230,
+                alignment: Alignment.topCenter,
+                child: AnimatedSwitcher(
+                  duration: canMove(context) ? const Duration(milliseconds: 260) : Duration.zero,
+                  child: Column(
+                    key: ValueKey(title.item.globalKey),
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        title.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: tk.text, fontSize: 17, height: 1.3, fontWeight: FontWeight.w700),
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 2),
+                      Text(
+                        title.note,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: title.isLive ? widget.tone.mark : tk.text.withValues(alpha: 0.68),
+                          fontSize: 13.5,
+                          height: 1.35,
+                          fontWeight: title.isLive ? FontWeight.w600 : FontWeight.w400,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
