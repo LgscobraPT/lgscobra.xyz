@@ -321,7 +321,8 @@ class PersonRow extends StatelessWidget {
                 children: [
                   PersonName(
                     person,
-                    beside: beside,
+                    // The tag says it, and on a phone there is no room for both.
+                    beside: person.isMe && person.isOwner ? null : beside,
                     style: TextStyle(color: tk.text, fontSize: 15.5, height: 1.3, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 3),
