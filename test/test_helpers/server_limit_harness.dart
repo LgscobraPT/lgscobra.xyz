@@ -11,6 +11,9 @@ import 'package:plezy/database/app_database.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/media_backend.dart';
+import 'package:plezy/media/library_query.dart';
+import 'package:plezy/media/media_item.dart';
+import 'package:plezy/media/media_person.dart';
 import 'package:plezy/media/media_server_client.dart';
 import 'package:plezy/media/media_source_info.dart';
 import 'package:plezy/media/server_capabilities.dart';
@@ -28,6 +31,7 @@ import 'package:plezy/services/offline_watch_sync_service.dart';
 import 'package:plezy/services/playback_coordinator.dart';
 import 'package:plezy/services/playback_initialization_types.dart';
 import 'package:plezy/services/settings_service.dart';
+import 'package:plezy/utils/media_server_http_client.dart';
 import 'package:plezy/utils/video_player_navigation.dart';
 import 'package:plezy/watch_together/providers/watch_together_provider.dart';
 import 'package:provider/provider.dart';
@@ -94,6 +98,12 @@ class ServerLimitRun {
   /// Every value written to mpv's `pause`, in order.
   final List<Object?> pauseWrites = [];
 
+  /// Every property written to mpv, in order.
+  final List<({String name, Object? value})> propertyWrites = [];
+
+  /// What mpv answers when asked for a property.
+  final Map<String, String> properties = {};
+
   Finder get dialogTitle => find.text(t.messages.serverLimitTitle);
   Finder get playButton => find.text(serverLimitPlayLabel);
 }
@@ -152,7 +162,9 @@ Future<void> runServerLimitPlayer(
       if (call.method == 'setProperty') {
         final arguments = call.arguments as Map;
         if (arguments['name'] == 'pause') run.pauseWrites.add(arguments['value']);
+        run.propertyWrites.add((name: arguments['name'] as String, value: arguments['value']));
       }
+      if (call.method == 'getProperty') return run.properties[(call.arguments as Map)['name']];
       if (call.method != 'command') return null;
       final args = (call.arguments as Map?)?['args'];
       if (args is! List || args.isEmpty || args.first != 'loadfile') return null;
@@ -243,6 +255,30 @@ class _PigeonListCodec extends StandardMessageCodec {
 /// URL. Records every request.
 class ServerLimitPlexClient with PlaybackReportRecorder implements MediaServerClient {
   final List<PlaybackInitializationOptions> requests = [];
+
+  /// Full items by id, as the item endpoint returns them.
+  final Map<String, MediaItem> items = {};
+
+  /// What else each person is in, by their id.
+  final Map<String, List<MediaItem>> titlesOf = {};
+
+  @override
+  Future<MediaItem?> fetchItem(String id) async => items[id];
+
+  @override
+  Future<LibraryPage<MediaItem>> fetchPersonMediaPage(
+    String personId, {
+    int? start,
+    int? size,
+    AbortController? abort,
+  }) async {
+    final titles = titlesOf[personId] ?? const <MediaItem>[];
+    return LibraryPage(items: titles, totalCount: titles.length);
+  }
+
+  @override
+  Future<MediaPersonDetails> fetchPersonDetails(String personId, {AbortController? abort}) async =>
+      MediaPersonDetails(birthDate: DateTime.utc(1988, 5, 14));
 
   @override
   ServerId get serverId => ServerId('srv-1');

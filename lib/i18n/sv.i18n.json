@@ -15,6 +15,17 @@
     "autoplayTrailers": "Trailrar på titelsidor",
     "autoplayTrailersHint": "Spela ett klipp eller trailern i bilden när du öppnar en film, serie eller anime"
   },
+  "whatNext": {
+    "watched": "Du såg",
+    "sequel": "Berättelsen fortsätter",
+    "saga": "Ur samma filmserie",
+    "alike": "Om du gillade ${title}",
+    "genre": "Mer i ${genre}",
+    "director": "Också av ${name}",
+    "cast": "Också med ${name}",
+    "watchlist": "På din lista",
+    "loved": "Älskade den"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -843,10 +854,8 @@
     "stretch": "Sträck ut",
     "lockRotation": "Lås skärmrotationen",
     "unlockRotation": "Lås upp skärmrotationen",
-    "timerActive": "Timer aktiv",
     "playbackWillPauseIn": "Uppspelningen pausas om ${duration}",
     "sleepTimerEndOfVideo": "Slutet av aktuell video",
-    "sleepTimerStopAtHeader": "Stoppa vid",
     "sleepTimerDurationHeader": "Timer",
     "playbackWillPauseAtEnd": "Uppspelningen pausas i slutet av denna video",
     "stillWatching": "Tittar du fortfarande?",
@@ -2442,7 +2451,17 @@
     "audioOutputSpatial": "Rumsligt ljud",
     "audioOutputStereo": "Stereo",
     "audioNormalization": "Normalisera ljudstyrka",
-    "audioNormalizationDisablesPassthrough": "Avkodar ljudet till PCM; genomströmning är av medan detta är på"
+    "audioNormalizationDisablesPassthrough": "Avkodar ljudet till PCM; genomströmning är av medan detta är på",
+    "on": "På",
+    "playback": "Uppspelning",
+    "picture": "Bild",
+    "sound": "Ljud",
+    "moreSpeeds": "Fler hastigheter",
+    "fewerSpeeds": "Färre hastigheter",
+    "fit": "Anpassa",
+    "fill": "Fyll",
+    "subtitleSize": "Undertextstorlek",
+    "subtitleTiming": "Undertexttiming"
   },
   "performanceOverlay": {
     "color": "Färg",
@@ -2849,5 +2868,40 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "pauseScreen": {
+    "title": "Vilka som är med",
+    "close": "Tillbaka till hela bilden",
+    "more": "Mer med ${name}",
+    "nothingElse": "Det finns inget mer med den här personen ännu.",
+    "setting": "Pausskärm",
+    "settingDescription": "Pausa en film eller ett avsnitt för att se vilka som är med."
+  },
+  "timePick": {
+    "homeTitle": "Hur mycket tid har du?",
+    "have": "Jag har ${time}",
+    "feelLike": "och känner för ${mood}",
+    "until": "till ${time}",
+    "now": "Nu",
+    "moods": {
+      "anything": "vad som helst",
+      "laugh": "ett skratt",
+      "cry": "något att gråta till",
+      "suspense": "spänning",
+      "action": "action",
+      "scare": "något läskigt",
+      "romance": "romantik",
+      "otherWorld": "en annan värld",
+      "family": "en familjefilm",
+      "trueStory": "en sann historia"
+    },
+    "toSpare": "${time} över",
+    "left": "${time} kvar",
+    "another": "En annan",
+    "alsoOnTime": "Slutar också i tid",
+    "nothing": "Inget sådant slutar före ${time}.",
+    "shortest": "Den kortaste tar ${time}.",
+    "giveTime": "Ändra till ${time}",
+    "failed": "Titlarna kunde inte läsas in."
   }
 }

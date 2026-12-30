@@ -51,4 +51,18 @@ void main() {
     final ids = libraryIdsOf({'Tmdb': '209867', 'AniList': '154587', 'MyAnimeList': '52991'});
     expect((ids.tmdb, ids.anilist, ids.mal), (209867, 154587, 52991));
   });
+
+  test('films of one saga are found through any of them', () {
+    const none = CatalogItemIds();
+    final films = LibraryTitles(const [
+      LibraryTitle(id: 'one', kind: MediaKind.movie, names: ['One'], year: 2001, ids: none, saga: '9'),
+      LibraryTitle(id: 'alone', kind: MediaKind.movie, names: ['Alone'], year: 2002, ids: none),
+      LibraryTitle(id: 'two', kind: MediaKind.movie, names: ['Two'], year: 2003, ids: none, saga: '9'),
+    ]);
+    expect(films.sagaOf('two').map((title) => title.id), ['one', 'two']);
+    expect(films.sagaOf('alone'), isEmpty);
+    expect(films.sagaOf('unknown'), isEmpty);
+    expect(librarySagaOf({'Tmdb': '1', 'TmdbCollection': '9'}), '9');
+    expect(librarySagaOf({'Tmdb': '1', 'TmdbCollection': ''}), isNull);
+  });
 }

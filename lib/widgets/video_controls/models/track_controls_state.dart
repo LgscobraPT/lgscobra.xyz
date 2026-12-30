@@ -38,7 +38,7 @@ class TrackControlsState {
   final bool isFullscreen;
   final bool isAlwaysOnTop;
   final VoidCallback? onTogglePIPMode;
-  final VoidCallback? onCycleBoxFitMode;
+  final ValueChanged<int>? onBoxFitModeChanged;
   final ValueChanged<double>? onVideoZoomChanged;
   final VoidCallback? onResetVideoZoom;
   final VoidCallback? onToggleRotationLock;
@@ -57,8 +57,10 @@ class TrackControlsState {
   /// player surface so a Watch Together room hears about it; the sheet falls
   /// back to [Player.setRate] when absent.
   final Future<void> Function(double rate)? onRateRequested;
-  final VoidCallback? onCancelAutoHide;
-  final VoidCallback? onStartAutoHide;
+
+  /// Told when a card opens from one of the buttons, and when it is gone, so
+  /// that the controls stay for as long as it stands on them.
+  final ValueChanged<bool>? onCardOpenChanged;
   final String? serverId;
   final ShaderService? shaderService;
   final VoidCallback? onShaderChanged;
@@ -106,7 +108,7 @@ class TrackControlsState {
     this.isFullscreen = false,
     this.isAlwaysOnTop = false,
     this.onTogglePIPMode,
-    this.onCycleBoxFitMode,
+    this.onBoxFitModeChanged,
     this.onVideoZoomChanged,
     this.onResetVideoZoom,
     this.onToggleRotationLock,
@@ -121,8 +123,7 @@ class TrackControlsState {
     this.onSubtitleTrackChanged,
     this.onSecondarySubtitleTrackChanged,
     this.onRateRequested,
-    this.onCancelAutoHide,
-    this.onStartAutoHide,
+    this.onCardOpenChanged,
     this.serverId,
     this.metadata,
     this.shaderService,

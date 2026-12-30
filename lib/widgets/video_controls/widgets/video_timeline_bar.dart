@@ -23,6 +23,9 @@ class VideoTimelineBar extends StatelessWidget {
   final VoidCallback? onScrubStart;
   final VoidCallback? onScrubEnd;
 
+  /// See [TimelineSlider.onHover].
+  final ValueChanged<Duration>? onHover;
+
   /// If true, timestamps are shown in a row beside the slider (desktop layout).
   /// If false, timestamps are shown in a row below the slider (mobile layout).
   final bool horizontalLayout;
@@ -61,6 +64,7 @@ class VideoTimelineBar extends StatelessWidget {
     required this.onSeekEnd,
     this.onScrubStart,
     this.onScrubEnd,
+    this.onHover,
     this.horizontalLayout = true,
     this.focusNode,
     this.onKeyEvent,
@@ -192,6 +196,7 @@ class VideoTimelineBar extends StatelessWidget {
       onSeekEnd: onSeekEnd,
       onScrubStart: onScrubStart,
       onScrubEnd: onScrubEnd,
+      onHover: onHover,
       focusNode: focusNode,
       onKeyEvent: onKeyEvent,
       onFocusChange: onFocusChange,

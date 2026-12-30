@@ -15,6 +15,17 @@
     "autoplayTrailers": "Trailers nas páginas dos títulos",
     "autoplayTrailersHint": "Reproduzir um excerto ou o trailer na imagem ao abrir um filme, uma série ou um anime"
   },
+  "whatNext": {
+    "watched": "Viste",
+    "sequel": "A história continua",
+    "saga": "Da mesma saga",
+    "alike": "Se gostaste de ${title}",
+    "genre": "Mais em ${genre}",
+    "director": "Também de ${name}",
+    "cast": "Também com ${name}",
+    "watchlist": "Na tua lista",
+    "loved": "Adorei"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -843,10 +854,8 @@
     "stretch": "Esticar",
     "lockRotation": "Bloquear rotação",
     "unlockRotation": "Desbloquear rotação",
-    "timerActive": "Temporizador ativo",
     "playbackWillPauseIn": "A reprodução será pausada dentro de ${duration}",
     "sleepTimerEndOfVideo": "Fim do vídeo atual",
-    "sleepTimerStopAtHeader": "Parar em",
     "sleepTimerDurationHeader": "Temporizador",
     "playbackWillPauseAtEnd": "A reprodução será pausada no final deste vídeo",
     "stillWatching": "Ainda está a ver?",
@@ -2442,7 +2451,17 @@
     "audioOutputSpatial": "Áudio espacial",
     "audioOutputStereo": "Estéreo",
     "audioNormalization": "Normalizar intensidade sonora",
-    "audioNormalizationDisablesPassthrough": "Descodifica o áudio para PCM; a passagem direta fica desativada enquanto esta opção estiver ativa"
+    "audioNormalizationDisablesPassthrough": "Descodifica o áudio para PCM; a passagem direta fica desativada enquanto esta opção estiver ativa",
+    "on": "Ligado",
+    "playback": "Reprodução",
+    "picture": "Imagem",
+    "sound": "Som",
+    "moreSpeeds": "Mais velocidades",
+    "fewerSpeeds": "Menos velocidades",
+    "fit": "Ajustar",
+    "fill": "Preencher",
+    "subtitleSize": "Tamanho das legendas",
+    "subtitleTiming": "Tempo das legendas"
   },
   "performanceOverlay": {
     "color": "Cor",
@@ -2849,5 +2868,40 @@
     "open": "Ver",
     "next": "Seguinte",
     "previous": "Anterior"
+  },
+  "pauseScreen": {
+    "title": "Quem entra",
+    "close": "Voltar à imagem inteira",
+    "more": "Mais com ${name}",
+    "nothingElse": "Ainda não há mais nada com esta pessoa.",
+    "setting": "Ecrã de pausa",
+    "settingDescription": "Põe um filme ou episódio em pausa para veres quem entra."
+  },
+  "timePick": {
+    "homeTitle": "Quanto tempo tens?",
+    "have": "Tenho ${time}",
+    "feelLike": "e apetece-me ${mood}",
+    "until": "até às ${time}",
+    "now": "Agora",
+    "moods": {
+      "anything": "qualquer coisa",
+      "laugh": "rir",
+      "cry": "chorar",
+      "suspense": "suspense",
+      "action": "ação",
+      "scare": "um susto",
+      "romance": "romance",
+      "otherWorld": "outro mundo",
+      "family": "um filme em família",
+      "trueStory": "uma história real"
+    },
+    "toSpare": "sobram ${time}",
+    "left": "faltam ${time}",
+    "another": "Outro",
+    "alsoOnTime": "Também acabam a tempo",
+    "nothing": "Nada assim acaba antes das ${time}.",
+    "shortest": "O mais curto demora ${time}.",
+    "giveTime": "Pôr ${time}",
+    "failed": "Não foi possível carregar os títulos."
   }
 }

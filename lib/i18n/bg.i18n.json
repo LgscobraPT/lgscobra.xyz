@@ -15,6 +15,17 @@
     "autoplayTrailers": "Трейлъри на страниците",
     "autoplayTrailersHint": "Пускай откъс или трейлър в картината при отваряне на филм, сериал или аниме"
   },
+  "whatNext": {
+    "watched": "Гледахте",
+    "sequel": "Историята продължава",
+    "saga": "От същата сага",
+    "alike": "Ако ви хареса „${title}“",
+    "genre": "Още в ${genre}",
+    "director": "Също от ${name}",
+    "cast": "Също с ${name}",
+    "watchlist": "Във вашия списък",
+    "loved": "Страхотен"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -843,10 +854,8 @@
     "stretch": "Разтегни",
     "lockRotation": "Заключи завъртането",
     "unlockRotation": "Отключи завъртането",
-    "timerActive": "Таймерът е активен",
     "playbackWillPauseIn": "Възпроизвеждането ще спре след ${duration}",
     "sleepTimerEndOfVideo": "Край на текущото видео",
-    "sleepTimerStopAtHeader": "Спиране при",
     "sleepTimerDurationHeader": "Таймер",
     "playbackWillPauseAtEnd": "Възпроизвеждането ще спре в края на това видео",
     "stillWatching": "Още ли гледате?",
@@ -2442,7 +2451,17 @@
     "audioOutputSpatial": "Пространствено аудио",
     "audioOutputStereo": "Стерео",
     "audioNormalization": "Нормализиране на силата на звука",
-    "audioNormalizationDisablesPassthrough": "Декодира аудиото до PCM; директното предаване е изключено, докато това е включено"
+    "audioNormalizationDisablesPassthrough": "Декодира аудиото до PCM; директното предаване е изключено, докато това е включено",
+    "on": "Вкл.",
+    "playback": "Възпроизвеждане",
+    "picture": "Картина",
+    "sound": "Звук",
+    "moreSpeeds": "Още скорости",
+    "fewerSpeeds": "По-малко скорости",
+    "fit": "Побиране",
+    "fill": "Запълване",
+    "subtitleSize": "Размер на субтитрите",
+    "subtitleTiming": "Време на субтитрите"
   },
   "performanceOverlay": {
     "color": "Цвят",
@@ -2849,5 +2868,40 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "pauseScreen": {
+    "title": "Кой участва",
+    "close": "Обратно към цялата картина",
+    "more": "Още с ${name}",
+    "nothingElse": "Тук още няма нищо друго с този човек.",
+    "setting": "Екран при пауза",
+    "settingDescription": "Спрете филм или епизод на пауза, за да видите кой участва."
+  },
+  "timePick": {
+    "homeTitle": "С колко време разполагаш?",
+    "have": "Имам ${time}",
+    "feelLike": "и ми се гледа ${mood}",
+    "until": "до ${time}",
+    "now": "Сега",
+    "moods": {
+      "anything": "каквото и да е",
+      "laugh": "нещо смешно",
+      "cry": "нещо трогателно",
+      "suspense": "нещо напрегнато",
+      "action": "екшън",
+      "scare": "нещо страшно",
+      "romance": "нещо романтично",
+      "otherWorld": "нещо от друг свят",
+      "family": "нещо семейно",
+      "trueStory": "истинска история"
+    },
+    "toSpare": "${time} в запас",
+    "left": "остават ${time}",
+    "another": "Друго",
+    "alsoOnTime": "Също свършват навреме",
+    "nothing": "Нищо такова не свършва преди ${time}.",
+    "shortest": "Най-краткото е ${time}.",
+    "giveTime": "Задай ${time}",
+    "failed": "Заглавията не можаха да се заредят."
   }
 }

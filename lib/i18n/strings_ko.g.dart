@@ -40,6 +40,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$ko cinema = _Translations$cinema$ko._(_root);
+	@override late final _Translations$whatNext$ko whatNext = _Translations$whatNext$ko._(_root);
 	@override late final _Translations$app$ko app = _Translations$app$ko._(_root);
 	@override late final _Translations$appIcon$ko appIcon = _Translations$appIcon$ko._(_root);
 	@override late final _Translations$auth$ko auth = _Translations$auth$ko._(_root);
@@ -95,6 +96,8 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$ko seerr = _Translations$seerr$ko._(_root);
 	@override late final _Translations$services$ko services = _Translations$services$ko._(_root);
 	@override late final _Translations$addServer$ko addServer = _Translations$addServer$ko._(_root);
+	@override late final _Translations$pauseScreen$ko pauseScreen = _Translations$pauseScreen$ko._(_root);
+	@override late final _Translations$timePick$ko timePick = _Translations$timePick$ko._(_root);
 }
 
 // Path: cinema
@@ -106,6 +109,24 @@ class _Translations$cinema$ko extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => '작품 페이지 예고편';
 	@override String get autoplayTrailersHint => '영화, 시리즈, 애니메이션을 열면 이미지에서 일부 장면이나 예고편을 재생합니다';
+}
+
+// Path: whatNext
+class _Translations$whatNext$ko extends Translations$whatNext$en {
+	_Translations$whatNext$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => '시청함';
+	@override String get sequel => '이야기는 계속됩니다';
+	@override String get saga => '같은 시리즈';
+	@override String alike({required Object title}) => '${title} 좋아하셨다면';
+	@override String genre({required Object genre}) => '${genre} 더 보기';
+	@override String director({required Object name}) => '${name} 감독의 다른 작품';
+	@override String cast({required Object name}) => '${name} 출연작';
+	@override String get watchlist => '내 관심 목록';
+	@override String get loved => '정말 좋았어요';
 }
 
 // Path: app
@@ -948,10 +969,8 @@ class _Translations$videoControls$ko extends Translations$videoControls$en {
 	@override String get stretch => '확장';
 	@override String get lockRotation => '회전 잠금';
 	@override String get unlockRotation => '회전 잠금 해제';
-	@override String get timerActive => '타이머 활성화됨';
 	@override String playbackWillPauseIn({required Object duration}) => '${duration} 후 재생이 일시정지됩니다';
 	@override String get sleepTimerEndOfVideo => '현재 비디오의 끝';
-	@override String get sleepTimerStopAtHeader => '정지 시점';
 	@override String get sleepTimerDurationHeader => '타이머';
 	@override String get playbackWillPauseAtEnd => '재생이 이 비디오의 끝에서 일시 중지됩니다';
 	@override String get stillWatching => '아직 시청 중이신가요?';
@@ -2128,6 +2147,16 @@ class _Translations$videoSettings$ko extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => '스테레오';
 	@override String get audioNormalization => '음량 정규화';
 	@override String get audioNormalizationDisablesPassthrough => '오디오를 PCM으로 디코딩합니다. 켜져 있는 동안 패스스루가 꺼집니다';
+	@override String get on => '켜짐';
+	@override String get playback => '재생';
+	@override String get picture => '화면';
+	@override String get sound => '소리';
+	@override String get moreSpeeds => '속도 더 보기';
+	@override String get fewerSpeeds => '속도 간단히';
+	@override String get fit => '맞춤';
+	@override String get fill => '채우기';
+	@override String get subtitleSize => '자막 크기';
+	@override String get subtitleTiming => '자막 타이밍';
 }
 
 // Path: performanceOverlay
@@ -2490,6 +2519,44 @@ class _Translations$addServer$ko extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => '서버가 다른 호스트로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.';
 	@override String get redirectInsecure => '서버가 HTTPS에서 안전하지 않은 URL로 리디렉션했습니다';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '서버가 지원되지 않는 URL로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$ko extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '출연진';
+	@override String get close => '전체 화면으로 돌아가기';
+	@override String more({required Object name}) => '${name}의 다른 작품';
+	@override String get nothingElse => '이 사람이 나온 다른 작품이 아직 없습니다.';
+	@override String get setting => '일시정지 화면';
+	@override String get settingDescription => '영화나 에피소드를 일시정지하면 출연진이 표시됩니다.';
+}
+
+// Path: timePick
+class _Translations$timePick$ko extends Translations$timePick$en {
+	_Translations$timePick$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => '시간이 얼마나 있나요?';
+	@override String have({required Object time}) => '시간은 ${time}';
+	@override String feelLike({required Object mood}) => '지금 기분은 ${mood}';
+	@override String until({required Object time}) => '${time}까지';
+	@override String get now => '지금';
+	@override late final _Translations$timePick$moods$ko moods = _Translations$timePick$moods$ko._(_root);
+	@override String toSpare({required Object time}) => '${time} 여유';
+	@override String left({required Object time}) => '${time} 남음';
+	@override String get another => '다른 작품';
+	@override String get alsoOnTime => '제시간에 끝나는 다른 작품';
+	@override String nothing({required Object time}) => '${time} 전에 끝나는 작품이 없습니다.';
+	@override String shortest({required Object time}) => '가장 짧은 작품은 ${time}입니다.';
+	@override String giveTime({required Object time}) => '${time}(으)로 변경';
+	@override String get failed => '작품을 불러오지 못했습니다.';
 }
 
 // Path: appIcon.names
@@ -3421,6 +3488,25 @@ class _Translations$services$libraryFilter$ko extends Translations$services$libr
 	@override String get noLibraries => '사용 가능한 라이브러리가 없습니다';
 }
 
+// Path: timePick.moods
+class _Translations$timePick$moods$ko extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => '아무거나';
+	@override String get laugh => '웃고 싶어요';
+	@override String get cry => '울고 싶어요';
+	@override String get suspense => '긴장감';
+	@override String get action => '액션';
+	@override String get scare => '무서운 것';
+	@override String get romance => '로맨스';
+	@override String get otherWorld => '다른 세계';
+	@override String get family => '가족 영화';
+	@override String get trueStory => '실화';
+}
+
 /// The flat map containing all translations for locale <ko>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3431,6 +3517,15 @@ extension on TranslationsKo {
 		return switch (path) {
 			'cinema.autoplayTrailers' => '작품 페이지 예고편',
 			'cinema.autoplayTrailersHint' => '영화, 시리즈, 애니메이션을 열면 이미지에서 일부 장면이나 예고편을 재생합니다',
+			'whatNext.watched' => '시청함',
+			'whatNext.sequel' => '이야기는 계속됩니다',
+			'whatNext.saga' => '같은 시리즈',
+			'whatNext.alike' => ({required Object title}) => '${title} 좋아하셨다면',
+			'whatNext.genre' => ({required Object genre}) => '${genre} 더 보기',
+			'whatNext.director' => ({required Object name}) => '${name} 감독의 다른 작품',
+			'whatNext.cast' => ({required Object name}) => '${name} 출연작',
+			'whatNext.watchlist' => '내 관심 목록',
+			'whatNext.loved' => '정말 좋았어요',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => '앱 아이콘',
 			'appIcon.defaultIcon' => '기본',
@@ -3932,6 +4027,8 @@ extension on TranslationsKo {
 			'themeEditor.title' => '사용자 지정 테마',
 			'themeEditor.startFrom' => '기반 테마',
 			'themeEditor.startFromDescription' => '다른 테마의 모든 색상을 복사합니다',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => '색상',
 			'themeEditor.preview' => '미리보기',
 			'themeEditor.slots.bg' => '배경',
@@ -3941,8 +4038,6 @@ extension on TranslationsKo {
 			'themeEditor.slots.textMuted' => '보조 텍스트',
 			'themeEditor.slots.accent' => '강조색',
 			'themeEditor.opacity' => '불투명도',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB 또는 #AARRGGBB',
 			'themeEditor.fromOtherThemes' => '다른 테마에서',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} ${color}',
@@ -4192,10 +4287,8 @@ extension on TranslationsKo {
 			'videoControls.stretch' => '확장',
 			'videoControls.lockRotation' => '회전 잠금',
 			'videoControls.unlockRotation' => '회전 잠금 해제',
-			'videoControls.timerActive' => '타이머 활성화됨',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => '${duration} 후 재생이 일시정지됩니다',
 			'videoControls.sleepTimerEndOfVideo' => '현재 비디오의 끝',
-			'videoControls.sleepTimerStopAtHeader' => '정지 시점',
 			'videoControls.sleepTimerDurationHeader' => '타이머',
 			'videoControls.playbackWillPauseAtEnd' => '재생이 이 비디오의 끝에서 일시 중지됩니다',
 			'videoControls.stillWatching' => '아직 시청 중이신가요?',
@@ -4448,6 +4541,8 @@ extension on TranslationsKo {
 			'profiles.continueButton' => '계속',
 			'profiles.pinsDontMatch' => 'PIN이 일치하지 않습니다',
 			'profiles.tokenIdentityMismatch' => 'Plex 프로필 토큰이 예상과 다른 서버로 확인되었습니다',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => '연결',
 			'connections.addConnection' => '연결 추가',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex로 로그인하거나 Jellyfin 또는 Emby 서버에 연결',
@@ -4455,8 +4550,6 @@ extension on TranslationsKo {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name}의 세션이 만료되었습니다',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count}개 서버의 세션이 만료되었습니다',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name}에서 이 계정의 접근을 거부했습니다',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count}개 서버에서 이 계정의 접근을 거부했습니다',
 			'connections.signInAgain' => '다시 로그인',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} 연결 편집',
@@ -4962,6 +5055,8 @@ extension on TranslationsKo {
 			'liveTv.manageRecording' => '녹화 관리',
 			'liveTv.cancelRecording' => '녹화 취소',
 			'liveTv.cancelRecordingTitle' => '이 녹화를 취소할까요?',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title}이(가) 더 이상 녹화되지 않습니다.',
 			'liveTv.deleteRule' => '규칙 삭제',
 			'liveTv.deleteRuleTitle' => '녹화 규칙을 삭제할까요?',
@@ -4969,8 +5064,6 @@ extension on TranslationsKo {
 			'liveTv.recordingScheduled' => '녹화 예약됨',
 			'liveTv.alreadyScheduled' => '이 프로그램은 이미 예약되어 있습니다',
 			'liveTv.dvrAdminRequired' => 'DVR 설정은 관리자 계정이 필요합니다',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => '녹화를 예약할 수 없습니다',
 			'liveTv.recordingTargetMissing' => '녹화 라이브러리를 확인할 수 없습니다',
 			'liveTv.recordNotAvailable' => '이 프로그램은 녹화할 수 없습니다',
@@ -5456,6 +5549,16 @@ extension on TranslationsKo {
 			'videoSettings.audioOutputStereo' => '스테레오',
 			'videoSettings.audioNormalization' => '음량 정규화',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '오디오를 PCM으로 디코딩합니다. 켜져 있는 동안 패스스루가 꺼집니다',
+			'videoSettings.on' => '켜짐',
+			'videoSettings.playback' => '재생',
+			'videoSettings.picture' => '화면',
+			'videoSettings.sound' => '소리',
+			'videoSettings.moreSpeeds' => '속도 더 보기',
+			'videoSettings.fewerSpeeds' => '속도 간단히',
+			'videoSettings.fit' => '맞춤',
+			'videoSettings.fill' => '채우기',
+			'videoSettings.subtitleSize' => '자막 크기',
+			'videoSettings.subtitleTiming' => '자막 타이밍',
 			'performanceOverlay.color' => '색상',
 			'performanceOverlay.performance' => '성능',
 			'performanceOverlay.buffer' => '버퍼',
@@ -5466,6 +5569,8 @@ extension on TranslationsKo {
 			'performanceOverlay.passthrough' => '패스스루',
 			'performanceOverlay.aspect' => '화면비',
 			'performanceOverlay.rotation' => '회전',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'DV 소스',
 			'performanceOverlay.dvPath' => 'DV 경로',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision 디코더',
@@ -5483,8 +5588,6 @@ extension on TranslationsKo {
 			'performanceOverlay.primaries' => '원색',
 			'performanceOverlay.transfer' => '전송',
 			'performanceOverlay.renderFps' => '렌더 FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => '디스플레이 FPS',
 			'performanceOverlay.avSync' => 'A/V 동기화',
 			'performanceOverlay.dropped' => '드롭됨',
@@ -5763,6 +5866,35 @@ extension on TranslationsKo {
 			'addServer.redirectDifferentHost' => ({required Object product}) => '서버가 다른 호스트로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.',
 			'addServer.redirectInsecure' => '서버가 HTTPS에서 안전하지 않은 URL로 리디렉션했습니다',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => '서버가 지원되지 않는 URL로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.',
+			'pauseScreen.title' => '출연진',
+			'pauseScreen.close' => '전체 화면으로 돌아가기',
+			'pauseScreen.more' => ({required Object name}) => '${name}의 다른 작품',
+			'pauseScreen.nothingElse' => '이 사람이 나온 다른 작품이 아직 없습니다.',
+			'pauseScreen.setting' => '일시정지 화면',
+			'pauseScreen.settingDescription' => '영화나 에피소드를 일시정지하면 출연진이 표시됩니다.',
+			'timePick.homeTitle' => '시간이 얼마나 있나요?',
+			'timePick.have' => ({required Object time}) => '시간은 ${time}',
+			'timePick.feelLike' => ({required Object mood}) => '지금 기분은 ${mood}',
+			'timePick.until' => ({required Object time}) => '${time}까지',
+			'timePick.now' => '지금',
+			'timePick.moods.anything' => '아무거나',
+			'timePick.moods.laugh' => '웃고 싶어요',
+			'timePick.moods.cry' => '울고 싶어요',
+			'timePick.moods.suspense' => '긴장감',
+			'timePick.moods.action' => '액션',
+			'timePick.moods.scare' => '무서운 것',
+			'timePick.moods.romance' => '로맨스',
+			'timePick.moods.otherWorld' => '다른 세계',
+			'timePick.moods.family' => '가족 영화',
+			'timePick.moods.trueStory' => '실화',
+			'timePick.toSpare' => ({required Object time}) => '${time} 여유',
+			'timePick.left' => ({required Object time}) => '${time} 남음',
+			'timePick.another' => '다른 작품',
+			'timePick.alsoOnTime' => '제시간에 끝나는 다른 작품',
+			'timePick.nothing' => ({required Object time}) => '${time} 전에 끝나는 작품이 없습니다.',
+			'timePick.shortest' => ({required Object time}) => '가장 짧은 작품은 ${time}입니다.',
+			'timePick.giveTime' => ({required Object time}) => '${time}(으)로 변경',
+			'timePick.failed' => '작품을 불러오지 못했습니다.',
 			_ => null,
 		};
 	}

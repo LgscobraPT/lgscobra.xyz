@@ -20,7 +20,7 @@ import '../video_control_button.dart';
 
 /// The buttons at the end of the player's controls: tracks, chapters, queue,
 /// settings, then the screen lock on a phone or fullscreen on a computer.
-/// Anything used once per film at most lives in the settings sheet instead.
+/// Anything used once per film at most lives in the settings card instead.
 class TrackChapterControls extends StatelessWidget {
   final Player player;
   final List<MediaChapter> chapters;
@@ -101,12 +101,24 @@ class TrackChapterControls extends StatelessWidget {
     return KeyEventResult.ignored;
   }
 
+  /// Opens a card that grows out of the button at [button].
+  void _openCard(BuildContext button, {required WidgetBuilder builder, double width = SheetCard.usualWidth}) {
+    trackControlsState.onCardOpenChanged?.call(true);
+    OverlaySheetController.of(button)
+        .show(
+          card: SheetCard(from: button, width: width),
+          builder: builder,
+        )
+        .whenComplete(() => trackControlsState.onCardOpenChanged?.call(false));
+  }
+
   /// Build a track control button with consistent focus handling
   Widget _buildTrackButton({
     required int buttonIndex,
     required IconData icon,
     required String semanticLabel,
-    required VoidCallback? onPressed,
+    // Told where the button is, so that a card can grow out of it.
+    required ValueChanged<BuildContext>? onPressed,
     // The row being built. Arrow-key navigation reads its length lazily, so
     // by event time it reflects every button that build() actually added.
     required List<Widget> buttons,
@@ -115,19 +127,21 @@ class TrackChapterControls extends StatelessWidget {
     bool? checked,
     bool isActive = false,
   }) {
-    return VideoControlButton(
-      icon: icon,
-      tooltip: tooltip,
-      semanticLabel: semanticLabel,
-      semanticValue: semanticValue,
-      checked: checked,
-      isActive: isActive,
-      focusNode: focusNodes != null && focusNodes!.length > buttonIndex ? focusNodes![buttonIndex] : null,
-      onKeyEvent: focusNodes != null
-          ? (node, event) => _handleButtonKeyEvent(node, event, buttonIndex, buttons.length)
-          : null,
-      onFocusChange: onFocusChange,
-      onPressed: onPressed,
+    return Builder(
+      builder: (button) => VideoControlButton(
+        icon: icon,
+        tooltip: tooltip,
+        semanticLabel: semanticLabel,
+        semanticValue: semanticValue,
+        checked: checked,
+        isActive: isActive,
+        focusNode: focusNodes != null && focusNodes!.length > buttonIndex ? focusNodes![buttonIndex] : null,
+        onKeyEvent: focusNodes != null
+            ? (node, event) => _handleButtonKeyEvent(node, event, buttonIndex, buttons.length)
+            : null,
+        onFocusChange: onFocusChange,
+        onPressed: onPressed == null ? null : () => onPressed(button),
+      ),
     );
   }
 
@@ -167,14 +181,12 @@ class TrackChapterControls extends StatelessWidget {
                   semanticLabel: t.videoControls.tracksButton,
                   semanticValue: _selectionSemanticValue(tracks, selection),
                   buttons: buttons,
-                  onPressed: () {
-                    state.onCancelAutoHide?.call();
-                    OverlaySheetController.of(context)
-                        .show(
-                          builder: (_) => TrackSheet(player: player, trackControlsState: state),
-                        )
-                        .whenComplete(() => state.onStartAutoHide?.call());
-                  },
+                  isActive: state.subtitleSyncOffset != 0,
+                  onPressed: (button) => _openCard(
+                    button,
+                    width: TrackSheet.widthFor(state, tracks),
+                    builder: (_) => TrackSheet(player: player, trackControlsState: state),
+                  ),
                 );
               },
             ),
@@ -191,22 +203,18 @@ class TrackChapterControls extends StatelessWidget {
               tooltip: t.videoControls.chaptersButton,
               semanticLabel: t.videoControls.chaptersButton,
               buttons: buttons,
-              onPressed: () {
-                state.onCancelAutoHide?.call();
-                OverlaySheetController.of(context)
-                    .show(
-                      builder: (_) => ChapterSheet(
-                        player: player,
-                        chapters: chapters,
-                        chaptersLoaded: chaptersLoaded,
-                        canControl: state.canControl,
-                        serverId: state.serverId,
-                        onSeekRequested: onSeekRequested,
-                        onSeekCompleted: onSeekCompleted,
-                      ),
-                    )
-                    .whenComplete(() => state.onStartAutoHide?.call());
-              },
+              onPressed: (button) => _openCard(
+                button,
+                builder: (_) => ChapterSheet(
+                  player: player,
+                  chapters: chapters,
+                  chaptersLoaded: chaptersLoaded,
+                  canControl: state.canControl,
+                  serverId: state.serverId,
+                  onSeekRequested: onSeekRequested,
+                  onSeekCompleted: onSeekCompleted,
+                ),
+              ),
             ),
           );
           buttonIndex++;
@@ -221,12 +229,8 @@ class TrackChapterControls extends StatelessWidget {
               tooltip: t.videoControls.queue,
               semanticLabel: t.videoControls.queue,
               buttons: buttons,
-              onPressed: () {
-                state.onCancelAutoHide?.call();
-                OverlaySheetController.of(context)
-                    .show(builder: (_) => QueueSheet(onItemSelected: state.onQueueItemSelected!))
-                    .whenComplete(() => state.onStartAutoHide?.call());
-              },
+              onPressed: (button) =>
+                  _openCard(button, builder: (_) => QueueSheet(onItemSelected: state.onQueueItemSelected!)),
             ),
           );
           buttonIndex++;
@@ -242,12 +246,7 @@ class TrackChapterControls extends StatelessWidget {
               final isShaderActive =
                   shaderService != null && shaderService.isSupported && shaderService.currentPreset.isEnabled;
               final isZoomActive = (state.videoZoomScale - 1.0).abs() > 0.0001;
-              final isActive =
-                  sleepTimer.isActive ||
-                  state.audioSyncOffset != 0 ||
-                  state.subtitleSyncOffset != 0 ||
-                  isShaderActive ||
-                  isZoomActive;
+              final isActive = sleepTimer.isActive || state.audioSyncOffset != 0 || isShaderActive || isZoomActive;
               return _buildTrackButton(
                 buttonIndex: settingsIndex,
                 icon: Symbols.tune_rounded,
@@ -257,14 +256,10 @@ class TrackChapterControls extends StatelessWidget {
                 semanticValue: _versionQualitySemanticValue(),
                 semanticLabel: t.videoControls.settingsButton,
                 buttons: buttons,
-                onPressed: () {
-                  state.onCancelAutoHide?.call();
-                  OverlaySheetController.of(context)
-                      .show(
-                        builder: (_) => VideoSettingsSheet(player: player, trackControlsState: state),
-                      )
-                      .whenComplete(() => state.onStartAutoHide?.call());
-                },
+                onPressed: (button) => _openCard(
+                  button,
+                  builder: (_) => VideoSettingsSheet(player: player, trackControlsState: state),
+                ),
               );
             },
           ),
@@ -281,7 +276,7 @@ class TrackChapterControls extends StatelessWidget {
               tooltip: t.videoControls.lockScreen,
               semanticLabel: t.videoControls.screenLockButton,
               buttons: buttons,
-              onPressed: state.onToggleScreenLock,
+              onPressed: state.onToggleScreenLock == null ? null : (_) => state.onToggleScreenLock!(),
             ),
           );
           buttonIndex++;
@@ -300,7 +295,7 @@ class TrackChapterControls extends StatelessWidget {
                   : t.videoControls.fullscreenButton,
               checked: state.isFullscreen,
               buttons: buttons,
-              onPressed: state.onToggleFullscreen,
+              onPressed: state.onToggleFullscreen == null ? null : (_) => state.onToggleFullscreen!(),
             ),
           );
         }

@@ -40,6 +40,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$sv cinema = _Translations$cinema$sv._(_root);
+	@override late final _Translations$whatNext$sv whatNext = _Translations$whatNext$sv._(_root);
 	@override late final _Translations$app$sv app = _Translations$app$sv._(_root);
 	@override late final _Translations$appIcon$sv appIcon = _Translations$appIcon$sv._(_root);
 	@override late final _Translations$auth$sv auth = _Translations$auth$sv._(_root);
@@ -95,6 +96,8 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$sv seerr = _Translations$seerr$sv._(_root);
 	@override late final _Translations$services$sv services = _Translations$services$sv._(_root);
 	@override late final _Translations$addServer$sv addServer = _Translations$addServer$sv._(_root);
+	@override late final _Translations$pauseScreen$sv pauseScreen = _Translations$pauseScreen$sv._(_root);
+	@override late final _Translations$timePick$sv timePick = _Translations$timePick$sv._(_root);
 }
 
 // Path: cinema
@@ -106,6 +109,24 @@ class _Translations$cinema$sv extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Trailrar på titelsidor';
 	@override String get autoplayTrailersHint => 'Spela ett klipp eller trailern i bilden när du öppnar en film, serie eller anime';
+}
+
+// Path: whatNext
+class _Translations$whatNext$sv extends Translations$whatNext$en {
+	_Translations$whatNext$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Du såg';
+	@override String get sequel => 'Berättelsen fortsätter';
+	@override String get saga => 'Ur samma filmserie';
+	@override String alike({required Object title}) => 'Om du gillade ${title}';
+	@override String genre({required Object genre}) => 'Mer i ${genre}';
+	@override String director({required Object name}) => 'Också av ${name}';
+	@override String cast({required Object name}) => 'Också med ${name}';
+	@override String get watchlist => 'På din lista';
+	@override String get loved => 'Älskade den';
 }
 
 // Path: app
@@ -951,10 +972,8 @@ class _Translations$videoControls$sv extends Translations$videoControls$en {
 	@override String get stretch => 'Sträck ut';
 	@override String get lockRotation => 'Lås skärmrotationen';
 	@override String get unlockRotation => 'Lås upp skärmrotationen';
-	@override String get timerActive => 'Timer aktiv';
 	@override String playbackWillPauseIn({required Object duration}) => 'Uppspelningen pausas om ${duration}';
 	@override String get sleepTimerEndOfVideo => 'Slutet av aktuell video';
-	@override String get sleepTimerStopAtHeader => 'Stoppa vid';
 	@override String get sleepTimerDurationHeader => 'Timer';
 	@override String get playbackWillPauseAtEnd => 'Uppspelningen pausas i slutet av denna video';
 	@override String get stillWatching => 'Tittar du fortfarande?';
@@ -2138,6 +2157,16 @@ class _Translations$videoSettings$sv extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => 'Stereo';
 	@override String get audioNormalization => 'Normalisera ljudstyrka';
 	@override String get audioNormalizationDisablesPassthrough => 'Avkodar ljudet till PCM; genomströmning är av medan detta är på';
+	@override String get on => 'På';
+	@override String get playback => 'Uppspelning';
+	@override String get picture => 'Bild';
+	@override String get sound => 'Ljud';
+	@override String get moreSpeeds => 'Fler hastigheter';
+	@override String get fewerSpeeds => 'Färre hastigheter';
+	@override String get fit => 'Anpassa';
+	@override String get fill => 'Fyll';
+	@override String get subtitleSize => 'Undertextstorlek';
+	@override String get subtitleTiming => 'Undertexttiming';
 }
 
 // Path: performanceOverlay
@@ -2500,6 +2529,44 @@ class _Translations$addServer$sv extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Servern omdirigerade till en annan värd. Ange den slutliga URL:en för ${product} direkt.';
 	@override String get redirectInsecure => 'Servern omdirigerade från HTTPS till en osäker URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Servern omdirigerade till en URL som inte stöds. Ange den slutliga URL:en för ${product} direkt.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$sv extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Vilka som är med';
+	@override String get close => 'Tillbaka till hela bilden';
+	@override String more({required Object name}) => 'Mer med ${name}';
+	@override String get nothingElse => 'Det finns inget mer med den här personen ännu.';
+	@override String get setting => 'Pausskärm';
+	@override String get settingDescription => 'Pausa en film eller ett avsnitt för att se vilka som är med.';
+}
+
+// Path: timePick
+class _Translations$timePick$sv extends Translations$timePick$en {
+	_Translations$timePick$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Hur mycket tid har du?';
+	@override String have({required Object time}) => 'Jag har ${time}';
+	@override String feelLike({required Object mood}) => 'och känner för ${mood}';
+	@override String until({required Object time}) => 'till ${time}';
+	@override String get now => 'Nu';
+	@override late final _Translations$timePick$moods$sv moods = _Translations$timePick$moods$sv._(_root);
+	@override String toSpare({required Object time}) => '${time} över';
+	@override String left({required Object time}) => '${time} kvar';
+	@override String get another => 'En annan';
+	@override String get alsoOnTime => 'Slutar också i tid';
+	@override String nothing({required Object time}) => 'Inget sådant slutar före ${time}.';
+	@override String shortest({required Object time}) => 'Den kortaste tar ${time}.';
+	@override String giveTime({required Object time}) => 'Ändra till ${time}';
+	@override String get failed => 'Titlarna kunde inte läsas in.';
 }
 
 // Path: appIcon.names
@@ -3433,6 +3500,25 @@ class _Translations$services$libraryFilter$sv extends Translations$services$libr
 	@override String get noLibraries => 'Inga bibliotek tillgängliga';
 }
 
+// Path: timePick.moods
+class _Translations$timePick$moods$sv extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'vad som helst';
+	@override String get laugh => 'ett skratt';
+	@override String get cry => 'något att gråta till';
+	@override String get suspense => 'spänning';
+	@override String get action => 'action';
+	@override String get scare => 'något läskigt';
+	@override String get romance => 'romantik';
+	@override String get otherWorld => 'en annan värld';
+	@override String get family => 'en familjefilm';
+	@override String get trueStory => 'en sann historia';
+}
+
 /// The flat map containing all translations for locale <sv>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3443,6 +3529,15 @@ extension on TranslationsSv {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Trailrar på titelsidor',
 			'cinema.autoplayTrailersHint' => 'Spela ett klipp eller trailern i bilden när du öppnar en film, serie eller anime',
+			'whatNext.watched' => 'Du såg',
+			'whatNext.sequel' => 'Berättelsen fortsätter',
+			'whatNext.saga' => 'Ur samma filmserie',
+			'whatNext.alike' => ({required Object title}) => 'Om du gillade ${title}',
+			'whatNext.genre' => ({required Object genre}) => 'Mer i ${genre}',
+			'whatNext.director' => ({required Object name}) => 'Också av ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Också med ${name}',
+			'whatNext.watchlist' => 'På din lista',
+			'whatNext.loved' => 'Älskade den',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Appikon',
 			'appIcon.defaultIcon' => 'Standard',
@@ -3944,6 +4039,8 @@ extension on TranslationsSv {
 			'themeEditor.title' => 'Anpassat tema',
 			'themeEditor.startFrom' => 'Utgå från',
 			'themeEditor.startFromDescription' => 'Kopiera alla färger från ett annat tema',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Färger',
 			'themeEditor.preview' => 'Förhandsgranskning',
 			'themeEditor.slots.bg' => 'Bakgrund',
@@ -3953,8 +4050,6 @@ extension on TranslationsSv {
 			'themeEditor.slots.textMuted' => 'Sekundär text',
 			'themeEditor.slots.accent' => 'Accentfärg',
 			'themeEditor.opacity' => 'Opacitet',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB eller #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Från andra teman',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} (${theme})',
@@ -4204,10 +4299,8 @@ extension on TranslationsSv {
 			'videoControls.stretch' => 'Sträck ut',
 			'videoControls.lockRotation' => 'Lås skärmrotationen',
 			'videoControls.unlockRotation' => 'Lås upp skärmrotationen',
-			'videoControls.timerActive' => 'Timer aktiv',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'Uppspelningen pausas om ${duration}',
 			'videoControls.sleepTimerEndOfVideo' => 'Slutet av aktuell video',
-			'videoControls.sleepTimerStopAtHeader' => 'Stoppa vid',
 			'videoControls.sleepTimerDurationHeader' => 'Timer',
 			'videoControls.playbackWillPauseAtEnd' => 'Uppspelningen pausas i slutet av denna video',
 			'videoControls.stillWatching' => 'Tittar du fortfarande?',
@@ -4460,6 +4553,8 @@ extension on TranslationsSv {
 			'profiles.continueButton' => 'Fortsätt',
 			'profiles.pinsDontMatch' => 'PIN-koderna stämmer inte överens',
 			'profiles.tokenIdentityMismatch' => 'Plex-profiltoken kopplades till en oväntad server',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => 'Anslutningar',
 			'connections.addConnection' => 'Lägg till anslutning',
 			'connections.addConnectionSubtitleNoProfile' => 'Logga in med Plex eller anslut en Jellyfin- eller Emby-server',
@@ -4467,8 +4562,6 @@ extension on TranslationsSv {
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sessionen har gått ut för ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Sessionen har gått ut för ${count} servrar',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} nekade åtkomst för det här kontot',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servrar nekade åtkomst för det här kontot',
 			'connections.signInAgain' => 'Logga in igen',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Redigera ${product}-anslutning',
@@ -4974,6 +5067,8 @@ extension on TranslationsSv {
 			'liveTv.manageRecording' => 'Hantera inspelning',
 			'liveTv.cancelRecording' => 'Avbryt inspelning',
 			'liveTv.cancelRecordingTitle' => 'Avbryt denna inspelning?',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} kommer inte längre att spelas in.',
 			'liveTv.deleteRule' => 'Ta bort regel',
 			'liveTv.deleteRuleTitle' => 'Ta bort inspelningsregel?',
@@ -4981,8 +5076,6 @@ extension on TranslationsSv {
 			'liveTv.recordingScheduled' => 'Inspelning schemalagd',
 			'liveTv.alreadyScheduled' => 'Detta program är redan schemalagt',
 			'liveTv.dvrAdminRequired' => 'DVR-inställningar kräver ett administratörskonto',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Det gick inte att schemalägga inspelning',
 			'liveTv.recordingTargetMissing' => 'Det gick inte att hitta inspelningsbibliotek',
 			'liveTv.recordNotAvailable' => 'Inspelning är inte tillgänglig för detta program',
@@ -5468,6 +5561,16 @@ extension on TranslationsSv {
 			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Normalisera ljudstyrka',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Avkodar ljudet till PCM; genomströmning är av medan detta är på',
+			'videoSettings.on' => 'På',
+			'videoSettings.playback' => 'Uppspelning',
+			'videoSettings.picture' => 'Bild',
+			'videoSettings.sound' => 'Ljud',
+			'videoSettings.moreSpeeds' => 'Fler hastigheter',
+			'videoSettings.fewerSpeeds' => 'Färre hastigheter',
+			'videoSettings.fit' => 'Anpassa',
+			'videoSettings.fill' => 'Fyll',
+			'videoSettings.subtitleSize' => 'Undertextstorlek',
+			'videoSettings.subtitleTiming' => 'Undertexttiming',
 			'performanceOverlay.color' => 'Färg',
 			'performanceOverlay.performance' => 'Prestanda',
 			'performanceOverlay.buffer' => 'Buffert',
@@ -5478,6 +5581,8 @@ extension on TranslationsSv {
 			'performanceOverlay.passthrough' => 'Genomströmning',
 			'performanceOverlay.aspect' => 'Bildformat',
 			'performanceOverlay.rotation' => 'Rotation',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'DV-källa',
 			'performanceOverlay.dvPath' => 'DV-sökväg',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision-dekoder',
@@ -5495,8 +5600,6 @@ extension on TranslationsSv {
 			'performanceOverlay.primaries' => 'Primärfärger',
 			'performanceOverlay.transfer' => 'Överföring',
 			'performanceOverlay.renderFps' => 'Renderings-FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Skärm-FPS',
 			'performanceOverlay.avSync' => 'A/V-synk',
 			'performanceOverlay.dropped' => 'Tappade bildrutor',
@@ -5775,6 +5878,35 @@ extension on TranslationsSv {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Servern omdirigerade till en annan värd. Ange den slutliga URL:en för ${product} direkt.',
 			'addServer.redirectInsecure' => 'Servern omdirigerade från HTTPS till en osäker URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Servern omdirigerade till en URL som inte stöds. Ange den slutliga URL:en för ${product} direkt.',
+			'pauseScreen.title' => 'Vilka som är med',
+			'pauseScreen.close' => 'Tillbaka till hela bilden',
+			'pauseScreen.more' => ({required Object name}) => 'Mer med ${name}',
+			'pauseScreen.nothingElse' => 'Det finns inget mer med den här personen ännu.',
+			'pauseScreen.setting' => 'Pausskärm',
+			'pauseScreen.settingDescription' => 'Pausa en film eller ett avsnitt för att se vilka som är med.',
+			'timePick.homeTitle' => 'Hur mycket tid har du?',
+			'timePick.have' => ({required Object time}) => 'Jag har ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'och känner för ${mood}',
+			'timePick.until' => ({required Object time}) => 'till ${time}',
+			'timePick.now' => 'Nu',
+			'timePick.moods.anything' => 'vad som helst',
+			'timePick.moods.laugh' => 'ett skratt',
+			'timePick.moods.cry' => 'något att gråta till',
+			'timePick.moods.suspense' => 'spänning',
+			'timePick.moods.action' => 'action',
+			'timePick.moods.scare' => 'något läskigt',
+			'timePick.moods.romance' => 'romantik',
+			'timePick.moods.otherWorld' => 'en annan värld',
+			'timePick.moods.family' => 'en familjefilm',
+			'timePick.moods.trueStory' => 'en sann historia',
+			'timePick.toSpare' => ({required Object time}) => '${time} över',
+			'timePick.left' => ({required Object time}) => '${time} kvar',
+			'timePick.another' => 'En annan',
+			'timePick.alsoOnTime' => 'Slutar också i tid',
+			'timePick.nothing' => ({required Object time}) => 'Inget sådant slutar före ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'Den kortaste tar ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Ändra till ${time}',
+			'timePick.failed' => 'Titlarna kunde inte läsas in.',
 			_ => null,
 		};
 	}

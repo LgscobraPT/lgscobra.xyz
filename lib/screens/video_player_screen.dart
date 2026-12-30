@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:plezy/widgets/app_icon.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/services.dart';
+import 'package:openwatchparty/openwatchparty.dart' as owp;
 import 'package:os_media_controls/os_media_controls.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -23,6 +24,8 @@ import '../media/media_display_criteria.dart';
 import '../media/media_server_user_profile.dart';
 import '../media/media_item.dart';
 import '../media/media_item_types.dart';
+import '../media/media_kind.dart';
+import '../media/media_role.dart';
 import '../media/media_server_client.dart';
 import '../media/episode_collection.dart';
 import '../media/live_tv_support.dart';
@@ -41,6 +44,7 @@ import '../media/media_source_info.dart';
 import '../media/media_part_timeline.dart';
 import '../media/stepped_seek.dart';
 import '../media/keyframe_index.dart';
+import '../services/film_relay.dart';
 import '../services/keyframe_loader.dart';
 import '../mixins/mounted_set_state_mixin.dart';
 import '../mixins/listenable_bindings_mixin.dart';
@@ -78,6 +82,7 @@ import '../services/scoped_player_prefs.dart';
 import '../services/settings_service.dart';
 import '../services/sleep_timer_service.dart';
 import '../services/subtitle_preference.dart';
+import '../services/subtitle_scale.dart';
 import '../services/track_manager.dart';
 import '../services/track_selection_service.dart';
 import '../services/ambient_lighting_service.dart';
@@ -104,6 +109,7 @@ import '../utils/video_player_navigation.dart';
 import '../utils/android_exit_diagnostics.dart';
 import 'video_player/completion_latch.dart';
 import 'video_player/episode_session_state.dart';
+import 'video_player/film_ending.dart';
 import 'video_player/first_frame_gate.dart';
 import 'video_player/frame_rate_matcher.dart';
 import 'video_player/player_output_format.dart';
@@ -124,7 +130,11 @@ import 'video_player/tv_background_suspend_policy.dart';
 import 'video_player/tv_background_suspend_state.dart';
 import 'video_player/visual_effects_controller.dart';
 import 'video_player/widgets/player_prompt_overlays.dart';
+import 'what_next/what_next_screen.dart';
 import '../widgets/overlay_sheet.dart';
+import '../widgets/video_controls/pause_screen/pause_screen_controller.dart';
+import '../widgets/video_controls/pause_screen/pause_screen_host.dart';
+import '../widgets/video_controls/pause_screen/picture_shift.dart';
 import '../widgets/video_controls/player_chrome_controller.dart';
 import '../widgets/video_controls/video_controls.dart';
 import '../widgets/video_controls/widgets/player_toast_indicator.dart';
@@ -138,6 +148,11 @@ import '../i18n/strings.g.dart';
 import '../watch_together/providers/watch_together_provider.dart';
 import '../watch_together/models/watch_copy.dart';
 import '../watch_together/services/player_adapter.dart';
+import '../watchlist/library_titles.dart';
+import '../watchlist/watchlist.dart';
+import '../providers/watch_state_store.dart';
+import '../what_next/next_film_finder.dart';
+import '../what_next/what_next.dart';
 import '../utils/error_message_utils.dart';
 
 part 'video_player/parts/companion_remote.dart';
@@ -145,8 +160,10 @@ part 'video_player/parts/display_matching.dart';
 part 'video_player/parts/episode_navigation.dart';
 part 'video_player/parts/episode_queue.dart';
 part 'video_player/parts/errors.dart';
+part 'video_player/parts/film_ending.dart';
 part 'video_player/parts/lifecycle.dart';
 part 'video_player/parts/live_tv.dart';
+part 'video_player/parts/pause_screen.dart';
 part 'video_player/parts/pip.dart';
 part 'video_player/parts/playback_open.dart';
 part 'video_player/parts/playback_prompts.dart';
@@ -858,6 +875,11 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   _OpenKeyframes? _keyframes;
   Object? _keyframesRequest;
 
+  /// What the open file comes through, see [_startRelay].
+  FilmRelay? _relay;
+  Timer? _warmTimer;
+  int? _warmedOffset;
+
   /// Live TV session state (tune identity, heartbeats, capture buffer,
   /// retry ladder) — inert for VOD screens. See [LiveTvSessionState].
   late final LiveTvSessionState _live = LiveTvSessionState(widget.live);
@@ -919,6 +941,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     wakelock: _wakelockController,
   );
 
+  late final FilmEnding _filmEnding = FilmEnding(findNext: _findWhatNext, findMarkers: _findMarkers);
+
   late final FocusNode _playNextCancelFocusNode;
   late final FocusNode _playNextConfirmFocusNode;
 
@@ -942,6 +966,12 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
 
   // VLC-style in-player toast controller (rate changes, backend switch, etc.).
   final PlayerToastController _toastController = PlayerToastController();
+
+  // Who is in the film while it is paused.
+  final PauseScreenController _pauseScreen = PauseScreenController();
+  String? _castOf;
+  bool _castAsked = false;
+  Timer? _castTimer;
 
   late final VisualEffectsController _visualEffects = VisualEffectsController(
     player: () => player,
@@ -1450,6 +1480,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       isPromptOpen: () => _episode.showPlayNextDialog || _showStillWatchingPrompt,
       dismissPrompt: _dismissPlaybackPromptForBack,
       backLeavesPrompt: () => _episode.showPlayNextDialog,
+      backInPauseScreen: _pauseScreen.closePerson,
+      leavePauseScreen: _pauseScreen.dismiss,
       isChromePresented: () =>
           _isPlayerInitialized && player != null && _firstFrame.uiReady.value && _chromeController.controlsPresented,
       // On phones a Back must exit the player even with the controls up
@@ -1469,10 +1501,12 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
         videoPlayerNavigationEnabled: videoPlayerNavigationPreference(),
         playerEnteredFullscreen: FullscreenStateManager().scopeOwnsFullscreen,
       ),
-      exitPlayer: () => unawaited(_handleBackButton()),
+      exitPlayer: () => unawaited(_leaveByChoice()),
       navigateHome: _handleHomeButton,
       isActive: () => mounted,
     );
+
+    _bindPauseScreen();
 
     _currentMetadata = widget.metadata;
     widget.launchObserver?.attach(_launchSnapshot, ownsPlayback: _ownsLaunchPlayback);
@@ -2021,7 +2055,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       // initialization whose Retry failed the same way. Each write is
       // contained on its own so one refusal does not skip the others.
       for (final (name, value) in [
-        ('sub-ass-override', settingsService.read(SettingsService.subAssOverride).name),
+        ...SubtitleScale.startPropertiesOf(settingsService),
         ('sub-ass-video-aspect-override', '1'),
         ('sub-pos', settingsService.read(SettingsService.subtitlePosition).toString()),
       ]) {
@@ -2345,7 +2379,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   /// The returned future completes once navigation has been attempted. Accept
   /// once: the entry guard below only admits an exit that can remove its own
   /// route, and [_removePlayerRoute] removes it whatever ends up on top (#2290).
-  Future<void> _exitPlayerRoute({required bool navigateHome, bool stop = false}) {
+  Future<void> _exitPlayerRoute({required bool navigateHome, bool stop = false, WhatNext? whatNext}) {
     final existing = _routeExitOperation;
     if (existing != null) return existing;
     if (!mounted) return Future<void>.value();
@@ -2373,7 +2407,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       try {
         await navigationReady.future;
         deadline.cancel();
-        _removePlayerRoute(navigator, route, navigateHome: navigateHome, onHome: onHome);
+        _removePlayerRoute(navigator, route, navigateHome: navigateHome, onHome: onHome, whatNext: whatNext);
         completer.complete();
       } catch (error, stackTrace) {
         completer.completeError(error, stackTrace);
@@ -2389,7 +2423,9 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   /// Still Watching interrupts an item mid-play, so Back only answers it. The
   /// Play Next prompt stands for a finished item, so Back leaves (#2686);
   /// the exit's shutdown cancels its countdown before any await.
-  Future<void> _handleBackButton({bool navigateHome = false}) async {
+  ///
+  /// With [whatNext] that page takes the player's place.
+  Future<void> _handleBackButton({bool navigateHome = false, WhatNext? whatNext}) async {
     final acceptedExit = _routeExitOperation;
     if (acceptedExit != null) return acceptedExit;
     if (!navigateHome && _showStillWatchingPrompt) {
@@ -2400,7 +2436,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _isHandlingBack = true;
     try {
       if (!mounted) return;
-      await _exitPlayerRoute(navigateHome: navigateHome);
+      await _exitPlayerRoute(navigateHome: navigateHome, whatNext: whatNext);
     } finally {
       if (mounted && _routeExitOperation == null) _isHandlingBack = false;
     }
@@ -2417,6 +2453,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     Route<dynamic> route, {
     required bool navigateHome,
     VoidCallback? onHome,
+    WhatNext? whatNext,
   }) {
     // The navigator or the route went away on its own; nothing of ours is left.
     if (!navigator.mounted || !route.isActive) return;
@@ -2424,6 +2461,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       if (navigateHome) {
         navigator.popUntil((r) => r.isFirst);
         onHome?.call();
+      } else if (whatNext != null) {
+        unawaited(navigator.pushReplacement<void, bool>(WhatNextScreen.route(whatNext), result: true));
       } else {
         navigator.pop(true);
       }
@@ -2512,6 +2551,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _isBuffering.dispose();
     _firstFrame.dispose();
     _isExiting.dispose();
+    _castTimer?.cancel();
+    _pauseScreen.dispose();
     _chromeController.dispose();
     _toastController.dispose();
 
@@ -2533,6 +2574,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _videoFilterManager = null;
 
     _scrubPreviewSource?.dispose();
+    _forgetKeyframes();
+    _useRelay(null);
 
     SleepTimerService().unbindPlayback(this);
 

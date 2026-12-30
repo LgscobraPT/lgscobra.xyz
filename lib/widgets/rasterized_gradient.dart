@@ -2,6 +2,7 @@ import 'dart:async' show unawaited;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
 /// Paints an axis-aligned [LinearGradient] as a pre-rasterized 1-D strip
@@ -25,9 +26,12 @@ import 'package:flutter/material.dart';
 /// unchanged, as does the first frame while the strip decodes.
 class RasterizedGradient extends StatefulWidget {
   final LinearGradient gradient;
+
+  /// Takes the gradient away again, 0 to 1, without a layer of its own.
+  final ValueListenable<double>? fade;
   final Widget? child;
 
-  const RasterizedGradient({super.key, required this.gradient, this.child});
+  const RasterizedGradient({super.key, required this.gradient, this.fade, this.child});
 
   /// Bakes [gradient]'s strip ahead of time so the first build paints it
   /// instead of the shader fallback. Tests use this to guarantee they
@@ -73,7 +77,7 @@ class _RasterizedGradientState extends State<RasterizedGradient> {
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      painter: _GradientStripPainter(strip: _strip, gradient: widget.gradient),
+      painter: _GradientStripPainter(strip: _strip, gradient: widget.gradient, fade: widget.fade),
       child: widget.child,
     );
   }
@@ -82,29 +86,31 @@ class _RasterizedGradientState extends State<RasterizedGradient> {
 class _GradientStripPainter extends CustomPainter {
   final ui.Image? strip;
   final LinearGradient gradient;
+  final ValueListenable<double>? fade;
 
-  const _GradientStripPainter({required this.strip, required this.gradient});
+  const _GradientStripPainter({required this.strip, required this.gradient, this.fade}) : super(repaint: fade);
 
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     final rect = Offset.zero & size;
     final strip = this.strip;
+    final paint = Paint()..color = Color.fromRGBO(0, 0, 0, 1 - (fade?.value ?? 0).clamp(0.0, 1.0));
     if (strip == null) {
-      canvas.drawRect(rect, Paint()..shader = gradient.createShader(rect));
+      canvas.drawRect(rect, paint..shader = gradient.createShader(rect));
       return;
     }
     canvas.drawImageRect(
       strip,
       Rect.fromLTWH(0, 0, strip.width.toDouble(), strip.height.toDouble()),
       rect,
-      Paint()..filterQuality = FilterQuality.low,
+      paint..filterQuality = FilterQuality.low,
     );
   }
 
   @override
   bool shouldRepaint(_GradientStripPainter oldDelegate) =>
-      strip != oldDelegate.strip || gradient != oldDelegate.gradient;
+      strip != oldDelegate.strip || gradient != oldDelegate.gradient || fade != oldDelegate.fade;
 }
 
 abstract final class _GradientStripCache {

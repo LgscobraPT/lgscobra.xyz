@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../media/ids.dart';
-import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../../i18n/strings.g.dart';
@@ -10,20 +8,15 @@ import '../../../media/media_item_labels.dart';
 import '../../../media/media_item_types.dart';
 import '../../../providers/playback_state_provider.dart';
 import '../../../services/settings_service.dart';
-import '../../../theme/mono_tokens.dart';
 import '../../../utils/provider_extensions.dart';
 import '../../../utils/scroll_utils.dart';
-import '../../../widgets/focusable_list_tile.dart';
 import '../../../widgets/overlay_sheet.dart';
 import '../../../widgets/settings_builder.dart';
-import '../widgets/media_selector_thumbnail.dart';
-import 'base_video_control_sheet.dart';
+import 'player_card_page.dart';
+import 'player_card_parts.dart';
 import '../../optimized_media_image.dart';
 
-const _kThumbWidth = 60.0;
-const _kThumbHeight = 34.0;
-
-/// Bottom sheet for viewing and navigating the play queue
+/// The card with what plays now and next.
 class QueueSheet extends StatefulWidget {
   final Function(MediaItem) onItemSelected;
 
@@ -51,15 +44,9 @@ class _QueueSheetState extends State<QueueSheet> {
           final items = playbackState.loadedItems;
           final currentItemID = playbackState.currentPlayQueueItemID;
 
-          Widget content;
+          final Widget content;
           if (items.isEmpty) {
-            content = Padding(
-              padding: const EdgeInsets.symmetric(vertical: 32),
-              child: Center(
-                heightFactor: 1,
-                child: Text(t.videoControls.noQueueItems, style: TextStyle(color: tokens(context).textMuted)),
-              ),
-            );
+            content = PlayerCardNotice(t.videoControls.noQueueItems);
           } else {
             final currentIndex = items.indexWhere((item) => playbackState.playQueueItemIdFor(item) == currentItemID);
             _initialScroll.maybeScrollTo(currentIndex);
@@ -67,34 +54,16 @@ class _QueueSheetState extends State<QueueSheet> {
             content = ListView.builder(
               shrinkWrap: true,
               controller: _initialScroll.controller,
+              padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
               itemCount: items.length,
               itemBuilder: (context, index) {
                 final item = items[index];
-                final isCurrent = playbackState.playQueueItemIdFor(item) == currentItemID;
-
-                final primaryColor = Theme.of(context).colorScheme.primary;
-                return FocusableListTile(
+                return PlayerCardOption(
                   key: index == 0 ? _initialScroll.firstItemKey : null,
-                  leading: _buildThumbnail(context, item, isCurrent, hideSpoilers: hideSpoilers),
-                  title: Text(
-                    item.title ?? '',
-                    style: TextStyle(
-                      color: isCurrent ? primaryColor : null,
-                      fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
-                    ),
-                    maxLines: 1,
-                    overflow: .ellipsis,
-                  ),
-                  subtitle: Text(
-                    formatQueueItemSubtitle(item),
-                    style: TextStyle(
-                      color: isCurrent ? primaryColor.withValues(alpha: 0.7) : tokens(context).textMuted,
-                      fontSize: 12,
-                    ),
-                    maxLines: 1,
-                    overflow: .ellipsis,
-                  ),
-                  trailing: isCurrent ? AppIcon(Symbols.play_circle_rounded, fill: 1, color: primaryColor) : null,
+                  leading: item.thumbPath == null ? null : _buildPicture(context, item, hideSpoilers: hideSpoilers),
+                  label: item.title ?? '',
+                  detail: formatQueueItemSubtitle(item),
+                  selected: index == currentIndex,
                   onTap: () {
                     widget.onItemSelected(item);
                     OverlaySheetController.of(context).close();
@@ -104,33 +73,24 @@ class _QueueSheetState extends State<QueueSheet> {
             );
           }
 
-          return BaseVideoControlSheet(title: t.videoControls.queue, icon: Symbols.queue_rounded, child: content);
+          return PlayerCardPage(title: t.videoControls.queue, child: content);
         },
       ),
     );
   }
 
-  Widget? _buildThumbnail(BuildContext context, MediaItem item, bool isCurrent, {required bool hideSpoilers}) {
-    if (item.thumbPath == null) return null;
-
-    // Try to get client for thumbnails, may fail in offline mode
-    final client = context.tryGetMediaClientForServer(serverIdOrNull(item.serverId));
-
-    return MediaSelectorThumbnail(
-      width: _kThumbWidth,
-      height: _kThumbHeight,
+  Widget _buildPicture(BuildContext context, MediaItem item, {required bool hideSpoilers}) {
+    return PlayerCardPicture(
+      blurred: hideSpoilers && item.shouldHideSpoiler,
       thumbnail: OptimizedMediaImage.thumb(
-        client: client,
+        // May fail in offline mode.
+        client: context.tryGetMediaClientForServer(serverIdOrNull(item.serverId)),
         imagePath: item.thumbPath,
-        width: _kThumbWidth,
-        height: _kThumbHeight,
+        width: PlayerCardPicture.width,
+        height: PlayerCardPicture.height,
         fit: BoxFit.cover,
-        errorWidget: (context, url, error) =>
-            AppIcon(Symbols.image_rounded, fill: 1, color: Colors.white54, size: _kThumbHeight),
+        errorWidget: (context, url, error) => const PlayerCardPictureMissing(),
       ),
-      isCurrent: isCurrent,
-      borderColor: Theme.of(context).colorScheme.primary,
-      blurThumbnail: hideSpoilers && item.shouldHideSpoiler,
     );
   }
 }

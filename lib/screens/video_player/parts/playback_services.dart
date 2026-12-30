@@ -291,6 +291,7 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
           promptVisible: _episode.showPlayNextDialog,
           countdownActive: _episode.autoPlayTimer?.isActive == true,
         );
+        if (_endsOnWhatNext()) _filmEnding.onPosition(_currentMetadata, position, duration);
       }),
     );
   }
@@ -760,6 +761,7 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
   }
 
   void _onPlayingStateChanged(bool isPlaying) {
+    _syncPauseScreen();
     if (!isPlaying) {
       _lastPlaybackPauseAt = DateTime.now();
     }

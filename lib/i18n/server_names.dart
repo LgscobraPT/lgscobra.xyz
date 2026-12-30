@@ -59,6 +59,18 @@ Map<String, String> _table({
     for (final word in from(name)) word.toLowerCase(): to(name).first,
 };
 
+final Map<String, String> _common = {
+  for (final name in _names)
+    for (final word in name.en.followedBy(name.pt)) word.toLowerCase(): name.en.first.toLowerCase(),
+};
+
+/// One name for a genre whichever way the server writes it: its common English
+/// name in lower case, or [name] itself when it is not a known one.
+String commonServerName(String name) {
+  final word = name.trim().toLowerCase();
+  return _common[word] ?? word;
+}
+
 /// A library or genre name in the language of the app. The server knows them in
 /// one language only, whichever its owner uses. A name that is not a common
 /// word, or an app in a third language, keeps it as it is.

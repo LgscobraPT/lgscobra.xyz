@@ -15,6 +15,17 @@
     "autoplayTrailers": "Trailer auf Titelseiten",
     "autoplayTrailersHint": "Einen Ausschnitt oder Trailer im Bild abspielen, wenn du einen Film, eine Serie oder einen Anime öffnest"
   },
+  "whatNext": {
+    "watched": "Gesehen",
+    "sequel": "Die Geschichte geht weiter",
+    "saga": "Aus derselben Filmreihe",
+    "alike": "Wenn dir ${title} gefallen hat",
+    "genre": "Mehr aus ${genre}",
+    "director": "Auch von ${name}",
+    "cast": "Auch mit ${name}",
+    "watchlist": "Auf deiner Merkliste",
+    "loved": "Toll gefunden"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -843,10 +854,8 @@
     "stretch": "Strecken",
     "lockRotation": "Rotation sperren",
     "unlockRotation": "Rotation entsperren",
-    "timerActive": "Schlaftimer aktiv",
     "playbackWillPauseIn": "Wiedergabe wird in ${duration} pausiert",
     "sleepTimerEndOfVideo": "Ende des aktuellen Videos",
-    "sleepTimerStopAtHeader": "Beenden bei",
     "sleepTimerDurationHeader": "Timer",
     "playbackWillPauseAtEnd": "Wiedergabe wird am Ende dieses Videos pausiert",
     "stillWatching": "Schaust du noch?",
@@ -2442,7 +2451,17 @@
     "audioOutputSpatial": "Räumliches Audio",
     "audioOutputStereo": "Stereo",
     "audioNormalization": "Lautstärke normalisieren",
-    "audioNormalizationDisablesPassthrough": "Dekodiert Audio zu PCM; Durchleitung ist aus, solange dies aktiv ist"
+    "audioNormalizationDisablesPassthrough": "Dekodiert Audio zu PCM; Durchleitung ist aus, solange dies aktiv ist",
+    "on": "Ein",
+    "playback": "Wiedergabe",
+    "picture": "Bild",
+    "sound": "Ton",
+    "moreSpeeds": "Mehr Geschwindigkeiten",
+    "fewerSpeeds": "Weniger Geschwindigkeiten",
+    "fit": "Einpassen",
+    "fill": "Ausfüllen",
+    "subtitleSize": "Untertitelgröße",
+    "subtitleTiming": "Untertitel-Timing"
   },
   "performanceOverlay": {
     "color": "Farbe",
@@ -2849,5 +2868,40 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "pauseScreen": {
+    "title": "Wer mitspielt",
+    "close": "Zurück zum ganzen Bild",
+    "more": "Mehr mit ${name}",
+    "nothingElse": "Hier gibt es noch nichts anderes mit dieser Person.",
+    "setting": "Pausenbildschirm",
+    "settingDescription": "Pausiere einen Film oder eine Folge, um zu sehen, wer mitspielt."
+  },
+  "timePick": {
+    "homeTitle": "Wie viel Zeit hast du?",
+    "have": "Ich habe ${time}",
+    "feelLike": "und Lust auf ${mood}",
+    "until": "bis ${time}",
+    "now": "Jetzt",
+    "moods": {
+      "anything": "irgendetwas",
+      "laugh": "etwas zum Lachen",
+      "cry": "etwas zum Weinen",
+      "suspense": "Spannung",
+      "action": "Action",
+      "scare": "etwas zum Gruseln",
+      "romance": "Romantik",
+      "otherWorld": "eine andere Welt",
+      "family": "etwas für die Familie",
+      "trueStory": "eine wahre Geschichte"
+    },
+    "toSpare": "${time} übrig",
+    "left": "noch ${time}",
+    "another": "Etwas anderes",
+    "alsoOnTime": "Auch rechtzeitig zu Ende",
+    "nothing": "Nichts davon endet vor ${time}.",
+    "shortest": "Der kürzeste Titel dauert ${time}.",
+    "giveTime": "Auf ${time} stellen",
+    "failed": "Die Titel konnten nicht geladen werden."
   }
 }

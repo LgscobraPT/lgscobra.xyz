@@ -15,6 +15,17 @@
     "autoplayTrailers": "작품 페이지 예고편",
     "autoplayTrailersHint": "영화, 시리즈, 애니메이션을 열면 이미지에서 일부 장면이나 예고편을 재생합니다"
   },
+  "whatNext": {
+    "watched": "시청함",
+    "sequel": "이야기는 계속됩니다",
+    "saga": "같은 시리즈",
+    "alike": "${title} 좋아하셨다면",
+    "genre": "${genre} 더 보기",
+    "director": "${name} 감독의 다른 작품",
+    "cast": "${name} 출연작",
+    "watchlist": "내 관심 목록",
+    "loved": "정말 좋았어요"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -843,10 +854,8 @@
     "stretch": "확장",
     "lockRotation": "회전 잠금",
     "unlockRotation": "회전 잠금 해제",
-    "timerActive": "타이머 활성화됨",
     "playbackWillPauseIn": "${duration} 후 재생이 일시정지됩니다",
     "sleepTimerEndOfVideo": "현재 비디오의 끝",
-    "sleepTimerStopAtHeader": "정지 시점",
     "sleepTimerDurationHeader": "타이머",
     "playbackWillPauseAtEnd": "재생이 이 비디오의 끝에서 일시 중지됩니다",
     "stillWatching": "아직 시청 중이신가요?",
@@ -2442,7 +2451,17 @@
     "audioOutputSpatial": "공간 음향",
     "audioOutputStereo": "스테레오",
     "audioNormalization": "음량 정규화",
-    "audioNormalizationDisablesPassthrough": "오디오를 PCM으로 디코딩합니다. 켜져 있는 동안 패스스루가 꺼집니다"
+    "audioNormalizationDisablesPassthrough": "오디오를 PCM으로 디코딩합니다. 켜져 있는 동안 패스스루가 꺼집니다",
+    "on": "켜짐",
+    "playback": "재생",
+    "picture": "화면",
+    "sound": "소리",
+    "moreSpeeds": "속도 더 보기",
+    "fewerSpeeds": "속도 간단히",
+    "fit": "맞춤",
+    "fill": "채우기",
+    "subtitleSize": "자막 크기",
+    "subtitleTiming": "자막 타이밍"
   },
   "performanceOverlay": {
     "color": "색상",
@@ -2849,5 +2868,40 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "pauseScreen": {
+    "title": "출연진",
+    "close": "전체 화면으로 돌아가기",
+    "more": "${name}의 다른 작품",
+    "nothingElse": "이 사람이 나온 다른 작품이 아직 없습니다.",
+    "setting": "일시정지 화면",
+    "settingDescription": "영화나 에피소드를 일시정지하면 출연진이 표시됩니다."
+  },
+  "timePick": {
+    "homeTitle": "시간이 얼마나 있나요?",
+    "have": "시간은 ${time}",
+    "feelLike": "지금 기분은 ${mood}",
+    "until": "${time}까지",
+    "now": "지금",
+    "moods": {
+      "anything": "아무거나",
+      "laugh": "웃고 싶어요",
+      "cry": "울고 싶어요",
+      "suspense": "긴장감",
+      "action": "액션",
+      "scare": "무서운 것",
+      "romance": "로맨스",
+      "otherWorld": "다른 세계",
+      "family": "가족 영화",
+      "trueStory": "실화"
+    },
+    "toSpare": "${time} 여유",
+    "left": "${time} 남음",
+    "another": "다른 작품",
+    "alsoOnTime": "제시간에 끝나는 다른 작품",
+    "nothing": "${time} 전에 끝나는 작품이 없습니다.",
+    "shortest": "가장 짧은 작품은 ${time}입니다.",
+    "giveTime": "${time}(으)로 변경",
+    "failed": "작품을 불러오지 못했습니다."
   }
 }

@@ -15,6 +15,17 @@
     "autoplayTrailers": "Trailers nas páginas dos títulos",
     "autoplayTrailersHint": "Reproduzir um trecho ou o trailer na imagem ao abrir um filme, uma série ou um anime"
   },
+  "whatNext": {
+    "watched": "Você assistiu",
+    "sequel": "A história continua",
+    "saga": "Da mesma saga",
+    "alike": "Se você gostou de ${title}",
+    "genre": "Mais em ${genre}",
+    "director": "Também de ${name}",
+    "cast": "Também com ${name}",
+    "watchlist": "Na sua lista",
+    "loved": "Adorei"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -843,10 +854,8 @@
     "stretch": "Esticar",
     "lockRotation": "Travar rotação",
     "unlockRotation": "Destravar rotação",
-    "timerActive": "Temporizador ativo",
     "playbackWillPauseIn": "A reprodução pausará em ${duration}",
     "sleepTimerEndOfVideo": "Fim do vídeo atual",
-    "sleepTimerStopAtHeader": "Parar em",
     "sleepTimerDurationHeader": "Temporizador",
     "playbackWillPauseAtEnd": "A reprodução pausará no final deste vídeo",
     "stillWatching": "Ainda assistindo?",
@@ -2442,7 +2451,17 @@
     "audioOutputSpatial": "Áudio espacial",
     "audioOutputStereo": "Estéreo",
     "audioNormalization": "Normalizar intensidade sonora",
-    "audioNormalizationDisablesPassthrough": "Decodifica o áudio para PCM; a passagem direta fica desativada enquanto esta opção estiver ativa"
+    "audioNormalizationDisablesPassthrough": "Decodifica o áudio para PCM; a passagem direta fica desativada enquanto esta opção estiver ativa",
+    "on": "Ativado",
+    "playback": "Reprodução",
+    "picture": "Imagem",
+    "sound": "Som",
+    "moreSpeeds": "Mais velocidades",
+    "fewerSpeeds": "Menos velocidades",
+    "fit": "Ajustar",
+    "fill": "Preencher",
+    "subtitleSize": "Tamanho das legendas",
+    "subtitleTiming": "Tempo das legendas"
   },
   "performanceOverlay": {
     "color": "Cor",
@@ -2849,5 +2868,40 @@
     "open": "Ver",
     "next": "Próximo",
     "previous": "Anterior"
+  },
+  "pauseScreen": {
+    "title": "Quem está no elenco",
+    "close": "Voltar à imagem inteira",
+    "more": "Mais com ${name}",
+    "nothingElse": "Ainda não há mais nada com essa pessoa.",
+    "setting": "Tela de pausa",
+    "settingDescription": "Pause um filme ou episódio para ver quem está nele."
+  },
+  "timePick": {
+    "homeTitle": "Quanto tempo você tem?",
+    "have": "Tenho ${time}",
+    "feelLike": "e estou a fim de ${mood}",
+    "until": "até as ${time}",
+    "now": "Agora",
+    "moods": {
+      "anything": "qualquer coisa",
+      "laugh": "rir",
+      "cry": "chorar",
+      "suspense": "suspense",
+      "action": "ação",
+      "scare": "um susto",
+      "romance": "romance",
+      "otherWorld": "outro mundo",
+      "family": "um filme em família",
+      "trueStory": "uma história real"
+    },
+    "toSpare": "sobram ${time}",
+    "left": "faltam ${time}",
+    "another": "Outro",
+    "alsoOnTime": "Também terminam a tempo",
+    "nothing": "Nada assim termina antes das ${time}.",
+    "shortest": "O mais curto dura ${time}.",
+    "giveTime": "Mudar para ${time}",
+    "failed": "Não foi possível carregar os títulos."
   }
 }

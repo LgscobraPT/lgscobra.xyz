@@ -9,8 +9,14 @@ import '../utils/app_logger.dart';
 const Duration _timeout = Duration(seconds: 15);
 
 /// The keyframes of the film at [url], a stream or a downloaded file. Null when
-/// they can't be told: skips then work as they would without.
-Future<KeyframeIndex?> loadKeyframes(String url, {Map<String, String>? headers, http.Client? client}) async {
+/// they can't be told: skips then work as they would without. For
+/// [beforeLarge] see [KeyframeIndex.read].
+Future<KeyframeIndex?> loadKeyframes(
+  String url, {
+  Map<String, String>? headers,
+  http.Client? client,
+  Future<void> Function()? beforeLarge,
+}) async {
   final uri = Uri.tryParse(url);
   if (uri == null) return null;
   final started = Stopwatch()..start();
@@ -26,7 +32,7 @@ Future<KeyframeIndex?> loadKeyframes(String url, {Map<String, String>? headers, 
       final opened = file!;
       await opened.setPosition(offset);
       return opened.read(length);
-    });
+    }, beforeLarge: beforeLarge);
     appLogger.d('Keyframes: ${index?.length ?? 'none'} in ${started.elapsedMilliseconds}ms');
     return index;
   } catch (e) {

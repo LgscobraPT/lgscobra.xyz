@@ -40,6 +40,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$az cinema = _Translations$cinema$az._(_root);
+	@override late final _Translations$whatNext$az whatNext = _Translations$whatNext$az._(_root);
 	@override late final _Translations$app$az app = _Translations$app$az._(_root);
 	@override late final _Translations$appIcon$az appIcon = _Translations$appIcon$az._(_root);
 	@override late final _Translations$auth$az auth = _Translations$auth$az._(_root);
@@ -95,6 +96,8 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$az seerr = _Translations$seerr$az._(_root);
 	@override late final _Translations$services$az services = _Translations$services$az._(_root);
 	@override late final _Translations$addServer$az addServer = _Translations$addServer$az._(_root);
+	@override late final _Translations$pauseScreen$az pauseScreen = _Translations$pauseScreen$az._(_root);
+	@override late final _Translations$timePick$az timePick = _Translations$timePick$az._(_root);
 }
 
 // Path: cinema
@@ -106,6 +109,24 @@ class _Translations$cinema$az extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Səhifələrdə treylerlər';
 	@override String get autoplayTrailersHint => 'Film, serial və ya anime açılanda şəkildə bir parça və ya treyler oynat';
+}
+
+// Path: whatNext
+class _Translations$whatNext$az extends Translations$whatNext$en {
+	_Translations$whatNext$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Baxdınız';
+	@override String get sequel => 'Hekayə davam edir';
+	@override String get saga => 'Eyni seriyadan';
+	@override String alike({required Object title}) => '${title} xoşunuza gəldisə';
+	@override String genre({required Object genre}) => '${genre} janrında daha çox';
+	@override String director({required Object name}) => 'Eyni rejissor: ${name}';
+	@override String cast({required Object name}) => 'Eyni aktyor: ${name}';
+	@override String get watchlist => 'Siyahınızdadır';
+	@override String get loved => 'Çox bəyəndim';
 }
 
 // Path: app
@@ -951,10 +972,8 @@ class _Translations$videoControls$az extends Translations$videoControls$en {
 	@override String get stretch => 'Gərmək';
 	@override String get lockRotation => 'Dönməni kilidlə';
 	@override String get unlockRotation => 'Dönmə kilidini aç';
-	@override String get timerActive => 'Taymer aktivdir';
 	@override String playbackWillPauseIn({required Object duration}) => 'Oynatma ${duration} sonra fasilə olunacaq';
 	@override String get sleepTimerEndOfVideo => 'Cari videonun sonu';
-	@override String get sleepTimerStopAtHeader => 'Dayanma vaxtı';
 	@override String get sleepTimerDurationHeader => 'Taymer';
 	@override String get playbackWillPauseAtEnd => 'Oynatma bu videonun sonunda fasilə olunacaq';
 	@override String get stillWatching => 'Hələ də baxırsınız?';
@@ -2138,6 +2157,16 @@ class _Translations$videoSettings$az extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => 'Stereo';
 	@override String get audioNormalization => 'Səsin gurluğunu normallaşdır';
 	@override String get audioNormalizationDisablesPassthrough => 'Səsi PCM-ə dekodlayır; bu aktivkən birbaşa ötürmə söndürülür';
+	@override String get on => 'Aktiv';
+	@override String get playback => 'Oxutma';
+	@override String get picture => 'Görüntü';
+	@override String get sound => 'Səs';
+	@override String get moreSpeeds => 'Daha çox sürət';
+	@override String get fewerSpeeds => 'Daha az sürət';
+	@override String get fit => 'Sığdır';
+	@override String get fill => 'Doldur';
+	@override String get subtitleSize => 'Altyazı ölçüsü';
+	@override String get subtitleTiming => 'Altyazı vaxtı';
 }
 
 // Path: performanceOverlay
@@ -2500,6 +2529,44 @@ class _Translations$addServer$az extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => 'Server başqa hosta yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.';
 	@override String get redirectInsecure => 'Server HTTPS-dən təhlükəsiz olmayan URL-ə yönləndirdi';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Server dəstəklənməyən URL-ə yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.';
+}
+
+// Path: pauseScreen
+class _Translations$pauseScreen$az extends Translations$pauseScreen$en {
+	_Translations$pauseScreen$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kimlər oynayır';
+	@override String get close => 'Bütün görüntüyə qayıt';
+	@override String more({required Object name}) => '${name} ilə daha çox';
+	@override String get nothingElse => 'Bu şəxslə hələ başqa heç nə yoxdur.';
+	@override String get setting => 'Fasilə ekranı';
+	@override String get settingDescription => 'Kimlərin oynadığını görmək üçün filmi və ya bölümü dayandırın.';
+}
+
+// Path: timePick
+class _Translations$timePick$az extends Translations$timePick$en {
+	_Translations$timePick$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Nə qədər vaxtın var?';
+	@override String have({required Object time}) => '${time} vaxtım var';
+	@override String feelLike({required Object mood}) => 'və könlüm ${mood} istəyir';
+	@override String until({required Object time}) => 'saat ${time} qədər';
+	@override String get now => 'İndi';
+	@override late final _Translations$timePick$moods$az moods = _Translations$timePick$moods$az._(_root);
+	@override String toSpare({required Object time}) => '${time} artıq qalır';
+	@override String left({required Object time}) => '${time} qalıb';
+	@override String get another => 'Başqası';
+	@override String get alsoOnTime => 'Bunlar da vaxtında bitir';
+	@override String nothing({required Object time}) => 'Belə heç nə saat ${time} olmadan bitmir.';
+	@override String shortest({required Object time}) => 'Ən qısası ${time} çəkir.';
+	@override String giveTime({required Object time}) => '${time} et';
+	@override String get failed => 'Başlıqlar yüklənmədi.';
 }
 
 // Path: appIcon.names
@@ -3433,6 +3500,25 @@ class _Translations$services$libraryFilter$az extends Translations$services$libr
 	@override String get noLibraries => 'Kitabxana yoxdur';
 }
 
+// Path: timePick.moods
+class _Translations$timePick$moods$az extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'nə olsa';
+	@override String get laugh => 'gülmək';
+	@override String get cry => 'bir az ağlamaq';
+	@override String get suspense => 'gərginlik';
+	@override String get action => 'döyüş';
+	@override String get scare => 'qorxmaq';
+	@override String get romance => 'romantika';
+	@override String get otherWorld => 'başqa bir dünya';
+	@override String get family => 'ailəvi film';
+	@override String get trueStory => 'real hekayə';
+}
+
 /// The flat map containing all translations for locale <az>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3443,6 +3529,15 @@ extension on TranslationsAz {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Səhifələrdə treylerlər',
 			'cinema.autoplayTrailersHint' => 'Film, serial və ya anime açılanda şəkildə bir parça və ya treyler oynat',
+			'whatNext.watched' => 'Baxdınız',
+			'whatNext.sequel' => 'Hekayə davam edir',
+			'whatNext.saga' => 'Eyni seriyadan',
+			'whatNext.alike' => ({required Object title}) => '${title} xoşunuza gəldisə',
+			'whatNext.genre' => ({required Object genre}) => '${genre} janrında daha çox',
+			'whatNext.director' => ({required Object name}) => 'Eyni rejissor: ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Eyni aktyor: ${name}',
+			'whatNext.watchlist' => 'Siyahınızdadır',
+			'whatNext.loved' => 'Çox bəyəndim',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Tətbiq ikonu',
 			'appIcon.defaultIcon' => 'Defolt',
@@ -3944,6 +4039,8 @@ extension on TranslationsAz {
 			'themeEditor.title' => 'Xüsusi mövzu',
 			'themeEditor.startFrom' => 'Başlanğıc mövzu',
 			'themeEditor.startFromDescription' => 'Bütün rəngləri başqa mövzudan kopyala',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Rənglər',
 			'themeEditor.preview' => 'Önizləmə',
 			'themeEditor.slots.bg' => 'Arxa fon',
@@ -3953,8 +4050,6 @@ extension on TranslationsAz {
 			'themeEditor.slots.textMuted' => 'Köməkçi mətn',
 			'themeEditor.slots.accent' => 'Vurğu',
 			'themeEditor.opacity' => 'Şəffaflıq',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB və ya #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Digər mövzulardan',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme}: ${color}',
@@ -4204,10 +4299,8 @@ extension on TranslationsAz {
 			'videoControls.stretch' => 'Gərmək',
 			'videoControls.lockRotation' => 'Dönməni kilidlə',
 			'videoControls.unlockRotation' => 'Dönmə kilidini aç',
-			'videoControls.timerActive' => 'Taymer aktivdir',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'Oynatma ${duration} sonra fasilə olunacaq',
 			'videoControls.sleepTimerEndOfVideo' => 'Cari videonun sonu',
-			'videoControls.sleepTimerStopAtHeader' => 'Dayanma vaxtı',
 			'videoControls.sleepTimerDurationHeader' => 'Taymer',
 			'videoControls.playbackWillPauseAtEnd' => 'Oynatma bu videonun sonunda fasilə olunacaq',
 			'videoControls.stillWatching' => 'Hələ də baxırsınız?',
@@ -4460,6 +4553,8 @@ extension on TranslationsAz {
 			'profiles.continueButton' => 'Davam et',
 			'profiles.pinsDontMatch' => 'PIN-lər uyğun gəlmir',
 			'profiles.tokenIdentityMismatch' => 'Plex profil tokeni gözlənilməyən serveri müəyyən etdi',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => 'Qoşulmalar',
 			'connections.addConnection' => 'Qoşulma əlavə et',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex ilə daxil olun və ya Jellyfin yaxud Emby serverinə qoşulun',
@@ -4467,8 +4562,6 @@ extension on TranslationsAz {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} üçün seansın vaxtı bitdi',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} server üçün seansın vaxtı bitdi',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} bu hesaba girişi rədd etdi',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} server bu hesaba girişi rədd etdi',
 			'connections.signInAgain' => 'Yenidən daxil ol',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} qoşulmasını düzəliş et',
@@ -4974,6 +5067,8 @@ extension on TranslationsAz {
 			'liveTv.manageRecording' => 'Yazmanı idarə et',
 			'liveTv.cancelRecording' => 'Yazmanı ləğv et',
 			'liveTv.cancelRecordingTitle' => 'Bu yazma ləğv edilsin?',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} artıq yazılmayacaq.',
 			'liveTv.deleteRule' => 'Qaydanı sil',
 			'liveTv.deleteRuleTitle' => 'Yazma qaydası silinsin?',
@@ -4981,8 +5076,6 @@ extension on TranslationsAz {
 			'liveTv.recordingScheduled' => 'Yazma planlaşdırıldı',
 			'liveTv.alreadyScheduled' => 'Bu proqram artıq planlaşdırılıb',
 			'liveTv.dvrAdminRequired' => 'DVR tənzimləmələri inzibatçı hesabı tələb edir',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Yazma planlaşdırıla bilmədi',
 			'liveTv.recordingTargetMissing' => 'Yazma kitabxanası müəyyən edilə bilmədi',
 			'liveTv.recordNotAvailable' => 'Bu proqram üçün yazma əlçatan deyil',
@@ -5468,6 +5561,16 @@ extension on TranslationsAz {
 			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Səsin gurluğunu normallaşdır',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Səsi PCM-ə dekodlayır; bu aktivkən birbaşa ötürmə söndürülür',
+			'videoSettings.on' => 'Aktiv',
+			'videoSettings.playback' => 'Oxutma',
+			'videoSettings.picture' => 'Görüntü',
+			'videoSettings.sound' => 'Səs',
+			'videoSettings.moreSpeeds' => 'Daha çox sürət',
+			'videoSettings.fewerSpeeds' => 'Daha az sürət',
+			'videoSettings.fit' => 'Sığdır',
+			'videoSettings.fill' => 'Doldur',
+			'videoSettings.subtitleSize' => 'Altyazı ölçüsü',
+			'videoSettings.subtitleTiming' => 'Altyazı vaxtı',
 			'performanceOverlay.color' => 'Rəng',
 			'performanceOverlay.performance' => 'Məhsuldarlıq',
 			'performanceOverlay.buffer' => 'Bufer',
@@ -5478,6 +5581,8 @@ extension on TranslationsAz {
 			'performanceOverlay.passthrough' => 'Birbaşa ötürmə',
 			'performanceOverlay.aspect' => 'Nisbət',
 			'performanceOverlay.rotation' => 'Dönmə',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'DV mənbəyi',
 			'performanceOverlay.dvPath' => 'DV yolu',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision çözücüsü',
@@ -5495,8 +5600,6 @@ extension on TranslationsAz {
 			'performanceOverlay.primaries' => 'Əsas rənglər',
 			'performanceOverlay.transfer' => 'Ötürmə',
 			'performanceOverlay.renderFps' => 'Emal FPS-i',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Ekran FPS-i',
 			'performanceOverlay.avSync' => 'A/V Eyniləşdirilməsi',
 			'performanceOverlay.dropped' => 'İtirilmiş kadrlar',
@@ -5775,6 +5878,35 @@ extension on TranslationsAz {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Server başqa hosta yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.',
 			'addServer.redirectInsecure' => 'Server HTTPS-dən təhlükəsiz olmayan URL-ə yönləndirdi',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Server dəstəklənməyən URL-ə yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.',
+			'pauseScreen.title' => 'Kimlər oynayır',
+			'pauseScreen.close' => 'Bütün görüntüyə qayıt',
+			'pauseScreen.more' => ({required Object name}) => '${name} ilə daha çox',
+			'pauseScreen.nothingElse' => 'Bu şəxslə hələ başqa heç nə yoxdur.',
+			'pauseScreen.setting' => 'Fasilə ekranı',
+			'pauseScreen.settingDescription' => 'Kimlərin oynadığını görmək üçün filmi və ya bölümü dayandırın.',
+			'timePick.homeTitle' => 'Nə qədər vaxtın var?',
+			'timePick.have' => ({required Object time}) => '${time} vaxtım var',
+			'timePick.feelLike' => ({required Object mood}) => 'və könlüm ${mood} istəyir',
+			'timePick.until' => ({required Object time}) => 'saat ${time} qədər',
+			'timePick.now' => 'İndi',
+			'timePick.moods.anything' => 'nə olsa',
+			'timePick.moods.laugh' => 'gülmək',
+			'timePick.moods.cry' => 'bir az ağlamaq',
+			'timePick.moods.suspense' => 'gərginlik',
+			'timePick.moods.action' => 'döyüş',
+			'timePick.moods.scare' => 'qorxmaq',
+			'timePick.moods.romance' => 'romantika',
+			'timePick.moods.otherWorld' => 'başqa bir dünya',
+			'timePick.moods.family' => 'ailəvi film',
+			'timePick.moods.trueStory' => 'real hekayə',
+			'timePick.toSpare' => ({required Object time}) => '${time} artıq qalır',
+			'timePick.left' => ({required Object time}) => '${time} qalıb',
+			'timePick.another' => 'Başqası',
+			'timePick.alsoOnTime' => 'Bunlar da vaxtında bitir',
+			'timePick.nothing' => ({required Object time}) => 'Belə heç nə saat ${time} olmadan bitmir.',
+			'timePick.shortest' => ({required Object time}) => 'Ən qısası ${time} çəkir.',
+			'timePick.giveTime' => ({required Object time}) => '${time} et',
+			'timePick.failed' => 'Başlıqlar yüklənmədi.',
 			_ => null,
 		};
 	}

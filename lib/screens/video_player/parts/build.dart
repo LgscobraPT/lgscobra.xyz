@@ -236,7 +236,8 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
               // macOS PiP placeholder — video is in PiP window, show background with icon
               // Placed before Video so controls render on top
               if (Platform.isMacOS) const VideoPlayerMacPipPlaceholder(),
-              Center(
+              _withPauseScreen(
+                context,
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final newSize = Size(constraints.maxWidth, constraints.maxHeight);
@@ -310,7 +311,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                         onTogglePIPMode: _togglePIPMode,
                         boxFitMode: _videoFilterManager?.boxFitMode ?? 0,
                         videoZoomScale: _videoFilterManager?.zoomScale ?? 1.0,
-                        onCycleBoxFitMode: _visualEffects.cycleBoxFitMode,
+                        onBoxFitModeChanged: _visualEffects.chooseBoxFitMode,
                         onVideoZoomChanged: _visualEffects.setZoom,
                         onZoomIn: _visualEffects.zoomIn,
                         onZoomOut: _visualEffects.zoomOut,
@@ -322,9 +323,10 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                         onSecondarySubtitleTrackChanged: _onSecondarySubtitleTrackChanged,
                         onSeekRequested: _seekPlayback,
                         aimSeek: _aimSeek,
+                        onTimelineHover: _warmSeek,
                         onRateRequested: _setPlaybackRate,
                         onPlayPauseRequested: _handleControlsTransport,
-                        onBack: _handleBackButton,
+                        onBack: () => unawaited(_leaveByChoice()),
                         onReachedEnd: canEndItem
                             ? ({required skipAutoPlayCountdown}) =>
                                   unawaited(_finishItem(skipAutoPlayCountdown: skipAutoPlayCountdown))
@@ -352,6 +354,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                             ? _visualEffects.toggleAmbientLighting
                             : null,
                         toastController: _toastController,
+                        pauseScreen: _pauseScreen,
                       ),
                     );
                   },

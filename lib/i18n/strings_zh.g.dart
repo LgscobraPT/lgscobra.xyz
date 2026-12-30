@@ -40,6 +40,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final Translations$cinema$zh cinema = Translations$cinema$zh.internal(_root);
+	@override late final Translations$whatNext$zh whatNext = Translations$whatNext$zh.internal(_root);
 	@override late final Translations$app$zh app = Translations$app$zh.internal(_root);
 	@override late final Translations$appIcon$zh appIcon = Translations$appIcon$zh.internal(_root);
 	@override late final Translations$auth$zh auth = Translations$auth$zh.internal(_root);
@@ -95,6 +96,8 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$seerr$zh seerr = Translations$seerr$zh.internal(_root);
 	@override late final Translations$services$zh services = Translations$services$zh.internal(_root);
 	@override late final Translations$addServer$zh addServer = Translations$addServer$zh.internal(_root);
+	@override late final Translations$pauseScreen$zh pauseScreen = Translations$pauseScreen$zh.internal(_root);
+	@override late final Translations$timePick$zh timePick = Translations$timePick$zh.internal(_root);
 }
 
 // Path: cinema
@@ -106,6 +109,24 @@ class Translations$cinema$zh extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => '作品页面预告片';
 	@override String get autoplayTrailersHint => '打开电影、剧集或动漫时在画面中播放片段或预告片';
+}
+
+// Path: whatNext
+class Translations$whatNext$zh extends Translations$whatNext$en {
+	Translations$whatNext$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => '你看完了';
+	@override String get sequel => '故事仍在继续';
+	@override String get saga => '同一系列';
+	@override String alike({required Object title}) => '如果你喜欢《${title}》';
+	@override String genre({required Object genre}) => '更多${genre}';
+	@override String director({required Object name}) => '同为 ${name} 执导';
+	@override String cast({required Object name}) => '同有 ${name} 出演';
+	@override String get watchlist => '在你的待看列表中';
+	@override String get loved => '很喜欢';
 }
 
 // Path: app
@@ -948,10 +969,8 @@ class Translations$videoControls$zh extends Translations$videoControls$en {
 	@override String get stretch => '拉伸';
 	@override String get lockRotation => '锁定旋转';
 	@override String get unlockRotation => '解锁旋转';
-	@override String get timerActive => '定时器已激活';
 	@override String playbackWillPauseIn({required Object duration}) => '播放将在 ${duration} 后暂停';
 	@override String get sleepTimerEndOfVideo => '当前视频结束时';
-	@override String get sleepTimerStopAtHeader => '停止于';
 	@override String get sleepTimerDurationHeader => '定时器';
 	@override String get playbackWillPauseAtEnd => '播放将在此视频结束时暂停';
 	@override String get stillWatching => '还在看吗？';
@@ -2128,6 +2147,16 @@ class Translations$videoSettings$zh extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => '立体声';
 	@override String get audioNormalization => '响度标准化';
 	@override String get audioNormalizationDisablesPassthrough => '将音频解码为 PCM；开启时直通关闭';
+	@override String get on => '开';
+	@override String get playback => '播放';
+	@override String get picture => '画面';
+	@override String get sound => '声音';
+	@override String get moreSpeeds => '更多速度';
+	@override String get fewerSpeeds => '收起速度';
+	@override String get fit => '适应';
+	@override String get fill => '填充';
+	@override String get subtitleSize => '字幕大小';
+	@override String get subtitleTiming => '字幕时间';
 }
 
 // Path: performanceOverlay
@@ -2490,6 +2519,44 @@ class Translations$addServer$zh extends Translations$addServer$en {
 	@override String redirectDifferentHost({required Object product}) => '服务器重定向到了其他主机。请直接输入最终的 ${product} URL。';
 	@override String get redirectInsecure => '服务器从 HTTPS 重定向到了不安全的 URL';
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '服务器重定向到了不受支持的 URL。请直接输入最终的 ${product} URL。';
+}
+
+// Path: pauseScreen
+class Translations$pauseScreen$zh extends Translations$pauseScreen$en {
+	Translations$pauseScreen$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '演员阵容';
+	@override String get close => '返回完整画面';
+	@override String more({required Object name}) => '${name}的更多作品';
+	@override String get nothingElse => '这里还没有此人的其他作品。';
+	@override String get setting => '暂停画面';
+	@override String get settingDescription => '暂停电影或剧集即可查看演员阵容。';
+}
+
+// Path: timePick
+class Translations$timePick$zh extends Translations$timePick$en {
+	Translations$timePick$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => '你有多少时间？';
+	@override String have({required Object time}) => '我有${time}';
+	@override String feelLike({required Object mood}) => '想看${mood}';
+	@override String until({required Object time}) => '到${time}';
+	@override String get now => '现在';
+	@override late final Translations$timePick$moods$zh moods = Translations$timePick$moods$zh.internal(_root);
+	@override String toSpare({required Object time}) => '还余${time}';
+	@override String left({required Object time}) => '还剩${time}';
+	@override String get another => '换一个';
+	@override String get alsoOnTime => '这些也能按时看完';
+	@override String nothing({required Object time}) => '没有这类影片能在${time}前结束。';
+	@override String shortest({required Object time}) => '最短的一部要${time}。';
+	@override String giveTime({required Object time}) => '改为${time}';
+	@override String get failed => '无法加载影片。';
 }
 
 // Path: appIcon.names
@@ -3421,6 +3488,25 @@ class Translations$services$libraryFilter$zh extends Translations$services$libra
 	@override String get noLibraries => '没有可用的媒体库';
 }
 
+// Path: timePick.moods
+class Translations$timePick$moods$zh extends Translations$timePick$moods$en {
+	Translations$timePick$moods$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => '什么都行';
+	@override String get laugh => '好笑的';
+	@override String get cry => '感人的';
+	@override String get suspense => '悬疑的';
+	@override String get action => '动作片';
+	@override String get scare => '吓人的';
+	@override String get romance => '爱情片';
+	@override String get otherWorld => '另一个世界';
+	@override String get family => '合家欢的';
+	@override String get trueStory => '真实故事';
+}
+
 /// The flat map containing all translations for locale <zh>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3431,6 +3517,15 @@ extension on TranslationsZh {
 		return switch (path) {
 			'cinema.autoplayTrailers' => '作品页面预告片',
 			'cinema.autoplayTrailersHint' => '打开电影、剧集或动漫时在画面中播放片段或预告片',
+			'whatNext.watched' => '你看完了',
+			'whatNext.sequel' => '故事仍在继续',
+			'whatNext.saga' => '同一系列',
+			'whatNext.alike' => ({required Object title}) => '如果你喜欢《${title}》',
+			'whatNext.genre' => ({required Object genre}) => '更多${genre}',
+			'whatNext.director' => ({required Object name}) => '同为 ${name} 执导',
+			'whatNext.cast' => ({required Object name}) => '同有 ${name} 出演',
+			'whatNext.watchlist' => '在你的待看列表中',
+			'whatNext.loved' => '很喜欢',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => '应用图标',
 			'appIcon.defaultIcon' => '默认',
@@ -3932,6 +4027,8 @@ extension on TranslationsZh {
 			'themeEditor.title' => '自定义主题',
 			'themeEditor.startFrom' => '从现有主题开始',
 			'themeEditor.startFromDescription' => '从其他主题复制所有颜色',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => '颜色',
 			'themeEditor.preview' => '预览',
 			'themeEditor.slots.bg' => '背景',
@@ -3941,8 +4038,6 @@ extension on TranslationsZh {
 			'themeEditor.slots.textMuted' => '次要文字',
 			'themeEditor.slots.accent' => '强调色',
 			'themeEditor.opacity' => '不透明度',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB 或 #AARRGGBB',
 			'themeEditor.fromOtherThemes' => '来自其他主题',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} · ${color}',
@@ -4192,10 +4287,8 @@ extension on TranslationsZh {
 			'videoControls.stretch' => '拉伸',
 			'videoControls.lockRotation' => '锁定旋转',
 			'videoControls.unlockRotation' => '解锁旋转',
-			'videoControls.timerActive' => '定时器已激活',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => '播放将在 ${duration} 后暂停',
 			'videoControls.sleepTimerEndOfVideo' => '当前视频结束时',
-			'videoControls.sleepTimerStopAtHeader' => '停止于',
 			'videoControls.sleepTimerDurationHeader' => '定时器',
 			'videoControls.playbackWillPauseAtEnd' => '播放将在此视频结束时暂停',
 			'videoControls.stillWatching' => '还在看吗？',
@@ -4448,6 +4541,8 @@ extension on TranslationsZh {
 			'profiles.continueButton' => '继续',
 			'profiles.pinsDontMatch' => 'PIN 不匹配',
 			'profiles.tokenIdentityMismatch' => 'Plex 用户资料令牌解析到了非预期服务器',
+			_ => null,
+		} ?? switch (path) {
 			'connections.sectionTitle' => '连接',
 			'connections.addConnection' => '添加连接',
 			'connections.addConnectionSubtitleNoProfile' => '使用 Plex 登录，或连接 Jellyfin 或 Emby 服务器',
@@ -4455,8 +4550,6 @@ extension on TranslationsZh {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} 的会话已过期',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} 个服务器的会话已过期',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} 拒绝此账户访问',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} 台服务器拒绝此账户访问',
 			'connections.signInAgain' => '重新登录',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '编辑 ${product} 连接',
@@ -4962,6 +5055,8 @@ extension on TranslationsZh {
 			'liveTv.manageRecording' => '管理录制',
 			'liveTv.cancelRecording' => '取消录制',
 			'liveTv.cancelRecordingTitle' => '取消此次录制？',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '将不再录制 ${title}。',
 			'liveTv.deleteRule' => '删除规则',
 			'liveTv.deleteRuleTitle' => '删除录制规则？',
@@ -4969,8 +5064,6 @@ extension on TranslationsZh {
 			'liveTv.recordingScheduled' => '录制已安排',
 			'liveTv.alreadyScheduled' => '此节目已安排录制',
 			'liveTv.dvrAdminRequired' => 'DVR 设置需要管理员账户',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => '无法安排录制',
 			'liveTv.recordingTargetMissing' => '无法确定录制库',
 			'liveTv.recordNotAvailable' => '此节目无法录制',
@@ -5456,6 +5549,16 @@ extension on TranslationsZh {
 			'videoSettings.audioOutputStereo' => '立体声',
 			'videoSettings.audioNormalization' => '响度标准化',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '将音频解码为 PCM；开启时直通关闭',
+			'videoSettings.on' => '开',
+			'videoSettings.playback' => '播放',
+			'videoSettings.picture' => '画面',
+			'videoSettings.sound' => '声音',
+			'videoSettings.moreSpeeds' => '更多速度',
+			'videoSettings.fewerSpeeds' => '收起速度',
+			'videoSettings.fit' => '适应',
+			'videoSettings.fill' => '填充',
+			'videoSettings.subtitleSize' => '字幕大小',
+			'videoSettings.subtitleTiming' => '字幕时间',
 			'performanceOverlay.color' => '颜色',
 			'performanceOverlay.performance' => '性能',
 			'performanceOverlay.buffer' => '缓冲',
@@ -5466,6 +5569,8 @@ extension on TranslationsZh {
 			'performanceOverlay.passthrough' => '直通',
 			'performanceOverlay.aspect' => '宽高比',
 			'performanceOverlay.rotation' => '旋转',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvSource' => 'DV 来源',
 			'performanceOverlay.dvPath' => 'DV 路径',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision 解码器',
@@ -5483,8 +5588,6 @@ extension on TranslationsZh {
 			'performanceOverlay.primaries' => '基色',
 			'performanceOverlay.transfer' => '传递特性',
 			'performanceOverlay.renderFps' => '渲染 FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => '显示 FPS',
 			'performanceOverlay.avSync' => 'A/V 同步',
 			'performanceOverlay.dropped' => '丢帧',
@@ -5763,6 +5866,35 @@ extension on TranslationsZh {
 			'addServer.redirectDifferentHost' => ({required Object product}) => '服务器重定向到了其他主机。请直接输入最终的 ${product} URL。',
 			'addServer.redirectInsecure' => '服务器从 HTTPS 重定向到了不安全的 URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => '服务器重定向到了不受支持的 URL。请直接输入最终的 ${product} URL。',
+			'pauseScreen.title' => '演员阵容',
+			'pauseScreen.close' => '返回完整画面',
+			'pauseScreen.more' => ({required Object name}) => '${name}的更多作品',
+			'pauseScreen.nothingElse' => '这里还没有此人的其他作品。',
+			'pauseScreen.setting' => '暂停画面',
+			'pauseScreen.settingDescription' => '暂停电影或剧集即可查看演员阵容。',
+			'timePick.homeTitle' => '你有多少时间？',
+			'timePick.have' => ({required Object time}) => '我有${time}',
+			'timePick.feelLike' => ({required Object mood}) => '想看${mood}',
+			'timePick.until' => ({required Object time}) => '到${time}',
+			'timePick.now' => '现在',
+			'timePick.moods.anything' => '什么都行',
+			'timePick.moods.laugh' => '好笑的',
+			'timePick.moods.cry' => '感人的',
+			'timePick.moods.suspense' => '悬疑的',
+			'timePick.moods.action' => '动作片',
+			'timePick.moods.scare' => '吓人的',
+			'timePick.moods.romance' => '爱情片',
+			'timePick.moods.otherWorld' => '另一个世界',
+			'timePick.moods.family' => '合家欢的',
+			'timePick.moods.trueStory' => '真实故事',
+			'timePick.toSpare' => ({required Object time}) => '还余${time}',
+			'timePick.left' => ({required Object time}) => '还剩${time}',
+			'timePick.another' => '换一个',
+			'timePick.alsoOnTime' => '这些也能按时看完',
+			'timePick.nothing' => ({required Object time}) => '没有这类影片能在${time}前结束。',
+			'timePick.shortest' => ({required Object time}) => '最短的一部要${time}。',
+			'timePick.giveTime' => ({required Object time}) => '改为${time}',
+			'timePick.failed' => '无法加载影片。',
 			_ => null,
 		};
 	}

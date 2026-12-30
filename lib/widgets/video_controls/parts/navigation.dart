@@ -29,6 +29,7 @@ extension _PlexVideoControlsNavigationMethods on _PlexVideoControlsState {
         onSeekEnd: _finalizeSeek,
         onScrubStart: _holdTimelineScrub,
         onScrubEnd: _releaseTimelineScrub,
+        onTimelineHover: widget.canControl ? widget.onTimelineHover : null,
         onSeekRequested: _seekToChapterStart,
         aimStep: _aimStep,
         getReplayIcon: getReplayIcon,

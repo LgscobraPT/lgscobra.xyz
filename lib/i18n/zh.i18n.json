@@ -15,6 +15,17 @@
     "autoplayTrailers": "作品页面预告片",
     "autoplayTrailersHint": "打开电影、剧集或动漫时在画面中播放片段或预告片"
   },
+  "whatNext": {
+    "watched": "你看完了",
+    "sequel": "故事仍在继续",
+    "saga": "同一系列",
+    "alike": "如果你喜欢《${title}》",
+    "genre": "更多${genre}",
+    "director": "同为 ${name} 执导",
+    "cast": "同有 ${name} 出演",
+    "watchlist": "在你的待看列表中",
+    "loved": "很喜欢"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -843,10 +854,8 @@
     "stretch": "拉伸",
     "lockRotation": "锁定旋转",
     "unlockRotation": "解锁旋转",
-    "timerActive": "定时器已激活",
     "playbackWillPauseIn": "播放将在 ${duration} 后暂停",
     "sleepTimerEndOfVideo": "当前视频结束时",
-    "sleepTimerStopAtHeader": "停止于",
     "sleepTimerDurationHeader": "定时器",
     "playbackWillPauseAtEnd": "播放将在此视频结束时暂停",
     "stillWatching": "还在看吗？",
@@ -2442,7 +2451,17 @@
     "audioOutputSpatial": "空间音频",
     "audioOutputStereo": "立体声",
     "audioNormalization": "响度标准化",
-    "audioNormalizationDisablesPassthrough": "将音频解码为 PCM；开启时直通关闭"
+    "audioNormalizationDisablesPassthrough": "将音频解码为 PCM；开启时直通关闭",
+    "on": "开",
+    "playback": "播放",
+    "picture": "画面",
+    "sound": "声音",
+    "moreSpeeds": "更多速度",
+    "fewerSpeeds": "收起速度",
+    "fit": "适应",
+    "fill": "填充",
+    "subtitleSize": "字幕大小",
+    "subtitleTiming": "字幕时间"
   },
   "performanceOverlay": {
     "color": "颜色",
@@ -2849,5 +2868,40 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "pauseScreen": {
+    "title": "演员阵容",
+    "close": "返回完整画面",
+    "more": "${name}的更多作品",
+    "nothingElse": "这里还没有此人的其他作品。",
+    "setting": "暂停画面",
+    "settingDescription": "暂停电影或剧集即可查看演员阵容。"
+  },
+  "timePick": {
+    "homeTitle": "你有多少时间？",
+    "have": "我有${time}",
+    "feelLike": "想看${mood}",
+    "until": "到${time}",
+    "now": "现在",
+    "moods": {
+      "anything": "什么都行",
+      "laugh": "好笑的",
+      "cry": "感人的",
+      "suspense": "悬疑的",
+      "action": "动作片",
+      "scare": "吓人的",
+      "romance": "爱情片",
+      "otherWorld": "另一个世界",
+      "family": "合家欢的",
+      "trueStory": "真实故事"
+    },
+    "toSpare": "还余${time}",
+    "left": "还剩${time}",
+    "another": "换一个",
+    "alsoOnTime": "这些也能按时看完",
+    "nothing": "没有这类影片能在${time}前结束。",
+    "shortest": "最短的一部要${time}。",
+    "giveTime": "改为${time}",
+    "failed": "无法加载影片。"
   }
 }

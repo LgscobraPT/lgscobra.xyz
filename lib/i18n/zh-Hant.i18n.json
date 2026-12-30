@@ -15,6 +15,17 @@
     "autoplayTrailers": "作品頁面預告片",
     "autoplayTrailersHint": "開啟電影、影集或動漫時，在畫面中播放片段或預告片"
   },
+  "whatNext": {
+    "watched": "你看完了",
+    "sequel": "故事仍在繼續",
+    "saga": "同一系列",
+    "alike": "如果你喜歡《${title}》",
+    "genre": "更多${genre}",
+    "director": "同為 ${name} 執導",
+    "cast": "同有 ${name} 演出",
+    "watchlist": "在你的待看清單中",
+    "loved": "很喜歡"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -843,10 +854,8 @@
     "stretch": "拉伸",
     "lockRotation": "鎖定旋轉",
     "unlockRotation": "解除鎖定旋轉",
-    "timerActive": "計時器已啟動",
     "playbackWillPauseIn": "播放將在 ${duration} 後暫停",
     "sleepTimerEndOfVideo": "目前影片結束時",
-    "sleepTimerStopAtHeader": "停止於",
     "sleepTimerDurationHeader": "計時器",
     "playbackWillPauseAtEnd": "播放將在此影片結束時暫停",
     "stillWatching": "您還在觀看嗎？",
@@ -2442,7 +2451,17 @@
     "audioOutputSpatial": "空間音訊",
     "audioOutputStereo": "立體聲",
     "audioNormalization": "音量標準化",
-    "audioNormalizationDisablesPassthrough": "將音訊解碼為 PCM；開啟時直通關閉"
+    "audioNormalizationDisablesPassthrough": "將音訊解碼為 PCM；開啟時直通關閉",
+    "on": "開",
+    "playback": "播放",
+    "picture": "畫面",
+    "sound": "聲音",
+    "moreSpeeds": "更多速度",
+    "fewerSpeeds": "收起速度",
+    "fit": "適應",
+    "fill": "填滿",
+    "subtitleSize": "字幕大小",
+    "subtitleTiming": "字幕時間"
   },
   "performanceOverlay": {
     "color": "色彩",
@@ -2849,5 +2868,40 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "pauseScreen": {
+    "title": "演員陣容",
+    "close": "返回完整畫面",
+    "more": "${name}的更多作品",
+    "nothingElse": "這裡還沒有此人的其他作品。",
+    "setting": "暫停畫面",
+    "settingDescription": "暫停電影或影集即可查看演員陣容。"
+  },
+  "timePick": {
+    "homeTitle": "你有多少時間？",
+    "have": "我有${time}",
+    "feelLike": "想看${mood}",
+    "until": "到${time}",
+    "now": "現在",
+    "moods": {
+      "anything": "什麼都行",
+      "laugh": "好笑的",
+      "cry": "感人的",
+      "suspense": "懸疑的",
+      "action": "動作片",
+      "scare": "嚇人的",
+      "romance": "愛情片",
+      "otherWorld": "另一個世界",
+      "family": "闔家觀賞的",
+      "trueStory": "真實故事"
+    },
+    "toSpare": "還餘${time}",
+    "left": "還剩${time}",
+    "another": "換一個",
+    "alsoOnTime": "這些也能準時看完",
+    "nothing": "沒有這類影片能在${time}前結束。",
+    "shortest": "最短的一部要${time}。",
+    "giveTime": "改為${time}",
+    "failed": "無法載入影片。"
   }
 }

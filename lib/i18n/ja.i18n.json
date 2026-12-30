@@ -15,6 +15,17 @@
     "autoplayTrailers": "作品ページの予告編",
     "autoplayTrailersHint": "映画、シリーズ、アニメを開いたときに画像内で本編の一部または予告編を再生します"
   },
+  "whatNext": {
+    "watched": "視聴しました",
+    "sequel": "物語は続く",
+    "saga": "同じシリーズから",
+    "alike": "${title} が好きなら",
+    "genre": "${genre} をもっと",
+    "director": "${name} の監督作品",
+    "cast": "${name} の出演作品",
+    "watchlist": "ウォッチリストから",
+    "loved": "最高だった"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -843,10 +854,8 @@
     "stretch": "引き延ばす",
     "lockRotation": "回転をロック",
     "unlockRotation": "回転のロックを解除",
-    "timerActive": "タイマー動作中",
     "playbackWillPauseIn": "再生は${duration}後に一時停止します",
     "sleepTimerEndOfVideo": "現在の動画の最後",
-    "sleepTimerStopAtHeader": "停止のタイミング",
     "sleepTimerDurationHeader": "タイマー",
     "playbackWillPauseAtEnd": "再生はこの動画の最後に一時停止します",
     "stillWatching": "まだ視聴中ですか？",
@@ -2442,7 +2451,17 @@
     "audioOutputSpatial": "空間オーディオ",
     "audioOutputStereo": "ステレオ",
     "audioNormalization": "ラウドネス正規化",
-    "audioNormalizationDisablesPassthrough": "音声をPCMにデコードします。オンの間はパススルーがオフになります"
+    "audioNormalizationDisablesPassthrough": "音声をPCMにデコードします。オンの間はパススルーがオフになります",
+    "on": "オン",
+    "playback": "再生",
+    "picture": "映像",
+    "sound": "音声",
+    "moreSpeeds": "速度をもっと見る",
+    "fewerSpeeds": "速度を減らす",
+    "fit": "フィット",
+    "fill": "フィル",
+    "subtitleSize": "字幕のサイズ",
+    "subtitleTiming": "字幕のタイミング"
   },
   "performanceOverlay": {
     "color": "色",
@@ -2849,5 +2868,40 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "pauseScreen": {
+    "title": "出演者",
+    "close": "全画面の映像に戻る",
+    "more": "${name}の他の出演作",
+    "nothingElse": "この人の他の作品はまだありません。",
+    "setting": "一時停止画面",
+    "settingDescription": "映画やエピソードを一時停止すると、出演者が表示されます。"
+  },
+  "timePick": {
+    "homeTitle": "どのくらい時間がありますか？",
+    "have": "時間は${time}",
+    "feelLike": "気分は${mood}",
+    "until": "${time}まで",
+    "now": "いま",
+    "moods": {
+      "anything": "なんでも",
+      "laugh": "笑いたい",
+      "cry": "泣きたい",
+      "suspense": "ハラハラしたい",
+      "action": "アクション",
+      "scare": "怖がりたい",
+      "romance": "恋愛もの",
+      "otherWorld": "別世界へ行きたい",
+      "family": "家族向け",
+      "trueStory": "実話"
+    },
+    "toSpare": "${time}の余裕",
+    "left": "残り${time}",
+    "another": "ほかの作品",
+    "alsoOnTime": "ほかにも間に合う作品",
+    "nothing": "${time}までに終わる作品はありません。",
+    "shortest": "いちばん短い作品は${time}です。",
+    "giveTime": "${time}にする",
+    "failed": "作品を読み込めませんでした。"
   }
 }

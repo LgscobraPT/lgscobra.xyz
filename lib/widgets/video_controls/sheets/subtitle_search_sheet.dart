@@ -19,7 +19,7 @@ import '../../../widgets/app_icon.dart';
 import '../../../widgets/focusable_list_tile.dart';
 import '../../../widgets/overlay_sheet.dart';
 import '../../../widgets/pill_input_decoration.dart';
-import 'base_video_control_sheet.dart';
+import 'player_card_page.dart';
 import '../../loading_indicator_box.dart';
 import '../models/track_controls_state.dart';
 
@@ -243,9 +243,8 @@ class _SubtitleSearchSheetState extends State<SubtitleSearchSheet> with Controll
     final fillColor = Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.08);
     final hasResults = _results != null && _results!.isNotEmpty && !_isSearching && _error == null;
 
-    return BaseVideoControlSheet(
+    return PlayerCardPage(
       title: t.videoControls.searchSubtitles,
-      icon: Symbols.search_rounded,
       onBack: () => OverlaySheetController.of(context).pop(),
       // Deliberately fills the sheet's height cap instead of hugging content.
       // Overlay sheets are bottom-anchored, so a content-driven height would
@@ -447,9 +446,8 @@ class _LanguagePickerViewState extends State<_LanguagePickerView> with Controlle
 
   @override
   Widget build(BuildContext context) {
-    return BaseVideoControlSheet(
+    return PlayerCardPage(
       title: t.videoControls.language,
-      icon: Symbols.language_rounded,
       onBack: widget.onBack,
       // Fills the height cap for the same reason as the search body: the filter
       // field is autofocused and refilters on every keystroke, so a
