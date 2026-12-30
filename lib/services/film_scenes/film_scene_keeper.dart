@@ -122,6 +122,7 @@ class FilmSceneKeeper {
       streams.playbackRestart.listen((_) {
         _jumped = null;
         _wait(_afterJump);
+        _takeIfStill(_afterJump);
       }),
     ]);
   }
@@ -137,8 +138,14 @@ class FilmSceneKeeper {
 
   void _onPlaying(bool playing) {
     _pauseTimer?.cancel();
-    if (playing) return;
-    _pauseTimer = Timer(_afterPause, () {
+    if (!playing) _takeIfStill(_afterPause);
+  }
+
+  /// A pause is a scene as well, once it lasts, and so is every place that
+  /// somebody looks at during it.
+  void _takeIfStill(Duration wait) {
+    _pauseTimer?.cancel();
+    _pauseTimer = Timer(wait, () {
       final player = _player;
       if (player == null || player.state.playing || !_mayTakeFrom(player)) return;
       final position = player.state.position;

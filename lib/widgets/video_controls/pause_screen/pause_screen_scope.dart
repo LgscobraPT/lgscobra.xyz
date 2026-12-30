@@ -22,3 +22,17 @@ class PauseScreenScope extends InheritedWidget {
   bool updateShouldNotify(PauseScreenScope oldWidget) =>
       endTimeGone != oldWidget.endTimeGone || scenes != oldWidget.scenes || extras != oldWidget.extras;
 }
+
+/// Whether the timeline shows the time under the mouse. That stands where the
+/// words below the scenes are, so they make way for it.
+class TimelineTimeShown extends InheritedWidget {
+  const TimelineTimeShown({super.key, required this.shown, required super.child});
+
+  final bool shown;
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<TimelineTimeShown>()?.shown ?? false;
+
+  @override
+  bool updateShouldNotify(TimelineTimeShown oldWidget) => shown != oldWidget.shown;
+}

@@ -11,6 +11,7 @@ import '../../../utils/formatters.dart';
 import 'pause_arriving.dart';
 import 'pause_layout.dart';
 import 'pause_screen_controller.dart';
+import 'pause_screen_scope.dart';
 
 const Color _soft = Color(0xB8FFFFFF);
 const List<Shadow> _shadow = [Shadow(color: Color(0xCC000000), blurRadius: 10)];
@@ -364,21 +365,25 @@ class _SceneCardState extends State<_SceneCard> {
     // They come once the cards are apart.
     final words = FadeTransition(
       opacity: widget.arrival.drive(_wordsIn),
-      child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 140),
-        child: Text(
-          lit ? goBack : widget.label,
-          key: ValueKey(lit),
-          maxLines: 1,
-          softWrap: false,
-          overflow: TextOverflow.fade,
-          style: TextStyle(
-            color: lit || widget.marked || widget.wordsInside ? Colors.white : _soft,
-            fontSize: widget.wordsInside ? 11.5 : 12.5,
-            height: 1.25,
-            fontWeight: lit || widget.marked || widget.wordsInside ? FontWeight.w600 : FontWeight.w400,
-            fontFeatures: const [FontFeature.tabularFigures()],
-            shadows: _shadow,
+      child: AnimatedOpacity(
+        opacity: TimelineTimeShown.of(context) ? 0 : 1,
+        duration: const Duration(milliseconds: 120),
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 140),
+          child: Text(
+            lit ? goBack : widget.label,
+            key: ValueKey(lit),
+            maxLines: 1,
+            softWrap: false,
+            overflow: TextOverflow.fade,
+            style: TextStyle(
+              color: lit || widget.marked || widget.wordsInside ? Colors.white : _soft,
+              fontSize: widget.wordsInside ? 11.5 : 12.5,
+              height: 1.25,
+              fontWeight: lit || widget.marked || widget.wordsInside ? FontWeight.w600 : FontWeight.w400,
+              fontFeatures: const [FontFeature.tabularFigures()],
+              shadows: _shadow,
+            ),
           ),
         ),
       ),

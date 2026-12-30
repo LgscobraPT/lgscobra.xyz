@@ -272,6 +272,8 @@ void main() {
   test('a pause is a scene as well, once it lasts', () {
     fakeAsync((time) {
       store = FilmSceneStore(cache: () async => throw const FileSystemException('none'));
+      // Nothing is made of black, which the engine would need real time for.
+      player.picture = () => paintedPicture(96, 54, (_, _) => (0, 0, 0));
       final keeper = keeperOf()..follow(player, 'film');
       time.flushMicrotasks();
       void pause({required bool playing}) {
@@ -290,6 +292,24 @@ void main() {
       expect(player.asked, 1);
       time.elapse(const Duration(minutes: 5));
       expect(player.asked, 1);
+
+      // So is a place that is looked at during it, once nobody jumps on.
+      void lookAt(int seconds, {required Duration forHowLong}) {
+        player.state = PlayerState(position: Duration(seconds: seconds));
+        player.position.add(player.state.position);
+        player.jumps.add(player.state.position);
+        time.elapse(const Duration(milliseconds: 100));
+        player.restarts.add(null);
+        time.elapse(forHowLong);
+      }
+
+      lookAt(300, forHowLong: const Duration(seconds: 1));
+      lookAt(400, forHowLong: const Duration(seconds: 1));
+      expect(player.asked, 1);
+      lookAt(500, forHowLong: const Duration(seconds: 2));
+      expect(player.asked, 2);
+      time.elapse(const Duration(minutes: 5));
+      expect(player.asked, 2);
 
       pause(playing: true);
       pause(playing: false);

@@ -2,7 +2,7 @@ import 'dart:ui' show PointerDeviceKind, Size;
 
 import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
-import 'package:flutter/widgets.dart' show FocusManager, Text, TextSpan;
+import 'package:flutter/widgets.dart' show FadeTransition, FocusManager, Text, TextSpan;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/services/settings_service.dart';
@@ -10,6 +10,7 @@ import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/widgets/video_controls/pause_screen/pause_scenes.dart';
 import 'package:plezy/widgets/video_controls/pause_screen/pause_screen_controller.dart';
 import 'package:plezy/widgets/video_controls/widgets/player_title_block.dart';
+import 'package:plezy/widgets/video_controls/widgets/timeline_slider.dart';
 
 import '../../test_helpers/pause_screen_run.dart';
 import '../../test_helpers/server_limit_harness.dart';
@@ -26,6 +27,11 @@ double endTimeOfTitle(WidgetTester tester) {
   });
   return seen;
 }
+
+/// How much is to be seen of [part].
+double seenOf(WidgetTester tester, Finder part) => tester
+    .widgetList<FadeTransition>(find.ancestor(of: part, matching: find.byType(FadeTransition)))
+    .fold(1, (seen, fade) => seen * fade.opacity.value);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -90,6 +96,18 @@ void main() {
         expect(find.text('20s ago'), findsOneWidget);
         expect(cast, findsOneWidget);
         expect(marta, findsNothing);
+
+        // The time under the mouse stands where the words below the scenes are.
+        final hand = await tester.createGesture(kind: mouse);
+        expect(seenOf(tester, find.text('20s ago')), 1);
+        await hand.moveTo(tester.getCenter(find.byType(TimelineSlider)));
+        await pause.settle();
+        expect(find.text('45:00'), findsOneWidget);
+        expect(seenOf(tester, find.text('20s ago')), 0);
+        await hand.moveTo(picture);
+        await pause.settle();
+        expect(find.text('45:00'), findsNothing);
+        expect(seenOf(tester, find.text('20s ago')), 1);
 
         // A click on the picture still plays it, also where words stand on it.
         await pause.press(tester.getCenter(left), pauses: false);

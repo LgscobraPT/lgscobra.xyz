@@ -208,6 +208,17 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
 
   FocusNode? _lastFocusedButtonNode;
 
+  /// While the timeline shows the time under the mouse.
+  final ValueNotifier<bool> _timeShown = ValueNotifier(false);
+  bool _onTimeline = false;
+  bool _scrubbing = false;
+
+  void _tellTimeShown({bool? onTimeline, bool? scrubbing}) {
+    _onTimeline = onTimeline ?? _onTimeline;
+    _scrubbing = scrubbing ?? _scrubbing;
+    _timeShown.value = _onTimeline || _scrubbing;
+  }
+
   bool get _hasStripContent {
     return widget.chapters.isNotEmpty || (widget.showQueueTab && widget.onQueueItemSelected != null);
   }
@@ -269,6 +280,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     widget.chromeController?.removeListener(_onChromeControllerChanged);
     _keyRepeatThumbnailTimer?.cancel();
     _timelineSeek.dispose();
+    _timeShown.dispose();
     _prevItemFocusNode.dispose();
     _skipBackFocusNode.dispose();
     _playPauseFocusNode.dispose();
@@ -768,7 +780,16 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                 ),
               ),
             ),
-            if (pause?.scenes case final scenes?) ...[const SizedBox(width: 32), Expanded(child: scenes)],
+            if (pause?.scenes case final scenes?) ...[
+              const SizedBox(width: 32),
+              Expanded(
+                child: ValueListenableBuilder(
+                  valueListenable: _timeShown,
+                  builder: (context, shown, child) => TimelineTimeShown(shown: shown, child: child!),
+                  child: scenes,
+                ),
+              ),
+            ],
           ],
         );
       },
@@ -792,24 +813,37 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
         enabled: _canControl,
       );
     }
-    return VideoTimelineBar(
-      player: widget.player,
-      chapters: widget.chapters,
-      chaptersLoaded: widget.chaptersLoaded,
-      showChapterMarkersOnTimeline: widget.showChapterMarkersOnTimeline,
-      onSeek: widget.onSeek,
-      onSeekEnd: widget.onSeekEnd,
-      onScrubStart: widget.onScrubStart,
-      onScrubEnd: widget.onScrubEnd,
-      onHover: widget.onTimelineHover,
-      horizontalLayout: true,
-      focusNode: _timelineFocusNode,
-      onKeyEvent: _handleTimelineKeyEvent,
-      onFocusChange: _onFocusChange,
-      enabled: _canControl,
-      thumbnailDataBuilder: widget.thumbnailDataBuilder,
-      showKeyRepeatThumbnail: _showKeyRepeatThumbnail,
-      previewPosition: _timelineSeek.pendingPosition,
+    return MouseRegion(
+      opaque: false,
+      onExit: (_) => _tellTimeShown(onTimeline: false),
+      child: VideoTimelineBar(
+        player: widget.player,
+        chapters: widget.chapters,
+        chaptersLoaded: widget.chaptersLoaded,
+        showChapterMarkersOnTimeline: widget.showChapterMarkersOnTimeline,
+        onSeek: widget.onSeek,
+        onSeekEnd: widget.onSeekEnd,
+        onScrubStart: () {
+          _tellTimeShown(scrubbing: true);
+          widget.onScrubStart?.call();
+        },
+        onScrubEnd: () {
+          if (mounted) _tellTimeShown(scrubbing: false);
+          widget.onScrubEnd?.call();
+        },
+        onHover: (time) {
+          _tellTimeShown(onTimeline: true);
+          widget.onTimelineHover?.call(time);
+        },
+        horizontalLayout: true,
+        focusNode: _timelineFocusNode,
+        onKeyEvent: _handleTimelineKeyEvent,
+        onFocusChange: _onFocusChange,
+        enabled: _canControl,
+        thumbnailDataBuilder: widget.thumbnailDataBuilder,
+        showKeyRepeatThumbnail: _showKeyRepeatThumbnail,
+        previewPosition: _timelineSeek.pendingPosition,
+      ),
     );
   }
 
