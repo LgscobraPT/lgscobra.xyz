@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -11,6 +12,9 @@ import '../services/settings_service.dart';
 import '../theme/aurora.dart';
 import '../theme/mono_tokens.dart';
 import '../utils/app_logger.dart';
+
+/// Temporary, for finding a crash.
+final String _trial = Platform.environment['LGS_WAVE'] ?? 'sync';
 
 /// Changes the app's language in place: the page stays where it is, and flutters
 /// once like the flag that was pressed. The language changes in the folds.
@@ -80,11 +84,11 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
     if (_switching) return;
     _switching = true;
     try {
-      if (!MediaQuery.disableAnimationsOf(context)) {
+      if (_trial != 'none' && !MediaQuery.disableAnimationsOf(context)) {
         WidgetsBinding.instance.scheduleFrame();
         await WidgetsBinding.instance.endOfFrame;
         if (!mounted) return;
-        final before = _takePicture();
+        final before = await _takePicture();
         if (before != null) {
           setState(() {
             _before = before;
@@ -98,7 +102,7 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
       // The rebuild is one long frame. The motion starts after it.
       await WidgetsBinding.instance.endOfFrame;
       if (!mounted) return;
-      final after = _takePicture();
+      final after = await _takePicture();
       if (after == null) return;
       setState(() => _after = after);
       await _progress.forward(from: 0).orCancel;
@@ -110,7 +114,7 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
         final pictures = [_before, _after];
         setState(() => _before = _after = null);
         _progress.value = 0;
-        for (final picture in pictures) {
+        for (final picture in _trial == 'keep' ? <ui.Image?>[] : pictures) {
           picture?.dispose();
         }
       }
@@ -122,10 +126,11 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
     return page is RenderBox ? page.globalToLocal(global.topLeft) & global.size : global;
   }
 
-  ui.Image? _takePicture() {
+  Future<ui.Image?> _takePicture() async {
     final page = _pageKey.currentContext?.findRenderObject();
     if (page is! RenderRepaintBoundary || !page.hasSize) return null;
     try {
+      if (_trial == 'toimage') return await page.toImage(pixelRatio: MediaQuery.devicePixelRatioOf(context));
       return page.toImageSync(pixelRatio: MediaQuery.devicePixelRatioOf(context));
     } catch (error, stackTrace) {
       // The language still changes, only without the motion.
@@ -218,9 +223,9 @@ class LanguageWavePainter extends CustomPainter {
         ..fillType = PathFillType.evenOdd;
     }
     canvas.clipPath(cloth);
-    if (after == null || progress.value == 0) {
+    if (after == null || progress.value == 0 || _trial == 'flat') {
       canvas.drawImageRect(
-        before,
+        after != null && progress.value > 0.5 ? after : before,
         Offset.zero & Size(before.width.toDouble(), before.height.toDouble()),
         page,
         Paint()..filterQuality = FilterQuality.none,
