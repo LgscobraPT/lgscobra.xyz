@@ -101,6 +101,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$deepLinks$en deepLinks = Translations$deepLinks$en.internal(_root);
 	late final Translations$discord$en discord = Translations$discord$en.internal(_root);
 	late final Translations$yearReview$en yearReview = Translations$yearReview$en.internal(_root);
+	late final Translations$timePick$en timePick = Translations$timePick$en.internal(_root);
 }
 
 // Path: cinema
@@ -6913,6 +6914,56 @@ class Translations$yearReview$en {
 	String get previous => 'Previous';
 }
 
+// Path: timePick
+class Translations$timePick$en {
+	Translations$timePick$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'How much time do you have?'
+	String get homeTitle => 'How much time do you have?';
+
+	/// en: 'I have ${time}'
+	String have({required Object time}) => 'I have ${time}';
+
+	/// en: 'and I feel like ${mood}'
+	String feelLike({required Object mood}) => 'and I feel like ${mood}';
+
+	/// en: 'until ${time}'
+	String until({required Object time}) => 'until ${time}';
+
+	/// en: 'Now'
+	String get now => 'Now';
+
+	late final Translations$timePick$moods$en moods = Translations$timePick$moods$en.internal(_root);
+
+	/// en: '${time} to spare'
+	String toSpare({required Object time}) => '${time} to spare';
+
+	/// en: '${time} left'
+	String left({required Object time}) => '${time} left';
+
+	/// en: 'Another one'
+	String get another => 'Another one';
+
+	/// en: 'Also done in time'
+	String get alsoOnTime => 'Also done in time';
+
+	/// en: 'Nothing like that ends before ${time}.'
+	String nothing({required Object time}) => 'Nothing like that ends before ${time}.';
+
+	/// en: 'The shortest one takes ${time}.'
+	String shortest({required Object time}) => 'The shortest one takes ${time}.';
+
+	/// en: 'Make it ${time}'
+	String giveTime({required Object time}) => 'Make it ${time}';
+
+	/// en: 'The titles could not be loaded.'
+	String get failed => 'The titles could not be loaded.';
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$en {
 	Translations$appIcon$names$en.internal(this._root);
@@ -8927,6 +8978,45 @@ class Translations$services$libraryFilter$en {
 
 	/// en: 'No libraries available'
 	String get noLibraries => 'No libraries available';
+}
+
+// Path: timePick.moods
+class Translations$timePick$moods$en {
+	Translations$timePick$moods$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'anything'
+	String get anything => 'anything';
+
+	/// en: 'a laugh'
+	String get laugh => 'a laugh';
+
+	/// en: 'a good cry'
+	String get cry => 'a good cry';
+
+	/// en: 'suspense'
+	String get suspense => 'suspense';
+
+	/// en: 'action'
+	String get action => 'action';
+
+	/// en: 'a scare'
+	String get scare => 'a scare';
+
+	/// en: 'romance'
+	String get romance => 'romance';
+
+	/// en: 'another world'
+	String get otherWorld => 'another world';
+
+	/// en: 'a family film'
+	String get family => 'a family film';
+
+	/// en: 'a true story'
+	String get trueStory => 'a true story';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -11516,6 +11606,29 @@ extension on Translations {
 			'yearReview.open' => 'See it',
 			'yearReview.next' => 'Next',
 			'yearReview.previous' => 'Previous',
+			'timePick.homeTitle' => 'How much time do you have?',
+			'timePick.have' => ({required Object time}) => 'I have ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'and I feel like ${mood}',
+			'timePick.until' => ({required Object time}) => 'until ${time}',
+			'timePick.now' => 'Now',
+			'timePick.moods.anything' => 'anything',
+			'timePick.moods.laugh' => 'a laugh',
+			'timePick.moods.cry' => 'a good cry',
+			'timePick.moods.suspense' => 'suspense',
+			'timePick.moods.action' => 'action',
+			'timePick.moods.scare' => 'a scare',
+			'timePick.moods.romance' => 'romance',
+			'timePick.moods.otherWorld' => 'another world',
+			'timePick.moods.family' => 'a family film',
+			'timePick.moods.trueStory' => 'a true story',
+			'timePick.toSpare' => ({required Object time}) => '${time} to spare',
+			'timePick.left' => ({required Object time}) => '${time} left',
+			'timePick.another' => 'Another one',
+			'timePick.alsoOnTime' => 'Also done in time',
+			'timePick.nothing' => ({required Object time}) => 'Nothing like that ends before ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'The shortest one takes ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Make it ${time}',
+			'timePick.failed' => 'The titles could not be loaded.',
 			_ => null,
 		};
 	}

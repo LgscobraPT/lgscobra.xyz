@@ -95,6 +95,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$nl seerr = _Translations$seerr$nl._(_root);
 	@override late final _Translations$services$nl services = _Translations$services$nl._(_root);
 	@override late final _Translations$addServer$nl addServer = _Translations$addServer$nl._(_root);
+	@override late final _Translations$timePick$nl timePick = _Translations$timePick$nl._(_root);
 }
 
 // Path: cinema
@@ -2502,6 +2503,29 @@ class _Translations$addServer$nl extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'De server heeft doorgestuurd naar een niet-ondersteunde URL. Voer de uiteindelijke ${product}-URL rechtstreeks in.';
 }
 
+// Path: timePick
+class _Translations$timePick$nl extends Translations$timePick$en {
+	_Translations$timePick$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Hoeveel tijd heb je?';
+	@override String have({required Object time}) => 'Ik heb ${time}';
+	@override String feelLike({required Object mood}) => 'en zin in ${mood}';
+	@override String until({required Object time}) => 'tot ${time}';
+	@override String get now => 'Nu';
+	@override late final _Translations$timePick$moods$nl moods = _Translations$timePick$moods$nl._(_root);
+	@override String toSpare({required Object time}) => '${time} over';
+	@override String left({required Object time}) => 'nog ${time}';
+	@override String get another => 'Iets anders';
+	@override String get alsoOnTime => 'Ook op tijd klaar';
+	@override String nothing({required Object time}) => 'Niets daarvan eindigt voor ${time}.';
+	@override String shortest({required Object time}) => 'De kortste duurt ${time}.';
+	@override String giveTime({required Object time}) => 'Maak er ${time} van';
+	@override String get failed => 'De titels konden niet worden geladen.';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$nl extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -3431,6 +3455,25 @@ class _Translations$services$libraryFilter$nl extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Synchroniseer alleen de hieronder aangevinkte bibliotheken.';
 	@override String get libraries => 'Bibliotheken';
 	@override String get noLibraries => 'Geen bibliotheken beschikbaar';
+}
+
+// Path: timePick.moods
+class _Translations$timePick$moods$nl extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'wat dan ook';
+	@override String get laugh => 'iets om te lachen';
+	@override String get cry => 'iets om bij te huilen';
+	@override String get suspense => 'spanning';
+	@override String get action => 'actie';
+	@override String get scare => 'iets griezeligs';
+	@override String get romance => 'romantiek';
+	@override String get otherWorld => 'een andere wereld';
+	@override String get family => 'iets voor het gezin';
+	@override String get trueStory => 'een waargebeurd verhaal';
 }
 
 /// The flat map containing all translations for locale <nl>.
@@ -5775,6 +5818,29 @@ extension on TranslationsNl {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'De server heeft doorgestuurd naar een andere host. Voer de uiteindelijke ${product}-URL rechtstreeks in.',
 			'addServer.redirectInsecure' => 'De server heeft van HTTPS doorgestuurd naar een onbeveiligde URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'De server heeft doorgestuurd naar een niet-ondersteunde URL. Voer de uiteindelijke ${product}-URL rechtstreeks in.',
+			'timePick.homeTitle' => 'Hoeveel tijd heb je?',
+			'timePick.have' => ({required Object time}) => 'Ik heb ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'en zin in ${mood}',
+			'timePick.until' => ({required Object time}) => 'tot ${time}',
+			'timePick.now' => 'Nu',
+			'timePick.moods.anything' => 'wat dan ook',
+			'timePick.moods.laugh' => 'iets om te lachen',
+			'timePick.moods.cry' => 'iets om bij te huilen',
+			'timePick.moods.suspense' => 'spanning',
+			'timePick.moods.action' => 'actie',
+			'timePick.moods.scare' => 'iets griezeligs',
+			'timePick.moods.romance' => 'romantiek',
+			'timePick.moods.otherWorld' => 'een andere wereld',
+			'timePick.moods.family' => 'iets voor het gezin',
+			'timePick.moods.trueStory' => 'een waargebeurd verhaal',
+			'timePick.toSpare' => ({required Object time}) => '${time} over',
+			'timePick.left' => ({required Object time}) => 'nog ${time}',
+			'timePick.another' => 'Iets anders',
+			'timePick.alsoOnTime' => 'Ook op tijd klaar',
+			'timePick.nothing' => ({required Object time}) => 'Niets daarvan eindigt voor ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'De kortste duurt ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Maak er ${time} van',
+			'timePick.failed' => 'De titels konden niet worden geladen.',
 			_ => null,
 		};
 	}

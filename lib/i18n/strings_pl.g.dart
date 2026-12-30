@@ -95,6 +95,7 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$pl seerr = _Translations$seerr$pl._(_root);
 	@override late final _Translations$services$pl services = _Translations$services$pl._(_root);
 	@override late final _Translations$addServer$pl addServer = _Translations$addServer$pl._(_root);
+	@override late final _Translations$timePick$pl timePick = _Translations$timePick$pl._(_root);
 }
 
 // Path: cinema
@@ -2522,6 +2523,29 @@ class _Translations$addServer$pl extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Serwer przekierował do nieobsługiwanego adresu URL. Wprowadź bezpośrednio docelowy adres URL serwera ${product}.';
 }
 
+// Path: timePick
+class _Translations$timePick$pl extends Translations$timePick$en {
+	_Translations$timePick$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Ile masz czasu?';
+	@override String have({required Object time}) => 'Mam ${time}';
+	@override String feelLike({required Object mood}) => 'i mam ochotę na ${mood}';
+	@override String until({required Object time}) => 'do ${time}';
+	@override String get now => 'Teraz';
+	@override late final _Translations$timePick$moods$pl moods = _Translations$timePick$moods$pl._(_root);
+	@override String toSpare({required Object time}) => '${time} zapasu';
+	@override String left({required Object time}) => 'zostało ${time}';
+	@override String get another => 'Coś innego';
+	@override String get alsoOnTime => 'Też skończą się na czas';
+	@override String nothing({required Object time}) => 'Nic takiego nie kończy się przed ${time}.';
+	@override String shortest({required Object time}) => 'Najkrótszy tytuł trwa ${time}.';
+	@override String giveTime({required Object time}) => 'Ustaw ${time}';
+	@override String get failed => 'Nie udało się wczytać tytułów.';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$pl extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$pl._(TranslationsPl root) : this._root = root, super.internal(root);
@@ -3455,6 +3479,25 @@ class _Translations$services$libraryFilter$pl extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Synchronizuj tylko biblioteki zaznaczone poniżej.';
 	@override String get libraries => 'Biblioteki';
 	@override String get noLibraries => 'Brak dostępnych bibliotek';
+}
+
+// Path: timePick.moods
+class _Translations$timePick$moods$pl extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'cokolwiek';
+	@override String get laugh => 'coś śmiesznego';
+	@override String get cry => 'coś wzruszającego';
+	@override String get suspense => 'coś trzymającego w napięciu';
+	@override String get action => 'akcję';
+	@override String get scare => 'coś strasznego';
+	@override String get romance => 'romans';
+	@override String get otherWorld => 'inny świat';
+	@override String get family => 'coś rodzinnego';
+	@override String get trueStory => 'prawdziwą historię';
 }
 
 /// The flat map containing all translations for locale <pl>.
@@ -5799,6 +5842,29 @@ extension on TranslationsPl {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Serwer przekierował do innego hosta. Wprowadź bezpośrednio docelowy adres URL serwera ${product}.',
 			'addServer.redirectInsecure' => 'Serwer przekierował z HTTPS do niezabezpieczonego adresu URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Serwer przekierował do nieobsługiwanego adresu URL. Wprowadź bezpośrednio docelowy adres URL serwera ${product}.',
+			'timePick.homeTitle' => 'Ile masz czasu?',
+			'timePick.have' => ({required Object time}) => 'Mam ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'i mam ochotę na ${mood}',
+			'timePick.until' => ({required Object time}) => 'do ${time}',
+			'timePick.now' => 'Teraz',
+			'timePick.moods.anything' => 'cokolwiek',
+			'timePick.moods.laugh' => 'coś śmiesznego',
+			'timePick.moods.cry' => 'coś wzruszającego',
+			'timePick.moods.suspense' => 'coś trzymającego w napięciu',
+			'timePick.moods.action' => 'akcję',
+			'timePick.moods.scare' => 'coś strasznego',
+			'timePick.moods.romance' => 'romans',
+			'timePick.moods.otherWorld' => 'inny świat',
+			'timePick.moods.family' => 'coś rodzinnego',
+			'timePick.moods.trueStory' => 'prawdziwą historię',
+			'timePick.toSpare' => ({required Object time}) => '${time} zapasu',
+			'timePick.left' => ({required Object time}) => 'zostało ${time}',
+			'timePick.another' => 'Coś innego',
+			'timePick.alsoOnTime' => 'Też skończą się na czas',
+			'timePick.nothing' => ({required Object time}) => 'Nic takiego nie kończy się przed ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'Najkrótszy tytuł trwa ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Ustaw ${time}',
+			'timePick.failed' => 'Nie udało się wczytać tytułów.',
 			_ => null,
 		};
 	}

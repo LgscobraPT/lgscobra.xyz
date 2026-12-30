@@ -2849,5 +2849,32 @@
     "open": "Ver",
     "next": "Próximo",
     "previous": "Anterior"
+  },
+  "timePick": {
+    "homeTitle": "Quanto tempo você tem?",
+    "have": "Tenho ${time}",
+    "feelLike": "e estou a fim de ${mood}",
+    "until": "até as ${time}",
+    "now": "Agora",
+    "moods": {
+      "anything": "qualquer coisa",
+      "laugh": "rir",
+      "cry": "chorar",
+      "suspense": "suspense",
+      "action": "ação",
+      "scare": "um susto",
+      "romance": "romance",
+      "otherWorld": "outro mundo",
+      "family": "um filme em família",
+      "trueStory": "uma história real"
+    },
+    "toSpare": "sobram ${time}",
+    "left": "faltam ${time}",
+    "another": "Outro",
+    "alsoOnTime": "Também terminam a tempo",
+    "nothing": "Nada assim termina antes das ${time}.",
+    "shortest": "O mais curto dura ${time}.",
+    "giveTime": "Mudar para ${time}",
+    "failed": "Não foi possível carregar os títulos."
   }
 }

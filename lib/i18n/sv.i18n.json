@@ -2849,5 +2849,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "Hur mycket tid har du?",
+    "have": "Jag har ${time}",
+    "feelLike": "och känner för ${mood}",
+    "until": "till ${time}",
+    "now": "Nu",
+    "moods": {
+      "anything": "vad som helst",
+      "laugh": "ett skratt",
+      "cry": "något att gråta till",
+      "suspense": "spänning",
+      "action": "action",
+      "scare": "något läskigt",
+      "romance": "romantik",
+      "otherWorld": "en annan värld",
+      "family": "en familjefilm",
+      "trueStory": "en sann historia"
+    },
+    "toSpare": "${time} över",
+    "left": "${time} kvar",
+    "another": "En annan",
+    "alsoOnTime": "Slutar också i tid",
+    "nothing": "Inget sådant slutar före ${time}.",
+    "shortest": "Den kortaste tar ${time}.",
+    "giveTime": "Ändra till ${time}",
+    "failed": "Titlarna kunde inte läsas in."
   }
 }

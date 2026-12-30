@@ -2849,5 +2849,32 @@
     "open": "See it",
     "next": "Next",
     "previous": "Previous"
+  },
+  "timePick": {
+    "homeTitle": "How much time do you have?",
+    "have": "I have ${time}",
+    "feelLike": "and I feel like ${mood}",
+    "until": "until ${time}",
+    "now": "Now",
+    "moods": {
+      "anything": "anything",
+      "laugh": "a laugh",
+      "cry": "a good cry",
+      "suspense": "suspense",
+      "action": "action",
+      "scare": "a scare",
+      "romance": "romance",
+      "otherWorld": "another world",
+      "family": "a family film",
+      "trueStory": "a true story"
+    },
+    "toSpare": "${time} to spare",
+    "left": "${time} left",
+    "another": "Another one",
+    "alsoOnTime": "Also done in time",
+    "nothing": "Nothing like that ends before ${time}.",
+    "shortest": "The shortest one takes ${time}.",
+    "giveTime": "Make it ${time}",
+    "failed": "The titles could not be loaded."
   }
 }

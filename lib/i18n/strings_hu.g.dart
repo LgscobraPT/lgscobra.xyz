@@ -95,6 +95,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$hu seerr = _Translations$seerr$hu._(_root);
 	@override late final _Translations$services$hu services = _Translations$services$hu._(_root);
 	@override late final _Translations$addServer$hu addServer = _Translations$addServer$hu._(_root);
+	@override late final _Translations$timePick$hu timePick = _Translations$timePick$hu._(_root);
 }
 
 // Path: cinema
@@ -2502,6 +2503,29 @@ class _Translations$addServer$hu extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'A szerver nem támogatott URL-re irányított át. Add meg közvetlenül a végleges ${product} URL-t.';
 }
 
+// Path: timePick
+class _Translations$timePick$hu extends Translations$timePick$en {
+	_Translations$timePick$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Mennyi időd van?';
+	@override String have({required Object time}) => 'Van ${time} időm';
+	@override String feelLike({required Object mood}) => 'és ehhez van kedvem: ${mood}';
+	@override String until({required Object time}) => 'eddig: ${time}';
+	@override String get now => 'Most';
+	@override late final _Translations$timePick$moods$hu moods = _Translations$timePick$moods$hu._(_root);
+	@override String toSpare({required Object time}) => '${time} marad';
+	@override String left({required Object time}) => 'még ${time}';
+	@override String get another => 'Másikat';
+	@override String get alsoOnTime => 'Ezek is véget érnek időben';
+	@override String nothing({required Object time}) => 'Semmi ilyen nem ér véget ${time} előtt.';
+	@override String shortest({required Object time}) => 'A legrövidebb ${time}.';
+	@override String giveTime({required Object time}) => 'Legyen ${time}';
+	@override String get failed => 'A címeket nem sikerült betölteni.';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$hu extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -3431,6 +3455,25 @@ class _Translations$services$libraryFilter$hu extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Csak az alább bejelölt könyvtárak szinkronizálása.';
 	@override String get libraries => 'Könyvtárak';
 	@override String get noLibraries => 'Nincsenek elérhető könyvtárak';
+}
+
+// Path: timePick.moods
+class _Translations$timePick$moods$hu extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'bármi';
+	@override String get laugh => 'egy jó nevetés';
+	@override String get cry => 'egy jó sírás';
+	@override String get suspense => 'feszültség';
+	@override String get action => 'akció';
+	@override String get scare => 'borzongás';
+	@override String get romance => 'romantika';
+	@override String get otherWorld => 'egy másik világ';
+	@override String get family => 'egy családi film';
+	@override String get trueStory => 'egy igaz történet';
 }
 
 /// The flat map containing all translations for locale <hu>.
@@ -5775,6 +5818,29 @@ extension on TranslationsHu {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'A szerver egy másik gazdagépre irányított át. Add meg közvetlenül a végleges ${product} URL-t.',
 			'addServer.redirectInsecure' => 'A szerver HTTPS-ről nem biztonságos URL-re irányított át',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'A szerver nem támogatott URL-re irányított át. Add meg közvetlenül a végleges ${product} URL-t.',
+			'timePick.homeTitle' => 'Mennyi időd van?',
+			'timePick.have' => ({required Object time}) => 'Van ${time} időm',
+			'timePick.feelLike' => ({required Object mood}) => 'és ehhez van kedvem: ${mood}',
+			'timePick.until' => ({required Object time}) => 'eddig: ${time}',
+			'timePick.now' => 'Most',
+			'timePick.moods.anything' => 'bármi',
+			'timePick.moods.laugh' => 'egy jó nevetés',
+			'timePick.moods.cry' => 'egy jó sírás',
+			'timePick.moods.suspense' => 'feszültség',
+			'timePick.moods.action' => 'akció',
+			'timePick.moods.scare' => 'borzongás',
+			'timePick.moods.romance' => 'romantika',
+			'timePick.moods.otherWorld' => 'egy másik világ',
+			'timePick.moods.family' => 'egy családi film',
+			'timePick.moods.trueStory' => 'egy igaz történet',
+			'timePick.toSpare' => ({required Object time}) => '${time} marad',
+			'timePick.left' => ({required Object time}) => 'még ${time}',
+			'timePick.another' => 'Másikat',
+			'timePick.alsoOnTime' => 'Ezek is véget érnek időben',
+			'timePick.nothing' => ({required Object time}) => 'Semmi ilyen nem ér véget ${time} előtt.',
+			'timePick.shortest' => ({required Object time}) => 'A legrövidebb ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Legyen ${time}',
+			'timePick.failed' => 'A címeket nem sikerült betölteni.',
 			_ => null,
 		};
 	}

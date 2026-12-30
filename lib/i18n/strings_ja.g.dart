@@ -95,6 +95,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$ja seerr = _Translations$seerr$ja._(_root);
 	@override late final _Translations$services$ja services = _Translations$services$ja._(_root);
 	@override late final _Translations$addServer$ja addServer = _Translations$addServer$ja._(_root);
+	@override late final _Translations$timePick$ja timePick = _Translations$timePick$ja._(_root);
 }
 
 // Path: cinema
@@ -2492,6 +2493,29 @@ class _Translations$addServer$ja extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'サーバーからサポートされていないURLにリダイレクトされました。最終的な${product}のURLを直接入力してください。';
 }
 
+// Path: timePick
+class _Translations$timePick$ja extends Translations$timePick$en {
+	_Translations$timePick$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'どのくらい時間がありますか？';
+	@override String have({required Object time}) => '時間は${time}';
+	@override String feelLike({required Object mood}) => '気分は${mood}';
+	@override String until({required Object time}) => '${time}まで';
+	@override String get now => 'いま';
+	@override late final _Translations$timePick$moods$ja moods = _Translations$timePick$moods$ja._(_root);
+	@override String toSpare({required Object time}) => '${time}の余裕';
+	@override String left({required Object time}) => '残り${time}';
+	@override String get another => 'ほかの作品';
+	@override String get alsoOnTime => 'ほかにも間に合う作品';
+	@override String nothing({required Object time}) => '${time}までに終わる作品はありません。';
+	@override String shortest({required Object time}) => 'いちばん短い作品は${time}です。';
+	@override String giveTime({required Object time}) => '${time}にする';
+	@override String get failed => '作品を読み込めませんでした。';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$ja extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -3419,6 +3443,25 @@ class _Translations$services$libraryFilter$ja extends Translations$services$libr
 	@override String get modeHintWhitelist => '下でチェックしたライブラリのみ同期します。';
 	@override String get libraries => 'ライブラリ';
 	@override String get noLibraries => '利用できるライブラリがありません';
+}
+
+// Path: timePick.moods
+class _Translations$timePick$moods$ja extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'なんでも';
+	@override String get laugh => '笑いたい';
+	@override String get cry => '泣きたい';
+	@override String get suspense => 'ハラハラしたい';
+	@override String get action => 'アクション';
+	@override String get scare => '怖がりたい';
+	@override String get romance => '恋愛もの';
+	@override String get otherWorld => '別世界へ行きたい';
+	@override String get family => '家族向け';
+	@override String get trueStory => '実話';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -5763,6 +5806,29 @@ extension on TranslationsJa {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'サーバーから別のホストにリダイレクトされました。最終的な${product}のURLを直接入力してください。',
 			'addServer.redirectInsecure' => 'サーバーからHTTPSではない安全でないURLにリダイレクトされました',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'サーバーからサポートされていないURLにリダイレクトされました。最終的な${product}のURLを直接入力してください。',
+			'timePick.homeTitle' => 'どのくらい時間がありますか？',
+			'timePick.have' => ({required Object time}) => '時間は${time}',
+			'timePick.feelLike' => ({required Object mood}) => '気分は${mood}',
+			'timePick.until' => ({required Object time}) => '${time}まで',
+			'timePick.now' => 'いま',
+			'timePick.moods.anything' => 'なんでも',
+			'timePick.moods.laugh' => '笑いたい',
+			'timePick.moods.cry' => '泣きたい',
+			'timePick.moods.suspense' => 'ハラハラしたい',
+			'timePick.moods.action' => 'アクション',
+			'timePick.moods.scare' => '怖がりたい',
+			'timePick.moods.romance' => '恋愛もの',
+			'timePick.moods.otherWorld' => '別世界へ行きたい',
+			'timePick.moods.family' => '家族向け',
+			'timePick.moods.trueStory' => '実話',
+			'timePick.toSpare' => ({required Object time}) => '${time}の余裕',
+			'timePick.left' => ({required Object time}) => '残り${time}',
+			'timePick.another' => 'ほかの作品',
+			'timePick.alsoOnTime' => 'ほかにも間に合う作品',
+			'timePick.nothing' => ({required Object time}) => '${time}までに終わる作品はありません。',
+			'timePick.shortest' => ({required Object time}) => 'いちばん短い作品は${time}です。',
+			'timePick.giveTime' => ({required Object time}) => '${time}にする',
+			'timePick.failed' => '作品を読み込めませんでした。',
 			_ => null,
 		};
 	}

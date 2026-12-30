@@ -95,6 +95,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$uz seerr = _Translations$seerr$uz._(_root);
 	@override late final _Translations$services$uz services = _Translations$services$uz._(_root);
 	@override late final _Translations$addServer$uz addServer = _Translations$addServer$uz._(_root);
+	@override late final _Translations$timePick$uz timePick = _Translations$timePick$uz._(_root);
 }
 
 // Path: cinema
@@ -2502,6 +2503,29 @@ class _Translations$addServer$uz extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Server qoʻllab-quvvatlanmaydigan URL-ga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting.';
 }
 
+// Path: timePick
+class _Translations$timePick$uz extends Translations$timePick$en {
+	_Translations$timePick$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Qancha vaqtingiz bor?';
+	@override String have({required Object time}) => '${time} vaqtim bor';
+	@override String feelLike({required Object mood}) => 'va ko‘nglim ${mood} tusayapti';
+	@override String until({required Object time}) => '${time} gacha';
+	@override String get now => 'Hozir';
+	@override late final _Translations$timePick$moods$uz moods = _Translations$timePick$moods$uz._(_root);
+	@override String toSpare({required Object time}) => '${time} ortadi';
+	@override String left({required Object time}) => '${time} qoldi';
+	@override String get another => 'Boshqasi';
+	@override String get alsoOnTime => 'Bular ham vaqtida tugaydi';
+	@override String nothing({required Object time}) => 'Bunday hech narsa ${time} dan oldin tugamaydi.';
+	@override String shortest({required Object time}) => 'Eng qisqasi ${time} davom etadi.';
+	@override String giveTime({required Object time}) => '${time} qilish';
+	@override String get failed => 'Nomlarni yuklab bo‘lmadi.';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$uz extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$uz._(TranslationsUz root) : this._root = root, super.internal(root);
@@ -3431,6 +3455,25 @@ class _Translations$services$libraryFilter$uz extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Faqat quyida tanlangan kutubxonalarni sinxronlash.';
 	@override String get libraries => 'Kutubxonalar';
 	@override String get noLibraries => 'Kutubxonalar yoʻq';
+}
+
+// Path: timePick.moods
+class _Translations$timePick$moods$uz extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'nima bo‘lsa ham';
+	@override String get laugh => 'kulishni';
+	@override String get cry => 'biroz yig‘lashni';
+	@override String get suspense => 'hayajonni';
+	@override String get action => 'jangarini';
+	@override String get scare => 'qo‘rqishni';
+	@override String get romance => 'romantikani';
+	@override String get otherWorld => 'boshqa dunyoni';
+	@override String get family => 'oilaviy filmni';
+	@override String get trueStory => 'haqiqiy voqeani';
 }
 
 /// The flat map containing all translations for locale <uz>.
@@ -5775,6 +5818,29 @@ extension on TranslationsUz {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Server boshqa xostga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting.',
 			'addServer.redirectInsecure' => 'Server HTTPS manzilidan xavfsiz boʻlmagan URL-ga yoʻnaltirdi',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Server qoʻllab-quvvatlanmaydigan URL-ga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting.',
+			'timePick.homeTitle' => 'Qancha vaqtingiz bor?',
+			'timePick.have' => ({required Object time}) => '${time} vaqtim bor',
+			'timePick.feelLike' => ({required Object mood}) => 'va ko‘nglim ${mood} tusayapti',
+			'timePick.until' => ({required Object time}) => '${time} gacha',
+			'timePick.now' => 'Hozir',
+			'timePick.moods.anything' => 'nima bo‘lsa ham',
+			'timePick.moods.laugh' => 'kulishni',
+			'timePick.moods.cry' => 'biroz yig‘lashni',
+			'timePick.moods.suspense' => 'hayajonni',
+			'timePick.moods.action' => 'jangarini',
+			'timePick.moods.scare' => 'qo‘rqishni',
+			'timePick.moods.romance' => 'romantikani',
+			'timePick.moods.otherWorld' => 'boshqa dunyoni',
+			'timePick.moods.family' => 'oilaviy filmni',
+			'timePick.moods.trueStory' => 'haqiqiy voqeani',
+			'timePick.toSpare' => ({required Object time}) => '${time} ortadi',
+			'timePick.left' => ({required Object time}) => '${time} qoldi',
+			'timePick.another' => 'Boshqasi',
+			'timePick.alsoOnTime' => 'Bular ham vaqtida tugaydi',
+			'timePick.nothing' => ({required Object time}) => 'Bunday hech narsa ${time} dan oldin tugamaydi.',
+			'timePick.shortest' => ({required Object time}) => 'Eng qisqasi ${time} davom etadi.',
+			'timePick.giveTime' => ({required Object time}) => '${time} qilish',
+			'timePick.failed' => 'Nomlarni yuklab bo‘lmadi.',
 			_ => null,
 		};
 	}

@@ -96,6 +96,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$seerr$zh_Hant seerr = _Translations$seerr$zh_Hant._(_root);
 	@override late final _Translations$services$zh_Hant services = _Translations$services$zh_Hant._(_root);
 	@override late final _Translations$addServer$zh_Hant addServer = _Translations$addServer$zh_Hant._(_root);
+	@override late final _Translations$timePick$zh_Hant timePick = _Translations$timePick$zh_Hant._(_root);
 }
 
 // Path: cinema
@@ -2493,6 +2494,29 @@ class _Translations$addServer$zh_Hant extends Translations$addServer$zh {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '伺服器重新導向至不支援的 URL。請直接輸入最終的 ${product} URL。';
 }
 
+// Path: timePick
+class _Translations$timePick$zh_Hant extends Translations$timePick$zh {
+	_Translations$timePick$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => '你有多少時間？';
+	@override String have({required Object time}) => '我有${time}';
+	@override String feelLike({required Object mood}) => '想看${mood}';
+	@override String until({required Object time}) => '到${time}';
+	@override String get now => '現在';
+	@override late final _Translations$timePick$moods$zh_Hant moods = _Translations$timePick$moods$zh_Hant._(_root);
+	@override String toSpare({required Object time}) => '還餘${time}';
+	@override String left({required Object time}) => '還剩${time}';
+	@override String get another => '換一個';
+	@override String get alsoOnTime => '這些也能準時看完';
+	@override String nothing({required Object time}) => '沒有這類影片能在${time}前結束。';
+	@override String shortest({required Object time}) => '最短的一部要${time}。';
+	@override String giveTime({required Object time}) => '改為${time}';
+	@override String get failed => '無法載入影片。';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$zh_Hant extends Translations$appIcon$names$zh {
 	_Translations$appIcon$names$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -3420,6 +3444,25 @@ class _Translations$services$libraryFilter$zh_Hant extends Translations$services
 	@override String get modeHintWhitelist => '僅同步下方已勾選的媒體庫。';
 	@override String get libraries => '媒體庫';
 	@override String get noLibraries => '沒有可用的媒體庫';
+}
+
+// Path: timePick.moods
+class _Translations$timePick$moods$zh_Hant extends Translations$timePick$moods$zh {
+	_Translations$timePick$moods$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => '什麼都行';
+	@override String get laugh => '好笑的';
+	@override String get cry => '感人的';
+	@override String get suspense => '懸疑的';
+	@override String get action => '動作片';
+	@override String get scare => '嚇人的';
+	@override String get romance => '愛情片';
+	@override String get otherWorld => '另一個世界';
+	@override String get family => '闔家觀賞的';
+	@override String get trueStory => '真實故事';
 }
 
 /// The flat map containing all translations for locale <zh-Hant>.
@@ -5764,6 +5807,29 @@ extension on TranslationsZhHant {
 			'addServer.redirectDifferentHost' => ({required Object product}) => '伺服器重新導向至不同的主機。請直接輸入最終的 ${product} URL。',
 			'addServer.redirectInsecure' => '伺服器從 HTTPS 重新導向至不安全的 URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => '伺服器重新導向至不支援的 URL。請直接輸入最終的 ${product} URL。',
+			'timePick.homeTitle' => '你有多少時間？',
+			'timePick.have' => ({required Object time}) => '我有${time}',
+			'timePick.feelLike' => ({required Object mood}) => '想看${mood}',
+			'timePick.until' => ({required Object time}) => '到${time}',
+			'timePick.now' => '現在',
+			'timePick.moods.anything' => '什麼都行',
+			'timePick.moods.laugh' => '好笑的',
+			'timePick.moods.cry' => '感人的',
+			'timePick.moods.suspense' => '懸疑的',
+			'timePick.moods.action' => '動作片',
+			'timePick.moods.scare' => '嚇人的',
+			'timePick.moods.romance' => '愛情片',
+			'timePick.moods.otherWorld' => '另一個世界',
+			'timePick.moods.family' => '闔家觀賞的',
+			'timePick.moods.trueStory' => '真實故事',
+			'timePick.toSpare' => ({required Object time}) => '還餘${time}',
+			'timePick.left' => ({required Object time}) => '還剩${time}',
+			'timePick.another' => '換一個',
+			'timePick.alsoOnTime' => '這些也能準時看完',
+			'timePick.nothing' => ({required Object time}) => '沒有這類影片能在${time}前結束。',
+			'timePick.shortest' => ({required Object time}) => '最短的一部要${time}。',
+			'timePick.giveTime' => ({required Object time}) => '改為${time}',
+			'timePick.failed' => '無法載入影片。',
 			_ => null,
 		};
 	}

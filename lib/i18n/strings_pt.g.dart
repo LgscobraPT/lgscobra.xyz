@@ -97,6 +97,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$addServer$pt addServer = Translations$addServer$pt.internal(_root);
 	@override late final Translations$discord$pt discord = Translations$discord$pt.internal(_root);
 	@override late final Translations$yearReview$pt yearReview = Translations$yearReview$pt.internal(_root);
+	@override late final Translations$timePick$pt timePick = Translations$timePick$pt.internal(_root);
 }
 
 // Path: cinema
@@ -2660,6 +2661,29 @@ class Translations$yearReview$pt extends Translations$yearReview$en {
 	@override String get previous => 'Anterior';
 }
 
+// Path: timePick
+class Translations$timePick$pt extends Translations$timePick$en {
+	Translations$timePick$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Quanto tempo você tem?';
+	@override String have({required Object time}) => 'Tenho ${time}';
+	@override String feelLike({required Object mood}) => 'e estou a fim de ${mood}';
+	@override String until({required Object time}) => 'até as ${time}';
+	@override String get now => 'Agora';
+	@override late final Translations$timePick$moods$pt moods = Translations$timePick$moods$pt.internal(_root);
+	@override String toSpare({required Object time}) => 'sobram ${time}';
+	@override String left({required Object time}) => 'faltam ${time}';
+	@override String get another => 'Outro';
+	@override String get alsoOnTime => 'Também terminam a tempo';
+	@override String nothing({required Object time}) => 'Nada assim termina antes das ${time}.';
+	@override String shortest({required Object time}) => 'O mais curto dura ${time}.';
+	@override String giveTime({required Object time}) => 'Mudar para ${time}';
+	@override String get failed => 'Não foi possível carregar os títulos.';
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$pt extends Translations$appIcon$names$en {
 	Translations$appIcon$names$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
@@ -3623,6 +3647,25 @@ class Translations$services$libraryFilter$pt extends Translations$services$libra
 	@override String get modeHintWhitelist => 'Sincronizar apenas as bibliotecas marcadas abaixo.';
 	@override String get libraries => 'Bibliotecas';
 	@override String get noLibraries => 'Nenhuma biblioteca disponível';
+}
+
+// Path: timePick.moods
+class Translations$timePick$moods$pt extends Translations$timePick$moods$en {
+	Translations$timePick$moods$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'qualquer coisa';
+	@override String get laugh => 'rir';
+	@override String get cry => 'chorar';
+	@override String get suspense => 'suspense';
+	@override String get action => 'ação';
+	@override String get scare => 'um susto';
+	@override String get romance => 'romance';
+	@override String get otherWorld => 'outro mundo';
+	@override String get family => 'um filme em família';
+	@override String get trueStory => 'uma história real';
 }
 
 /// The flat map containing all translations for locale <pt>.
@@ -6114,6 +6157,29 @@ extension on TranslationsPt {
 			'yearReview.open' => 'Ver',
 			'yearReview.next' => 'Próximo',
 			'yearReview.previous' => 'Anterior',
+			'timePick.homeTitle' => 'Quanto tempo você tem?',
+			'timePick.have' => ({required Object time}) => 'Tenho ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'e estou a fim de ${mood}',
+			'timePick.until' => ({required Object time}) => 'até as ${time}',
+			'timePick.now' => 'Agora',
+			'timePick.moods.anything' => 'qualquer coisa',
+			'timePick.moods.laugh' => 'rir',
+			'timePick.moods.cry' => 'chorar',
+			'timePick.moods.suspense' => 'suspense',
+			'timePick.moods.action' => 'ação',
+			'timePick.moods.scare' => 'um susto',
+			'timePick.moods.romance' => 'romance',
+			'timePick.moods.otherWorld' => 'outro mundo',
+			'timePick.moods.family' => 'um filme em família',
+			'timePick.moods.trueStory' => 'uma história real',
+			'timePick.toSpare' => ({required Object time}) => 'sobram ${time}',
+			'timePick.left' => ({required Object time}) => 'faltam ${time}',
+			'timePick.another' => 'Outro',
+			'timePick.alsoOnTime' => 'Também terminam a tempo',
+			'timePick.nothing' => ({required Object time}) => 'Nada assim termina antes das ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'O mais curto dura ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Mudar para ${time}',
+			'timePick.failed' => 'Não foi possível carregar os títulos.',
 			_ => null,
 		};
 	}

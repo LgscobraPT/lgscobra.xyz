@@ -2849,5 +2849,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "你有多少时间？",
+    "have": "我有${time}",
+    "feelLike": "想看${mood}",
+    "until": "到${time}",
+    "now": "现在",
+    "moods": {
+      "anything": "什么都行",
+      "laugh": "好笑的",
+      "cry": "感人的",
+      "suspense": "悬疑的",
+      "action": "动作片",
+      "scare": "吓人的",
+      "romance": "爱情片",
+      "otherWorld": "另一个世界",
+      "family": "合家欢的",
+      "trueStory": "真实故事"
+    },
+    "toSpare": "还余${time}",
+    "left": "还剩${time}",
+    "another": "换一个",
+    "alsoOnTime": "这些也能按时看完",
+    "nothing": "没有这类影片能在${time}前结束。",
+    "shortest": "最短的一部要${time}。",
+    "giveTime": "改为${time}",
+    "failed": "无法加载影片。"
   }
 }

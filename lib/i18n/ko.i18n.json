@@ -2849,5 +2849,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "시간이 얼마나 있나요?",
+    "have": "시간은 ${time}",
+    "feelLike": "지금 기분은 ${mood}",
+    "until": "${time}까지",
+    "now": "지금",
+    "moods": {
+      "anything": "아무거나",
+      "laugh": "웃고 싶어요",
+      "cry": "울고 싶어요",
+      "suspense": "긴장감",
+      "action": "액션",
+      "scare": "무서운 것",
+      "romance": "로맨스",
+      "otherWorld": "다른 세계",
+      "family": "가족 영화",
+      "trueStory": "실화"
+    },
+    "toSpare": "${time} 여유",
+    "left": "${time} 남음",
+    "another": "다른 작품",
+    "alsoOnTime": "제시간에 끝나는 다른 작품",
+    "nothing": "${time} 전에 끝나는 작품이 없습니다.",
+    "shortest": "가장 짧은 작품은 ${time}입니다.",
+    "giveTime": "${time}(으)로 변경",
+    "failed": "작품을 불러오지 못했습니다."
   }
 }

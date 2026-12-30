@@ -95,6 +95,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$bg seerr = _Translations$seerr$bg._(_root);
 	@override late final _Translations$services$bg services = _Translations$services$bg._(_root);
 	@override late final _Translations$addServer$bg addServer = _Translations$addServer$bg._(_root);
+	@override late final _Translations$timePick$bg timePick = _Translations$timePick$bg._(_root);
 }
 
 // Path: cinema
@@ -2502,6 +2503,29 @@ class _Translations$addServer$bg extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Сървърът пренасочи към неподдържан URL. Въведете директно крайния URL на ${product}.';
 }
 
+// Path: timePick
+class _Translations$timePick$bg extends Translations$timePick$en {
+	_Translations$timePick$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'С колко време разполагаш?';
+	@override String have({required Object time}) => 'Имам ${time}';
+	@override String feelLike({required Object mood}) => 'и ми се гледа ${mood}';
+	@override String until({required Object time}) => 'до ${time}';
+	@override String get now => 'Сега';
+	@override late final _Translations$timePick$moods$bg moods = _Translations$timePick$moods$bg._(_root);
+	@override String toSpare({required Object time}) => '${time} в запас';
+	@override String left({required Object time}) => 'остават ${time}';
+	@override String get another => 'Друго';
+	@override String get alsoOnTime => 'Също свършват навреме';
+	@override String nothing({required Object time}) => 'Нищо такова не свършва преди ${time}.';
+	@override String shortest({required Object time}) => 'Най-краткото е ${time}.';
+	@override String giveTime({required Object time}) => 'Задай ${time}';
+	@override String get failed => 'Заглавията не можаха да се заредят.';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$bg extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$bg._(TranslationsBg root) : this._root = root, super.internal(root);
@@ -3431,6 +3455,25 @@ class _Translations$services$libraryFilter$bg extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Синхронизирай само отметнатите по-долу библиотеки.';
 	@override String get libraries => 'Библиотеки';
 	@override String get noLibraries => 'Няма налични библиотеки';
+}
+
+// Path: timePick.moods
+class _Translations$timePick$moods$bg extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'каквото и да е';
+	@override String get laugh => 'нещо смешно';
+	@override String get cry => 'нещо трогателно';
+	@override String get suspense => 'нещо напрегнато';
+	@override String get action => 'екшън';
+	@override String get scare => 'нещо страшно';
+	@override String get romance => 'нещо романтично';
+	@override String get otherWorld => 'нещо от друг свят';
+	@override String get family => 'нещо семейно';
+	@override String get trueStory => 'истинска история';
 }
 
 /// The flat map containing all translations for locale <bg>.
@@ -5775,6 +5818,29 @@ extension on TranslationsBg {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Сървърът пренасочи към друг хост. Въведете директно крайния URL на ${product}.',
 			'addServer.redirectInsecure' => 'Сървърът пренасочи от HTTPS към незащитен URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Сървърът пренасочи към неподдържан URL. Въведете директно крайния URL на ${product}.',
+			'timePick.homeTitle' => 'С колко време разполагаш?',
+			'timePick.have' => ({required Object time}) => 'Имам ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'и ми се гледа ${mood}',
+			'timePick.until' => ({required Object time}) => 'до ${time}',
+			'timePick.now' => 'Сега',
+			'timePick.moods.anything' => 'каквото и да е',
+			'timePick.moods.laugh' => 'нещо смешно',
+			'timePick.moods.cry' => 'нещо трогателно',
+			'timePick.moods.suspense' => 'нещо напрегнато',
+			'timePick.moods.action' => 'екшън',
+			'timePick.moods.scare' => 'нещо страшно',
+			'timePick.moods.romance' => 'нещо романтично',
+			'timePick.moods.otherWorld' => 'нещо от друг свят',
+			'timePick.moods.family' => 'нещо семейно',
+			'timePick.moods.trueStory' => 'истинска история',
+			'timePick.toSpare' => ({required Object time}) => '${time} в запас',
+			'timePick.left' => ({required Object time}) => 'остават ${time}',
+			'timePick.another' => 'Друго',
+			'timePick.alsoOnTime' => 'Също свършват навреме',
+			'timePick.nothing' => ({required Object time}) => 'Нищо такова не свършва преди ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'Най-краткото е ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Задай ${time}',
+			'timePick.failed' => 'Заглавията не можаха да се заредят.',
 			_ => null,
 		};
 	}

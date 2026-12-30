@@ -95,6 +95,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$ko seerr = _Translations$seerr$ko._(_root);
 	@override late final _Translations$services$ko services = _Translations$services$ko._(_root);
 	@override late final _Translations$addServer$ko addServer = _Translations$addServer$ko._(_root);
+	@override late final _Translations$timePick$ko timePick = _Translations$timePick$ko._(_root);
 }
 
 // Path: cinema
@@ -2492,6 +2493,29 @@ class _Translations$addServer$ko extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '서버가 지원되지 않는 URL로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.';
 }
 
+// Path: timePick
+class _Translations$timePick$ko extends Translations$timePick$en {
+	_Translations$timePick$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => '시간이 얼마나 있나요?';
+	@override String have({required Object time}) => '시간은 ${time}';
+	@override String feelLike({required Object mood}) => '지금 기분은 ${mood}';
+	@override String until({required Object time}) => '${time}까지';
+	@override String get now => '지금';
+	@override late final _Translations$timePick$moods$ko moods = _Translations$timePick$moods$ko._(_root);
+	@override String toSpare({required Object time}) => '${time} 여유';
+	@override String left({required Object time}) => '${time} 남음';
+	@override String get another => '다른 작품';
+	@override String get alsoOnTime => '제시간에 끝나는 다른 작품';
+	@override String nothing({required Object time}) => '${time} 전에 끝나는 작품이 없습니다.';
+	@override String shortest({required Object time}) => '가장 짧은 작품은 ${time}입니다.';
+	@override String giveTime({required Object time}) => '${time}(으)로 변경';
+	@override String get failed => '작품을 불러오지 못했습니다.';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$ko extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -3419,6 +3443,25 @@ class _Translations$services$libraryFilter$ko extends Translations$services$libr
 	@override String get modeHintWhitelist => '아래에 선택한 라이브러리만 동기화합니다.';
 	@override String get libraries => '라이브러리';
 	@override String get noLibraries => '사용 가능한 라이브러리가 없습니다';
+}
+
+// Path: timePick.moods
+class _Translations$timePick$moods$ko extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => '아무거나';
+	@override String get laugh => '웃고 싶어요';
+	@override String get cry => '울고 싶어요';
+	@override String get suspense => '긴장감';
+	@override String get action => '액션';
+	@override String get scare => '무서운 것';
+	@override String get romance => '로맨스';
+	@override String get otherWorld => '다른 세계';
+	@override String get family => '가족 영화';
+	@override String get trueStory => '실화';
 }
 
 /// The flat map containing all translations for locale <ko>.
@@ -5763,6 +5806,29 @@ extension on TranslationsKo {
 			'addServer.redirectDifferentHost' => ({required Object product}) => '서버가 다른 호스트로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.',
 			'addServer.redirectInsecure' => '서버가 HTTPS에서 안전하지 않은 URL로 리디렉션했습니다',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => '서버가 지원되지 않는 URL로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.',
+			'timePick.homeTitle' => '시간이 얼마나 있나요?',
+			'timePick.have' => ({required Object time}) => '시간은 ${time}',
+			'timePick.feelLike' => ({required Object mood}) => '지금 기분은 ${mood}',
+			'timePick.until' => ({required Object time}) => '${time}까지',
+			'timePick.now' => '지금',
+			'timePick.moods.anything' => '아무거나',
+			'timePick.moods.laugh' => '웃고 싶어요',
+			'timePick.moods.cry' => '울고 싶어요',
+			'timePick.moods.suspense' => '긴장감',
+			'timePick.moods.action' => '액션',
+			'timePick.moods.scare' => '무서운 것',
+			'timePick.moods.romance' => '로맨스',
+			'timePick.moods.otherWorld' => '다른 세계',
+			'timePick.moods.family' => '가족 영화',
+			'timePick.moods.trueStory' => '실화',
+			'timePick.toSpare' => ({required Object time}) => '${time} 여유',
+			'timePick.left' => ({required Object time}) => '${time} 남음',
+			'timePick.another' => '다른 작품',
+			'timePick.alsoOnTime' => '제시간에 끝나는 다른 작품',
+			'timePick.nothing' => ({required Object time}) => '${time} 전에 끝나는 작품이 없습니다.',
+			'timePick.shortest' => ({required Object time}) => '가장 짧은 작품은 ${time}입니다.',
+			'timePick.giveTime' => ({required Object time}) => '${time}(으)로 변경',
+			'timePick.failed' => '작품을 불러오지 못했습니다.',
 			_ => null,
 		};
 	}

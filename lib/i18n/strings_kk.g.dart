@@ -95,6 +95,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$kk seerr = _Translations$seerr$kk._(_root);
 	@override late final _Translations$services$kk services = _Translations$services$kk._(_root);
 	@override late final _Translations$addServer$kk addServer = _Translations$addServer$kk._(_root);
+	@override late final _Translations$timePick$kk timePick = _Translations$timePick$kk._(_root);
 }
 
 // Path: cinema
@@ -2502,6 +2503,29 @@ class _Translations$addServer$kk extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Сервер қолдау көрсетілмейтін URL-ге қайта бағыттады. Соңғы ${product} URL-ін тікелей енгізіңіз.';
 }
 
+// Path: timePick
+class _Translations$timePick$kk extends Translations$timePick$en {
+	_Translations$timePick$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Қанша уақытың бар?';
+	@override String have({required Object time}) => '${time} уақытым бар';
+	@override String feelLike({required Object mood}) => 'және ${mood} келеді';
+	@override String until({required Object time}) => '${time} дейін';
+	@override String get now => 'Қазір';
+	@override late final _Translations$timePick$moods$kk moods = _Translations$timePick$moods$kk._(_root);
+	@override String toSpare({required Object time}) => '${time} артылады';
+	@override String left({required Object time}) => '${time} қалды';
+	@override String get another => 'Басқасы';
+	@override String get alsoOnTime => 'Бұлар да уақытында бітеді';
+	@override String nothing({required Object time}) => 'Мұндай ештеңе ${time} дейін бітпейді.';
+	@override String shortest({required Object time}) => 'Ең қысқасы ${time} созылады.';
+	@override String giveTime({required Object time}) => '${time} ету';
+	@override String get failed => 'Атауларды жүктеу мүмкін болмады.';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$kk extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -3431,6 +3455,25 @@ class _Translations$services$libraryFilter$kk extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Тек төменде таңдалған кітапханаларды синхрондау.';
 	@override String get libraries => 'Кітапханалар';
 	@override String get noLibraries => 'Кітапханалар жоқ';
+}
+
+// Path: timePick.moods
+class _Translations$timePick$moods$kk extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'бірдеңе көргім';
+	@override String get laugh => 'күлгім';
+	@override String get cry => 'аздап жылағым';
+	@override String get suspense => 'шиеленіс көргім';
+	@override String get action => 'экшен көргім';
+	@override String get scare => 'қорыққым';
+	@override String get romance => 'романтика көргім';
+	@override String get otherWorld => 'басқа әлемге кеткім';
+	@override String get family => 'отбасылық фильм көргім';
+	@override String get trueStory => 'шынайы оқиға көргім';
 }
 
 /// The flat map containing all translations for locale <kk>.
@@ -5775,6 +5818,29 @@ extension on TranslationsKk {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Сервер басқа хостқа қайта бағыттады. Соңғы ${product} URL-ін тікелей енгізіңіз.',
 			'addServer.redirectInsecure' => 'Сервер HTTPS мекенжайынан қауіпсіз емес URL-ге қайта бағыттады',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Сервер қолдау көрсетілмейтін URL-ге қайта бағыттады. Соңғы ${product} URL-ін тікелей енгізіңіз.',
+			'timePick.homeTitle' => 'Қанша уақытың бар?',
+			'timePick.have' => ({required Object time}) => '${time} уақытым бар',
+			'timePick.feelLike' => ({required Object mood}) => 'және ${mood} келеді',
+			'timePick.until' => ({required Object time}) => '${time} дейін',
+			'timePick.now' => 'Қазір',
+			'timePick.moods.anything' => 'бірдеңе көргім',
+			'timePick.moods.laugh' => 'күлгім',
+			'timePick.moods.cry' => 'аздап жылағым',
+			'timePick.moods.suspense' => 'шиеленіс көргім',
+			'timePick.moods.action' => 'экшен көргім',
+			'timePick.moods.scare' => 'қорыққым',
+			'timePick.moods.romance' => 'романтика көргім',
+			'timePick.moods.otherWorld' => 'басқа әлемге кеткім',
+			'timePick.moods.family' => 'отбасылық фильм көргім',
+			'timePick.moods.trueStory' => 'шынайы оқиға көргім',
+			'timePick.toSpare' => ({required Object time}) => '${time} артылады',
+			'timePick.left' => ({required Object time}) => '${time} қалды',
+			'timePick.another' => 'Басқасы',
+			'timePick.alsoOnTime' => 'Бұлар да уақытында бітеді',
+			'timePick.nothing' => ({required Object time}) => 'Мұндай ештеңе ${time} дейін бітпейді.',
+			'timePick.shortest' => ({required Object time}) => 'Ең қысқасы ${time} созылады.',
+			'timePick.giveTime' => ({required Object time}) => '${time} ету',
+			'timePick.failed' => 'Атауларды жүктеу мүмкін болмады.',
 			_ => null,
 		};
 	}

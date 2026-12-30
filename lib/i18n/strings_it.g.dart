@@ -95,6 +95,7 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$it seerr = _Translations$seerr$it._(_root);
 	@override late final _Translations$services$it services = _Translations$services$it._(_root);
 	@override late final _Translations$addServer$it addServer = _Translations$addServer$it._(_root);
+	@override late final _Translations$timePick$it timePick = _Translations$timePick$it._(_root);
 }
 
 // Path: cinema
@@ -2502,6 +2503,29 @@ class _Translations$addServer$it extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Il server ha reindirizzato a un URL non supportato. Inserisci direttamente l\'URL finale del server ${product}.';
 }
 
+// Path: timePick
+class _Translations$timePick$it extends Translations$timePick$en {
+	_Translations$timePick$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Quanto tempo hai?';
+	@override String have({required Object time}) => 'Ho ${time}';
+	@override String feelLike({required Object mood}) => 'e ho voglia ${mood}';
+	@override String until({required Object time}) => 'fino alle ${time}';
+	@override String get now => 'Ora';
+	@override late final _Translations$timePick$moods$it moods = _Translations$timePick$moods$it._(_root);
+	@override String toSpare({required Object time}) => '${time} di margine';
+	@override String left({required Object time}) => 'mancano ${time}';
+	@override String get another => 'Un altro';
+	@override String get alsoOnTime => 'Finiscono in tempo anche';
+	@override String nothing({required Object time}) => 'Niente del genere finisce prima delle ${time}.';
+	@override String shortest({required Object time}) => 'Il più breve dura ${time}.';
+	@override String giveTime({required Object time}) => 'Imposta ${time}';
+	@override String get failed => 'Impossibile caricare i titoli.';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$it extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$it._(TranslationsIt root) : this._root = root, super.internal(root);
@@ -3431,6 +3455,25 @@ class _Translations$services$libraryFilter$it extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Sincronizza solo le librerie selezionate qui sotto.';
 	@override String get libraries => 'Librerie';
 	@override String get noLibraries => 'Nessuna libreria disponibile';
+}
+
+// Path: timePick.moods
+class _Translations$timePick$moods$it extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'di qualsiasi cosa';
+	@override String get laugh => 'di ridere';
+	@override String get cry => 'di piangere un po’';
+	@override String get suspense => 'di suspense';
+	@override String get action => 'di azione';
+	@override String get scare => 'di spaventarmi';
+	@override String get romance => 'di romanticismo';
+	@override String get otherWorld => 'di un altro mondo';
+	@override String get family => 'di un film in famiglia';
+	@override String get trueStory => 'di una storia vera';
 }
 
 /// The flat map containing all translations for locale <it>.
@@ -5775,6 +5818,29 @@ extension on TranslationsIt {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Il server ha reindirizzato a un host diverso. Inserisci direttamente l\'URL finale del server ${product}.',
 			'addServer.redirectInsecure' => 'Il server ha reindirizzato da HTTPS a un URL non sicuro',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Il server ha reindirizzato a un URL non supportato. Inserisci direttamente l\'URL finale del server ${product}.',
+			'timePick.homeTitle' => 'Quanto tempo hai?',
+			'timePick.have' => ({required Object time}) => 'Ho ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'e ho voglia ${mood}',
+			'timePick.until' => ({required Object time}) => 'fino alle ${time}',
+			'timePick.now' => 'Ora',
+			'timePick.moods.anything' => 'di qualsiasi cosa',
+			'timePick.moods.laugh' => 'di ridere',
+			'timePick.moods.cry' => 'di piangere un po’',
+			'timePick.moods.suspense' => 'di suspense',
+			'timePick.moods.action' => 'di azione',
+			'timePick.moods.scare' => 'di spaventarmi',
+			'timePick.moods.romance' => 'di romanticismo',
+			'timePick.moods.otherWorld' => 'di un altro mondo',
+			'timePick.moods.family' => 'di un film in famiglia',
+			'timePick.moods.trueStory' => 'di una storia vera',
+			'timePick.toSpare' => ({required Object time}) => '${time} di margine',
+			'timePick.left' => ({required Object time}) => 'mancano ${time}',
+			'timePick.another' => 'Un altro',
+			'timePick.alsoOnTime' => 'Finiscono in tempo anche',
+			'timePick.nothing' => ({required Object time}) => 'Niente del genere finisce prima delle ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'Il più breve dura ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Imposta ${time}',
+			'timePick.failed' => 'Impossibile caricare i titoli.',
 			_ => null,
 		};
 	}

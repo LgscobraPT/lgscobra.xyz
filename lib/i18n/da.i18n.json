@@ -2849,5 +2849,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "Hvor meget tid har du?",
+    "have": "Jeg har ${time}",
+    "feelLike": "og har lyst til ${mood}",
+    "until": "til ${time}",
+    "now": "Nu",
+    "moods": {
+      "anything": "hvad som helst",
+      "laugh": "et grin",
+      "cry": "noget at græde til",
+      "suspense": "spænding",
+      "action": "action",
+      "scare": "noget uhyggeligt",
+      "romance": "romantik",
+      "otherWorld": "en anden verden",
+      "family": "en familiefilm",
+      "trueStory": "en sand historie"
+    },
+    "toSpare": "${time} til overs",
+    "left": "${time} tilbage",
+    "another": "En anden",
+    "alsoOnTime": "Slutter også i tide",
+    "nothing": "Intet af den slags slutter før ${time}.",
+    "shortest": "Den korteste varer ${time}.",
+    "giveTime": "Skift til ${time}",
+    "failed": "Titlerne kunne ikke indlæses."
   }
 }

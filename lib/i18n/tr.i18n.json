@@ -2849,5 +2849,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "Ne kadar vaktin var?",
+    "have": "${time} vaktim var",
+    "feelLike": "ve canım ${mood} istiyor",
+    "until": "${time} saatine kadar",
+    "now": "Şimdi",
+    "moods": {
+      "anything": "herhangi bir şey",
+      "laugh": "gülmek",
+      "cry": "biraz ağlamak",
+      "suspense": "gerilim",
+      "action": "aksiyon",
+      "scare": "korkmak",
+      "romance": "romantizm",
+      "otherWorld": "başka bir dünya",
+      "family": "bir aile filmi",
+      "trueStory": "gerçek bir hikâye"
+    },
+    "toSpare": "${time} artıyor",
+    "left": "${time} kaldı",
+    "another": "Başka bir tane",
+    "alsoOnTime": "Bunlar da zamanında biter",
+    "nothing": "Böyle hiçbir şey ${time} saatinden önce bitmiyor.",
+    "shortest": "En kısası ${time} sürüyor.",
+    "giveTime": "${time} yap",
+    "failed": "Başlıklar yüklenemedi."
   }
 }

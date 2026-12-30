@@ -2849,5 +2849,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "¿Cuánto tiempo tienes?",
+    "have": "Tengo ${time}",
+    "feelLike": "y me apetece ${mood}",
+    "until": "hasta las ${time}",
+    "now": "Ahora",
+    "moods": {
+      "anything": "cualquier cosa",
+      "laugh": "reírme",
+      "cry": "llorar un poco",
+      "suspense": "suspense",
+      "action": "acción",
+      "scare": "pasar miedo",
+      "romance": "romance",
+      "otherWorld": "ir a otro mundo",
+      "family": "algo en familia",
+      "trueStory": "una historia real"
+    },
+    "toSpare": "sobran ${time}",
+    "left": "quedan ${time}",
+    "another": "Otra",
+    "alsoOnTime": "También acaban a tiempo",
+    "nothing": "Nada así acaba antes de las ${time}.",
+    "shortest": "La más corta dura ${time}.",
+    "giveTime": "Poner ${time}",
+    "failed": "No se pudieron cargar los títulos."
   }
 }

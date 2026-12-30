@@ -2849,5 +2849,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "どのくらい時間がありますか？",
+    "have": "時間は${time}",
+    "feelLike": "気分は${mood}",
+    "until": "${time}まで",
+    "now": "いま",
+    "moods": {
+      "anything": "なんでも",
+      "laugh": "笑いたい",
+      "cry": "泣きたい",
+      "suspense": "ハラハラしたい",
+      "action": "アクション",
+      "scare": "怖がりたい",
+      "romance": "恋愛もの",
+      "otherWorld": "別世界へ行きたい",
+      "family": "家族向け",
+      "trueStory": "実話"
+    },
+    "toSpare": "${time}の余裕",
+    "left": "残り${time}",
+    "another": "ほかの作品",
+    "alsoOnTime": "ほかにも間に合う作品",
+    "nothing": "${time}までに終わる作品はありません。",
+    "shortest": "いちばん短い作品は${time}です。",
+    "giveTime": "${time}にする",
+    "failed": "作品を読み込めませんでした。"
   }
 }

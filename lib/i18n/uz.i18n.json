@@ -2849,5 +2849,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "Qancha vaqtingiz bor?",
+    "have": "${time} vaqtim bor",
+    "feelLike": "va ko‘nglim ${mood} tusayapti",
+    "until": "${time} gacha",
+    "now": "Hozir",
+    "moods": {
+      "anything": "nima bo‘lsa ham",
+      "laugh": "kulishni",
+      "cry": "biroz yig‘lashni",
+      "suspense": "hayajonni",
+      "action": "jangarini",
+      "scare": "qo‘rqishni",
+      "romance": "romantikani",
+      "otherWorld": "boshqa dunyoni",
+      "family": "oilaviy filmni",
+      "trueStory": "haqiqiy voqeani"
+    },
+    "toSpare": "${time} ortadi",
+    "left": "${time} qoldi",
+    "another": "Boshqasi",
+    "alsoOnTime": "Bular ham vaqtida tugaydi",
+    "nothing": "Bunday hech narsa ${time} dan oldin tugamaydi.",
+    "shortest": "Eng qisqasi ${time} davom etadi.",
+    "giveTime": "${time} qilish",
+    "failed": "Nomlarni yuklab bo‘lmadi."
   }
 }

@@ -95,6 +95,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$seerr$zh seerr = Translations$seerr$zh.internal(_root);
 	@override late final Translations$services$zh services = Translations$services$zh.internal(_root);
 	@override late final Translations$addServer$zh addServer = Translations$addServer$zh.internal(_root);
+	@override late final Translations$timePick$zh timePick = Translations$timePick$zh.internal(_root);
 }
 
 // Path: cinema
@@ -2492,6 +2493,29 @@ class Translations$addServer$zh extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '服务器重定向到了不受支持的 URL。请直接输入最终的 ${product} URL。';
 }
 
+// Path: timePick
+class Translations$timePick$zh extends Translations$timePick$en {
+	Translations$timePick$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => '你有多少时间？';
+	@override String have({required Object time}) => '我有${time}';
+	@override String feelLike({required Object mood}) => '想看${mood}';
+	@override String until({required Object time}) => '到${time}';
+	@override String get now => '现在';
+	@override late final Translations$timePick$moods$zh moods = Translations$timePick$moods$zh.internal(_root);
+	@override String toSpare({required Object time}) => '还余${time}';
+	@override String left({required Object time}) => '还剩${time}';
+	@override String get another => '换一个';
+	@override String get alsoOnTime => '这些也能按时看完';
+	@override String nothing({required Object time}) => '没有这类影片能在${time}前结束。';
+	@override String shortest({required Object time}) => '最短的一部要${time}。';
+	@override String giveTime({required Object time}) => '改为${time}';
+	@override String get failed => '无法加载影片。';
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$zh extends Translations$appIcon$names$en {
 	Translations$appIcon$names$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -3419,6 +3443,25 @@ class Translations$services$libraryFilter$zh extends Translations$services$libra
 	@override String get modeHintWhitelist => '仅同步下方勾选的媒体库。';
 	@override String get libraries => '媒体库';
 	@override String get noLibraries => '没有可用的媒体库';
+}
+
+// Path: timePick.moods
+class Translations$timePick$moods$zh extends Translations$timePick$moods$en {
+	Translations$timePick$moods$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => '什么都行';
+	@override String get laugh => '好笑的';
+	@override String get cry => '感人的';
+	@override String get suspense => '悬疑的';
+	@override String get action => '动作片';
+	@override String get scare => '吓人的';
+	@override String get romance => '爱情片';
+	@override String get otherWorld => '另一个世界';
+	@override String get family => '合家欢的';
+	@override String get trueStory => '真实故事';
 }
 
 /// The flat map containing all translations for locale <zh>.
@@ -5763,6 +5806,29 @@ extension on TranslationsZh {
 			'addServer.redirectDifferentHost' => ({required Object product}) => '服务器重定向到了其他主机。请直接输入最终的 ${product} URL。',
 			'addServer.redirectInsecure' => '服务器从 HTTPS 重定向到了不安全的 URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => '服务器重定向到了不受支持的 URL。请直接输入最终的 ${product} URL。',
+			'timePick.homeTitle' => '你有多少时间？',
+			'timePick.have' => ({required Object time}) => '我有${time}',
+			'timePick.feelLike' => ({required Object mood}) => '想看${mood}',
+			'timePick.until' => ({required Object time}) => '到${time}',
+			'timePick.now' => '现在',
+			'timePick.moods.anything' => '什么都行',
+			'timePick.moods.laugh' => '好笑的',
+			'timePick.moods.cry' => '感人的',
+			'timePick.moods.suspense' => '悬疑的',
+			'timePick.moods.action' => '动作片',
+			'timePick.moods.scare' => '吓人的',
+			'timePick.moods.romance' => '爱情片',
+			'timePick.moods.otherWorld' => '另一个世界',
+			'timePick.moods.family' => '合家欢的',
+			'timePick.moods.trueStory' => '真实故事',
+			'timePick.toSpare' => ({required Object time}) => '还余${time}',
+			'timePick.left' => ({required Object time}) => '还剩${time}',
+			'timePick.another' => '换一个',
+			'timePick.alsoOnTime' => '这些也能按时看完',
+			'timePick.nothing' => ({required Object time}) => '没有这类影片能在${time}前结束。',
+			'timePick.shortest' => ({required Object time}) => '最短的一部要${time}。',
+			'timePick.giveTime' => ({required Object time}) => '改为${time}',
+			'timePick.failed' => '无法加载影片。',
 			_ => null,
 		};
 	}

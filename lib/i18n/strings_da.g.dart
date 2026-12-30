@@ -95,6 +95,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$da seerr = _Translations$seerr$da._(_root);
 	@override late final _Translations$services$da services = _Translations$services$da._(_root);
 	@override late final _Translations$addServer$da addServer = _Translations$addServer$da._(_root);
+	@override late final _Translations$timePick$da timePick = _Translations$timePick$da._(_root);
 }
 
 // Path: cinema
@@ -2502,6 +2503,29 @@ class _Translations$addServer$da extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Serveren videresendte til en URL, der ikke understøttes. Indtast den endelige ${product}-URL direkte.';
 }
 
+// Path: timePick
+class _Translations$timePick$da extends Translations$timePick$en {
+	_Translations$timePick$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Hvor meget tid har du?';
+	@override String have({required Object time}) => 'Jeg har ${time}';
+	@override String feelLike({required Object mood}) => 'og har lyst til ${mood}';
+	@override String until({required Object time}) => 'til ${time}';
+	@override String get now => 'Nu';
+	@override late final _Translations$timePick$moods$da moods = _Translations$timePick$moods$da._(_root);
+	@override String toSpare({required Object time}) => '${time} til overs';
+	@override String left({required Object time}) => '${time} tilbage';
+	@override String get another => 'En anden';
+	@override String get alsoOnTime => 'Slutter også i tide';
+	@override String nothing({required Object time}) => 'Intet af den slags slutter før ${time}.';
+	@override String shortest({required Object time}) => 'Den korteste varer ${time}.';
+	@override String giveTime({required Object time}) => 'Skift til ${time}';
+	@override String get failed => 'Titlerne kunne ikke indlæses.';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$da extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$da._(TranslationsDa root) : this._root = root, super.internal(root);
@@ -3431,6 +3455,25 @@ class _Translations$services$libraryFilter$da extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Synkroniser kun de biblioteker, du markerer nedenfor.';
 	@override String get libraries => 'Biblioteker';
 	@override String get noLibraries => 'Ingen biblioteker tilgængelige';
+}
+
+// Path: timePick.moods
+class _Translations$timePick$moods$da extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'hvad som helst';
+	@override String get laugh => 'et grin';
+	@override String get cry => 'noget at græde til';
+	@override String get suspense => 'spænding';
+	@override String get action => 'action';
+	@override String get scare => 'noget uhyggeligt';
+	@override String get romance => 'romantik';
+	@override String get otherWorld => 'en anden verden';
+	@override String get family => 'en familiefilm';
+	@override String get trueStory => 'en sand historie';
 }
 
 /// The flat map containing all translations for locale <da>.
@@ -5775,6 +5818,29 @@ extension on TranslationsDa {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Serveren videresendte til en anden vært. Indtast den endelige ${product}-URL direkte.',
 			'addServer.redirectInsecure' => 'Serveren videresendte fra HTTPS til en usikker URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Serveren videresendte til en URL, der ikke understøttes. Indtast den endelige ${product}-URL direkte.',
+			'timePick.homeTitle' => 'Hvor meget tid har du?',
+			'timePick.have' => ({required Object time}) => 'Jeg har ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'og har lyst til ${mood}',
+			'timePick.until' => ({required Object time}) => 'til ${time}',
+			'timePick.now' => 'Nu',
+			'timePick.moods.anything' => 'hvad som helst',
+			'timePick.moods.laugh' => 'et grin',
+			'timePick.moods.cry' => 'noget at græde til',
+			'timePick.moods.suspense' => 'spænding',
+			'timePick.moods.action' => 'action',
+			'timePick.moods.scare' => 'noget uhyggeligt',
+			'timePick.moods.romance' => 'romantik',
+			'timePick.moods.otherWorld' => 'en anden verden',
+			'timePick.moods.family' => 'en familiefilm',
+			'timePick.moods.trueStory' => 'en sand historie',
+			'timePick.toSpare' => ({required Object time}) => '${time} til overs',
+			'timePick.left' => ({required Object time}) => '${time} tilbage',
+			'timePick.another' => 'En anden',
+			'timePick.alsoOnTime' => 'Slutter også i tide',
+			'timePick.nothing' => ({required Object time}) => 'Intet af den slags slutter før ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'Den korteste varer ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Skift til ${time}',
+			'timePick.failed' => 'Titlerne kunne ikke indlæses.',
 			_ => null,
 		};
 	}

@@ -95,6 +95,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$tr seerr = _Translations$seerr$tr._(_root);
 	@override late final _Translations$services$tr services = _Translations$services$tr._(_root);
 	@override late final _Translations$addServer$tr addServer = _Translations$addServer$tr._(_root);
+	@override late final _Translations$timePick$tr timePick = _Translations$timePick$tr._(_root);
 }
 
 // Path: cinema
@@ -2502,6 +2503,29 @@ class _Translations$addServer$tr extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Sunucu desteklenmeyen bir URL\'ye yönlendirdi. Nihai ${product} URL\'sini doğrudan girin.';
 }
 
+// Path: timePick
+class _Translations$timePick$tr extends Translations$timePick$en {
+	_Translations$timePick$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Ne kadar vaktin var?';
+	@override String have({required Object time}) => '${time} vaktim var';
+	@override String feelLike({required Object mood}) => 've canım ${mood} istiyor';
+	@override String until({required Object time}) => '${time} saatine kadar';
+	@override String get now => 'Şimdi';
+	@override late final _Translations$timePick$moods$tr moods = _Translations$timePick$moods$tr._(_root);
+	@override String toSpare({required Object time}) => '${time} artıyor';
+	@override String left({required Object time}) => '${time} kaldı';
+	@override String get another => 'Başka bir tane';
+	@override String get alsoOnTime => 'Bunlar da zamanında biter';
+	@override String nothing({required Object time}) => 'Böyle hiçbir şey ${time} saatinden önce bitmiyor.';
+	@override String shortest({required Object time}) => 'En kısası ${time} sürüyor.';
+	@override String giveTime({required Object time}) => '${time} yap';
+	@override String get failed => 'Başlıklar yüklenemedi.';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$tr extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -3431,6 +3455,25 @@ class _Translations$services$libraryFilter$tr extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Yalnızca aşağıda işaretlenen kitaplıkları eşitle.';
 	@override String get libraries => 'Kitaplıklar';
 	@override String get noLibraries => 'Kitaplık bulunmuyor';
+}
+
+// Path: timePick.moods
+class _Translations$timePick$moods$tr extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'herhangi bir şey';
+	@override String get laugh => 'gülmek';
+	@override String get cry => 'biraz ağlamak';
+	@override String get suspense => 'gerilim';
+	@override String get action => 'aksiyon';
+	@override String get scare => 'korkmak';
+	@override String get romance => 'romantizm';
+	@override String get otherWorld => 'başka bir dünya';
+	@override String get family => 'bir aile filmi';
+	@override String get trueStory => 'gerçek bir hikâye';
 }
 
 /// The flat map containing all translations for locale <tr>.
@@ -5775,6 +5818,29 @@ extension on TranslationsTr {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Sunucu farklı bir ana makineye yönlendirdi. Nihai ${product} URL\'sini doğrudan girin.',
 			'addServer.redirectInsecure' => 'Sunucu HTTPS\'den güvenli olmayan bir URL\'ye yönlendirdi',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Sunucu desteklenmeyen bir URL\'ye yönlendirdi. Nihai ${product} URL\'sini doğrudan girin.',
+			'timePick.homeTitle' => 'Ne kadar vaktin var?',
+			'timePick.have' => ({required Object time}) => '${time} vaktim var',
+			'timePick.feelLike' => ({required Object mood}) => 've canım ${mood} istiyor',
+			'timePick.until' => ({required Object time}) => '${time} saatine kadar',
+			'timePick.now' => 'Şimdi',
+			'timePick.moods.anything' => 'herhangi bir şey',
+			'timePick.moods.laugh' => 'gülmek',
+			'timePick.moods.cry' => 'biraz ağlamak',
+			'timePick.moods.suspense' => 'gerilim',
+			'timePick.moods.action' => 'aksiyon',
+			'timePick.moods.scare' => 'korkmak',
+			'timePick.moods.romance' => 'romantizm',
+			'timePick.moods.otherWorld' => 'başka bir dünya',
+			'timePick.moods.family' => 'bir aile filmi',
+			'timePick.moods.trueStory' => 'gerçek bir hikâye',
+			'timePick.toSpare' => ({required Object time}) => '${time} artıyor',
+			'timePick.left' => ({required Object time}) => '${time} kaldı',
+			'timePick.another' => 'Başka bir tane',
+			'timePick.alsoOnTime' => 'Bunlar da zamanında biter',
+			'timePick.nothing' => ({required Object time}) => 'Böyle hiçbir şey ${time} saatinden önce bitmiyor.',
+			'timePick.shortest' => ({required Object time}) => 'En kısası ${time} sürüyor.',
+			'timePick.giveTime' => ({required Object time}) => '${time} yap',
+			'timePick.failed' => 'Başlıklar yüklenemedi.',
 			_ => null,
 		};
 	}

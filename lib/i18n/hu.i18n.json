@@ -2849,5 +2849,32 @@
     "open": "",
     "next": "",
     "previous": ""
+  },
+  "timePick": {
+    "homeTitle": "Mennyi időd van?",
+    "have": "Van ${time} időm",
+    "feelLike": "és ehhez van kedvem: ${mood}",
+    "until": "eddig: ${time}",
+    "now": "Most",
+    "moods": {
+      "anything": "bármi",
+      "laugh": "egy jó nevetés",
+      "cry": "egy jó sírás",
+      "suspense": "feszültség",
+      "action": "akció",
+      "scare": "borzongás",
+      "romance": "romantika",
+      "otherWorld": "egy másik világ",
+      "family": "egy családi film",
+      "trueStory": "egy igaz történet"
+    },
+    "toSpare": "${time} marad",
+    "left": "még ${time}",
+    "another": "Másikat",
+    "alsoOnTime": "Ezek is véget érnek időben",
+    "nothing": "Semmi ilyen nem ér véget ${time} előtt.",
+    "shortest": "A legrövidebb ${time}.",
+    "giveTime": "Legyen ${time}",
+    "failed": "A címeket nem sikerült betölteni."
   }
 }

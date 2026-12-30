@@ -83,7 +83,16 @@ class TitleStage extends StatelessWidget {
                 clipBehavior: Clip.none,
                 fit: StackFit.expand,
                 children: [
-                  IgnorePointer(child: _buildArtwork(context, item, width)),
+                  IgnorePointer(
+                    child: StageArtwork(
+                      item: item,
+                      client: clientFor(item),
+                      width: width,
+                      height: height,
+                      active: active,
+                      blurArtwork: blurArtwork,
+                    ),
+                  ),
                   if (compact)
                     _buildCompact(context, item, current)
                   else
@@ -155,11 +164,33 @@ class TitleStage extends StatelessWidget {
         ? 96
         : 130,
   );
+}
 
-  /// The picture keeps its own shape as far as it can: on a wide window it
-  /// stands at the right and dissolves into the page, rather than being blown
-  /// up until heads leave the frame.
-  Widget _buildArtwork(BuildContext context, MediaItem item, double width) {
+/// The picture of the title on stage. It keeps its own shape as far as it
+/// can: on a wide window it stands at the right and dissolves into the page,
+/// rather than being blown up until heads leave the frame.
+class StageArtwork extends StatelessWidget {
+  const StageArtwork({
+    super.key,
+    required this.item,
+    required this.client,
+    required this.width,
+    required this.height,
+    this.active = true,
+    this.blurArtwork,
+  });
+
+  final MediaItem item;
+  final MediaServerClient? client;
+  final double width;
+  final double height;
+
+  /// Whether the page is showing; the picture holds still otherwise.
+  final bool active;
+  final Widget Function(Widget artwork)? blurArtwork;
+
+  @override
+  Widget build(BuildContext context) {
     final art = math.min(width, math.max(height * 16 / 9, width * 0.74));
     final tk = tokens(context);
     final aspectRatio = art / height;
@@ -168,7 +199,7 @@ class TitleStage extends StatelessWidget {
       mediaKey: item.globalKey,
       imagePaths: item.heroRotationPaths(containerAspectRatio: aspectRatio),
       fallbackImagePaths: item.heroArtCandidates(containerAspectRatio: aspectRatio),
-      client: clientFor(item),
+      client: client,
       active: active,
       width: art,
       height: height,
@@ -208,8 +239,8 @@ class TitleStage extends StatelessWidget {
           DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                begin: width < _compactWidth ? Alignment.bottomCenter : Alignment.centerLeft,
-                end: width < _compactWidth ? Alignment.topCenter : Alignment.centerRight,
+                begin: width < TitleStage._compactWidth ? Alignment.bottomCenter : Alignment.centerLeft,
+                end: width < TitleStage._compactWidth ? Alignment.topCenter : Alignment.centerRight,
                 colors: [tk.bg.withValues(alpha: 0.88), tk.bg.withValues(alpha: 0.5), tk.bg.withValues(alpha: 0)],
                 stops: const [0, 0.36, 0.66],
               ),

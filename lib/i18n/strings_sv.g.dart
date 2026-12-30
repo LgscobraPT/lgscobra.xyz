@@ -95,6 +95,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$seerr$sv seerr = _Translations$seerr$sv._(_root);
 	@override late final _Translations$services$sv services = _Translations$services$sv._(_root);
 	@override late final _Translations$addServer$sv addServer = _Translations$addServer$sv._(_root);
+	@override late final _Translations$timePick$sv timePick = _Translations$timePick$sv._(_root);
 }
 
 // Path: cinema
@@ -2502,6 +2503,29 @@ class _Translations$addServer$sv extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Servern omdirigerade till en URL som inte stöds. Ange den slutliga URL:en för ${product} direkt.';
 }
 
+// Path: timePick
+class _Translations$timePick$sv extends Translations$timePick$en {
+	_Translations$timePick$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Hur mycket tid har du?';
+	@override String have({required Object time}) => 'Jag har ${time}';
+	@override String feelLike({required Object mood}) => 'och känner för ${mood}';
+	@override String until({required Object time}) => 'till ${time}';
+	@override String get now => 'Nu';
+	@override late final _Translations$timePick$moods$sv moods = _Translations$timePick$moods$sv._(_root);
+	@override String toSpare({required Object time}) => '${time} över';
+	@override String left({required Object time}) => '${time} kvar';
+	@override String get another => 'En annan';
+	@override String get alsoOnTime => 'Slutar också i tid';
+	@override String nothing({required Object time}) => 'Inget sådant slutar före ${time}.';
+	@override String shortest({required Object time}) => 'Den kortaste tar ${time}.';
+	@override String giveTime({required Object time}) => 'Ändra till ${time}';
+	@override String get failed => 'Titlarna kunde inte läsas in.';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$sv extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$sv._(TranslationsSv root) : this._root = root, super.internal(root);
@@ -3431,6 +3455,25 @@ class _Translations$services$libraryFilter$sv extends Translations$services$libr
 	@override String get modeHintWhitelist => 'Synkronisera endast de bibliotek som markeras nedan.';
 	@override String get libraries => 'Bibliotek';
 	@override String get noLibraries => 'Inga bibliotek tillgängliga';
+}
+
+// Path: timePick.moods
+class _Translations$timePick$moods$sv extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'vad som helst';
+	@override String get laugh => 'ett skratt';
+	@override String get cry => 'något att gråta till';
+	@override String get suspense => 'spänning';
+	@override String get action => 'action';
+	@override String get scare => 'något läskigt';
+	@override String get romance => 'romantik';
+	@override String get otherWorld => 'en annan värld';
+	@override String get family => 'en familjefilm';
+	@override String get trueStory => 'en sann historia';
 }
 
 /// The flat map containing all translations for locale <sv>.
@@ -5775,6 +5818,29 @@ extension on TranslationsSv {
 			'addServer.redirectDifferentHost' => ({required Object product}) => 'Servern omdirigerade till en annan värd. Ange den slutliga URL:en för ${product} direkt.',
 			'addServer.redirectInsecure' => 'Servern omdirigerade från HTTPS till en osäker URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Servern omdirigerade till en URL som inte stöds. Ange den slutliga URL:en för ${product} direkt.',
+			'timePick.homeTitle' => 'Hur mycket tid har du?',
+			'timePick.have' => ({required Object time}) => 'Jag har ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'och känner för ${mood}',
+			'timePick.until' => ({required Object time}) => 'till ${time}',
+			'timePick.now' => 'Nu',
+			'timePick.moods.anything' => 'vad som helst',
+			'timePick.moods.laugh' => 'ett skratt',
+			'timePick.moods.cry' => 'något att gråta till',
+			'timePick.moods.suspense' => 'spänning',
+			'timePick.moods.action' => 'action',
+			'timePick.moods.scare' => 'något läskigt',
+			'timePick.moods.romance' => 'romantik',
+			'timePick.moods.otherWorld' => 'en annan värld',
+			'timePick.moods.family' => 'en familjefilm',
+			'timePick.moods.trueStory' => 'en sann historia',
+			'timePick.toSpare' => ({required Object time}) => '${time} över',
+			'timePick.left' => ({required Object time}) => '${time} kvar',
+			'timePick.another' => 'En annan',
+			'timePick.alsoOnTime' => 'Slutar också i tid',
+			'timePick.nothing' => ({required Object time}) => 'Inget sådant slutar före ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'Den kortaste tar ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Ändra till ${time}',
+			'timePick.failed' => 'Titlarna kunde inte läsas in.',
 			_ => null,
 		};
 	}
