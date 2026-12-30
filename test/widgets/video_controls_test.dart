@@ -1623,6 +1623,7 @@ void main() {
       bool enabled = true,
       VoidCallback? onScrubStart,
       VoidCallback? onScrubEnd,
+      ValueChanged<Duration>? onHover,
       Widget Function(Widget child)? wrap,
     }) async {
       Widget slider = SizedBox(
@@ -1637,6 +1638,7 @@ void main() {
           onSeekEnd: seekEnds.add,
           onScrubStart: onScrubStart,
           onScrubEnd: onScrubEnd,
+          onHover: onHover,
         ),
       );
       if (wrap != null) slider = wrap(slider);
@@ -1677,6 +1679,23 @@ void main() {
       expect(scrubStarts, 1);
       expect(scrubEnds, 1);
       expect(seekEnds.single.inMilliseconds, closeTo(const Duration(minutes: 7, seconds: 30).inMilliseconds, 2000));
+    });
+
+    testWidgets('tells the time under the mouse without seeking', (tester) async {
+      final seeks = <Duration>[];
+      final hovers = <Duration>[];
+      await pumpScrubSlider(tester, seeks: seeks, seekEnds: seeks, onHover: hovers.add);
+
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer(location: Offset.zero);
+      addTearDown(mouse.removePointer);
+      await mouse.moveTo(tester.getCenter(find.byType(TimelineSlider)));
+      await mouse.moveBy(const Offset(100, 0));
+      await tester.pump();
+
+      expect(hovers.first.inMilliseconds, closeTo(const Duration(minutes: 5).inMilliseconds, 2000));
+      expect(hovers.last.inMilliseconds, closeTo(const Duration(minutes: 7, seconds: 30).inMilliseconds, 5000));
+      expect(seeks, isEmpty);
     });
 
     testWidgets('keyboard input does not start a scrub lifecycle', (tester) async {

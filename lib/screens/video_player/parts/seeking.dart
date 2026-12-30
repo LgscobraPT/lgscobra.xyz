@@ -75,10 +75,39 @@ extension _VideoPlayerSeekingMethods on VideoPlayerScreenState {
     return true;
   }
 
+  /// Puts a [FilmRelay] between the player and [url]. Null where there is none:
+  /// the player then goes to the server itself.
+  Future<FilmRelay?> _startRelay({
+    required Player player,
+    required String url,
+    required bool isTranscoding,
+    required bool isLocalMedia,
+    Map<String, String>? headers,
+  }) async {
+    if (isLocalMedia || isTranscoding || widget.isLive) return null;
+    if (!PlatformDetector.isDesktopOS() || player.playerType != 'mpv') return null;
+    // A proxy would be asked for an address on this computer.
+    final proxied = _appliedCustomMpvConfig.containsKey('http-proxy') || Platform.environment.containsKey('http_proxy');
+    if (proxied) return null;
+    return FilmRelay.start(url, headers: headers);
+  }
+
+  void _useRelay(FilmRelay? relay) {
+    if (!mounted) {
+      relay?.close();
+      return;
+    }
+    if (identical(relay, _relay)) return;
+    _relay?.close();
+    _relay = relay;
+  }
+
   /// Learns where the keyframes of the file at [url] are, once it plays: the
-  /// few small reads must not hold up its start.
+  /// few small reads must not hold up its start. Through a relay they are the
+  /// ones the player makes as well, so there is nothing to wait for.
   void _loadKeyframes({
     required String url,
+    required bool relayed,
     required Map<String, String>? headers,
     required Duration offset,
     required MediaVersion? version,
@@ -86,9 +115,9 @@ extension _VideoPlayerSeekingMethods on VideoPlayerScreenState {
     final request = _keyframesRequest = Object();
     bool stillWanted() => mounted && identical(request, _keyframesRequest);
     unawaited(
-      _untilFirstFrameUi().then((_) async {
+      (relayed ? Future<void>.value() : _untilFirstFrameUi()).then((_) async {
         if (!stillWanted()) return;
-        final index = await loadKeyframes(url, headers: headers);
+        final index = await loadKeyframes(url, headers: headers, beforeLarge: _untilFirstFrameUi);
         if (index == null || !stillWanted()) return;
         // More than 1440p.
         final heavy = (version?.width ?? 0) > 2560 || (version?.height ?? 0) > 1440;
@@ -100,6 +129,29 @@ extension _VideoPlayerSeekingMethods on VideoPlayerScreenState {
   void _forgetKeyframes() {
     _keyframesRequest = null;
     _keyframes = null;
+    _warmTimer?.cancel();
+    _warmedOffset = null;
+  }
+
+  /// The mouse rests on [time] of the timeline: a click there may follow, so
+  /// what it needs is fetched already.
+  void _warmSeek(Duration time) {
+    final relay = _relay;
+    final keyframes = _keyframes;
+    final currentPlayer = player;
+    if (relay == null || keyframes == null || currentPlayer == null) return;
+    final target = _aimSeek(clampSeekPosition(currentPlayer, time));
+    final stretch = keyframes.index.stretchFor(target - keyframes.offset);
+    if (stretch == null || stretch.offset == _warmedOffset) return;
+    _warmTimer?.cancel();
+    _warmTimer = Timer(const Duration(milliseconds: 80), () {
+      final state = currentPlayer.state;
+      _warmedOffset = stretch.offset;
+      if (state.bufferRanges.any((range) => range.start <= target && range.end > target)) return;
+      // With this much at hand the film can do without the line for a moment.
+      final comfortable = state.buffer - state.position >= const Duration(seconds: 10);
+      relay.warm(stretch.offset, stretch.length, first: comfortable || !state.playing);
+    });
   }
 
   /// See [AimSeek].

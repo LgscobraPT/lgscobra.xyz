@@ -322,6 +322,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                         onSecondarySubtitleTrackChanged: _onSecondarySubtitleTrackChanged,
                         onSeekRequested: _seekPlayback,
                         aimSeek: _aimSeek,
+                        onTimelineHover: _warmSeek,
                         onRateRequested: _setPlaybackRate,
                         onPlayPauseRequested: _handleControlsTransport,
                         onBack: _handleBackButton,

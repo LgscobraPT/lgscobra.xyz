@@ -41,6 +41,7 @@ import '../media/media_source_info.dart';
 import '../media/media_part_timeline.dart';
 import '../media/stepped_seek.dart';
 import '../media/keyframe_index.dart';
+import '../services/film_relay.dart';
 import '../services/keyframe_loader.dart';
 import '../mixins/mounted_set_state_mixin.dart';
 import '../mixins/listenable_bindings_mixin.dart';
@@ -857,6 +858,11 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   /// The keyframes of the open file, once they are known.
   _OpenKeyframes? _keyframes;
   Object? _keyframesRequest;
+
+  /// What the open file comes through, see [_startRelay].
+  FilmRelay? _relay;
+  Timer? _warmTimer;
+  int? _warmedOffset;
 
   /// Live TV session state (tune identity, heartbeats, capture buffer,
   /// retry ladder) — inert for VOD screens. See [LiveTvSessionState].
@@ -2533,6 +2539,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _videoFilterManager = null;
 
     _scrubPreviewSource?.dispose();
+    _forgetKeyframes();
+    _useRelay(null);
 
     SleepTimerService().unbindPlayback(this);
 
