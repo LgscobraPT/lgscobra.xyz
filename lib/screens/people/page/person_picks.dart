@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../focus/input_mode_tracker.dart';
 import '../../../media/media_item.dart';
 import '../../../media/media_server_client.dart';
 import '../../../theme/mono_tokens.dart';
@@ -75,23 +76,13 @@ class _PersonPicksState extends State<PersonPicks> {
                   ?_lit,
                 ])
                   if (i < count)
-                    AnimatedBuilder(
+                    // Where it will lie, from the start: a remote control goes
+                    // by the places of things.
+                    Positioned(
                       key: ValueKey(widget.titles[i].globalKey),
-                      animation: shown,
-                      builder: (context, child) {
-                        final open = part(shown.value, 0.06 * i, 0.6 + 0.1 * i, Curves.easeOutBack);
-                        final away = (i - middle) * open;
-                        // Dealt from the left, where a remote control comes looking for them.
-                        return Positioned(
-                          left: width * 0.18 + i * open * step,
-                          top: 14 + away * away * width * 0.028 + (1 - open) * 40,
-                          child: Opacity(
-                            opacity: part(shown.value, 0, 0.3),
-                            child: Transform.rotate(angle: away * _tilt, child: child),
-                          ),
-                        );
-                      },
-                      child: _card(context, i, i - middle, width, height, move),
+                      left: width * 0.18 + i * step,
+                      top: 14 + (i - middle) * (i - middle) * width * 0.028,
+                      child: _card(context, shown, i, middle, width, height, move),
                     ),
               ],
             ),
@@ -101,16 +92,27 @@ class _PersonPicksState extends State<PersonPicks> {
     );
   }
 
-  Widget _card(BuildContext context, int i, double away, double width, double height, Duration move) {
+  Widget _card(
+    BuildContext context,
+    Animation<double> shown,
+    int i,
+    double middle,
+    double width,
+    double height,
+    Duration move,
+  ) {
     final tk = tokens(context);
     final title = widget.titles[i];
+    final away = i - middle;
     return LitTile(
       label: title.displayTitle,
       radius: width * 0.07,
+      drawsFocus: true,
       onTap: () => widget.onOpen(title),
       builder: (context, lit) {
         _light(i, lit);
-        return AnimatedContainer(
+        final focused = lit && InputModeTracker.isKeyboardMode(context);
+        final card = AnimatedContainer(
           duration: move,
           curve: Easing.emphasizedDecelerate,
           width: width,
@@ -133,7 +135,16 @@ class _PersonPicksState extends State<PersonPicks> {
           ),
           foregroundDecoration: BoxDecoration(
             borderRadius: BorderRadius.circular(width * 0.07),
-            border: Border.all(color: tk.text.withValues(alpha: lit ? 0.55 : 0.14), width: 1.5),
+            border: Border.all(
+              color: tk.text.withValues(
+                alpha: focused
+                    ? 1
+                    : lit
+                    ? 0.55
+                    : 0.14,
+              ),
+              width: focused ? 3 : 1.5,
+            ),
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(width * 0.07),
@@ -145,6 +156,23 @@ class _PersonPicksState extends State<PersonPicks> {
               imageType: ImageType.poster,
             ),
           ),
+        );
+        // Dealt from one pile in the middle.
+        return AnimatedBuilder(
+          animation: shown,
+          builder: (context, child) {
+            final open = part(shown.value, 0.06 * i, 0.6 + 0.1 * i, Curves.easeOutBack);
+            return Opacity(
+              opacity: part(shown.value, 0, 0.3),
+              child: Transform(
+                alignment: Alignment.center,
+                transform: Matrix4.translationValues(-away * width * 0.9 * (1 - open), (1 - open) * 40, 0)
+                  ..rotateZ(away * open * _tilt),
+                child: child,
+              ),
+            );
+          },
+          child: card,
         );
       },
     );

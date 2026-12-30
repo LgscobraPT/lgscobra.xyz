@@ -734,23 +734,8 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
         ),
       _row('both', t.people.both, [for (final id in profile.shared) board.titleOf(id)], edge),
       _row('tips', t.people.tips(name: person.name), [for (final id in profile.tips) board.titleOf(id)], edge),
-      if (hasClock || profile.genres.isNotEmpty)
-        // Nothing to press, but a remote control has to get down here.
-        inset(Focus(child: _buildHabits(profile, tone, hasClock: hasClock)), top: 72),
-      if (profile.days.isNotEmpty)
-        inset(
-          Focus(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                PeopleHeading(t.people.year),
-                const SizedBox(height: 6),
-                PersonYear(days: profile.days, tone: tone),
-              ],
-            ),
-          ),
-          top: 72,
-        ),
+      if (hasClock || profile.genres.isNotEmpty || profile.days.isNotEmpty)
+        inset(_buildHabits(profile, tone, hasClock: hasClock), top: 72),
       _row('favorites', t.people.favorites, [for (final id in profile.favorites) board.titleOf(id)], edge),
       ?switcher,
     ];
@@ -894,28 +879,39 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
       FocusManager.instance.primaryFocus?.focusInDirection(isUp ? TraversalDirection.up : TraversalDirection.down) ??
       false;
 
+  /// When, what and on which days: side by side as far as there is room.
   Widget _buildHabits(PersonProfile profile, LightTone tone, {required bool hasClock}) => LayoutBuilder(
     builder: (context, constraints) {
-      final wide = constraints.maxWidth >= 900;
-      final size = wide ? 340.0 : math.min(320.0, constraints.maxWidth);
+      final width = constraints.maxWidth;
+      final size = width >= 900 ? 340.0 : math.min(320.0, width);
       final clock = !hasClock
           ? null
           : _section(t.people.clock, PersonClock(hours: profile.hours, tone: tone, size: size), gap: 22);
       final tastes = profile.genres.isEmpty
           ? null
           : _section(t.people.genres, PersonTastes(genres: profile.genres, tone: tone, height: size + 22), gap: 0);
-      if (!wide || clock == null || tastes == null) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [?clock, if (clock != null && tastes != null) const SizedBox(height: 56), ?tastes],
-        );
+      final year = profile.days.isEmpty
+          ? null
+          : _section(t.people.year, PersonYear(days: profile.days, tone: tone), gap: 6);
+
+      // Nothing to press, but a remote control has to get down here.
+      Widget row(List<Widget> parts) => Focus(
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 72, children: parts),
+      );
+      if (width >= 1900 && clock != null && tastes != null && year != null) {
+        return row([clock, Expanded(flex: 9, child: tastes), Expanded(flex: 10, child: year)]);
       }
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 72,
         children: [
-          clock,
-          const SizedBox(width: 72),
-          Expanded(child: tastes),
+          if (width >= 900 && clock != null && tastes != null)
+            row([clock, Expanded(child: tastes)])
+          else ...[
+            if (clock != null) Focus(child: clock),
+            if (tastes != null) Focus(child: tastes),
+          ],
+          if (year != null) Focus(child: year),
         ],
       );
     },

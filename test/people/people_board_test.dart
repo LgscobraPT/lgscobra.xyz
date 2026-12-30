@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/people/people.dart';
 import 'package:plezy/people/people_board.dart';
+import 'package:plezy/people/person_look.dart';
 
 import '../test_helpers/people_fakes.dart';
 import '../test_helpers/viewer_store.dart';
@@ -138,6 +139,46 @@ void main() {
       'privacy-viewer-7': {'public': 'true'},
     });
     expect(source.asked, 2, reason: 'to show what others now see');
+  });
+
+  boardTest('a title is taken off the page, and put back, without losing the rest', (tester) async {
+    store.rows['look-viewer-7'] = {'line': 'Hello', 'light': 'teal', 'picks': 'f1,g0'};
+    final board = open('viewer-7');
+    await board.takeOff('f1');
+    await board.takeOff('s1');
+    var look = await board.look();
+    expect(look.line, 'Hello');
+    expect(look.light, 'teal');
+    expect(look.picks, ['f1', 'g0']);
+    expect(look.removed.keys, ['f1', 's1']);
+    await board.putBack(['f1', 's1']);
+    look = await board.look();
+    expect(look.removed, isEmpty);
+    expect(store.rows['look-viewer-7'], {'line': 'Hello', 'light': 'teal', 'picks': 'f1,g0'});
+    expect(store.rows, isNot(contains('look-main')));
+  });
+
+  test('a look that cannot be read is an empty one', () {
+    for (final removed in ['', 'nonsense', '[1]', '{"a":"b"}']) {
+      expect(PersonLook.fromRow({'removed': removed, 'picks': ','}).toRow(), isEmpty);
+    }
+  });
+
+  boardTest('knows an add-on older than the app', (tester) async {
+    final board = open('local-main');
+    for (final (version, outdated) in [
+      (null, false),
+      ('1.0.0.0', true),
+      ('1.0.9', true),
+      ('1.1.0.0', false),
+      ('1.1', false),
+      ('1.10.0.0', false),
+      ('2.0.0.0', false),
+    ]) {
+      source.peopleVersion = version;
+      await board.refresh();
+      expect(board.isOutdated, outdated, reason: '$version');
+    }
   });
 
   boardTest('says so when the server could not be told', (tester) async {

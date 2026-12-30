@@ -32,6 +32,7 @@ class LitTile extends StatefulWidget {
     this.radius = 14,
     this.focusNode,
     this.autofocus = false,
+    this.drawsFocus = false,
   });
 
   final String label;
@@ -40,6 +41,9 @@ class LitTile extends StatefulWidget {
   final double radius;
   final FocusNode? focusNode;
   final bool autofocus;
+
+  /// The child shows by itself that the keyboard is on it.
+  final bool drawsFocus;
 
   @override
   State<LitTile> createState() => _LitTileState();
@@ -59,6 +63,7 @@ class _LitTileState extends State<LitTile> {
     semanticLabel: widget.label,
     descendantsAreFocusable: false,
     disableScale: true,
+    delegateFocusBorder: widget.drawsFocus,
     child: MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),

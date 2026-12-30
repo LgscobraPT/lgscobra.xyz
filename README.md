@@ -47,8 +47,10 @@ workflow does this and makes the installer. Icons are regenerated with
 
 An ordinary Jellyfin account cannot see what others watch, so
 `jellyfin-addon/` holds a small add-on for the server that tells the app. It
-only reads. Titles go out as ids, which the app looks up with the account of
-whoever is looking, and nothing goes out about those who turned their profile
+changes nothing on the server and keeps one file of its own, with titles that
+were only opened: those count from 5 minutes of watching on, or a tenth of
+something shorter. Titles go out as ids, which the app looks up with the account
+of whoever is looking, and nothing goes out about those who turned their profile
 off. `python3 jellyfin-addon/package.py --docker` builds it into `docs/addon/`,
 where servers fetch it once it is on `main`. `jellyfin-addon/check.py` tries it
 on a throwaway server.

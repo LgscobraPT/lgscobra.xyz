@@ -27,7 +27,7 @@ void main() {
         for (final (i, place) in room.places.indexed) {
           final r = room.radii[i];
           expect(place.dx, inInclusiveRange(r - 3, size.width - r + 3));
-          expect(place.dy, inInclusiveRange(r - 3, size.height - r + 3));
+          expect(place.dy, inInclusiveRange(r - 0.5, size.height - r + 0.5));
           for (var other = i + 1; other < room.places.length; other++) {
             expect((room.places[other] - place).distance, greaterThan(r + room.radii[other] - 1));
           }

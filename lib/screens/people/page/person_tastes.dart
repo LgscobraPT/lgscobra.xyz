@@ -256,18 +256,21 @@ class BallRoom {
       _speeds = List.filled(radii.length, Offset.zero);
 
   /// With balls of these [radii], or smaller ones where they would pile up
-  /// through the ceiling.
+  /// through the ceiling or be pressed into each other.
   factory BallRoom.fitting(Size size, List<double> radii) {
     var fitting = radii;
     for (var i = 0; i < 12; i++) {
       final trial = BallRoom(size, fitting)
         ..isOpen = true
         ..settle();
-      var out = 0.0;
-      for (final (i, place) in trial.places.indexed) {
-        out = math.max(out, fitting[i] - place.dy);
+      var pressed = 0.0;
+      for (final (a, place) in trial.places.indexed) {
+        pressed = math.max(pressed, fitting[a] - place.dy);
+        for (var b = a + 1; b < trial.places.length; b++) {
+          pressed = math.max(pressed, fitting[a] + fitting[b] - (trial.places[b] - place).distance);
+        }
       }
-      if (out < 1) break;
+      if (pressed < 0.5) break;
       fitting = [for (final radius in fitting) radius * 0.93];
     }
     return BallRoom(size, fitting);
@@ -336,9 +339,9 @@ class BallRoom {
 
   void _step() {
     final middle = size.center(Offset.zero);
-    // A wide room is filled to its sides rather than to a heap.
     // They tire, or some would tremble on.
     final keep = lerpDouble(0.982, 0.86, ((_free - 1.5) / 2.5).clamp(0, 1))!;
+    // A wide room is filled to its sides rather than to a heap.
     final sideways = size.width <= size.height ? _pull : _pull * math.pow(size.height / size.width, 1.5);
     for (var i = 0; i < places.length; i++) {
       if (i == _held) {
@@ -377,7 +380,8 @@ class BallRoom {
         final x = places[i].dx.clamp(r, math.max(r, size.width - r));
         // They come from above, so there is no ceiling until they are in.
         final y = math.min(places[i].dy, size.height - r);
-        final inside = Offset(x.toDouble(), places[i].dy > r ? math.max(r, y) : y);
+        final isIn = places[i].dy > r || _free > 2;
+        final inside = Offset(x.toDouble(), isIn ? math.max(r, y) : y);
         if (inside != places[i]) {
           _speeds[i] = Offset(
             inside.dx == places[i].dx ? _speeds[i].dx : -_speeds[i].dx * 0.3,
