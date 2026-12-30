@@ -150,3 +150,16 @@ final RegExp _nonDecomposableLatinPattern = RegExp('[${_nonDecomposableLatin.key
 
 String _foldNonDecomposableLatin(String value) =>
     value.replaceAllMapped(_nonDecomposableLatinPattern, (match) => _nonDecomposableLatin[match[0]]!);
+
+/// How much memory this computer has. Null where nothing depends on it, and
+/// when it can't be told.
+Future<int?> computerMemoryMegabytes() async {
+  try {
+    final deviceInfo = DeviceInfoPlugin();
+    if (Platform.isWindows) return (await deviceInfo.windowsInfo).systemMemoryInMegabytes;
+    if (Platform.isMacOS) return (await deviceInfo.macOsInfo).memorySize ~/ (1024 * 1024);
+  } catch (e) {
+    appLogger.d('Memory size not available', error: e);
+  }
+  return null;
+}

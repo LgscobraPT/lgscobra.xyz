@@ -75,6 +75,55 @@ extension _VideoPlayerSeekingMethods on VideoPlayerScreenState {
     return true;
   }
 
+  /// Learns where the keyframes of the file at [url] are, once it plays: the
+  /// few small reads must not hold up its start.
+  void _loadKeyframes({
+    required String url,
+    required Map<String, String>? headers,
+    required Duration offset,
+    required MediaVersion? version,
+  }) {
+    final request = _keyframesRequest = Object();
+    bool stillWanted() => mounted && identical(request, _keyframesRequest);
+    unawaited(
+      _untilFirstFrameUi().then((_) async {
+        if (!stillWanted()) return;
+        final index = await loadKeyframes(url, headers: headers);
+        if (index == null || !stillWanted()) return;
+        // More than 1440p.
+        final heavy = (version?.width ?? 0) > 2560 || (version?.height ?? 0) > 1440;
+        _keyframes = (index: index, offset: offset, heavy: heavy);
+      }),
+    );
+  }
+
+  void _forgetKeyframes() {
+    _keyframesRequest = null;
+    _keyframes = null;
+  }
+
+  /// See [AimSeek].
+  Duration _aimSeek(Duration target, {Duration? from, bool precise = false}) {
+    final keyframes = _keyframes;
+    final currentPlayer = player;
+    if (keyframes == null || currentPlayer == null) return target;
+    // In another file of a stacked item, these keyframes say nothing.
+    if (_currentMediaInfo?.partTimeline?.covers(target) == false) return target;
+    final offset = keyframes.offset;
+    // What the player reports and what the file says differ by a few pictures.
+    const slack = Duration(milliseconds: 200);
+    final aimed = keyframes.index.aim(
+      target - offset,
+      from: from == null ? null : from - offset,
+      heavy: keyframes.heavy,
+      reach: precise ? const Duration(milliseconds: 1500) : KeyframeIndex.defaultReach,
+      isLoaded: (start, end) => currentPlayer.state.bufferRanges.any(
+        (range) => range.start - slack <= start + offset && range.end >= end + offset,
+      ),
+    );
+    return clampSeekPosition(currentPlayer, aimed + offset);
+  }
+
   /// One skip step, as the viewer configured it.
   ///
   /// Every OS skip command carries the interval the platform advertised —

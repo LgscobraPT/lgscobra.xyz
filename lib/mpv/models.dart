@@ -202,5 +202,12 @@ sealed class PlayerLog with _$PlayerLog {
 
 @freezed
 sealed class Media with _$Media {
-  const factory Media(String uri, {Map<String, String>? headers, Duration? start}) = _Media;
+  /// With [startAtKeyframe], playback may begin a few seconds before [start], at
+  /// the keyframe there, which shows a picture much sooner.
+  const factory Media(
+    String uri, {
+    Map<String, String>? headers,
+    Duration? start,
+    @Default(false) bool startAtKeyframe,
+  }) = _Media;
 }

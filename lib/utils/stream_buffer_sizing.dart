@@ -129,3 +129,15 @@ int? networkStreamRingBytes({
   final ring = nextPowerOfTwo(bytesPerSecond * _streamRingContentSeconds);
   return max(minStreamRingBytes, min(ring, cap));
 }
+
+/// mpv `demuxer-max-bytes` and `demuxer-max-back-bytes` for a computer with
+/// [memoryMegabytes]: how much of the film stays at hand ahead of the picture
+/// and behind it. A skip inside of that needs no download.
+///
+/// mpv's own 150 and 50 MiB hold only 20 seconds of a large 4K film. Null
+/// leaves them, on a computer with little memory to spare or an unknown amount.
+({String ahead, String behind})? desktopFilmCache({required int? memoryMegabytes}) {
+  // A computer sold with 16 or 8 GB reports a little less than that.
+  if (memoryMegabytes == null || memoryMegabytes < 7000) return null;
+  return memoryMegabytes < 15000 ? (ahead: '256MiB', behind: '96MiB') : (ahead: '512MiB', behind: '256MiB');
+}

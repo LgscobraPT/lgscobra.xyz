@@ -267,12 +267,12 @@ void main() {
 
       expect(find.text('25s'), findsOneWidget);
       expect(find.text('26s'), findsNothing);
-      expect(player.seeks, [Duration.zero]);
+      expect(player.seeks, const [Duration(seconds: 20), Duration.zero]);
 
       await settleFeedback(tester);
     });
 
-    testWidgets('a held arrow accelerates and commits exactly one seek on release', (tester) async {
+    testWidgets('a held arrow skips at once, then accelerates and commits the rest on release', (tester) async {
       await pumpControls(tester);
 
       await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowRight);
@@ -283,14 +283,16 @@ void main() {
       }
 
       expect(chrome.controlsVisible, isFalse, reason: 'a held seek must not escalate to the scrub bar');
-      expect(player.seeks, isEmpty, reason: 'the burst is coalesced, not dispatched per repeat');
+      expect(player.seeks, const [
+        Duration(minutes: 10, seconds: 10),
+      ], reason: 'the press goes at once, and the burst after it is coalesced, not dispatched per repeat');
 
       await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowRight);
       await tester.pump();
 
-      expect(player.seeks, hasLength(1));
+      expect(player.seeks, hasLength(2));
       // 1 press at 10s + 5 repeats at 1.5x + 3 repeats at 3x = 10 + 75 + 90.
-      expect(player.seeks.single, const Duration(minutes: 10) + const Duration(seconds: 175));
+      expect(player.seeks.last, const Duration(minutes: 10) + const Duration(seconds: 175));
 
       await settleFeedback(tester);
     });
@@ -358,7 +360,7 @@ void main() {
         expect(await tester.sendKeyRepeatEvent(LogicalKeyboardKey.mediaFastForward), isTrue, reason: 'repeat $i');
         await tester.pump();
       }
-      expect(player.seeks, isEmpty, reason: 'the press is coalesced, not dispatched per event');
+      expect(player.seeks, hasLength(1), reason: 'the press goes at once, not again per event');
 
       expect(await tester.sendKeyUpEvent(LogicalKeyboardKey.mediaFastForward), isTrue, reason: 'up');
       await tester.pump();

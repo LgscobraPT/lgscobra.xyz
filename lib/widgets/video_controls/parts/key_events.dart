@@ -166,7 +166,7 @@ extension _PlexVideoControlsKeyEventMethods on _PlexVideoControlsState {
           unawaited(ScopedPlayerPrefs.write(ScopedPlayerPrefs.playbackSpeed, widget.metadata, rate)),
       onSeekRequested: widget.onSeekRequested,
       onRateRequested: widget.onRateRequested,
-      onSeekBy: _keyboardSeekBy,
+      onSeekBy: (seconds) => _keyboardSeekBy(seconds, held: event is KeyRepeatEvent),
     );
   }
 

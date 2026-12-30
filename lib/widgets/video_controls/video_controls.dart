@@ -40,6 +40,7 @@ import '../../database/app_database.dart';
 import '../../media/media_backend.dart';
 import '../../media/media_item.dart';
 import '../../media/stepped_seek.dart';
+import '../../media/keyframe_index.dart';
 import '../../models/livetv_capture_buffer.dart';
 import '../../providers/multi_server_provider.dart';
 import '../../media/media_source_info.dart';
@@ -602,6 +603,9 @@ class PlexVideoControls extends StatefulWidget {
   /// playback state around the native player seek.
   final Future<void> Function(Duration position)? onSeekRequested;
 
+  /// Where a jump should really go, see [AimSeek]. Null leaves every target.
+  final AimSeek? aimSeek;
+
   /// Called for app-level playback-rate requests (speed sheet, keyboard
   /// shortcuts, long-press 2x) so the owning screen can apply the rate and
   /// declare it to a Watch Together room. Falls back to [Player.setRate].
@@ -741,6 +745,7 @@ class PlexVideoControls extends StatefulWidget {
     this.onSubtitleTrackChanged,
     this.onSecondarySubtitleTrackChanged,
     this.onSeekRequested,
+    this.aimSeek,
     this.onRateRequested,
     this.onPlayPauseRequested,
     this.onSeekCompleted,
@@ -962,6 +967,7 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
       currentPosition: () => widget.player.state.position,
       duration: () => widget.player.state.duration,
       seek: (target) => unawaited(_seekToPosition(target)),
+      aim: _aimStep,
       playheadJumps: widget.player.streams.playheadJump,
       // The badge is a promise about the coalesced burst. Once that burst is
       // abandoned — the timeline, a chapter jump, a peer, a stream rebuilt at a
@@ -1387,7 +1393,7 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                                                       onSeekEnd: _finalizeSeek,
                                                       onScrubStart: _holdTimelineScrub,
                                                       onScrubEnd: _releaseTimelineScrub,
-                                                      onSeekRequested: widget.onSeekRequested,
+                                                      onSeekRequested: _seekToChapterStart,
                                                       onSeekCompleted: widget.onSeekCompleted,
                                                       onPlayPause: () => unawaited(_playOrPause()),
                                                       requestedPlaying: _requestedPlaying,

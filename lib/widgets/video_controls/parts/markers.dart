@@ -126,7 +126,7 @@ extension _PlexVideoControlsMarkerMethods on _PlexVideoControlsState {
         widget.onReachedEnd?.call(skipAutoPlayCountdown: skipAutoPlayCountdown);
       }
     } else {
-      await _seekToPosition(marker.endTime);
+      await _seekToPosition(_aim(marker.endTime, precise: true));
     }
 
     if (!mounted) return;

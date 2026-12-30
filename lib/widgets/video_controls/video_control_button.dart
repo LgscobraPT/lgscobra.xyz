@@ -3,6 +3,7 @@ import 'package:plezy/widgets/app_icon.dart';
 
 import '../../focus/focus_theme.dart';
 import '../../focus/focusable_wrapper.dart';
+import 'widgets/mouse_press_action.dart';
 import 'widgets/player_focus_disc.dart';
 import '../../theme/aurora.dart';
 
@@ -57,6 +58,9 @@ class VideoControlButton extends StatelessWidget {
 
   final bool autofocus;
 
+  /// Whether a mouse press acts as it goes down, see [MousePressAction].
+  final bool actOnMousePress;
+
   const VideoControlButton({
     super.key,
     required this.icon,
@@ -73,6 +77,7 @@ class VideoControlButton extends StatelessWidget {
     this.onKeyEvent,
     this.onFocusChange,
     this.autofocus = false,
+    this.actOnMousePress = false,
   });
 
   @override
@@ -81,7 +86,7 @@ class VideoControlButton extends StatelessWidget {
     final label = this.label;
     final effectiveSemanticLabel = semanticLabel ?? label ?? tooltip;
 
-    Widget button(Color iconColor) => label == null
+    Widget plainButton(Color iconColor, VoidCallback? onPressed) => label == null
         ? IconButton(
             icon: AppIcon(icon, fill: 1, color: iconColor, size: iconSize),
             iconSize: iconSize,
@@ -118,6 +123,10 @@ class VideoControlButton extends StatelessWidget {
               ),
             ),
           );
+
+    Widget button(Color iconColor) => actOnMousePress
+        ? MousePressAction(onPressed: onPressed, builder: (context, onTap) => plainButton(iconColor, onTap))
+        : plainButton(iconColor, onPressed);
 
     if (focusNode != null) {
       return FocusableWrapper(

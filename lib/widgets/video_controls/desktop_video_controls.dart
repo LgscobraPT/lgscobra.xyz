@@ -112,6 +112,9 @@ class DesktopVideoControls extends StatefulWidget {
   /// Called when a seek should be executed by the owning screen.
   final Future<void> Function(Duration position)? onSeekRequested;
 
+  /// Moves a step on the timeline to a spot close by that is quicker to reach.
+  final Duration Function(Duration target, Duration from)? aimStep;
+
   /// Called when a seek operation completes successfully.
   final Function(Duration position)? onSeekCompleted;
 
@@ -159,6 +162,7 @@ class DesktopVideoControls extends StatefulWidget {
     this.onContentStripVisibilityChanged,
     this.chromeController,
     this.onSeekRequested,
+    this.aimStep,
     this.onSeekCompleted,
   });
 
@@ -230,6 +234,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
       currentPosition: () => widget.player.state.position,
       duration: () => widget.player.state.duration,
       seek: widget.onSeekEnd,
+      aim: widget.aimStep,
       playheadJumps: widget.player.streams.playheadJump,
       onChanged: () {
         if (mounted) setState(() {});
@@ -862,6 +867,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
               icon: widget.getReplayIcon(widget.seekTimeSmall),
               iconSize: 30,
               onPressed: _canControl ? widget.onSeekBackward : null,
+              actOnMousePress: true,
               semanticLabel: t.videoControls.seekBackwardButton(seconds: widget.seekTimeSmall),
             ),
           ],
@@ -886,6 +892,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
               icon: widget.getForwardIcon(widget.seekTimeSmall),
               iconSize: 30,
               onPressed: _canControl ? widget.onSeekForward : null,
+              actOnMousePress: true,
               semanticLabel: t.videoControls.seekForwardButton(seconds: widget.seekTimeSmall),
             ),
             SizedBox(width: gap),
@@ -933,6 +940,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     double iconSize = 24,
     String? tooltip,
     String? label,
+    bool actOnMousePress = false,
   }) {
     return VideoControlButton(
       icon: icon,
@@ -945,6 +953,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
       onKeyEvent: (node, event) => _handleButtonKeyEvent(node, event, index),
       onFocusChange: _onFocusChange,
       onPressed: onPressed,
+      actOnMousePress: actOnMousePress,
     );
   }
 }
