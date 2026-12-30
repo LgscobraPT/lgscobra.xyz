@@ -48,12 +48,46 @@ def key(vk):
     u.keybd_event(vk, 0, 2, 0)
 
 
+class Found:
+    """A process this script did not start itself."""
+
+    def __init__(self, name):
+        self.pid = 0
+        for _ in range(60):
+            out = subprocess.run(['tasklist', '/fi', f'imagename eq {name}', '/fo', 'csv', '/nh'], capture_output=True, text=True).stdout
+            if name in out:
+                self.pid = int(out.split('","')[1])
+                break
+            time.sleep(0.2)
+        k.OpenProcess.restype = w.HANDLE
+        self.h = w.HANDLE(k.OpenProcess(0x1 | 0x400 | 0x100000, False, self.pid))
+
+    def poll(self):
+        c = w.DWORD()
+        k.GetExitCodeProcess(self.h, ctypes.byref(c))
+        return None if c.value == 259 else c.value
+
+    def kill(self):
+        k.TerminateProcess(self.h, 1)
+
+
 class App:
-    def __init__(self, exe):
+    """How it is opened: 'plain' as a child, 'dumps' as a child that Windows may report on,
+    'shell' as with a double click, 'logged' with its output in a file."""
+
+    def __init__(self, exe, how='logged'):
         import os
-        self.out = open('app-output.txt', 'ab')
-        self.p = subprocess.Popen([exe], cwd=os.path.dirname(exe), stdout=self.out, stderr=self.out, creationflags=0x04000000)
-        self.h = None
+        folder = os.path.dirname(exe)
+        if how == 'plain':
+            self.p = subprocess.Popen([exe], cwd=folder)
+        elif how == 'dumps':
+            self.p = subprocess.Popen([exe], cwd=folder, creationflags=0x04000000)
+        elif how == 'shell':
+            os.startfile(exe)
+            self.p = Found(os.path.basename(exe))
+        else:
+            out = open('app-output.txt', 'ab')
+            self.p = subprocess.Popen([exe], cwd=folder, stdout=out, stderr=out, creationflags=0x04000000)
 
     def window(self):
         found = []
@@ -110,4 +144,7 @@ def press_many(app, x, y, gaps, what):
 
 def output():
     print('--- app output')
+    import os
+    if not os.path.exists('app-output.txt'):
+        return
     print(open('app-output.txt', 'rb').read().decode('utf-8', 'replace')[-6000:], flush=True)

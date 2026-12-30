@@ -18,6 +18,10 @@ $cdb = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.e
 "cdb: $cdb"
 $dump = Get-ChildItem $dir\*.dmp | Select-Object -First 1
 if ($cdb -and $dump) {
-  & $cdb.FullName -z $dump.FullName -y 'srv*C:\sym*https://msdl.microsoft.com/download/symbols' -c '.lastevent; .ecxr; r; kn 60; u @rip-50 L24; ub @$ra L12; lm m flutter_windows; lm m lgscobra; lm m app; ~*kn 14; q' 2>&1 | Select-Object -First 420
+  $ProgressPreference = 'SilentlyContinue'
+  Invoke-WebRequest 'https://github.com/edde746/flutter-plezy/releases/download/windows-v3.47.1%2B2/flutter-plezy-windows-3.47.1.zip' -OutFile engine.zip
+  New-Item C:\pdb -ItemType Directory -Force | Out-Null
+  tar -xf engine.zip -C C:\pdb windows-x64-release/flutter_windows.dll.pdb
+  & $cdb.FullName -z $dump.FullName -y 'C:\pdb\windows-x64-release;srv*C:\sym*https://msdl.microsoft.com/download/symbols' -c '.lastevent; .ecxr; r; kn 60; u @rip-50 L24; ub @$ra L12; lm m flutter_windows; lm m lgscobra; lm m app; ~*kn 14; q' 2>&1 | Select-Object -First 420
 }
 exit 0

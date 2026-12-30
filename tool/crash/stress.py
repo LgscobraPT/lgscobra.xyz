@@ -1,20 +1,20 @@
-"""stress.py exe x y seconds presses gap: opens the app again and again and presses; counts crashes."""
+"""stress.py exe x y seconds presses gap how wait: opens the app again and again and presses; counts crashes."""
 import os, sys
 sys.path.insert(0, 'tool/crash')
 from drive import *
 exe, x, y, seconds, presses, gap = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), float(sys.argv[6])
-k.SetErrorMode(0)
+how, wait = sys.argv[7], float(sys.argv[8])
 end = time.time() + seconds
 runs = crashes = total = 0
 while time.time() < end:
     runs += 1
-    app = App(exe)
+    app = App(exe, how)
     for _ in range(40):
         time.sleep(0.25)
         if app.window():
             break
-    time.sleep(6)
-    app.front(0, 0, 1024, 740)
+    time.sleep(wait)
+    app.front(0, 0, 1024, 740 if how == 'logged' else 768)
     time.sleep(1)
     for n in range(1, presses + 1):
         win = app.window()
