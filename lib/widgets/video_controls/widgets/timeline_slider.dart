@@ -13,6 +13,7 @@ import '../../../utils/platform_detector.dart';
 import '../helpers/eager_horizontal_drag_recognizer.dart';
 import '../helpers/render_geometry.dart';
 import '../painters/timeline_track_painter.dart';
+import 'scrub_preview.dart';
 
 /// Timeline slider with chapter markers for video playback
 ///
@@ -45,9 +46,7 @@ class TimelineSlider extends StatefulWidget {
   /// Whether the slider is enabled for interaction.
   final bool enabled;
 
-  /// Optional callback that returns a scrub-preview frame for a given timestamp.
-  /// Plex returns [BytesScrubFrame] (BIF JPEG bytes); Jellyfin returns
-  /// [SheetScrubFrame] (sprite-sheet URL + crop). The tooltip renders both.
+  /// Optional callback that returns the picture for a given timestamp.
   final ScrubFrame? Function(Duration time)? thumbnailDataBuilder;
 
   /// When true, show the preview thumbnail at the current playback position.
@@ -81,13 +80,11 @@ class TimelineSlider extends StatefulWidget {
 }
 
 class _TimelineSliderState extends State<TimelineSlider> {
-  double? _mousePosition;
   double? _dragValue;
-  int? _hoverTimeMs;
-  int? _hoverLabelSecond;
-  int? _hoverPixelBucket;
-  ScrubFrame? _hoverFrame;
-  Object? _hoverFrameKey;
+
+  /// Where the mouse is on the bar. Only the preview follows it: the mouse
+  /// moves far more often than the rest of the bar changes.
+  final ValueNotifier<double?> _mouseX = ValueNotifier(null);
   bool _isFocused = false;
   bool _scrubbing = false;
 
@@ -96,11 +93,10 @@ class _TimelineSliderState extends State<TimelineSlider> {
   /// Taller than the line it draws, so a near miss still lands on the bar.
   static const _height = 28.0;
 
-  static const _thumbWidth = 160.0;
-
   @override
   void dispose() {
     if (_scrubbing) widget.onScrubEnd?.call();
+    _mouseX.dispose();
     super.dispose();
   }
 
@@ -162,134 +158,46 @@ class _TimelineSliderState extends State<TimelineSlider> {
     widget.onSeekEnd(Duration(milliseconds: target.round()));
   }
 
-  Object? _scrubFrameKey(ScrubFrame? frame) {
-    return switch (frame) {
-      null => null,
-      BytesScrubFrame(:final bytes) => bytes,
-      SheetScrubFrame(:final sheet, :final tileColumn, :final tileRow, :final sheetColumns, :final sheetRows) =>
-        Object.hash(sheet, tileColumn, tileRow, sheetColumns, sheetRows),
-    };
+  void _moveMouse(double? x) {
+    final came = (x == null) != (_mouseX.value == null);
+    _mouseX.value = x;
+    // The line grows under the mouse.
+    if (came) setState(() {});
   }
 
-  void _clearHoverPosition() {
-    if (_mousePosition == null && _hoverTimeMs == null && _hoverFrame == null) return;
-    setState(() {
-      _mousePosition = null;
-      _hoverTimeMs = null;
-      _hoverLabelSecond = null;
-      _hoverPixelBucket = null;
-      _hoverFrame = null;
-      _hoverFrameKey = null;
-    });
+  void _updateHoverPosition(double x, double trackWidth, int durationMs) {
+    if (durationMs <= 0 || trackWidth <= 0) return _moveMouse(null);
+    widget.onHover?.call(_timeAt(x, trackWidth, durationMs));
+    _moveMouse(x);
   }
 
-  void _updateHoverPosition(double pixelX, double trackWidth, int durationMs) {
-    if (durationMs <= 0 || trackWidth <= 0) {
-      _clearHoverPosition();
-      return;
+  Duration _timeAt(double x, double trackWidth, int durationMs) =>
+      Duration(milliseconds: ((x / trackWidth).clamp(0.0, 1.0) * durationMs).round());
+
+  /// The time and picture of the place somebody is looking for, if they are.
+  Widget _buildPreview(double width, int durationMs, double displayValue) {
+    final mouseX = _mouseX.value;
+    ({double x, Duration time})? place;
+    if (durationMs > 0 && width > 0) {
+      if (_dragValue != null ||
+          (mouseX == null && widget.showKeyRepeatThumbnail && widget.thumbnailDataBuilder != null)) {
+        place = (x: displayValue / durationMs * width, time: Duration(milliseconds: displayValue.toInt()));
+      } else if (mouseX != null) {
+        place = (x: mouseX, time: _timeAt(mouseX, width, durationMs));
+      }
     }
-
-    final fraction = ((pixelX - _sliderPadding) / trackWidth).clamp(0.0, 1.0);
-    final timeMs = (fraction * durationMs).round();
-    widget.onHover?.call(Duration(milliseconds: timeMs));
-    final frame = widget.thumbnailDataBuilder?.call(Duration(milliseconds: timeMs));
-    final frameKey = _scrubFrameKey(frame);
-    final labelSecond = timeMs ~/ 1000;
-    final pixelBucket = (pixelX / 4).round();
-
-    if (_mousePosition != null &&
-        _hoverLabelSecond == labelSecond &&
-        _hoverPixelBucket == pixelBucket &&
-        _hoverFrameKey == frameKey) {
-      return;
-    }
-
-    setState(() {
-      _mousePosition = pixelX;
-      _hoverTimeMs = timeMs;
-      _hoverLabelSecond = labelSecond;
-      _hoverPixelBucket = pixelBucket;
-      _hoverFrame = frame;
-      _hoverFrameKey = frameKey;
-    });
-  }
-
-  Widget? _buildActiveTooltip(double sliderWidth, int durationMs, double displayValue, Duration displayPosition) {
-    if (durationMs <= 0 || sliderWidth <= 0) return null;
-
-    final trackWidth = sliderWidth - 2 * _sliderPadding;
-    if (_dragValue != null) {
-      final fraction = (displayValue / durationMs).clamp(0.0, 1.0);
-      final px = _sliderPadding + fraction * trackWidth;
-      return _buildTooltip(sliderWidth, px, displayPosition);
-    }
-
-    if (_mousePosition != null) {
-      final time = Duration(milliseconds: _hoverTimeMs ?? 0);
-      return _buildTooltip(sliderWidth, _mousePosition!, time, frame: _hoverFrame);
-    }
-
-    if (widget.showKeyRepeatThumbnail && widget.thumbnailDataBuilder != null) {
-      final fraction = (displayValue / durationMs).clamp(0.0, 1.0);
-      final px = _sliderPadding + fraction * trackWidth;
-      return _buildTooltip(sliderWidth, px, displayPosition);
-    }
-
-    return null;
-  }
-
-  Widget _buildTooltip(double sliderWidth, double pixelX, Duration time, {ScrubFrame? frame}) {
-    final resolvedFrame = frame ?? widget.thumbnailDataBuilder?.call(time);
-    final hasThumbnail = resolvedFrame != null;
-
-    final tooltipWidth = hasThumbnail ? _thumbWidth : 64.0;
-    final tooltipHeight = hasThumbnail ? _thumbWidth / resolvedFrame.aspectRatio : 26.0;
-    final tooltipTop = -(tooltipHeight + 4.0);
-
-    // Center tooltip on cursor, clamped so it stays within the slider bounds
-    final left = (pixelX - tooltipWidth / 2).clamp(0.0, (sliderWidth - tooltipWidth).clamp(0.0, double.infinity));
-
-    final timeLabel = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.6),
-        borderRadius: const BorderRadius.all(Radius.circular(4)),
-      ),
-      child: Text(
-        formatDurationTimestamp(time),
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 12,
-          height: 1.0,
-          fontFeatures: [FontFeature.tabularFigures()],
-        ),
-      ),
-    );
-
-    return Positioned(
-      left: left,
-      top: tooltipTop,
-      child: IgnorePointer(
-        child: hasThumbnail
-            ? Container(
-                width: tooltipWidth,
-                height: tooltipHeight,
-                decoration: BoxDecoration(
-                  color: Colors.black,
-                  borderRadius: const BorderRadius.all(Radius.circular(6)),
-                  boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: 8, spreadRadius: 1)],
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    _ScrubFrameView(frame: resolvedFrame),
-                    Positioned(bottom: 4, left: 0, right: 0, child: Center(child: timeLabel)),
-                  ],
-                ),
-              )
-            : timeLabel,
-      ),
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 120),
+      layoutBuilder: (current, previous) =>
+          Stack(fit: StackFit.expand, clipBehavior: Clip.none, children: [...previous, ?current]),
+      child: place == null
+          ? const SizedBox.shrink()
+          : ScrubPreview(
+              key: const ValueKey('preview'),
+              x: place.x,
+              time: place.time,
+              frame: widget.thumbnailDataBuilder?.call(place.time),
+            ),
     );
   }
 
@@ -301,11 +209,6 @@ class _TimelineSliderState extends State<TimelineSlider> {
         ? (_dragValue ?? widget.position.inMilliseconds.toDouble()).clamp(0.0, max).toDouble()
         : 0.0;
     final displayPosition = Duration(milliseconds: displayValue.toInt());
-    final hasTooltip =
-        durationMs > 0 &&
-        (_dragValue != null ||
-            _mousePosition != null ||
-            (widget.showKeyRepeatThumbnail && widget.thumbnailDataBuilder != null));
     final isKeyboardMode = InputModeTracker.isKeyboardMode(context);
     final showFocus = _isFocused && isKeyboardMode;
 
@@ -352,7 +255,7 @@ class _TimelineSliderState extends State<TimelineSlider> {
               onIncrease: widget.enabled && durationMs > 0 ? () => _semanticSeekBy(const Duration(seconds: 10)) : null,
               onDecrease: widget.enabled && durationMs > 0 ? () => _semanticSeekBy(const Duration(seconds: -10)) : null,
               child: TweenAnimationBuilder<double>(
-                tween: Tween(end: widget.enabled && (_mousePosition != null || _dragValue != null) ? 1 : 0),
+                tween: Tween(end: widget.enabled && (_mouseX.value != null || _dragValue != null) ? 1 : 0),
                 duration: const Duration(milliseconds: 120),
                 builder: (context, emphasis, _) => CustomPaint(
                   size: const Size(double.infinity, _height),
@@ -371,17 +274,17 @@ class _TimelineSliderState extends State<TimelineSlider> {
                 ),
               ),
             ),
-            // Tooltip layer: a permanent child so showing/hiding the tooltip
-            // never changes the structure around the slider.
+            // A permanent child, so that the preview coming and going never
+            // changes the structure around the slider.
             Positioned.fill(
               child: IgnorePointer(
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final tooltip = hasTooltip
-                        ? _buildActiveTooltip(constraints.maxWidth, durationMs, displayValue, displayPosition)
-                        : null;
-                    return Stack(clipBehavior: Clip.none, children: [?tooltip]);
-                  },
+                child: RepaintBoundary(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => ListenableBuilder(
+                      listenable: _mouseX,
+                      builder: (context, _) => _buildPreview(constraints.maxWidth, durationMs, displayValue),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -415,76 +318,9 @@ class _TimelineSliderState extends State<TimelineSlider> {
           final trackWidth = renderBoxSizeOf(context).width - 2 * _sliderPadding;
           _updateHoverPosition(event.localPosition.dx, trackWidth, durationMs);
         },
-        onExit: (_) => _clearHoverPosition(),
+        onExit: (_) => _moveMouse(null),
         child: slider,
       ),
     );
-  }
-}
-
-class _ScrubFrameView extends StatelessWidget {
-  final ScrubFrame frame;
-  const _ScrubFrameView({required this.frame});
-
-  int? _cacheDimension(double logicalSize, double devicePixelRatio) {
-    if (!logicalSize.isFinite || logicalSize <= 0) return null;
-    return (logicalSize * devicePixelRatio).round().clamp(1, 8192).toInt();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final f = frame;
-    switch (f) {
-      case BytesScrubFrame():
-        return LayoutBuilder(
-          builder: (context, constraints) {
-            final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
-            return Image.memory(
-              f.bytes,
-              fit: BoxFit.cover,
-              gaplessPlayback: true,
-              cacheWidth: _cacheDimension(constraints.maxWidth, devicePixelRatio),
-              cacheHeight: _cacheDimension(constraints.maxHeight, devicePixelRatio),
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
-            );
-          },
-        );
-      case SheetScrubFrame():
-        // The parent tooltip box matches the source tile aspect (see
-        // `tooltipHeight = tooltipWidth / frame.aspectRatio` above), so each
-        // source tile maps 1:1 to the box without distortion or cropping.
-        return LayoutBuilder(
-          builder: (context, constraints) {
-            final tileW = constraints.maxWidth;
-            final tileH = constraints.maxHeight;
-            final sheetW = tileW * f.sheetColumns;
-            final sheetH = tileH * f.sheetRows;
-            final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
-            final sheet = ResizeImage.resizeIfNeeded(
-              _cacheDimension(sheetW, devicePixelRatio),
-              _cacheDimension(sheetH, devicePixelRatio),
-              f.sheet,
-            );
-            return ClipRect(
-              child: OverflowBox(
-                maxWidth: sheetW,
-                maxHeight: sheetH,
-                alignment: .topLeft,
-                child: Transform.translate(
-                  offset: Offset(-f.tileColumn * tileW, -f.tileRow * tileH),
-                  child: Image(
-                    image: sheet,
-                    width: sheetW,
-                    height: sheetH,
-                    fit: BoxFit.fill,
-                    gaplessPlayback: true,
-                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                  ),
-                ),
-              ),
-            );
-          },
-        );
-    }
   }
 }

@@ -51,6 +51,9 @@ class VideoTimelineBar extends StatelessWidget {
   /// (used during sustained dpad/keyboard key-repeat seeking).
   final bool showKeyRepeatThumbnail;
 
+  /// Tells where the line itself is, between the times.
+  final Key? sliderKey;
+
   /// Optional UI-only position used while a remote/keyboard seek is pending.
   final Duration? previewPosition;
 
@@ -73,6 +76,7 @@ class VideoTimelineBar extends StatelessWidget {
     this.showFinishTime = false,
     this.thumbnailDataBuilder,
     this.showKeyRepeatThumbnail = false,
+    this.sliderKey,
     this.previewPosition,
   });
 
@@ -186,6 +190,7 @@ class VideoTimelineBar extends StatelessWidget {
 
   Widget _buildSlider(Duration position, Duration duration, List<BufferRange> bufferRanges) {
     return TimelineSlider(
+      key: sliderKey,
       position: position,
       duration: duration,
       bufferRanges: bufferRanges,

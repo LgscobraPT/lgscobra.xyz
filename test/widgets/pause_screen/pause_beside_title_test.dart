@@ -15,6 +15,7 @@ import 'package:plezy/widgets/video_controls/models/track_controls_state.dart';
 import 'package:plezy/widgets/video_controls/pause_screen/pause_screen_scope.dart';
 import 'package:plezy/widgets/video_controls/widgets/content_strip.dart';
 import 'package:plezy/widgets/video_controls/widgets/player_title_block.dart';
+import 'package:plezy/widgets/video_controls/widgets/timeline_slider.dart';
 import 'package:plezy/widgets/video_controls/widgets/video_timeline_bar.dart';
 import 'package:provider/provider.dart';
 
@@ -152,5 +153,40 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(ContentStrip), findsNothing);
     expect(find.text('words there'), findsOneWidget);
+  });
+
+  testWidgets('the title makes way for a picture in front of it', (tester) async {
+    double title() => tester
+        .widget<AnimatedOpacity>(
+          find.ancestor(of: find.byType(PlayerTitleBlock), matching: find.byType(AnimatedOpacity)).first,
+        )
+        .opacity;
+
+    final bytes = Uint8List(1);
+    var there = true;
+    await show(tester, paused: false, pictures: (_) => there ? BytesScrubFrame(bytes) : null);
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: Offset.zero);
+    addTearDown(mouse.removePointer);
+    final bar = tester.getRect(find.byType(TimelineSlider));
+    final beside = Offset(tester.getRect(find.byType(PlayerTitleBlock)).right + 60, bar.center.dy);
+
+    await mouse.moveTo(bar.center);
+    await tester.pump();
+    expect(title(), 1);
+    await mouse.moveTo(beside);
+    await tester.pump();
+    expect(title(), 0, reason: 'half of the picture is over it');
+    await mouse.moveTo(const Offset(600, 100));
+    await tester.pump();
+    expect(title(), 1);
+
+    there = false;
+    await mouse.moveTo(beside);
+    await tester.pump();
+    expect(title(), 1, reason: 'the time alone is beside it');
+    await mouse.moveTo(bar.centerLeft + const Offset(20, 0));
+    await tester.pump();
+    expect(title(), 0);
   });
 }

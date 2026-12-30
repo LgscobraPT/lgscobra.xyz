@@ -29,6 +29,7 @@ import 'widgets/content_strip_panel.dart';
 import 'widgets/live_timeline_bar.dart';
 import 'widgets/first_frame_guard.dart';
 import 'widgets/play_pause_stream_builder.dart';
+import 'widgets/scrub_preview.dart';
 import 'widgets/player_play_button.dart';
 import 'widgets/player_title_block.dart';
 import 'widgets/video_controls_header.dart';
@@ -210,6 +211,11 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
 
   /// While the timeline shows the time under the mouse.
   final ValueNotifier<bool> _timeShown = ValueNotifier(false);
+
+  /// While that, or the picture above it, is in front of the title.
+  final ValueNotifier<bool> _titleCovered = ValueNotifier(false);
+  final GlobalKey _titleKey = GlobalKey();
+  final GlobalKey _timelineKey = GlobalKey();
   bool _onTimeline = false;
   bool _scrubbing = false;
 
@@ -217,6 +223,19 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     _onTimeline = onTimeline ?? _onTimeline;
     _scrubbing = scrubbing ?? _scrubbing;
     _timeShown.value = _onTimeline || _scrubbing;
+    if (!_timeShown.value) _titleCovered.value = false;
+  }
+
+  void _lookAt(Duration time) {
+    final title = _titleKey.currentContext?.findRenderObject();
+    final timeline = _timelineKey.currentContext?.findRenderObject();
+    final duration = widget.player.state.duration;
+    if (title is! RenderBox || timeline is! RenderBox || duration <= Duration.zero) return;
+    final width = timeline.size.width;
+    final x = width * (time.inMilliseconds / duration.inMilliseconds).clamp(0.0, 1.0);
+    final reach = ScrubPreview.reach(width, picture: widget.thumbnailDataBuilder?.call(time) != null);
+    final left = timeline.localToGlobal(Offset((x - reach).clamp(0, width - reach * 2), 0)).dx;
+    _titleCovered.value = left < title.localToGlobal(Offset(title.size.width, 0)).dx + 12;
   }
 
   bool get _hasStripContent {
@@ -281,6 +300,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     _keyRepeatThumbnailTimer?.cancel();
     _timelineSeek.dispose();
     _timeShown.dispose();
+    _titleCovered.dispose();
     _prevItemFocusNode.dispose();
     _skipBackFocusNode.dispose();
     _playPauseFocusNode.dispose();
@@ -492,6 +512,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     _keyRepeatThumbnailTimer = null;
     if (_showKeyRepeatThumbnail) {
       setState(() => _showKeyRepeatThumbnail = false);
+      _tellTimeShown();
     }
   }
 
@@ -501,10 +522,12 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     if (!_showKeyRepeatThumbnail) {
       setState(() => _showKeyRepeatThumbnail = true);
     }
+    if (_timelineSeek.pendingPosition case final time?) _lookAt(time);
     _keyRepeatThumbnailTimer?.cancel();
     _keyRepeatThumbnailTimer = Timer(_keyRepeatThumbnailTimeout, () {
       if (!mounted) return;
       setState(() => _showKeyRepeatThumbnail = false);
+      _tellTimeShown();
     });
   }
 
@@ -770,12 +793,21 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                     if (pause?.extras case final extras?) ...[extras, const SizedBox(height: 12)],
                     // It is part of the picture: a click on it plays or pauses.
                     IgnorePointer(
-                      child: PlayerTitleBlock(
-                        metadata: widget.metadata,
-                        player: widget.player,
-                        large: !compact,
-                        isLive: _isLive,
-                        endTimeGone: pause?.endTimeGone,
+                      child: ValueListenableBuilder(
+                        valueListenable: _titleCovered,
+                        builder: (context, covered, title) => AnimatedOpacity(
+                          opacity: covered ? 0 : 1,
+                          duration: const Duration(milliseconds: 120),
+                          child: title,
+                        ),
+                        child: PlayerTitleBlock(
+                          key: _titleKey,
+                          metadata: widget.metadata,
+                          player: widget.player,
+                          large: !compact,
+                          isLive: _isLive,
+                          endTimeGone: pause?.endTimeGone,
+                        ),
                       ),
                     ),
                   ],
@@ -824,11 +856,15 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
       opaque: false,
       onExit: (_) => _tellTimeShown(onTimeline: false),
       child: VideoTimelineBar(
+        sliderKey: _timelineKey,
         player: widget.player,
         chapters: widget.chapters,
         chaptersLoaded: widget.chaptersLoaded,
         showChapterMarkersOnTimeline: widget.showChapterMarkersOnTimeline,
-        onSeek: widget.onSeek,
+        onSeek: (time) {
+          _lookAt(time);
+          widget.onSeek(time);
+        },
         onSeekEnd: widget.onSeekEnd,
         onScrubStart: () {
           _tellTimeShown(scrubbing: true);
@@ -840,6 +876,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
         },
         onHover: (time) {
           _tellTimeShown(onTimeline: true);
+          _lookAt(time);
           widget.onTimelineHover?.call(time);
         },
         horizontalLayout: true,
