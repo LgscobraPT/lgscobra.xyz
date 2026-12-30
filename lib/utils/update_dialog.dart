@@ -137,7 +137,15 @@ class _UpdateDialogState extends State<_UpdateDialog> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                if (downloading) ..._buildProgress(tk) else ..._buildActions(),
+                AnimatedSize(
+                  duration: tk.normal,
+                  curve: Curves.easeOutCubic,
+                  alignment: Alignment.topCenter,
+                  child: Column(
+                    crossAxisAlignment: .stretch,
+                    children: downloading ? _buildProgress(tk) : _buildActions(),
+                  ),
+                ),
               ],
             ),
           ),
