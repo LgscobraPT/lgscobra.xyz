@@ -11,6 +11,7 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 - New on the Requests page: a pile of cards to go through. Drag one to the right to request it, to the left to skip it.
 - Fixed: on Windows, the first title you opened that isn't on the server showed an empty black area instead of its trailer.
 - The picture of a title stays until its trailer really shows something, and a trailer that stays black makes way for the next one.
+- Fixed: on Windows a white bar could stay at the bottom of the app after leaving full screen, until you resized the window.
 
 ## 2.42.1
 
