@@ -1,0 +1,102 @@
+# Temporary, for looking at the update on Windows. Not for main.
+name: Update on Windows
+on:
+  push:
+    branches: [claude/project-thread-k1s4i3]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: updatecheck-${{ github.sha }}
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 50
+    outputs:
+      run: ${{ steps.reuse.outputs.run }}
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: 4
+      UseMultiToolTask: true
+      EnforceProcessCountAcrossBuilds: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      # A run whose build is used again, while only the check changes.
+      - id: reuse
+        shell: pwsh
+        run: |
+          $run = "$(Get-Content tool\updatecheck\reuse.txt -Raw)".Trim()
+          if ($run) { "run=$run" >> $env:GITHUB_OUTPUT; 'build=no' >> $env:GITHUB_OUTPUT }
+          else { "run=$env:GITHUB_RUN_ID" >> $env:GITHUB_OUTPUT; 'build=yes' >> $env:GITHUB_OUTPUT }
+      - if: steps.reuse.outputs.build == 'yes'
+        uses: ./.github/actions/setup-flutter-git
+      - if: steps.reuse.outputs.build == 'yes'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          flutter pub get --enforce-lockfile --no-example
+          flutter precache --windows
+          .\windows\tool\install-patched-engine.ps1
+          $iscc = Get-ChildItem "$env:ProgramFiles*\Inno Setup *\ISCC.exe" | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = Get-ChildItem "$env:ProgramFiles*\Inno Setup *\ISCC.exe" | Select-Object -First 1
+          }
+          New-Item setups -ItemType Directory | Out-Null
+          $release = 'build\windows\x64\runner\Release'
+          function Build {
+            $file = 'lib\services\update_service.dart'
+            $text = Get-Content $file -Raw
+            $url = "'https://api.github.com/repos/`$repository/releases/latest'"
+            if (-not $text.Contains($url)) { throw 'No address to change' }
+            Set-Content $file $text.Replace($url, "'http://127.0.0.1:8099/latest'") -NoNewline
+            flutter build windows --release --dart-define=TEST_BUILD=true --dart-define=SERVER_URL=http://127.0.0.1:8096
+            if ($LASTEXITCODE -ne 0) { throw 'No build' }
+          }
+          function Pack($name, $version) {
+            & $iscc.FullName /Q "/DVersion=$version" "/O$PWD\setups" "/F$name" windows\lgscobra.iss
+            if ($LASTEXITCODE -ne 0) { throw 'No installer' }
+            Copy-Item $release "setups\$name" -Recurse
+          }
+          Build
+          Pack new 2.47.0
+          New-Item "$release\data\deep\folder" -ItemType Directory -Force | Out-Null
+          Set-Content "$release\data\deep\folder\which.txt" 'next'
+          Pack next 2.48.0
+          Remove-Item "$release\data\deep" -Recurse
+          git fetch --depth 1 origin 2b95f53a531a1a3fbd1083f55072d8243f66bb80
+          git checkout FETCH_HEAD -- lib/services/update_service.dart lib/utils/update_dialog.dart windows/runner windows/lgscobra.iss
+          Build
+          Pack old 2.46.0
+          Get-ChildItem setups
+      - if: steps.reuse.outputs.build == 'yes'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: setups
+          path: setups
+          if-no-files-found: error
+  check:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [before, first, later, opened, broken, locked]
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: setups
+          path: setups
+          run-id: ${{ needs.build.outputs.run }}
+          github-token: ${{ github.token }}
+      # One step: the server stops with the step that started it.
+      - shell: pwsh
+        run: |
+          python -m pip install -q pillow
+          .\tool\updatecheck\server.ps1
+          python tool/updatecheck/check.py setups ${{ matrix.what }}
