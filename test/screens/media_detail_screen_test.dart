@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:drift/native.dart';
+import 'package:plezy/media/finish_line.dart';
 import 'package:plezy/media/ids.dart';
 
 import 'package:flutter/material.dart';
@@ -29,6 +30,7 @@ import 'package:plezy/providers/watch_state_store.dart';
 import 'package:plezy/screens/media_detail_screen.dart';
 import 'package:plezy/models/download_models.dart';
 import 'package:plezy/navigation/profile_navigation_scope.dart';
+import 'package:plezy/profiles/series_paces.dart';
 import 'package:plezy/services/plex_mappers.dart';
 
 import '../test_helpers/download_fixtures.dart';
@@ -41,6 +43,7 @@ import 'package:plezy/services/multi_server_manager.dart';
 import 'package:plezy/services/offline_watch_sync_service.dart';
 import 'package:plezy/services/plex_api_cache.dart';
 import 'package:plezy/services/settings_service.dart';
+import 'package:plezy/services/storage_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/trailers/trailer_view.dart';
 import 'package:plezy/utils/layout_constants.dart';
@@ -1750,6 +1753,16 @@ void main() {
     expect(observer.pushedRouteNames, contains(kVideoPlayerRouteName));
   });
 
+  Future<SeriesPaces> buildPaces() async {
+    final paces = SeriesPaces(
+      profileId: 'viewer-1',
+      prefs: (await StorageService.getInstance()).prefs,
+      store: () => null,
+    );
+    addTearDown(paces.dispose);
+    return paces;
+  }
+
   group('phone layout', () {
     MediaItem buildShow({String? summary}) => testMediaItem(
       id: 'show_1',
@@ -1799,6 +1812,7 @@ void main() {
       String? initialEpisodeId,
       NavigatorObserver? observer,
       ThemeData? theme,
+      SeriesPaces? paces,
     }) async {
       TvDetectionService.debugSetAppleTVOverride(false);
       await SettingsService.getInstance();
@@ -1843,6 +1857,7 @@ void main() {
               ChangeNotifierProvider<DownloadProvider>.value(value: downloadProvider),
               ChangeNotifierProvider<WatchStateStore>.value(value: watchStateOverlay),
               ChangeNotifierProvider<OfflineWatchSyncService>.value(value: offlineWatch),
+              if (paces != null) ChangeNotifierProvider<SeriesPaces>.value(value: paces),
             ],
             child: MaterialApp(
               navigatorObservers: [?observer],
@@ -2483,6 +2498,67 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
       await tester.pump();
       expect(FocusManager.instance.primaryFocus?.debugLabel, 'overview');
+    });
+
+    testWidgets('says when the series ends between the overview and the episodes', (tester) async {
+      final show = buildShow(summary: 'A short overview.');
+      final season = buildSeason(show, 1);
+      final client = _SeriesProgressClient(
+        show: show,
+        childrenByParent: {
+          show.id: [season],
+          season.id: [buildEpisode(show, season, 1), buildEpisode(show, season, 2)],
+        },
+      );
+      await pumpPhoneDetail(tester, client, show, paces: await buildPaces());
+
+      expect(find.text('You finish tomorrow'), findsOneWidget);
+      expect(find.text('2 episodes left, about 1h 40min'), findsOneWidget);
+
+      overviewFocusNode(tester).requestFocus();
+      await tester.pump();
+      for (final next in ['finish_line', 'first_episode']) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.pump();
+        expect(FocusManager.instance.primaryFocus?.debugLabel, next);
+      }
+      for (final next in ['finish_line', 'overview']) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+        await tester.pump();
+        expect(FocusManager.instance.primaryFocus?.debugLabel, next);
+      }
+    });
+
+    testWidgets('UP from the season tabs reaches what is said about the end of the series', (tester) async {
+      final show = buildShow(summary: 'A short overview.');
+      final seasons = [buildSeason(show, 1), buildSeason(show, 2)];
+      final client = _SeriesProgressClient(
+        show: show,
+        childrenByParent: {
+          show.id: seasons,
+          for (final season in seasons) season.id: [buildEpisode(show, season, 1)],
+        },
+      );
+      await pumpPhoneDetail(tester, client, show, paces: await buildPaces());
+
+      overviewFocusNode(tester).requestFocus();
+      await tester.pump();
+      for (final key in [LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.arrowUp]) {
+        await tester.sendKeyEvent(key);
+        await tester.pump();
+      }
+      expect(FocusManager.instance.primaryFocus?.debugLabel, 'finish_line');
+    });
+
+    testWidgets('says nothing about the end of a series when that is turned off', (tester) async {
+      final settings = await SettingsService.getInstance();
+      await settings.write(SettingsService.showFinishLine, false);
+      final show = buildShow();
+      final client = _SeriesProgressClient(show: show, childrenByParent: {show.id: const []});
+      await pumpPhoneDetail(tester, client, show, paces: await buildPaces());
+
+      expect(find.text('You finish tomorrow'), findsNothing);
+      expect(client.progressReads, 0);
     });
 
     testWidgets('phone detail focuses requested season tab', (tester) async {
@@ -3581,6 +3657,33 @@ class _FakeMediaServerClient implements MediaServerClient {
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// Four episodes, half of them watched on the last two evenings.
+class _SeriesProgressClient extends _FakeMediaServerClient implements SeriesProgressSource {
+  _SeriesProgressClient({required super.show, required super.childrenByParent});
+
+  int progressReads = 0;
+
+  @override
+  Future<SeriesProgress> fetchSeriesProgress(String seriesId) async {
+    progressReads++;
+    final now = DateTime.now();
+    return SeriesProgress([
+      for (var number = 1; number <= 4; number++)
+        SeriesEpisode(
+          id: 'e$number',
+          season: 1,
+          number: number,
+          length: const Duration(minutes: 50),
+          played: number <= 2,
+          at: number <= 2 ? DateTime(now.year, now.month, now.day - 3 + number, 12) : null,
+        ),
+    ]);
+  }
+
+  @override
+  Future<Map<String, List<DateTime>>> fetchEpisodeTimes() async => const {};
 }
 
 class _RecordingNavigatorObserver extends NavigatorObserver {

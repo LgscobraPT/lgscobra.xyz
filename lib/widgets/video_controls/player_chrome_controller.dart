@@ -5,6 +5,7 @@ import 'package:flutter/material.dart'
     show BuildContext, ListenableBuilder, MouseRegion, State, StatefulWidget, SystemMouseCursors, Widget;
 
 import '../window_frame.dart';
+import 'widgets/scrub_preview.dart' show PreviewSpan;
 
 /// Reasons that keep the video-player chrome visible and suppress auto-hide.
 enum PlayerChromeHold { pip, contentStrip, promptInteraction, scrub, pointerPress, windowFrame, card, pauseScreen }
@@ -31,6 +32,11 @@ class PlayerChromeController extends ChangeNotifier implements ValueListenable<b
   int _lastPointerActivityMs = -1000;
   final Set<int> _pressedPointers = <int>{};
   bool _pointerLeftWhilePressed = false;
+
+  /// Where the picture above the timeline is, for what has to make way for it.
+  /// Never disposed: a timeline tells that its picture is gone after it is
+  /// gone itself.
+  final ValueNotifier<PreviewSpan?> preview = ValueNotifier(null);
 
   @override
   bool get value => _controlsVisible;

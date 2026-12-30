@@ -129,6 +129,7 @@ import 'video_player/live_tv_session_state.dart';
 import 'video_player/tv_background_suspend_policy.dart';
 import 'video_player/tv_background_suspend_state.dart';
 import 'video_player/visual_effects_controller.dart';
+import 'video_player/waiting_for_picture.dart';
 import 'video_player/widgets/player_prompt_overlays.dart';
 import 'what_next/what_next_screen.dart';
 import '../widgets/overlay_sheet.dart';
@@ -870,6 +871,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   VideoPlayerRoute? _videoPlayerRoute;
   bool get _isReplacingWithVideo => _videoPlayerRoute?.isReplacingWithVideo ?? false;
   ScrubPreviewSource? _scrubPreviewSource;
+  Timer? _previewTimer;
 
   /// The keyframes of the open file, once they are known.
   _OpenKeyframes? _keyframes;
@@ -1185,8 +1187,6 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     return updated;
   }
 
-  ScrubFrame? _getThumbnailData(Duration time) => _scrubPreviewSource?.getFrame(time);
-
   /// The attempt whose open the screen currently owns; [_abortCurrentOpen]
   /// collapses its waiters. Superseded by every [_beginPlaybackAttempt].
   _PlaybackAttempt? _playbackAttempt;
@@ -1314,7 +1314,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     return currentPlayer.playOrPause();
   }
 
-  final ValueNotifier<bool> _isBuffering = ValueNotifier<bool>(false);
+  final _isBuffering = WaitingForPicture();
   final FirstFrameGate _firstFrame = FirstFrameGate();
   bool _hasFatalPlaybackError = false;
 
@@ -2573,6 +2573,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _pipInitialized = false;
     _videoFilterManager = null;
 
+    _previewTimer?.cancel();
     _scrubPreviewSource?.dispose();
     _forgetKeyframes();
     _useRelay(null);

@@ -37,6 +37,7 @@ import '../widgets/clickable_cursor.dart';
 import '../widgets/loading_indicator_box.dart';
 import '../widgets/profile_menu.dart';
 import 'profile/viewer_accounts.dart';
+import 'swipe/swipe_invite.dart';
 import 'time_pick/time_pick_invite.dart';
 import 'time_pick/time_pick_screen.dart';
 import 'year_review/year_review_invite.dart';
@@ -981,6 +982,11 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                       onNavigateUp: _focusTopBoundary,
                       onNavigateToSidebar: _navigateToSidebar,
                     ),
+                  ),
+
+                if (_hubs.isNotEmpty && PlatformDetector.isMobile(context))
+                  SliverToBoxAdapter(
+                    child: SwipeInvite(titles: _hubs.expand((hub) => hub.items), clientFor: _getMediaClientForItem),
                   ),
 
                 if (_hubs.isNotEmpty) const SliverToBoxAdapter(child: ExcludeFocus(child: TimePickInvite())),

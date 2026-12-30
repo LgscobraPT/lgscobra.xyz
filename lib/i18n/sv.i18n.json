@@ -2912,5 +2912,65 @@
     "shortest": "Den kortaste tar ${time}.",
     "giveTime": "Ändra till ${time}",
     "failed": "Titlarna kunde inte läsas in."
+  },
+  "swipe": {
+    "title": "Svep och upptäck",
+    "homeHint": "Varje svep visar en bit av en annan titel",
+    "everything": "Alla",
+    "next": "Svep uppåt för att se en ny",
+    "picturesOnly": "Bara bilder, för att spara mobildata.",
+    "playAnyway": "Spela klipp",
+    "mobileData": "Klipp på mobildata",
+    "mobileDataHint": "När du sveper bland titlar utan wifi. Ett klipp drar ungefär 5 MB.",
+    "nothing": "Det finns inget att upptäcka här än.",
+    "soundOn": "Slå på ljudet",
+    "soundOff": "Stäng av ljudet"
+  },
+  "finishLine": {
+    "when": {
+      "on": "den ${date}",
+      "today": "i dag",
+      "tomorrow": "i morgon"
+    },
+    "finish": "Du är klar ${when}",
+    "finishIfStarted": "Börja nu så är du klar ${when}",
+    "finishIfResumed": "Fortsätt nu så är du klar ${when}",
+    "catchUp": "Du är ikapp ${when}",
+    "catchUpIfStarted": "Börja nu så är du ikapp ${when}",
+    "catchUpIfResumed": "Fortsätt nu så är du ikapp ${when}",
+    "finished": "Du blev klar ${when}",
+    "caughtUp": "Du är ikapp",
+    "left": {
+      "one": "${n} avsnitt kvar",
+      "other": "${n} avsnitt kvar"
+    },
+    "about": "${episodes}, ungefär ${time}",
+    "habit": "Du ser ungefär ${pace}",
+    "habitBefore": "Du såg ungefär ${pace}",
+    "habitOthers": "Av andra serier ser du ungefär ${pace}",
+    "perDay": {
+      "one": "${n} om dagen",
+      "other": "${n} om dagen"
+    },
+    "perWeek": {
+      "one": "${n} i veckan",
+      "other": "${n} i veckan"
+    },
+    "tonight": "I dag: ${episodes}, ${time}",
+    "doneToday": "Klart för i dag",
+    "next": "Nästa: ${day}",
+    "noPace": "Välj ett tempo för att se när du är klar",
+    "setPace": "Välj tempo",
+    "daysPerWeek": {
+      "one": "${n} dag i veckan",
+      "other": "${n} dagar i veckan"
+    },
+    "episodesPerDay": "Avsnitt om dagen",
+    "fewer": "Ett avsnitt mindre",
+    "more": "Ett avsnitt till",
+    "days": "De här dagarna",
+    "usualPace": "Tillbaka till mitt eget tempo",
+    "setting": "När du är klar med en serie",
+    "settingDescription": "Visa på en series sida när du är klar och hur lång tid det tar"
   }
 }

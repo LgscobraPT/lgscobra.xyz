@@ -2912,5 +2912,65 @@
     "shortest": "En kısası ${time} sürüyor.",
     "giveTime": "${time} yap",
     "failed": "Başlıklar yüklenemedi."
+  },
+  "swipe": {
+    "title": "Kaydır ve keşfet",
+    "homeHint": "Her kaydırma başka bir yapımdan bir parça gösterir",
+    "everything": "Tümü",
+    "next": "Bir sonraki için yukarı kaydır",
+    "picturesOnly": "Mobil verini korumak için yalnızca resimler.",
+    "playAnyway": "Klipleri oynat",
+    "mobileData": "Mobil veriyle klipler",
+    "mobileDataHint": "Wi-Fi olmadan yapımlar arasında kaydırırken. Bir klip yaklaşık 5 MB harcar.",
+    "nothing": "Burada henüz keşfedilecek bir şey yok.",
+    "soundOn": "Sesi aç",
+    "soundOff": "Sesi kapat"
+  },
+  "finishLine": {
+    "when": {
+      "on": "${date}",
+      "today": "bugün",
+      "tomorrow": "yarın"
+    },
+    "finish": "Bitiş: ${when}",
+    "finishIfStarted": "Şimdi başlarsan bitiş: ${when}",
+    "finishIfResumed": "Şimdi devam edersen bitiş: ${when}",
+    "catchUp": "Yetişme: ${when}",
+    "catchUpIfStarted": "Şimdi başlarsan yetişme: ${when}",
+    "catchUpIfResumed": "Şimdi devam edersen yetişme: ${when}",
+    "finished": "Bitirdin: ${when}",
+    "caughtUp": "Her şeyi izledin",
+    "left": {
+      "one": "${n} bölüm kaldı",
+      "other": "${n} bölüm kaldı"
+    },
+    "about": "${episodes}, yaklaşık ${time}",
+    "habit": "Yaklaşık ${pace} izliyorsun",
+    "habitBefore": "Yaklaşık ${pace} izliyordun",
+    "habitOthers": "Diğer dizilerden yaklaşık ${pace} izliyorsun",
+    "perDay": {
+      "one": "günde ${n}",
+      "other": "günde ${n}"
+    },
+    "perWeek": {
+      "one": "haftada ${n}",
+      "other": "haftada ${n}"
+    },
+    "tonight": "Bugün: ${episodes}, ${time}",
+    "doneToday": "Bugünlük tamam",
+    "next": "Sonrakiler: ${day}",
+    "noPace": "Ne zaman bitireceğini görmek için bir tempo seç",
+    "setPace": "Tempo seç",
+    "daysPerWeek": {
+      "one": "haftada ${n} gün",
+      "other": "haftada ${n} gün"
+    },
+    "episodesPerDay": "Günlük bölüm",
+    "fewer": "Bir bölüm az",
+    "more": "Bir bölüm fazla",
+    "days": "Bu günlerde",
+    "usualPace": "Kendi tempoma dön",
+    "setting": "Bir diziyi ne zaman bitirirsin",
+    "settingDescription": "Dizi sayfasında ne zaman bitireceğini ve ne kadar kaldığını göster"
   }
 }

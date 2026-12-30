@@ -1,11 +1,14 @@
-import 'dart:ui' show PointerDeviceKind, Offset, Size;
+import 'dart:ui' show PointerDeviceKind, Offset, Rect, Size;
 
 import 'package:flutter/foundation.dart' show TargetPlatform;
+import 'package:flutter/widgets.dart' show AnimatedOpacity;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/media/media_role.dart';
 import 'package:plezy/media/media_source_info.dart';
 import 'package:plezy/models/transcode_quality_preset.dart';
 import 'package:plezy/mpv/player/player_base.dart';
+import 'package:plezy/widgets/video_controls/widgets/scrub_preview.dart';
+import 'package:plezy/widgets/video_controls/widgets/timeline_slider.dart';
 
 import 'media_items.dart';
 import 'pump.dart';
@@ -32,6 +35,15 @@ class PauseScreenRun {
     await tester.pump();
     player.handlePropertyChange('pause', pauses);
     await tester.pump();
+  }
+
+  Rect get bar => tester.getRect(find.byType(TimelineSlider));
+
+  /// Whether [what] is out of the way of the picture over the timeline.
+  bool madeWay(Finder what) {
+    final way = find.ancestor(of: what, matching: find.byType(MakesWayForPreview));
+    final fade = find.descendant(of: way, matching: find.byType(AnimatedOpacity)).first;
+    return tester.widget<AnimatedOpacity>(fade).opacity == 0;
   }
 
   /// The film goes on at [minute].

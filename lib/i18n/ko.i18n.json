@@ -2912,5 +2912,65 @@
     "shortest": "가장 짧은 작품은 ${time}입니다.",
     "giveTime": "${time}(으)로 변경",
     "failed": "작품을 불러오지 못했습니다."
+  },
+  "swipe": {
+    "title": "넘기며 찾아보기",
+    "homeHint": "넘길 때마다 다른 작품의 한 장면이 나옵니다",
+    "everything": "전체",
+    "next": "위로 넘기면 다음 작품이 나옵니다",
+    "picturesOnly": "모바일 데이터를 아끼려고 이미지만 표시합니다.",
+    "playAnyway": "클립 재생",
+    "mobileData": "모바일 데이터로 클립 재생",
+    "mobileDataHint": "Wi-Fi 없이 작품을 넘겨볼 때 적용됩니다. 클립 하나에 약 5MB가 듭니다.",
+    "nothing": "아직 찾아볼 작품이 없습니다.",
+    "soundOn": "소리 켜기",
+    "soundOff": "소리 끄기"
+  },
+  "finishLine": {
+    "when": {
+      "on": "${date}",
+      "today": "오늘",
+      "tomorrow": "내일"
+    },
+    "finish": "${when} 다 봅니다",
+    "finishIfStarted": "지금 시작하면 ${when} 다 봅니다",
+    "finishIfResumed": "지금 다시 시작하면 ${when} 다 봅니다",
+    "catchUp": "${when} 최신 화까지 따라잡습니다",
+    "catchUpIfStarted": "지금 시작하면 ${when} 최신 화까지 따라잡습니다",
+    "catchUpIfResumed": "지금 다시 시작하면 ${when} 최신 화까지 따라잡습니다",
+    "finished": "${when} 다 봤습니다",
+    "caughtUp": "최신 화까지 다 봤습니다",
+    "left": {
+      "one": "",
+      "other": "${n}화 남음"
+    },
+    "about": "${episodes}, 약 ${time}",
+    "habit": "보통 ${pace} 정도 봅니다",
+    "habitBefore": "전에는 ${pace} 정도 봤습니다",
+    "habitOthers": "다른 시리즈는 ${pace} 정도 봅니다",
+    "perDay": {
+      "one": "",
+      "other": "하루 ${n}화"
+    },
+    "perWeek": {
+      "one": "",
+      "other": "일주일에 ${n}화"
+    },
+    "tonight": "오늘: ${episodes}, ${time}",
+    "doneToday": "오늘 분량은 끝났습니다",
+    "next": "다음: ${day}",
+    "noPace": "속도를 정하면 언제 다 보는지 알 수 있습니다",
+    "setPace": "속도 정하기",
+    "daysPerWeek": {
+      "one": "",
+      "other": "일주일에 ${n}일"
+    },
+    "episodesPerDay": "하루 화수",
+    "fewer": "한 화 줄이기",
+    "more": "한 화 늘리기",
+    "days": "보는 요일",
+    "usualPace": "내 속도로 돌아가기",
+    "setting": "시리즈를 다 보는 날",
+    "settingDescription": "시리즈 페이지에 다 보는 날과 남은 시간을 표시합니다"
   }
 }

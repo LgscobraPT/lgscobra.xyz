@@ -179,7 +179,7 @@
     "now": "Atualizar agora",
     "notes": "Novidades",
     "downloading": "Baixando… ${percent}%",
-    "installing": "Instalando…",
+    "installing": "Instalando… O app já volta.",
     "failed": "Não foi possível instalar a atualização. Você também pode baixá-la no GitHub.",
     "openPage": "Abrir o GitHub",
     "latestVersion": "Você está na versão mais recente",
@@ -2912,5 +2912,65 @@
     "shortest": "O mais curto dura ${time}.",
     "giveTime": "Mudar para ${time}",
     "failed": "Não foi possível carregar os títulos."
+  },
+  "swipe": {
+    "title": "Deslize e descubra",
+    "homeHint": "Cada gesto mostra um pedaço de outro título",
+    "everything": "Tudo",
+    "next": "Deslize para cima para ver outro",
+    "picturesOnly": "Só imagens, para poupar seus dados móveis.",
+    "playAnyway": "Ver trechos",
+    "mobileData": "Trechos com dados móveis",
+    "mobileDataHint": "Ao deslizar pelos títulos sem Wi-Fi. Um trecho gasta cerca de 5 MB.",
+    "nothing": "Ainda não há nada para descobrir aqui.",
+    "soundOn": "Ligar o som",
+    "soundOff": "Desligar o som"
+  },
+  "finishLine": {
+    "when": {
+      "on": "em ${date}",
+      "today": "hoje",
+      "tomorrow": "amanhã"
+    },
+    "finish": "Você termina ${when}",
+    "finishIfStarted": "Se começar agora, você termina ${when}",
+    "finishIfResumed": "Se retomar agora, você termina ${when}",
+    "catchUp": "Você fica em dia ${when}",
+    "catchUpIfStarted": "Se começar agora, você fica em dia ${when}",
+    "catchUpIfResumed": "Se retomar agora, você fica em dia ${when}",
+    "finished": "Você terminou ${when}",
+    "caughtUp": "Você está em dia",
+    "left": {
+      "one": "Falta ${n} episódio",
+      "other": "Faltam ${n} episódios"
+    },
+    "about": "${episodes}, cerca de ${time}",
+    "habit": "Você assiste a cerca de ${pace}",
+    "habitBefore": "Você assistia a cerca de ${pace}",
+    "habitOthers": "De outras séries, você assiste a cerca de ${pace}",
+    "perDay": {
+      "one": "${n} por dia",
+      "other": "${n} por dia"
+    },
+    "perWeek": {
+      "one": "${n} por semana",
+      "other": "${n} por semana"
+    },
+    "tonight": "Hoje: ${episodes}, ${time}",
+    "doneToday": "Por hoje é só",
+    "next": "Os próximos: ${day}",
+    "noPace": "Escolha um ritmo para saber quando termina",
+    "setPace": "Escolher ritmo",
+    "daysPerWeek": {
+      "one": "${n} dia por semana",
+      "other": "${n} dias por semana"
+    },
+    "episodesPerDay": "Episódios por dia",
+    "fewer": "Um episódio a menos",
+    "more": "Um episódio a mais",
+    "days": "Nestes dias",
+    "usualPace": "Voltar ao meu ritmo",
+    "setting": "Quando você termina uma série",
+    "settingDescription": "Mostrar na página da série quando você a termina e quanto tempo falta"
   }
 }

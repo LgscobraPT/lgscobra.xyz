@@ -2912,5 +2912,65 @@
     "shortest": "Den korteste varer ${time}.",
     "giveTime": "Endre til ${time}",
     "failed": "Titlene kunne ikke lastes inn."
+  },
+  "swipe": {
+    "title": "Sveip og oppdag",
+    "homeHint": "Hvert sveip viser en bit av en annen tittel",
+    "everything": "Alle",
+    "next": "Sveip opp for å se en ny",
+    "picturesOnly": "Bare bilder, for å spare mobildata.",
+    "playAnyway": "Spill av klipp",
+    "mobileData": "Klipp på mobildata",
+    "mobileDataHint": "Når du sveiper gjennom titler uten Wi-Fi. Et klipp bruker omtrent 5 MB.",
+    "nothing": "Det er ingenting å oppdage her ennå.",
+    "soundOn": "Slå på lyden",
+    "soundOff": "Slå av lyden"
+  },
+  "finishLine": {
+    "when": {
+      "on": "${date}",
+      "today": "i dag",
+      "tomorrow": "i morgen"
+    },
+    "finish": "Du er ferdig ${when}",
+    "finishIfStarted": "Begynn nå, så er du ferdig ${when}",
+    "finishIfResumed": "Fortsett nå, så er du ferdig ${when}",
+    "catchUp": "Du er à jour ${when}",
+    "catchUpIfStarted": "Begynn nå, så er du à jour ${when}",
+    "catchUpIfResumed": "Fortsett nå, så er du à jour ${when}",
+    "finished": "Du ble ferdig ${when}",
+    "caughtUp": "Du er à jour",
+    "left": {
+      "one": "${n} episode igjen",
+      "other": "${n} episoder igjen"
+    },
+    "about": "${episodes}, omtrent ${time}",
+    "habit": "Du ser omtrent ${pace}",
+    "habitBefore": "Du så omtrent ${pace}",
+    "habitOthers": "Av andre serier ser du omtrent ${pace}",
+    "perDay": {
+      "one": "${n} om dagen",
+      "other": "${n} om dagen"
+    },
+    "perWeek": {
+      "one": "${n} i uken",
+      "other": "${n} i uken"
+    },
+    "tonight": "I dag: ${episodes}, ${time}",
+    "doneToday": "Ferdig for i dag",
+    "next": "De neste: ${day}",
+    "noPace": "Velg et tempo for å se når du er ferdig",
+    "setPace": "Velg tempo",
+    "daysPerWeek": {
+      "one": "${n} dag i uken",
+      "other": "${n} dager i uken"
+    },
+    "episodesPerDay": "Episoder om dagen",
+    "fewer": "Én episode mindre",
+    "more": "Én episode til",
+    "days": "På disse dagene",
+    "usualPace": "Tilbake til mitt eget tempo",
+    "setting": "Når du er ferdig med en serie",
+    "settingDescription": "Vis på siden til en serie når du er ferdig og hvor lang tid det tar"
   }
 }

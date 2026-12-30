@@ -2956,5 +2956,73 @@
     "shortest": "Najkrótszy tytuł trwa ${time}.",
     "giveTime": "Ustaw ${time}",
     "failed": "Nie udało się wczytać tytułów."
+  },
+  "swipe": {
+    "title": "Przesuwaj i odkrywaj",
+    "homeHint": "Każdy gest pokazuje fragment innego tytułu",
+    "everything": "Wszystko",
+    "next": "Przesuń w górę, aby zobaczyć kolejny",
+    "picturesOnly": "Tylko obrazy, aby oszczędzać dane komórkowe.",
+    "playAnyway": "Odtwarzaj fragmenty",
+    "mobileData": "Fragmenty przez dane komórkowe",
+    "mobileDataHint": "Podczas przeglądania tytułów bez Wi-Fi. Fragment zużywa około 5 MB.",
+    "nothing": "Nie ma tu jeszcze nic do odkrycia.",
+    "soundOn": "Włącz dźwięk",
+    "soundOff": "Wyłącz dźwięk"
+  },
+  "finishLine": {
+    "when": {
+      "on": "${date}",
+      "today": "dzisiaj",
+      "tomorrow": "jutro"
+    },
+    "finish": "Skończysz ${when}",
+    "finishIfStarted": "Zacznij teraz, a skończysz ${when}",
+    "finishIfResumed": "Wróć teraz, a skończysz ${when}",
+    "catchUp": "Będziesz na bieżąco ${when}",
+    "catchUpIfStarted": "Zacznij teraz, a będziesz na bieżąco ${when}",
+    "catchUpIfResumed": "Wróć teraz, a będziesz na bieżąco ${when}",
+    "finished": "Koniec serialu: ${when}",
+    "caughtUp": "Jesteś na bieżąco",
+    "left": {
+      "one": "Został ${n} odcinek",
+      "few": "Zostały ${n} odcinki",
+      "many": "Zostało ${n} odcinków",
+      "other": "Zostało ${n} odcinka"
+    },
+    "about": "${episodes}, około ${time}",
+    "habit": "Oglądasz około ${pace}",
+    "habitBefore": "Wcześniej: około ${pace}",
+    "habitOthers": "Inne seriale: około ${pace}",
+    "perDay": {
+      "one": "${n} dziennie",
+      "few": "${n} dziennie",
+      "many": "${n} dziennie",
+      "other": "${n} dziennie"
+    },
+    "perWeek": {
+      "one": "${n} tygodniowo",
+      "few": "${n} tygodniowo",
+      "many": "${n} tygodniowo",
+      "other": "${n} tygodniowo"
+    },
+    "tonight": "Dzisiaj: ${episodes}, ${time}",
+    "doneToday": "Na dzisiaj wystarczy",
+    "next": "Następne: ${day}",
+    "noPace": "Wybierz tempo, aby zobaczyć, kiedy skończysz",
+    "setPace": "Wybierz tempo",
+    "daysPerWeek": {
+      "one": "${n} dzień w tygodniu",
+      "few": "${n} dni w tygodniu",
+      "many": "${n} dni w tygodniu",
+      "other": "${n} dnia w tygodniu"
+    },
+    "episodesPerDay": "Odcinki dziennie",
+    "fewer": "Jeden odcinek mniej",
+    "more": "Jeden odcinek więcej",
+    "days": "W te dni",
+    "usualPace": "Wróć do mojego tempa",
+    "setting": "Kiedy skończysz serial",
+    "settingDescription": "Pokazuj na stronie serialu, kiedy go skończysz i ile to zajmie"
   }
 }

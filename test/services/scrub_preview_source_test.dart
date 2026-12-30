@@ -49,4 +49,39 @@ void main() {
       expect(scrubPreviewServes(file(0), file(1, version: 'v2')), isFalse);
     });
   });
+
+  test('a stacked film brings the pictures of the file that plays first', () async {
+    const parts = [MediaPart(id: '1', durationMs: 60000), MediaPart(id: '2', durationMs: 60000)];
+    final asked = <String>[];
+    final film = StackedScrubPreviewSource(
+      timeline: MediaPartTimeline.fromParts(parts)!,
+      sources: [_Pictures('one', 1, asked), _Pictures('two', 2, asked)],
+    );
+    while (await film.loadAhead(const Duration(seconds: 70))) {}
+    expect(asked.take(2), ['two 0:00:10.000000', 'two 0:00:10.000000']);
+    expect(asked.where((ask) => ask.startsWith('one')), ['one 0:00:00.000000', 'one 0:00:00.000000']);
+  });
+}
+
+class _Pictures implements ScrubPreviewSource {
+  _Pictures(this.name, this.left, this.asked);
+
+  final String name;
+  int left;
+  final List<String> asked;
+
+  @override
+  bool get isAvailable => true;
+
+  @override
+  ScrubFrame? getFrame(Duration time, {bool lineIsFree = true}) => null;
+
+  @override
+  Future<bool> loadAhead(Duration near, {bool lineIsFree = true}) async {
+    asked.add('$name $near');
+    return left-- > 0;
+  }
+
+  @override
+  void dispose() {}
 }
