@@ -951,10 +951,8 @@ class _Translations$videoControls$es extends Translations$videoControls$en {
 	@override String get stretch => 'Estirar';
 	@override String get lockRotation => 'Bloquear rotación';
 	@override String get unlockRotation => 'Desbloquear rotación';
-	@override String get timerActive => 'Temporizador activo';
 	@override String playbackWillPauseIn({required Object duration}) => 'La reproducción se pausará en ${duration}';
 	@override String get sleepTimerEndOfVideo => 'Fin del video actual';
-	@override String get sleepTimerStopAtHeader => 'Detener en';
 	@override String get sleepTimerDurationHeader => 'Temporizador';
 	@override String get playbackWillPauseAtEnd => 'La reproducción se pausará al final de este video';
 	@override String get stillWatching => '¿Sigues viendo?';
@@ -4204,10 +4202,8 @@ extension on TranslationsEs {
 			'videoControls.stretch' => 'Estirar',
 			'videoControls.lockRotation' => 'Bloquear rotación',
 			'videoControls.unlockRotation' => 'Desbloquear rotación',
-			'videoControls.timerActive' => 'Temporizador activo',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'La reproducción se pausará en ${duration}',
 			'videoControls.sleepTimerEndOfVideo' => 'Fin del video actual',
-			'videoControls.sleepTimerStopAtHeader' => 'Detener en',
 			'videoControls.sleepTimerDurationHeader' => 'Temporizador',
 			'videoControls.playbackWillPauseAtEnd' => 'La reproducción se pausará al final de este video',
 			'videoControls.stillWatching' => '¿Sigues viendo?',
@@ -4467,10 +4463,10 @@ extension on TranslationsEs {
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sesión caducada para ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Sesión caducada para ${count} servidores',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} denegó el acceso a esta cuenta',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servidores denegaron el acceso a esta cuenta',
 			'connections.signInAgain' => 'Iniciar sesión de nuevo',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Editar conexión de ${product}',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => 'Añade o elimina URL para ${serverName}. lgscobra.xyz usará la URL accesible con menor latencia.',
 			'accountPreferences.sectionTitle' => 'Preferencias de cuenta',
@@ -4981,10 +4977,10 @@ extension on TranslationsEs {
 			'liveTv.recordingScheduled' => 'Grabación programada',
 			'liveTv.alreadyScheduled' => 'Este programa ya está programado',
 			'liveTv.dvrAdminRequired' => 'La configuración DVR requiere una cuenta de administrador',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'No se pudo programar la grabación',
 			'liveTv.recordingTargetMissing' => 'No se pudo determinar la biblioteca de grabación',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => 'Grabación no disponible para este programa',
 			'liveTv.recordingCancelled' => 'Grabación cancelada',
 			'liveTv.recordingRuleDeleted' => 'Regla de grabación eliminada',
@@ -5495,10 +5491,10 @@ extension on TranslationsEs {
 			'performanceOverlay.primaries' => 'Primarios',
 			'performanceOverlay.transfer' => 'Transferencia',
 			'performanceOverlay.renderFps' => 'FPS render',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'FPS pantalla',
 			'performanceOverlay.avSync' => 'Sincronía A/V',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dropped' => 'Descartados',
 			'performanceOverlay.dvRpus' => 'DV RPUs',
 			'performanceOverlay.dvRpuAverage' => 'Prom. DV RPU',

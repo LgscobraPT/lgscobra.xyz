@@ -951,10 +951,8 @@ class _Translations$videoControls$sv extends Translations$videoControls$en {
 	@override String get stretch => 'Sträck ut';
 	@override String get lockRotation => 'Lås skärmrotationen';
 	@override String get unlockRotation => 'Lås upp skärmrotationen';
-	@override String get timerActive => 'Timer aktiv';
 	@override String playbackWillPauseIn({required Object duration}) => 'Uppspelningen pausas om ${duration}';
 	@override String get sleepTimerEndOfVideo => 'Slutet av aktuell video';
-	@override String get sleepTimerStopAtHeader => 'Stoppa vid';
 	@override String get sleepTimerDurationHeader => 'Timer';
 	@override String get playbackWillPauseAtEnd => 'Uppspelningen pausas i slutet av denna video';
 	@override String get stillWatching => 'Tittar du fortfarande?';
@@ -4204,10 +4202,8 @@ extension on TranslationsSv {
 			'videoControls.stretch' => 'Sträck ut',
 			'videoControls.lockRotation' => 'Lås skärmrotationen',
 			'videoControls.unlockRotation' => 'Lås upp skärmrotationen',
-			'videoControls.timerActive' => 'Timer aktiv',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'Uppspelningen pausas om ${duration}',
 			'videoControls.sleepTimerEndOfVideo' => 'Slutet av aktuell video',
-			'videoControls.sleepTimerStopAtHeader' => 'Stoppa vid',
 			'videoControls.sleepTimerDurationHeader' => 'Timer',
 			'videoControls.playbackWillPauseAtEnd' => 'Uppspelningen pausas i slutet av denna video',
 			'videoControls.stillWatching' => 'Tittar du fortfarande?',
@@ -4467,10 +4463,10 @@ extension on TranslationsSv {
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sessionen har gått ut för ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Sessionen har gått ut för ${count} servrar',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} nekade åtkomst för det här kontot',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servrar nekade åtkomst för det här kontot',
 			'connections.signInAgain' => 'Logga in igen',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Redigera ${product}-anslutning',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => 'Lägg till eller ta bort URL:er för ${serverName}. lgscobra.xyz använder den nåbara URL:en med lägst latens.',
 			'accountPreferences.sectionTitle' => 'Kontoinställningar',
@@ -4981,10 +4977,10 @@ extension on TranslationsSv {
 			'liveTv.recordingScheduled' => 'Inspelning schemalagd',
 			'liveTv.alreadyScheduled' => 'Detta program är redan schemalagt',
 			'liveTv.dvrAdminRequired' => 'DVR-inställningar kräver ett administratörskonto',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Det gick inte att schemalägga inspelning',
 			'liveTv.recordingTargetMissing' => 'Det gick inte att hitta inspelningsbibliotek',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => 'Inspelning är inte tillgänglig för detta program',
 			'liveTv.recordingCancelled' => 'Inspelningen har avbrutits',
 			'liveTv.recordingRuleDeleted' => 'Inspelningsregeln har tagits bort',
@@ -5495,10 +5491,10 @@ extension on TranslationsSv {
 			'performanceOverlay.primaries' => 'Primärfärger',
 			'performanceOverlay.transfer' => 'Överföring',
 			'performanceOverlay.renderFps' => 'Renderings-FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Skärm-FPS',
 			'performanceOverlay.avSync' => 'A/V-synk',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dropped' => 'Tappade bildrutor',
 			'performanceOverlay.dvRpus' => 'DV-RPU:er',
 			'performanceOverlay.dvRpuAverage' => 'DV-RPU, genomsnitt',

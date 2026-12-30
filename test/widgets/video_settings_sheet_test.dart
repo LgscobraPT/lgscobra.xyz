@@ -24,6 +24,7 @@ import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/services/sleep_timer_service.dart';
 import 'package:plezy/widgets/overlay_sheet.dart';
 import 'package:plezy/widgets/video_controls/models/track_controls_state.dart';
+import 'package:plezy/widgets/video_controls/sheets/player_card_parts.dart';
 import 'package:plezy/widgets/video_controls/sheets/video_settings_sheet.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -61,23 +62,21 @@ void main() {
     // Video Playback owns it, alongside Tunneled Playback.
     await _pumpSheet(tester);
 
-    // Positive control: land on the audio block that used to hold the toggle. Without
-    // it, findsNothing below would also pass for an unbuilt or off-screen region, which
-    // is what a bare scroll-then-assert silently degrades into. scrollUntilVisible
-    // throws when the block is missing entirely, so the guard fails loudly instead.
-    await tester.scrollUntilVisible(find.text('Normalize Loudness'), 300, scrollable: find.byType(Scrollable).first);
-    await tester.pumpAndSettle();
+    // Positive control: the page the toggle would be on. Without it, findsNothing
+    // below would also pass for a page that was never opened.
+    await _openTab(tester, t.videoSettings.sound);
+    expect(find.text('Normalize Loudness'), findsOneWidget);
     expect(find.text('Audio Channels'), findsOneWidget);
 
     expect(find.text('Audio Passthrough'), findsNothing);
   });
 
-  testWidgets('localizes Off, Normal, and Active video setting values', (tester) async {
+  testWidgets('localizes Off and Active video setting values', (tester) async {
     LocaleSettings.setLocaleSync(AppLocale.ru);
 
     await _pumpSheet(tester, canControl: true);
-    expect(find.text('Обычная'), findsOneWidget);
-    expect(find.text('Выкл.'), findsOneWidget);
+    PlayerCardTile tile(String label) => tester.widget(_tile(label));
+    expect(tile(t.videoSettings.sleepTimer).value, 'Выкл.');
 
     final sleepTimer = SleepTimerService();
     sleepTimer.startTimer(const Duration(hours: 1));
@@ -98,20 +97,22 @@ void main() {
     );
     await _pumpSheetViaOverlayRoute(tester, player);
 
-    await tester.tap(find.text('Playback Speed'));
+    expect(find.text('2×'), findsOneWidget);
+    expect(find.text('8×'), findsNothing);
+    await tester.tap(find.text(t.videoSettings.moreSpeeds));
     await tester.pumpAndSettle();
 
-    final scrollable = find.byType(Scrollable).last;
-    for (final label in ['3.5x', '4x', '4.5x', '5x', '6x', '7x', '8x']) {
-      await tester.scrollUntilVisible(find.text(label), 200, scrollable: scrollable);
+    for (final label in ['3.5×', '4×', '4.5×', '5×', '6×', '7×', '8×']) {
       expect(find.text(label), findsOneWidget);
     }
 
-    await tester.tap(find.text('8x'));
+    await tester.tap(find.text('8×'));
     await tester.pumpAndSettle();
 
     expect(appliedRates, [8.0]);
     expect(SettingsService.instance.read(SettingsService.defaultPlaybackSpeed), 8.0);
+    // Stays open, so that another speed can be tried.
+    expect(find.byType(VideoSettingsSheet), findsOneWidget);
   });
 
   testWidgets('applies a picked audio channel limit to the player and stores it', (tester) async {
@@ -125,7 +126,7 @@ void main() {
     );
     await _pumpSheetViaOverlayRoute(tester, player);
 
-    await tester.scrollUntilVisible(find.text('Audio Channels'), 300, scrollable: find.byType(Scrollable).first);
+    await _openTab(tester, t.videoSettings.sound);
     await tester.tap(find.text('Audio Channels'));
     await tester.pumpAndSettle();
     for (final label in ['Original', 'Up to 5.1', 'Stereo']) {
@@ -156,7 +157,7 @@ void main() {
     );
     await _pumpSheetViaOverlayRoute(tester, player);
 
-    await tester.scrollUntilVisible(find.text('Audio Output'), 300, scrollable: find.byType(Scrollable).first);
+    await _openTab(tester, t.videoSettings.sound);
     await tester.tap(find.text('Audio Output'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Default (alsa)'));
@@ -177,7 +178,7 @@ void main() {
     );
     await _pumpSheetViaOverlayRoute(tester, player);
 
-    await tester.scrollUntilVisible(find.text('Audio Output'), 300, scrollable: find.byType(Scrollable).first);
+    await _openTab(tester, t.videoSettings.sound);
     await tester.tap(find.text('Audio Output'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Default (alsa)'));
@@ -215,15 +216,14 @@ void main() {
       },
     );
     await _pumpSheet(tester, player: player, supportsHdrControl: true);
-    await tester.scrollUntilVisible(find.text('HDR'), 500, scrollable: find.byType(Scrollable).first);
+    await _openTab(tester, t.videoSettings.picture);
 
-    final tile = find.ancestor(of: find.text('HDR'), matching: find.byType(ListTile)).first;
-    final toggle = find.descendant(of: tile, matching: find.byType(Switch));
-    expect(tester.widget<Switch>(toggle).value, isTrue);
+    final toggle = _tile('HDR');
+    expect(tester.widget<PlayerCardTile>(toggle).on, isTrue);
 
     await tester.tap(toggle);
     await tester.pump();
-    expect(tester.widget<Switch>(toggle).value, isFalse);
+    expect(tester.widget<PlayerCardTile>(toggle).on, isFalse);
     expect(SettingsService.instance.read(SettingsService.enableHDR), isTrue);
 
     propertyWrite.completeError(StateError('rejected'));
@@ -232,7 +232,7 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
 
     expect(tester.takeException(), isNull);
-    expect(tester.widget<Switch>(toggle).value, isTrue);
+    expect(tester.widget<PlayerCardTile>(toggle).on, isTrue);
     expect(SettingsService.instance.read(SettingsService.enableHDR), isTrue);
     // The name carries as much weight as the count: the plane intercepts this
     // exact property, and any other name falls through to mpv as a real write.
@@ -251,10 +251,9 @@ void main() {
       },
     );
     await _pumpSheet(tester, player: player, supportsHdrControl: true);
-    await tester.scrollUntilVisible(find.text('HDR'), 500, scrollable: find.byType(Scrollable).first);
+    await _openTab(tester, t.videoSettings.picture);
 
-    final tile = find.ancestor(of: find.text('HDR'), matching: find.byType(ListTile)).first;
-    final toggle = find.descendant(of: tile, matching: find.byType(Switch));
+    final toggle = _tile('HDR');
     await tester.tap(toggle);
     await tester.pumpAndSettle();
 
@@ -263,7 +262,7 @@ void main() {
     // Once. A refusal is not something to compensate for: nothing was recorded,
     // so there is nothing to put back and no second write to explain.
     expect(writes, [('hdr-enabled', 'no')]);
-    expect(tester.widget<Switch>(toggle).value, isTrue);
+    expect(tester.widget<PlayerCardTile>(toggle).on, isTrue);
     expect(SettingsService.instance.read(SettingsService.enableHDR), isTrue);
   });
 
@@ -271,16 +270,15 @@ void main() {
     final writes = <(String, String)>[];
     final player = _FakeSettingsPlayer(onSetProperty: (name, value) async => writes.add((name, value)));
     await _pumpSheet(tester, player: player, supportsHdrControl: true);
-    await tester.scrollUntilVisible(find.text('HDR'), 500, scrollable: find.byType(Scrollable).first);
+    await _openTab(tester, t.videoSettings.picture);
 
-    final tile = find.ancestor(of: find.text('HDR'), matching: find.byType(ListTile)).first;
-    final toggle = find.descendant(of: tile, matching: find.byType(Switch));
+    final toggle = _tile('HDR');
     await tester.tap(toggle);
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
     expect(writes, [('hdr-enabled', 'no')]);
-    expect(tester.widget<Switch>(toggle).value, isFalse);
+    expect(tester.widget<PlayerCardTile>(toggle).on, isFalse);
     expect(SettingsService.instance.read(SettingsService.enableHDR), isFalse);
 
     // Toggled back so the expectation cannot be met by a sheet that sends 'no'
@@ -289,17 +287,15 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(writes, [('hdr-enabled', 'no'), ('hdr-enabled', 'yes')]);
-    expect(tester.widget<Switch>(toggle).value, isTrue);
+    expect(tester.widget<PlayerCardTile>(toggle).on, isTrue);
     expect(SettingsService.instance.read(SettingsService.enableHDR), isTrue);
   });
 
   testWidgets('hides the HDR controls when the host declares the surface cannot carry HDR', (tester) async {
     await _pumpSheet(tester);
 
-    // Scroll past where the HDR rows would sit. Without a following anchor the
-    // absence would also be satisfied by the ListView simply not having built
-    // that far yet, which is not the contract under test.
-    await tester.scrollUntilVisible(find.text('Auto-Play Next'), 500, scrollable: find.byType(Scrollable).first);
+    await _openTab(tester, t.videoSettings.picture);
+    expect(find.text(t.videoSettings.zoom), findsOneWidget, reason: 'the page HDR would be on');
 
     expect(find.text('HDR'), findsNothing);
     expect(find.text('HDR Tone Mapping'), findsNothing);
@@ -323,8 +319,9 @@ void main() {
     testWidgets('hides the HDR controls when the capability probe answers no', (tester) async {
       final player = _FakeSettingsPlayer(hdrOutputSupported: false);
       await _pumpSheet(tester, player: player, supportsHdrControl: null, height: 4000);
+      await _openTab(tester, t.videoSettings.picture);
 
-      expect(find.text('Auto-Play Next'), findsOneWidget, reason: 'the list should be fully built');
+      expect(find.text(t.videoSettings.zoom), findsOneWidget, reason: 'the page HDR would be on');
       expect(find.text('HDR'), findsNothing);
       expect(find.text('HDR Tone Mapping'), findsNothing);
     });
@@ -332,6 +329,7 @@ void main() {
     testWidgets('a player reporting an HDR output reveals the controls', (tester) async {
       final player = _FakeSettingsPlayer(hdrOutputSupported: true);
       await _pumpSheet(tester, player: player, supportsHdrControl: null, height: 4000);
+      await _openTab(tester, t.videoSettings.picture);
 
       expect(find.text('HDR'), findsOneWidget);
       expect(find.text('HDR Tone Mapping'), findsOneWidget);
@@ -343,6 +341,7 @@ void main() {
     testWidgets('an HDR output arriving under the window reveals the controls', (tester) async {
       final player = _FakeSettingsPlayer(hdrOutputSupported: false);
       await _pumpSheet(tester, player: player, supportsHdrControl: null, height: 4000);
+      await _openTab(tester, t.videoSettings.picture);
       expect(find.text('HDR'), findsNothing);
 
       player.hdrOutputSupported = true;
@@ -356,13 +355,14 @@ void main() {
     testWidgets('losing the HDR output takes the controls away again', (tester) async {
       final player = _FakeSettingsPlayer(hdrOutputSupported: true);
       await _pumpSheet(tester, player: player, supportsHdrControl: null, height: 4000);
+      await _openTab(tester, t.videoSettings.picture);
       expect(find.text('HDR'), findsOneWidget);
 
       player.hdrOutputSupported = false;
       player.hdrOutputChanged.add(null);
       await tester.pumpAndSettle();
 
-      expect(find.text('Auto-Play Next'), findsOneWidget, reason: 'the list should be fully built');
+      expect(find.text(t.videoSettings.zoom), findsOneWidget, reason: 'the page HDR would be on');
       expect(find.text('HDR'), findsNothing);
       expect(find.text('HDR Tone Mapping'), findsNothing);
     });
@@ -370,6 +370,7 @@ void main() {
     testWidgets('the output-changed subscription does not outlive the sheet', (tester) async {
       final player = _FakeSettingsPlayer(hdrOutputSupported: false);
       await _pumpSheet(tester, player: player, supportsHdrControl: null, height: 4000);
+      await _openTab(tester, t.videoSettings.picture);
       final probesWhileMounted = player.probeCount;
 
       await tester.pumpWidget(const MaterialApp(home: SizedBox.shrink()));
@@ -390,7 +391,7 @@ void main() {
       final writes = <(String, String)>[];
       final player = _FakeSettingsPlayer(onSetProperty: (name, value) async => writes.add((name, value)));
       await _pumpSheet(tester, player: player, supportsHdrControl: true, withSheetHost: true);
-      await tester.scrollUntilVisible(find.text('HDR Tone Mapping'), 500, scrollable: find.byType(Scrollable).first);
+      await _openTab(tester, t.videoSettings.picture);
 
       await tester.tap(find.text('HDR Tone Mapping'));
       await tester.pumpAndSettle();
@@ -411,7 +412,7 @@ void main() {
         },
       );
       await _pumpSheet(tester, player: player, supportsHdrControl: true, withSheetHost: true);
-      await tester.scrollUntilVisible(find.text('HDR Tone Mapping'), 500, scrollable: find.byType(Scrollable).first);
+      await _openTab(tester, t.videoSettings.picture);
 
       await tester.tap(find.text('HDR Tone Mapping'));
       await tester.pumpAndSettle();
@@ -462,11 +463,10 @@ void main() {
       final writes = <(String, String)>[];
       final player = _FakeSettingsPlayer(onSetProperty: (name, value) async => writes.add((name, value)));
       await _pumpSheet(tester, player: player, supportsHdrControl: true);
-      await tester.scrollUntilVisible(find.text('HDR'), 500, scrollable: find.byType(Scrollable).first);
+      await _openTab(tester, t.videoSettings.picture);
 
-      final tile = find.ancestor(of: find.text('HDR'), matching: find.byType(ListTile)).first;
-      final toggle = find.descendant(of: tile, matching: find.byType(Switch));
-      expect(tester.widget<Switch>(toggle).value, isTrue);
+      final toggle = _tile('HDR');
+      expect(tester.widget<PlayerCardTile>(toggle).on, isTrue);
 
       await tester.tap(toggle);
       await tester.pumpAndSettle();
@@ -475,7 +475,7 @@ void main() {
       // The plane accepted 'no' and the store then lost it, so the plane has to
       // be told 'yes' again. Leaving it at 'no' is the divergence.
       expect(writes, [('hdr-enabled', 'no'), ('hdr-enabled', 'yes')]);
-      expect(tester.widget<Switch>(toggle).value, isTrue);
+      expect(tester.widget<PlayerCardTile>(toggle).on, isTrue);
       expect(SettingsService.instance.read(SettingsService.enableHDR), isTrue);
       expect(await store.durable(SettingsService.enableHDR.key), isTrue);
     });
@@ -484,7 +484,7 @@ void main() {
       final writes = <(String, String)>[];
       final player = _FakeSettingsPlayer(onSetProperty: (name, value) async => writes.add((name, value)));
       await _pumpSheet(tester, player: player, supportsHdrControl: true, withSheetHost: true);
-      await tester.scrollUntilVisible(find.text('HDR Tone Mapping'), 500, scrollable: find.byType(Scrollable).first);
+      await _openTab(tester, t.videoSettings.picture);
 
       await tester.tap(find.text('HDR Tone Mapping'));
       await tester.pumpAndSettle();
@@ -554,9 +554,16 @@ void main() {
   });
 }
 
+Future<void> _openTab(WidgetTester tester, String label) async {
+  await tester.tap(find.text(label));
+  await tester.pumpAndSettle();
+}
+
+Finder _tile(String label) => find.ancestor(of: find.text(label), matching: find.byType(PlayerCardTile)).first;
+
 /// The tick marking the selected option in one of the sheet's picker views.
 Finder _tickOn(String label) => find.descendant(
-  of: find.ancestor(of: find.text(label), matching: find.byType(ListTile)).first,
+  of: find.ancestor(of: find.text(label), matching: find.byType(PlayerCardOption)).first,
   matching: find.byIcon(Symbols.check_rounded),
 );
 
@@ -644,7 +651,7 @@ Future<void> _pumpSheet(
     child: VideoSettingsSheet(
       player: player ?? _FakeSettingsPlayer(),
       supportsHdrControl: supportsHdrControl,
-      trackControlsState: TrackControlsState(canControl: canControl),
+      trackControlsState: TrackControlsState(canControl: canControl, onVideoZoomChanged: (_) {}),
     ),
   );
   await tester.pumpWidget(

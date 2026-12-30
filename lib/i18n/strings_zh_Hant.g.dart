@@ -949,10 +949,8 @@ class _Translations$videoControls$zh_Hant extends Translations$videoControls$zh 
 	@override String get stretch => '拉伸';
 	@override String get lockRotation => '鎖定旋轉';
 	@override String get unlockRotation => '解除鎖定旋轉';
-	@override String get timerActive => '計時器已啟動';
 	@override String playbackWillPauseIn({required Object duration}) => '播放將在 ${duration} 後暫停';
 	@override String get sleepTimerEndOfVideo => '目前影片結束時';
-	@override String get sleepTimerStopAtHeader => '停止於';
 	@override String get sleepTimerDurationHeader => '計時器';
 	@override String get playbackWillPauseAtEnd => '播放將在此影片結束時暫停';
 	@override String get stillWatching => '您還在觀看嗎？';
@@ -4193,10 +4191,8 @@ extension on TranslationsZhHant {
 			'videoControls.stretch' => '拉伸',
 			'videoControls.lockRotation' => '鎖定旋轉',
 			'videoControls.unlockRotation' => '解除鎖定旋轉',
-			'videoControls.timerActive' => '計時器已啟動',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => '播放將在 ${duration} 後暫停',
 			'videoControls.sleepTimerEndOfVideo' => '目前影片結束時',
-			'videoControls.sleepTimerStopAtHeader' => '停止於',
 			'videoControls.sleepTimerDurationHeader' => '計時器',
 			'videoControls.playbackWillPauseAtEnd' => '播放將在此影片結束時暫停',
 			'videoControls.stillWatching' => '您還在觀看嗎？',
@@ -4456,10 +4452,10 @@ extension on TranslationsZhHant {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} 的工作階段已過期',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} 個伺服器的工作階段已過期',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} 拒絕此帳戶存取',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} 台伺服器拒絕此帳戶存取',
 			'connections.signInAgain' => '重新登入',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '編輯 ${product} 連線',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => '為 ${serverName} 新增或移除 URL。lgscobra.xyz 將使用延遲最低且可連線的 URL。',
 			'accountPreferences.sectionTitle' => '帳戶偏好設定',
@@ -4970,10 +4966,10 @@ extension on TranslationsZhHant {
 			'liveTv.recordingScheduled' => '錄製已排程',
 			'liveTv.alreadyScheduled' => '此節目已安排排程錄製',
 			'liveTv.dvrAdminRequired' => 'DVR 設定需要管理員帳戶',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => '無法安排錄製任務',
 			'liveTv.recordingTargetMissing' => '無法確定錄製媒體庫',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => '此節目無法錄製',
 			'liveTv.recordingCancelled' => '錄製已取消',
 			'liveTv.recordingRuleDeleted' => '錄製規則已刪除',
@@ -5484,10 +5480,10 @@ extension on TranslationsZhHant {
 			'performanceOverlay.primaries' => '基色',
 			'performanceOverlay.transfer' => '傳輸特性',
 			'performanceOverlay.renderFps' => '渲染 FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => '螢幕 FPS',
 			'performanceOverlay.avSync' => '影音同步（A/V Sync）',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dropped' => '丟格數（Dropped）',
 			'performanceOverlay.dvRpus' => 'DV RPU 數',
 			'performanceOverlay.dvRpuAverage' => 'DV RPU 平均',

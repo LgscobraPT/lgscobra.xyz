@@ -8,7 +8,6 @@ import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
-import '../focus/card_focus_scope.dart';
 import '../focus/dpad_navigator.dart';
 import '../focus/focusable_button.dart';
 import '../focus/focusable_wrapper.dart';
@@ -32,6 +31,7 @@ import '../utils/navigation_transitions.dart';
 import '../utils/platform_detector.dart';
 import 'app_icon.dart';
 import 'companion_remote/remote_session_dialog.dart';
+import 'growing_card.dart';
 import 'language_choice.dart';
 import 'language_flag.dart';
 import 'overlay_sheet.dart';
@@ -397,7 +397,7 @@ class _ProfileCardState extends State<_ProfileCard> with SingleTickerProviderSta
     final highest = WindowFrame.enabled ? 6.0 : safe.top + 4;
     final top = math.max(highest, widget.anchor.top - _overhang);
     final anchor = widget.anchor.shift(Offset(-left, -top));
-    final shape = _CardShape(growth: _growth, anchor: anchor, radius: _radius);
+    final shape = GrowingCardShape(growth: _growth, anchor: anchor, radius: _radius);
 
     return PopScope(
       canPop: _arriving == null,
@@ -421,8 +421,8 @@ class _ProfileCardState extends State<_ProfileCard> with SingleTickerProviderSta
                   maxHeight: math.max(120, screen.height - top - math.max(safe.bottom, 0) - _margin),
                 ),
                 child: CustomPaint(
-                  painter: _CardPainter(shape, fill: tk.surface),
-                  foregroundPainter: _CardPainter(shape, rim: tk.text.withValues(alpha: 0.10)),
+                  painter: GrowingCardPainter(shape, fill: tk.surface),
+                  foregroundPainter: GrowingCardPainter(shape, rim: tk.text.withValues(alpha: 0.10)),
                   child: ClipRRect(
                     clipper: shape,
                     child: Material(
@@ -803,61 +803,6 @@ class _ProfileCardState extends State<_ProfileCard> with SingleTickerProviderSta
   }
 }
 
-/// The card while it grows: from the round picture to its full size.
-class _CardShape extends CustomClipper<RRect> {
-  const _CardShape({required this.growth, required this.anchor, required this.radius}) : super(reclip: growth);
-
-  final Animation<double> growth;
-  final Rect anchor;
-  final double radius;
-
-  @override
-  RRect getClip(Size size) => RRect.lerp(
-    RRect.fromRectAndRadius(anchor, Radius.circular(anchor.height / 2)),
-    RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius)),
-    growth.value,
-  )!;
-
-  @override
-  bool shouldReclip(_CardShape old) => old.anchor != anchor || old.growth != growth || old.radius != radius;
-}
-
-/// Paints [shape]: its body and shadow with a [fill], its edge with a [rim].
-class _CardPainter extends CustomPainter {
-  _CardPainter(this.shape, {this.fill, this.rim}) : super(repaint: shape.growth);
-
-  final _CardShape shape;
-  final Color? fill;
-  final Color? rim;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final body = shape.getClip(size);
-    if (fill case final fill?) {
-      canvas
-        ..drawRRect(
-          body.shift(const Offset(0, 14)),
-          Paint()
-            ..color = Colors.black.withValues(alpha: 0.5 * shape.growth.value)
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 26),
-        )
-        ..drawRRect(body, Paint()..color = fill);
-    }
-    if (rim case final rim?) {
-      canvas.drawRRect(
-        body.deflate(0.5),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..color = rim,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_CardPainter old) =>
-      old.shape.anchor != shape.anchor || old.shape.growth != shape.growth || old.fill != fill || old.rim != rim;
-}
-
 /// Shows [child], laid out at [to], on its way there from [from].
 class _Flight extends StatelessWidget {
   const _Flight({required this.progress, required this.from, required this.to, required this.child});
@@ -1048,88 +993,6 @@ class _AddPicture extends StatelessWidget {
   }
 }
 
-/// A surface that brightens under the mouse and shows the keyboard's focus.
-class _Pressable extends StatefulWidget {
-  const _Pressable({
-    required this.label,
-    required this.onTap,
-    required this.radius,
-    required this.builder,
-    this.autofocus = false,
-    this.focusNode,
-  });
-
-  final String label;
-  final VoidCallback onTap;
-  final double radius;
-  final Widget Function(BuildContext context, bool lit) builder;
-  final bool autofocus;
-  final FocusNode? focusNode;
-
-  @override
-  State<_Pressable> createState() => _PressableState();
-}
-
-class _PressableState extends State<_Pressable> {
-  bool _hovered = false;
-  bool _focused = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final lit = _hovered || (_focused && InputModeTracker.isKeyboardMode(context));
-    return FocusableWrapper(
-      autofocus: widget.autofocus,
-      focusNode: widget.focusNode,
-      disableScale: true,
-      delegateFocusBorder: true,
-      descendantsAreFocusable: false,
-      semanticLabel: widget.label,
-      onSelect: widget.onTap,
-      onFocusChange: (focused) => setState(() => _focused = focused),
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        onEnter: (_) => setState(() => _hovered = true),
-        onExit: (_) => setState(() => _hovered = false),
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: widget.onTap,
-          child: CardFocusBorder(borderRadius: widget.radius, child: widget.builder(context, lit)),
-        ),
-      ),
-    );
-  }
-}
-
-/// An icon that turns a little when pointed at, or grows where a turn would
-/// not show.
-class _LivelyIcon extends StatelessWidget {
-  const _LivelyIcon(this.icon, {required this.lit, required this.turn, required this.size, required this.color});
-
-  final IconData icon;
-  final bool lit;
-
-  /// In full turns.
-  final double turn;
-  final double size;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final duration = tokens(context).expressive;
-    return AnimatedRotation(
-      turns: lit ? turn : 0,
-      duration: duration,
-      curve: Curves.easeOutBack,
-      child: AnimatedScale(
-        scale: lit && turn == 0 ? 1.16 : 1,
-        duration: duration,
-        curve: Curves.easeOutBack,
-        child: AppIcon(icon, size: size, color: color),
-      ),
-    );
-  }
-}
-
 /// A page the card leads to.
 class _Tile extends StatelessWidget {
   const _Tile({required this.icon, required this.label, required this.onTap, required this.turn, this.lead = false});
@@ -1148,7 +1011,7 @@ class _Tile extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = tokens(context);
     final ink = lead ? tk.onAurora : tk.text;
-    return _Pressable(
+    return CardPressable(
       label: label,
       onTap: onTap,
       radius: _radius,
@@ -1169,7 +1032,7 @@ class _Tile extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _LivelyIcon(icon, lit: lit, turn: turn, size: 26, color: ink),
+            LivelyIcon(icon, lit: lit, turn: turn, size: 26, color: ink),
             const SizedBox(height: 22),
             Text(
               label,
@@ -1197,7 +1060,7 @@ class _Action extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
-    return _Pressable(
+    return CardPressable(
       label: label,
       onTap: onTap,
       focusNode: focusNode,
@@ -1212,7 +1075,7 @@ class _Action extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _LivelyIcon(icon, lit: lit, turn: turn, size: 22, color: lit ? tk.text : tk.text.withValues(alpha: 0.8)),
+            LivelyIcon(icon, lit: lit, turn: turn, size: 22, color: lit ? tk.text : tk.text.withValues(alpha: 0.8)),
             const SizedBox(height: 7),
             Text(
               label,
@@ -1243,7 +1106,7 @@ class _AddFirst extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
-    return _Pressable(
+    return CardPressable(
       label: t.profiles.addProfile,
       onTap: onTap,
       autofocus: autofocus,
@@ -1303,7 +1166,7 @@ class _Quiet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
-    return _Pressable(
+    return CardPressable(
       label: meaning ?? label,
       onTap: onTap,
       focusNode: focusNode,

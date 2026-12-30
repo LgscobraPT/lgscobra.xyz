@@ -134,11 +134,9 @@ class VideoFilterManager {
     return _zoomScale;
   }
 
-  /// The mode after [mode]: contain → cover → fill → contain.
-  static int nextBoxFitMode(int mode) => (mode + 1) % 3;
-
-  void cycleBoxFitMode() {
-    _boxFitMode = nextBoxFitMode(_boxFitMode);
+  /// The viewer's pick: 0 contain, 1 cover, 2 fill.
+  void chooseBoxFitMode(int mode) {
+    _boxFitMode = mode.clamp(0, 2);
     onBoxFitModeChanged?.call(_boxFitMode);
     updateVideoFilter();
   }

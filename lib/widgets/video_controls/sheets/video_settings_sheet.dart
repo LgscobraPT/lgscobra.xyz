@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:collection/collection.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +26,6 @@ import '../../../services/scoped_player_prefs.dart';
 import '../../../services/settings_service.dart';
 import '../../../services/sleep_timer_service.dart';
 import '../../../services/video_filter_manager.dart';
-import '../../../focus/focusable_wrapper.dart';
 import '../../../utils/dialogs.dart';
 import '../../../utils/app_logger.dart';
 import '../../../utils/error_message_utils.dart';
@@ -36,82 +36,23 @@ import '../../../utils/quality_preset_labels.dart';
 import '../../../utils/latest_async_write.dart';
 import '../../../utils/provider_extensions.dart';
 import '../../../utils/snackbar_helper.dart';
-import '../../../theme/mono_tokens.dart';
-import '../../../widgets/bottom_sheet_page_scaffold.dart';
 import '../../../widgets/file_info_bottom_sheet.dart';
-import '../../../widgets/focusable_list_tile.dart';
 import '../../../widgets/overlay_sheet.dart';
 import '../helpers/box_fit_mode.dart';
 import '../../../watch_together/providers/watch_together_provider.dart';
 import '../../../watch_together/widgets/watch_session_sheet.dart';
 import '../models/track_controls_state.dart';
-import '../widgets/sync_offset_control.dart';
 import '../widgets/sleep_timer_content.dart';
 import '../../../i18n/strings.g.dart';
-import 'base_video_control_sheet.dart';
+import 'player_card_page.dart';
+import 'player_card_parts.dart';
+import 'sync_bar.dart';
 import 'version_quality_sheet.dart';
-import '../../../theme/aurora.dart';
 
-enum _SettingsView {
-  menu,
-  speed,
-  zoom,
-  versionQuality,
-  sleep,
-  audioDevice,
-  shader,
-  dvConversion,
-  hdrToneMapping,
-  audioChannelLimit,
-}
+enum _SettingsView { menu, versionQuality, sleep, audioDevice, shader, dvConversion, hdrToneMapping, audioChannelLimit }
 
-class _SettingsMenuItem extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String valueText;
-  final VoidCallback onTap;
-  final bool isHighlighted;
-  final bool allowValueOverflow;
-
-  /// Whether the row leads to a page of its own, which its chevron promises.
-  final bool opensPage;
-
-  const _SettingsMenuItem({
-    required this.icon,
-    required this.title,
-    required this.valueText,
-    required this.onTap,
-    this.isHighlighted = false,
-    this.allowValueOverflow = false,
-    this.opensPage = true,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final t = tokens(context);
-    final valueWidget = Text(
-      valueText,
-      style: TextStyle(color: isHighlighted ? activeBlue : t.textMuted, fontSize: 14),
-      overflow: allowValueOverflow ? TextOverflow.ellipsis : null,
-    );
-
-    return FocusableListTile(
-      leading: AppIcon(icon, fill: 1, color: isHighlighted ? activeBlue : t.textMuted),
-      title: Text(title),
-      trailing: Row(
-        mainAxisSize: .min,
-        children: [
-          if (allowValueOverflow) Flexible(child: valueWidget) else valueWidget,
-          if (opensPage) ...[
-            const SizedBox(width: 8),
-            AppIcon(Symbols.chevron_right_rounded, fill: 1, color: t.textMuted),
-          ],
-        ],
-      ),
-      onTap: onTap,
-    );
-  }
-}
+/// The pages of the menu, a tab each.
+enum _SettingsTab { playback, picture, sound }
 
 /// Ordering for the sheet's asynchronous pref writes, keyed on the pref key.
 ///
@@ -187,16 +128,9 @@ class _SettingsToggleItem extends StatefulWidget {
   final Pref<bool> pref;
   final IconData icon;
   final String title;
-  final String? subtitle;
   final FutureOr<void> Function(bool value)? onAfterWrite;
 
-  const _SettingsToggleItem({
-    required this.pref,
-    required this.icon,
-    required this.title,
-    this.subtitle,
-    this.onAfterWrite,
-  });
+  const _SettingsToggleItem({required this.pref, required this.icon, required this.title, this.onAfterWrite});
 
   @override
   State<_SettingsToggleItem> createState() => _SettingsToggleItemState();
@@ -264,16 +198,13 @@ class _SettingsToggleItemState extends State<_SettingsToggleItem> {
     return ValueListenableBuilder<bool>(
       valueListenable: settings.listenable(widget.pref),
       builder: (context, value, _) {
-        final displayedValue = _pendingValue ?? value;
-        final isPending = _pendingValue != null;
-        return FocusableListTile(
-          leading: AppIcon(widget.icon, fill: 1, color: displayedValue ? activeBlue : tokens(context).textMuted),
-          title: Text(widget.title),
-          subtitle: widget.subtitle == null
-              ? null
-              : Text(widget.subtitle!, style: TextStyle(color: tokens(context).textMuted, fontSize: 12)),
-          trailing: Switch(value: displayedValue, onChanged: isPending ? null : _write, activeThumbColor: activeBlue),
-          onTap: isPending ? null : () => _write(!displayedValue),
+        final on = _pendingValue ?? value;
+        return PlayerCardTile(
+          icon: widget.icon,
+          label: widget.title,
+          value: on ? t.videoSettings.on : t.common.off,
+          on: on,
+          onTap: _pendingValue != null ? null : () => _write(!on),
         );
       },
     );
@@ -329,15 +260,12 @@ class _AudioRenderingModeItemState extends State<_AudioRenderingModeItem> {
       AudioRenderingMode.spatialAudio => t.videoSettings.audioOutputSpatial,
       _ => t.videoSettings.audioOutputStereo,
     };
-    final highlighted = mode.isDolbyAtmos || mode.isDolbyAudio;
-    return FocusableListTile(
-      leading: AppIcon(
-        Symbols.spatial_audio_rounded,
-        fill: 1,
-        color: highlighted ? activeBlue : tokens(context).textMuted,
-      ),
-      title: Text(t.videoSettings.audioOutput),
-      trailing: Text(label, style: TextStyle(color: tokens(context).textMuted)),
+    return PlayerCardTile(
+      icon: Symbols.spatial_audio_rounded,
+      label: t.videoSettings.audioOutput,
+      value: label,
+      changed: mode.isDolbyAtmos || mode.isDolbyAudio,
+      onTap: null,
     );
   }
 }
@@ -370,8 +298,12 @@ class VideoSettingsSheet extends StatefulWidget {
 
 class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
   _SettingsView _currentView = _SettingsView.menu;
-  late int _audioSyncOffset;
-  late int _subtitleSyncOffset;
+  _SettingsTab _tab = _SettingsTab.playback;
+
+  /// Which way the page on show came in, see [PlayerCardTurn].
+  double _turnedFrom = 0;
+  late bool _allSpeeds;
+  late bool _ambientLighting;
   late double _zoomScale;
   late int _boxFitMode;
   late bool _rotationLocked;
@@ -415,8 +347,8 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
   @override
   void initState() {
     super.initState();
-    _audioSyncOffset = _state.audioSyncOffset;
-    _subtitleSyncOffset = _state.subtitleSyncOffset;
+    _allSpeeds = _displayedRate(widget.player.state.rate) > _usualSpeeds.last;
+    _ambientLighting = _state.isAmbientLightingEnabled;
     _zoomScale = VideoFilterManager.normalizeZoomScale(_state.videoZoomScale);
     _boxFitMode = _state.boxFitMode;
     _rotationLocked = _state.isRotationLocked;
@@ -609,61 +541,17 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
   void _navigateTo(_SettingsView view) {
     setState(() {
       _currentView = view;
+      _turnedFrom = 1;
     });
     OverlaySheetController.maybeOf(context)?.refocus();
-  }
-
-  // Sync adjustments open as a compact top bar instead of a sub-view.
-  void _openSyncBar({required bool isSubtitle}) {
-    final controller = OverlaySheetController.maybeOf(context);
-    if (controller == null) return;
-
-    final title = isSubtitle ? t.videoSettings.subtitleSync : t.videoSettings.audioSync;
-    final icon = isSubtitle ? Symbols.subtitles_rounded : Symbols.sync_rounded;
-    final propertyName = isSubtitle ? 'sub-delay' : 'audio-delay';
-    final initialOffset = isSubtitle ? _subtitleSyncOffset : _audioSyncOffset;
-
-    // Created here so it can be passed as the overlay's initial focus target.
-    // The creator disposes it after the overlay's lifecycle completes.
-    final sliderFocusNode = FocusNode(debugLabel: 'SyncSlider');
-
-    // show() with new alignment replaces the current sheet (completing the
-    // settings sheet future, which restarts the auto-hide timer via
-    // whenComplete in track_chapter_controls). Cancel it again here.
-    controller
-        .show(
-          alignment: .topCenter,
-          constraints: const BoxConstraints(maxHeight: 80, maxWidth: 900),
-          initialFocusNode: sliderFocusNode,
-          builder: (_) => _CompactSyncBar(
-            title: title,
-            icon: icon,
-            player: widget.player,
-            propertyName: propertyName,
-            initialOffset: initialOffset,
-            sliderFocusNode: sliderFocusNode,
-            onOffsetChanged: (offset) async {
-              final pref = isSubtitle ? ScopedPlayerPrefs.subtitleSyncOffset : ScopedPlayerPrefs.audioSyncOffset;
-              await ScopedPlayerPrefs.write(pref, _state.metadata, offset);
-            },
-          ),
-        )
-        .whenComplete(() {
-          sliderFocusNode.dispose();
-          _state.onStartAutoHide?.call();
-        });
-
-    // Cancel auto-hide after show() — the previous sheet's whenComplete
-    // fires as a microtask and restarts the timer, so schedule our cancel
-    // to run after that microtask.
-    Future.microtask(() => _state.onCancelAutoHide?.call());
   }
 
   void _navigateBack() {
     setState(() {
       _currentView = _SettingsView.menu;
+      _turnedFrom = -1;
     });
-    // The HDR rows live on the menu only, so this is the moment a stale answer
+    // The HDR tiles live on the menu only, so this is the moment a stale answer
     // becomes visible again.
     _refreshLinuxHdrSupport();
     OverlaySheetController.maybeOf(context)?.refocus();
@@ -673,10 +561,6 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
     switch (_currentView) {
       case _SettingsView.menu:
         return t.videoControls.settingsButton;
-      case _SettingsView.speed:
-        return t.videoSettings.playbackSpeed;
-      case _SettingsView.zoom:
-        return t.videoSettings.zoom;
       case _SettingsView.versionQuality:
         return _versionQualityTitle();
       case _SettingsView.sleep:
@@ -691,31 +575,6 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
         return t.videoSettings.hdrToneMapping;
       case _SettingsView.audioChannelLimit:
         return t.settings.audioChannelLimit;
-    }
-  }
-
-  IconData _getIcon() {
-    switch (_currentView) {
-      case _SettingsView.menu:
-        return Symbols.tune_rounded;
-      case _SettingsView.speed:
-        return Symbols.speed_rounded;
-      case _SettingsView.zoom:
-        return Symbols.zoom_in_rounded;
-      case _SettingsView.versionQuality:
-        return Symbols.art_track_rounded;
-      case _SettingsView.sleep:
-        return Symbols.bedtime_rounded;
-      case _SettingsView.audioDevice:
-        return Symbols.speaker_rounded;
-      case _SettingsView.shader:
-        return Symbols.auto_fix_high_rounded;
-      case _SettingsView.dvConversion:
-        return Symbols.hdr_strong_rounded;
-      case _SettingsView.hdrToneMapping:
-        return Symbols.tonality_rounded;
-      case _SettingsView.audioChannelLimit:
-        return Symbols.speaker_group_rounded;
     }
   }
 
@@ -755,6 +614,7 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
     final next = VideoFilterManager.normalizeZoomScale(scale);
     setState(() {
       _zoomScale = next;
+      _ambientLighting = false;
     });
     _state.onVideoZoomChanged?.call(next);
   }
@@ -762,6 +622,7 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
   void _resetZoomScale() {
     setState(() {
       _zoomScale = 1.0;
+      _ambientLighting = false;
     });
     final reset = _state.onResetVideoZoom;
     if (reset != null) {
@@ -824,384 +685,447 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
     return context.tryGetMediaClientForServer(serverIdOrNull(_state.serverId));
   }
 
-  Widget _buildSwitch({
-    required IconData icon,
-    required String title,
-    required bool value,
-    required VoidCallback onToggle,
-  }) => FocusableListTile(
-    leading: AppIcon(icon, fill: 1, color: value ? activeBlue : tokens(context).textMuted),
-    title: Text(title),
-    trailing: Switch(value: value, onChanged: (_) => onToggle(), activeThumbColor: activeBlue),
-    onTap: onToggle,
-  );
+  static const _usualSpeeds = <double>[0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0];
+  static const _fastSpeeds = <double>[2.25, 2.5, 2.75, 3.0, 3.5, 4.0, 4.5, 5.0, 6.0, 7.0, maximumPlaybackRate];
+  static const _zoomSteps = <double>[0.5, 0.75, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.75, 2.0];
+
+  Future<void> _setSpeed(double speed) async {
+    await (_state.onRateRequested ?? widget.player.setRate)(speed);
+    // Save at the configured persistence scope (global by default).
+    await ScopedPlayerPrefs.write(ScopedPlayerPrefs.playbackSpeed, _state.metadata, speed);
+  }
 
   Widget _buildMenuView() {
+    final tabs = <_SettingsTab, List<Widget>>{
+      _SettingsTab.playback: _buildPlaybackTab(),
+      _SettingsTab.picture: _buildPictureTab(),
+      _SettingsTab.sound: _buildSoundTab(),
+    };
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(playerCardPadding, 4, playerCardPadding, playerCardPadding),
+      // As tall as the tallest page, so that the tabs stay put.
+      child: IndexedStack(
+        index: _tab.index,
+        sizing: StackFit.passthrough,
+        children: [
+          for (final MapEntry(key: tab, value: tiles) in tabs.entries)
+            ExcludeFocus(
+              excluding: tab != _tab,
+              child: PlayerCardGrid(children: tiles),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSpeedBlock() {
+    return StreamBuilder<double>(
+      stream: widget.player.streams.rate,
+      initialData: widget.player.state.rate,
+      builder: (context, snapshot) {
+        final rate = _displayedRate(snapshot.data ?? 1.0);
+        double? chosenOf(List<double> speeds) => speeds.where((speed) => (rate - speed).abs() < 0.01).firstOrNull;
+        Widget line(List<double?> speeds) => Row(
+          children: [
+            for (final speed in speeds)
+              Expanded(
+                child: speed == null
+                    ? const SizedBox.shrink()
+                    : PlayerCardChoice<double>(
+                        values: [speed],
+                        selected: chosenOf([speed]),
+                        label: (speed) => formatPlaybackRate(speed).replaceFirst('x', '×'),
+                        meaning: (speed) => formatPlaybackRate(speed, normalAtOne: true),
+                        onChanged: (speed) => unawaited(_setSpeed(speed)),
+                      ),
+              ),
+          ],
+        );
+        final perLine = _usualSpeeds.length;
+        return PlayerCardBlock(
+          icon: Symbols.speed_rounded,
+          label: t.videoSettings.playbackSpeed,
+          trailing: PlayerCardLink(
+            label: _allSpeeds ? t.videoSettings.fewerSpeeds : t.videoSettings.moreSpeeds,
+            icon: _allSpeeds ? Symbols.expand_less_rounded : Symbols.expand_more_rounded,
+            onTap: () => setState(() => _allSpeeds = !_allSpeeds),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              line(_usualSpeeds),
+              if (_allSpeeds)
+                for (var start = 0; start < _fastSpeeds.length; start += perLine)
+                  line([for (var i = start; i < start + perLine; i++) i < _fastSpeeds.length ? _fastSpeeds[i] : null]),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  List<Widget> _buildPlaybackTab() {
     final sleepTimer = SleepTimerService();
-    final isDesktop = PlatformDetector.isDesktop(context);
+    return [
+      // Hidden for live TV and where someone else controls the playback.
+      if (_state.canControl && !_state.isLive) PlayerCardWide(child: _buildSpeedBlock()),
 
-    return ListView(
-      shrinkWrap: true,
-      children: [
-        // Playback Speed - hidden for live TV and when user cannot control playback
-        if (_state.canControl && !_state.isLive)
-          StreamBuilder<double>(
-            stream: widget.player.streams.rate,
-            initialData: widget.player.state.rate,
-            builder: (context, snapshot) {
-              final currentRate = _displayedRate(snapshot.data ?? 1.0);
-              return _SettingsMenuItem(
-                icon: Symbols.speed_rounded,
-                title: t.videoSettings.playbackSpeed,
-                valueText: formatPlaybackRate(currentRate, normalAtOne: true),
-                onTap: () => _navigateTo(_SettingsView.speed),
-              );
-            },
-          ),
-
-        if (_state.onCycleBoxFitMode case final cycle?)
-          _SettingsMenuItem(
-            icon: boxFitModeIcon(_boxFitMode),
-            title: t.videoControls.aspectRatioButton,
-            valueText: boxFitModeLabel(_boxFitMode),
-            isHighlighted: _boxFitMode != 0,
-            opensPage: false,
-            onTap: () {
-              cycle();
-              setState(() => _boxFitMode = VideoFilterManager.nextBoxFitMode(_boxFitMode));
-            },
-          ),
-
-        if (_state.onVideoZoomChanged != null || _state.onResetVideoZoom != null)
-          _SettingsMenuItem(
-            icon: Symbols.zoom_in_rounded,
-            title: t.videoSettings.zoom,
-            valueText: _formatZoomScale(_zoomScale),
-            isHighlighted: (_zoomScale - 1.0).abs() > 0.0001,
-            onTap: () => _navigateTo(_SettingsView.zoom),
-          ),
-
-        if (_hasVersionQuality)
-          _SettingsMenuItem(
-            icon: Symbols.art_track_rounded,
-            title: _versionQualityTitle(),
-            valueText: _versionQualityValueText(),
-            allowValueOverflow: true,
+      if (_hasVersionQuality)
+        PlayerCardWide(
+          child: PlayerCardTile(
+            icon: Symbols.high_quality_rounded,
+            label: _versionQualityTitle(),
+            value: _versionQualityValueText(),
+            opensPage: true,
             onTap: () => _navigateTo(_SettingsView.versionQuality),
           ),
-
-        if (_state.onTogglePIPMode case final togglePip?)
-          _SettingsMenuItem(
-            icon: Symbols.picture_in_picture_alt_rounded,
-            title: t.videoControls.pipButton,
-            valueText: '',
-            opensPage: false,
-            onTap: () {
-              // The small window shows whatever is on screen, so the sheet
-              // leaves first.
-              OverlaySheetController.of(context).close();
-              togglePip();
-            },
-          ),
-
-        if (isDesktop && _state.onToggleAlwaysOnTop != null)
-          _buildSwitch(
-            icon: Symbols.layers_rounded,
-            title: t.videoControls.alwaysOnTopButton,
-            value: _alwaysOnTop,
-            onToggle: () {
-              _state.onToggleAlwaysOnTop!();
-              setState(() => _alwaysOnTop = !_alwaysOnTop);
-            },
-          ),
-
-        if (PlatformDetector.isMobile(context) && !PlatformDetector.isTV() && _state.onToggleRotationLock != null)
-          _buildSwitch(
-            icon: Symbols.screen_lock_rotation_rounded,
-            title: t.videoControls.rotationLockButton,
-            value: _rotationLocked,
-            onToggle: () {
-              _state.onToggleRotationLock!();
-              setState(() => _rotationLocked = !_rotationLocked);
-            },
-          ),
-
-        // Sleep Timer
-        ListenableBuilder(
-          listenable: sleepTimer,
-          builder: (context, _) {
-            final isActive = sleepTimer.isActive;
-            return _SettingsMenuItem(
-              icon: Symbols.bedtime_rounded,
-              title: t.videoSettings.sleepTimer,
-              valueText: _formatSleepTimer(sleepTimer),
-              isHighlighted: isActive,
-              onTap: () => _navigateTo(_SettingsView.sleep),
-            );
-          },
         ),
 
-        _SettingsMenuItem(
-          icon: Symbols.sync_rounded,
-          title: t.videoSettings.audioSync,
-          valueText: formatSyncOffset(_audioSyncOffset.toDouble()),
-          isHighlighted: _audioSyncOffset != 0,
-          onTap: () => _openSyncBar(isSubtitle: false),
+      ListenableBuilder(
+        listenable: sleepTimer,
+        builder: (context, _) => PlayerCardTile(
+          icon: Symbols.bedtime_rounded,
+          label: t.videoSettings.sleepTimer,
+          value: _formatSleepTimer(sleepTimer),
+          changed: sleepTimer.isActive,
+          opensPage: true,
+          turn: -0.06,
+          onTap: () => _navigateTo(_SettingsView.sleep),
         ),
+      ),
 
-        _SettingsMenuItem(
-          icon: Symbols.subtitles_rounded,
-          title: t.videoSettings.subtitleSync,
-          valueText: formatSyncOffset(_subtitleSyncOffset.toDouble()),
-          isHighlighted: _subtitleSyncOffset != 0,
-          onTap: () => _openSyncBar(isSubtitle: true),
-        ),
+      _SettingsToggleItem(
+        pref: SettingsService.autoPlayNextEpisode,
+        icon: Symbols.skip_next_rounded,
+        title: t.videoControls.autoPlayNext,
+      ),
 
-        if (_supportsHdrControl)
-          _SettingsToggleItem(
-            pref: SettingsService.enableHDR,
-            icon: Symbols.hdr_strong_rounded,
-            title: t.videoSettings.hdr,
-            onAfterWrite: _setHdrEnabled,
-          ),
-
-        // Only meaningful where the plane can actually carry HDR, and only the
-        // Linux plane lets us pick the curve: elsewhere the platform decides who
-        // tone-maps.
-        if (_supportsHdrControl && PlayerNative.usesLinuxVideoPlane)
-          _SettingsMenuItem(
-            icon: Symbols.tonality_rounded,
-            title: t.videoSettings.hdrToneMapping,
-            valueText: _formatHdrToneMapping(_hdrToneMapping),
-            onTap: () => _navigateTo(_SettingsView.hdrToneMapping),
-          ),
-
-        _SettingsToggleItem(
-          pref: SettingsService.autoPlayNextEpisode,
-          icon: Symbols.skip_next_rounded,
-          title: t.videoControls.autoPlayNext,
-        ),
-
-        if (isDesktop)
-          StreamBuilder<AudioDevice>(
-            stream: widget.player.streams.audioDevice,
-            initialData: widget.player.state.audioDevice,
-            builder: (context, snapshot) {
-              final currentDevice = snapshot.data ?? widget.player.state.audioDevice;
-              final deviceLabel = currentDevice.description.isEmpty ? currentDevice.name : currentDevice.description;
-
-              return _SettingsMenuItem(
-                icon: Symbols.speaker_rounded,
-                title: t.videoSettings.audioOutput,
-                valueText: deviceLabel,
-                allowValueOverflow: true,
-                onTap: () => _navigateTo(_SettingsView.audioDevice),
-              );
-            },
-          ),
-
-        // Audio Passthrough is not here: it configures the audio output route rather
-        // than this playback, and applying it mid-stream bounces the audio renderer and
-        // re-decides video tunneling. It lives in Settings > Video Playback next to
-        // Tunneled Playback, which is applied the same way — at the next player start.
-
-        // Dolby / Spatial Audio badge. The Dolby application guide requires
-        // the app to reflect AVAudioSession.renderingMode; the system only
-        // resolves it for routes it renders itself (AirPlay, CarPlay,
-        // headphones), so it is hidden rather than shown as "not Dolby" when
-        // it reports notApplicable. iOS covers iPhone, iPad, and Apple TV.
-        if (Platform.isIOS) _AudioRenderingModeItem(player: widget.player),
-
-        _SettingsToggleItem(
-          pref: SettingsService.audioNormalization,
-          icon: Symbols.graphic_eq_rounded,
-          title: t.videoSettings.audioNormalization,
-          // Normalization wins over passthrough; say so where passthrough
-          // exists.
-          subtitle: PlatformDetector.supportsAudioPassthrough()
-              ? t.videoSettings.audioNormalizationDisablesPassthrough
-              : null,
-          onAfterWrite: widget.player.setAudioNormalization,
-        ),
-
-        _SettingsMenuItem(
-          icon: Symbols.speaker_group_rounded,
-          title: t.settings.audioChannelLimit,
-          valueText: audioChannelLimitLabel(_displayedAudioChannelLimit),
-          isHighlighted: _displayedAudioChannelLimit != AudioChannelLimit.original,
-          onTap: () => _navigateTo(_SettingsView.audioChannelLimit),
-        ),
-
-        // Shader Preset (MPV only)
-        if (_state.shaderService != null && _state.shaderService!.isSupported)
-          _SettingsMenuItem(
-            icon: Symbols.auto_fix_high_rounded,
-            title: t.shaders.title,
-            valueText: _shaderPresetTitle(_state.shaderService!.currentPreset),
-            isHighlighted: _state.shaderService!.currentPreset.isEnabled,
-            onTap: () => _navigateTo(_SettingsView.shader),
-          ),
-
-        // Ambient Lighting (MPV only)
-        if (_state.onToggleAmbientLighting != null)
-          FocusableListTile(
-            leading: AppIcon(
-              Symbols.blur_on_rounded,
-              fill: 1,
-              color: _state.isAmbientLightingEnabled ? activeBlue : tokens(context).textMuted,
-            ),
-            title: Text(t.videoControls.ambientLighting),
-            trailing: Switch(
-              value: _state.isAmbientLightingEnabled,
-              onChanged: (_) {
-                _state.onToggleAmbientLighting?.call();
-                OverlaySheetController.of(context).close();
-              },
-              activeThumbColor: activeBlue,
-            ),
-            onTap: () {
-              _state.onToggleAmbientLighting?.call();
-              OverlaySheetController.of(context).close();
-            },
-          ),
-
-        // Performance Overlay Toggle
-        _SettingsToggleItem(
-          pref: SettingsService.showPerformanceOverlay,
-          icon: Symbols.analytics_rounded,
-          title: t.videoSettings.performanceOverlay,
-        ),
-
-        // File Info for the playing item (#2229), the same breakdown as the
-        // library's File Info entry. Read-only, so Watch Together guests get it.
-        if (_fileInfoClient() case final client?)
-          _SettingsMenuItem(
-            icon: Symbols.info_rounded,
-            title: t.mediaMenu.fileInfo,
-            valueText: '',
-            onTap: () => unawaited(
-              OverlaySheetController.of(context).push<void>(
-                builder: (_) => _FileInfoPage(client: client, item: _state.metadata!),
-              ),
-            ),
-          ),
-
-        // The Watch Together room, as the header's room pill opens it.
-        if (context.watch<WatchTogetherProvider?>() case final watchTogether? when watchTogether.isInSession)
-          _SettingsMenuItem(
+      // The Watch Together room, as the header's room pill opens it.
+      if (context.watch<WatchTogetherProvider?>() case final watchTogether? when watchTogether.isInSession)
+        PlayerCardWide(
+          child: PlayerCardTile(
             icon: Symbols.group_rounded,
-            title: t.watchTogether.title,
-            valueText: t.watchTogether.participantCount(n: watchTogether.participantCount),
+            label: t.watchTogether.title,
+            value: t.watchTogether.participantCount(n: watchTogether.participantCount),
+            opensPage: true,
             onTap: () => unawaited(
               OverlaySheetController.of(context).push<void>(builder: (_) => const WatchSessionSheet(nested: true)),
             ),
           ),
+        ),
 
-        if (_showDebugDvConversionMode)
-          _SettingsMenuItem(
-            icon: Symbols.hdr_strong_rounded,
-            title: t.settings.dvConversionMode,
-            valueText: _formatDvConversionMode(_dvConversionMode),
-            isHighlighted: _dvConversionMode != 'auto',
-            onTap: () => _navigateTo(_SettingsView.dvConversion),
+      _SettingsToggleItem(
+        pref: SettingsService.showPerformanceOverlay,
+        icon: Symbols.monitoring_rounded,
+        title: t.videoSettings.performanceOverlay,
+      ),
+
+      // The same breakdown as the library's File Info entry (#2229). Read-only,
+      // so Watch Together guests get it.
+      if (_fileInfoClient() case final client?)
+        PlayerCardTile(
+          icon: Symbols.info_rounded,
+          label: t.mediaMenu.fileInfo,
+          opensPage: true,
+          onTap: () => unawaited(
+            OverlaySheetController.of(context).push<void>(
+              builder: (_) => _FileInfoPage(client: client, item: _state.metadata!),
+            ),
           ),
+        ),
 
-        // Debug: Trigger MPV Fallback (Android ExoPlayer only)
-        if (kDebugMode && Platform.isAndroid && widget.player.playerType == 'exoplayer')
-          FocusableListTile(
-            leading: AppIcon(Symbols.swap_horiz_rounded, fill: 1, color: tokens(context).textMuted),
-            title: const Text('Trigger MPV Fallback'),
+      ..._buildDebugTiles(),
+    ];
+  }
+
+  List<Widget> _buildPictureTab() {
+    final shaders = _state.shaderService;
+    return [
+      if (_state.onBoxFitModeChanged case final choose?)
+        PlayerCardWide(
+          child: PlayerCardBlock(
+            icon: Symbols.aspect_ratio_rounded,
+            label: t.videoControls.aspectRatioButton,
+            child: PlayerCardChoice<int>(
+              values: const [0, 1, 2],
+              selected: _boxFitMode,
+              icon: boxFitModeIcon,
+              label: boxFitModeShortLabel,
+              meaning: boxFitModeLabel,
+              onChanged: (mode) {
+                choose(mode);
+                setState(() {
+                  _boxFitMode = mode;
+                  _ambientLighting = false;
+                });
+              },
+            ),
+          ),
+        ),
+
+      if (_state.onVideoZoomChanged != null || _state.onResetVideoZoom != null)
+        PlayerCardWide(child: _buildZoomBlock()),
+
+      if (_supportsHdrControl)
+        _SettingsToggleItem(
+          pref: SettingsService.enableHDR,
+          icon: Symbols.hdr_strong_rounded,
+          title: t.videoSettings.hdr,
+          onAfterWrite: _setHdrEnabled,
+        ),
+
+      // Only meaningful where the plane can actually carry HDR, and only the
+      // Linux plane lets us pick the curve: elsewhere the platform decides who
+      // tone-maps.
+      if (_supportsHdrControl && PlayerNative.usesLinuxVideoPlane)
+        PlayerCardTile(
+          icon: Symbols.tonality_rounded,
+          label: t.videoSettings.hdrToneMapping,
+          value: _formatHdrToneMapping(_hdrToneMapping),
+          opensPage: true,
+          onTap: () => _navigateTo(_SettingsView.hdrToneMapping),
+        ),
+
+      // Both are drawn by mpv, and only one of them can be on.
+      if (shaders != null && shaders.isSupported)
+        PlayerCardTile(
+          icon: Symbols.auto_fix_high_rounded,
+          label: t.shaders.title,
+          value: _shaderPresetTitle(shaders.currentPreset),
+          changed: shaders.currentPreset.isEnabled,
+          opensPage: true,
+          onTap: () => _navigateTo(_SettingsView.shader),
+        ),
+      if (_state.onToggleAmbientLighting case final toggle?)
+        PlayerCardTile(
+          icon: Symbols.blur_on_rounded,
+          label: t.videoControls.ambientLighting,
+          value: _ambientLighting ? t.videoSettings.on : t.common.off,
+          on: _ambientLighting,
+          onTap: () {
+            toggle();
+            setState(() {
+              _ambientLighting = !_ambientLighting;
+              if (_ambientLighting) {
+                _boxFitMode = 0;
+                _zoomScale = 1;
+              }
+            });
+          },
+        ),
+
+      if (_state.onTogglePIPMode case final togglePip?)
+        PlayerCardTile(
+          icon: Symbols.picture_in_picture_alt_rounded,
+          label: t.videoControls.pipButton,
+          onTap: () {
+            // The small window shows whatever is on screen, so the card
+            // leaves first.
+            OverlaySheetController.of(context).close();
+            togglePip();
+          },
+        ),
+
+      if (PlatformDetector.isDesktop(context) && _state.onToggleAlwaysOnTop != null)
+        PlayerCardTile(
+          icon: Symbols.layers_rounded,
+          label: t.videoControls.alwaysOnTopButton,
+          value: _alwaysOnTop ? t.videoSettings.on : t.common.off,
+          on: _alwaysOnTop,
+          onTap: () {
+            _state.onToggleAlwaysOnTop!();
+            setState(() => _alwaysOnTop = !_alwaysOnTop);
+          },
+        ),
+
+      if (PlatformDetector.isMobile(context) && !PlatformDetector.isTV() && _state.onToggleRotationLock != null)
+        PlayerCardTile(
+          icon: Symbols.screen_lock_rotation_rounded,
+          label: t.videoControls.rotationLockButton,
+          value: _rotationLocked ? t.videoSettings.on : t.common.off,
+          on: _rotationLocked,
+          onTap: () {
+            _state.onToggleRotationLock!();
+            setState(() => _rotationLocked = !_rotationLocked);
+          },
+        ),
+
+      if (_showDebugDvConversionMode)
+        PlayerCardTile(
+          icon: Symbols.hdr_strong_rounded,
+          label: t.settings.dvConversionMode,
+          value: _formatDvConversionMode(_dvConversionMode),
+          changed: _dvConversionMode != 'auto',
+          opensPage: true,
+          onTap: () => _navigateTo(_SettingsView.dvConversion),
+        ),
+    ];
+  }
+
+  Widget _buildZoomBlock() {
+    final smaller = _zoomSteps.lastWhereOrNull((step) => step < _zoomScale - 0.004);
+    final larger = _zoomSteps.firstWhereOrNull((step) => step > _zoomScale + 0.004);
+    return PlayerCardBlock(
+      icon: Symbols.zoom_in_rounded,
+      label: t.videoSettings.zoom,
+      child: PlayerCardStepper(
+        label: t.videoSettings.zoom,
+        value: _formatZoomScale(_zoomScale),
+        onLess: smaller == null ? null : () => _setZoomScale(smaller),
+        onMore: larger == null ? null : () => _setZoomScale(larger),
+        onReset: (_zoomScale - 1.0).abs() > 0.0001 ? _resetZoomScale : null,
+      ),
+    );
+  }
+
+  List<Widget> _buildSoundTab() {
+    return [
+      if (PlatformDetector.isDesktop(context))
+        PlayerCardWide(
+          child: StreamBuilder<AudioDevice>(
+            stream: widget.player.streams.audioDevice,
+            initialData: widget.player.state.audioDevice,
+            builder: (context, snapshot) {
+              final device = snapshot.data ?? widget.player.state.audioDevice;
+              return PlayerCardTile(
+                icon: Symbols.speaker_rounded,
+                label: t.videoSettings.audioOutput,
+                value: device.description.isEmpty ? device.name : device.description,
+                opensPage: true,
+                onTap: () => _navigateTo(_SettingsView.audioDevice),
+              );
+            },
+          ),
+        ),
+
+      // Audio Passthrough is not here: it configures the audio output route rather
+      // than this playback, and applying it mid-stream bounces the audio renderer and
+      // re-decides video tunneling. It lives in Settings > Video Playback next to
+      // Tunneled Playback, which is applied the same way — at the next player start.
+
+      // Dolby / Spatial Audio badge. The Dolby application guide requires
+      // the app to reflect AVAudioSession.renderingMode; the system only
+      // resolves it for routes it renders itself (AirPlay, CarPlay,
+      // headphones), so it is hidden rather than shown as "not Dolby" when
+      // it reports notApplicable. iOS covers iPhone, iPad, and Apple TV.
+      if (Platform.isIOS) PlayerCardWide(child: _AudioRenderingModeItem(player: widget.player)),
+
+      PlayerCardTile(
+        icon: Symbols.speaker_group_rounded,
+        label: t.settings.audioChannelLimit,
+        value: audioChannelLimitLabel(_displayedAudioChannelLimit),
+        changed: _displayedAudioChannelLimit != AudioChannelLimit.original,
+        opensPage: true,
+        onTap: () => _navigateTo(_SettingsView.audioChannelLimit),
+      ),
+
+      PlayerCardTile(
+        icon: Symbols.sync_rounded,
+        label: t.videoSettings.audioSync,
+        value: formatSyncOffset(_state.audioSyncOffset.toDouble()),
+        changed: _state.audioSyncOffset != 0,
+        turn: 0.5,
+        onTap: () => showSyncBar(context, player: widget.player, state: _state, isSubtitle: false),
+      ),
+
+      PlayerCardWide(
+        child: _SettingsToggleItem(
+          pref: SettingsService.audioNormalization,
+          icon: Symbols.graphic_eq_rounded,
+          title: t.videoSettings.audioNormalization,
+          onAfterWrite: widget.player.setAudioNormalization,
+        ),
+      ),
+      // It wins over passthrough; say so where passthrough exists.
+      if (PlatformDetector.supportsAudioPassthrough())
+        PlayerCardWide(child: PlayerCardLabel(t.videoSettings.audioNormalizationDisablesPassthrough)),
+    ];
+  }
+
+  List<Widget> _buildDebugTiles() {
+    if (!kDebugMode) return const [];
+    return [
+      if (Platform.isAndroid && widget.player.playerType == 'exoplayer')
+        PlayerCardWide(
+          child: PlayerCardTile(
+            icon: Symbols.swap_horiz_rounded,
+            label: 'Trigger MPV Fallback',
             onTap: () {
               const MethodChannel('com.plezy/exo_player').invokeMethod('triggerFallback');
               OverlaySheetController.of(context).close();
             },
           ),
-
-        if (kDebugMode)
-          for (final status in const [403, 500, 404, 503])
-            FocusableListTile(
-              leading: AppIcon(Symbols.bug_report_rounded, fill: 1, color: tokens(context).textMuted),
-              title: Text('Simulate HTTP $status from server'),
-              onTap: () {
-                final player = widget.player;
-                OverlaySheetController.of(context).close();
-                if (player is PlayerBase) {
-                  player.debugSimulateServerHttpError(status);
-                }
-              },
-            ),
-      ],
-    );
+        ),
+      PlayerCardWide(
+        child: PlayerCardBlock(
+          icon: Symbols.bug_report_rounded,
+          label: 'Simulate HTTP error',
+          child: PlayerCardChoice<int>(
+            values: const [403, 404, 500, 503],
+            selected: null,
+            label: (status) => '$status',
+            onChanged: (status) {
+              final player = widget.player;
+              OverlaySheetController.of(context).close();
+              if (player is PlayerBase) player.debugSimulateServerHttpError(status);
+            },
+          ),
+        ),
+      ),
+    ];
   }
+
+  /// A page with one of its [options] taken.
+  Widget _buildOptions(List<Widget> options) =>
+      ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(8, 0, 8, 12), children: options);
 
   Widget _buildDvConversionView() {
     final modes = [
-      (value: 'auto', title: t.settings.dvConversionAuto, subtitle: t.settings.dvConversionAutoDescription),
-      (value: 'disabled', title: t.settings.dvConversionNative, subtitle: t.settings.dvConversionNativeDescription),
-      (value: 'dv81', title: t.settings.dvConversionDv81, subtitle: t.settings.dvConversionDv81Description),
+      (value: 'auto', title: t.settings.dvConversionAuto, detail: t.settings.dvConversionAutoDescription),
+      (value: 'disabled', title: t.settings.dvConversionNative, detail: t.settings.dvConversionNativeDescription),
+      (value: 'dv81', title: t.settings.dvConversionDv81, detail: t.settings.dvConversionDv81Description),
       (
         value: 'hevc_strip',
         title: t.settings.dvConversionHevcStrip,
-        subtitle: t.settings.dvConversionHevcStripDescription,
+        detail: t.settings.dvConversionHevcStripDescription,
       ),
     ];
-    final primary = Theme.of(context).colorScheme.primary;
-
-    return ListView(
-      shrinkWrap: true,
-      children: [
-        for (final mode in modes)
-          FocusableListTile(
-            title: Text(mode.title, style: TextStyle(color: _dvConversionMode == mode.value ? primary : null)),
-            subtitle: Text(mode.subtitle, style: TextStyle(color: tokens(context).textMuted, fontSize: 12)),
-            trailing: _dvConversionMode == mode.value ? AppIcon(Symbols.check_rounded, fill: 1, color: primary) : null,
-            onTap: () => _setDebugDvConversionMode(mode.value),
-          ),
-      ],
-    );
+    return _buildOptions([
+      for (final mode in modes)
+        PlayerCardOption(
+          label: mode.title,
+          detail: mode.detail,
+          selected: _dvConversionMode == mode.value,
+          onTap: () => _setDebugDvConversionMode(mode.value),
+        ),
+    ]);
   }
 
   Widget _buildHdrToneMappingView() {
-    final modes = [
-      (value: HdrToneMapping.compositor, subtitle: t.videoSettings.hdrToneMappingCompositorDescription),
-      (value: HdrToneMapping.player, subtitle: t.videoSettings.hdrToneMappingPlayerDescription),
-    ];
-    final primary = Theme.of(context).colorScheme.primary;
-
-    return ListView(
-      children: [
-        for (final mode in modes)
-          FocusableListTile(
-            title: Text(
-              _formatHdrToneMapping(mode.value),
-              style: TextStyle(color: _hdrToneMapping == mode.value ? primary : null),
-            ),
-            subtitle: Text(mode.subtitle, style: TextStyle(color: tokens(context).textMuted, fontSize: 12)),
-            trailing: _hdrToneMapping == mode.value ? AppIcon(Symbols.check_rounded, fill: 1, color: primary) : null,
-            onTap: () => _setHdrToneMapping(mode.value),
-          ),
-      ],
-    );
+    return _buildOptions([
+      for (final (mode, detail) in [
+        (HdrToneMapping.compositor, t.videoSettings.hdrToneMappingCompositorDescription),
+        (HdrToneMapping.player, t.videoSettings.hdrToneMappingPlayerDescription),
+      ])
+        PlayerCardOption(
+          label: _formatHdrToneMapping(mode),
+          detail: detail,
+          selected: _hdrToneMapping == mode,
+          onTap: () => _setHdrToneMapping(mode),
+        ),
+    ]);
   }
 
   Widget _buildAudioChannelLimitView() {
-    final primary = Theme.of(context).colorScheme.primary;
-    final selected = _displayedAudioChannelLimit;
-
-    return ListView(
-      children: [
-        for (final limit in AudioChannelLimit.available(exoPlayer: _isExoPlayer))
-          FocusableListTile(
-            title: Text(audioChannelLimitLabel(limit), style: TextStyle(color: selected == limit ? primary : null)),
-            subtitle: Text(
-              audioChannelLimitDescription(limit),
-              style: TextStyle(color: tokens(context).textMuted, fontSize: 12),
-            ),
-            trailing: selected == limit ? AppIcon(Symbols.check_rounded, fill: 1, color: primary) : null,
-            onTap: () => _setAudioChannelLimit(limit),
-          ),
-      ],
-    );
+    return _buildOptions([
+      for (final limit in AudioChannelLimit.available(exoPlayer: _isExoPlayer))
+        PlayerCardOption(
+          label: audioChannelLimitLabel(limit),
+          detail: audioChannelLimitDescription(limit),
+          selected: _displayedAudioChannelLimit == limit,
+          onTap: () => _setAudioChannelLimit(limit),
+        ),
+    ]);
   }
 
   /// The rate the user chose, as opposed to what the player is momentarily
@@ -1216,91 +1140,10 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
     return playerRate;
   }
 
-  Widget _buildSpeedView() {
-    return StreamBuilder<double>(
-      stream: widget.player.streams.rate,
-      initialData: widget.player.state.rate,
-      builder: (context, snapshot) {
-        final currentRate = _displayedRate(snapshot.data ?? 1.0);
-        const speeds = <double>[
-          0.5,
-          0.75,
-          1.0,
-          1.25,
-          1.5,
-          1.75,
-          2.0,
-          2.25,
-          2.5,
-          2.75,
-          3.0,
-          3.5,
-          4.0,
-          4.5,
-          5.0,
-          6.0,
-          7.0,
-          maximumPlaybackRate,
-        ];
-
-        return ListView.builder(
-          shrinkWrap: true,
-          itemCount: speeds.length,
-          itemBuilder: (context, index) {
-            final speed = speeds[index];
-            final isSelected = (currentRate - speed).abs() < 0.01;
-            final label = formatPlaybackRate(speed, normalAtOne: true);
-
-            final primary = Theme.of(context).colorScheme.primary;
-            return FocusableListTile(
-              title: Text(label, style: TextStyle(color: isSelected ? primary : null)),
-              trailing: isSelected ? AppIcon(Symbols.check_rounded, fill: 1, color: primary) : null,
-              onTap: () async {
-                await (_state.onRateRequested ?? widget.player.setRate)(speed);
-                // Save at the configured persistence scope (global by default).
-                await ScopedPlayerPrefs.write(ScopedPlayerPrefs.playbackSpeed, _state.metadata, speed);
-                if (context.mounted) {
-                  OverlaySheetController.of(context).close(); // Close sheet after selection
-                }
-              },
-            );
-          },
-        );
-      },
-    );
-  }
-
-  Widget _buildZoomView() {
-    const zoomPresets = [0.5, 0.75, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.75, 2.0];
-    final primary = Theme.of(context).colorScheme.primary;
-
-    return ListView(
-      shrinkWrap: true,
-      children: [
-        FocusableListTile(
-          leading: AppIcon(Symbols.restart_alt_rounded, fill: 1, color: tokens(context).textMuted),
-          title: Text(t.common.reset),
-          onTap: _resetZoomScale,
-        ),
-        for (final scale in zoomPresets)
-          FocusableListTile(
-            title: Text(
-              _formatZoomScale(scale),
-              style: TextStyle(color: (_zoomScale - scale).abs() < 0.005 ? primary : null),
-            ),
-            trailing: (_zoomScale - scale).abs() < 0.005
-                ? AppIcon(Symbols.check_rounded, fill: 1, color: primary)
-                : null,
-            onTap: () => _setZoomScale(scale),
-          ),
-      ],
-    );
-  }
-
   Widget _buildSleepView() {
     final sleepTimer = SleepTimerService();
 
-    return SleepTimerContent(sleepTimer: sleepTimer, onCancel: () => OverlaySheetController.of(context).close());
+    return SleepTimerContent(sleepTimer: sleepTimer);
   }
 
   Widget _buildVersionQualityView() {
@@ -1372,22 +1215,14 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
               }
             }
 
-            return ListView(
-              shrinkWrap: true,
-              children: [
-                for (final d in ungrouped) _buildDeviceTile(d, currentDevice),
-                for (final entry in groups.entries) ...[
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                    child: Text(
-                      _formatBackend(entry.key),
-                      style: TextStyle(color: tokens(context).textMuted, fontSize: 12, fontWeight: .w600),
-                    ),
-                  ),
-                  for (final d in entry.value) _buildDeviceTile(d, currentDevice),
-                ],
+            return _buildOptions([
+              for (final d in ungrouped) _buildDeviceTile(d, currentDevice),
+              for (final entry in groups.entries) ...[
+                const SizedBox(height: 8),
+                PlayerCardLabel(_formatBackend(entry.key)),
+                for (final d in entry.value) _buildDeviceTile(d, currentDevice),
               ],
-            );
+            ]);
           },
         );
       },
@@ -1403,30 +1238,14 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
     // height technique: this page is entered from the menu, whose height is
     // unrelated to a device list, so holding it would be arbitrary. One small
     // upward move when the devices land beats two.
-    if (devices.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 32),
-        child: Center(
-          heightFactor: 1,
-          child: Text(t.videoControls.noAudioDevicesAvailable, style: TextStyle(color: tokens(context).textMuted)),
-        ),
-      );
-    }
-    return ListView.builder(
-      shrinkWrap: true,
-      itemCount: devices.length,
-      itemBuilder: (context, index) => _buildDeviceTile(devices[index], currentDevice),
-    );
+    if (devices.isEmpty) return PlayerCardNotice(t.videoControls.noAudioDevicesAvailable);
+    return _buildOptions([for (final device in devices) _buildDeviceTile(device, currentDevice)]);
   }
 
   Widget _buildDeviceTile(AudioDevice device, AudioDevice currentDevice) {
-    final isSelected = device.name == currentDevice.name;
-    final label = device.description.isEmpty ? device.name : device.description;
-
-    final primary = Theme.of(context).colorScheme.primary;
-    return FocusableListTile(
-      title: Text(label, style: TextStyle(color: isSelected ? primary : null)),
-      trailing: isSelected ? AppIcon(Symbols.check_rounded, fill: 1, color: primary) : null,
+    return PlayerCardOption(
+      label: device.description.isEmpty ? device.name : device.description,
+      selected: device.name == currentDevice.name,
       onTap: () => _setAudioDevice(device),
     );
   }
@@ -1439,47 +1258,23 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
         final currentPreset = _state.shaderService!.currentPreset;
         final presets = shaderProvider.allPresets;
 
-        // +1 for the import button at the end
-        return ListView.builder(
-          shrinkWrap: true,
-          itemCount: presets.length + 1,
-          itemBuilder: (context, index) {
-            if (index == presets.length) {
-              return FocusableListTile(
-                leading: AppIcon(Symbols.add_rounded, fill: 1, color: tokens(context).textMuted),
-                title: Text(t.shaders.importShader),
-                onTap: () => _importCustomShader(shaderProvider),
-              );
-            }
-
-            final preset = presets[index];
-            final isSelected = preset.id == currentPreset.id;
-            final isCustom = preset.type == ShaderPresetType.custom;
-            final presetName = _shaderPresetTitle(preset);
-
-            return FocusableListTile(
-              title: Text(presetName, style: TextStyle(color: isSelected ? activeBlue : null)),
-              subtitle: _getShaderSubtitle(preset) != null
-                  ? Text(_getShaderSubtitle(preset)!, style: TextStyle(color: tokens(context).textMuted, fontSize: 12))
-                  : null,
-              trailing: Row(
-                mainAxisSize: .min,
-                children: [
-                  if (isSelected) const AppIcon(Symbols.check_rounded, fill: 1, color: activeBlue),
-                  if (isCustom) ...[
-                    if (isSelected) const SizedBox(width: 8),
-                    GestureDetector(
-                      onTap: () => _deleteCustomShader(shaderProvider, preset),
-                      child: AppIcon(Symbols.delete_rounded, fill: 1, color: tokens(context).textMuted, size: 20),
+        return _buildOptions([
+          for (final preset in presets)
+            PlayerCardOption(
+              label: _shaderPresetTitle(preset),
+              detail: _getShaderSubtitle(preset),
+              selected: preset.id == currentPreset.id,
+              trailing: preset.type != ShaderPresetType.custom
+                  ? null
+                  : IconButton(
+                      tooltip: t.shaders.deleteShader,
+                      visualDensity: VisualDensity.compact,
+                      icon: const AppIcon(Symbols.delete_rounded, size: 20),
+                      onPressed: () => _deleteCustomShader(shaderProvider, preset),
                     ),
-                  ],
-                ],
-              ),
               onTap: () async {
-                // Disable ambient lighting when selecting a shader
-                if (preset.type != ShaderPresetType.none && _state.isAmbientLightingEnabled) {
-                  _state.onToggleAmbientLighting?.call();
-                }
+                // Only one of the two can be on.
+                if (preset.type != ShaderPresetType.none && _ambientLighting) _state.onToggleAmbientLighting?.call();
                 await _state.shaderService!.applyPreset(preset);
                 await ScopedPlayerPrefs.write(ScopedPlayerPrefs.shaderPreset, _state.metadata, preset.id);
                 shaderProvider.setCurrentPreset(preset);
@@ -1487,9 +1282,13 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
                 _state.onShaderChanged?.call();
                 OverlaySheetController.of(context).close();
               },
-            );
-          },
-        );
+            ),
+          PlayerCardOption(
+            icon: Symbols.add_rounded,
+            label: t.shaders.importShader,
+            onTap: () => _importCustomShader(shaderProvider),
+          ),
+        ]);
       },
     );
   }
@@ -1507,8 +1306,9 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
       final preset = await shaderProvider.importCustomShader(filePath, displayName);
 
       if (_state.shaderService != null && mounted) {
-        if (preset.type != ShaderPresetType.none && _state.isAmbientLightingEnabled) {
+        if (preset.type != ShaderPresetType.none && _ambientLighting) {
           _state.onToggleAmbientLighting?.call();
+          setState(() => _ambientLighting = false);
         }
         await _state.shaderService!.applyPreset(preset);
         await ScopedPlayerPrefs.write(ScopedPlayerPrefs.shaderPreset, _state.metadata, preset.id);
@@ -1595,48 +1395,47 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
     }
   }
 
+  Widget _buildView() {
+    switch (_currentView) {
+      case _SettingsView.menu:
+        return _buildMenuView();
+      case _SettingsView.versionQuality:
+        return _buildVersionQualityView();
+      case _SettingsView.sleep:
+        return _buildSleepView();
+      case _SettingsView.audioDevice:
+        return _buildAudioDeviceView();
+      case _SettingsView.shader:
+        return _buildShaderView();
+      case _SettingsView.dvConversion:
+        return _buildDvConversionView();
+      case _SettingsView.hdrToneMapping:
+        return _buildHdrToneMappingView();
+      case _SettingsView.audioChannelLimit:
+        return _buildAudioChannelLimitView();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final sleepTimer = SleepTimerService();
-    final isShaderActive = _state.shaderService != null && _state.shaderService!.currentPreset.isEnabled;
-    final isZoomActive = (_zoomScale - 1.0).abs() > 0.0001;
-    final isIconActive =
-        _currentView == _SettingsView.menu &&
-        (sleepTimer.isActive || _audioSyncOffset != 0 || _subtitleSyncOffset != 0 || isShaderActive || isZoomActive);
-
-    return BaseVideoControlSheet(
-      title: _getTitle(),
-      icon: _getIcon(),
-      iconColor: () {
-        if (isIconActive) return activeBlue;
-        if (_currentView == _SettingsView.shader && isShaderActive) return activeBlue;
-        return null;
-      }(),
-      onBack: _currentView != _SettingsView.menu ? _navigateBack : null,
-      child: () {
-        switch (_currentView) {
-          case _SettingsView.menu:
-            return _buildMenuView();
-          case _SettingsView.speed:
-            return _buildSpeedView();
-          case _SettingsView.zoom:
-            return _buildZoomView();
-          case _SettingsView.versionQuality:
-            return _buildVersionQualityView();
-          case _SettingsView.sleep:
-            return _buildSleepView();
-          case _SettingsView.audioDevice:
-            return _buildAudioDeviceView();
-          case _SettingsView.shader:
-            return _buildShaderView();
-          case _SettingsView.dvConversion:
-            return _buildDvConversionView();
-          case _SettingsView.hdrToneMapping:
-            return _buildHdrToneMappingView();
-          case _SettingsView.audioChannelLimit:
-            return _buildAudioChannelLimitView();
-        }
-      }(),
+    final inMenu = _currentView == _SettingsView.menu;
+    return PlayerCardPage(
+      title: inMenu ? null : _getTitle(),
+      header: !inMenu
+          ? null
+          : PlayerCardChoice<_SettingsTab>(
+              values: _SettingsTab.values,
+              selected: _tab,
+              fill: false,
+              label: (tab) => switch (tab) {
+                _SettingsTab.playback => t.videoSettings.playback,
+                _SettingsTab.picture => t.videoSettings.picture,
+                _SettingsTab.sound => t.videoSettings.sound,
+              },
+              onChanged: (tab) => setState(() => _tab = tab),
+            ),
+      onBack: inMenu ? null : _navigateBack,
+      child: PlayerCardTurn(key: ValueKey(_currentView), from: _turnedFrom, child: _buildView()),
     );
   }
 }
@@ -1694,100 +1493,10 @@ class _FileInfoPageState extends State<_FileInfoPage> {
       return FileInfoBottomSheet(fileInfo: fileInfo, title: widget.item.displayTitle, onBack: _back);
     }
     final failure = _failure;
-    return BottomSheetPageScaffold(
+    return PlayerCardPage(
       title: t.fileInfo.title,
       onBack: _back,
-      // Matches the loaded sheet's header so only the body changes.
-      showHeaderBorder: false,
-      child: SizedBox(
-        height: 160,
-        child: Center(
-          child: failure == null
-              ? const CircularProgressIndicator()
-              : Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Text(failure, textAlign: TextAlign.center),
-                ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Compact sync bar shown at the top of the screen so subtitles remain visible.
-class _CompactSyncBar extends StatefulWidget {
-  final String title;
-  final IconData icon;
-  final Player player;
-  final String propertyName;
-  final int initialOffset;
-  final Future<void> Function(int offset) onOffsetChanged;
-  final FocusNode sliderFocusNode;
-
-  const _CompactSyncBar({
-    required this.title,
-    required this.icon,
-    required this.player,
-    required this.propertyName,
-    required this.initialOffset,
-    required this.onOffsetChanged,
-    required this.sliderFocusNode,
-  });
-
-  @override
-  State<_CompactSyncBar> createState() => _CompactSyncBarState();
-}
-
-class _CompactSyncBarState extends State<_CompactSyncBar> {
-  final _resetFocusNode = FocusNode(debugLabel: 'SyncResetButton');
-  final _closeFocusNode = FocusNode(debugLabel: 'SyncCloseButton');
-
-  @override
-  void dispose() {
-    _resetFocusNode.dispose();
-    _closeFocusNode.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        const SizedBox(width: 16),
-        AppIcon(widget.icon, fill: 1, color: tokens(context).textMuted, size: 20),
-        const SizedBox(width: 8),
-        Text(widget.title, style: const TextStyle(fontWeight: .w600, fontSize: 14)),
-        Expanded(
-          child: SyncOffsetControl(
-            player: widget.player,
-            propertyName: widget.propertyName,
-            initialOffset: widget.initialOffset,
-            onOffsetChanged: widget.onOffsetChanged,
-            sliderFocusNode: widget.sliderFocusNode,
-            resetFocusNode: _resetFocusNode,
-            closeFocusNode: _closeFocusNode,
-          ),
-        ),
-        const SizedBox(width: 8),
-        FocusableWrapper(
-          focusNode: _closeFocusNode,
-          onSelect: () => OverlaySheetController.of(context).close(),
-          onNavigateLeft: () => _resetFocusNode.requestFocus(),
-          borderRadius: 18,
-          autoScroll: false,
-          useBackgroundFocus: true,
-          child: GestureDetector(
-            onTap: () => OverlaySheetController.of(context).close(),
-            child: Container(
-              width: 36,
-              height: 36,
-              alignment: .center,
-              child: AppIcon(Symbols.close_rounded, fill: 1, color: tokens(context).textMuted, size: 22),
-            ),
-          ),
-        ),
-        const SizedBox(width: 12),
-      ],
+      child: failure == null ? const PlayerCardNotice.waiting() : PlayerCardNotice(failure),
     );
   }
 }

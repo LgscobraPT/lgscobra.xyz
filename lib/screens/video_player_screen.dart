@@ -78,6 +78,7 @@ import '../services/scoped_player_prefs.dart';
 import '../services/settings_service.dart';
 import '../services/sleep_timer_service.dart';
 import '../services/subtitle_preference.dart';
+import '../services/subtitle_scale.dart';
 import '../services/track_manager.dart';
 import '../services/track_selection_service.dart';
 import '../services/ambient_lighting_service.dart';
@@ -2021,7 +2022,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       // initialization whose Retry failed the same way. Each write is
       // contained on its own so one refusal does not skip the others.
       for (final (name, value) in [
-        ('sub-ass-override', settingsService.read(SettingsService.subAssOverride).name),
+        ...SubtitleScale.propertiesOf(settingsService),
         ('sub-ass-video-aspect-override', '1'),
         ('sub-pos', settingsService.read(SettingsService.subtitlePosition).toString()),
       ]) {

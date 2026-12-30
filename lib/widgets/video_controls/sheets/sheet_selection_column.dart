@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 
 import '../../../utils/scroll_utils.dart';
 import '../../../widgets/overlay_sheet.dart';
-import 'sheet_column_header.dart';
 
 /// Per-row handle handed to [SheetSelectionColumn.itemBuilder].
 abstract class SheetSelectionColumnScope {
@@ -18,22 +17,20 @@ abstract class SheetSelectionColumnScope {
   void runExclusive(Future<void> Function() action);
 }
 
-/// Shared scaffold for the selectable columns inside the video control sheets:
-/// an optional header, a one-shot scroll to the selected row, the async
-/// selection guard, the scrolling list, and an optional footer.
+/// A list of a player card of which one row is taken: scrolls once to that
+/// row, and guards the async selections.
 class SheetSelectionColumn extends StatefulWidget {
-  /// Header text, or null to omit the header entirely.
-  final String? headerLabel;
   final int itemCount;
 
   /// Row to scroll into view on first build; ignored when null or <= 0.
   final int? initialIndex;
   final Widget Function(BuildContext context, int index, SheetSelectionColumnScope scope) itemBuilder;
+
+  /// Stays in place below the list, or ends it where the card is low.
   final List<Widget> footer;
 
   const SheetSelectionColumn({
     super.key,
-    this.headerLabel,
     required this.itemCount,
     required this.initialIndex,
     required this.itemBuilder,
@@ -47,6 +44,8 @@ class SheetSelectionColumn extends StatefulWidget {
 class _SheetSelectionColumnState extends State<SheetSelectionColumn> implements SheetSelectionColumnScope {
   final _initialScroll = InitialItemScrollController();
   bool _selectionPending = false;
+
+  static const double _roomForFooter = 380;
 
   @override
   void dispose() {
@@ -75,23 +74,35 @@ class _SheetSelectionColumnState extends State<SheetSelectionColumn> implements 
   Widget build(BuildContext context) {
     _initialScroll.maybeScrollTo(widget.initialIndex);
 
-    return Column(
-      mainAxisSize: .min,
-      children: [
-        if (widget.headerLabel != null) SheetColumnHeader(label: widget.headerLabel!),
-        // Reserve the bar's 2px unconditionally: growing the column mid-tap
-        // would nudge a content-sized sheet, and the host eases that as a twitch.
-        SizedBox(height: 2, child: _selectionPending ? const LinearProgressIndicator(minHeight: 2) : null),
-        Flexible(
-          child: ListView.builder(
-            shrinkWrap: true,
-            controller: _initialScroll.controller,
-            itemCount: widget.itemCount,
-            itemBuilder: (context, index) => widget.itemBuilder(context, index, this),
-          ),
-        ),
-        ...widget.footer,
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final footer = widget.footer;
+        final footerInList = constraints.maxHeight < _roomForFooter;
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Reserve the bar's 2px unconditionally: growing the column mid-tap
+            // would nudge a content-sized sheet, and the host eases that as a twitch.
+            SizedBox(height: 2, child: _selectionPending ? const LinearProgressIndicator(minHeight: 2) : null),
+            Flexible(
+              child: ListView.builder(
+                shrinkWrap: true,
+                controller: _initialScroll.controller,
+                padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
+                itemCount: widget.itemCount + (footerInList ? footer.length : 0),
+                itemBuilder: (context, index) => index < widget.itemCount
+                    ? widget.itemBuilder(context, index, this)
+                    : footer[index - widget.itemCount],
+              ),
+            ),
+            if (!footerInList && footer.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
+                child: Column(mainAxisSize: MainAxisSize.min, children: footer),
+              ),
+          ],
+        );
+      },
     );
   }
 }

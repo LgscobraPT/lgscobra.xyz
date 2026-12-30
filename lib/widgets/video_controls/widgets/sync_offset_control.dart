@@ -217,10 +217,7 @@ class _SyncOffsetControlState extends State<SyncOffsetControl> {
         child: Container(
           width: 36,
           height: 36,
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surfaceContainerHighest,
-            borderRadius: const BorderRadius.all(Radius.circular(8)),
-          ),
+          decoration: BoxDecoration(shape: BoxShape.circle, color: tokens(context).text.withValues(alpha: 0.09)),
           child: AppIcon(icon, color: tokens(context).text, size: 22),
         ),
       ),
@@ -241,19 +238,23 @@ class _SyncOffsetControlState extends State<SyncOffsetControl> {
             onLongPressStart: _startLongPressDecrement,
           ),
           Expanded(
-            child: SliderTheme(
-              data: SliderTheme.of(context).copyWith(tickMarkShape: SliderTickMarkShape.noTickMark),
-              child: FocusableSlider(
-                focusNode: widget.sliderFocusNode,
-                value: sliderValue,
-                min: _sliderMin,
-                max: _sliderMax,
-                divisions: _sliderDivisions,
-                activeColor: Theme.of(context).colorScheme.primary,
-                inactiveColor: Theme.of(context).colorScheme.outlineVariant,
-                onSelect: widget.closeFocusNode?.requestFocus,
-                onChanged: (value) => setState(() => _currentOffset = value),
-                onChangeEnd: _applyOffset,
+            // A slider would otherwise take all the height it can get.
+            child: SizedBox(
+              height: 40,
+              child: SliderTheme(
+                data: SliderTheme.of(context).copyWith(tickMarkShape: SliderTickMarkShape.noTickMark),
+                child: FocusableSlider(
+                  focusNode: widget.sliderFocusNode,
+                  value: sliderValue,
+                  min: _sliderMin,
+                  max: _sliderMax,
+                  divisions: _sliderDivisions,
+                  activeColor: Theme.of(context).colorScheme.primary,
+                  inactiveColor: Theme.of(context).colorScheme.outlineVariant,
+                  onSelect: widget.closeFocusNode?.requestFocus,
+                  onChanged: (value) => setState(() => _currentOffset = value),
+                  onChangeEnd: _applyOffset,
+                ),
               ),
             ),
           ),

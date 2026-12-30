@@ -207,7 +207,7 @@ void main() {
     test('< 10s: milliseconds with sign', () {
       expect(formatSyncOffset(150), '+150ms');
       expect(formatSyncOffset(-250), '-250ms');
-      expect(formatSyncOffset(0), '+0ms');
+      expect(formatSyncOffset(0), '0ms');
       expect(formatSyncOffset(9999), '+9999ms');
     });
 

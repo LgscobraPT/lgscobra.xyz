@@ -957,10 +957,8 @@ class _Translations$videoControls$ru extends Translations$videoControls$en {
 	@override String get stretch => 'Растянуть';
 	@override String get lockRotation => 'Заблокировать поворот';
 	@override String get unlockRotation => 'Разблокировать поворот';
-	@override String get timerActive => 'Таймер активен';
 	@override String playbackWillPauseIn({required Object duration}) => 'Воспроизведение будет приостановлено через ${duration}';
 	@override String get sleepTimerEndOfVideo => 'Конец текущего видео';
-	@override String get sleepTimerStopAtHeader => 'Остановить на';
 	@override String get sleepTimerDurationHeader => 'Таймер';
 	@override String get playbackWillPauseAtEnd => 'Воспроизведение будет приостановлено в конце этого видео';
 	@override String get stillWatching => 'Всё ещё смотрите?';
@@ -4228,10 +4226,8 @@ extension on TranslationsRu {
 			'videoControls.stretch' => 'Растянуть',
 			'videoControls.lockRotation' => 'Заблокировать поворот',
 			'videoControls.unlockRotation' => 'Разблокировать поворот',
-			'videoControls.timerActive' => 'Таймер активен',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'Воспроизведение будет приостановлено через ${duration}',
 			'videoControls.sleepTimerEndOfVideo' => 'Конец текущего видео',
-			'videoControls.sleepTimerStopAtHeader' => 'Остановить на',
 			'videoControls.sleepTimerDurationHeader' => 'Таймер',
 			'videoControls.playbackWillPauseAtEnd' => 'Воспроизведение будет приостановлено в конце этого видео',
 			'videoControls.stillWatching' => 'Всё ещё смотрите?',
@@ -4491,10 +4487,10 @@ extension on TranslationsRu {
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Сессия истекла для ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Сессия истекла для ${count} серверов',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} отказал в доступе этой учётной записи',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => 'Доступ для этой учётной записи запрещён на ${count} серверах',
 			'connections.signInAgain' => 'Войти снова',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Изменить подключение ${product}',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => 'Добавьте или удалите URL-адреса для ${serverName}. lgscobra.xyz будет использовать доступный URL с наименьшей задержкой.',
 			'accountPreferences.sectionTitle' => 'Настройки аккаунта',
@@ -5005,10 +5001,10 @@ extension on TranslationsRu {
 			'liveTv.recordingScheduled' => 'Запись запланирована',
 			'liveTv.alreadyScheduled' => 'Эта передача уже запланирована',
 			'liveTv.dvrAdminRequired' => 'Настройки DVR требуют учётной записи администратора',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Не удалось запланировать запись',
 			'liveTv.recordingTargetMissing' => 'Не удалось определить библиотеку записи',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => 'Запись недоступна для этой передачи',
 			'liveTv.recordingCancelled' => 'Запись отменена',
 			'liveTv.recordingRuleDeleted' => 'Правило записи удалено',
@@ -5519,10 +5515,10 @@ extension on TranslationsRu {
 			'performanceOverlay.primaries' => 'Основные цвета',
 			'performanceOverlay.transfer' => 'Передача',
 			'performanceOverlay.renderFps' => 'FPS рендера',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'FPS дисплея',
 			'performanceOverlay.avSync' => 'A/V синхр.',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dropped' => 'Пропущено',
 			'performanceOverlay.dvRpus' => 'DV RPU',
 			'performanceOverlay.dvRpuAverage' => 'Сред. DV RPU',

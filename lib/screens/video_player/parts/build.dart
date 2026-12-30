@@ -310,7 +310,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                         onTogglePIPMode: _togglePIPMode,
                         boxFitMode: _videoFilterManager?.boxFitMode ?? 0,
                         videoZoomScale: _videoFilterManager?.zoomScale ?? 1.0,
-                        onCycleBoxFitMode: _visualEffects.cycleBoxFitMode,
+                        onBoxFitModeChanged: _visualEffects.chooseBoxFitMode,
                         onVideoZoomChanged: _visualEffects.setZoom,
                         onZoomIn: _visualEffects.zoomIn,
                         onZoomOut: _visualEffects.zoomOut,

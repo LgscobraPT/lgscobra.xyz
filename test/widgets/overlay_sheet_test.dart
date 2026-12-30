@@ -10,7 +10,8 @@ import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/widgets/bottom_sheet_header.dart';
 import 'package:plezy/widgets/bottom_sheet_page_scaffold.dart';
 import 'package:plezy/widgets/overlay_sheet.dart';
-import 'package:plezy/widgets/video_controls/sheets/sheet_split_columns.dart';
+
+import '../test_helpers/theme.dart';
 
 void main() {
   testWidgets('scrollable sheet does not attach to parent primary controller', (tester) async {
@@ -429,22 +430,76 @@ void main() {
     expect(tester.getSize(find.byType(BottomSheetPageScaffold)).height, 800 * 0.75);
   });
 
-  testWidgets('split columns size to the taller column and stretch the rule to match', (tester) async {
-    tester.view.physicalSize = const Size(1280, 800);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.reset);
+  group('a card', () {
+    Future<Rect> open(
+      WidgetTester tester, {
+      required Size window,
+      required Alignment button,
+      double width = 400,
+    }) async {
+      tester.view.physicalSize = window;
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(extensions: const [testMonoTokensAnimated]),
+          home: OverlaySheetHost(
+            child: Scaffold(
+              body: Align(
+                alignment: button,
+                child: Builder(
+                  builder: (context) => TextButton(
+                    onPressed: () => unawaited(
+                      OverlaySheetController.of(context).show<void>(
+                        card: SheetCard(from: context, width: width),
+                        builder: (context) => SizedBox(
+                          key: const Key('page'),
+                          height: 200,
+                          child: Text(OverlaySheetController.inCard(context) ? 'in a card' : 'in a sheet'),
+                        ),
+                      ),
+                    ),
+                    child: const Text('Open'),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      expect(find.text('in a card'), findsOneWidget);
+      return tester.getRect(find.byKey(const Key('page')));
+    }
 
-    await _pumpHostedSheet(
-      tester,
-      const SheetSplitColumns(start: _FixedRowList(rowCount: 2), end: _FixedRowList(rowCount: 3)),
-    );
+    testWidgets('stands on a button in the lower half, inside the window', (tester) async {
+      final card = await open(tester, window: const Size(1280, 800), button: Alignment.bottomRight);
+      final button = tester.getRect(find.text('Open'));
 
-    // Taller column wins; the hairline rule must not drag the row to the cap.
-    expect(tester.getSize(find.byType(SheetSplitColumns)).height, 120);
-    final rule = tester.getSize(
-      find.descendant(of: find.byType(SheetSplitColumns), matching: find.byType(VerticalDivider)),
-    );
-    expect(rule, const Size(1, 120));
+      expect(card.size, const Size(400, 200));
+      expect(card.bottom, lessThanOrEqualTo(button.top));
+      expect(card.right, lessThan(1280));
+    });
+
+    testWidgets('hangs from the top for a button up there', (tester) async {
+      final card = await open(tester, window: const Size(1280, 800), button: Alignment.topRight);
+
+      expect(card.top, lessThan(40));
+      expect(card.height, 200);
+    });
+
+    testWidgets('narrows down to a phone and closes when the page behind is pressed', (tester) async {
+      final card = await open(tester, window: const Size(390, 844), button: Alignment.topRight, width: 680);
+
+      expect(card.left, greaterThan(0));
+      expect(card.right, lessThan(390));
+      expect(card.bottom, greaterThan(800));
+
+      await tester.tapAt(const Offset(100, 100));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('page')), findsNothing);
+    });
   });
 
   testWidgets('replacing an open sheet adopts the new height instead of easing down from the old one', (tester) async {

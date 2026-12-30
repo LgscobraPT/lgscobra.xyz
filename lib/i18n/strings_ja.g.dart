@@ -948,10 +948,8 @@ class _Translations$videoControls$ja extends Translations$videoControls$en {
 	@override String get stretch => '引き延ばす';
 	@override String get lockRotation => '回転をロック';
 	@override String get unlockRotation => '回転のロックを解除';
-	@override String get timerActive => 'タイマー動作中';
 	@override String playbackWillPauseIn({required Object duration}) => '再生は${duration}後に一時停止します';
 	@override String get sleepTimerEndOfVideo => '現在の動画の最後';
-	@override String get sleepTimerStopAtHeader => '停止のタイミング';
 	@override String get sleepTimerDurationHeader => 'タイマー';
 	@override String get playbackWillPauseAtEnd => '再生はこの動画の最後に一時停止します';
 	@override String get stillWatching => 'まだ視聴中ですか？';
@@ -4192,10 +4190,8 @@ extension on TranslationsJa {
 			'videoControls.stretch' => '引き延ばす',
 			'videoControls.lockRotation' => '回転をロック',
 			'videoControls.unlockRotation' => '回転のロックを解除',
-			'videoControls.timerActive' => 'タイマー動作中',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => '再生は${duration}後に一時停止します',
 			'videoControls.sleepTimerEndOfVideo' => '現在の動画の最後',
-			'videoControls.sleepTimerStopAtHeader' => '停止のタイミング',
 			'videoControls.sleepTimerDurationHeader' => 'タイマー',
 			'videoControls.playbackWillPauseAtEnd' => '再生はこの動画の最後に一時停止します',
 			'videoControls.stillWatching' => 'まだ視聴中ですか？',
@@ -4455,10 +4451,10 @@ extension on TranslationsJa {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} のセッションの有効期限が切れました',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} 台のサーバーのセッションの有効期限が切れました',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} がこのアカウントへのアクセスを拒否しました',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} 台のサーバーがこのアカウントへのアクセスを拒否しました',
 			'connections.signInAgain' => '再度サインイン',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product}接続を編集',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => '${serverName}のURLを追加または削除します。lgscobra.xyzは到達可能なURLのうち、レイテンシーが最も低いものを使用します。',
 			'accountPreferences.sectionTitle' => 'アカウント設定',
@@ -4969,10 +4965,10 @@ extension on TranslationsJa {
 			'liveTv.recordingScheduled' => '録画を予約しました',
 			'liveTv.alreadyScheduled' => 'この番組はすでに予約されています',
 			'liveTv.dvrAdminRequired' => 'DVR設定には管理者アカウントが必要です',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => '録画を予約できませんでした',
 			'liveTv.recordingTargetMissing' => '録画ライブラリを特定できませんでした',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => 'この番組は録画できません',
 			'liveTv.recordingCancelled' => '録画をキャンセルしました',
 			'liveTv.recordingRuleDeleted' => '録画ルールを削除しました',
@@ -5483,10 +5479,10 @@ extension on TranslationsJa {
 			'performanceOverlay.primaries' => 'プライマリ',
 			'performanceOverlay.transfer' => '伝達特性',
 			'performanceOverlay.renderFps' => '描画 FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => '表示 FPS',
 			'performanceOverlay.avSync' => 'A/V 同期',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dropped' => 'ドロップ',
 			'performanceOverlay.dvRpus' => 'DV RPU',
 			'performanceOverlay.dvRpuAverage' => 'DV RPU 平均',

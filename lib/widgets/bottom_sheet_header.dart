@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:plezy/widgets/app_icon.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import '../i18n/strings.g.dart';
+import '../theme/mono_tokens.dart';
 
+import 'growing_card.dart';
 import 'overlay_sheet.dart';
 
 /// A reusable header widget for bottom sheets
@@ -65,6 +67,16 @@ class BottomSheetHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (OverlaySheetController.inCard(context)) {
+      return SheetCardHeader(
+        title: Text(title),
+        onBack: leading == null ? onBack : null,
+        leading: leading,
+        action: action,
+        onClose: onClose,
+        closeFocusNode: closeFocusNode,
+      );
+    }
     final usesBackButton = leading == null && onBack != null;
 
     Widget? resolvedLeading;
@@ -134,6 +146,107 @@ class BottomSheetHeader extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// The first line of a [SheetCard]: a title, or what stands in for one, and
+/// the round buttons to go back and to close.
+class SheetCardHeader extends StatelessWidget {
+  const SheetCardHeader({
+    super.key,
+    required this.title,
+    this.onBack,
+    this.leading,
+    this.action,
+    this.onClose,
+    this.closeFocusNode,
+    this.flush = false,
+  });
+
+  final Widget title;
+  final VoidCallback? onBack;
+  final Widget? leading;
+  final Widget? action;
+  final VoidCallback? onClose;
+  final FocusNode? closeFocusNode;
+
+  /// Whether [title] brings its own space around it, as a button does.
+  final bool flush;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = tokens(context);
+    return Padding(
+      padding: EdgeInsets.fromLTRB(onBack == null && !flush ? 20 : 12, 12, 12, 8),
+      child: Row(
+        children: [
+          if (onBack case final back?) ...[
+            _RoundButton(
+              icon: Symbols.arrow_back_rounded,
+              label: MaterialLocalizations.of(context).backButtonTooltip,
+              onTap: back,
+            ),
+            const SizedBox(width: 12),
+          ] else if (leading case final leading?) ...[
+            leading,
+            const SizedBox(width: 12),
+          ],
+          Expanded(
+            child: DefaultTextStyle.merge(
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: tk.text),
+              child: title,
+            ),
+          ),
+          const SizedBox(width: 8),
+          ?action,
+          _RoundButton(
+            icon: Symbols.close_rounded,
+            label: t.common.close,
+            focusNode: closeFocusNode,
+            onTap: onClose ?? () => OverlaySheetController.closeAdaptive(context),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RoundButton extends StatelessWidget {
+  const _RoundButton({required this.icon, required this.label, required this.onTap, this.focusNode});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final FocusNode? focusNode;
+
+  @override
+  Widget build(BuildContext context) {
+    final tk = tokens(context);
+    // The back key does the same; arrow keys go through what the card is for.
+    return ExcludeFocusTraversal(
+      child: Tooltip(
+        message: label,
+        excludeFromSemantics: true,
+        child: CardPressable(
+          label: label,
+          onTap: onTap,
+          focusNode: focusNode,
+          radius: 18,
+          builder: (context, lit) => AnimatedContainer(
+            duration: tk.fast,
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: tk.text.withValues(alpha: lit ? 0.16 : 0.07),
+            ),
+            child: AppIcon(icon, size: 20, color: lit ? tk.text : tk.text.withValues(alpha: 0.75)),
+          ),
+        ),
       ),
     );
   }

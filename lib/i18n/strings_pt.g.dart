@@ -976,10 +976,8 @@ class Translations$videoControls$pt extends Translations$videoControls$en {
 	@override String get stretch => 'Esticar';
 	@override String get lockRotation => 'Travar rotação';
 	@override String get unlockRotation => 'Destravar rotação';
-	@override String get timerActive => 'Temporizador ativo';
 	@override String playbackWillPauseIn({required Object duration}) => 'A reprodução pausará em ${duration}';
 	@override String get sleepTimerEndOfVideo => 'Fim do vídeo atual';
-	@override String get sleepTimerStopAtHeader => 'Parar em';
 	@override String get sleepTimerDurationHeader => 'Temporizador';
 	@override String get playbackWillPauseAtEnd => 'A reprodução pausará no final deste vídeo';
 	@override String get stillWatching => 'Ainda assistindo?';
@@ -2231,6 +2229,16 @@ class Translations$videoSettings$pt extends Translations$videoSettings$en {
 	@override String get audioOutputStereo => 'Estéreo';
 	@override String get audioNormalization => 'Normalizar intensidade sonora';
 	@override String get audioNormalizationDisablesPassthrough => 'Decodifica o áudio para PCM; a passagem direta fica desativada enquanto esta opção estiver ativa';
+	@override String get on => 'Ativado';
+	@override String get playback => 'Reprodução';
+	@override String get picture => 'Imagem';
+	@override String get sound => 'Som';
+	@override String get moreSpeeds => 'Mais velocidades';
+	@override String get fewerSpeeds => 'Menos velocidades';
+	@override String get fit => 'Ajustar';
+	@override String get fill => 'Preencher';
+	@override String get subtitleSize => 'Tamanho das legendas';
+	@override String get subtitleTiming => 'Tempo das legendas';
 }
 
 // Path: performanceOverlay
@@ -4419,10 +4427,8 @@ extension on TranslationsPt {
 			'videoControls.stretch' => 'Esticar',
 			'videoControls.lockRotation' => 'Travar rotação',
 			'videoControls.unlockRotation' => 'Destravar rotação',
-			'videoControls.timerActive' => 'Temporizador ativo',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'A reprodução pausará em ${duration}',
 			'videoControls.sleepTimerEndOfVideo' => 'Fim do vídeo atual',
-			'videoControls.sleepTimerStopAtHeader' => 'Parar em',
 			'videoControls.sleepTimerDurationHeader' => 'Temporizador',
 			'videoControls.playbackWillPauseAtEnd' => 'A reprodução pausará no final deste vídeo',
 			'videoControls.stillWatching' => 'Ainda assistindo?',
@@ -4659,10 +4665,10 @@ extension on TranslationsPt {
 			'profiles.profileRenamed' => 'Perfil renomeado.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Adicionar a ${displayName}',
 			'profiles.borrowExplain' => 'Use a conexão de outro perfil. Perfis protegidos por PIN exigem PIN.',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.borrowEmpty' => 'Nenhuma conexão disponível ainda.',
 			'profiles.borrowEmptySubtitle' => 'Conecte Plex, Jellyfin ou Emby a outro perfil primeiro.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowLoadFailed' => 'Não foi possível carregar as conexões disponíveis. Tente novamente.',
 			'profiles.borrowFromProfile' => ({required Object displayName}) => 'De ${displayName}',
 			'profiles.borrowConnectionBorrowed' => 'Conexão adicionada ao perfil.',
@@ -5173,10 +5179,10 @@ extension on TranslationsPt {
 			'requests.firstSeason' => 'pede a primeira temporada',
 			'requests.askFailed' => ({required Object title}) => 'Não foi possível pedir ${title}',
 			'requests.pileEmpty' => 'Por enquanto você já viu todos',
-			_ => null,
-		} ?? switch (path) {
 			'requests.pileAgain' => 'Mostrar de novo os que você pulou',
 			'liveTv.title' => 'TV ao Vivo',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
 			'liveTv.noDvr' => 'Nenhum DVR configurado em nenhum servidor',
@@ -5687,10 +5693,10 @@ extension on TranslationsPt {
 			'companionRemote.unknownDevice' => 'Dispositivo desconhecido',
 			'companionRemote.session.startingServer' => 'Iniciando servidor remoto...',
 			'companionRemote.session.hostAddress' => 'Endereço do host',
-			_ => null,
-		} ?? switch (path) {
 			'companionRemote.session.connected' => 'Conectado',
 			'companionRemote.session.serverRunning' => 'Servidor remoto ativo',
+			_ => null,
+		} ?? switch (path) {
 			'companionRemote.session.serverStopped' => 'Servidor remoto parado',
 			'companionRemote.session.serverRunningDescription' => 'Dispositivos móveis na sua rede podem se conectar a este app',
 			'companionRemote.session.serverStoppedDescription' => 'Inicie o servidor para permitir que dispositivos móveis se conectem',
@@ -5774,6 +5780,16 @@ extension on TranslationsPt {
 			'videoSettings.audioOutputStereo' => 'Estéreo',
 			'videoSettings.audioNormalization' => 'Normalizar intensidade sonora',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Decodifica o áudio para PCM; a passagem direta fica desativada enquanto esta opção estiver ativa',
+			'videoSettings.on' => 'Ativado',
+			'videoSettings.playback' => 'Reprodução',
+			'videoSettings.picture' => 'Imagem',
+			'videoSettings.sound' => 'Som',
+			'videoSettings.moreSpeeds' => 'Mais velocidades',
+			'videoSettings.fewerSpeeds' => 'Menos velocidades',
+			'videoSettings.fit' => 'Ajustar',
+			'videoSettings.fill' => 'Preencher',
+			'videoSettings.subtitleSize' => 'Tamanho das legendas',
+			'videoSettings.subtitleTiming' => 'Tempo das legendas',
 			'performanceOverlay.color' => 'Cor',
 			'performanceOverlay.performance' => 'Desempenho',
 			'performanceOverlay.buffer' => 'Buffer',

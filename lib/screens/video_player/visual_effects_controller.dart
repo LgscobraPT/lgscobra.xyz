@@ -182,12 +182,12 @@ class VisualEffectsController {
     if (await shaderService.reapplyForContent() && _isMounted()) _requestRebuild();
   }
 
-  /// Cycle through BoxFit modes: contain → cover → fill → contain (for button)
-  void cycleBoxFitMode() {
+  /// Applies the BoxFit mode the viewer picked: 0 contain, 1 cover, 2 fill.
+  void chooseBoxFitMode(int mode) {
     // Disable ambient lighting when switching boxfit modes
     // (cover/fill change the video rect, making the baked-in shader incorrect)
     _ambientLighting()?.disable();
-    _filterManager()?.cycleBoxFitMode();
+    _filterManager()?.chooseBoxFitMode(mode);
     _requestRebuild();
   }
 

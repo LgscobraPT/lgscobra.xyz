@@ -670,6 +670,7 @@ class SettingsService extends BaseSharedPreferencesService {
   static const volume = DoublePref('volume', defaultValue: 100.0);
   static const rotationLocked = BoolPref('rotation_locked', defaultValue: true);
   static const subtitleFontSize = IntPref('subtitle_font_size', defaultValue: 38);
+  static final subtitleScale = IntPref('subtitle_scale', defaultValue: 100, transform: (v) => v.clamp(50, 200));
   static const subtitleTextColor = StringPref('subtitle_text_color', defaultValue: '#FFFFFF');
   static const subtitleBorderSize = IntPref('subtitle_border_size', defaultValue: 3);
   static const subtitleBorderColor = StringPref('subtitle_border_color', defaultValue: '#000000');
@@ -1513,6 +1514,7 @@ class SettingsService extends BaseSharedPreferencesService {
     subtitleSearchLanguage,
     volume,
     subtitleFontSize,
+    subtitleScale,
     subtitleTextColor,
     subtitleBorderSize,
     subtitleBorderColor,
@@ -1688,6 +1690,7 @@ class SettingsService extends BaseSharedPreferencesService {
     'play_next_countdown' => (0, 30),
     'auto_skip_delay' => (1, 30),
     'subtitle_font_size' => (10, 80),
+    'subtitle_scale' => (50, 200),
     'subtitle_border_size' => (0, 5),
     'subtitle_position' => (0, 150),
     'subtitle_background_opacity' || 'music_volume' => (0, 100),

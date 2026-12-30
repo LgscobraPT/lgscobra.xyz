@@ -951,10 +951,8 @@ class _Translations$videoControls$uz extends Translations$videoControls$en {
 	@override String get stretch => 'Choʻzish';
 	@override String get lockRotation => 'Aylanishni qulflash';
 	@override String get unlockRotation => 'Aylanish qulfini ochish';
-	@override String get timerActive => 'Taymer faol';
 	@override String playbackWillPauseIn({required Object duration}) => 'Ijro ${duration}-dan keyin toʻxtatiladi';
 	@override String get sleepTimerEndOfVideo => 'Joriy videoning oxiri';
-	@override String get sleepTimerStopAtHeader => 'Toʻxtash vaqti';
 	@override String get sleepTimerDurationHeader => 'Taymer';
 	@override String get playbackWillPauseAtEnd => 'Ijro ushbu videoning oxirida toʻxtatiladi';
 	@override String get stillWatching => 'Hali ham tomosha qilyapsizmi?';
@@ -4204,10 +4202,8 @@ extension on TranslationsUz {
 			'videoControls.stretch' => 'Choʻzish',
 			'videoControls.lockRotation' => 'Aylanishni qulflash',
 			'videoControls.unlockRotation' => 'Aylanish qulfini ochish',
-			'videoControls.timerActive' => 'Taymer faol',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'Ijro ${duration}-dan keyin toʻxtatiladi',
 			'videoControls.sleepTimerEndOfVideo' => 'Joriy videoning oxiri',
-			'videoControls.sleepTimerStopAtHeader' => 'Toʻxtash vaqti',
 			'videoControls.sleepTimerDurationHeader' => 'Taymer',
 			'videoControls.playbackWillPauseAtEnd' => 'Ijro ushbu videoning oxirida toʻxtatiladi',
 			'videoControls.stillWatching' => 'Hali ham tomosha qilyapsizmi?',
@@ -4467,10 +4463,10 @@ extension on TranslationsUz {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} uchun seans vaqti tugadi',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} server uchun seans vaqti tugadi',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} ushbu hisobga kirishni rad etdi',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} ta server ushbu hisobga kirishni rad etdi',
 			'connections.signInAgain' => 'Qaytadan kirish',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} ulanishini tahrirlash',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => '${serverName} uchun URL-larni qoʻshing yoki olib tashlang. lgscobra.xyz eng kam kechikishga ega boʻlgan mavjud URL-dan foydalanadi.',
 			'accountPreferences.sectionTitle' => 'Hisob sozlamalari',
@@ -4981,10 +4977,10 @@ extension on TranslationsUz {
 			'liveTv.recordingScheduled' => 'Yozib olish rejalashtirildi',
 			'liveTv.alreadyScheduled' => 'Ushbu dastur avvaldan rejalashtirilgan',
 			'liveTv.dvrAdminRequired' => 'DVR sozlamalari administrator huquqini talab qiladi',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Yozib olishni rejalashtirib boʻlmadi',
 			'liveTv.recordingTargetMissing' => 'Yozib olinadigan kutubxona aniqlanmadi',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => 'Ushbu dasturni yozib olib boʻlmaydi',
 			'liveTv.recordingCancelled' => 'Yozib olish bekor qilindi',
 			'liveTv.recordingRuleDeleted' => 'Yozib olish qoidasi oʻchirildi',
@@ -5495,10 +5491,10 @@ extension on TranslationsUz {
 			'performanceOverlay.primaries' => 'Asosiy ranglar',
 			'performanceOverlay.transfer' => 'Uzatish',
 			'performanceOverlay.renderFps' => 'Render FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Displey FPS',
 			'performanceOverlay.avSync' => 'A/V sinxronlash',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dropped' => 'Tushirib qoldirilgan kadrlar',
 			'performanceOverlay.dvRpus' => 'DV RPU-lar',
 			'performanceOverlay.dvRpuAverage' => 'DV RPU Oʻrt.',

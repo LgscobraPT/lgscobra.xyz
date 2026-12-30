@@ -2372,17 +2372,11 @@ class Translations$videoControls$en {
 	/// en: 'Unlock rotation'
 	String get unlockRotation => 'Unlock rotation';
 
-	/// en: 'Timer Active'
-	String get timerActive => 'Timer Active';
-
 	/// en: 'Playback will pause in ${duration}'
 	String playbackWillPauseIn({required Object duration}) => 'Playback will pause in ${duration}';
 
 	/// en: 'End of current video'
 	String get sleepTimerEndOfVideo => 'End of current video';
-
-	/// en: 'Stop at'
-	String get sleepTimerStopAtHeader => 'Stop at';
 
 	/// en: 'Timer'
 	String get sleepTimerDurationHeader => 'Timer';
@@ -5800,6 +5794,36 @@ class Translations$videoSettings$en {
 
 	/// en: 'Decodes audio to PCM; passthrough is off while this is on'
 	String get audioNormalizationDisablesPassthrough => 'Decodes audio to PCM; passthrough is off while this is on';
+
+	/// en: 'On'
+	String get on => 'On';
+
+	/// en: 'Playback'
+	String get playback => 'Playback';
+
+	/// en: 'Picture'
+	String get picture => 'Picture';
+
+	/// en: 'Sound'
+	String get sound => 'Sound';
+
+	/// en: 'More speeds'
+	String get moreSpeeds => 'More speeds';
+
+	/// en: 'Fewer speeds'
+	String get fewerSpeeds => 'Fewer speeds';
+
+	/// en: 'Fit'
+	String get fit => 'Fit';
+
+	/// en: 'Fill'
+	String get fill => 'Fill';
+
+	/// en: 'Subtitle size'
+	String get subtitleSize => 'Subtitle size';
+
+	/// en: 'Subtitle timing'
+	String get subtitleTiming => 'Subtitle timing';
 }
 
 // Path: performanceOverlay
@@ -9723,10 +9747,8 @@ extension on Translations {
 			'videoControls.stretch' => 'Stretch',
 			'videoControls.lockRotation' => 'Lock rotation',
 			'videoControls.unlockRotation' => 'Unlock rotation',
-			'videoControls.timerActive' => 'Timer Active',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'Playback will pause in ${duration}',
 			'videoControls.sleepTimerEndOfVideo' => 'End of current video',
-			'videoControls.sleepTimerStopAtHeader' => 'Stop at',
 			'videoControls.sleepTimerDurationHeader' => 'Timer',
 			'videoControls.playbackWillPauseAtEnd' => 'Playback will pause at the end of this video',
 			'videoControls.stillWatching' => 'Still watching?',
@@ -9963,10 +9985,10 @@ extension on Translations {
 			'profiles.connectionAs' => ({required Object displayName}) => 'as ${displayName}',
 			'profiles.makeDefault' => 'Make default',
 			'profiles.removeConnection' => 'Remove',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.profileRenamed' => 'Profile renamed.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Add to ${displayName}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowExplain' => 'Borrow another profile\'s connection. PIN-protected profiles require a PIN.',
 			'profiles.borrowEmpty' => 'Nothing to borrow yet.',
 			'profiles.borrowEmptySubtitle' => 'Connect Plex, Jellyfin, or Emby to another profile first.',
@@ -10477,10 +10499,10 @@ extension on Translations {
 			'watchlist.connectMessage' => ({required Object user}) => 'To ask for titles, confirm the password of ${user} once.',
 			'watchlist.connectAction' => 'Turn on',
 			'watchlist.connectFailed' => 'Requests could not be reached. Try again.',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.connectNeeded' => 'Searching beyond the server needs requests to be turned on.',
 			'watchlist.importTitle' => 'Import a list',
+			_ => null,
+		} ?? switch (path) {
 			'watchlist.importIntro' => 'Bring what you want to watch from another site. Your list there stays as it is.',
 			'watchlist.fromFile' => 'From a file',
 			'watchlist.userName' => ({required Object site}) => 'Your ${site} name, or a link to your profile',
@@ -10991,10 +11013,10 @@ extension on Translations {
 			'downloads.activeSyncRules' => 'Sync rules',
 			'downloads.noSyncRules' => 'No sync rules',
 			'downloads.manageSyncRule' => 'Manage sync',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.editEpisodeCount' => 'Episode count',
 			'downloads.editSyncFilter' => 'Sync filter',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.syncAllItems' => 'Syncing all items',
 			'downloads.syncUnwatchedItems' => 'Syncing unwatched items',
 			'downloads.syncRuleServerContext' => ({required Object server, required Object status}) => 'Server: ${server} • ${status}',
@@ -11156,6 +11178,16 @@ extension on Translations {
 			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Normalize Loudness',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Decodes audio to PCM; passthrough is off while this is on',
+			'videoSettings.on' => 'On',
+			'videoSettings.playback' => 'Playback',
+			'videoSettings.picture' => 'Picture',
+			'videoSettings.sound' => 'Sound',
+			'videoSettings.moreSpeeds' => 'More speeds',
+			'videoSettings.fewerSpeeds' => 'Fewer speeds',
+			'videoSettings.fit' => 'Fit',
+			'videoSettings.fill' => 'Fill',
+			'videoSettings.subtitleSize' => 'Subtitle size',
+			'videoSettings.subtitleTiming' => 'Subtitle timing',
 			'performanceOverlay.color' => 'Color',
 			'performanceOverlay.performance' => 'Performance',
 			'performanceOverlay.buffer' => 'Buffer',
@@ -11497,6 +11529,8 @@ extension on Translations {
 			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} hour', other: '${n} hours', ), 
 			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} film', other: '${n} films', ), 
 			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} episode', other: '${n} episodes', ), 
+			_ => null,
+		} ?? switch (path) {
 			'yearReview.fullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'That is ${n} full day and night.', other: 'That is ${n} full days and nights.', ), 
 			'yearReview.busiestMonth' => ({required Object month}) => '${month} was your biggest month',
 			'yearReview.inMonth' => ({required Object time}) => '${time} in front of the screen',
@@ -11505,8 +11539,6 @@ extension on Translations {
 			'yearReview.topGenre' => ({required Object genre}) => 'Mostly ${genre}',
 			'yearReview.summary' => ({required Object name, required Object year}) => '${name}, ${year}',
 			'yearReview.summaryAll' => ({required Object name}) => '${name}, so far',
-			_ => null,
-		} ?? switch (path) {
 			'yearReview.howCounted' => 'Counted from the last time each title was watched. Titles no longer on the server are left out.',
 			'yearReview.empty' => 'Nothing here yet',
 			'yearReview.emptyHint' => 'Films and episodes show up here once you have watched them.',

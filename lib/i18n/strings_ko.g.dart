@@ -948,10 +948,8 @@ class _Translations$videoControls$ko extends Translations$videoControls$en {
 	@override String get stretch => '확장';
 	@override String get lockRotation => '회전 잠금';
 	@override String get unlockRotation => '회전 잠금 해제';
-	@override String get timerActive => '타이머 활성화됨';
 	@override String playbackWillPauseIn({required Object duration}) => '${duration} 후 재생이 일시정지됩니다';
 	@override String get sleepTimerEndOfVideo => '현재 비디오의 끝';
-	@override String get sleepTimerStopAtHeader => '정지 시점';
 	@override String get sleepTimerDurationHeader => '타이머';
 	@override String get playbackWillPauseAtEnd => '재생이 이 비디오의 끝에서 일시 중지됩니다';
 	@override String get stillWatching => '아직 시청 중이신가요?';
@@ -4192,10 +4190,8 @@ extension on TranslationsKo {
 			'videoControls.stretch' => '확장',
 			'videoControls.lockRotation' => '회전 잠금',
 			'videoControls.unlockRotation' => '회전 잠금 해제',
-			'videoControls.timerActive' => '타이머 활성화됨',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => '${duration} 후 재생이 일시정지됩니다',
 			'videoControls.sleepTimerEndOfVideo' => '현재 비디오의 끝',
-			'videoControls.sleepTimerStopAtHeader' => '정지 시점',
 			'videoControls.sleepTimerDurationHeader' => '타이머',
 			'videoControls.playbackWillPauseAtEnd' => '재생이 이 비디오의 끝에서 일시 중지됩니다',
 			'videoControls.stillWatching' => '아직 시청 중이신가요?',
@@ -4455,10 +4451,10 @@ extension on TranslationsKo {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name}의 세션이 만료되었습니다',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count}개 서버의 세션이 만료되었습니다',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name}에서 이 계정의 접근을 거부했습니다',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count}개 서버에서 이 계정의 접근을 거부했습니다',
 			'connections.signInAgain' => '다시 로그인',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} 연결 편집',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => '${serverName}의 URL을 추가하거나 제거하세요. lgscobra.xyz는 연결 가능한 URL 중 지연 시간이 가장 낮은 URL을 사용합니다.',
 			'accountPreferences.sectionTitle' => '계정 기본 설정',
@@ -4969,10 +4965,10 @@ extension on TranslationsKo {
 			'liveTv.recordingScheduled' => '녹화 예약됨',
 			'liveTv.alreadyScheduled' => '이 프로그램은 이미 예약되어 있습니다',
 			'liveTv.dvrAdminRequired' => 'DVR 설정은 관리자 계정이 필요합니다',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => '녹화를 예약할 수 없습니다',
 			'liveTv.recordingTargetMissing' => '녹화 라이브러리를 확인할 수 없습니다',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => '이 프로그램은 녹화할 수 없습니다',
 			'liveTv.recordingCancelled' => '녹화 취소됨',
 			'liveTv.recordingRuleDeleted' => '녹화 규칙 삭제됨',
@@ -5483,10 +5479,10 @@ extension on TranslationsKo {
 			'performanceOverlay.primaries' => '원색',
 			'performanceOverlay.transfer' => '전송',
 			'performanceOverlay.renderFps' => '렌더 FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => '디스플레이 FPS',
 			'performanceOverlay.avSync' => 'A/V 동기화',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dropped' => '드롭됨',
 			'performanceOverlay.dvRpus' => 'DV RPU',
 			'performanceOverlay.dvRpuAverage' => 'DV RPU 평균',

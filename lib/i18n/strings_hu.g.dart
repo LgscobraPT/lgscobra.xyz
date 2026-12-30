@@ -951,10 +951,8 @@ class _Translations$videoControls$hu extends Translations$videoControls$en {
 	@override String get stretch => 'Nyújtás';
 	@override String get lockRotation => 'Forgatás zárolása';
 	@override String get unlockRotation => 'Forgatás feloldása';
-	@override String get timerActive => 'Időzítő aktív';
 	@override String playbackWillPauseIn({required Object duration}) => 'A lejátszás ${duration} múlva szünetel';
 	@override String get sleepTimerEndOfVideo => 'Jelenlegi videó vége';
-	@override String get sleepTimerStopAtHeader => 'Leállítás ekkor';
 	@override String get sleepTimerDurationHeader => 'Időzítő';
 	@override String get playbackWillPauseAtEnd => 'A lejátszás szünetel a videó végén';
 	@override String get stillWatching => 'Még nézed?';
@@ -4204,10 +4202,8 @@ extension on TranslationsHu {
 			'videoControls.stretch' => 'Nyújtás',
 			'videoControls.lockRotation' => 'Forgatás zárolása',
 			'videoControls.unlockRotation' => 'Forgatás feloldása',
-			'videoControls.timerActive' => 'Időzítő aktív',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'A lejátszás ${duration} múlva szünetel',
 			'videoControls.sleepTimerEndOfVideo' => 'Jelenlegi videó vége',
-			'videoControls.sleepTimerStopAtHeader' => 'Leállítás ekkor',
 			'videoControls.sleepTimerDurationHeader' => 'Időzítő',
 			'videoControls.playbackWillPauseAtEnd' => 'A lejátszás szünetel a videó végén',
 			'videoControls.stillWatching' => 'Még nézed?',
@@ -4467,10 +4463,10 @@ extension on TranslationsHu {
 			'connections.sessionExpiredOne' => ({required Object name}) => 'A(z) ${name} munkamenete lejárt',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} szerver munkamenete lejárt',
 			'connections.accessDeniedOne' => ({required Object name}) => 'A(z) ${name} megtagadta a hozzáférést ettől a fióktól',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} szerver megtagadta a hozzáférést ettől a fióktól',
 			'connections.signInAgain' => 'Bejelentkezés újra',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'A(z) ${product} kapcsolat szerkesztése',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => 'Adjon hozzá vagy távolítson el URL-eket a(z) ${serverName} esetén. A lgscobra.xyz a legkisebb késleltetésű, elérhető URL-t fogja használni.',
 			'accountPreferences.sectionTitle' => 'Fiókbeállítások',
@@ -4981,10 +4977,10 @@ extension on TranslationsHu {
 			'liveTv.recordingScheduled' => 'Felvétel ütemezve',
 			'liveTv.alreadyScheduled' => 'Ez a műsor már ütemezve van',
 			'liveTv.dvrAdminRequired' => 'A DVR beállításokhoz adminisztrátori fiók szükséges',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Nem sikerült a felvétel ütemezése',
 			'liveTv.recordingTargetMissing' => 'Nem sikerült meghatározni a felvételi könyvtárat',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => 'A felvétel nem érhető el ehhez a műsorhoz',
 			'liveTv.recordingCancelled' => 'Felvétel megszakítva',
 			'liveTv.recordingRuleDeleted' => 'Felvételi szabály törölve',
@@ -5495,10 +5491,10 @@ extension on TranslationsHu {
 			'performanceOverlay.primaries' => 'Elsődleges színek',
 			'performanceOverlay.transfer' => 'Átvitel',
 			'performanceOverlay.renderFps' => 'Renderelési FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Kijelző-FPS',
 			'performanceOverlay.avSync' => 'A/V-szinkron',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dropped' => 'Eldobva',
 			'performanceOverlay.dvRpus' => 'DV RPU-k',
 			'performanceOverlay.dvRpuAverage' => 'DV RPU-átlag',

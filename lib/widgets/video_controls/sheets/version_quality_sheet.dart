@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:material_symbols_icons/symbols.dart';
-import 'package:plezy/widgets/app_icon.dart';
 
 import '../../../i18n/strings.g.dart';
 import '../../../media/media_version.dart';
 import '../../../models/transcode_quality_preset.dart';
 import '../../../utils/quality_preset_labels.dart';
-import '../../../widgets/focusable_list_tile.dart';
 import '../../../widgets/overlay_sheet.dart';
+import 'player_card_parts.dart';
 import 'sheet_selection_column.dart';
-import 'sheet_split_columns.dart';
 
 String versionQualityPickerTitle({required bool showVersions, required bool showQuality}) {
   return showQuality
@@ -46,35 +43,34 @@ class VersionQualityPicker extends StatelessWidget {
     final showVersions = availableVersions.length > 1;
     final showQuality = serverSupportsTranscoding;
 
-    final qualityColumn = FocusTraversalGroup(
-      child: _QualityColumn(
-        selected: selectedQualityPreset,
-        enabledForTranscoding: serverSupportsTranscoding,
-        sourceBitrateKbps: _sourceBitrateKbps(),
-        sourceDurationMs: sourceDurationMs,
-        sourceSizeBytes: _sourceSizeBytes(),
-        onSelected: (preset) {
-          OverlaySheetController.of(context).close();
-          onQualitySelected(preset);
-        },
-        showHeader: showVersions,
-      ),
+    final qualityColumn = _QualityColumn(
+      selected: selectedQualityPreset,
+      enabledForTranscoding: serverSupportsTranscoding,
+      sourceBitrateKbps: _sourceBitrateKbps(),
+      sourceDurationMs: sourceDurationMs,
+      sourceSizeBytes: _sourceSizeBytes(),
+      onSelected: (preset) {
+        OverlaySheetController.of(context).close();
+        onQualitySelected(preset);
+      },
     );
 
-    final versionColumn = FocusTraversalGroup(
-      child: _VersionColumn(
-        versions: availableVersions,
-        selectedIndex: selectedMediaIndex,
-        onSelected: (index) {
-          OverlaySheetController.of(context).close();
-          onVersionSelected(index);
-        },
-        showHeader: showQuality,
-      ),
+    final versionColumn = _VersionColumn(
+      versions: availableVersions,
+      selectedIndex: selectedMediaIndex,
+      onSelected: (index) {
+        OverlaySheetController.of(context).close();
+        onVersionSelected(index);
+      },
     );
 
     if (showVersions && showQuality) {
-      return SheetSplitColumns(start: versionColumn, end: qualityColumn);
+      return PlayerCardPair(
+        startLabel: t.videoControls.versionColumnHeader,
+        endLabel: t.videoControls.qualityColumnHeader,
+        start: versionColumn,
+        end: qualityColumn,
+      );
     } else if (showVersions) {
       return versionColumn;
     } else {
@@ -111,28 +107,21 @@ class _VersionColumn extends StatelessWidget {
   final List<MediaVersion> versions;
   final int selectedIndex;
   final ValueChanged<int> onSelected;
-  final bool showHeader;
 
-  const _VersionColumn({
-    required this.versions,
-    required this.selectedIndex,
-    required this.onSelected,
-    required this.showHeader,
-  });
+  const _VersionColumn({required this.versions, required this.selectedIndex, required this.onSelected});
 
   @override
   Widget build(BuildContext context) {
     return SheetSelectionColumn(
-      headerLabel: showHeader ? t.videoControls.versionColumnHeader : null,
       itemCount: versions.length,
       initialIndex: selectedIndex,
       itemBuilder: (context, index, scope) {
         final version = versions[index];
         final isSelected = index == selectedIndex;
-        return _SelectionTile(
+        return PlayerCardOption(
           key: scope.keyFor(index),
           label: version.displayLabel,
-          isSelected: isSelected,
+          selected: isSelected,
           onTap: () => onSelected(index),
         );
       },
@@ -147,7 +136,6 @@ class _QualityColumn extends StatelessWidget {
   final int? sourceDurationMs;
   final int? sourceSizeBytes;
   final ValueChanged<TranscodeQualityPreset> onSelected;
-  final bool showHeader;
 
   const _QualityColumn({
     required this.selected,
@@ -156,7 +144,6 @@ class _QualityColumn extends StatelessWidget {
     required this.sourceDurationMs,
     required this.sourceSizeBytes,
     required this.onSelected,
-    required this.showHeader,
   });
 
   @override
@@ -164,7 +151,6 @@ class _QualityColumn extends StatelessWidget {
     final presets = TranscodeQualityPreset.displayOrder;
 
     return SheetSelectionColumn(
-      headerLabel: showHeader ? t.videoControls.qualityColumnHeader : null,
       itemCount: presets.length,
       initialIndex: presets.indexOf(selected),
       itemBuilder: (context, index, scope) {
@@ -173,67 +159,21 @@ class _QualityColumn extends StatelessWidget {
         final isOriginal = preset.isOriginal;
         final enabled = isOriginal || enabledForTranscoding;
 
-        final trailing = qualityPresetSizeEstimate(
+        final note = qualityPresetSizeEstimate(
           preset: preset,
           sourceBitrateKbps: sourceBitrateKbps,
           sourceDurationMs: sourceDurationMs,
           sourceSizeBytes: sourceSizeBytes,
         );
 
-        return _SelectionTile(
+        return PlayerCardOption(
           key: scope.keyFor(index),
           label: qualityPresetLabel(preset, sourceBitrateKbps: sourceBitrateKbps),
-          trailingText: trailing,
-          isSelected: isSelected,
-          enabled: enabled,
+          note: note,
+          selected: isSelected,
           onTap: enabled ? () => onSelected(preset) : null,
         );
       },
-    );
-  }
-}
-
-class _SelectionTile extends StatelessWidget {
-  final String label;
-  final String? trailingText;
-  final bool isSelected;
-  final bool enabled;
-  final VoidCallback? onTap;
-
-  const _SelectionTile({
-    super.key,
-    required this.label,
-    this.trailingText,
-    required this.isSelected,
-    this.enabled = true,
-    this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final primary = scheme.primary;
-    final disabledColor = scheme.onSurface.withValues(alpha: 0.38);
-    final titleColor = !enabled ? disabledColor : (isSelected ? primary : null);
-    final trailingColor = !enabled ? disabledColor : scheme.onSurfaceVariant;
-
-    final hasText = trailingText != null && trailingText!.isNotEmpty;
-    final trailing = (hasText || isSelected)
-        ? Row(
-            mainAxisSize: .min,
-            children: [
-              if (hasText) Text(trailingText!, style: TextStyle(color: trailingColor)),
-              if (hasText && isSelected) const SizedBox(width: 8),
-              if (isSelected) AppIcon(Symbols.check_rounded, fill: 1, color: primary),
-            ],
-          )
-        : null;
-
-    return FocusableListTile(
-      title: Text(label, style: TextStyle(color: titleColor)),
-      trailing: trailing,
-      enabled: enabled,
-      onTap: onTap,
     );
   }
 }

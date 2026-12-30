@@ -951,10 +951,8 @@ class _Translations$videoControls$az extends Translations$videoControls$en {
 	@override String get stretch => 'Gərmək';
 	@override String get lockRotation => 'Dönməni kilidlə';
 	@override String get unlockRotation => 'Dönmə kilidini aç';
-	@override String get timerActive => 'Taymer aktivdir';
 	@override String playbackWillPauseIn({required Object duration}) => 'Oynatma ${duration} sonra fasilə olunacaq';
 	@override String get sleepTimerEndOfVideo => 'Cari videonun sonu';
-	@override String get sleepTimerStopAtHeader => 'Dayanma vaxtı';
 	@override String get sleepTimerDurationHeader => 'Taymer';
 	@override String get playbackWillPauseAtEnd => 'Oynatma bu videonun sonunda fasilə olunacaq';
 	@override String get stillWatching => 'Hələ də baxırsınız?';
@@ -4204,10 +4202,8 @@ extension on TranslationsAz {
 			'videoControls.stretch' => 'Gərmək',
 			'videoControls.lockRotation' => 'Dönməni kilidlə',
 			'videoControls.unlockRotation' => 'Dönmə kilidini aç',
-			'videoControls.timerActive' => 'Taymer aktivdir',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'Oynatma ${duration} sonra fasilə olunacaq',
 			'videoControls.sleepTimerEndOfVideo' => 'Cari videonun sonu',
-			'videoControls.sleepTimerStopAtHeader' => 'Dayanma vaxtı',
 			'videoControls.sleepTimerDurationHeader' => 'Taymer',
 			'videoControls.playbackWillPauseAtEnd' => 'Oynatma bu videonun sonunda fasilə olunacaq',
 			'videoControls.stillWatching' => 'Hələ də baxırsınız?',
@@ -4467,10 +4463,10 @@ extension on TranslationsAz {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} üçün seansın vaxtı bitdi',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} server üçün seansın vaxtı bitdi',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} bu hesaba girişi rədd etdi',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} server bu hesaba girişi rədd etdi',
 			'connections.signInAgain' => 'Yenidən daxil ol',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} qoşulmasını düzəliş et',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => '${serverName} üçün URL-lər əlavə edin və ya silin. lgscobra.xyz əlçatan olan ən aşağı gecikməli URL-i istifadə edəcək.',
 			'accountPreferences.sectionTitle' => 'Hesab tərcihləri',
@@ -4981,10 +4977,10 @@ extension on TranslationsAz {
 			'liveTv.recordingScheduled' => 'Yazma planlaşdırıldı',
 			'liveTv.alreadyScheduled' => 'Bu proqram artıq planlaşdırılıb',
 			'liveTv.dvrAdminRequired' => 'DVR tənzimləmələri inzibatçı hesabı tələb edir',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Yazma planlaşdırıla bilmədi',
 			'liveTv.recordingTargetMissing' => 'Yazma kitabxanası müəyyən edilə bilmədi',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => 'Bu proqram üçün yazma əlçatan deyil',
 			'liveTv.recordingCancelled' => 'Yazma ləğv edildi',
 			'liveTv.recordingRuleDeleted' => 'Yazma qaydası silindi',
@@ -5495,10 +5491,10 @@ extension on TranslationsAz {
 			'performanceOverlay.primaries' => 'Əsas rənglər',
 			'performanceOverlay.transfer' => 'Ötürmə',
 			'performanceOverlay.renderFps' => 'Emal FPS-i',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Ekran FPS-i',
 			'performanceOverlay.avSync' => 'A/V Eyniləşdirilməsi',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dropped' => 'İtirilmiş kadrlar',
 			'performanceOverlay.dvRpus' => 'DV RPU-ları',
 			'performanceOverlay.dvRpuAverage' => 'DV RPU Ort.',

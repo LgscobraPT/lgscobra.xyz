@@ -980,10 +980,8 @@ class _Translations$videoControls$pt_PT extends Translations$videoControls$pt {
 	@override String get stretch => 'Esticar';
 	@override String get lockRotation => 'Bloquear rotação';
 	@override String get unlockRotation => 'Desbloquear rotação';
-	@override String get timerActive => 'Temporizador ativo';
 	@override String playbackWillPauseIn({required Object duration}) => 'A reprodução será pausada dentro de ${duration}';
 	@override String get sleepTimerEndOfVideo => 'Fim do vídeo atual';
-	@override String get sleepTimerStopAtHeader => 'Parar em';
 	@override String get sleepTimerDurationHeader => 'Temporizador';
 	@override String get playbackWillPauseAtEnd => 'A reprodução será pausada no final deste vídeo';
 	@override String get stillWatching => 'Ainda está a ver?';
@@ -2342,6 +2340,16 @@ class _Translations$videoSettings$pt_PT extends Translations$videoSettings$pt {
 	@override String get audioOutputStereo => 'Estéreo';
 	@override String get audioNormalization => 'Normalizar intensidade sonora';
 	@override String get audioNormalizationDisablesPassthrough => 'Descodifica o áudio para PCM; a passagem direta fica desativada enquanto esta opção estiver ativa';
+	@override String get on => 'Ligado';
+	@override String get playback => 'Reprodução';
+	@override String get picture => 'Imagem';
+	@override String get sound => 'Som';
+	@override String get moreSpeeds => 'Mais velocidades';
+	@override String get fewerSpeeds => 'Menos velocidades';
+	@override String get fit => 'Ajustar';
+	@override String get fill => 'Preencher';
+	@override String get subtitleSize => 'Tamanho das legendas';
+	@override String get subtitleTiming => 'Tempo das legendas';
 }
 
 // Path: performanceOverlay
@@ -4558,10 +4566,8 @@ extension on TranslationsPtPt {
 			'videoControls.stretch' => 'Esticar',
 			'videoControls.lockRotation' => 'Bloquear rotação',
 			'videoControls.unlockRotation' => 'Desbloquear rotação',
-			'videoControls.timerActive' => 'Temporizador ativo',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'A reprodução será pausada dentro de ${duration}',
 			'videoControls.sleepTimerEndOfVideo' => 'Fim do vídeo atual',
-			'videoControls.sleepTimerStopAtHeader' => 'Parar em',
 			'videoControls.sleepTimerDurationHeader' => 'Temporizador',
 			'videoControls.playbackWillPauseAtEnd' => 'A reprodução será pausada no final deste vídeo',
 			'videoControls.stillWatching' => 'Ainda está a ver?',
@@ -4798,10 +4804,10 @@ extension on TranslationsPtPt {
 			'profiles.connectionAs' => ({required Object displayName}) => 'como ${displayName}',
 			'profiles.makeDefault' => 'Definir como predefinida',
 			'profiles.removeConnection' => 'Remover',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.profileRenamed' => 'Perfil renomeado.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Adicionar a ${displayName}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowExplain' => 'Use a ligação de outro perfil. Os perfis protegidos por PIN exigem o PIN.',
 			'profiles.borrowEmpty' => 'Nenhuma ligação disponível ainda.',
 			'profiles.borrowEmptySubtitle' => 'Primeiro, ligue o Plex, o Jellyfin ou o Emby a outro perfil.',
@@ -5312,10 +5318,10 @@ extension on TranslationsPtPt {
 			'watchlist.connectMessage' => ({required Object user}) => 'Para pedires títulos, confirma uma vez a palavra-passe de ${user}.',
 			'watchlist.connectAction' => 'Ativar',
 			'watchlist.connectFailed' => 'Não foi possível chegar aos pedidos. Tenta outra vez.',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.connectNeeded' => 'Para procurar além do servidor é preciso ativar os pedidos.',
 			'watchlist.importTitle' => 'Importar uma lista',
+			_ => null,
+		} ?? switch (path) {
 			'watchlist.importIntro' => 'Traz de outro site o que queres ver. A lista de lá fica como está.',
 			'watchlist.fromFile' => 'De um ficheiro',
 			'watchlist.userName' => ({required Object site}) => 'O teu nome no ${site}, ou um link para o teu perfil',
@@ -5826,10 +5832,10 @@ extension on TranslationsPtPt {
 			'downloads.activeSyncRules' => 'Regras de sincronização',
 			'downloads.noSyncRules' => 'Nenhuma regra de sincronização',
 			'downloads.manageSyncRule' => 'Gerir sincronização',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.editEpisodeCount' => 'Número de episódios',
 			'downloads.editSyncFilter' => 'Filtro de sincronização',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.syncAllItems' => 'A sincronizar todos os itens',
 			'downloads.syncUnwatchedItems' => 'A sincronizar itens não vistos',
 			'downloads.syncRuleServerContext' => ({required Object server, required Object status}) => 'Servidor: ${server} • ${status}',
@@ -5991,6 +5997,16 @@ extension on TranslationsPtPt {
 			'videoSettings.audioOutputStereo' => 'Estéreo',
 			'videoSettings.audioNormalization' => 'Normalizar intensidade sonora',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Descodifica o áudio para PCM; a passagem direta fica desativada enquanto esta opção estiver ativa',
+			'videoSettings.on' => 'Ligado',
+			'videoSettings.playback' => 'Reprodução',
+			'videoSettings.picture' => 'Imagem',
+			'videoSettings.sound' => 'Som',
+			'videoSettings.moreSpeeds' => 'Mais velocidades',
+			'videoSettings.fewerSpeeds' => 'Menos velocidades',
+			'videoSettings.fit' => 'Ajustar',
+			'videoSettings.fill' => 'Preencher',
+			'videoSettings.subtitleSize' => 'Tamanho das legendas',
+			'videoSettings.subtitleTiming' => 'Tempo das legendas',
 			'performanceOverlay.color' => 'Cor',
 			'performanceOverlay.performance' => 'Desempenho',
 			'performanceOverlay.buffer' => 'Buffer',
@@ -6332,6 +6348,8 @@ extension on TranslationsPtPt {
 			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} hora', other: '${n} horas', ), 
 			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} filme', other: '${n} filmes', ), 
 			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio', other: '${n} episódios', ), 
+			_ => null,
+		} ?? switch (path) {
 			'yearReview.fullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'É ${n} dia e noite inteiro.', other: 'São ${n} dias e noites inteiros.', ), 
 			'yearReview.busiestMonth' => ({required Object month}) => 'O teu maior mês foi ${month}',
 			'yearReview.inMonth' => ({required Object time}) => '${time} em frente ao ecrã',
@@ -6340,8 +6358,6 @@ extension on TranslationsPtPt {
 			'yearReview.topGenre' => ({required Object genre}) => 'Sobretudo ${genre}',
 			'yearReview.summary' => ({required Object name, required Object year}) => '${name}, ${year}',
 			'yearReview.summaryAll' => ({required Object name}) => '${name}, até agora',
-			_ => null,
-		} ?? switch (path) {
 			'yearReview.howCounted' => 'Contado a partir da última vez que cada título foi visto. Os títulos que já não estão no servidor ficam de fora.',
 			'yearReview.empty' => 'Ainda não há nada aqui',
 			'yearReview.emptyHint' => 'Os filmes e episódios aparecem aqui depois de os veres.',

@@ -951,10 +951,8 @@ class _Translations$videoControls$kk extends Translations$videoControls$en {
 	@override String get stretch => 'Созу';
 	@override String get lockRotation => 'Бұрылысты бұғаттау';
 	@override String get unlockRotation => 'Бұрылысты бұғаттаудан шығару';
-	@override String get timerActive => 'Таймер белсенді';
 	@override String playbackWillPauseIn({required Object duration}) => 'Ойнату ${duration} кейін кідіртіледі';
 	@override String get sleepTimerEndOfVideo => 'Ағымдағы видеоның соңы';
-	@override String get sleepTimerStopAtHeader => 'Тоқтату уақыты';
 	@override String get sleepTimerDurationHeader => 'Таймер';
 	@override String get playbackWillPauseAtEnd => 'Ойнату осы видеоның соңында кідіртіледі';
 	@override String get stillWatching => 'Әлі де көріп отырсыз ба?';
@@ -4204,10 +4202,8 @@ extension on TranslationsKk {
 			'videoControls.stretch' => 'Созу',
 			'videoControls.lockRotation' => 'Бұрылысты бұғаттау',
 			'videoControls.unlockRotation' => 'Бұрылысты бұғаттаудан шығару',
-			'videoControls.timerActive' => 'Таймер белсенді',
 			'videoControls.playbackWillPauseIn' => ({required Object duration}) => 'Ойнату ${duration} кейін кідіртіледі',
 			'videoControls.sleepTimerEndOfVideo' => 'Ағымдағы видеоның соңы',
-			'videoControls.sleepTimerStopAtHeader' => 'Тоқтату уақыты',
 			'videoControls.sleepTimerDurationHeader' => 'Таймер',
 			'videoControls.playbackWillPauseAtEnd' => 'Ойнату осы видеоның соңында кідіртіледі',
 			'videoControls.stillWatching' => 'Әлі де көріп отырсыз ба?',
@@ -4467,10 +4463,10 @@ extension on TranslationsKk {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} үшін сеанс мерзімі өтті',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} сервер үшін сеанс мерзімі өтті',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} бұл тіркелгіге кіруден бас тартты',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} сервер бұл тіркелгіге кіруден бас тартты',
 			'connections.signInAgain' => 'Қайтадан кіру',
+			_ => null,
+		} ?? switch (path) {
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} қосылымын өңдеу',
 			'connections.editMediaBrowserIntro' => ({required Object serverName}) => '${serverName} үшін URL мекенжайларды қосыңыз немесе өшіріңіз. lgscobra.xyz ең төмен кідірісі бар қолжетімді URL мекенжайды пайдаланады.',
 			'accountPreferences.sectionTitle' => 'Тіркелгі баптаулары',
@@ -4981,10 +4977,10 @@ extension on TranslationsKk {
 			'liveTv.recordingScheduled' => 'Жазу жоспарланды',
 			'liveTv.alreadyScheduled' => 'Бұл бағдарлама бұрыннан жоспарланған',
 			'liveTv.dvrAdminRequired' => 'DVR баптаулары администратор құқығын талап етеді',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Жазуды жоспарлау мүмкін болмады',
 			'liveTv.recordingTargetMissing' => 'Жазатын кітапхана анықталмады',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordNotAvailable' => 'Бұл бағдарламаны жазу мүмкін емес',
 			'liveTv.recordingCancelled' => 'Жазу тоқтатылды',
 			'liveTv.recordingRuleDeleted' => 'Жазу ережесі өшірілді',
@@ -5495,10 +5491,10 @@ extension on TranslationsKk {
 			'performanceOverlay.primaries' => 'Негізгі түстер',
 			'performanceOverlay.transfer' => 'Беріліс',
 			'performanceOverlay.renderFps' => 'Рендер FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Дисплей FPS',
 			'performanceOverlay.avSync' => 'A/V синхрондау',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dropped' => 'Өткізілген кадрлар',
 			'performanceOverlay.dvRpus' => 'DV RPU-лар',
 			'performanceOverlay.dvRpuAverage' => 'DV RPU Орт.',

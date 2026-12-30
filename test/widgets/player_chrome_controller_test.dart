@@ -282,6 +282,19 @@ void main() {
       expect(notifications, 0);
     });
 
+    test('a pointer on a card that lies over the player has not left it', () {
+      final controller = PlayerChromeController();
+      addTearDown(controller.dispose);
+
+      controller.hold(PlayerChromeHold.card);
+      controller.hideForPointerExit();
+      expect(controller.controlsVisible, isTrue);
+
+      controller.release(PlayerChromeHold.card);
+      controller.hideForPointerExit();
+      expect(controller.controlsVisible, isFalse);
+    });
+
     testWidgets('interaction region shows on hover and hides on exit', (tester) async {
       final controller = PlayerChromeController();
       addTearDown(controller.dispose);

@@ -110,8 +110,12 @@ String formatDurationTimestamp(Duration duration) {
 ///
 /// Used for: audio sync sheet, sync offset controls.
 String formatSyncOffset(double offsetMs) {
-  final sign = offsetMs >= 0 ? '+' : '-';
   final absMs = offsetMs.abs().round();
+  final sign = absMs == 0
+      ? ''
+      : offsetMs > 0
+      ? '+'
+      : '-';
   final durationLocale = _getDurationLocale();
 
   if (absMs >= 10_000) {
