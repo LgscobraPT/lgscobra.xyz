@@ -40,6 +40,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$nl cinema = _Translations$cinema$nl._(_root);
+	@override late final _Translations$whatNext$nl whatNext = _Translations$whatNext$nl._(_root);
 	@override late final _Translations$app$nl app = _Translations$app$nl._(_root);
 	@override late final _Translations$appIcon$nl appIcon = _Translations$appIcon$nl._(_root);
 	@override late final _Translations$auth$nl auth = _Translations$auth$nl._(_root);
@@ -107,6 +108,24 @@ class _Translations$cinema$nl extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Trailers op titelpagina\'s';
 	@override String get autoplayTrailersHint => 'Speel een fragment of de trailer af in het beeld als je een film, serie of anime opent';
+}
+
+// Path: whatNext
+class _Translations$whatNext$nl extends Translations$whatNext$en {
+	_Translations$whatNext$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Je keek naar';
+	@override String get sequel => 'Het verhaal gaat verder';
+	@override String get saga => 'Uit dezelfde reeks';
+	@override String alike({required Object title}) => 'Als je ${title} goed vond';
+	@override String genre({required Object genre}) => 'Meer in ${genre}';
+	@override String director({required Object name}) => 'Ook van ${name}';
+	@override String cast({required Object name}) => 'Ook met ${name}';
+	@override String get watchlist => 'Op je kijklijst';
+	@override String get loved => 'Geweldig';
 }
 
 // Path: app
@@ -3486,6 +3505,15 @@ extension on TranslationsNl {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Trailers op titelpagina\'s',
 			'cinema.autoplayTrailersHint' => 'Speel een fragment of de trailer af in het beeld als je een film, serie of anime opent',
+			'whatNext.watched' => 'Je keek naar',
+			'whatNext.sequel' => 'Het verhaal gaat verder',
+			'whatNext.saga' => 'Uit dezelfde reeks',
+			'whatNext.alike' => ({required Object title}) => 'Als je ${title} goed vond',
+			'whatNext.genre' => ({required Object genre}) => 'Meer in ${genre}',
+			'whatNext.director' => ({required Object name}) => 'Ook van ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Ook met ${name}',
+			'whatNext.watchlist' => 'Op je kijklijst',
+			'whatNext.loved' => 'Geweldig',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'App-icoon',
 			'appIcon.defaultIcon' => 'Standaard',
@@ -3987,6 +4015,8 @@ extension on TranslationsNl {
 			'themeEditor.title' => 'Aangepast thema',
 			'themeEditor.startFrom' => 'Beginnen vanaf',
 			'themeEditor.startFromDescription' => 'Kopieer alle kleuren van een ander thema',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Kleuren',
 			'themeEditor.preview' => 'Voorbeeld',
 			'themeEditor.slots.bg' => 'Achtergrond',
@@ -3996,8 +4026,6 @@ extension on TranslationsNl {
 			'themeEditor.slots.textMuted' => 'Secundaire tekst',
 			'themeEditor.slots.accent' => 'Accent',
 			'themeEditor.opacity' => 'Dekking',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB of #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Uit andere thema\'s',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} van ${theme}',
@@ -4501,6 +4529,8 @@ extension on TranslationsNl {
 			'profiles.profileNameHint' => 'bijv. Gasten, Kinderen, Woonkamer',
 			'profiles.pinExplain' => 'Een viercijferige pincode is vereist om van profiel te wisselen.',
 			'profiles.continueButton' => 'Doorgaan',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'De pincodes komen niet overeen',
 			'profiles.tokenIdentityMismatch' => 'Het token van het Plex-profiel bleek bij een onverwachte server te horen',
 			'connections.sectionTitle' => 'Verbindingen',
@@ -4510,8 +4540,6 @@ extension on TranslationsNl {
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sessie verlopen voor ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Sessie verlopen voor ${count} servers',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} weigerde toegang voor dit account',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servers weigerden toegang voor dit account',
 			'connections.signInAgain' => 'Opnieuw aanmelden',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product}-verbinding bewerken',
@@ -5015,6 +5043,8 @@ extension on TranslationsNl {
 			'liveTv.recordingRules' => 'Opnameregels',
 			'liveTv.noScheduledRecordings' => 'Geen geplande opnames',
 			'liveTv.manageRecording' => 'Opname beheren',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Opname annuleren',
 			'liveTv.cancelRecordingTitle' => 'Deze opname annuleren?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} wordt niet meer opgenomen.',
@@ -5024,8 +5054,6 @@ extension on TranslationsNl {
 			'liveTv.recordingScheduled' => 'Opname gepland',
 			'liveTv.alreadyScheduled' => 'Dit programma is al gepland',
 			'liveTv.dvrAdminRequired' => 'DVR-instellingen vereisen een beheerdersaccount',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Kon opname niet plannen',
 			'liveTv.recordingTargetMissing' => 'Kon opnamebibliotheek niet bepalen',
 			'liveTv.recordNotAvailable' => 'Opname niet beschikbaar voor dit programma',
@@ -5529,6 +5557,8 @@ extension on TranslationsNl {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10-basislaag',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG-basislaag',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR-basislaag',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU-reshaping (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'P7-conv.',
 			'performanceOverlay.sampleRate' => 'Samplefrequentie',
@@ -5538,8 +5568,6 @@ extension on TranslationsNl {
 			'performanceOverlay.primaries' => 'Primaire kleuren',
 			'performanceOverlay.transfer' => 'Overdracht',
 			'performanceOverlay.renderFps' => 'Render-FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Scherm-FPS',
 			'performanceOverlay.avSync' => 'A/V-sync',
 			'performanceOverlay.dropped' => 'Gedropt',

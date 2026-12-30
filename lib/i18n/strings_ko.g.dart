@@ -40,6 +40,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$ko cinema = _Translations$cinema$ko._(_root);
+	@override late final _Translations$whatNext$ko whatNext = _Translations$whatNext$ko._(_root);
 	@override late final _Translations$app$ko app = _Translations$app$ko._(_root);
 	@override late final _Translations$appIcon$ko appIcon = _Translations$appIcon$ko._(_root);
 	@override late final _Translations$auth$ko auth = _Translations$auth$ko._(_root);
@@ -107,6 +108,24 @@ class _Translations$cinema$ko extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => '작품 페이지 예고편';
 	@override String get autoplayTrailersHint => '영화, 시리즈, 애니메이션을 열면 이미지에서 일부 장면이나 예고편을 재생합니다';
+}
+
+// Path: whatNext
+class _Translations$whatNext$ko extends Translations$whatNext$en {
+	_Translations$whatNext$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => '시청함';
+	@override String get sequel => '이야기는 계속됩니다';
+	@override String get saga => '같은 시리즈';
+	@override String alike({required Object title}) => '${title} 좋아하셨다면';
+	@override String genre({required Object genre}) => '${genre} 더 보기';
+	@override String director({required Object name}) => '${name} 감독의 다른 작품';
+	@override String cast({required Object name}) => '${name} 출연작';
+	@override String get watchlist => '내 관심 목록';
+	@override String get loved => '정말 좋았어요';
 }
 
 // Path: app
@@ -3474,6 +3493,15 @@ extension on TranslationsKo {
 		return switch (path) {
 			'cinema.autoplayTrailers' => '작품 페이지 예고편',
 			'cinema.autoplayTrailersHint' => '영화, 시리즈, 애니메이션을 열면 이미지에서 일부 장면이나 예고편을 재생합니다',
+			'whatNext.watched' => '시청함',
+			'whatNext.sequel' => '이야기는 계속됩니다',
+			'whatNext.saga' => '같은 시리즈',
+			'whatNext.alike' => ({required Object title}) => '${title} 좋아하셨다면',
+			'whatNext.genre' => ({required Object genre}) => '${genre} 더 보기',
+			'whatNext.director' => ({required Object name}) => '${name} 감독의 다른 작품',
+			'whatNext.cast' => ({required Object name}) => '${name} 출연작',
+			'whatNext.watchlist' => '내 관심 목록',
+			'whatNext.loved' => '정말 좋았어요',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => '앱 아이콘',
 			'appIcon.defaultIcon' => '기본',
@@ -3975,6 +4003,8 @@ extension on TranslationsKo {
 			'themeEditor.title' => '사용자 지정 테마',
 			'themeEditor.startFrom' => '기반 테마',
 			'themeEditor.startFromDescription' => '다른 테마의 모든 색상을 복사합니다',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => '색상',
 			'themeEditor.preview' => '미리보기',
 			'themeEditor.slots.bg' => '배경',
@@ -3984,8 +4014,6 @@ extension on TranslationsKo {
 			'themeEditor.slots.textMuted' => '보조 텍스트',
 			'themeEditor.slots.accent' => '강조색',
 			'themeEditor.opacity' => '불투명도',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB 또는 #AARRGGBB',
 			'themeEditor.fromOtherThemes' => '다른 테마에서',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} ${color}',
@@ -4489,6 +4517,8 @@ extension on TranslationsKo {
 			'profiles.profileNameHint' => '예: 손님, 어린이, 가족실',
 			'profiles.pinExplain' => '프로필 전환에는 4자리 PIN이 필요합니다.',
 			'profiles.continueButton' => '계속',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PIN이 일치하지 않습니다',
 			'profiles.tokenIdentityMismatch' => 'Plex 프로필 토큰이 예상과 다른 서버로 확인되었습니다',
 			'connections.sectionTitle' => '연결',
@@ -4498,8 +4528,6 @@ extension on TranslationsKo {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name}의 세션이 만료되었습니다',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count}개 서버의 세션이 만료되었습니다',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name}에서 이 계정의 접근을 거부했습니다',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count}개 서버에서 이 계정의 접근을 거부했습니다',
 			'connections.signInAgain' => '다시 로그인',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} 연결 편집',
@@ -5003,6 +5031,8 @@ extension on TranslationsKo {
 			'liveTv.recordingRules' => '녹화 규칙',
 			'liveTv.noScheduledRecordings' => '예약된 녹화 없음',
 			'liveTv.manageRecording' => '녹화 관리',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecording' => '녹화 취소',
 			'liveTv.cancelRecordingTitle' => '이 녹화를 취소할까요?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title}이(가) 더 이상 녹화되지 않습니다.',
@@ -5012,8 +5042,6 @@ extension on TranslationsKo {
 			'liveTv.recordingScheduled' => '녹화 예약됨',
 			'liveTv.alreadyScheduled' => '이 프로그램은 이미 예약되어 있습니다',
 			'liveTv.dvrAdminRequired' => 'DVR 설정은 관리자 계정이 필요합니다',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => '녹화를 예약할 수 없습니다',
 			'liveTv.recordingTargetMissing' => '녹화 라이브러리를 확인할 수 없습니다',
 			'liveTv.recordNotAvailable' => '이 프로그램은 녹화할 수 없습니다',
@@ -5517,6 +5545,8 @@ extension on TranslationsKo {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10 베이스 레이어',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG 베이스 레이어',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR 베이스 레이어',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU 리셰이핑 (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'P7 변환',
 			'performanceOverlay.sampleRate' => '샘플 레이트',
@@ -5526,8 +5556,6 @@ extension on TranslationsKo {
 			'performanceOverlay.primaries' => '원색',
 			'performanceOverlay.transfer' => '전송',
 			'performanceOverlay.renderFps' => '렌더 FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => '디스플레이 FPS',
 			'performanceOverlay.avSync' => 'A/V 동기화',
 			'performanceOverlay.dropped' => '드롭됨',

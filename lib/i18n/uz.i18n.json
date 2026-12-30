@@ -15,6 +15,17 @@
     "autoplayTrailers": "Sahifalarda treylerlar",
     "autoplayTrailersHint": "Film, serial yoki anime ochilganda rasmda parcha yoki treylerni ijro etish"
   },
+  "whatNext": {
+    "watched": "Siz koʻrdingiz",
+    "sequel": "Hikoya davom etadi",
+    "saga": "Oʻsha turkumdan",
+    "alike": "${title} yoqqan boʻlsa",
+    "genre": "${genre} janrida yana",
+    "director": "Oʻsha rejissyor: ${name}",
+    "cast": "Oʻsha aktyor: ${name}",
+    "watchlist": "Roʻyxatingizda",
+    "loved": "Juda yoqdi"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },

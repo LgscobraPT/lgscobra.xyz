@@ -375,7 +375,6 @@ class StageDetails extends StatelessWidget {
         ? 'S${item.parentIndex} E${item.index} · ${item.title ?? ''}'
         : null;
     final summary = item.summary;
-    final minutesLeft = fresh.hasActiveProgress ? ((fresh.durationMs! - fresh.viewOffsetMs!) / 60000).round() : null;
     final titleAlignment = centered ? Alignment.bottomCenter : Alignment.bottomLeft;
     final textAlign = centered ? TextAlign.center : TextAlign.start;
     final buttonHeight = centered ? 46.0 : 52.0;
@@ -440,15 +439,7 @@ class StageDetails extends StatelessWidget {
                 children: [
                   const AppIcon(Symbols.play_arrow_rounded, fill: 1, size: 28),
                   const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      minutesLeft == null
-                          ? t.common.play
-                          : '${t.common.resume} · ${t.discover.minutesLeft(minutes: minutesLeft)}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
+                  Flexible(child: Text(playLabelOf(fresh), maxLines: 1, overflow: TextOverflow.ellipsis)),
                 ],
               ),
             ),
@@ -462,6 +453,14 @@ class StageDetails extends StatelessWidget {
       ],
     );
   }
+}
+
+/// What the main button says: play, or how much is left of a title that was
+/// stopped half-way.
+String playLabelOf(MediaItem item) {
+  if (!item.hasActiveProgress) return t.common.play;
+  final minutesLeft = ((item.durationMs! - item.viewOffsetMs!) / 60000).round();
+  return '${t.common.resume} · ${t.discover.minutesLeft(minutes: minutesLeft)}';
 }
 
 /// Rating, year, length, age rating and genres on one line.

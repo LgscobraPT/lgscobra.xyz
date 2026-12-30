@@ -41,6 +41,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 
 	// Translations
 	@override late final _Translations$cinema$zh_Hant cinema = _Translations$cinema$zh_Hant._(_root);
+	@override late final _Translations$whatNext$zh_Hant whatNext = _Translations$whatNext$zh_Hant._(_root);
 	@override late final _Translations$app$zh_Hant app = _Translations$app$zh_Hant._(_root);
 	@override late final _Translations$appIcon$zh_Hant appIcon = _Translations$appIcon$zh_Hant._(_root);
 	@override late final _Translations$auth$zh_Hant auth = _Translations$auth$zh_Hant._(_root);
@@ -108,6 +109,24 @@ class _Translations$cinema$zh_Hant extends Translations$cinema$zh {
 	// Translations
 	@override String get autoplayTrailers => '作品頁面預告片';
 	@override String get autoplayTrailersHint => '開啟電影、影集或動漫時，在畫面中播放片段或預告片';
+}
+
+// Path: whatNext
+class _Translations$whatNext$zh_Hant extends Translations$whatNext$zh {
+	_Translations$whatNext$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => '你看完了';
+	@override String get sequel => '故事仍在繼續';
+	@override String get saga => '同一系列';
+	@override String alike({required Object title}) => '如果你喜歡《${title}》';
+	@override String genre({required Object genre}) => '更多${genre}';
+	@override String director({required Object name}) => '同為 ${name} 執導';
+	@override String cast({required Object name}) => '同有 ${name} 演出';
+	@override String get watchlist => '在你的待看清單中';
+	@override String get loved => '很喜歡';
 }
 
 // Path: app
@@ -3475,6 +3494,15 @@ extension on TranslationsZhHant {
 		return switch (path) {
 			'cinema.autoplayTrailers' => '作品頁面預告片',
 			'cinema.autoplayTrailersHint' => '開啟電影、影集或動漫時，在畫面中播放片段或預告片',
+			'whatNext.watched' => '你看完了',
+			'whatNext.sequel' => '故事仍在繼續',
+			'whatNext.saga' => '同一系列',
+			'whatNext.alike' => ({required Object title}) => '如果你喜歡《${title}》',
+			'whatNext.genre' => ({required Object genre}) => '更多${genre}',
+			'whatNext.director' => ({required Object name}) => '同為 ${name} 執導',
+			'whatNext.cast' => ({required Object name}) => '同有 ${name} 演出',
+			'whatNext.watchlist' => '在你的待看清單中',
+			'whatNext.loved' => '很喜歡',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => '應用程式圖示',
 			'appIcon.defaultIcon' => '預設',
@@ -3976,6 +4004,8 @@ extension on TranslationsZhHant {
 			'themeEditor.title' => '自訂主題',
 			'themeEditor.startFrom' => '從現有主題開始',
 			'themeEditor.startFromDescription' => '從其他主題複製所有顏色',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => '顏色',
 			'themeEditor.preview' => '預覽',
 			'themeEditor.slots.bg' => '背景',
@@ -3985,8 +4015,6 @@ extension on TranslationsZhHant {
 			'themeEditor.slots.textMuted' => '次要文字',
 			'themeEditor.slots.accent' => '強調色',
 			'themeEditor.opacity' => '不透明度',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB 或 #AARRGGBB',
 			'themeEditor.fromOtherThemes' => '來自其他主題',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} ${color}',
@@ -4490,6 +4518,8 @@ extension on TranslationsZhHant {
 			'profiles.profileNameHint' => '例如：訪客、兒童、客廳',
 			'profiles.pinExplain' => '切換至此使用者設定檔時需要 4 位數 PIN 碼。',
 			'profiles.continueButton' => '繼續',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PIN 碼不符合',
 			'profiles.tokenIdentityMismatch' => 'Plex 使用者設定檔權杖解析到非預期的伺服器',
 			'connections.sectionTitle' => '連線',
@@ -4499,8 +4529,6 @@ extension on TranslationsZhHant {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} 的工作階段已過期',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} 個伺服器的工作階段已過期',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} 拒絕此帳戶存取',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} 台伺服器拒絕此帳戶存取',
 			'connections.signInAgain' => '重新登入',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '編輯 ${product} 連線',
@@ -5004,6 +5032,8 @@ extension on TranslationsZhHant {
 			'liveTv.recordingRules' => '錄製規則',
 			'liveTv.noScheduledRecordings' => '沒有排程的錄製任務',
 			'liveTv.manageRecording' => '管理錄製',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecording' => '取消錄製',
 			'liveTv.cancelRecordingTitle' => '取消此次錄製？',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '將不再錄製 ${title}。',
@@ -5013,8 +5043,6 @@ extension on TranslationsZhHant {
 			'liveTv.recordingScheduled' => '錄製已排程',
 			'liveTv.alreadyScheduled' => '此節目已安排排程錄製',
 			'liveTv.dvrAdminRequired' => 'DVR 設定需要管理員帳戶',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => '無法安排錄製任務',
 			'liveTv.recordingTargetMissing' => '無法確定錄製媒體庫',
 			'liveTv.recordNotAvailable' => '此節目無法錄製',
@@ -5518,6 +5546,8 @@ extension on TranslationsZhHant {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10 基礎層',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG 基礎層',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR 基礎層',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU 重塑（gpu-next）',
 			'performanceOverlay.p7Conversion' => 'P7 轉換',
 			'performanceOverlay.sampleRate' => '取樣率',
@@ -5527,8 +5557,6 @@ extension on TranslationsZhHant {
 			'performanceOverlay.primaries' => '基色',
 			'performanceOverlay.transfer' => '傳輸特性',
 			'performanceOverlay.renderFps' => '渲染 FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => '螢幕 FPS',
 			'performanceOverlay.avSync' => '影音同步（A/V Sync）',
 			'performanceOverlay.dropped' => '丟格數（Dropped）',

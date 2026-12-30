@@ -40,6 +40,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$da cinema = _Translations$cinema$da._(_root);
+	@override late final _Translations$whatNext$da whatNext = _Translations$whatNext$da._(_root);
 	@override late final _Translations$app$da app = _Translations$app$da._(_root);
 	@override late final _Translations$appIcon$da appIcon = _Translations$appIcon$da._(_root);
 	@override late final _Translations$auth$da auth = _Translations$auth$da._(_root);
@@ -107,6 +108,24 @@ class _Translations$cinema$da extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Trailere på titelsider';
 	@override String get autoplayTrailersHint => 'Afspil et klip eller en trailer i billedet, når du åbner en film, serie eller anime';
+}
+
+// Path: whatNext
+class _Translations$whatNext$da extends Translations$whatNext$en {
+	_Translations$whatNext$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Du så';
+	@override String get sequel => 'Historien fortsætter';
+	@override String get saga => 'Fra samme serie af film';
+	@override String alike({required Object title}) => 'Hvis du kunne lide ${title}';
+	@override String genre({required Object genre}) => 'Mere i ${genre}';
+	@override String director({required Object name}) => 'Også af ${name}';
+	@override String cast({required Object name}) => 'Også med ${name}';
+	@override String get watchlist => 'På din liste';
+	@override String get loved => 'Elskede den';
 }
 
 // Path: app
@@ -3486,6 +3505,15 @@ extension on TranslationsDa {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Trailere på titelsider',
 			'cinema.autoplayTrailersHint' => 'Afspil et klip eller en trailer i billedet, når du åbner en film, serie eller anime',
+			'whatNext.watched' => 'Du så',
+			'whatNext.sequel' => 'Historien fortsætter',
+			'whatNext.saga' => 'Fra samme serie af film',
+			'whatNext.alike' => ({required Object title}) => 'Hvis du kunne lide ${title}',
+			'whatNext.genre' => ({required Object genre}) => 'Mere i ${genre}',
+			'whatNext.director' => ({required Object name}) => 'Også af ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Også med ${name}',
+			'whatNext.watchlist' => 'På din liste',
+			'whatNext.loved' => 'Elskede den',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Appikon',
 			'appIcon.defaultIcon' => 'Standard',
@@ -3987,6 +4015,8 @@ extension on TranslationsDa {
 			'themeEditor.title' => 'Brugerdefineret tema',
 			'themeEditor.startFrom' => 'Start fra',
 			'themeEditor.startFromDescription' => 'Kopiér alle farver fra et andet tema',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Farver',
 			'themeEditor.preview' => 'Forhåndsvisning',
 			'themeEditor.slots.bg' => 'Baggrund',
@@ -3996,8 +4026,6 @@ extension on TranslationsDa {
 			'themeEditor.slots.textMuted' => 'Sekundær tekst',
 			'themeEditor.slots.accent' => 'Accentfarve',
 			'themeEditor.opacity' => 'Opacitet',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB eller #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Fra andre temaer',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} (${theme})',
@@ -4501,6 +4529,8 @@ extension on TranslationsDa {
 			'profiles.profileNameHint' => 'f.eks. Gæster, Børn, Familiens stue',
 			'profiles.pinExplain' => 'Der kræves en 4-cifret PIN-kode for at skifte profil.',
 			'profiles.continueButton' => 'Fortsæt',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PIN-koderne matcher ikke',
 			'profiles.tokenIdentityMismatch' => 'Plex-profiltokenet blev knyttet til en uventet server',
 			'connections.sectionTitle' => 'Forbindelser',
@@ -4510,8 +4540,6 @@ extension on TranslationsDa {
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sessionen er udløbet for ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Sessionerne er udløbet for ${count} servere',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} nægtede adgang for denne konto',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servere nægtede adgang for denne konto',
 			'connections.signInAgain' => 'Log ind igen',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Rediger ${product}-forbindelse',
@@ -5015,6 +5043,8 @@ extension on TranslationsDa {
 			'liveTv.recordingRules' => 'Optagelsesregler',
 			'liveTv.noScheduledRecordings' => 'Ingen optagelser planlagt',
 			'liveTv.manageRecording' => 'Administrer optagelse',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Annuller optagelse',
 			'liveTv.cancelRecordingTitle' => 'Annuller denne optagelse?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} bliver ikke længere optaget.',
@@ -5024,8 +5054,6 @@ extension on TranslationsDa {
 			'liveTv.recordingScheduled' => 'Optagelse planlagt',
 			'liveTv.alreadyScheduled' => 'Dette program er allerede planlagt',
 			'liveTv.dvrAdminRequired' => 'DVR-indstillinger kræver en administratorkonto',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Kunne ikke planlægge optagelse',
 			'liveTv.recordingTargetMissing' => 'Kunne ikke bestemme optagelsesbibliotek',
 			'liveTv.recordNotAvailable' => 'Optagelse er ikke tilgængelig for dette program',
@@ -5529,6 +5557,8 @@ extension on TranslationsDa {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10-basislag',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG-basislag',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR-basislag',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU-omformet (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'P7-konv.',
 			'performanceOverlay.sampleRate' => 'Samplingsrate',
@@ -5538,8 +5568,6 @@ extension on TranslationsDa {
 			'performanceOverlay.primaries' => 'Primærfarver',
 			'performanceOverlay.transfer' => 'Overførsel',
 			'performanceOverlay.renderFps' => 'Gengivelses-FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Skærm-FPS',
 			'performanceOverlay.avSync' => 'A/V-synk.',
 			'performanceOverlay.dropped' => 'Tabte',

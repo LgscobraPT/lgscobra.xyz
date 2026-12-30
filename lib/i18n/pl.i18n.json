@@ -15,6 +15,17 @@
     "autoplayTrailers": "Zwiastuny na stronach tytułów",
     "autoplayTrailersHint": "Odtwarzaj fragment lub zwiastun na obrazie po otwarciu filmu, serialu lub anime"
   },
+  "whatNext": {
+    "watched": "Obejrzano",
+    "sequel": "Historia trwa dalej",
+    "saga": "Z tej samej sagi",
+    "alike": "Jeśli podobał ci się ${title}",
+    "genre": "Więcej w ${genre}",
+    "director": "Tego samego twórcy: ${name}",
+    "cast": "W obsadzie także ${name}",
+    "watchlist": "Na twojej liście",
+    "loved": "Uwielbiam"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },

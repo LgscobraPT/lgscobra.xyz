@@ -15,6 +15,17 @@
     "autoplayTrailers": "Tráileres en las fichas",
     "autoplayTrailersHint": "Reproducir un fragmento o el tráiler en la imagen al abrir una película, serie o anime"
   },
+  "whatNext": {
+    "watched": "Has visto",
+    "sequel": "La historia continúa",
+    "saga": "De la misma saga",
+    "alike": "Si te gustó ${title}",
+    "genre": "Más de ${genre}",
+    "director": "También de ${name}",
+    "cast": "También con ${name}",
+    "watchlist": "En tu lista",
+    "loved": "Me encantó"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },

@@ -15,6 +15,17 @@
     "autoplayTrailers": "作品ページの予告編",
     "autoplayTrailersHint": "映画、シリーズ、アニメを開いたときに画像内で本編の一部または予告編を再生します"
   },
+  "whatNext": {
+    "watched": "視聴しました",
+    "sequel": "物語は続く",
+    "saga": "同じシリーズから",
+    "alike": "${title} が好きなら",
+    "genre": "${genre} をもっと",
+    "director": "${name} の監督作品",
+    "cast": "${name} の出演作品",
+    "watchlist": "ウォッチリストから",
+    "loved": "最高だった"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },

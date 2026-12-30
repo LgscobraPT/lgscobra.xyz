@@ -41,6 +41,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 
 	// Translations
 	@override late final _Translations$cinema$pt_PT cinema = _Translations$cinema$pt_PT._(_root);
+	@override late final _Translations$whatNext$pt_PT whatNext = _Translations$whatNext$pt_PT._(_root);
 	@override late final _Translations$app$pt_PT app = _Translations$app$pt_PT._(_root);
 	@override late final _Translations$appIcon$pt_PT appIcon = _Translations$appIcon$pt_PT._(_root);
 	@override late final _Translations$auth$pt_PT auth = _Translations$auth$pt_PT._(_root);
@@ -125,6 +126,24 @@ class _Translations$cinema$pt_PT extends Translations$cinema$pt {
 	@override String get signInPage => 'Página de login';
 	@override String get autoplayTrailers => 'Trailers nas páginas dos títulos';
 	@override String get autoplayTrailersHint => 'Reproduzir um excerto ou o trailer na imagem ao abrir um filme, uma série ou um anime';
+}
+
+// Path: whatNext
+class _Translations$whatNext$pt_PT extends Translations$whatNext$pt {
+	_Translations$whatNext$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Viste';
+	@override String get sequel => 'A história continua';
+	@override String get saga => 'Da mesma saga';
+	@override String alike({required Object title}) => 'Se gostaste de ${title}';
+	@override String genre({required Object genre}) => 'Mais em ${genre}';
+	@override String director({required Object name}) => 'Também de ${name}';
+	@override String cast({required Object name}) => 'Também com ${name}';
+	@override String get watchlist => 'Na tua lista';
+	@override String get loved => 'Adorei';
 }
 
 // Path: app
@@ -3829,6 +3848,15 @@ extension on TranslationsPtPt {
 			'cinema.signInPage' => 'Página de login',
 			'cinema.autoplayTrailers' => 'Trailers nas páginas dos títulos',
 			'cinema.autoplayTrailersHint' => 'Reproduzir um excerto ou o trailer na imagem ao abrir um filme, uma série ou um anime',
+			'whatNext.watched' => 'Viste',
+			'whatNext.sequel' => 'A história continua',
+			'whatNext.saga' => 'Da mesma saga',
+			'whatNext.alike' => ({required Object title}) => 'Se gostaste de ${title}',
+			'whatNext.genre' => ({required Object genre}) => 'Mais em ${genre}',
+			'whatNext.director' => ({required Object name}) => 'Também de ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Também com ${name}',
+			'whatNext.watchlist' => 'Na tua lista',
+			'whatNext.loved' => 'Adorei',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Ícone da aplicação',
 			'appIcon.defaultIcon' => 'Predefinido',
@@ -4318,6 +4346,8 @@ extension on TranslationsPtPt {
 			'settings.rememberBrightnessLevelDescription' => 'Iniciar a reprodução com o brilho definido pelo último deslize',
 			'settings.controls' => 'Controlos',
 			'settings.rememberPlayerChanges' => 'Lembrar alterações do reprodutor',
+			_ => null,
+		} ?? switch (path) {
 			'settings.rememberPlayerChangesDescription' => 'Onde uma alteração feita durante a reprodução é guardada e reaplicada',
 			'settings.scopePlaybackSpeed' => 'Velocidade de reprodução',
 			'settings.scopeShaderPreset' => 'Predefinição de shader',
@@ -4327,8 +4357,6 @@ extension on TranslationsPtPt {
 			'settings.playerScopeOff' => 'Não guardar',
 			'settings.playerScopeGlobal' => 'Em todo o lado',
 			'settings.playerScopeLibrary' => 'Por biblioteca',
-			_ => null,
-		} ?? switch (path) {
 			'settings.playerScopeTitle' => 'Por série ou filme',
 			'settings.exportDialogTitle' => 'Exportar definições do lgscobra.xyz',
 			'themeEditor.builtIn' => 'Integrados',
@@ -4832,6 +4860,8 @@ extension on TranslationsPtPt {
 			'profiles.connectionsLabel' => 'Ligações',
 			'profiles.add' => 'Adicionar',
 			'profiles.deleteProfileButton' => 'Eliminar perfil',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.noConnectionsHint' => 'Sem ligações — adicione uma para usar este perfil.',
 			'profiles.noConnections' => 'Sem ligações',
 			'profiles.plexHomeAccount' => 'Conta Plex Home',
@@ -4841,8 +4871,6 @@ extension on TranslationsPtPt {
 			'profiles.connectionAs' => ({required Object displayName}) => 'como ${displayName}',
 			'profiles.makeDefault' => 'Definir como predefinida',
 			'profiles.removeConnection' => 'Remover',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.profileRenamed' => 'Perfil renomeado.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Adicionar a ${displayName}',
 			'profiles.borrowExplain' => 'Use a ligação de outro perfil. Os perfis protegidos por PIN exigem o PIN.',
@@ -5346,6 +5374,8 @@ extension on TranslationsPtPt {
 			'watchlist.emptyMessage' => 'Adiciona filmes, séries e animes que queres ver, mesmo os que não estão no servidor, ou traz a tua lista do MyAnimeList.',
 			'watchlist.emptyFilter' => 'Ainda não há nada deste tipo na tua lista',
 			'watchlist.checkFailed' => 'Não foi possível consultar o servidor, por isso o que já lá está não aparece assinalado.',
+			_ => null,
+		} ?? switch (path) {
 			'watchlist.searchHint' => 'Procurar qualquer filme, série ou anime',
 			'watchlist.trending' => 'Populares neste momento',
 			'watchlist.searchFailed' => 'A pesquisa não funcionou. Tenta outra vez.',
@@ -5355,8 +5385,6 @@ extension on TranslationsPtPt {
 			'watchlist.connectMessage' => ({required Object user}) => 'Para pedires títulos, confirma uma vez a palavra-passe de ${user}.',
 			'watchlist.connectAction' => 'Ativar',
 			'watchlist.connectFailed' => 'Não foi possível chegar aos pedidos. Tenta outra vez.',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.connectNeeded' => 'Para procurar além do servidor é preciso ativar os pedidos.',
 			'watchlist.importTitle' => 'Importar uma lista',
 			'watchlist.importIntro' => 'Traz de outro site o que queres ver. A lista de lá fica como está.',
@@ -5860,6 +5888,8 @@ extension on TranslationsPtPt {
 			'downloads.deleteSyncRuleDownloads' => 'Eliminar também as transferências associadas',
 			'downloads.deleteSyncRuleDownloadsDescription' => 'As transferências usadas por outra regra de sincronização ou perfil serão mantidas.',
 			'downloads.syncRuleCreated' => ({required Object count}) => 'Regra de sincronização criada — a manter ${count} episódios não vistos',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.syncRuleUpdated' => 'Regra de sincronização atualizada',
 			'downloads.syncRuleRemoved' => 'Regra de sincronização removida',
 			'downloads.syncRuleAndDownloadsRemoved' => 'Regra de sincronização e transferências associadas removidas',
@@ -5869,8 +5899,6 @@ extension on TranslationsPtPt {
 			'downloads.activeSyncRules' => 'Regras de sincronização',
 			'downloads.noSyncRules' => 'Nenhuma regra de sincronização',
 			'downloads.manageSyncRule' => 'Gerir sincronização',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.editEpisodeCount' => 'Número de episódios',
 			'downloads.editSyncFilter' => 'Filtro de sincronização',
 			'downloads.syncAllItems' => 'A sincronizar todos os itens',
@@ -6374,6 +6402,8 @@ extension on TranslationsPtPt {
 			'yearReview.minutesWatched' => 'minutos vistos',
 			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} hora', other: '${n} horas', ), 
 			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} filme', other: '${n} filmes', ), 
+			_ => null,
+		} ?? switch (path) {
 			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio', other: '${n} episódios', ), 
 			'yearReview.fullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'É ${n} dia e noite inteiro.', other: 'São ${n} dias e noites inteiros.', ), 
 			'yearReview.busiestMonth' => ({required Object month}) => 'O teu maior mês foi ${month}',
@@ -6383,8 +6413,6 @@ extension on TranslationsPtPt {
 			'yearReview.topGenre' => ({required Object genre}) => 'Sobretudo ${genre}',
 			'yearReview.summary' => ({required Object name, required Object year}) => '${name}, ${year}',
 			'yearReview.summaryAll' => ({required Object name}) => '${name}, até agora',
-			_ => null,
-		} ?? switch (path) {
 			'yearReview.howCounted' => 'Contado a partir da última vez que cada título foi visto. Os títulos que já não estão no servidor ficam de fora.',
 			'yearReview.empty' => 'Ainda não há nada aqui',
 			'yearReview.emptyHint' => 'Os filmes e episódios aparecem aqui depois de os veres.',

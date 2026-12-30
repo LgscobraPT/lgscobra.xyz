@@ -40,6 +40,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$es cinema = _Translations$cinema$es._(_root);
+	@override late final _Translations$whatNext$es whatNext = _Translations$whatNext$es._(_root);
 	@override late final _Translations$app$es app = _Translations$app$es._(_root);
 	@override late final _Translations$appIcon$es appIcon = _Translations$appIcon$es._(_root);
 	@override late final _Translations$auth$es auth = _Translations$auth$es._(_root);
@@ -107,6 +108,24 @@ class _Translations$cinema$es extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Tráileres en las fichas';
 	@override String get autoplayTrailersHint => 'Reproducir un fragmento o el tráiler en la imagen al abrir una película, serie o anime';
+}
+
+// Path: whatNext
+class _Translations$whatNext$es extends Translations$whatNext$en {
+	_Translations$whatNext$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Has visto';
+	@override String get sequel => 'La historia continúa';
+	@override String get saga => 'De la misma saga';
+	@override String alike({required Object title}) => 'Si te gustó ${title}';
+	@override String genre({required Object genre}) => 'Más de ${genre}';
+	@override String director({required Object name}) => 'También de ${name}';
+	@override String cast({required Object name}) => 'También con ${name}';
+	@override String get watchlist => 'En tu lista';
+	@override String get loved => 'Me encantó';
 }
 
 // Path: app
@@ -3486,6 +3505,15 @@ extension on TranslationsEs {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Tráileres en las fichas',
 			'cinema.autoplayTrailersHint' => 'Reproducir un fragmento o el tráiler en la imagen al abrir una película, serie o anime',
+			'whatNext.watched' => 'Has visto',
+			'whatNext.sequel' => 'La historia continúa',
+			'whatNext.saga' => 'De la misma saga',
+			'whatNext.alike' => ({required Object title}) => 'Si te gustó ${title}',
+			'whatNext.genre' => ({required Object genre}) => 'Más de ${genre}',
+			'whatNext.director' => ({required Object name}) => 'También de ${name}',
+			'whatNext.cast' => ({required Object name}) => 'También con ${name}',
+			'whatNext.watchlist' => 'En tu lista',
+			'whatNext.loved' => 'Me encantó',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Icono de la aplicación',
 			'appIcon.defaultIcon' => 'Predeterminado',
@@ -3987,6 +4015,8 @@ extension on TranslationsEs {
 			'themeEditor.title' => 'Tema personalizado',
 			'themeEditor.startFrom' => 'Partir de',
 			'themeEditor.startFromDescription' => 'Copia todos los colores de otro tema',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Colores',
 			'themeEditor.preview' => 'Vista previa',
 			'themeEditor.slots.bg' => 'Fondo',
@@ -3996,8 +4026,6 @@ extension on TranslationsEs {
 			'themeEditor.slots.textMuted' => 'Texto secundario',
 			'themeEditor.slots.accent' => 'Acento',
 			'themeEditor.opacity' => 'Opacidad',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB o #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'De otros temas',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} de ${theme}',
@@ -4501,6 +4529,8 @@ extension on TranslationsEs {
 			'profiles.profileNameHint' => 'p. ej., Invitados, Niños, Sala familiar',
 			'profiles.pinExplain' => 'Se requiere PIN de 4 dígitos para cambiar de perfil.',
 			'profiles.continueButton' => 'Continuar',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'Los PIN no coinciden',
 			'profiles.tokenIdentityMismatch' => 'El token del perfil de Plex correspondía a un servidor inesperado',
 			'connections.sectionTitle' => 'Conexiones',
@@ -4510,8 +4540,6 @@ extension on TranslationsEs {
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sesión caducada para ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Sesión caducada para ${count} servidores',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} denegó el acceso a esta cuenta',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servidores denegaron el acceso a esta cuenta',
 			'connections.signInAgain' => 'Iniciar sesión de nuevo',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Editar conexión de ${product}',
@@ -5015,6 +5043,8 @@ extension on TranslationsEs {
 			'liveTv.recordingRules' => 'Reglas de grabación',
 			'liveTv.noScheduledRecordings' => 'No hay grabaciones programadas',
 			'liveTv.manageRecording' => 'Gestionar grabación',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Cancelar grabación',
 			'liveTv.cancelRecordingTitle' => '¿Cancelar esta grabación?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} ya no se grabará.',
@@ -5024,8 +5054,6 @@ extension on TranslationsEs {
 			'liveTv.recordingScheduled' => 'Grabación programada',
 			'liveTv.alreadyScheduled' => 'Este programa ya está programado',
 			'liveTv.dvrAdminRequired' => 'La configuración DVR requiere una cuenta de administrador',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'No se pudo programar la grabación',
 			'liveTv.recordingTargetMissing' => 'No se pudo determinar la biblioteca de grabación',
 			'liveTv.recordNotAvailable' => 'Grabación no disponible para este programa',
@@ -5529,6 +5557,8 @@ extension on TranslationsEs {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'Capa base HDR10',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'Capa base HLG',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'Capa base SDR',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'Remodelado con RPU (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'Conv. P7',
 			'performanceOverlay.sampleRate' => 'Frecuencia de muestreo',
@@ -5538,8 +5568,6 @@ extension on TranslationsEs {
 			'performanceOverlay.primaries' => 'Primarios',
 			'performanceOverlay.transfer' => 'Transferencia',
 			'performanceOverlay.renderFps' => 'FPS render',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'FPS pantalla',
 			'performanceOverlay.avSync' => 'Sincronía A/V',
 			'performanceOverlay.dropped' => 'Descartados',

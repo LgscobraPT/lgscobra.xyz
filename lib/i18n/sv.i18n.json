@@ -15,6 +15,17 @@
     "autoplayTrailers": "Trailrar på titelsidor",
     "autoplayTrailersHint": "Spela ett klipp eller trailern i bilden när du öppnar en film, serie eller anime"
   },
+  "whatNext": {
+    "watched": "Du såg",
+    "sequel": "Berättelsen fortsätter",
+    "saga": "Ur samma filmserie",
+    "alike": "Om du gillade ${title}",
+    "genre": "Mer i ${genre}",
+    "director": "Också av ${name}",
+    "cast": "Också med ${name}",
+    "watchlist": "På din lista",
+    "loved": "Älskade den"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },

@@ -15,6 +15,17 @@
     "autoplayTrailers": "작품 페이지 예고편",
     "autoplayTrailersHint": "영화, 시리즈, 애니메이션을 열면 이미지에서 일부 장면이나 예고편을 재생합니다"
   },
+  "whatNext": {
+    "watched": "시청함",
+    "sequel": "이야기는 계속됩니다",
+    "saga": "같은 시리즈",
+    "alike": "${title} 좋아하셨다면",
+    "genre": "${genre} 더 보기",
+    "director": "${name} 감독의 다른 작품",
+    "cast": "${name} 출연작",
+    "watchlist": "내 관심 목록",
+    "loved": "정말 좋았어요"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },

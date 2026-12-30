@@ -87,13 +87,14 @@ mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource, 
             names: [name, if (row['OriginalTitle'] case final String original) original],
             year: (row['ProductionYear'] as num?)?.toInt(),
             ids: libraryIdsOf((row['ProviderIds'] as Map?)?.cast<String, Object?>() ?? const {}),
+            saga: librarySagaOf((row['ProviderIds'] as Map?)?.cast<String, Object?>() ?? const {}),
           ),
     ];
   }
 
   @override
   Future<List<MediaItem>> fetchTitlesById(List<String> ids) async {
-    final rows = await _rowsById(ids);
+    final rows = await _rowsById(ids, also: 'Genres');
     return [
       for (final id in ids)
         if (rows[id] case final row?) ?_mapItem(row),
