@@ -16,8 +16,8 @@ enum PauseSpot { cast, time }
 class PauseScreenController extends ChangeNotifier {
   static const Duration delay = Duration(milliseconds: 140);
 
-  /// How much of the bottom edge it takes on top of the player's buttons, in
-  /// logical pixels.
+  /// How far up from the bottom edge the time reaches, in logical pixels.
+  /// Subtitles and the skip button stay above it.
   final ValueNotifier<double> covered = ValueNotifier(0);
 
   final Map<PauseSpot, bool Function()> _spots = {};

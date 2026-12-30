@@ -8,7 +8,9 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/widgets/video_controls/pause_screen/pause_screen_controller.dart';
+import 'package:plezy/widgets/video_controls/pause_screen/pause_time.dart';
 import 'package:plezy/widgets/video_controls/widgets/player_title_block.dart';
+import 'package:plezy/widgets/video_controls/widgets/skip_marker_button.dart';
 
 import '../../test_helpers/pause_screen_run.dart';
 import '../../test_helpers/server_limit_harness.dart';
@@ -211,6 +213,26 @@ void main() {
         await pause.settle();
         expect(left, findsNothing);
         await escape();
+        expect(left, findsOneWidget);
+
+        // An intro can be skipped from above the time, but not from among the cast.
+        final skip = find.byType(SkipMarkerButton);
+        await pause.press(picture, pauses: false);
+        await pause.goTo(20);
+        await pause.press(picture, pauses: true);
+        await pause.settle();
+        final time = tester.getRect(find.byType(PauseTime));
+        expect(tester.getRect(skip).bottom, inInclusiveRange(time.top - 40, time.top - 8));
+        await tester.tap(cast, kind: mouse);
+        await pause.settle();
+        expect(skip, findsNothing);
+        await escape();
+        expect(skip, findsOneWidget);
+        await tester.tap(skip, kind: mouse);
+        await pause.settle();
+        expect(skip, findsNothing);
+        await pause.goTo(10);
+        await pause.settle();
         expect(left, findsOneWidget);
 
         // Switched off in the settings it goes, and stays away.

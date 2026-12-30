@@ -3,6 +3,7 @@ import 'dart:ui' show PointerDeviceKind, Offset, Size;
 import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/media/media_role.dart';
+import 'package:plezy/media/media_source_info.dart';
 import 'package:plezy/models/transcode_quality_preset.dart';
 import 'package:plezy/mpv/player/player_base.dart';
 
@@ -10,8 +11,8 @@ import 'media_items.dart';
 import 'pump.dart';
 import 'server_limit_harness.dart';
 
-/// A film with a cast, playing at ten minutes of ninety, for the tests of the
-/// pause screen.
+/// A film with a cast, playing at ten minutes of ninety and with something to
+/// skip at twenty, for the tests of the pause screen.
 class PauseScreenRun {
   PauseScreenRun(this.tester, this.run, this.player);
 
@@ -30,6 +31,14 @@ class PauseScreenRun {
     await tester.tapAt(at, kind: kind);
     await tester.pump();
     player.handlePropertyChange('pause', pauses);
+    await tester.pump();
+  }
+
+  /// The film goes on at [minute].
+  Future<void> goTo(int minute) async {
+    // The player tells its position four times a second, by a clock of its own.
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 260)));
+    player.handlePropertyChange('time-pos', minute * 60.0);
     await tester.pump();
   }
 }
@@ -62,6 +71,7 @@ Future<void> runPauseScreen(
       tester.view.physicalSize = size;
       run.properties.addAll({'dwidth': '1920', 'dheight': '804'});
       run.client.items['server-limit'] = film;
+      run.client.markers = [MediaMarker(id: 1, type: 'intro', startTimeOffset: 1200000, endTimeOffset: 1290000)];
       run.client.titlesOf['p1'] = [
         testMediaItem(id: 'server-limit', title: 'The film itself'),
         testMediaItem(id: 'other', title: 'North of Winter', year: 2023),

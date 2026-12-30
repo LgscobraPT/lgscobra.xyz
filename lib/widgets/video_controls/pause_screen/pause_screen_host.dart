@@ -65,11 +65,6 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
   static const Duration _in = Duration(milliseconds: 720);
   static const Duration _out = Duration(milliseconds: 220);
 
-  /// What the player itself keeps free of subtitles at the bottom, on a
-  /// computer and on a tablet.
-  static const double _keptFree = 180;
-  static const double _keptFreeTouch = 90;
-
   /// What both small buttons take with their words, in any language.
   static const double _wordsWidth = 300;
 
@@ -221,9 +216,9 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
   /// Tells how far up the time reaches, for subtitles and the skip button.
   void _reserve() {
     final layout = _layout;
-    if (layout == null || layout.timeShape != PauseTimeShape.end) return;
-    final free = layout.arrangement == PauseArrangement.wide ? _keptFree : _keptFreeTouch;
-    _screen.covered.value = math.max(0, _size.height - layout.time.top + 16 - free);
+    if (layout == null) return;
+    // On a phone on its side the time is at the top.
+    _screen.covered.value = layout.arrangement == PauseArrangement.across ? 0 : _size.height - layout.time.top;
   }
 
   void _followAfterBuild() => WidgetsBinding.instance.addPostFrameCallback((_) => _follow());

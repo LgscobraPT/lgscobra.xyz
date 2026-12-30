@@ -1,5 +1,6 @@
 import 'dart:async' show StreamSubscription, Timer, unawaited;
 import 'dart:io' show Platform;
+import 'dart:math' as math;
 
 import '../window_frame.dart';
 import '../../media/ids.dart';
@@ -1026,9 +1027,9 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
     bindEffect(SettingsService.skipCreditsMode, (_) => _syncCurrentMarkerForCurrentPosition(), fireImmediately: false);
     _releaseChromeListener = bindListenable(widget.chromeController, _onChromeChanged);
     if (widget.pauseScreen case final pauseScreen?) {
-      bindListenable(pauseScreen.covered, () {
-        _liftSubtitles();
-        // The skip button stands above it too.
+      bindListenable(pauseScreen.covered, _liftSubtitles);
+      // The skip button stands above the time, and gives way to the cast.
+      bindListenable(Listenable.merge([pauseScreen, pauseScreen.covered]), () {
         if (mounted && _isSkipMarkerButtonVisible) setState(() {});
       });
     }
@@ -1543,7 +1544,7 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                       ),
                     ),
                   // Skip intro/credits button (auto-dismisses after 7s, then only shows with controls)
-                  if (_isSkipMarkerButtonVisible)
+                  if (_isSkipMarkerButtonVisible && !(widget.pauseScreen?.castShown ?? false))
                     AnimatedPositioned(
                       duration: const Duration(milliseconds: 200),
                       curve: Curves.easeInOut,
@@ -1553,7 +1554,7 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                         if (widget.chromeController.contentStripVisible) {
                           return 180.0;
                         }
-                        return (isMobile ? 80.0 : 148.0) + (widget.pauseScreen?.covered.value ?? 0);
+                        return math.max(isMobile ? 80.0 : 148.0, (widget.pauseScreen?.covered.value ?? 0) + 12);
                       }(),
                       child: AnimatedOpacity(
                         opacity: 1.0,

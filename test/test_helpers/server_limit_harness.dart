@@ -262,6 +262,9 @@ class ServerLimitPlexClient with PlaybackReportRecorder implements MediaServerCl
   /// What else each person is in, by their id.
   final Map<String, List<MediaItem>> titlesOf = {};
 
+  /// The intros and credits of whatever is played.
+  List<MediaMarker> markers = const [];
+
   @override
   Future<MediaItem?> fetchItem(String id) async => items[id];
 
@@ -314,7 +317,7 @@ class ServerLimitPlexClient with PlaybackReportRecorder implements MediaServerCl
     String? creditsPattern,
     bool forceChapterFallback = false,
     bool forceRefresh = false,
-  }) async => PlaybackExtras(chapters: const [], markers: const []);
+  }) async => PlaybackExtras(chapters: const [], markers: markers);
 
   @override
   Future<PlaybackExtras?> fetchPlaybackExtrasFromCacheOnly(
