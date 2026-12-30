@@ -22,6 +22,7 @@ import 'package:plezy/providers/offline_mode_provider.dart';
 import 'package:plezy/providers/playback_state_provider.dart';
 import 'package:plezy/screens/video_player_screen.dart';
 import 'package:plezy/services/download_storage_service.dart';
+import 'package:plezy/services/film_relay.dart';
 import 'package:plezy/services/music/music_playback_service.dart';
 import 'package:plezy/services/offline_watch_sync_service.dart';
 import 'package:plezy/services/playback_coordinator.dart';
@@ -54,6 +55,8 @@ void main() {
 
   setUp(() async {
     resetSharedPreferencesForTest();
+    FilmRelay.debugDisabled = true;
+    addTearDown(() => FilmRelay.debugDisabled = false);
     SettingsService.resetForTesting();
     DownloadStorageService.resetForTesting();
     await SettingsService.getInstance();

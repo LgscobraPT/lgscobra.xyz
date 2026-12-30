@@ -886,7 +886,20 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     );
     if (!shouldContinue()) return const _MediaOpenResult(didOpen: false);
 
-    final media = Media(videoUrl, start: timing.mediaStart, startAtKeyframe: startAtKeyframe, headers: headers);
+    final relay = await _startRelay(
+      player: player,
+      url: videoUrl,
+      isTranscoding: isTranscoding,
+      isLocalMedia: isLocalMedia,
+      headers: headers,
+    );
+    if (!shouldContinue()) {
+      relay?.close();
+      return const _MediaOpenResult(didOpen: false);
+    }
+
+    final playableUrl = relay?.url ?? videoUrl;
+    final media = Media(playableUrl, start: timing.mediaStart, startAtKeyframe: startAtKeyframe, headers: headers);
     final sidecarOpenGuard = MpvSidecarOpenGuard.armIfNeeded(outcome: outcome, subtitles: externalSubtitlesAtOpen);
     // Both call sites check [shouldContinue] on the statement before, with no
     // await in between, so this closure does not re-check: a staleness signal
@@ -896,7 +909,6 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
       // last error must not be named by this open's failure view.
       _lastLogError = null;
       _transportFaultSeen = false;
-      _forgetKeyframes();
       onOpening?.call();
       return player.open(
         media,
@@ -913,14 +925,23 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     }
 
     try {
+      _forgetKeyframes();
       await openMedia(shouldPlay: play, externalSubtitles: externalSubtitlesAtOpen);
+      _useRelay(relay);
       onOpened?.call();
       onMediaAvailabilityChanged?.call(true);
       // A transcode is made while it plays: it has no index to read.
       if (!widget.isLive && !isTranscoding) {
-        _loadKeyframes(url: videoUrl, headers: headers, offset: timing.timelineOffset, version: selectedVersion);
+        _loadKeyframes(
+          url: playableUrl,
+          relayed: relay != null,
+          headers: headers,
+          offset: timing.timelineOffset,
+          version: selectedVersion,
+        );
       }
     } catch (_) {
+      if (!identical(relay, _relay)) relay?.close();
       outcome.abort('open threw before the backend took the file');
       rethrow;
     }

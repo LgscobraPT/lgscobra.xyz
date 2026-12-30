@@ -16,10 +16,14 @@ typedef AimSeek = Duration Function(Duration target, {Duration? from, bool preci
 /// the keyframe before it, up to ten seconds of film. A skip that lands on a
 /// keyframe starts at once.
 class KeyframeIndex {
-  KeyframeIndex(this._timesMs, {this.margin = Duration.zero});
+  KeyframeIndex(this._timesMs, {this.margin = Duration.zero, List<int> offsets = const []})
+    : _offsets = offsets.length == _timesMs.length ? offsets : const [];
 
   /// In order.
   final List<int> _timesMs;
+
+  /// Where in the file each of them starts, or nothing when that is not known.
+  final List<int> _offsets;
 
   /// Added when aiming at a keyframe, so that rounding never puts the aim just
   /// before it, which would cost the whole way from the keyframe before.
@@ -67,6 +71,24 @@ class KeyframeIndex {
     return (nearest - target).inMilliseconds.abs() <= allowed ? nearest + margin : target;
   }
 
+  /// The part of the file that the player needs to show the picture at [target]
+  /// and to go on from there. Null when that can't be told.
+  ({int offset, int length})? stretchFor(Duration target) {
+    if (_offsets.length < 2) return null;
+    final at = max(0, _firstAfter(target.inMilliseconds) - 1);
+    // How much of the film a second takes around here.
+    final (from, to) = at + 1 < _offsets.length ? (at, at + 1) : (at - 1, at);
+    final bytes = _offsets[to] - _offsets[from];
+    final time = _timesMs[to] - _timesMs[from];
+    if (bytes <= 0 || time <= 0) return null;
+    final needed = max(0, target.inMilliseconds - _timesMs[at]) + _toGetGoing.inMilliseconds;
+    return (offset: _offsets[at], length: min(_largestStretch, bytes * needed ~/ time + _smallestStretch));
+  }
+
+  static const Duration _toGetGoing = Duration(milliseconds: 1200);
+  static const int _smallestStretch = 256 * 1024;
+  static const int _largestStretch = 8 * 1024 * 1024;
+
   int _firstAfter(int ms) {
     var low = 0;
     var high = _timesMs.length;
@@ -83,12 +105,17 @@ class KeyframeIndex {
 
   /// Reads the index out of a Matroska or MP4 file with a few small reads. Null
   /// for any other file, and for one that has no index.
-  static Future<KeyframeIndex?> read(ReadBytes source) async {
+  ///
+  /// The index of an MP4 file is large, so [beforeLarge] is waited for first.
+  static Future<KeyframeIndex?> read(ReadBytes source, {Future<void> Function()? beforeLarge}) async {
     final file = _Window(source);
     final head = await file.at(0, 12);
     if (head.length < 12) return null;
     if (head.buffer.asByteData(head.offsetInBytes).getUint32(0) == _ebml) return _readMatroska(file);
-    if (_ascii(head, 4) == 'ftyp') return _readMp4(file);
+    if (_ascii(head, 4) == 'ftyp') {
+      await beforeLarge?.call();
+      return _readMp4(file);
+    }
     return null;
   }
 }
@@ -136,6 +163,7 @@ const int _cuePoint = 0xBB;
 const int _cueTime = 0xB3;
 const int _cueTrackPositions = 0xB7;
 const int _cueTrack = 0xF7;
+const int _cueCluster = 0xF1;
 
 /// [size] is null for an element that does not know its own.
 typedef _Element = ({int id, int start, int? size});
@@ -248,15 +276,24 @@ Future<KeyframeIndex?> _readMatroska(_Window file) async {
 
   final info = found[_info];
   final scale = (info == null ? null : _childrenOf(info).number(_timestampScale)) ?? 1000000;
-  final times = <int>[
-    for (final point in _childrenOf(cues))
-      if (point.id == _cuePoint &&
-          _childrenOf(
-            point.content,
-          ).any((child) => child.id == _cueTrackPositions && _childrenOf(child.content).number(_cueTrack) == video))
-        if (_childrenOf(point.content).number(_cueTime) case final time?) (time * scale / 1e6).ceil(),
-  ]..sort();
-  return times.isEmpty ? null : KeyframeIndex(times, margin: const Duration(milliseconds: 4));
+  final keyframes = <({int time, int? offset})>[];
+  for (final point in _childrenOf(cues).where((child) => child.id == _cuePoint)) {
+    final time = _childrenOf(point.content).number(_cueTime);
+    if (time == null) continue;
+    for (final place in _childrenOf(point.content).where((child) => child.id == _cueTrackPositions)) {
+      if (_childrenOf(place.content).number(_cueTrack) != video) continue;
+      final cluster = _childrenOf(place.content).number(_cueCluster);
+      keyframes.add((time: (time * scale / 1e6).ceil(), offset: cluster == null ? null : base + cluster));
+      break;
+    }
+  }
+  if (keyframes.isEmpty) return null;
+  keyframes.sort((a, b) => a.time.compareTo(b.time));
+  return KeyframeIndex(
+    [for (final keyframe in keyframes) keyframe.time],
+    offsets: [for (final keyframe in keyframes) ?keyframe.offset],
+    margin: const Duration(milliseconds: 4),
+  );
 }
 
 // MP4: a tree of boxes, each a size, a four letter name and its content.
@@ -319,8 +356,16 @@ Future<KeyframeIndex?> _readMp4(_Window file) async {
       final timescale = header.getUint32(header.getUint8(0) == 1 ? 20 : 12);
       if (timescale == 0) return null;
       final times = _mp4Times(durations, keyframes, timescale);
-      // The pictures of a file can be shown a few later than this says.
-      return times.isEmpty ? null : KeyframeIndex(times, margin: const Duration(milliseconds: 150));
+      if (times.isEmpty) return null;
+      final chunks = await content(await inside(samples, 'stsc'));
+      final small = await content(await inside(samples, 'stco'));
+      final large = small == null ? await content(await inside(samples, 'co64')) : null;
+      return KeyframeIndex(
+        times,
+        offsets: chunks == null ? const [] : _mp4Offsets(chunks, small, large, keyframes),
+        // The pictures of a file can be shown a few later than this says.
+        margin: const Duration(milliseconds: 150),
+      );
     }
     track = await find('trak', track.end, moov.end);
   }
@@ -347,4 +392,38 @@ List<int> _mp4Times(ByteData durations, ByteData keyframes, int timescale) {
     times.add((time * 1000 / timescale).ceil());
   }
   return times;
+}
+
+/// Pictures lie in chunks, with chunks of sound in between. A keyframe is
+/// taken to start one chunk early, because the sound that goes with it does.
+List<int> _mp4Offsets(ByteData chunks, ByteData? small, ByteData? large, ByteData keyframes) {
+  final places = small ?? large;
+  if (places == null) return const [];
+  final width = small == null ? 8 : 4;
+  final chunkCount = min(places.getUint32(4), (places.lengthInBytes - 8) ~/ width);
+  final runs = min(chunks.getUint32(4), (chunks.lengthInBytes - 8) ~/ 12);
+  final count = min(keyframes.getUint32(4), (keyframes.lengthInBytes - 8) ~/ 4);
+  final offsets = <int>[];
+  var run = 0;
+  // Both count from one.
+  var firstSample = 1;
+  for (var i = 0; i < count; i++) {
+    final sample = keyframes.getUint32(8 + i * 4);
+    while (run < runs) {
+      final first = chunks.getUint32(8 + run * 12);
+      final perChunk = chunks.getUint32(12 + run * 12);
+      final end = run + 1 < runs ? chunks.getUint32(20 + run * 12) : chunkCount + 1;
+      final inRun = (end - first) * perChunk;
+      if (perChunk == 0 || inRun < 0) return const [];
+      if (sample < firstSample + inRun) {
+        final chunk = max(1, first + (sample - firstSample) ~/ perChunk - 1);
+        final at = 8 + (chunk - 1) * width;
+        offsets.add(small == null ? places.getUint64(at) : places.getUint32(at));
+        break;
+      }
+      firstSample += inRun;
+      run++;
+    }
+  }
+  return offsets;
 }

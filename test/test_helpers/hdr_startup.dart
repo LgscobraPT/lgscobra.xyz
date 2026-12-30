@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/mpv/player/player_native.dart';
 import 'package:plezy/providers/playback_state_provider.dart';
 import 'package:plezy/screens/video_player_screen.dart';
+import 'package:plezy/services/film_relay.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:provider/provider.dart';
 
@@ -50,6 +51,8 @@ Future<void> installHdrStartupHarness({bool linuxVideoPath = true, bool enableHd
   // off is what makes the non-Linux abort testable at all.
   PlayerNative.debugUseLinuxVideoPlane = linuxVideoPath;
   addTearDown(() => PlayerNative.debugUseLinuxVideoPlane = null);
+  FilmRelay.debugDisabled = true;
+  addTearDown(() => FilmRelay.debugDisabled = false);
 }
 
 /// Answers like the native plane - `initialize` succeeds with a plain `true`,

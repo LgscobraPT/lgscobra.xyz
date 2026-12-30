@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/models/transcode_quality_preset.dart';
+import 'package:plezy/services/film_relay.dart';
 
 import '../../test_helpers/pump.dart';
 import '../../test_helpers/server_limit_harness.dart';
@@ -12,7 +13,11 @@ import '../../test_helpers/server_limit_harness.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final harness = ServerLimitHarness();
-  setUp(harness.setUp);
+  setUp(() async {
+    await harness.setUp();
+    // A transcode goes past the relay.
+    FilmRelay.debugDisabled = false;
+  });
   tearDown(harness.tearDown);
 
   testWidgets('a 500 on a capped preset shows the dialog without the offer', (tester) async {

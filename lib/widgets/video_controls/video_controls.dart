@@ -606,6 +606,9 @@ class PlexVideoControls extends StatefulWidget {
   /// Where a jump should really go, see [AimSeek]. Null leaves every target.
   final AimSeek? aimSeek;
 
+  /// The time under the mouse, while it moves over the timeline.
+  final ValueChanged<Duration>? onTimelineHover;
+
   /// Called for app-level playback-rate requests (speed sheet, keyboard
   /// shortcuts, long-press 2x) so the owning screen can apply the rate and
   /// declare it to a Watch Together room. Falls back to [Player.setRate].
@@ -746,6 +749,7 @@ class PlexVideoControls extends StatefulWidget {
     this.onSecondarySubtitleTrackChanged,
     this.onSeekRequested,
     this.aimSeek,
+    this.onTimelineHover,
     this.onRateRequested,
     this.onPlayPauseRequested,
     this.onSeekCompleted,

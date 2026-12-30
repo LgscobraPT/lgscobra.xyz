@@ -56,6 +56,9 @@ class DesktopVideoControls extends StatefulWidget {
   final ValueChanged<Duration> onSeekEnd;
   final VoidCallback? onScrubStart;
   final VoidCallback? onScrubEnd;
+
+  /// The time under the mouse, while it moves over the timeline.
+  final ValueChanged<Duration>? onTimelineHover;
   final IconData Function(int) getReplayIcon;
   final IconData Function(int) getForwardIcon;
 
@@ -137,6 +140,7 @@ class DesktopVideoControls extends StatefulWidget {
     required this.onSeekEnd,
     this.onScrubStart,
     this.onScrubEnd,
+    this.onTimelineHover,
     required this.getReplayIcon,
     required this.getForwardIcon,
     this.onFocusActivity,
@@ -762,6 +766,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
       onSeekEnd: widget.onSeekEnd,
       onScrubStart: widget.onScrubStart,
       onScrubEnd: widget.onScrubEnd,
+      onHover: widget.onTimelineHover,
       horizontalLayout: true,
       focusNode: _timelineFocusNode,
       onKeyEvent: _handleTimelineKeyEvent,
