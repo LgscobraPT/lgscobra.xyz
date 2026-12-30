@@ -245,6 +245,36 @@ void main() {
     await unmountControls(tester);
   });
 
+  testWidgets('a mouse acts as it presses play or skip, once, and a finger as it lifts', (tester) async {
+    await pumpControls(tester, clickTogglesPlayback: true);
+    final play = tester.getCenter(find.byType(PlayerPlayButton));
+
+    final mouse = await tester.startGesture(play, kind: PointerDeviceKind.mouse);
+    expect(playPauseRequests, 1);
+    await tester.pump(const Duration(milliseconds: 100));
+    await mouse.up();
+    await tester.pump();
+    expect(playPauseRequests, 1, reason: 'letting go pressed it again');
+    await mouse.moveTo(tester.getCenter(find.byIcon(Symbols.forward_10_rounded)));
+    await mouse.down(tester.getCenter(find.byIcon(Symbols.forward_10_rounded)));
+    await tester.pump();
+    expect(seekRequests, hasLength(1));
+    await mouse.up();
+    await tester.pump(const Duration(seconds: 1));
+    expect(seekRequests, hasLength(1), reason: 'letting go skipped again');
+
+    final finger = await tester.startGesture(play);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(playPauseRequests, 1);
+    await finger.up();
+    await tester.pump();
+    expect(playPauseRequests, 2);
+
+    await tester.pump(const Duration(seconds: 2));
+    chrome.cancelAutoHide();
+    await unmountControls(tester);
+  });
+
   testWidgets('a press shows at once, and a second one undoes it before the player answers', (tester) async {
     await pumpControls(tester, clickTogglesPlayback: true);
     final button = tester.getCenter(find.byType(PlayerPlayButton));

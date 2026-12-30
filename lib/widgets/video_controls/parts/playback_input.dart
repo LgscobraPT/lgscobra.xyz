@@ -48,7 +48,10 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
   /// The badge announces what the accumulator accepted, not what was asked:
   /// once the target is pinned at the start, the end, or the live edge, a
   /// press applies nothing and must not add a step to the readout (#2425).
-  void _seekByWithFeedback(Duration delta) {
+  ///
+  /// A single press goes at once. Only a key that is [held] waits for the end
+  /// of its burst.
+  void _seekByWithFeedback(Duration delta, {bool held = false}) {
     if (!widget.canControl || delta == Duration.zero) return;
     final forward = !delta.isNegative;
 
@@ -67,6 +70,7 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
     if (widget.player.state.duration.inMilliseconds <= 0) return;
 
     _registerSkipFeedback(isForward: forward, travelled: _hiddenSeek.seekBy(delta));
+    if (!held) _hiddenSeek.flush();
   }
 
   /// Badge granularity: nearest whole second of a running total.
@@ -75,7 +79,8 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
   /// Seek requested by a configured keyboard shortcut (the default Left/Right
   /// and Shift+Left/Right bindings, plus any rebinding of them). Desktop never
   /// reaches the D-pad path below, so this is its route to the same badge.
-  void _keyboardSeekBy(int offsetSeconds) => _seekByWithFeedback(Duration(seconds: offsetSeconds));
+  void _keyboardSeekBy(int offsetSeconds, {required bool held}) =>
+      _seekByWithFeedback(Duration(seconds: offsetSeconds), held: held);
 
   /// Directional D-pad seek with the chrome hidden. Mirrors the focused
   /// timeline's held-key behaviour — progressive acceleration plus one
@@ -91,7 +96,7 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
     final multiplier = isRepeat ? steppedSeekMultiplier(_hiddenSeekRepeatCount) : 1.0;
 
     final stepMs = (_seekTimeSmall * 1000 * multiplier).clamp(500, 120_000).toInt();
-    _seekByWithFeedback(Duration(milliseconds: forward ? stepMs : -stepMs));
+    _seekByWithFeedback(Duration(milliseconds: forward ? stepMs : -stepMs), held: isRepeat);
   }
 
   /// Commit the pending coalesced seek — the key was released, or the chrome
@@ -142,7 +147,7 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
       return;
     }
     final target = resolved.target;
-    if (target != null) await _seekToPosition(target);
+    if (target != null) await _seekToPosition(_aim(target, precise: true));
   }
 
   /// Chapter-aware seek driven by a remote's transport keys. Shows a transient
@@ -170,6 +175,14 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
     unawaited(_applyChapterSeek(resolved, forward: forward));
   }
 
+  Duration _aim(Duration target, {Duration? from, bool precise = false}) =>
+      widget.aimSeek?.call(target, from: from, precise: precise) ?? target;
+
+  Duration _aimStep(Duration target, Duration from) => _aim(target, from: from);
+
+  Future<void> _seekToChapterStart(Duration position) =>
+      (widget.onSeekRequested ?? widget.player.seek)(_aim(position, precise: true));
+
   Future<void> _seekToPosition(Duration position, {bool notifyCompletion = true}) async {
     final clamped = clampSeekPosition(widget.player, position);
     await (widget.onSeekRequested ?? widget.player.seek)(clamped);
@@ -186,8 +199,8 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
       widget.onLiveSeekBy!(delta.inSeconds);
       return;
     }
-    final target = widget.player.state.position + delta;
-    final clamped = clampSeekPosition(widget.player, target);
+    final from = widget.player.state.position;
+    final clamped = _aimStep(clampSeekPosition(widget.player, from + delta), from);
     await (widget.onSeekRequested ?? widget.player.seek)(clamped);
     if (notifyCompletion && mounted) {
       widget.onSeekCompleted?.call(clamped);
@@ -196,7 +209,7 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
 
   Future<void> _seekToTimelinePosition(Duration position) {
     final clamped = clampSeekPosition(widget.player, position);
-    final seekFuture = _seekToPosition(clamped, notifyCompletion: false);
+    final seekFuture = _seekToPosition(_aim(clamped), notifyCompletion: false);
     _lastDispatchedTimelineSeek = clamped;
     _lastDispatchedTimelineSeekFuture = seekFuture;
     return seekFuture;
@@ -288,7 +301,7 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
       return;
     }
 
-    unawaited(_seekToPosition(clamped));
+    unawaited(_seekToPosition(_aim(clamped)));
   }
 
   void _holdTimelineScrub() {

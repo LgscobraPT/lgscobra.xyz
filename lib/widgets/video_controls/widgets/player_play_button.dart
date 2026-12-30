@@ -8,6 +8,7 @@ import '../../../i18n/strings.g.dart';
 import '../../../theme/aurora.dart';
 import '../../../theme/mono_tokens.dart';
 import '../../app_icon.dart';
+import 'mouse_press_action.dart';
 import 'player_focus_disc.dart';
 
 /// The one large control of the player: a disc in the theme's gradient.
@@ -76,45 +77,48 @@ class _PlayerPlayButtonState extends State<PlayerPlayButton> {
       cursor: enabled ? SystemMouseCursors.click : MouseCursor.defer,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        excludeFromSemantics: true,
-        onTap: widget.onPressed,
-        onTapDown: (_) => setState(() => _pressed = true),
-        onTapUp: (_) => setState(() => _pressed = false),
-        onTapCancel: () => setState(() => _pressed = false),
-        child: AnimatedScale(
-          scale: !enabled
-              ? 1
-              : _pressed
-              ? 0.92
-              : _hovered
-              ? 1.06
-              : 1,
-          duration: const Duration(milliseconds: 90),
-          curve: Curves.easeOut,
-          child: Container(
-            width: widget.size,
-            height: widget.size,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: focused ? Colors.white : null,
-              gradient: focused
-                  ? null
-                  : LinearGradient(
-                      begin: Alignment.bottomLeft,
-                      end: Alignment.topRight,
-                      colors: theme.auroraColors.sublist(1),
-                    ),
-              border: focused ? null : theme.auroraRim,
-              boxShadow: const [playerFocusShadow],
-            ),
-            alignment: Alignment.center,
-            child: AppIcon(
-              widget.isPlaying ? Symbols.pause_rounded : Symbols.play_arrow_rounded,
-              fill: 1,
-              size: widget.size * 0.6,
-              color: focused ? Colors.black : theme.onAurora,
+      child: MousePressAction(
+        onPressed: widget.onPressed,
+        builder: (context, onTap) => GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          excludeFromSemantics: true,
+          onTap: onTap,
+          onTapDown: (_) => setState(() => _pressed = true),
+          onTapUp: (_) => setState(() => _pressed = false),
+          onTapCancel: () => setState(() => _pressed = false),
+          child: AnimatedScale(
+            scale: !enabled
+                ? 1
+                : _pressed
+                ? 0.92
+                : _hovered
+                ? 1.06
+                : 1,
+            duration: const Duration(milliseconds: 90),
+            curve: Curves.easeOut,
+            child: Container(
+              width: widget.size,
+              height: widget.size,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: focused ? Colors.white : null,
+                gradient: focused
+                    ? null
+                    : LinearGradient(
+                        begin: Alignment.bottomLeft,
+                        end: Alignment.topRight,
+                        colors: theme.auroraColors.sublist(1),
+                      ),
+                border: focused ? null : theme.auroraRim,
+                boxShadow: const [playerFocusShadow],
+              ),
+              alignment: Alignment.center,
+              child: AppIcon(
+                widget.isPlaying ? Symbols.pause_rounded : Symbols.play_arrow_rounded,
+                fill: 1,
+                size: widget.size * 0.6,
+                color: focused ? Colors.black : theme.onAurora,
+              ),
             ),
           ),
         ),

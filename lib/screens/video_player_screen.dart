@@ -40,6 +40,8 @@ import '../models/transcode_quality_preset.dart';
 import '../media/media_source_info.dart';
 import '../media/media_part_timeline.dart';
 import '../media/stepped_seek.dart';
+import '../media/keyframe_index.dart';
+import '../services/keyframe_loader.dart';
 import '../mixins/mounted_set_state_mixin.dart';
 import '../mixins/listenable_bindings_mixin.dart';
 import '../providers/download_provider.dart';
@@ -93,6 +95,7 @@ import '../utils/immersive_mode_guard.dart';
 import '../utils/live_tv_player_navigation.dart';
 import '../utils/player_utils.dart';
 import '../utils/orientation_helper.dart';
+import '../utils/device_identity.dart';
 import '../utils/platform_detector.dart';
 import '../utils/provider_extensions.dart';
 import '../utils/snackbar_helper.dart';
@@ -405,6 +408,10 @@ class _PlaybackOpenRequest {
     forceTranscode: forceTranscode,
   );
 }
+
+/// The keyframes of an open file. The file starts at [offset] on the player's
+/// timeline.
+typedef _OpenKeyframes = ({KeyframeIndex index, Duration offset, bool heavy});
 
 class _PlaybackOpenTiming {
   final Duration? mediaStart;
@@ -847,6 +854,10 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   bool get _isReplacingWithVideo => _videoPlayerRoute?.isReplacingWithVideo ?? false;
   ScrubPreviewSource? _scrubPreviewSource;
 
+  /// The keyframes of the open file, once they are known.
+  _OpenKeyframes? _keyframes;
+  Object? _keyframesRequest;
+
   /// Live TV session state (tune identity, heartbeats, capture buffer,
   /// retry ladder) — inert for VOD screens. See [LiveTvSessionState].
   late final LiveTvSessionState _live = LiveTvSessionState(widget.live);
@@ -876,6 +887,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     currentPosition: () => player?.state.position ?? Duration.zero,
     duration: () => player?.state.duration ?? Duration.zero,
     seek: (target) => unawaited(_seekPlayback(target)),
+    aim: (target, from) => _aimSeek(target, from: from),
     debounce: const Duration(milliseconds: 300),
   );
 
@@ -1929,6 +1941,10 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
         await currentPlayer.setLogLevel(debugLoggingEnabled ? 'v' : 'warn');
       }
       await currentPlayer.setProperty('hwdec', _getHwdecValue(enableHardwareDecoding));
+      if (desktopFilmCache(memoryMegabytes: await computerMemoryMegabytes()) case final cache? when !widget.isLive) {
+        await currentPlayer.setProperty('demuxer-max-bytes', cache.ahead);
+        await currentPlayer.setProperty('demuxer-max-back-bytes', cache.behind);
+      }
 
       // Deinterlacing (#2149, #2710) is mpv-only by design — ExoPlayer has no
       // filter chain. Both modes act only on content flagged interlaced. Live

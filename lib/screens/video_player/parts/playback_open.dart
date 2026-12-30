@@ -880,6 +880,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     required PlaybackOpenOutcome outcome,
     Map<String, String>? headers,
     required bool play,
+    required bool startAtKeyframe,
     List<SubtitleTrack>? externalSubtitlesAtOpen,
     required bool Function() shouldContinue,
     void Function()? onOpening,
@@ -896,7 +897,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     );
     if (!shouldContinue()) return const _MediaOpenResult(didOpen: false);
 
-    final media = Media(videoUrl, start: timing.mediaStart, headers: headers);
+    final media = Media(videoUrl, start: timing.mediaStart, startAtKeyframe: startAtKeyframe, headers: headers);
     final sidecarOpenGuard = MpvSidecarOpenGuard.armIfNeeded(outcome: outcome, subtitles: externalSubtitlesAtOpen);
     // Both call sites check [shouldContinue] on the statement before, with no
     // await in between, so this closure does not re-check: a staleness signal
@@ -906,6 +907,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
       // last error must not be named by this open's failure view.
       _lastLogError = null;
       _transportFaultSeen = false;
+      _forgetKeyframes();
       onOpening?.call();
       return player.open(
         media,
@@ -925,6 +927,10 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
       await openMedia(shouldPlay: play, externalSubtitles: externalSubtitlesAtOpen);
       onOpened?.call();
       onMediaAvailabilityChanged?.call(true);
+      // A transcode is made while it plays: it has no index to read.
+      if (!widget.isLive && !isTranscoding) {
+        _loadKeyframes(url: videoUrl, headers: headers, offset: timing.timelineOffset, version: selectedVersion);
+      }
     } catch (_) {
       outcome.abort('open threw before the backend took the file');
       rethrow;
@@ -1139,6 +1145,8 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
         outcome: outcome,
         headers: headers,
         play: deferAutomotiveStart ? shouldAutoPlay && !PlatformDetector.isAutomotive() : shouldAutoPlay,
+        // A room needs everyone at the same moment.
+        startAtKeyframe: !wtOwnsStart,
         externalSubtitlesAtOpen: openSubtitleSelection.sidecarsAtOpen,
         shouldContinue: isCurrent,
         onOpening: onOpening,

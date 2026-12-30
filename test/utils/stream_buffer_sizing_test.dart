@@ -176,4 +176,11 @@ void main() {
       expect(androidStreamRingCapBytes(1024), 128 * 1024 * 1024);
     });
   });
+
+  test('desktopFilmCache grows with the memory and leaves small computers alone', () {
+    expect(desktopFilmCache(memoryMegabytes: null), isNull);
+    expect(desktopFilmCache(memoryMegabytes: 4096), isNull);
+    expect(desktopFilmCache(memoryMegabytes: 8067), (ahead: '256MiB', behind: '96MiB'));
+    expect(desktopFilmCache(memoryMegabytes: 16285), (ahead: '512MiB', behind: '256MiB'));
+  });
 }

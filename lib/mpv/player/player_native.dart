@@ -238,6 +238,9 @@ class PlayerNative extends PlayerBase {
 
   bool get _nativeCoreUnavailable => disposed || _disposing;
 
+  /// Whether the file now open was loaded with [Media.startAtKeyframe].
+  bool _startedAtKeyframe = false;
+
   @override
   Future<T?> invoke<T>(String method, [dynamic args]) {
     if (_nativeCoreUnavailable) return Future<T?>.value();
@@ -520,6 +523,7 @@ class PlayerNative extends PlayerBase {
     // claim tracking is needed here (unlike setNext).
     final (uri, _) = await _toPlayableUri(media.uri);
 
+    final startsAtKeyframe = media.startAtKeyframe && startPosition.inSeconds > 0;
     final loadfileArgs = ['loadfile', uri, 'replace'];
     final loadfileOptions = <String>[
       ?_externalSubtitlesLoadfileOption(externalSubtitles),
@@ -549,6 +553,7 @@ class PlayerNative extends PlayerBase {
       // instead, the hold-back HLS asks of clients (RFC 8216 §6.3.3). A
       // runtime write (Watch Together's host value) still overrides it.
       if (isLive) ...const ['cache-pause-initial=yes', 'cache-pause-wait=6'],
+      if (startsAtKeyframe) 'hr-seek=no',
     ];
     // Always the 4-argument form (`loadfile <url> replace <index> <options>`),
     // which needs mpv >= 0.38: 0.37 has no index parameter and rejects the
@@ -562,6 +567,7 @@ class PlayerNative extends PlayerBase {
     if (_nativeCoreUnavailable) return null;
     final loadfileReply = await invoke<Map>('command', {'args': loadfileArgs});
     if (audioOnly) _prefetchHeaders = media.headers ?? const {};
+    _startedAtKeyframe = startsAtKeyframe;
     final playlistEntryId = loadfileReply?['playlistEntryId'];
     return playlistEntryId is int ? playlistEntryId : null;
   }
@@ -594,7 +600,12 @@ class PlayerNative extends PlayerBase {
     if (_nativeCoreUnavailable) return;
     await runSeek(
       position,
-      () => command(['seek', (sourcePositionFor(position).inMilliseconds / 1000.0).toString(), 'absolute']),
+      () => command([
+        'seek',
+        (sourcePositionFor(position).inMilliseconds / 1000.0).toString(),
+        // `hr-seek=no` of the start holds for the whole file.
+        _startedAtKeyframe ? 'absolute+exact' : 'absolute',
+      ]),
     );
   }
 

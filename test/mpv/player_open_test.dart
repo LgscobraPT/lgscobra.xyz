@@ -1517,6 +1517,40 @@ void main() {
       );
     });
 
+    for (final startAtKeyframe in [true, false]) {
+      test('a start ${startAtKeyframe ? 'at a keyframe' : 'at an exact spot'} leaves later seeks exact', () async {
+        final commands = <List<Object?>>[];
+
+        await withMockPlayerChannels(
+          methodChannelName: 'com.plezy/mpv_player',
+          eventChannelName: 'com.plezy/mpv_player/events',
+          methodHandler: (call) async {
+            if (call.method == 'command') commands.add((call.arguments as Map)['args'] as List<Object?>);
+            return call.method == 'initialize' ? true : null;
+          },
+          testBody: () async {
+            final player = PlayerNative();
+            try {
+              await player.open(
+                Media(
+                  'https://example.test/film.mkv',
+                  start: const Duration(seconds: 10),
+                  startAtKeyframe: startAtKeyframe,
+                ),
+              );
+              await player.seek(const Duration(seconds: 25));
+
+              final options = commands.firstWhere((args) => args.first == 'loadfile').last as String;
+              expect(options.split(',').contains('hr-seek=no'), startAtKeyframe);
+              expect(commands.last, ['seek', '25.0', startAtKeyframe ? 'absolute+exact' : 'absolute']);
+            } finally {
+              await player.dispose();
+            }
+          },
+        );
+      });
+    }
+
     test('MPV HLS refresh seek preserves the requested position', () async {
       final calls = <MethodCall>[];
 

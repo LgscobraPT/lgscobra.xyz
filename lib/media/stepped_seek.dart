@@ -25,6 +25,7 @@ class DebouncedSeekAccumulator {
     required this.currentPosition,
     required this.duration,
     required this.seek,
+    this.aim,
     this.onChanged,
     this.onBurstAbandoned,
     Stream<Duration?>? playheadJumps,
@@ -47,6 +48,10 @@ class DebouncedSeekAccumulator {
   final Duration Function() duration;
   final void Function(Duration target) seek;
 
+  /// Moves the target of a burst to a spot close by that is quicker to reach.
+  /// [seek] gets what this returns, and the next step counts from there.
+  final Duration Function(Duration target, Duration from)? aim;
+
   /// Fires whenever the pending target changes, including when it is retired.
   /// This is a repaint ping for previews, not a seek notification.
   final void Function()? onChanged;
@@ -68,6 +73,10 @@ class DebouncedSeekAccumulator {
   final Duration settleCeiling;
 
   Duration? _pendingPosition;
+
+  /// Where the steps not yet dispatched count from. The playhead itself can
+  /// still be behind the last target when the next step comes.
+  Duration? _stepsFrom;
   Duration? _lastFlushedPosition;
   Duration? _ownSeekTarget;
   Timer? _debounceTimer;
@@ -142,6 +151,7 @@ class DebouncedSeekAccumulator {
     if (target != _pendingPosition) {
       _settleTimer?.cancel();
       _settleTimer = null;
+      _stepsFrom ??= base;
       _pendingPosition = target;
       _lastFlushedPosition = null;
       onChanged?.call();
@@ -156,8 +166,11 @@ class DebouncedSeekAccumulator {
     if (_disposed) return;
     _debounceTimer?.cancel();
     _debounceTimer = null;
-    final target = _pendingPosition;
-    if (target == null || target == _lastFlushedPosition) return;
+    final wanted = _pendingPosition;
+    if (wanted == null || wanted == _lastFlushedPosition) return;
+    final target = aim?.call(wanted, _stepsFrom ?? currentPosition()) ?? wanted;
+    _stepsFrom = null;
+    _pendingPosition = target;
     _lastFlushedPosition = target;
     _ownSeekTarget = target;
     seek(target);
@@ -189,6 +202,7 @@ class DebouncedSeekAccumulator {
     _debounceTimer = null;
     _settleTimer?.cancel();
     _settleTimer = null;
+    _stepsFrom = null;
     _lastFlushedPosition = null;
     _ownSeekTarget = null;
     if (_pendingPosition != null) {

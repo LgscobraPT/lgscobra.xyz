@@ -322,5 +322,65 @@ void main() {
         newPlayer.close();
       });
     });
+
+    test('counts on from the spot the burst was aimed at', () {
+      fakeAsync((async) {
+        final seeks = <Duration>[];
+        final jumps = StreamController<Duration?>.broadcast();
+        var position = const Duration(seconds: 20);
+        var abandonments = 0;
+        final accumulator = DebouncedSeekAccumulator(
+          currentPosition: () => position,
+          duration: () => const Duration(minutes: 10),
+          seek: (target) {
+            seeks.add(target);
+            jumps.add(target);
+            position = target;
+          },
+          aim: (target, from) => target + const Duration(seconds: 2),
+          playheadJumps: jumps.stream,
+          onBurstAbandoned: () => abandonments++,
+        );
+
+        expect(accumulator.seekBy(const Duration(seconds: 10)), const Duration(seconds: 10));
+        accumulator.flush();
+        async.flushMicrotasks();
+        // Letting the key go must not aim and seek a second time.
+        accumulator.flush();
+        accumulator.seekBy(const Duration(seconds: 10));
+        accumulator.flush();
+        async.flushMicrotasks();
+
+        expect(seeks, const [Duration(seconds: 32), Duration(seconds: 44)]);
+        expect(abandonments, 0, reason: 'its own jump, wherever it was aimed');
+
+        accumulator.dispose();
+        jumps.close();
+      });
+    });
+
+    test('aims a step from the last target while the playhead is still behind', () {
+      fakeAsync((async) {
+        final steps = <(Duration, Duration)>[];
+        final accumulator = DebouncedSeekAccumulator(
+          currentPosition: () => const Duration(seconds: 20),
+          duration: () => const Duration(minutes: 10),
+          seek: (_) {},
+          aim: (target, from) {
+            steps.add((from, target));
+            return target;
+          },
+        );
+        for (var i = 0; i < 2; i++) {
+          accumulator.seekBy(const Duration(seconds: 5));
+          accumulator.flush();
+        }
+        expect(steps, const [
+          (Duration(seconds: 20), Duration(seconds: 25)),
+          (Duration(seconds: 25), Duration(seconds: 30)),
+        ]);
+        accumulator.dispose();
+      });
+    });
   });
 }
