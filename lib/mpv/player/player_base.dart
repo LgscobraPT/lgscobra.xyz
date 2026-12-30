@@ -313,6 +313,7 @@ abstract class PlayerBase with PlayerStreamControllersMixin implements Player {
     ('seekable', 'flag'),
     ('pause', 'flag'),
     ('paused-for-cache', 'flag'),
+    ('seeking', 'flag'),
     ('eof-reached', 'flag'),
     ('volume', 'double'),
     ('speed', 'double'),
@@ -381,6 +382,10 @@ abstract class PlayerBase with PlayerStreamControllersMixin implements Player {
         final buffering = value == true;
         _state = _state.copyWith(buffering: buffering);
         bufferingController.add(buffering);
+        break;
+
+      case 'seeking':
+        seekingController.add(value == true);
         break;
 
       case 'time-pos':
