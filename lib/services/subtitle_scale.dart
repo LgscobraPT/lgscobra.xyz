@@ -9,6 +9,13 @@ abstract final class SubtitleScale {
   static const int smallest = 50;
   static const int largest = 200;
 
+  /// The properties a new player needs for the stored size: mpv starts at the
+  /// usual one by itself.
+  static List<(String, String)> startPropertiesOf(SettingsService settings) => [
+    for (final property in propertiesOf(settings))
+      if (property.$1 != 'sub-scale' || settings.read(SettingsService.subtitleScale) != usual) property,
+  ];
+
   /// The properties mpv needs for the stored size.
   ///
   /// Subtitles that bring their own look (ASS) only follow a size once the

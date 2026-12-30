@@ -2032,7 +2032,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       // initialization whose Retry failed the same way. Each write is
       // contained on its own so one refusal does not skip the others.
       for (final (name, value) in [
-        ...SubtitleScale.propertiesOf(settingsService),
+        ...SubtitleScale.startPropertiesOf(settingsService),
         ('sub-ass-video-aspect-override', '1'),
         ('sub-pos', settingsService.read(SettingsService.subtitlePosition).toString()),
       ]) {

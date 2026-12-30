@@ -40,6 +40,14 @@ void main() {
     }
   });
 
+  test('a new player is told about the size only when it is not the usual one', () async {
+    Iterable<String> names() => SubtitleScale.startPropertiesOf(settings).map((property) => property.$1);
+    expect(names(), ['sub-ass-override']);
+
+    await settings.write(SettingsService.subtitleScale, 130);
+    expect(names(), ['sub-ass-override', 'sub-scale']);
+  });
+
   test('mpv is told the new size, and it is kept', () async {
     final player = _FakePlayer('mpv');
     await SubtitleScale.change(player, settings, 150);
