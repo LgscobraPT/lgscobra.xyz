@@ -2,6 +2,16 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.49.0
+
+- Profiles are new. What someone watched last stands in a ring of posters you can spin, in the light of the pictures, with figures that roll into place below.
+- For each series there is a track with every episode: where they are, and where you are.
+- See how alike your tastes are, what you both watched and what they saw that you did not. Then the hours of the day they watch at, their genres as balls you can throw about, and every day of the last year.
+- "Make it yours" on your own page: a line about you, a colour, and up to four titles you pick. Any title can be taken off your page, and put back.
+- Opened a title by mistake? It no longer counts. A title is on your page after 5 minutes of watching, or a tenth of something shorter. The same goes for hours and your year in review.
+- "Choose a photo" has far more to choose from: 80 famous faces from films and series, characters from anime, 105 drawings, and scenes from the films and series on your server.
+- For whoever runs the server: open Friends and press "Update" once. It updates the small Jellyfin add-on, and Jellyfin restarts.
+
 ## 2.48.0
 
 - "How much time do you have?" on Home has a new look. In place of the grey boxes there is one evening, from now on, with pictures of titles from your server standing where each of them ends.
