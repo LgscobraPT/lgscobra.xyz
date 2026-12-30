@@ -60,6 +60,13 @@ class _FinishLinePanelState extends State<FinishLinePanel> {
   void _set({int? episodes, Set<int>? weekdays}) =>
       widget.onPace(ViewingPace(episodes: episodes ?? _pace.episodes, weekdays: weekdays ?? _pace.weekdays));
 
+  void _toggle() {
+    setState(() => _choosing = !_choosing);
+    // Without a pace of their own, what the choice starts from holds at once:
+    // it is what they see, and it gives them the date they came for.
+    if (_choosing && widget.line.origin == PaceOrigin.unknown) _set();
+  }
+
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
@@ -94,7 +101,7 @@ class _FinishLinePanelState extends State<FinishLinePanel> {
                 focusNode: widget.focusNode,
                 onNavigateUp: widget.onNavigateUp,
                 onNavigateDown: choosing ? _moreFocus.requestFocus : widget.onNavigateDown,
-                onPressed: () => setState(() => _choosing = !_choosing),
+                onPressed: _toggle,
               );
         return AnimatedSize(
           duration: still ? Duration.zero : tk.expressive,

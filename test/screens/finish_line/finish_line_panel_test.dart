@@ -176,6 +176,23 @@ void main() {
       });
     }
 
+    testWidgets('someone who has no pace yet starts from one a day', (tester) async {
+      await withClock(Clock.fixed(_now), () async {
+        final controller = await show(tester, _Server(_series([4])));
+        expect(find.text('4 episodes left, about 3 hours'), findsOneWidget);
+
+        await tester.tap(find.text('Set a pace'));
+        await tester.pumpAndSettle();
+        expect(controller.line!.pace, ViewingPace(episodes: 1));
+        expect(find.text('You finish on January 2'), findsOneWidget);
+
+        await tester.tap(find.text('Back to my own pace'));
+        await tester.pumpAndSettle();
+        expect(controller.line!.pace, isNull);
+        await tester.pump(const Duration(seconds: 3));
+      });
+    });
+
     testWidgets('one day always stays on', (tester) async {
       await withClock(Clock.fixed(_now), () async {
         final controller = await show(tester, _Server(_series([8], watched: 4)));
