@@ -2530,14 +2530,11 @@ class _Translations$pauseScreen$ko extends Translations$pauseScreen$en {
 
 	// Translations
 	@override String get title => '출연진';
-	@override String get close => '전체 화면으로 돌아가기';
+	@override String get close => '영상만 보기';
 	@override String more({required Object name}) => '${name}의 다른 작품';
 	@override String get nothingElse => '이 사람이 나온 다른 작품이 아직 없습니다.';
 	@override String get setting => '일시정지 화면';
-	@override String get settingDescription => '일시정지하면 지난 장면, 끝나는 시간, 출연진이 표시됩니다.';
-	@override String ago({required Object time}) => '${time} 전';
-	@override String backTo({required Object time}) => '${time}(으)로 돌아가기';
-	@override String get whereYouWere => '보던 곳';
+	@override String get settingDescription => '일시정지하면 끝나는 시간과 출연진이 표시됩니다.';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '${n}화 더 볼 수 있어요',
 	);
@@ -5899,14 +5896,11 @@ extension on TranslationsKo {
 			'addServer.redirectInsecure' => '서버가 HTTPS에서 안전하지 않은 URL로 리디렉션했습니다',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => '서버가 지원되지 않는 URL로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.',
 			'pauseScreen.title' => '출연진',
-			'pauseScreen.close' => '전체 화면으로 돌아가기',
+			'pauseScreen.close' => '영상만 보기',
 			'pauseScreen.more' => ({required Object name}) => '${name}의 다른 작품',
 			'pauseScreen.nothingElse' => '이 사람이 나온 다른 작품이 아직 없습니다.',
 			'pauseScreen.setting' => '일시정지 화면',
-			'pauseScreen.settingDescription' => '일시정지하면 지난 장면, 끝나는 시간, 출연진이 표시됩니다.',
-			'pauseScreen.ago' => ({required Object time}) => '${time} 전',
-			'pauseScreen.backTo' => ({required Object time}) => '${time}(으)로 돌아가기',
-			'pauseScreen.whereYouWere' => '보던 곳',
+			'pauseScreen.settingDescription' => '일시정지하면 끝나는 시간과 출연진이 표시됩니다.',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}화 더 볼 수 있어요', ), 
 			'pauseScreen.lastOne' => '오늘은 이게 마지막',
 			'pauseScreen.before' => ({required Object time}) => '정한 시간 ${time} 전',

@@ -179,7 +179,7 @@
     "now": "Update now",
     "notes": "What's new",
     "downloading": "Downloading… ${percent}%",
-    "installing": "Installing… The app will be right back.",
+    "installing": "Installing…",
     "failed": "The update could not be installed. You can also get it from GitHub.",
     "openPage": "Open GitHub",
     "latestVersion": "You are on the latest version",
@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "Who's in it",
-    "close": "Back to the whole picture",
+    "close": "Just the film",
     "more": "More with ${name}",
     "nothingElse": "Nothing else with them here yet.",
     "setting": "Pause screen",
-    "settingDescription": "Pause to see the last scenes, when it ends and who is in it.",
-    "ago": "${time} ago",
-    "backTo": "Back to ${time}",
-    "whereYouWere": "Where you were",
+    "settingDescription": "Pause to see when it ends and who is in it.",
     "fits": {
       "one": "Time for one more episode",
       "other": "Time for ${n} more episodes"

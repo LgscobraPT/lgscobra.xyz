@@ -2540,14 +2540,11 @@ class _Translations$pauseScreen$nl extends Translations$pauseScreen$en {
 
 	// Translations
 	@override String get title => 'Wie er meespelen';
-	@override String get close => 'Terug naar het hele beeld';
+	@override String get close => 'Alleen de film';
 	@override String more({required Object name}) => 'Meer met ${name}';
 	@override String get nothingElse => 'Hier is nog niets anders met deze persoon.';
 	@override String get setting => 'Pauzescherm';
-	@override String get settingDescription => 'Pauzeer om de laatste scènes te zien, wanneer het eindigt en wie er meespelen.';
-	@override String ago({required Object time}) => '${time} geleden';
-	@override String backTo({required Object time}) => 'Terug naar ${time}';
-	@override String get whereYouWere => 'Waar je was';
+	@override String get settingDescription => 'Pauzeer om te zien wanneer het eindigt en wie er meespelen.';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
 		one: 'Tijd voor nog één aflevering',
 		other: 'Tijd voor nog ${n} afleveringen',
@@ -5912,14 +5909,11 @@ extension on TranslationsNl {
 			'addServer.redirectInsecure' => 'De server heeft van HTTPS doorgestuurd naar een onbeveiligde URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'De server heeft doorgestuurd naar een niet-ondersteunde URL. Voer de uiteindelijke ${product}-URL rechtstreeks in.',
 			'pauseScreen.title' => 'Wie er meespelen',
-			'pauseScreen.close' => 'Terug naar het hele beeld',
+			'pauseScreen.close' => 'Alleen de film',
 			'pauseScreen.more' => ({required Object name}) => 'Meer met ${name}',
 			'pauseScreen.nothingElse' => 'Hier is nog niets anders met deze persoon.',
 			'pauseScreen.setting' => 'Pauzescherm',
-			'pauseScreen.settingDescription' => 'Pauzeer om de laatste scènes te zien, wanneer het eindigt en wie er meespelen.',
-			'pauseScreen.ago' => ({required Object time}) => '${time} geleden',
-			'pauseScreen.backTo' => ({required Object time}) => 'Terug naar ${time}',
-			'pauseScreen.whereYouWere' => 'Waar je was',
+			'pauseScreen.settingDescription' => 'Pauzeer om te zien wanneer het eindigt en wie er meespelen.',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Tijd voor nog één aflevering', other: 'Tijd voor nog ${n} afleveringen', ), 
 			'pauseScreen.lastOne' => 'De laatste voor vandaag',
 			'pauseScreen.before' => ({required Object time}) => '${time} vóór jouw tijd',

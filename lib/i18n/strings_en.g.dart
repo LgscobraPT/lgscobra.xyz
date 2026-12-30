@@ -517,8 +517,8 @@ class Translations$update$en {
 	/// en: 'Downloading… ${percent}%'
 	String downloading({required Object percent}) => 'Downloading… ${percent}%';
 
-	/// en: 'Installing… The app will be right back.'
-	String get installing => 'Installing… The app will be right back.';
+	/// en: 'Installing…'
+	String get installing => 'Installing…';
 
 	/// en: 'The update could not be installed. You can also get it from GitHub.'
 	String get failed => 'The update could not be installed. You can also get it from GitHub.';
@@ -6988,8 +6988,8 @@ class Translations$pauseScreen$en {
 	/// en: 'Who's in it'
 	String get title => 'Who\'s in it';
 
-	/// en: 'Back to the whole picture'
-	String get close => 'Back to the whole picture';
+	/// en: 'Just the film'
+	String get close => 'Just the film';
 
 	/// en: 'More with ${name}'
 	String more({required Object name}) => 'More with ${name}';
@@ -7000,17 +7000,8 @@ class Translations$pauseScreen$en {
 	/// en: 'Pause screen'
 	String get setting => 'Pause screen';
 
-	/// en: 'Pause to see the last scenes, when it ends and who is in it.'
-	String get settingDescription => 'Pause to see the last scenes, when it ends and who is in it.';
-
-	/// en: '${time} ago'
-	String ago({required Object time}) => '${time} ago';
-
-	/// en: 'Back to ${time}'
-	String backTo({required Object time}) => 'Back to ${time}';
-
-	/// en: 'Where you were'
-	String get whereYouWere => 'Where you were';
+	/// en: 'Pause to see when it ends and who is in it.'
+	String get settingDescription => 'Pause to see when it ends and who is in it.';
 
 	/// en: '(one) {Time for one more episode} (other) {Time for ${n} more episodes}'
 	String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
@@ -9348,7 +9339,7 @@ extension on Translations {
 			'update.now' => 'Update now',
 			'update.notes' => 'What\'s new',
 			'update.downloading' => ({required Object percent}) => 'Downloading… ${percent}%',
-			'update.installing' => 'Installing… The app will be right back.',
+			'update.installing' => 'Installing…',
 			'update.failed' => 'The update could not be installed. You can also get it from GitHub.',
 			'update.openPage' => 'Open GitHub',
 			'update.latestVersion' => 'You are on the latest version',
@@ -11786,14 +11777,11 @@ extension on Translations {
 			'yearReview.next' => 'Next',
 			'yearReview.previous' => 'Previous',
 			'pauseScreen.title' => 'Who\'s in it',
-			'pauseScreen.close' => 'Back to the whole picture',
+			'pauseScreen.close' => 'Just the film',
 			'pauseScreen.more' => ({required Object name}) => 'More with ${name}',
 			'pauseScreen.nothingElse' => 'Nothing else with them here yet.',
 			'pauseScreen.setting' => 'Pause screen',
-			'pauseScreen.settingDescription' => 'Pause to see the last scenes, when it ends and who is in it.',
-			'pauseScreen.ago' => ({required Object time}) => '${time} ago',
-			'pauseScreen.backTo' => ({required Object time}) => 'Back to ${time}',
-			'pauseScreen.whereYouWere' => 'Where you were',
+			'pauseScreen.settingDescription' => 'Pause to see when it ends and who is in it.',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Time for one more episode', other: 'Time for ${n} more episodes', ), 
 			'pauseScreen.lastOne' => 'The last one for today',
 			'pauseScreen.before' => ({required Object time}) => '${time} before your hour',

@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "Kimler oynuyor",
-    "close": "Tüm görüntüye dön",
+    "close": "Yalnızca film",
     "more": "${name} ile daha fazlası",
     "nothingElse": "Bu kişiyle başka bir şey henüz yok.",
     "setting": "Duraklatma ekranı",
-    "settingDescription": "Son sahneleri, ne zaman biteceğini ve kimlerin oynadığını görmek için duraklatın.",
-    "ago": "${time} önce",
-    "backTo": "${time} anına dön",
-    "whereYouWere": "Kaldığınız yer",
+    "settingDescription": "Ne zaman biteceğini ve kimlerin oynadığını görmek için duraklatın.",
     "fits": {
       "one": "Bir bölüme daha vakit var",
       "other": "${n} bölüme daha vakit var"

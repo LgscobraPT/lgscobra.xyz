@@ -2,13 +2,11 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
-## 2.47.0
+## 2.46.1
 
-- New on phones and tablets: "Swipe and discover", on Home. Every swipe shows a piece of another title from the server, and the picture lights the page around it. Play, watchlist, details and sound sit below the picture, never on it. Tap the picture to stop it.
-- It starts silent. Turn the sound on once and it stays on for the titles that follow.
-- What you have not watched comes first, in a new order every time. Keep to one library with the names at the top.
-- The next title gets ready while you watch this one, but only when the connection can spare it. Titles that are too heavy for it come later.
-- The pieces play on Wi-Fi. On mobile data you see pictures, until you allow more there or in Settings, Appearance. On Android; an iPhone shows the pictures.
+- The pause screen is simpler. The outline around the picture and the small pictures of the last scenes are gone, and the film keeps its full size.
+- What is left and when it ends now stands at the end of the title's line, right above the bar. It is in the same place for every shape of film.
+- The app no longer takes pictures of what you are watching, and it deletes the ones it kept.
 
 ## 2.46.0
 

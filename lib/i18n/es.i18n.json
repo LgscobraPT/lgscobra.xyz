@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "Quién sale",
-    "close": "Volver a la imagen completa",
+    "close": "Solo la película",
     "more": "Más con ${name}",
     "nothingElse": "Aún no hay nada más con esta persona.",
     "setting": "Pantalla de pausa",
-    "settingDescription": "Al pausar ves las últimas escenas, a qué hora termina y quién sale.",
-    "ago": "hace ${time}",
-    "backTo": "Volver a ${time}",
-    "whereYouWere": "Donde estabas",
+    "settingDescription": "Al pausar ves a qué hora termina y quién sale.",
     "fits": {
       "one": "Da tiempo a un episodio más",
       "other": "Da tiempo a ${n} episodios más"

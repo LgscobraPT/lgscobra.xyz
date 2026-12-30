@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "Kimlar o‘ynagan",
-    "close": "To‘liq tasvirga qaytish",
+    "close": "Faqat film",
     "more": "${name} bilan yana",
     "nothingElse": "Bu odam bilan hozircha boshqa hech narsa yo‘q.",
     "setting": "Pauza ekrani",
-    "settingDescription": "So‘nggi sahnalar, qachon tugashi va kimlar o‘ynaganini ko‘rish uchun pauza qiling.",
-    "ago": "${time} oldin",
-    "backTo": "${time} ga qaytish",
-    "whereYouWere": "Qolgan joyingiz",
+    "settingDescription": "Qachon tugashi va kimlar o‘ynaganini ko‘rish uchun pauza qiling.",
     "fits": {
       "one": "Yana bir qismga vaqt bor",
       "other": "Yana ${n} qismga vaqt bor"

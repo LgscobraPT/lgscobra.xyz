@@ -2560,14 +2560,11 @@ class _Translations$pauseScreen$ru extends Translations$pauseScreen$en {
 
 	// Translations
 	@override String get title => 'Кто снимался';
-	@override String get close => 'Вернуться к полному кадру';
+	@override String get close => 'Только фильм';
 	@override String more({required Object name}) => 'Ещё с участием: ${name}';
 	@override String get nothingElse => 'Пока здесь больше ничего нет с этим человеком.';
 	@override String get setting => 'Экран паузы';
-	@override String get settingDescription => 'На паузе видны последние сцены, время окончания и актёры.';
-	@override String ago({required Object time}) => '${time} назад';
-	@override String backTo({required Object time}) => 'Вернуться к ${time}';
-	@override String get whereYouWere => 'Где вы были';
+	@override String get settingDescription => 'На паузе видны время окончания и актёры.';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
 		one: 'Успеете ещё ${n} серию',
 		few: 'Успеете ещё ${n} серии',
@@ -5938,14 +5935,11 @@ extension on TranslationsRu {
 			'addServer.redirectInsecure' => 'Сервер перенаправил с HTTPS на небезопасный URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Сервер перенаправил на неподдерживаемый URL. Введите конечный URL ${product} напрямую.',
 			'pauseScreen.title' => 'Кто снимался',
-			'pauseScreen.close' => 'Вернуться к полному кадру',
+			'pauseScreen.close' => 'Только фильм',
 			'pauseScreen.more' => ({required Object name}) => 'Ещё с участием: ${name}',
 			'pauseScreen.nothingElse' => 'Пока здесь больше ничего нет с этим человеком.',
 			'pauseScreen.setting' => 'Экран паузы',
-			'pauseScreen.settingDescription' => 'На паузе видны последние сцены, время окончания и актёры.',
-			'pauseScreen.ago' => ({required Object time}) => '${time} назад',
-			'pauseScreen.backTo' => ({required Object time}) => 'Вернуться к ${time}',
-			'pauseScreen.whereYouWere' => 'Где вы были',
+			'pauseScreen.settingDescription' => 'На паузе видны время окончания и актёры.',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Успеете ещё ${n} серию', few: 'Успеете ещё ${n} серии', many: 'Успеете ещё ${n} серий', other: 'Успеете ещё ${n} серии', ), 
 			'pauseScreen.lastOne' => 'Последняя на сегодня',
 			'pauseScreen.before' => ({required Object time}) => 'за ${time} до вашего часа',

@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "演员阵容",
-    "close": "返回完整画面",
+    "close": "只看画面",
     "more": "${name}的更多作品",
     "nothingElse": "这里还没有此人的其他作品。",
     "setting": "暂停画面",
-    "settingDescription": "暂停即可查看刚才的场景、结束时间和演员阵容。",
-    "ago": "${time}前",
-    "backTo": "回到 ${time}",
-    "whereYouWere": "之前的位置",
+    "settingDescription": "暂停即可查看结束时间和演员阵容。",
     "fits": {
       "one": "",
       "other": "还能再看 ${n} 集"

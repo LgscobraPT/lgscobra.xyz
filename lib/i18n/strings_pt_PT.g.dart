@@ -291,7 +291,7 @@ class _Translations$update$pt_PT extends Translations$update$pt {
 	@override String get now => 'Atualizar agora';
 	@override String get notes => 'Novidades';
 	@override String downloading({required Object percent}) => 'A transferir… ${percent}%';
-	@override String get installing => 'A instalar… A app já volta.';
+	@override String get installing => 'A instalar…';
 	@override String get failed => 'Não foi possível instalar a atualização. Também a podes obter no GitHub.';
 	@override String get openPage => 'Abrir o GitHub';
 	@override String get latestVersion => 'Tem a versão mais recente';
@@ -2836,14 +2836,11 @@ class _Translations$pauseScreen$pt_PT extends Translations$pauseScreen$pt {
 
 	// Translations
 	@override String get title => 'Quem entra';
-	@override String get close => 'Voltar à imagem inteira';
+	@override String get close => 'Só o filme';
 	@override String more({required Object name}) => 'Mais com ${name}';
 	@override String get nothingElse => 'Ainda não há mais nada com esta pessoa.';
 	@override String get setting => 'Ecrã de pausa';
-	@override String get settingDescription => 'Ao pausares, vês as últimas cenas, a que horas acaba e quem entra.';
-	@override String ago({required Object time}) => 'há ${time}';
-	@override String backTo({required Object time}) => 'Voltar a ${time}';
-	@override String get whereYouWere => 'Onde estavas';
+	@override String get settingDescription => 'Ao pausares, vês a que horas acaba e quem entra.';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
 		one: 'Dá para mais um episódio',
 		other: 'Dá para mais ${n} episódios',
@@ -4050,7 +4047,7 @@ extension on TranslationsPtPt {
 			'update.now' => 'Atualizar agora',
 			'update.notes' => 'Novidades',
 			'update.downloading' => ({required Object percent}) => 'A transferir… ${percent}%',
-			'update.installing' => 'A instalar… A app já volta.',
+			'update.installing' => 'A instalar…',
 			'update.failed' => 'Não foi possível instalar a atualização. Também a podes obter no GitHub.',
 			'update.openPage' => 'Abrir o GitHub',
 			'update.latestVersion' => 'Tem a versão mais recente',
@@ -6488,14 +6485,11 @@ extension on TranslationsPtPt {
 			'yearReview.next' => 'Seguinte',
 			'yearReview.previous' => 'Anterior',
 			'pauseScreen.title' => 'Quem entra',
-			'pauseScreen.close' => 'Voltar à imagem inteira',
+			'pauseScreen.close' => 'Só o filme',
 			'pauseScreen.more' => ({required Object name}) => 'Mais com ${name}',
 			'pauseScreen.nothingElse' => 'Ainda não há mais nada com esta pessoa.',
 			'pauseScreen.setting' => 'Ecrã de pausa',
-			'pauseScreen.settingDescription' => 'Ao pausares, vês as últimas cenas, a que horas acaba e quem entra.',
-			'pauseScreen.ago' => ({required Object time}) => 'há ${time}',
-			'pauseScreen.backTo' => ({required Object time}) => 'Voltar a ${time}',
-			'pauseScreen.whereYouWere' => 'Onde estavas',
+			'pauseScreen.settingDescription' => 'Ao pausares, vês a que horas acaba e quem entra.',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Dá para mais um episódio', other: 'Dá para mais ${n} episódios', ), 
 			'pauseScreen.lastOne' => 'É o último por hoje',
 			'pauseScreen.before' => ({required Object time}) => '${time} antes da tua hora',

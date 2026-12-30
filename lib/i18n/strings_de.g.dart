@@ -2540,14 +2540,11 @@ class _Translations$pauseScreen$de extends Translations$pauseScreen$en {
 
 	// Translations
 	@override String get title => 'Wer mitspielt';
-	@override String get close => 'Zurück zum ganzen Bild';
+	@override String get close => 'Nur der Film';
 	@override String more({required Object name}) => 'Mehr mit ${name}';
 	@override String get nothingElse => 'Hier gibt es noch nichts anderes mit dieser Person.';
 	@override String get setting => 'Pausenbildschirm';
-	@override String get settingDescription => 'Beim Pausieren siehst du die letzten Szenen, wann es endet und wer mitspielt.';
-	@override String ago({required Object time}) => 'vor ${time}';
-	@override String backTo({required Object time}) => 'Zurück zu ${time}';
-	@override String get whereYouWere => 'Wo du warst';
+	@override String get settingDescription => 'Beim Pausieren siehst du, wann es endet und wer mitspielt.';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
 		one: 'Noch Zeit für eine Folge',
 		other: 'Noch Zeit für ${n} Folgen',
@@ -5912,14 +5909,11 @@ extension on TranslationsDe {
 			'addServer.redirectInsecure' => 'Der Server hat von HTTPS zu einer unsicheren URL weitergeleitet',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Der Server hat zu einer nicht unterstützten URL weitergeleitet. Gib die endgültige ${product}-URL direkt ein.',
 			'pauseScreen.title' => 'Wer mitspielt',
-			'pauseScreen.close' => 'Zurück zum ganzen Bild',
+			'pauseScreen.close' => 'Nur der Film',
 			'pauseScreen.more' => ({required Object name}) => 'Mehr mit ${name}',
 			'pauseScreen.nothingElse' => 'Hier gibt es noch nichts anderes mit dieser Person.',
 			'pauseScreen.setting' => 'Pausenbildschirm',
-			'pauseScreen.settingDescription' => 'Beim Pausieren siehst du die letzten Szenen, wann es endet und wer mitspielt.',
-			'pauseScreen.ago' => ({required Object time}) => 'vor ${time}',
-			'pauseScreen.backTo' => ({required Object time}) => 'Zurück zu ${time}',
-			'pauseScreen.whereYouWere' => 'Wo du warst',
+			'pauseScreen.settingDescription' => 'Beim Pausieren siehst du, wann es endet und wer mitspielt.',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Noch Zeit für eine Folge', other: 'Noch Zeit für ${n} Folgen', ), 
 			'pauseScreen.lastOne' => 'Die letzte für heute',
 			'pauseScreen.before' => ({required Object time}) => '${time} vor deiner Uhrzeit',

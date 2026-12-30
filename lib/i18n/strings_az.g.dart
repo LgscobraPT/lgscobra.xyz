@@ -2540,14 +2540,11 @@ class _Translations$pauseScreen$az extends Translations$pauseScreen$en {
 
 	// Translations
 	@override String get title => 'Kimlər oynayır';
-	@override String get close => 'Bütün görüntüyə qayıt';
+	@override String get close => 'Yalnız film';
 	@override String more({required Object name}) => '${name} ilə daha çox';
 	@override String get nothingElse => 'Bu şəxslə hələ başqa heç nə yoxdur.';
 	@override String get setting => 'Fasilə ekranı';
-	@override String get settingDescription => 'Son səhnələri, nə vaxt bitəcəyini və kimlərin oynadığını görmək üçün dayandırın.';
-	@override String ago({required Object time}) => '${time} əvvəl';
-	@override String backTo({required Object time}) => '${time} anına qayıt';
-	@override String get whereYouWere => 'Qaldığınız yer';
+	@override String get settingDescription => 'Nə vaxt bitəcəyini və kimlərin oynadığını görmək üçün dayandırın.';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('az'))(n,
 		one: 'Daha bir seriyaya vaxt var',
 		other: 'Daha ${n} seriyaya vaxt var',
@@ -5912,14 +5909,11 @@ extension on TranslationsAz {
 			'addServer.redirectInsecure' => 'Server HTTPS-dən təhlükəsiz olmayan URL-ə yönləndirdi',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Server dəstəklənməyən URL-ə yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.',
 			'pauseScreen.title' => 'Kimlər oynayır',
-			'pauseScreen.close' => 'Bütün görüntüyə qayıt',
+			'pauseScreen.close' => 'Yalnız film',
 			'pauseScreen.more' => ({required Object name}) => '${name} ilə daha çox',
 			'pauseScreen.nothingElse' => 'Bu şəxslə hələ başqa heç nə yoxdur.',
 			'pauseScreen.setting' => 'Fasilə ekranı',
-			'pauseScreen.settingDescription' => 'Son səhnələri, nə vaxt bitəcəyini və kimlərin oynadığını görmək üçün dayandırın.',
-			'pauseScreen.ago' => ({required Object time}) => '${time} əvvəl',
-			'pauseScreen.backTo' => ({required Object time}) => '${time} anına qayıt',
-			'pauseScreen.whereYouWere' => 'Qaldığınız yer',
+			'pauseScreen.settingDescription' => 'Nə vaxt bitəcəyini və kimlərin oynadığını görmək üçün dayandırın.',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('az'))(n, one: 'Daha bir seriyaya vaxt var', other: 'Daha ${n} seriyaya vaxt var', ), 
 			'pauseScreen.lastOne' => 'Bu gün üçün sonuncu',
 			'pauseScreen.before' => ({required Object time}) => 'saatınızdan ${time} əvvəl',

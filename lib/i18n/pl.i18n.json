@@ -2913,14 +2913,11 @@
   },
   "pauseScreen": {
     "title": "Kto występuje",
-    "close": "Wróć do pełnego obrazu",
+    "close": "Tylko film",
     "more": "Więcej: ${name}",
     "nothingElse": "Nie ma tu jeszcze nic innego z tą osobą.",
     "setting": "Ekran pauzy",
-    "settingDescription": "Wstrzymaj, aby zobaczyć ostatnie sceny, godzinę zakończenia i obsadę.",
-    "ago": "${time} temu",
-    "backTo": "Wróć do ${time}",
-    "whereYouWere": "Poprzednie miejsce",
+    "settingDescription": "Wstrzymaj, aby zobaczyć godzinę zakończenia i obsadę.",
     "fits": {
       "one": "Zdążysz obejrzeć jeszcze jeden odcinek",
       "few": "Zdążysz obejrzeć jeszcze ${n} odcinki",

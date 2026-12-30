@@ -9,7 +9,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 import '../models/hotkey_model.dart';
-import 'film_scenes/film_scene_store.dart';
 import 'image_cache_service.dart';
 import 'package:plezy/utils/app_logger.dart';
 import '../i18n/app_locale_utils.dart';
@@ -722,8 +721,7 @@ class SettingsService extends BaseSharedPreferencesService {
     defaultValueProvider: PlatformDetector.isDesktopOS,
   );
 
-  /// The last scenes, the time and the cast while a film or an episode is
-  /// paused.
+  /// The time and the cast while a film or an episode is paused.
   static const pauseScreen = BoolPref('pause_screen', defaultValue: true);
 
   /// When the viewer wants to stop for the day, in minutes after midnight.
@@ -1796,6 +1794,5 @@ class SettingsService extends BaseSharedPreferencesService {
     PaintingBinding.instance.imageCache.clear();
     PaintingBinding.instance.imageCache.clearLiveImages();
     await PlexImageCacheManager.instance.emptyCache();
-    await FilmSceneStore.instance.clear();
   }
 }

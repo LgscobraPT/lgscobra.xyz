@@ -208,17 +208,6 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
 
   FocusNode? _lastFocusedButtonNode;
 
-  /// While the timeline shows the time under the mouse.
-  final ValueNotifier<bool> _timeShown = ValueNotifier(false);
-  bool _onTimeline = false;
-  bool _scrubbing = false;
-
-  void _tellTimeShown({bool? onTimeline, bool? scrubbing}) {
-    _onTimeline = onTimeline ?? _onTimeline;
-    _scrubbing = scrubbing ?? _scrubbing;
-    _timeShown.value = _onTimeline || _scrubbing;
-  }
-
   bool get _hasStripContent {
     return widget.chapters.isNotEmpty || (widget.showQueueTab && widget.onQueueItemSelected != null);
   }
@@ -280,7 +269,6 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     widget.chromeController?.removeListener(_onChromeControllerChanged);
     _keyRepeatThumbnailTimer?.cancel();
     _timelineSeek.dispose();
-    _timeShown.dispose();
     _prevItemFocusNode.dispose();
     _skipBackFocusNode.dispose();
     _playPauseFocusNode.dispose();
@@ -379,8 +367,6 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     setState(() {
       _contentStripVisible = true;
     });
-    // It takes the timeline's place, and the mouse is no longer on that.
-    _tellTimeShown(onTimeline: false);
     widget.onContentStripVisibilityChanged?.call(true);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -749,18 +735,19 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     );
   }
 
-  /// The title, and beside it what a pause shows. The title keeps its place
-  /// either way.
+  /// The title, and at the end of its line the time while the film is paused.
+  /// The title keeps its place either way.
   Widget _buildTitle(double width, {required double side, required bool compact}) {
     return Builder(
       builder: (context) {
         final pause = PauseScreenScope.maybeOf(context);
         return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             // The space at its end is where a skip button appears.
             ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: math.max(0, width - (compact ? side : 260))),
+              constraints: BoxConstraints(maxWidth: pause?.titleRoom ?? math.max(0, width - (compact ? side : 260))),
               child: Padding(
                 padding: EdgeInsets.only(left: side),
                 child: Column(
@@ -782,21 +769,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                 ),
               ),
             ),
-            if (pause?.scenes case final scenes?)
-              Expanded(
-                child: Padding(
-                  // Inside of what the title leaves, which can be less.
-                  padding: const EdgeInsets.only(left: 32),
-                  child: ValueListenableBuilder(
-                    valueListenable: _timeShown,
-                    builder: (context, shown, child) => TimelineTimeShown(
-                      shown: shown || (_showKeyRepeatThumbnail && widget.thumbnailDataBuilder != null),
-                      child: child!,
-                    ),
-                    child: scenes,
-                  ),
-                ),
-              ),
+            ?pause?.time,
           ],
         );
       },
@@ -820,37 +793,24 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
         enabled: _canControl,
       );
     }
-    return MouseRegion(
-      opaque: false,
-      onExit: (_) => _tellTimeShown(onTimeline: false),
-      child: VideoTimelineBar(
-        player: widget.player,
-        chapters: widget.chapters,
-        chaptersLoaded: widget.chaptersLoaded,
-        showChapterMarkersOnTimeline: widget.showChapterMarkersOnTimeline,
-        onSeek: widget.onSeek,
-        onSeekEnd: widget.onSeekEnd,
-        onScrubStart: () {
-          _tellTimeShown(scrubbing: true);
-          widget.onScrubStart?.call();
-        },
-        onScrubEnd: () {
-          if (mounted) _tellTimeShown(scrubbing: false);
-          widget.onScrubEnd?.call();
-        },
-        onHover: (time) {
-          _tellTimeShown(onTimeline: true);
-          widget.onTimelineHover?.call(time);
-        },
-        horizontalLayout: true,
-        focusNode: _timelineFocusNode,
-        onKeyEvent: _handleTimelineKeyEvent,
-        onFocusChange: _onFocusChange,
-        enabled: _canControl,
-        thumbnailDataBuilder: widget.thumbnailDataBuilder,
-        showKeyRepeatThumbnail: _showKeyRepeatThumbnail,
-        previewPosition: _timelineSeek.pendingPosition,
-      ),
+    return VideoTimelineBar(
+      player: widget.player,
+      chapters: widget.chapters,
+      chaptersLoaded: widget.chaptersLoaded,
+      showChapterMarkersOnTimeline: widget.showChapterMarkersOnTimeline,
+      onSeek: widget.onSeek,
+      onSeekEnd: widget.onSeekEnd,
+      onScrubStart: widget.onScrubStart,
+      onScrubEnd: widget.onScrubEnd,
+      onHover: widget.onTimelineHover,
+      horizontalLayout: true,
+      focusNode: _timelineFocusNode,
+      onKeyEvent: _handleTimelineKeyEvent,
+      onFocusChange: _onFocusChange,
+      enabled: _canControl,
+      thumbnailDataBuilder: widget.thumbnailDataBuilder,
+      showKeyRepeatThumbnail: _showKeyRepeatThumbnail,
+      previewPosition: _timelineSeek.pendingPosition,
     );
   }
 

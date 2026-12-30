@@ -2530,14 +2530,11 @@ class _Translations$pauseScreen$ja extends Translations$pauseScreen$en {
 
 	// Translations
 	@override String get title => '出演者';
-	@override String get close => '全画面の映像に戻る';
+	@override String get close => '映像だけを表示';
 	@override String more({required Object name}) => '${name}の他の出演作';
 	@override String get nothingElse => 'この人の他の作品はまだありません。';
 	@override String get setting => '一時停止画面';
-	@override String get settingDescription => '一時停止すると、直前のシーン、終了時刻、出演者が表示されます。';
-	@override String ago({required Object time}) => '${time}前';
-	@override String backTo({required Object time}) => '${time}に戻る';
-	@override String get whereYouWere => '元の位置';
+	@override String get settingDescription => '一時停止すると、終了時刻と出演者が表示されます。';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: 'あと${n}話見られます',
 	);
@@ -5899,14 +5896,11 @@ extension on TranslationsJa {
 			'addServer.redirectInsecure' => 'サーバーからHTTPSではない安全でないURLにリダイレクトされました',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'サーバーからサポートされていないURLにリダイレクトされました。最終的な${product}のURLを直接入力してください。',
 			'pauseScreen.title' => '出演者',
-			'pauseScreen.close' => '全画面の映像に戻る',
+			'pauseScreen.close' => '映像だけを表示',
 			'pauseScreen.more' => ({required Object name}) => '${name}の他の出演作',
 			'pauseScreen.nothingElse' => 'この人の他の作品はまだありません。',
 			'pauseScreen.setting' => '一時停止画面',
-			'pauseScreen.settingDescription' => '一時停止すると、直前のシーン、終了時刻、出演者が表示されます。',
-			'pauseScreen.ago' => ({required Object time}) => '${time}前',
-			'pauseScreen.backTo' => ({required Object time}) => '${time}に戻る',
-			'pauseScreen.whereYouWere' => '元の位置',
+			'pauseScreen.settingDescription' => '一時停止すると、終了時刻と出演者が表示されます。',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと${n}話見られます', ), 
 			'pauseScreen.lastOne' => '今日はこれで最後',
 			'pauseScreen.before' => ({required Object time}) => '終える時刻の${time}前',

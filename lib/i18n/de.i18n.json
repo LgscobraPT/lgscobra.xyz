@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "Wer mitspielt",
-    "close": "Zurück zum ganzen Bild",
+    "close": "Nur der Film",
     "more": "Mehr mit ${name}",
     "nothingElse": "Hier gibt es noch nichts anderes mit dieser Person.",
     "setting": "Pausenbildschirm",
-    "settingDescription": "Beim Pausieren siehst du die letzten Szenen, wann es endet und wer mitspielt.",
-    "ago": "vor ${time}",
-    "backTo": "Zurück zu ${time}",
-    "whereYouWere": "Wo du warst",
+    "settingDescription": "Beim Pausieren siehst du, wann es endet und wer mitspielt.",
     "fits": {
       "one": "Noch Zeit für eine Folge",
       "other": "Noch Zeit für ${n} Folgen"

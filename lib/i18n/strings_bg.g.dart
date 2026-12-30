@@ -2540,14 +2540,11 @@ class _Translations$pauseScreen$bg extends Translations$pauseScreen$en {
 
 	// Translations
 	@override String get title => 'Кой участва';
-	@override String get close => 'Обратно към цялата картина';
+	@override String get close => 'Само филмът';
 	@override String more({required Object name}) => 'Още с ${name}';
 	@override String get nothingElse => 'Тук още няма нищо друго с този човек.';
 	@override String get setting => 'Екран при пауза';
-	@override String get settingDescription => 'При пауза виждате последните сцени, кога свършва и кой участва.';
-	@override String ago({required Object time}) => 'преди ${time}';
-	@override String backTo({required Object time}) => 'Назад към ${time}';
-	@override String get whereYouWere => 'Където бяхте';
+	@override String get settingDescription => 'При пауза виждате кога свършва и кой участва.';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n,
 		one: 'Има време за още един епизод',
 		other: 'Има време за още ${n} епизода',
@@ -5912,14 +5909,11 @@ extension on TranslationsBg {
 			'addServer.redirectInsecure' => 'Сървърът пренасочи от HTTPS към незащитен URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => 'Сървърът пренасочи към неподдържан URL. Въведете директно крайния URL на ${product}.',
 			'pauseScreen.title' => 'Кой участва',
-			'pauseScreen.close' => 'Обратно към цялата картина',
+			'pauseScreen.close' => 'Само филмът',
 			'pauseScreen.more' => ({required Object name}) => 'Още с ${name}',
 			'pauseScreen.nothingElse' => 'Тук още няма нищо друго с този човек.',
 			'pauseScreen.setting' => 'Екран при пауза',
-			'pauseScreen.settingDescription' => 'При пауза виждате последните сцени, кога свършва и кой участва.',
-			'pauseScreen.ago' => ({required Object time}) => 'преди ${time}',
-			'pauseScreen.backTo' => ({required Object time}) => 'Назад към ${time}',
-			'pauseScreen.whereYouWere' => 'Където бяхте',
+			'pauseScreen.settingDescription' => 'При пауза виждате кога свършва и кой участва.',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n, one: 'Има време за още един епизод', other: 'Има време за още ${n} епизода', ), 
 			'pauseScreen.lastOne' => 'Последният за днес',
 			'pauseScreen.before' => ({required Object time}) => '${time} преди вашия час',

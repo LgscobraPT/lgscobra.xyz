@@ -4,9 +4,9 @@ import 'package:flutter/foundation.dart';
 
 import '../../../media/media_role.dart';
 
-/// The parts of the pause screen that a remote or keyboard can stand on, from
-/// the player's buttons upwards.
-enum PauseSpot { scenes, cast, time }
+/// The parts of the pause screen that a remote or keyboard can stand on, the
+/// first one for who comes from the player's buttons.
+enum PauseSpot { cast, time }
 
 /// When the pause screen is up, and what of it.
 ///
@@ -16,11 +16,8 @@ enum PauseSpot { scenes, cast, time }
 class PauseScreenController extends ChangeNotifier {
   static const Duration delay = Duration(milliseconds: 140);
 
-  /// Closer than this to where the viewer was, there is nothing to go back to.
-  static const Duration _there = Duration(seconds: 10);
-
-  /// How much of the bottom edge it takes on top of the player's buttons, in
-  /// logical pixels.
+  /// How far up from the bottom edge the time reaches, in logical pixels.
+  /// Subtitles and the skip button stay above it.
   final ValueNotifier<double> covered = ValueNotifier(0);
 
   final Map<PauseSpot, bool Function()> _spots = {};
@@ -37,10 +34,6 @@ class PauseScreenController extends ChangeNotifier {
   MediaRole? _person;
   VoidCallback? _focusPanel;
   bool _panelAwaited = false;
-  Duration? _cameFrom;
-
-  /// Whether the film has left [_cameFrom] already: a jump takes a moment.
-  bool _hasLeft = false;
 
   bool get isOpen => isComing && _waited;
 
@@ -51,15 +44,11 @@ class PauseScreenController extends ChangeNotifier {
 
   List<String> get directors => _directors;
 
-  /// Whether everybody in the film is listed, instead of the scenes.
+  /// Whether everybody in the film is listed, instead of the time.
   bool get castShown => isOpen && _castShown && _cast.isNotEmpty;
 
   /// The person whose other titles are shown, or null for the whole cast.
   MediaRole? get person => _person;
-
-  /// Where the viewer was before going back to an earlier scene. Null once the
-  /// film is there again.
-  Duration? get cameFrom => _cameFrom;
 
   void setCast(List<MediaRole> cast, {List<String> directors = const []}) {
     if (listEquals(_cast, cast) && listEquals(_directors, directors)) return;
@@ -70,21 +59,10 @@ class PauseScreenController extends ChangeNotifier {
     _update();
   }
 
-  /// Another film or episode is on.
-  void forget() {
-    _cameFrom = null;
-    setCast(const []);
-  }
-
   /// [paused] is a pause somebody asked for; [allowed] is false while something
-  /// else needs the picture. [position] is where the film stands.
-  void sync({required bool paused, required bool allowed, Duration position = Duration.zero}) {
+  /// else needs the picture.
+  void sync({required bool paused, required bool allowed}) {
     _allowed = allowed;
-    if (_cameFrom case final place?) {
-      final there = position >= place - _there;
-      if (there && _hasLeft) _cameFrom = null;
-      if (!there) _hasLeft = true;
-    }
     if (paused != _paused) {
       _paused = paused;
       _dismissed = false;
@@ -98,20 +76,6 @@ class PauseScreenController extends ChangeNotifier {
       }
     }
     _update();
-  }
-
-  /// The viewer goes from [position] to [scene]. With that the pause is over:
-  /// everything goes now, and not only once the film is there. The furthest
-  /// place counts: looking for a scene can take more than one try.
-  void leaveFor(Duration scene, {required Duration position}) {
-    final place = _cameFrom;
-    if (scene >= position) {
-      _cameFrom = null;
-    } else if (place == null || place < position) {
-      _cameFrom = position - scene > _there ? position : null;
-      _hasLeft = false;
-    }
-    dismiss();
   }
 
   /// Closes it for the rest of this pause. Returns whether it was open.
@@ -144,7 +108,7 @@ class PauseScreenController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// From a person to the cast, and from there to the scenes. Returns whether
+  /// From a person to the cast, and from there to the time. Returns whether
   /// there was anything to go back from.
   bool goBack() {
     if (!castShown) return false;
@@ -171,12 +135,6 @@ class PauseScreenController extends ChangeNotifier {
 
   /// Whether [spot] is on screen and took the focus.
   bool focusSpot(PauseSpot spot) => isOpen && !castShown && (_spots[spot]?.call() ?? false);
-
-  /// The next spot further up. Returns whether there is one.
-  bool focusAbove(PauseSpot spot) => PauseSpot.values.skip(spot.index + 1).any(focusSpot);
-
-  /// The next spot further down; below the last one are the player's buttons.
-  bool focusBelow(PauseSpot spot) => PauseSpot.values.take(spot.index).toList().reversed.any(focusSpot);
 
   void attachSpot(PauseSpot spot, bool Function() focus) => _spots[spot] = focus;
 

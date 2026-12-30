@@ -2530,14 +2530,11 @@ class Translations$pauseScreen$zh extends Translations$pauseScreen$en {
 
 	// Translations
 	@override String get title => '演员阵容';
-	@override String get close => '返回完整画面';
+	@override String get close => '只看画面';
 	@override String more({required Object name}) => '${name}的更多作品';
 	@override String get nothingElse => '这里还没有此人的其他作品。';
 	@override String get setting => '暂停画面';
-	@override String get settingDescription => '暂停即可查看刚才的场景、结束时间和演员阵容。';
-	@override String ago({required Object time}) => '${time}前';
-	@override String backTo({required Object time}) => '回到 ${time}';
-	@override String get whereYouWere => '之前的位置';
+	@override String get settingDescription => '暂停即可查看结束时间和演员阵容。';
 	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '还能再看 ${n} 集',
 	);
@@ -5899,14 +5896,11 @@ extension on TranslationsZh {
 			'addServer.redirectInsecure' => '服务器从 HTTPS 重定向到了不安全的 URL',
 			'addServer.redirectUnsupportedEnterFinal' => ({required Object product}) => '服务器重定向到了不受支持的 URL。请直接输入最终的 ${product} URL。',
 			'pauseScreen.title' => '演员阵容',
-			'pauseScreen.close' => '返回完整画面',
+			'pauseScreen.close' => '只看画面',
 			'pauseScreen.more' => ({required Object name}) => '${name}的更多作品',
 			'pauseScreen.nothingElse' => '这里还没有此人的其他作品。',
 			'pauseScreen.setting' => '暂停画面',
-			'pauseScreen.settingDescription' => '暂停即可查看刚才的场景、结束时间和演员阵容。',
-			'pauseScreen.ago' => ({required Object time}) => '${time}前',
-			'pauseScreen.backTo' => ({required Object time}) => '回到 ${time}',
-			'pauseScreen.whereYouWere' => '之前的位置',
+			'pauseScreen.settingDescription' => '暂停即可查看结束时间和演员阵容。',
 			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '还能再看 ${n} 集', ), 
 			'pauseScreen.lastOne' => '今天最后一集',
 			'pauseScreen.before' => ({required Object time}) => '比你定的时间早${time}',
