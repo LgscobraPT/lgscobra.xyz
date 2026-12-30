@@ -2,6 +2,14 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.46.0
+
+- A new pause screen. The film's picture stays where it is, with the last scenes below it: choose one to go back to it. The next pause then offers the way back to where you were.
+- In the corner: how much is left and when it ends. Click "Hour to stop" and drag the moon to the hour you want to stop, and it tells how many more episodes fit in before that, or whether the film ends in time.
+- The cast is now behind a small button.
+- Playing on is smooth: everything leaves at once, and the film moves from the first moment.
+- The scenes are small pictures the app takes of what you are watching. It downloads nothing for them, and "Clear image cache" in the settings removes them. You can turn the pause screen off in Settings, Playback.
+
 ## 2.45.0
 
 - New on Home: "How much time do you have?" Pick a length and what you feel like, a laugh or a scare for instance, and the app shows something that ends on time. A film you are halfway through counts with what is left of it, and when time is short it offers episodes too.
