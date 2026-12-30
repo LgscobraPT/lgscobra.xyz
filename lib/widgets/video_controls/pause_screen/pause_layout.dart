@@ -5,9 +5,13 @@ import 'package:flutter/widgets.dart';
 import 'pause_time.dart' show PauseTimeShape;
 
 enum PauseArrangement {
-  /// A computer or a television: the scenes next to the title, the time in the
-  /// upper corner.
+  /// A computer or a television: one line with the title at its left, the time
+  /// at its right and the scenes in between.
   wide,
+
+  /// A tablet on its side: the same line above the timeline, without the title.
+  /// That stays at the top, and the small button with it.
+  tablet,
 
   /// A phone on its side: above and below the buttons in the middle.
   across,
@@ -16,20 +20,21 @@ enum PauseArrangement {
   below,
 }
 
-/// Where the pause screen puts its things. The picture itself never moves.
+/// Where the pause screen puts its things. The picture itself never moves, and
+/// on a computer nothing depends on its shape.
 @immutable
 class PauseLayout {
   const PauseLayout._(
     this.arrangement, {
     required this.picture,
-    required this.frame,
-    required this.corner,
     required this.side,
     required this.scenes,
     required this.time,
     required this.timeShape,
     required this.cast,
     required this.cardHeight,
+    this.extras,
+    this.titleRoom = double.infinity,
   });
 
   final PauseArrangement arrangement;
@@ -37,21 +42,22 @@ class PauseLayout {
   /// What the film covers of the window.
   final Rect picture;
 
-  /// What is left of the picture once the frame has closed in on it, and how
-  /// round the frame's corners are.
-  final Rect frame;
-  final double corner;
-
   /// The margin left and right.
   final double side;
 
-  /// Where the scenes go. Empty when [PauseArrangement.wide]: there they stand
-  /// among the player's buttons.
+  /// Where the scenes go, and the time with how the evening goes on. When
+  /// [PauseArrangement.wide] they stand among the player's buttons, and only
+  /// the time's width counts.
   final Rect scenes;
-
-  /// The time, and how the evening goes on.
   final Rect time;
   final PauseTimeShape timeShape;
+
+  /// The small button, where it does not go with the title or the time.
+  final Offset? extras;
+
+  /// How far from the window's edge the title may reach when
+  /// [PauseArrangement.wide], so that a long one leaves some room for scenes.
+  final double titleRoom;
 
   /// Everybody in the film, instead of the scenes and the time.
   final Rect cast;
@@ -64,12 +70,10 @@ class PauseLayout {
 
   static const double _top = 60;
   static const double _bottom = 196;
-
-  /// The way back and the window's own buttons stand above the frame.
-  static const double _bar = 44;
-
-  static const double _timeHeight = 132;
   static const double _compactBottom = 146;
+
+  /// The time with the evening line above it.
+  static const double _timeHeight = 114;
 
   /// The time on a phone: with the evening line, next to it, and words alone.
   static const double _stackedHeight = 88;
@@ -88,6 +92,15 @@ class PauseLayout {
   static const double _touchControls = 42;
   static const double _touchTop = 74;
   static const double _touchBottom = 62;
+
+  /// Where the title begins there, next to the way back.
+  static const double _touchTitle = 88;
+
+  /// Between the title and the scenes, two scenes, and the last one and the
+  /// time.
+  static const double titleGap = 32;
+  static const double sceneGap = 10;
+  static const double timeGap = 36;
 
   /// Null where there is no room for it.
   ///
@@ -110,80 +123,86 @@ class PauseLayout {
   static PauseLayout? _wide(Size size, Rect picture) {
     final compact = size.width < _compactWidth;
     final side = compact ? 20.0 : 40.0;
-    final inset = (size.shortestSide * 0.0146).clamp(10.0, 22.0);
-    final closed = picture.deflate(inset);
-    final frame = Rect.fromLTRB(closed.left, math.max(closed.top, _bar), closed.right, closed.bottom);
-    // Things stand on the picture or on the black around it, but not across
-    // its edge.
-    final right = math.min(size.width - side, math.max(frame.right - 22, size.width * 0.75));
-    final castBottom = size.height - (compact ? _compactBottom : _bottom);
+    final right = size.width - side;
     final cast = Rect.fromLTRB(
       right - (size.width * 0.3).clamp(220.0, 420.0),
-      // A short list is worse than an edge behind it.
-      castBottom - frame.top > 360 ? math.max(_top, frame.top + 14) : _top,
+      _top,
       right,
-      castBottom,
+      size.height - (compact ? _compactBottom : _bottom),
     );
     if (size.width < 560 || cast.height < 170) return null;
-    const above = _bar + 32;
-    final time = (size.width * 0.25).clamp(250.0, 460.0);
+    final time = _timeAt(right, size.height - _belowTitle, compact ? 200 : _timeWidth(size));
+    final cardHeight = (size.height * 0.1).clamp(58.0, 140.0);
+    final twoScenes = 2 * cardHeight * 16 / 9 + sceneGap;
     return PauseLayout._(
       PauseArrangement.wide,
       picture: picture,
-      frame: frame,
-      corner: inset * 1.5,
       side: side,
       scenes: Rect.zero,
-      time: Rect.fromLTWH(
-        right - time,
-        picture.top >= above + _timeHeight ? above : math.max(above, frame.top + 22),
-        time,
-        _timeHeight,
-      ),
-      timeShape: PauseTimeShape.corner,
+      time: time,
+      timeShape: PauseTimeShape.end,
+      titleRoom: math.max(size.width * 0.36, time.left - titleGap - twoScenes - timeGap),
       cast: cast,
-      cardHeight: (size.height * 0.1).clamp(58.0, 140.0),
+      cardHeight: cardHeight,
     );
   }
+
+  static double _timeWidth(Size size) => (size.width * 0.22).clamp(250.0, 440.0);
+
+  static Rect _timeAt(double right, double bottom, double width) =>
+      Rect.fromLTWH(right - width, bottom - _timeHeight, width, _timeHeight);
 
   static PauseLayout? _across(Size size, EdgeInsets padding, Rect picture) {
     final side = math.max(padding.right, padding.left) + 16;
     final middle = padding.top + (size.height - padding.vertical) / 2;
-    final top = padding.top + _touchTop;
-    final scenes = Rect.fromLTRB(
-      0,
-      middle + _touchControls + 12,
-      size.width,
-      size.height - padding.bottom - _touchBottom,
+    final bottom = size.height - padding.bottom - _touchBottom;
+    // Lined up with the title above it.
+    final title = padding.left + _touchTitle;
+    // It covers the buttons at its side while it is up.
+    final cast = Rect.fromLTRB(
+      size.width - side - math.min(360.0, size.width / 2 - side),
+      padding.top + 60,
+      size.width - side,
+      bottom,
     );
-    final time = Rect.fromLTRB(side, top, size.width - side, middle - _touchControls);
+    if (bottom - middle - _touchControls >= _timeHeight + 40) {
+      final time = _timeAt(size.width - side, bottom, _timeWidth(size));
+      final cardHeight = (size.height * 0.12).clamp(72.0, 140.0);
+      return PauseLayout._(
+        PauseArrangement.tablet,
+        picture: picture,
+        side: side,
+        scenes: Rect.fromLTRB(side, bottom - cardHeight - labelHeight, time.left - timeGap, bottom),
+        time: time,
+        timeShape: PauseTimeShape.end,
+        extras: Offset(title, padding.top + _touchTop),
+        cast: cast,
+        cardHeight: cardHeight,
+      );
+    }
+    final scenes = Rect.fromLTRB(0, middle + _touchControls + 12, size.width, bottom);
+    final time = Rect.fromLTRB(title, padding.top + _touchTop, size.width - side, middle - _touchControls);
     if (size.width < 480 || scenes.height < 44 || time.height < 38) return null;
-    final cast = math.min(360.0, size.width / 2 - side);
     return PauseLayout._(
       PauseArrangement.across,
       picture: picture,
-      frame: picture.deflate(8),
-      corner: 12,
       side: side,
       scenes: scenes,
       time: time,
-      timeShape: time.width > 480 && time.height >= _besideHeight ? PauseTimeShape.beside : PauseTimeShape.words,
-      // It covers the buttons at its side while it is up.
-      cast: Rect.fromLTRB(
-        size.width - side - cast,
-        padding.top + 60,
-        size.width - side,
-        size.height - padding.bottom - _touchBottom,
-      ),
+      timeShape: time.width > 440 && time.height >= _besideHeight ? PauseTimeShape.beside : PauseTimeShape.words,
+      cast: cast,
       cardHeight: math.min(scenes.height, 84),
     );
   }
 
   static PauseLayout? _below(Size size, EdgeInsets padding, Rect picture) {
     const gap = 14.0;
-    final bottom = size.height - padding.bottom - _touchBottom - 24;
-    final room = Rect.fromLTRB(0, picture.bottom + gap, size.width, bottom);
     const label = labelHeight + 2;
+    final bottom = size.height - padding.bottom - _touchBottom - 24;
+    // A wider film leaves more room than most. It stays empty, so that things
+    // stand in the same place for both.
+    final above = math.max(picture.bottom, fit(16 / 9, Offset.zero & size).bottom);
+    final room = Rect.fromLTRB(0, above + gap, size.width, bottom);
     if (room.height < _smallestCard + label + 8 + _wordsHeight) return null;
     final stacked = room.height >= _smallestCard + label + 8 + _stackedHeight;
     final time = stacked ? _stackedHeight : _wordsHeight;
@@ -192,8 +211,6 @@ class PauseLayout {
     return PauseLayout._(
       PauseArrangement.below,
       picture: picture,
-      frame: picture.deflate(8),
-      corner: 12,
       side: 16,
       scenes: scenes,
       time: Rect.fromLTRB(16, scenes.bottom + 8, size.width - 16, room.bottom),
@@ -203,9 +220,8 @@ class PauseLayout {
     );
   }
 
-  /// How far up the scenes reach that stand beside the title, in a window of
-  /// [height].
-  double scenesTop(double height) => height - _belowTitle - labelHeight - cardHeight;
+  /// How far up the line with the time reaches.
+  double top({bool scenes = true}) => time.bottom - math.max(time.height, scenes ? labelHeight + cardHeight : 0);
 
   /// The largest box of [aspect] in the middle of [room].
   static Rect fit(double aspect, Rect room) {
@@ -227,14 +243,16 @@ class PauseLayout {
       other is PauseLayout &&
       other.arrangement == arrangement &&
       other.picture == picture &&
-      other.frame == frame &&
       other.side == side &&
       other.scenes == scenes &&
       other.time == time &&
       other.timeShape == timeShape &&
+      other.extras == extras &&
+      other.titleRoom == titleRoom &&
       other.cast == cast &&
       other.cardHeight == cardHeight;
 
   @override
-  int get hashCode => Object.hash(arrangement, picture, frame, side, scenes, time, timeShape, cast, cardHeight);
+  int get hashCode =>
+      Object.hash(arrangement, picture, side, scenes, time, timeShape, extras, titleRoom, cast, cardHeight);
 }

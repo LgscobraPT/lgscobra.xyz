@@ -22,6 +22,7 @@ import '../../utils/platform_detector.dart';
 import '../../i18n/strings.g.dart';
 import '../../models/livetv_capture_buffer.dart';
 import 'models/track_controls_state.dart';
+import 'pause_screen/pause_layout.dart';
 import 'pause_screen/pause_screen_scope.dart';
 import 'player_chrome_controller.dart';
 import 'widgets/content_strip.dart';
@@ -749,8 +750,8 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     );
   }
 
-  /// The title, and beside it what a pause shows. The title keeps its place
-  /// either way.
+  /// The title, and at its side what a pause shows: the last scenes and, at the
+  /// end of the line, the time. The title keeps its place either way.
   Widget _buildTitle(double width, {required double side, required bool compact}) {
     return Builder(
       builder: (context) {
@@ -760,7 +761,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
           children: [
             // The space at its end is where a skip button appears.
             ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: math.max(0, width - (compact ? side : 260))),
+              constraints: BoxConstraints(maxWidth: pause?.titleRoom ?? math.max(0, width - (compact ? side : 260))),
               child: Padding(
                 padding: EdgeInsets.only(left: side),
                 child: Column(
@@ -786,7 +787,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
               Expanded(
                 child: Padding(
                   // Inside of what the title leaves, which can be less.
-                  padding: const EdgeInsets.only(left: 32),
+                  padding: const EdgeInsets.only(left: PauseLayout.titleGap, right: PauseLayout.timeGap),
                   child: ValueListenableBuilder(
                     valueListenable: _timeShown,
                     builder: (context, shown, child) => TimelineTimeShown(
@@ -797,6 +798,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                   ),
                 ),
               ),
+            ?pause?.time,
           ],
         );
       },

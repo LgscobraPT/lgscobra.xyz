@@ -25,8 +25,8 @@ import 'pause_time.dart';
 ///
 /// The film's own picture stays where it is, whole and in full size. It could
 /// only be moved as often as the film shows a new picture, 24 times a second,
-/// and that looks rough. A frame closes in on it instead, and everything else
-/// is drawn over it at the speed of the screen.
+/// and that looks rough. It darkens a little instead, the same for every shape
+/// of film, and everything else is drawn over it at the speed of the screen.
 ///
 /// [child] is the video with the player's buttons.
 class PauseScreenHost extends StatefulWidget {
@@ -76,8 +76,10 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
   static const Duration _in = Duration(milliseconds: 720);
   static const Duration _out = Duration(milliseconds: 220);
 
-  /// What the player itself keeps free of subtitles at the bottom.
+  /// What the player itself keeps free of subtitles at the bottom, on a
+  /// computer and on a tablet.
   static const double _keptFree = 180;
+  static const double _keptFreeTouch = 90;
 
   /// How far ahead of a pause the pictures for it are decoded.
   static const Duration _ahead = Duration(seconds: 4);
@@ -292,10 +294,10 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
   /// Tells how far up the scenes reach, for subtitles and the skip button.
   void _reserve() {
     final layout = _layout;
-    if (layout == null || layout.arrangement != PauseArrangement.wide) return;
+    if (layout == null || layout.timeShape != PauseTimeShape.end) return;
     final any = PauseScenes.hasAny(_at, _kept, cameFrom: _screen.cameFrom);
-    final top = any ? layout.scenesTop(_size.height) : _size.height;
-    _screen.covered.value = math.max(0, _size.height - top + 16 - _keptFree);
+    final kept = layout.arrangement == PauseArrangement.wide ? _keptFree : _keptFreeTouch;
+    _screen.covered.value = math.max(0, _size.height - layout.top(scenes: any) + 16 - kept);
   }
 
   void _followAfterBuild() => WidgetsBinding.instance.addPostFrameCallback((_) => _follow());
@@ -398,25 +400,15 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
               key: const ValueKey('player'),
               child: PauseScreenScope(
                 endTimeGone: wide ? _endTimeGone : null,
+                titleRoom: wide ? layout!.titleRoom : null,
                 scenes: wide ? _aside(_buildScenes(layout!)) : null,
+                time: wide ? _aside(_buildTimeAtEnd(layout!)) : null,
                 extras: wide ? _aside(_buildExtras(closes: true)) : null,
                 child: widget.child,
               ),
             ),
             if (layout != null) ...[
-              if (wide)
-                Positioned(
-                  key: const ValueKey('time'),
-                  left: layout.time.left,
-                  top: layout.time.top,
-                  width: layout.time.width,
-                  child: _overVideo(
-                    shown: shown,
-                    child: _aside(_buildTime(layout), towards: const Offset(0, -14)),
-                  ),
-                )
-              else
-                ..._buildForPhone(layout, shown: shown),
+              if (!wide) ..._buildForPhone(layout, shown: shown),
               Positioned.fromRect(
                 key: const ValueKey('cast'),
                 rect: layout.cast,
@@ -431,30 +423,48 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
 
   List<Widget> _buildForPhone(PauseLayout layout, {required bool shown}) {
     final below = layout.arrangement == PauseArrangement.below;
+    final extras = layout.extras;
     return [
       Positioned.fromRect(
         key: const ValueKey('scenes'),
         rect: layout.scenes,
         child: _overVideo(shown: shown, child: _aside(_buildScenes(layout))),
       ),
-      Positioned.fromRect(
-        key: const ValueKey('time'),
-        rect: layout.time,
-        child: _overVideo(
-          shown: shown,
-          child: _aside(
-            Row(
-              crossAxisAlignment: below ? CrossAxisAlignment.start : CrossAxisAlignment.center,
-              children: [
-                Expanded(child: _buildTime(layout)),
-                SizedBox(width: below ? 12 : 24),
-                _buildExtras(closes: false, words: layout.time.width > 800),
-              ],
-            ),
-            towards: Offset(0, below ? 14 : -14),
+      if (extras != null) ...[
+        Positioned(
+          key: const ValueKey('time'),
+          left: layout.time.left,
+          bottom: _size.height - layout.time.bottom,
+          child: _overVideo(shown: shown, child: _aside(_buildTimeAtEnd(layout))),
+        ),
+        Positioned(
+          key: const ValueKey('extras'),
+          left: extras.dx,
+          top: extras.dy,
+          child: _overVideo(
+            shown: shown,
+            child: _aside(_buildExtras(closes: false), towards: const Offset(0, -14)),
           ),
         ),
-      ),
+      ] else
+        Positioned.fromRect(
+          key: const ValueKey('time'),
+          rect: layout.time,
+          child: _overVideo(
+            shown: shown,
+            child: _aside(
+              Row(
+                crossAxisAlignment: below ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+                children: [
+                  Expanded(child: _buildTime(layout)),
+                  SizedBox(width: below ? 12 : 24),
+                  _buildExtras(closes: false, words: layout.time.width > 800),
+                ],
+              ),
+              towards: Offset(0, below ? 14 : -14),
+            ),
+          ),
+        ),
     ];
   }
 
@@ -475,7 +485,8 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
   );
 
   Widget _buildScenes(PauseLayout layout) {
-    final wide = layout.arrangement == PauseArrangement.wide;
+    // Beside the time there is an end to them.
+    final scrolls = layout.timeShape != PauseTimeShape.end;
     return Material(
       type: MaterialType.transparency,
       child: PauseScenes(
@@ -486,9 +497,9 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
         arrival: _arrival,
         onChoose: widget.onJump == null ? null : _choose,
         onLeave: _giveBackFocus,
-        scrolls: !wide,
+        scrolls: scrolls,
         wordsInside: layout.arrangement == PauseArrangement.across,
-        padding: wide ? EdgeInsets.only(right: layout.side) : EdgeInsets.symmetric(horizontal: layout.side),
+        padding: scrolls ? EdgeInsets.symmetric(horizontal: layout.side) : EdgeInsets.zero,
       ),
     );
   }
@@ -505,8 +516,15 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
     ),
   );
 
-  Widget _buildTime(PauseLayout layout) {
-    return PauseTime(
+  /// The time as wide as it is to be, with the margin at its side.
+  Widget _buildTimeAtEnd(PauseLayout layout) => Padding(
+    padding: EdgeInsets.only(right: layout.side - PauseTime.beyond),
+    child: SizedBox(width: layout.time.width + PauseTime.beyond, child: _buildTime(layout)),
+  );
+
+  Widget _buildTime(PauseLayout layout) => Material(
+    type: MaterialType.transparency,
+    child: PauseTime(
       controller: _screen,
       player: widget.player,
       arrival: _arrival,
@@ -514,8 +532,8 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
       isEpisode: widget.item.kind == MediaKind.episode,
       onLeave: _giveBackFocus,
       shape: layout.timeShape,
-    );
-  }
+    ),
+  );
 
   /// Something that stands over the player's buttons instead of among them.
   Widget _overVideo({required bool shown, required Widget child}) => IgnorePointer(
@@ -590,8 +608,8 @@ class _PausePart extends StatelessWidget {
   Widget build(BuildContext context) => child;
 }
 
-/// The frame that closes in on the picture, and the shade that what stands on
-/// it needs to be read.
+/// The dark that what stands on the picture needs to be read. It belongs to the
+/// window and not to the picture, so that every shape of film looks the same.
 class _Surroundings extends StatelessWidget {
   const _Surroundings({required this.layout, required this.arrival, required this.stay, required this.castArrival});
 
@@ -603,8 +621,7 @@ class _Surroundings extends StatelessWidget {
   static const LinearGradient _shade = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0x59000308), Color(0x1F000308), Color(0x1F000308)],
-    stops: [0, 0.3, 1],
+    colors: [Color(0x1F000308), Color(0x1F000308)],
   );
 
   /// A phone's controls darken the picture already.
@@ -615,12 +632,12 @@ class _Surroundings extends StatelessWidget {
     stops: [0, 0.3, 0.55, 1],
   );
 
-  /// The picture ends in the dark that the scenes and the title stand on.
-  static const LinearGradient _dissolve = LinearGradient(
+  /// What the title, the scenes and the time stand on.
+  static const LinearGradient _ground = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0x00000308), Color(0x26000308), Color(0x78000308), Color(0xC9000308), Color(0xF0000308)],
-    stops: [0, 0.25, 0.5, 0.75, 1],
+    colors: [Color(0x00000308), Color(0x1F000308), Color(0x66000308), Color(0x99000308), Color(0xB3000308)],
+    stops: [0, 0.2, 0.45, 0.7, 1],
   );
 
   @override
@@ -631,12 +648,8 @@ class _Surroundings extends StatelessWidget {
       builder: (context, _) => LayoutBuilder(
         builder: (context, constraints) {
           final come = pauseArrivalCurve.transform((arrival.value / 0.8).clamp(0.0, 1.0));
-          final progress = come * PauseLeaving.left(stay.value);
-          final fade = AlwaysStoppedAnimation(1 - progress);
+          final fade = AlwaysStoppedAnimation(1 - come * PauseLeaving.left(stay.value));
           final height = constraints.maxHeight;
-          final frame = Rect.lerp(layout.picture, layout.frame, progress)!;
-          final end = math.min(frame.bottom, height);
-          final start = math.min(layout.scenesTop(height) - height * 0.07, end - 1);
           return Stack(
             children: [
               // An upright phone has it all on black.
@@ -648,20 +661,10 @@ class _Surroundings extends StatelessWidget {
                 Positioned(
                   left: 0,
                   right: 0,
-                  top: start,
-                  height: end - start,
-                  child: RasterizedGradient(gradient: _dissolve, fade: fade),
+                  top: math.max(0, layout.top() - height * 0.16),
+                  bottom: 0,
+                  child: RasterizedGradient(gradient: _ground, fade: fade),
                 ),
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: _FramePainter(
-                    opening: RRect.fromRectAndRadius(frame, Radius.circular(layout.corner * progress)),
-                    progress: progress,
-                    dissolves: wide,
-                    time: wide ? layout.time : null,
-                  ),
-                ),
-              ),
               Positioned.fill(
                 child: FadeTransition(
                   opacity: AnimationMin(castArrival, stay),
@@ -674,81 +677,6 @@ class _Surroundings extends StatelessWidget {
       ),
     );
   }
-}
-
-class _FramePainter extends CustomPainter {
-  const _FramePainter({required this.opening, required this.progress, required this.dissolves, required this.time});
-
-  /// What is still to be seen of the picture.
-  final RRect opening;
-  final double progress;
-
-  /// Its lower edge is not to be seen.
-  final bool dissolves;
-
-  /// Where the time stands, on a shade of its own.
-  final Rect? time;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (progress <= 0) return;
-    final window = Offset.zero & size;
-    if (time case final time?) _paintShade(canvas, window, time);
-    final rim = Colors.white.withValues(alpha: 0.2 * progress);
-    canvas
-      ..drawPath(
-        Path()
-          ..fillType = PathFillType.evenOdd
-          ..addRect(window)
-          ..addRRect(opening),
-        Paint()..color = Colors.black,
-      )
-      ..drawRRect(
-        opening,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.2
-          ..shader = LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: dissolves
-                ? [rim, rim.withValues(alpha: rim.a * 0.4), rim.withValues(alpha: 0)]
-                : [rim, rim.withValues(alpha: rim.a * 0.5)],
-            stops: dissolves ? const [0, 0.45, 0.8] : null,
-          ).createShader(opening.outerRect),
-      );
-  }
-
-  /// Darkens the picture around [time], however bright it is there.
-  void _paintShade(Canvas canvas, Rect window, Rect time) {
-    final across = time.width * 1.8;
-    final down = time.height * 2.1;
-    canvas
-      ..save()
-      ..clipRect(window)
-      ..translate(time.right, time.top + time.height * 0.38)
-      ..scale(1, down / across)
-      ..drawCircle(
-        Offset.zero,
-        across,
-        Paint()
-          ..shader = RadialGradient(
-            colors: [
-              for (final strength in const [0.78, 0.71, 0.53, 0.28, 0.08, 0.0])
-                Color.fromRGBO(0, 3, 8, strength * progress),
-            ],
-            stops: const [0, 0.25, 0.45, 0.65, 0.84, 1],
-          ).createShader(Rect.fromCircle(center: Offset.zero, radius: across)),
-      )
-      ..restore();
-  }
-
-  @override
-  bool shouldRepaint(_FramePainter oldDelegate) =>
-      oldDelegate.opening != opening ||
-      oldDelegate.progress != progress ||
-      oldDelegate.dissolves != dissolves ||
-      oldDelegate.time != time;
 }
 
 /// Darkens the side of the picture that the cast stands on.

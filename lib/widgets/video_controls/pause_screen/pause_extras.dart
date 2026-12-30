@@ -106,6 +106,7 @@ class _PauseExtrasState extends State<PauseExtras> {
               meaning: t.pauseScreen.close,
               focusNode: _close,
               onLeft: cast.isNotEmpty ? _cast.requestFocus : null,
+              onRight: () => widget.controller.focusRightOf(PauseSpot.cast),
               onUp: _up,
               onDown: _down,
               onTap: widget.controller.dismiss,

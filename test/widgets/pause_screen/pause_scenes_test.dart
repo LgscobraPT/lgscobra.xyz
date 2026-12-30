@@ -80,9 +80,9 @@ void main() {
 
   testWidgets('shows as many as fit whole', (tester) async {
     final kept = [for (var at = 0; at < 590; at += 12) sceneAt(at)];
-    await show(tester, kept, width: 4 * _card.width + 3 * PauseScenes.gap);
+    await show(tester, kept, width: 4 * _card.width + 3 * PauseLayout.sceneGap);
     expect(find.byType(PauseScenePicture), findsNWidgets(4));
-    await show(tester, kept, width: 4 * _card.width + 3 * PauseScenes.gap - 1);
+    await show(tester, kept, width: 4 * _card.width + 3 * PauseLayout.sceneGap - 1);
     expect(find.byType(PauseScenePicture), findsNWidgets(3));
     await show(tester, kept, width: _card.width - 1);
     expect(find.byType(PauseScenePicture), findsNothing);

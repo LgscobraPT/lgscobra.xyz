@@ -23,6 +23,9 @@ class PauseScreenController extends ChangeNotifier {
   /// logical pixels.
   final ValueNotifier<double> covered = ValueNotifier(0);
 
+  /// From left to right, where they share one line.
+  static const List<PauseSpot> _line = [PauseSpot.cast, PauseSpot.scenes, PauseSpot.time];
+
   final Map<PauseSpot, bool Function()> _spots = {};
   Timer? _timer;
   bool _paused = false;
@@ -177,6 +180,11 @@ class PauseScreenController extends ChangeNotifier {
 
   /// The next spot further down; below the last one are the player's buttons.
   bool focusBelow(PauseSpot spot) => PauseSpot.values.take(spot.index).toList().reversed.any(focusSpot);
+
+  /// The next spot at its left or right. Returns whether there is one.
+  bool focusLeftOf(PauseSpot spot) => _line.take(_line.indexOf(spot)).toList().reversed.any(focusSpot);
+
+  bool focusRightOf(PauseSpot spot) => _line.skip(_line.indexOf(spot) + 1).any(focusSpot);
 
   void attachSpot(PauseSpot spot, bool Function() focus) => _spots[spot] = focus;
 

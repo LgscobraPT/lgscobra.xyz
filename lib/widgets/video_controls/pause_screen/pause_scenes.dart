@@ -38,7 +38,6 @@ class PauseScenes extends StatefulWidget {
 
   /// More of them would not be looked at.
   static const int _most = 8;
-  static const double gap = 10;
 
   final PauseScreenController controller;
 
@@ -56,7 +55,8 @@ class PauseScenes extends StatefulWidget {
   /// Gives a remote or keyboard back to the player's buttons.
   final VoidCallback onLeave;
 
-  /// Shows all of them, some out of sight, instead of the ones that fit.
+  /// Shows all of them, some out of sight. Otherwise the ones that fit, with
+  /// the small buttons at their left and the time at their right.
   final bool scrolls;
 
   /// How long ago it was stands on the picture instead of below it.
@@ -126,8 +126,13 @@ class _PauseScenesState extends State<PauseScenes> {
 
   void _step(int from, int by) {
     final to = from + by;
-    if (to < 0 || to >= _count) return;
-    _node(to).requestFocus();
+    if (to >= 0 && to < _count) return _node(to).requestFocus();
+    if (widget.scrolls) return;
+    if (by > 0) {
+      widget.controller.focusLeftOf(PauseSpot.scenes);
+    } else {
+      widget.controller.focusRightOf(PauseSpot.scenes);
+    }
   }
 
   @override
@@ -136,7 +141,7 @@ class _PauseScenesState extends State<PauseScenes> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final room = constraints.maxWidth - widget.padding.horizontal;
-        final fits = ((room + PauseScenes.gap) / (_cardSize().width + PauseScenes.gap)).floor();
+        final fits = ((room + PauseLayout.sceneGap) / (_cardSize().width + PauseLayout.sceneGap)).floor();
         return _build(math.min(fits, PauseScenes._most));
       },
     );
@@ -166,13 +171,13 @@ class _PauseScenesState extends State<PauseScenes> {
     if (_count == 0) return const SizedBox.shrink();
     final card = _cardSize();
     final frame = _frame;
-    final distance = card.width + PauseScenes.gap;
+    final distance = card.width + PauseLayout.sceneGap;
     final cards = [
       // Older ones first, so that they come out from under the newer ones.
       for (var index = entries.length - 1; index >= 0; index--)
         Padding(
           key: ValueKey(entries[index].time),
-          padding: EdgeInsets.only(right: index == 0 ? 0 : PauseScenes.gap),
+          padding: EdgeInsets.only(right: index == 0 ? 0 : PauseLayout.sceneGap),
           child: PauseArriving(
             arrival: widget.arrival,
             from: 0.025 * index,

@@ -22,10 +22,11 @@ const List<Shadow> _shadow = [Shadow(color: Color(0xB3000000), blurRadius: 14)];
 
 /// How [PauseTime] is put together.
 enum PauseTimeShape {
-  /// A computer's: the evening line below the words, all of it at the right.
-  corner,
+  /// A computer's, at the end of the title's line: the words stand on the lines
+  /// of the title, and the evening line above them.
+  end,
 
-  /// The same on an upright phone, smaller and at the left.
+  /// An upright phone's, at the left: the evening line below the words.
   stacked,
 
   /// A phone on its side: the evening line next to the words.
@@ -46,7 +47,7 @@ class PauseTime extends StatefulWidget {
     required this.following,
     required this.isEpisode,
     required this.onLeave,
-    this.shape = PauseTimeShape.corner,
+    this.shape = PauseTimeShape.end,
     this.now = DateTime.now,
   });
 
@@ -63,6 +64,10 @@ class PauseTime extends StatefulWidget {
 
   final PauseTimeShape shape;
   final DateTime Function() now;
+
+  /// What the moon needs beyond the end of its line. Everything else ends with
+  /// the line.
+  static const double beyond = 12;
 
   @override
   State<PauseTime> createState() => _PauseTimeState();
@@ -136,19 +141,27 @@ class _PauseTimeState extends State<PauseTime> {
           Expanded(child: _buildLine(evening)),
         ],
       ),
-      PauseTimeShape.corner || PauseTimeShape.stacked => Column(
-        crossAxisAlignment: _atEnd ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+      PauseTimeShape.end => Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
         mainAxisSize: MainAxisSize.min,
         children: [
-          words,
-          SizedBox(height: _atEnd ? 14 : 10),
           _buildLine(evening),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.only(right: PauseTime.beyond),
+            child: words,
+          ),
         ],
+      ),
+      PauseTimeShape.stacked => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [words, const SizedBox(height: 10), _buildLine(evening)],
       ),
     };
   }
 
-  bool get _atEnd => widget.shape == PauseTimeShape.corner;
+  bool get _atEnd => widget.shape == PauseTimeShape.end;
 
   Widget _buildLine(PauseEvening evening) => PauseArriving(
     arrival: widget.arrival,
@@ -156,6 +169,7 @@ class _PauseTimeState extends State<PauseTime> {
     length: 0.88,
     builder: (context, drawn, _) => _EveningLine(
       evening: evening,
+      shrinks: _atEnd,
       drawn: drawn,
       dragging: _dragged != null,
       clock: _clock,
@@ -166,9 +180,11 @@ class _PauseTimeState extends State<PauseTime> {
         setState(() => _dragged = null);
       },
       onChanged: _setHour,
+      onLeft: _atEnd ? () => widget.controller.focusLeftOf(PauseSpot.time) : null,
       onUp: () => widget.controller.focusAbove(PauseSpot.time),
       onDown: () {
-        if (!widget.controller.focusBelow(PauseSpot.time)) widget.onLeave();
+        // At the end of the line there is only the timeline below it.
+        if (_atEnd || !widget.controller.focusBelow(PauseSpot.time)) widget.onLeave();
       },
     ),
   );
@@ -264,6 +280,7 @@ class _PauseTimeState extends State<PauseTime> {
 class _EveningLine extends StatefulWidget {
   const _EveningLine({
     required this.evening,
+    required this.shrinks,
     required this.drawn,
     required this.dragging,
     required this.clock,
@@ -271,11 +288,15 @@ class _EveningLine extends StatefulWidget {
     required this.onDragged,
     required this.onDropped,
     required this.onChanged,
+    required this.onLeft,
     required this.onUp,
     required this.onDown,
   });
 
   final PauseEvening evening;
+
+  /// Whether it is lower while there is no line to draw.
+  final bool shrinks;
 
   /// How much of it is there already, 0 to 1.
   final double drawn;
@@ -285,6 +306,9 @@ class _EveningLine extends StatefulWidget {
   final ValueChanged<DateTime> onDragged;
   final VoidCallback onDropped;
   final ValueChanged<DateTime?> onChanged;
+
+  /// While there is no hour: with one, left and right move that.
+  final VoidCallback? onLeft;
   final VoidCallback onUp;
   final VoidCallback onDown;
 
@@ -293,8 +317,14 @@ class _EveningLine extends StatefulWidget {
 }
 
 class _EveningLineState extends State<_EveningLine> {
+  static const double _height = 58;
   static const double _lineTop = 28;
   static const double _thickness = 4;
+
+  /// The invitation alone, in line with the small button above the title.
+  static const double _lowHeight = 42;
+
+  static const double _invitationSpace = 4;
 
   /// Half the width of the moon with its hour at the left.
   static const double _moonReach = 84;
@@ -312,6 +342,13 @@ class _EveningLineState extends State<_EveningLine> {
     return math.max(60000, end.difference(evening.now).inMilliseconds.toDouble());
   }
 
+  /// What the line shows the end of. A film alone has nothing to be compared
+  /// with before there is an hour.
+  List<DateTime> get _shown {
+    final evening = widget.evening;
+    return evening.stop == null && evening.ends.length == 1 ? const [] : evening.shown;
+  }
+
   DateTime _snap(DateTime time) {
     final step = _step.inMinutes;
     final minute = ((time.minute + time.second / 60) / step).round() * step;
@@ -327,8 +364,10 @@ class _EveningLineState extends State<_EveningLine> {
   Widget build(BuildContext context) {
     final evening = widget.evening;
     final target = _held ?? _span;
-    return SizedBox(
-      height: 58,
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 260),
+      curve: Curves.easeOutCubic,
+      height: widget.shrinks && _shown.isEmpty ? _lowHeight : _height,
       child: LayoutBuilder(
         builder: (context, constraints) => TweenAnimationBuilder(
           tween: Tween(end: target),
@@ -341,24 +380,27 @@ class _EveningLineState extends State<_EveningLine> {
   }
 
   Widget _buildLine(PauseEvening evening, double width, double span) {
-    // The moon stands on the line's end with its whole width.
-    final reach = width - 12;
+    final reach = width - PauseTime.beyond;
     // An hour that has gone by stands where the line begins.
     double place(DateTime time) => math.max(0, reach * time.difference(evening.now).inMilliseconds / span);
     final stop = evening.stop;
-    // A film alone has nothing to be compared with before there is an hour.
-    final shown = stop == null && evening.ends.length == 1 ? const <DateTime>[] : evening.shown;
+    final shown = _shown;
     final marks = <(int, double, String, bool)>[];
-    var free = double.negativeInfinity;
-    for (final (index, end) in shown.indexed) {
-      final x = place(end);
+    // Where there is no room for every hour, the last one in time and the end
+    // of this title are the ones to know.
+    for (final index in {
+      if (stop != null) math.min(evening.more, shown.length - 1),
+      ...Iterable.generate(shown.length),
+    }) {
+      final end = shown[index];
       final hour = widget.clock(end);
       final half = hour.length * 3.5;
-      if (x - half < free || x > width) continue;
+      if (place(end) > width) continue;
+      // The first one begins with the line and the last one ends with it.
+      final x = math.max(half, math.min(place(end), reach - half));
+      if (marks.any((other) => (other.$2 - x).abs() < half + other.$3.length * 3.5 + 6)) continue;
       final inTime = stop == null ? index == 0 : !end.isAfter(stop.add(const Duration(minutes: 1)));
-      // The last one stays within the words above it.
-      marks.add((index, math.min(x, width - half), hour, inTime));
-      free = x + half + 6;
+      marks.add((index, x, hour, inTime));
     }
     return Stack(
       clipBehavior: Clip.none,
@@ -406,7 +448,12 @@ class _EveningLineState extends State<_EveningLine> {
             ),
           ),
         if (stop == null)
-          Positioned(key: const ValueKey('invitation'), right: 0, top: -7, child: _buildInvitation(evening))
+          Positioned(
+            key: const ValueKey('invitation'),
+            right: PauseTime.beyond - _invitationSpace,
+            top: -7,
+            child: _buildInvitation(evening),
+          )
         else
           Positioned(
             // The marks come and go while it is moved past them.
@@ -428,10 +475,11 @@ class _EveningLineState extends State<_EveningLine> {
         focusNode: widget.focusNode,
         meaning: t.pauseScreen.hour,
         onTap: () => widget.onChanged(evening.suggestion),
+        onLeft: widget.onLeft,
         onUp: widget.onUp,
         onDown: widget.onDown,
         builder: (context, lit) => Padding(
-          padding: const EdgeInsets.fromLTRB(10, 5, 4, 5),
+          padding: const EdgeInsets.fromLTRB(10, 5, _invitationSpace, 5),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -459,7 +507,7 @@ class _EveningLineState extends State<_EveningLine> {
           onHorizontalDragUpdate: (details) {
             final box = this.context.findRenderObject()! as RenderBox;
             final x = box.globalToLocal(details.globalPosition).dx.clamp(0.0, box.size.width);
-            final away = (_held ?? _span) * x / (box.size.width - 12);
+            final away = (_held ?? _span) * x / (box.size.width - PauseTime.beyond);
             final hour = _snap(evening.now.add(Duration(milliseconds: away.round())));
             if (hour != stop && hour.isAfter(evening.now)) widget.onDragged(hour);
           },

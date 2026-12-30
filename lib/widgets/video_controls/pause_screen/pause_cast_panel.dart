@@ -421,6 +421,7 @@ class PauseRoundButton extends StatelessWidget {
     required this.onTap,
     this.focusNode,
     this.onLeft,
+    this.onRight,
     this.onUp,
     this.onDown,
   });
@@ -430,6 +431,7 @@ class PauseRoundButton extends StatelessWidget {
   final VoidCallback onTap;
   final FocusNode? focusNode;
   final VoidCallback? onLeft;
+  final VoidCallback? onRight;
   final VoidCallback? onUp;
   final VoidCallback? onDown;
 
@@ -440,6 +442,7 @@ class PauseRoundButton extends StatelessWidget {
       semanticLabel: meaning,
       onSelect: onTap,
       onNavigateLeft: onLeft,
+      onNavigateRight: onRight,
       onNavigateUp: onUp,
       onNavigateDown: onDown,
       borderRadius: 20,
