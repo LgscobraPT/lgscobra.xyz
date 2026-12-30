@@ -15,6 +15,17 @@
     "autoplayTrailers": "Səhifələrdə treylerlər",
     "autoplayTrailersHint": "Film, serial və ya anime açılanda şəkildə bir parça və ya treyler oynat"
   },
+  "whatNext": {
+    "watched": "Baxdınız",
+    "sequel": "Hekayə davam edir",
+    "saga": "Eyni seriyadan",
+    "alike": "${title} xoşunuza gəldisə",
+    "genre": "${genre} janrında daha çox",
+    "director": "Eyni rejissor: ${name}",
+    "cast": "Eyni aktyor: ${name}",
+    "watchlist": "Siyahınızdadır",
+    "loved": "Çox bəyəndim"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2857,5 +2868,32 @@
     "nothingElse": "Bu şəxslə hələ başqa heç nə yoxdur.",
     "setting": "Fasilə ekranı",
     "settingDescription": "Kimlərin oynadığını görmək üçün filmi və ya bölümü dayandırın."
+  },
+  "timePick": {
+    "homeTitle": "Nə qədər vaxtın var?",
+    "have": "${time} vaxtım var",
+    "feelLike": "və könlüm ${mood} istəyir",
+    "until": "saat ${time} qədər",
+    "now": "İndi",
+    "moods": {
+      "anything": "nə olsa",
+      "laugh": "gülmək",
+      "cry": "bir az ağlamaq",
+      "suspense": "gərginlik",
+      "action": "döyüş",
+      "scare": "qorxmaq",
+      "romance": "romantika",
+      "otherWorld": "başqa bir dünya",
+      "family": "ailəvi film",
+      "trueStory": "real hekayə"
+    },
+    "toSpare": "${time} artıq qalır",
+    "left": "${time} qalıb",
+    "another": "Başqası",
+    "alsoOnTime": "Bunlar da vaxtında bitir",
+    "nothing": "Belə heç nə saat ${time} olmadan bitmir.",
+    "shortest": "Ən qısası ${time} çəkir.",
+    "giveTime": "${time} et",
+    "failed": "Başlıqlar yüklənmədi."
   }
 }

@@ -40,6 +40,7 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$it cinema = _Translations$cinema$it._(_root);
+	@override late final _Translations$whatNext$it whatNext = _Translations$whatNext$it._(_root);
 	@override late final _Translations$app$it app = _Translations$app$it._(_root);
 	@override late final _Translations$appIcon$it appIcon = _Translations$appIcon$it._(_root);
 	@override late final _Translations$auth$it auth = _Translations$auth$it._(_root);
@@ -96,6 +97,7 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$it services = _Translations$services$it._(_root);
 	@override late final _Translations$addServer$it addServer = _Translations$addServer$it._(_root);
 	@override late final _Translations$pauseScreen$it pauseScreen = _Translations$pauseScreen$it._(_root);
+	@override late final _Translations$timePick$it timePick = _Translations$timePick$it._(_root);
 }
 
 // Path: cinema
@@ -107,6 +109,24 @@ class _Translations$cinema$it extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Trailer nelle pagine dei titoli';
 	@override String get autoplayTrailersHint => 'Riproduci una scena o il trailer nell\'immagine quando apri un film, una serie o un anime';
+}
+
+// Path: whatNext
+class _Translations$whatNext$it extends Translations$whatNext$en {
+	_Translations$whatNext$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Hai visto';
+	@override String get sequel => 'La storia continua';
+	@override String get saga => 'Dalla stessa saga';
+	@override String alike({required Object title}) => 'Se ti è piaciuto ${title}';
+	@override String genre({required Object genre}) => 'Altro in ${genre}';
+	@override String director({required Object name}) => 'Anche di ${name}';
+	@override String cast({required Object name}) => 'Anche con ${name}';
+	@override String get watchlist => 'Nella tua lista';
+	@override String get loved => 'Mi è piaciuto';
 }
 
 // Path: app
@@ -2518,6 +2538,29 @@ class _Translations$pauseScreen$it extends Translations$pauseScreen$en {
 	@override String get settingDescription => 'Metti in pausa un film o un episodio per vedere chi c\'è.';
 }
 
+// Path: timePick
+class _Translations$timePick$it extends Translations$timePick$en {
+	_Translations$timePick$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Quanto tempo hai?';
+	@override String have({required Object time}) => 'Ho ${time}';
+	@override String feelLike({required Object mood}) => 'e ho voglia ${mood}';
+	@override String until({required Object time}) => 'fino alle ${time}';
+	@override String get now => 'Ora';
+	@override late final _Translations$timePick$moods$it moods = _Translations$timePick$moods$it._(_root);
+	@override String toSpare({required Object time}) => '${time} di margine';
+	@override String left({required Object time}) => 'mancano ${time}';
+	@override String get another => 'Un altro';
+	@override String get alsoOnTime => 'Finiscono in tempo anche';
+	@override String nothing({required Object time}) => 'Niente del genere finisce prima delle ${time}.';
+	@override String shortest({required Object time}) => 'Il più breve dura ${time}.';
+	@override String giveTime({required Object time}) => 'Imposta ${time}';
+	@override String get failed => 'Impossibile caricare i titoli.';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$it extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$it._(TranslationsIt root) : this._root = root, super.internal(root);
@@ -3449,6 +3492,25 @@ class _Translations$services$libraryFilter$it extends Translations$services$libr
 	@override String get noLibraries => 'Nessuna libreria disponibile';
 }
 
+// Path: timePick.moods
+class _Translations$timePick$moods$it extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'di qualsiasi cosa';
+	@override String get laugh => 'di ridere';
+	@override String get cry => 'di piangere un po’';
+	@override String get suspense => 'di suspense';
+	@override String get action => 'di azione';
+	@override String get scare => 'di spaventarmi';
+	@override String get romance => 'di romanticismo';
+	@override String get otherWorld => 'di un altro mondo';
+	@override String get family => 'di un film in famiglia';
+	@override String get trueStory => 'di una storia vera';
+}
+
 /// The flat map containing all translations for locale <it>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3459,6 +3521,15 @@ extension on TranslationsIt {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Trailer nelle pagine dei titoli',
 			'cinema.autoplayTrailersHint' => 'Riproduci una scena o il trailer nell\'immagine quando apri un film, una serie o un anime',
+			'whatNext.watched' => 'Hai visto',
+			'whatNext.sequel' => 'La storia continua',
+			'whatNext.saga' => 'Dalla stessa saga',
+			'whatNext.alike' => ({required Object title}) => 'Se ti è piaciuto ${title}',
+			'whatNext.genre' => ({required Object genre}) => 'Altro in ${genre}',
+			'whatNext.director' => ({required Object name}) => 'Anche di ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Anche con ${name}',
+			'whatNext.watchlist' => 'Nella tua lista',
+			'whatNext.loved' => 'Mi è piaciuto',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Icona dell\'app',
 			'appIcon.defaultIcon' => 'Predefinita',
@@ -3960,6 +4031,8 @@ extension on TranslationsIt {
 			'themeEditor.title' => 'Tema personalizzato',
 			'themeEditor.startFrom' => 'Parti da',
 			'themeEditor.startFromDescription' => 'Copia tutti i colori da un altro tema',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Colori',
 			'themeEditor.preview' => 'Anteprima',
 			'themeEditor.slots.bg' => 'Sfondo',
@@ -3969,8 +4042,6 @@ extension on TranslationsIt {
 			'themeEditor.slots.textMuted' => 'Testo secondario',
 			'themeEditor.slots.accent' => 'Accento',
 			'themeEditor.opacity' => 'Opacità',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB o #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Da altri temi',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} ${theme}',
@@ -4474,6 +4545,8 @@ extension on TranslationsIt {
 			'profiles.profileNameHint' => 'es. Ospiti, Bambini, Soggiorno',
 			'profiles.pinExplain' => 'PIN a 4 cifre richiesto per cambiare profilo.',
 			'profiles.continueButton' => 'Continua',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'I PIN non corrispondono',
 			'profiles.tokenIdentityMismatch' => 'Il token del profilo Plex è stato associato a un server imprevisto',
 			'connections.sectionTitle' => 'Connessioni',
@@ -4483,8 +4556,6 @@ extension on TranslationsIt {
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sessione scaduta per ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Sessione scaduta per ${count} server',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} ha negato l\'accesso a questo account',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} server hanno negato l\'accesso a questo account',
 			'connections.signInAgain' => 'Accedi di nuovo',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => 'Modifica connessione ${product}',
@@ -4988,6 +5059,8 @@ extension on TranslationsIt {
 			'liveTv.recordingRules' => 'Regole di registrazione',
 			'liveTv.noScheduledRecordings' => 'Nessuna registrazione in programma',
 			'liveTv.manageRecording' => 'Gestisci registrazione',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Annulla registrazione',
 			'liveTv.cancelRecordingTitle' => 'Annullare questa registrazione?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} non sarà più registrato.',
@@ -4997,8 +5070,6 @@ extension on TranslationsIt {
 			'liveTv.recordingScheduled' => 'Registrazione programmata',
 			'liveTv.alreadyScheduled' => 'La registrazione di questo programma è già pianificata',
 			'liveTv.dvrAdminRequired' => 'Le impostazioni DVR richiedono un account amministratore',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Impossibile programmare la registrazione',
 			'liveTv.recordingTargetMissing' => 'Impossibile determinare la libreria di registrazione',
 			'liveTv.recordNotAvailable' => 'Registrazione non disponibile per questo programma',
@@ -5502,6 +5573,8 @@ extension on TranslationsIt {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'Livello base HDR10',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'Livello base HLG',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'Livello base SDR',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'Rimodellato con RPU (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'Conv. P7',
 			'performanceOverlay.sampleRate' => 'Frequenza camp.',
@@ -5511,8 +5584,6 @@ extension on TranslationsIt {
 			'performanceOverlay.primaries' => 'Colori primari',
 			'performanceOverlay.transfer' => 'Trasferimento',
 			'performanceOverlay.renderFps' => 'FPS rendering',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'FPS display',
 			'performanceOverlay.avSync' => 'Sync A/V',
 			'performanceOverlay.dropped' => 'Scartati',
@@ -5797,6 +5868,29 @@ extension on TranslationsIt {
 			'pauseScreen.nothingElse' => 'Qui non c\'è ancora altro con questa persona.',
 			'pauseScreen.setting' => 'Schermata di pausa',
 			'pauseScreen.settingDescription' => 'Metti in pausa un film o un episodio per vedere chi c\'è.',
+			'timePick.homeTitle' => 'Quanto tempo hai?',
+			'timePick.have' => ({required Object time}) => 'Ho ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'e ho voglia ${mood}',
+			'timePick.until' => ({required Object time}) => 'fino alle ${time}',
+			'timePick.now' => 'Ora',
+			'timePick.moods.anything' => 'di qualsiasi cosa',
+			'timePick.moods.laugh' => 'di ridere',
+			'timePick.moods.cry' => 'di piangere un po’',
+			'timePick.moods.suspense' => 'di suspense',
+			'timePick.moods.action' => 'di azione',
+			'timePick.moods.scare' => 'di spaventarmi',
+			'timePick.moods.romance' => 'di romanticismo',
+			'timePick.moods.otherWorld' => 'di un altro mondo',
+			'timePick.moods.family' => 'di un film in famiglia',
+			'timePick.moods.trueStory' => 'di una storia vera',
+			'timePick.toSpare' => ({required Object time}) => '${time} di margine',
+			'timePick.left' => ({required Object time}) => 'mancano ${time}',
+			'timePick.another' => 'Un altro',
+			'timePick.alsoOnTime' => 'Finiscono in tempo anche',
+			'timePick.nothing' => ({required Object time}) => 'Niente del genere finisce prima delle ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'Il più breve dura ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Imposta ${time}',
+			'timePick.failed' => 'Impossibile caricare i titoli.',
 			_ => null,
 		};
 	}

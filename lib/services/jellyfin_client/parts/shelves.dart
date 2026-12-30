@@ -87,13 +87,14 @@ mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource, 
             names: [name, if (row['OriginalTitle'] case final String original) original],
             year: (row['ProductionYear'] as num?)?.toInt(),
             ids: libraryIdsOf((row['ProviderIds'] as Map?)?.cast<String, Object?>() ?? const {}),
+            saga: librarySagaOf((row['ProviderIds'] as Map?)?.cast<String, Object?>() ?? const {}),
           ),
     ];
   }
 
   @override
   Future<List<MediaItem>> fetchTitlesById(List<String> ids) async {
-    final rows = await _rowsById(ids);
+    final rows = await _rowsById(ids, also: 'Genres');
     return [
       for (final id in ids)
         if (rows[id] case final row?) ?_mapItem(row),
@@ -149,13 +150,13 @@ mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource, 
     return rows.whereType<Map<String, dynamic>>().toList();
   }
 
-  Future<Map<String, Map<String, dynamic>>> _rowsById(List<String> ids) async {
+  Future<Map<String, Map<String, dynamic>>> _rowsById(List<String> ids, {String? also}) async {
     final pages = await Future.wait([
       for (var start = 0; start < ids.length; start += _idsPerRequest)
         _safeFetchItemsArray('/Items', {
           'userId': connection.userId,
           'Ids': ids.skip(start).take(_idsPerRequest).join(','),
-          'Fields': _hubRowFields,
+          'Fields': [_hubRowFields, ?also].join(','),
           'EnableTotalRecordCount': 'false',
           ...jellyfinImageQueryParameters,
         }),

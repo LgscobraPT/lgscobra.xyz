@@ -10,13 +10,23 @@ import 'watchlist_entry.dart';
 
 /// A film or series on the server, with what it takes to recognise it.
 class LibraryTitle {
-  const LibraryTitle({required this.id, required this.kind, required this.names, required this.ids, this.year});
+  const LibraryTitle({
+    required this.id,
+    required this.kind,
+    required this.names,
+    required this.ids,
+    this.year,
+    this.saga,
+  });
 
   final String id;
   final MediaKind kind;
   final List<String> names;
   final CatalogItemIds ids;
   final int? year;
+
+  /// Shared by the films of one series of films; null for a film on its own.
+  final String? saga;
 }
 
 /// A server that can list everything it holds in one answer.
@@ -65,6 +75,10 @@ class ServerTitles {
 class LibraryTitles {
   LibraryTitles(Iterable<LibraryTitle> titles) {
     for (final title in titles) {
+      if (title.saga case final saga?) {
+        _sagas[title.id] = saga;
+        (_bySaga[saga] ??= []).add(title);
+      }
       for (final key in title.ids.allKeys) {
         _byId.putIfAbsent('${title.kind.id}/$key', () => title);
       }
@@ -76,6 +90,12 @@ class LibraryTitles {
 
   final Map<String, LibraryTitle> _byId = {};
   final Map<String, List<LibraryTitle>> _byName = {};
+  final Map<String, String> _sagas = {};
+  final Map<String, List<LibraryTitle>> _bySaga = {};
+
+  /// The films that tell one story with the film [id], itself included; none
+  /// when it stands alone.
+  List<LibraryTitle> sagaOf(String id) => _bySaga[_sagas[id]] ?? const [];
 
   LibraryTitle? find(WatchlistEntry entry) {
     for (final key in entry.idKeys) {
@@ -110,4 +130,12 @@ CatalogItemIds libraryIdsOf(Map<String, Object?> providerIds) {
   return CatalogItemIds.fromExternal(
     ExternalIds.fromJellyfinProviderIds(providerIds),
   ).mergedWith(CatalogItemIds(mal: anime(const ['myanimelist', 'mal']), anilist: anime(const ['anilist'])));
+}
+
+/// The series of films a Jellyfin item belongs to, by its number at TMDB.
+String? librarySagaOf(Map<String, Object?> providerIds) {
+  for (final MapEntry(:key, :value) in providerIds.entries) {
+    if (key.toLowerCase() == 'tmdbcollection' && value is String && value.isNotEmpty) return value;
+  }
+  return null;
 }

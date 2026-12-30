@@ -15,6 +15,17 @@
     "autoplayTrailers": "Trailere på tittelsider",
     "autoplayTrailersHint": "Spill et klipp eller traileren i bildet når du åpner en film, serie eller anime"
   },
+  "whatNext": {
+    "watched": "Du så",
+    "sequel": "Historien fortsetter",
+    "saga": "Fra samme filmserie",
+    "alike": "Hvis du likte ${title}",
+    "genre": "Mer i ${genre}",
+    "director": "Også av ${name}",
+    "cast": "Også med ${name}",
+    "watchlist": "På listen din",
+    "loved": "Elsket den"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2857,5 +2868,32 @@
     "nothingElse": "Det er ikke noe mer med denne personen ennå.",
     "setting": "Pauseskjerm",
     "settingDescription": "Sett en film eller episode på pause for å se hvem som er med."
+  },
+  "timePick": {
+    "homeTitle": "Hvor mye tid har du?",
+    "have": "Jeg har ${time}",
+    "feelLike": "og har lyst på ${mood}",
+    "until": "til ${time}",
+    "now": "Nå",
+    "moods": {
+      "anything": "hva som helst",
+      "laugh": "en god latter",
+      "cry": "noe å gråte til",
+      "suspense": "spenning",
+      "action": "action",
+      "scare": "noe skummelt",
+      "romance": "romantikk",
+      "otherWorld": "en annen verden",
+      "family": "en familiefilm",
+      "trueStory": "en sann historie"
+    },
+    "toSpare": "${time} til overs",
+    "left": "${time} igjen",
+    "another": "En annen",
+    "alsoOnTime": "Slutter også i tide",
+    "nothing": "Ingenting slikt slutter før ${time}.",
+    "shortest": "Den korteste varer ${time}.",
+    "giveTime": "Endre til ${time}",
+    "failed": "Titlene kunne ikke lastes inn."
   }
 }

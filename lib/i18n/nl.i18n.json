@@ -15,6 +15,17 @@
     "autoplayTrailers": "Trailers op titelpagina's",
     "autoplayTrailersHint": "Speel een fragment of de trailer af in het beeld als je een film, serie of anime opent"
   },
+  "whatNext": {
+    "watched": "Je keek naar",
+    "sequel": "Het verhaal gaat verder",
+    "saga": "Uit dezelfde reeks",
+    "alike": "Als je ${title} goed vond",
+    "genre": "Meer in ${genre}",
+    "director": "Ook van ${name}",
+    "cast": "Ook met ${name}",
+    "watchlist": "Op je kijklijst",
+    "loved": "Geweldig"
+  },
   "app": {
     "title": "lgscobra.xyz"
   },
@@ -2857,5 +2868,32 @@
     "nothingElse": "Hier is nog niets anders met deze persoon.",
     "setting": "Pauzescherm",
     "settingDescription": "Pauzeer een film of aflevering om te zien wie erin meespeelt."
+  },
+  "timePick": {
+    "homeTitle": "Hoeveel tijd heb je?",
+    "have": "Ik heb ${time}",
+    "feelLike": "en zin in ${mood}",
+    "until": "tot ${time}",
+    "now": "Nu",
+    "moods": {
+      "anything": "wat dan ook",
+      "laugh": "iets om te lachen",
+      "cry": "iets om bij te huilen",
+      "suspense": "spanning",
+      "action": "actie",
+      "scare": "iets griezeligs",
+      "romance": "romantiek",
+      "otherWorld": "een andere wereld",
+      "family": "iets voor het gezin",
+      "trueStory": "een waargebeurd verhaal"
+    },
+    "toSpare": "${time} over",
+    "left": "nog ${time}",
+    "another": "Iets anders",
+    "alsoOnTime": "Ook op tijd klaar",
+    "nothing": "Niets daarvan eindigt voor ${time}.",
+    "shortest": "De kortste duurt ${time}.",
+    "giveTime": "Maak er ${time} van",
+    "failed": "De titels konden niet worden geladen."
   }
 }

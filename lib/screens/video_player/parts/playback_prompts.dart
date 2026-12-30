@@ -142,7 +142,7 @@ extension _VideoPlayerPlaybackPromptMethods on VideoPlayerScreenState {
     } else if (navigationAction == CompletionNavigationAction.exit && !_episode.completionLatch.triggered) {
       _logVideoCompleted('action=exit');
       _episode.completionLatch.latch();
-      unawaited(_handleBackButton());
+      unawaited(_leaveAtEnd());
     } else {
       _logVideoCompleted('action=${navigationAction.name} latched');
     }

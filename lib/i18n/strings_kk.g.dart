@@ -40,6 +40,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$kk cinema = _Translations$cinema$kk._(_root);
+	@override late final _Translations$whatNext$kk whatNext = _Translations$whatNext$kk._(_root);
 	@override late final _Translations$app$kk app = _Translations$app$kk._(_root);
 	@override late final _Translations$appIcon$kk appIcon = _Translations$appIcon$kk._(_root);
 	@override late final _Translations$auth$kk auth = _Translations$auth$kk._(_root);
@@ -96,6 +97,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$kk services = _Translations$services$kk._(_root);
 	@override late final _Translations$addServer$kk addServer = _Translations$addServer$kk._(_root);
 	@override late final _Translations$pauseScreen$kk pauseScreen = _Translations$pauseScreen$kk._(_root);
+	@override late final _Translations$timePick$kk timePick = _Translations$timePick$kk._(_root);
 }
 
 // Path: cinema
@@ -107,6 +109,24 @@ class _Translations$cinema$kk extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Беттердегі трейлерлер';
 	@override String get autoplayTrailersHint => 'Фильм, сериал немесе аниме ашылғанда үзіндіні немесе трейлерді суретте ойнату';
+}
+
+// Path: whatNext
+class _Translations$whatNext$kk extends Translations$whatNext$en {
+	_Translations$whatNext$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Сіз көрдіңіз';
+	@override String get sequel => 'Оқиға жалғасады';
+	@override String get saga => 'Сол топтамадан';
+	@override String alike({required Object title}) => '${title} ұнаса';
+	@override String genre({required Object genre}) => '${genre} жанрында тағы';
+	@override String director({required Object name}) => 'Сол режиссёр: ${name}';
+	@override String cast({required Object name}) => 'Сол актёр: ${name}';
+	@override String get watchlist => 'Тізіміңізде';
+	@override String get loved => 'Қатты ұнады';
 }
 
 // Path: app
@@ -2518,6 +2538,29 @@ class _Translations$pauseScreen$kk extends Translations$pauseScreen$en {
 	@override String get settingDescription => 'Кім ойнайтынын көру үшін фильмді немесе эпизодты кідіртіңіз.';
 }
 
+// Path: timePick
+class _Translations$timePick$kk extends Translations$timePick$en {
+	_Translations$timePick$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Қанша уақытың бар?';
+	@override String have({required Object time}) => '${time} уақытым бар';
+	@override String feelLike({required Object mood}) => 'және ${mood} келеді';
+	@override String until({required Object time}) => '${time} дейін';
+	@override String get now => 'Қазір';
+	@override late final _Translations$timePick$moods$kk moods = _Translations$timePick$moods$kk._(_root);
+	@override String toSpare({required Object time}) => '${time} артылады';
+	@override String left({required Object time}) => '${time} қалды';
+	@override String get another => 'Басқасы';
+	@override String get alsoOnTime => 'Бұлар да уақытында бітеді';
+	@override String nothing({required Object time}) => 'Мұндай ештеңе ${time} дейін бітпейді.';
+	@override String shortest({required Object time}) => 'Ең қысқасы ${time} созылады.';
+	@override String giveTime({required Object time}) => '${time} ету';
+	@override String get failed => 'Атауларды жүктеу мүмкін болмады.';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$kk extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -3449,6 +3492,25 @@ class _Translations$services$libraryFilter$kk extends Translations$services$libr
 	@override String get noLibraries => 'Кітапханалар жоқ';
 }
 
+// Path: timePick.moods
+class _Translations$timePick$moods$kk extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'бірдеңе көргім';
+	@override String get laugh => 'күлгім';
+	@override String get cry => 'аздап жылағым';
+	@override String get suspense => 'шиеленіс көргім';
+	@override String get action => 'экшен көргім';
+	@override String get scare => 'қорыққым';
+	@override String get romance => 'романтика көргім';
+	@override String get otherWorld => 'басқа әлемге кеткім';
+	@override String get family => 'отбасылық фильм көргім';
+	@override String get trueStory => 'шынайы оқиға көргім';
+}
+
 /// The flat map containing all translations for locale <kk>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3459,6 +3521,15 @@ extension on TranslationsKk {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Беттердегі трейлерлер',
 			'cinema.autoplayTrailersHint' => 'Фильм, сериал немесе аниме ашылғанда үзіндіні немесе трейлерді суретте ойнату',
+			'whatNext.watched' => 'Сіз көрдіңіз',
+			'whatNext.sequel' => 'Оқиға жалғасады',
+			'whatNext.saga' => 'Сол топтамадан',
+			'whatNext.alike' => ({required Object title}) => '${title} ұнаса',
+			'whatNext.genre' => ({required Object genre}) => '${genre} жанрында тағы',
+			'whatNext.director' => ({required Object name}) => 'Сол режиссёр: ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Сол актёр: ${name}',
+			'whatNext.watchlist' => 'Тізіміңізде',
+			'whatNext.loved' => 'Қатты ұнады',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Қолданба белгішесі',
 			'appIcon.defaultIcon' => 'Әдепкі',
@@ -3960,6 +4031,8 @@ extension on TranslationsKk {
 			'themeEditor.title' => 'Жеке тақырып',
 			'themeEditor.startFrom' => 'Негізге алу',
 			'themeEditor.startFromDescription' => 'Барлық түстерді басқа тақырыптан көшіру',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Түстер',
 			'themeEditor.preview' => 'Алдын ала қарау',
 			'themeEditor.slots.bg' => 'Фон',
@@ -3969,8 +4042,6 @@ extension on TranslationsKk {
 			'themeEditor.slots.textMuted' => 'Қосалқы мәтін',
 			'themeEditor.slots.accent' => 'Акцент',
 			'themeEditor.opacity' => 'Мөлдірлік',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB немесе #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Басқа тақырыптардан',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme}: ${color}',
@@ -4474,6 +4545,8 @@ extension on TranslationsKk {
 			'profiles.profileNameHint' => 'мысалы, Қонақтар, Балалар',
 			'profiles.pinExplain' => 'Профильдер арасында ауысу үшін 4 таңбалы PIN код қажет.',
 			'profiles.continueButton' => 'Жалғастыру',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PIN кодтар сәйкес келмейді',
 			'profiles.tokenIdentityMismatch' => 'Plex профилінің токені күтілмеген серверді анықтады',
 			'connections.sectionTitle' => 'Қосылымдар',
@@ -4483,8 +4556,6 @@ extension on TranslationsKk {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} үшін сеанс мерзімі өтті',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} сервер үшін сеанс мерзімі өтті',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} бұл тіркелгіге кіруден бас тартты',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} сервер бұл тіркелгіге кіруден бас тартты',
 			'connections.signInAgain' => 'Қайтадан кіру',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} қосылымын өңдеу',
@@ -4988,6 +5059,8 @@ extension on TranslationsKk {
 			'liveTv.recordingRules' => 'Жазу ережелері',
 			'liveTv.noScheduledRecordings' => 'Жоспарланған жазбалар жоқ',
 			'liveTv.manageRecording' => 'Жазбаны басқару',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Жазудан бас тарту',
 			'liveTv.cancelRecordingTitle' => 'Жазу тоқтатылсын ба?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} енді жазылмайды.',
@@ -4997,8 +5070,6 @@ extension on TranslationsKk {
 			'liveTv.recordingScheduled' => 'Жазу жоспарланды',
 			'liveTv.alreadyScheduled' => 'Бұл бағдарлама бұрыннан жоспарланған',
 			'liveTv.dvrAdminRequired' => 'DVR баптаулары администратор құқығын талап етеді',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Жазуды жоспарлау мүмкін болмады',
 			'liveTv.recordingTargetMissing' => 'Жазатын кітапхана анықталмады',
 			'liveTv.recordNotAvailable' => 'Бұл бағдарламаны жазу мүмкін емес',
@@ -5502,6 +5573,8 @@ extension on TranslationsKk {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10 негізгі қабаты',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG негізгі қабаты',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR негізгі қабаты',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU арқылы қайта пішінделген (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'P7 түрлендіруі',
 			'performanceOverlay.sampleRate' => 'Дискретизация жиілігі',
@@ -5511,8 +5584,6 @@ extension on TranslationsKk {
 			'performanceOverlay.primaries' => 'Негізгі түстер',
 			'performanceOverlay.transfer' => 'Беріліс',
 			'performanceOverlay.renderFps' => 'Рендер FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Дисплей FPS',
 			'performanceOverlay.avSync' => 'A/V синхрондау',
 			'performanceOverlay.dropped' => 'Өткізілген кадрлар',
@@ -5797,6 +5868,29 @@ extension on TranslationsKk {
 			'pauseScreen.nothingElse' => 'Бұл адаммен әзірге басқа ештеңе жоқ.',
 			'pauseScreen.setting' => 'Кідірту экраны',
 			'pauseScreen.settingDescription' => 'Кім ойнайтынын көру үшін фильмді немесе эпизодты кідіртіңіз.',
+			'timePick.homeTitle' => 'Қанша уақытың бар?',
+			'timePick.have' => ({required Object time}) => '${time} уақытым бар',
+			'timePick.feelLike' => ({required Object mood}) => 'және ${mood} келеді',
+			'timePick.until' => ({required Object time}) => '${time} дейін',
+			'timePick.now' => 'Қазір',
+			'timePick.moods.anything' => 'бірдеңе көргім',
+			'timePick.moods.laugh' => 'күлгім',
+			'timePick.moods.cry' => 'аздап жылағым',
+			'timePick.moods.suspense' => 'шиеленіс көргім',
+			'timePick.moods.action' => 'экшен көргім',
+			'timePick.moods.scare' => 'қорыққым',
+			'timePick.moods.romance' => 'романтика көргім',
+			'timePick.moods.otherWorld' => 'басқа әлемге кеткім',
+			'timePick.moods.family' => 'отбасылық фильм көргім',
+			'timePick.moods.trueStory' => 'шынайы оқиға көргім',
+			'timePick.toSpare' => ({required Object time}) => '${time} артылады',
+			'timePick.left' => ({required Object time}) => '${time} қалды',
+			'timePick.another' => 'Басқасы',
+			'timePick.alsoOnTime' => 'Бұлар да уақытында бітеді',
+			'timePick.nothing' => ({required Object time}) => 'Мұндай ештеңе ${time} дейін бітпейді.',
+			'timePick.shortest' => ({required Object time}) => 'Ең қысқасы ${time} созылады.',
+			'timePick.giveTime' => ({required Object time}) => '${time} ету',
+			'timePick.failed' => 'Атауларды жүктеу мүмкін болмады.',
 			_ => null,
 		};
 	}

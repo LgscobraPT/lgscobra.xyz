@@ -40,6 +40,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$tr cinema = _Translations$cinema$tr._(_root);
+	@override late final _Translations$whatNext$tr whatNext = _Translations$whatNext$tr._(_root);
 	@override late final _Translations$app$tr app = _Translations$app$tr._(_root);
 	@override late final _Translations$appIcon$tr appIcon = _Translations$appIcon$tr._(_root);
 	@override late final _Translations$auth$tr auth = _Translations$auth$tr._(_root);
@@ -96,6 +97,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$tr services = _Translations$services$tr._(_root);
 	@override late final _Translations$addServer$tr addServer = _Translations$addServer$tr._(_root);
 	@override late final _Translations$pauseScreen$tr pauseScreen = _Translations$pauseScreen$tr._(_root);
+	@override late final _Translations$timePick$tr timePick = _Translations$timePick$tr._(_root);
 }
 
 // Path: cinema
@@ -107,6 +109,24 @@ class _Translations$cinema$tr extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Sayfalarda fragmanlar';
 	@override String get autoplayTrailersHint => 'Bir film, dizi veya anime açtığınızda resimde bir kesit veya fragman oynat';
+}
+
+// Path: whatNext
+class _Translations$whatNext$tr extends Translations$whatNext$en {
+	_Translations$whatNext$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'İzledin';
+	@override String get sequel => 'Hikâye devam ediyor';
+	@override String get saga => 'Aynı seriden';
+	@override String alike({required Object title}) => '${title} hoşuna gittiyse';
+	@override String genre({required Object genre}) => '${genre} türünde daha fazlası';
+	@override String director({required Object name}) => 'Yine yönetmen: ${name}';
+	@override String cast({required Object name}) => 'Yine oyuncu: ${name}';
+	@override String get watchlist => 'İzleme listende';
+	@override String get loved => 'Bayıldım';
 }
 
 // Path: app
@@ -2518,6 +2538,29 @@ class _Translations$pauseScreen$tr extends Translations$pauseScreen$en {
 	@override String get settingDescription => 'Kimlerin oynadığını görmek için bir filmi veya bölümü duraklatın.';
 }
 
+// Path: timePick
+class _Translations$timePick$tr extends Translations$timePick$en {
+	_Translations$timePick$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Ne kadar vaktin var?';
+	@override String have({required Object time}) => '${time} vaktim var';
+	@override String feelLike({required Object mood}) => 've canım ${mood} istiyor';
+	@override String until({required Object time}) => '${time} saatine kadar';
+	@override String get now => 'Şimdi';
+	@override late final _Translations$timePick$moods$tr moods = _Translations$timePick$moods$tr._(_root);
+	@override String toSpare({required Object time}) => '${time} artıyor';
+	@override String left({required Object time}) => '${time} kaldı';
+	@override String get another => 'Başka bir tane';
+	@override String get alsoOnTime => 'Bunlar da zamanında biter';
+	@override String nothing({required Object time}) => 'Böyle hiçbir şey ${time} saatinden önce bitmiyor.';
+	@override String shortest({required Object time}) => 'En kısası ${time} sürüyor.';
+	@override String giveTime({required Object time}) => '${time} yap';
+	@override String get failed => 'Başlıklar yüklenemedi.';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$tr extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -3449,6 +3492,25 @@ class _Translations$services$libraryFilter$tr extends Translations$services$libr
 	@override String get noLibraries => 'Kitaplık bulunmuyor';
 }
 
+// Path: timePick.moods
+class _Translations$timePick$moods$tr extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'herhangi bir şey';
+	@override String get laugh => 'gülmek';
+	@override String get cry => 'biraz ağlamak';
+	@override String get suspense => 'gerilim';
+	@override String get action => 'aksiyon';
+	@override String get scare => 'korkmak';
+	@override String get romance => 'romantizm';
+	@override String get otherWorld => 'başka bir dünya';
+	@override String get family => 'bir aile filmi';
+	@override String get trueStory => 'gerçek bir hikâye';
+}
+
 /// The flat map containing all translations for locale <tr>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3459,6 +3521,15 @@ extension on TranslationsTr {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Sayfalarda fragmanlar',
 			'cinema.autoplayTrailersHint' => 'Bir film, dizi veya anime açtığınızda resimde bir kesit veya fragman oynat',
+			'whatNext.watched' => 'İzledin',
+			'whatNext.sequel' => 'Hikâye devam ediyor',
+			'whatNext.saga' => 'Aynı seriden',
+			'whatNext.alike' => ({required Object title}) => '${title} hoşuna gittiyse',
+			'whatNext.genre' => ({required Object genre}) => '${genre} türünde daha fazlası',
+			'whatNext.director' => ({required Object name}) => 'Yine yönetmen: ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Yine oyuncu: ${name}',
+			'whatNext.watchlist' => 'İzleme listende',
+			'whatNext.loved' => 'Bayıldım',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'Uygulama simgesi',
 			'appIcon.defaultIcon' => 'Varsayılan',
@@ -3960,6 +4031,8 @@ extension on TranslationsTr {
 			'themeEditor.title' => 'Özel Tema',
 			'themeEditor.startFrom' => 'Başlangıç teması',
 			'themeEditor.startFromDescription' => 'Tüm renkleri başka bir temadan kopyalayın',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Renkler',
 			'themeEditor.preview' => 'Önizleme',
 			'themeEditor.slots.bg' => 'Arka plan',
@@ -3969,8 +4042,6 @@ extension on TranslationsTr {
 			'themeEditor.slots.textMuted' => 'İkincil metin',
 			'themeEditor.slots.accent' => 'Vurgu',
 			'themeEditor.opacity' => 'Opaklık',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB veya #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Diğer temalardan',
 			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} – ${color}',
@@ -4474,6 +4545,8 @@ extension on TranslationsTr {
 			'profiles.profileNameHint' => 'ör. Misafirler, Çocuklar, Oturma Odası',
 			'profiles.pinExplain' => 'Profiller arasında geçiş yapmak için 4 haneli PIN gereklidir.',
 			'profiles.continueButton' => 'Devam Et',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'PIN\'ler eşleşmiyor',
 			'profiles.tokenIdentityMismatch' => 'Plex profil belirtecinin beklenmeyen bir sunucuya ait olduğu belirlendi',
 			'connections.sectionTitle' => 'Bağlantılar',
@@ -4483,8 +4556,6 @@ extension on TranslationsTr {
 			'connections.sessionExpiredOne' => ({required Object name}) => '${name} için oturum süresi doldu',
 			'connections.sessionExpiredMany' => ({required Object count}) => '${count} sunucu için oturum süresi doldu',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} bu hesabın erişimini reddetti',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} sunucu bu hesabın erişimini reddetti',
 			'connections.signInAgain' => 'Tekrar giriş yap',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product} bağlantısını düzenle',
@@ -4988,6 +5059,8 @@ extension on TranslationsTr {
 			'liveTv.recordingRules' => 'Kayıt Kuralları',
 			'liveTv.noScheduledRecordings' => 'Kaydedilecek planlanmış bir şey yok',
 			'liveTv.manageRecording' => 'Kaydı yönet',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Kaydı iptal et',
 			'liveTv.cancelRecordingTitle' => 'Bu kayıt iptal edilsin mi?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} artık kaydedilmeyecek.',
@@ -4997,8 +5070,6 @@ extension on TranslationsTr {
 			'liveTv.recordingScheduled' => 'Kayıt planlandı',
 			'liveTv.alreadyScheduled' => 'Bu program zaten planlanmış',
 			'liveTv.dvrAdminRequired' => 'DVR ayarları bir yönetici hesabı gerektirir',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Kayıt planlanamadı',
 			'liveTv.recordingTargetMissing' => 'Kayıt kitaplığı belirlenemedi',
 			'liveTv.recordNotAvailable' => 'Bu program için kayıt kullanılamıyor',
@@ -5502,6 +5573,8 @@ extension on TranslationsTr {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10 temel katmanı',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG temel katmanı',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR temel katmanı',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU ile yeniden şekillendirilmiş (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'P7 Dönüştürme',
 			'performanceOverlay.sampleRate' => 'Örnekleme Hızı',
@@ -5511,8 +5584,6 @@ extension on TranslationsTr {
 			'performanceOverlay.primaries' => 'Ana Renkler',
 			'performanceOverlay.transfer' => 'Aktarım',
 			'performanceOverlay.renderFps' => 'İşleme FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Ekran FPS',
 			'performanceOverlay.avSync' => 'A/V Eşitleme',
 			'performanceOverlay.dropped' => 'Kare Kaybı',
@@ -5797,6 +5868,29 @@ extension on TranslationsTr {
 			'pauseScreen.nothingElse' => 'Bu kişiyle başka bir şey henüz yok.',
 			'pauseScreen.setting' => 'Duraklatma ekranı',
 			'pauseScreen.settingDescription' => 'Kimlerin oynadığını görmek için bir filmi veya bölümü duraklatın.',
+			'timePick.homeTitle' => 'Ne kadar vaktin var?',
+			'timePick.have' => ({required Object time}) => '${time} vaktim var',
+			'timePick.feelLike' => ({required Object mood}) => 've canım ${mood} istiyor',
+			'timePick.until' => ({required Object time}) => '${time} saatine kadar',
+			'timePick.now' => 'Şimdi',
+			'timePick.moods.anything' => 'herhangi bir şey',
+			'timePick.moods.laugh' => 'gülmek',
+			'timePick.moods.cry' => 'biraz ağlamak',
+			'timePick.moods.suspense' => 'gerilim',
+			'timePick.moods.action' => 'aksiyon',
+			'timePick.moods.scare' => 'korkmak',
+			'timePick.moods.romance' => 'romantizm',
+			'timePick.moods.otherWorld' => 'başka bir dünya',
+			'timePick.moods.family' => 'bir aile filmi',
+			'timePick.moods.trueStory' => 'gerçek bir hikâye',
+			'timePick.toSpare' => ({required Object time}) => '${time} artıyor',
+			'timePick.left' => ({required Object time}) => '${time} kaldı',
+			'timePick.another' => 'Başka bir tane',
+			'timePick.alsoOnTime' => 'Bunlar da zamanında biter',
+			'timePick.nothing' => ({required Object time}) => 'Böyle hiçbir şey ${time} saatinden önce bitmiyor.',
+			'timePick.shortest' => ({required Object time}) => 'En kısası ${time} sürüyor.',
+			'timePick.giveTime' => ({required Object time}) => '${time} yap',
+			'timePick.failed' => 'Başlıklar yüklenemedi.',
 			_ => null,
 		};
 	}

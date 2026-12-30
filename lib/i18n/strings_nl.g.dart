@@ -40,6 +40,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$cinema$nl cinema = _Translations$cinema$nl._(_root);
+	@override late final _Translations$whatNext$nl whatNext = _Translations$whatNext$nl._(_root);
 	@override late final _Translations$app$nl app = _Translations$app$nl._(_root);
 	@override late final _Translations$appIcon$nl appIcon = _Translations$appIcon$nl._(_root);
 	@override late final _Translations$auth$nl auth = _Translations$auth$nl._(_root);
@@ -96,6 +97,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$services$nl services = _Translations$services$nl._(_root);
 	@override late final _Translations$addServer$nl addServer = _Translations$addServer$nl._(_root);
 	@override late final _Translations$pauseScreen$nl pauseScreen = _Translations$pauseScreen$nl._(_root);
+	@override late final _Translations$timePick$nl timePick = _Translations$timePick$nl._(_root);
 }
 
 // Path: cinema
@@ -107,6 +109,24 @@ class _Translations$cinema$nl extends Translations$cinema$en {
 	// Translations
 	@override String get autoplayTrailers => 'Trailers op titelpagina\'s';
 	@override String get autoplayTrailersHint => 'Speel een fragment of de trailer af in het beeld als je een film, serie of anime opent';
+}
+
+// Path: whatNext
+class _Translations$whatNext$nl extends Translations$whatNext$en {
+	_Translations$whatNext$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get watched => 'Je keek naar';
+	@override String get sequel => 'Het verhaal gaat verder';
+	@override String get saga => 'Uit dezelfde reeks';
+	@override String alike({required Object title}) => 'Als je ${title} goed vond';
+	@override String genre({required Object genre}) => 'Meer in ${genre}';
+	@override String director({required Object name}) => 'Ook van ${name}';
+	@override String cast({required Object name}) => 'Ook met ${name}';
+	@override String get watchlist => 'Op je kijklijst';
+	@override String get loved => 'Geweldig';
 }
 
 // Path: app
@@ -2518,6 +2538,29 @@ class _Translations$pauseScreen$nl extends Translations$pauseScreen$en {
 	@override String get settingDescription => 'Pauzeer een film of aflevering om te zien wie erin meespeelt.';
 }
 
+// Path: timePick
+class _Translations$timePick$nl extends Translations$timePick$en {
+	_Translations$timePick$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get homeTitle => 'Hoeveel tijd heb je?';
+	@override String have({required Object time}) => 'Ik heb ${time}';
+	@override String feelLike({required Object mood}) => 'en zin in ${mood}';
+	@override String until({required Object time}) => 'tot ${time}';
+	@override String get now => 'Nu';
+	@override late final _Translations$timePick$moods$nl moods = _Translations$timePick$moods$nl._(_root);
+	@override String toSpare({required Object time}) => '${time} over';
+	@override String left({required Object time}) => 'nog ${time}';
+	@override String get another => 'Iets anders';
+	@override String get alsoOnTime => 'Ook op tijd klaar';
+	@override String nothing({required Object time}) => 'Niets daarvan eindigt voor ${time}.';
+	@override String shortest({required Object time}) => 'De kortste duurt ${time}.';
+	@override String giveTime({required Object time}) => 'Maak er ${time} van';
+	@override String get failed => 'De titels konden niet worden geladen.';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$nl extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -3449,6 +3492,25 @@ class _Translations$services$libraryFilter$nl extends Translations$services$libr
 	@override String get noLibraries => 'Geen bibliotheken beschikbaar';
 }
 
+// Path: timePick.moods
+class _Translations$timePick$moods$nl extends Translations$timePick$moods$en {
+	_Translations$timePick$moods$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get anything => 'wat dan ook';
+	@override String get laugh => 'iets om te lachen';
+	@override String get cry => 'iets om bij te huilen';
+	@override String get suspense => 'spanning';
+	@override String get action => 'actie';
+	@override String get scare => 'iets griezeligs';
+	@override String get romance => 'romantiek';
+	@override String get otherWorld => 'een andere wereld';
+	@override String get family => 'iets voor het gezin';
+	@override String get trueStory => 'een waargebeurd verhaal';
+}
+
 /// The flat map containing all translations for locale <nl>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3459,6 +3521,15 @@ extension on TranslationsNl {
 		return switch (path) {
 			'cinema.autoplayTrailers' => 'Trailers op titelpagina\'s',
 			'cinema.autoplayTrailersHint' => 'Speel een fragment of de trailer af in het beeld als je een film, serie of anime opent',
+			'whatNext.watched' => 'Je keek naar',
+			'whatNext.sequel' => 'Het verhaal gaat verder',
+			'whatNext.saga' => 'Uit dezelfde reeks',
+			'whatNext.alike' => ({required Object title}) => 'Als je ${title} goed vond',
+			'whatNext.genre' => ({required Object genre}) => 'Meer in ${genre}',
+			'whatNext.director' => ({required Object name}) => 'Ook van ${name}',
+			'whatNext.cast' => ({required Object name}) => 'Ook met ${name}',
+			'whatNext.watchlist' => 'Op je kijklijst',
+			'whatNext.loved' => 'Geweldig',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'App-icoon',
 			'appIcon.defaultIcon' => 'Standaard',
@@ -3960,6 +4031,8 @@ extension on TranslationsNl {
 			'themeEditor.title' => 'Aangepast thema',
 			'themeEditor.startFrom' => 'Beginnen vanaf',
 			'themeEditor.startFromDescription' => 'Kopieer alle kleuren van een ander thema',
+			_ => null,
+		} ?? switch (path) {
 			'themeEditor.colors' => 'Kleuren',
 			'themeEditor.preview' => 'Voorbeeld',
 			'themeEditor.slots.bg' => 'Achtergrond',
@@ -3969,8 +4042,6 @@ extension on TranslationsNl {
 			'themeEditor.slots.textMuted' => 'Secundaire tekst',
 			'themeEditor.slots.accent' => 'Accent',
 			'themeEditor.opacity' => 'Dekking',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.hexHint' => '#RRGGBB of #AARRGGBB',
 			'themeEditor.fromOtherThemes' => 'Uit andere thema\'s',
 			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} van ${theme}',
@@ -4474,6 +4545,8 @@ extension on TranslationsNl {
 			'profiles.profileNameHint' => 'bijv. Gasten, Kinderen, Woonkamer',
 			'profiles.pinExplain' => 'Een viercijferige pincode is vereist om van profiel te wisselen.',
 			'profiles.continueButton' => 'Doorgaan',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.pinsDontMatch' => 'De pincodes komen niet overeen',
 			'profiles.tokenIdentityMismatch' => 'Het token van het Plex-profiel bleek bij een onverwachte server te horen',
 			'connections.sectionTitle' => 'Verbindingen',
@@ -4483,8 +4556,6 @@ extension on TranslationsNl {
 			'connections.sessionExpiredOne' => ({required Object name}) => 'Sessie verlopen voor ${name}',
 			'connections.sessionExpiredMany' => ({required Object count}) => 'Sessie verlopen voor ${count} servers',
 			'connections.accessDeniedOne' => ({required Object name}) => '${name} weigerde toegang voor dit account',
-			_ => null,
-		} ?? switch (path) {
 			'connections.accessDeniedMany' => ({required Object count}) => '${count} servers weigerden toegang voor dit account',
 			'connections.signInAgain' => 'Opnieuw aanmelden',
 			'connections.editMediaBrowserTitle' => ({required Object product}) => '${product}-verbinding bewerken',
@@ -4988,6 +5059,8 @@ extension on TranslationsNl {
 			'liveTv.recordingRules' => 'Opnameregels',
 			'liveTv.noScheduledRecordings' => 'Geen geplande opnames',
 			'liveTv.manageRecording' => 'Opname beheren',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.cancelRecording' => 'Opname annuleren',
 			'liveTv.cancelRecordingTitle' => 'Deze opname annuleren?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} wordt niet meer opgenomen.',
@@ -4997,8 +5070,6 @@ extension on TranslationsNl {
 			'liveTv.recordingScheduled' => 'Opname gepland',
 			'liveTv.alreadyScheduled' => 'Dit programma is al gepland',
 			'liveTv.dvrAdminRequired' => 'DVR-instellingen vereisen een beheerdersaccount',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Kon opname niet plannen',
 			'liveTv.recordingTargetMissing' => 'Kon opnamebibliotheek niet bepalen',
 			'liveTv.recordNotAvailable' => 'Opname niet beschikbaar voor dit programma',
@@ -5502,6 +5573,8 @@ extension on TranslationsNl {
 			'performanceOverlay.dvRouteBaseLayerHdr10' => 'HDR10-basislaag',
 			'performanceOverlay.dvRouteBaseLayerHlg' => 'HLG-basislaag',
 			'performanceOverlay.dvRouteBaseLayerSdr' => 'SDR-basislaag',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.dvRouteReshaped' => 'RPU-reshaping (gpu-next)',
 			'performanceOverlay.p7Conversion' => 'P7-conv.',
 			'performanceOverlay.sampleRate' => 'Samplefrequentie',
@@ -5511,8 +5584,6 @@ extension on TranslationsNl {
 			'performanceOverlay.primaries' => 'Primaire kleuren',
 			'performanceOverlay.transfer' => 'Overdracht',
 			'performanceOverlay.renderFps' => 'Render-FPS',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Scherm-FPS',
 			'performanceOverlay.avSync' => 'A/V-sync',
 			'performanceOverlay.dropped' => 'Gedropt',
@@ -5797,6 +5868,29 @@ extension on TranslationsNl {
 			'pauseScreen.nothingElse' => 'Hier is nog niets anders met deze persoon.',
 			'pauseScreen.setting' => 'Pauzescherm',
 			'pauseScreen.settingDescription' => 'Pauzeer een film of aflevering om te zien wie erin meespeelt.',
+			'timePick.homeTitle' => 'Hoeveel tijd heb je?',
+			'timePick.have' => ({required Object time}) => 'Ik heb ${time}',
+			'timePick.feelLike' => ({required Object mood}) => 'en zin in ${mood}',
+			'timePick.until' => ({required Object time}) => 'tot ${time}',
+			'timePick.now' => 'Nu',
+			'timePick.moods.anything' => 'wat dan ook',
+			'timePick.moods.laugh' => 'iets om te lachen',
+			'timePick.moods.cry' => 'iets om bij te huilen',
+			'timePick.moods.suspense' => 'spanning',
+			'timePick.moods.action' => 'actie',
+			'timePick.moods.scare' => 'iets griezeligs',
+			'timePick.moods.romance' => 'romantiek',
+			'timePick.moods.otherWorld' => 'een andere wereld',
+			'timePick.moods.family' => 'iets voor het gezin',
+			'timePick.moods.trueStory' => 'een waargebeurd verhaal',
+			'timePick.toSpare' => ({required Object time}) => '${time} over',
+			'timePick.left' => ({required Object time}) => 'nog ${time}',
+			'timePick.another' => 'Iets anders',
+			'timePick.alsoOnTime' => 'Ook op tijd klaar',
+			'timePick.nothing' => ({required Object time}) => 'Niets daarvan eindigt voor ${time}.',
+			'timePick.shortest' => ({required Object time}) => 'De kortste duurt ${time}.',
+			'timePick.giveTime' => ({required Object time}) => 'Maak er ${time} van',
+			'timePick.failed' => 'De titels konden niet worden geladen.',
 			_ => null,
 		};
 	}
