@@ -52,7 +52,7 @@ class _Server implements TimedTitlesSource {
   Future<List<TimedTitle>> fetchTimedTitles(List<String> libraryIds) async => titles;
 
   @override
-  Future<List<MediaItem>> fetchTimedItems(List<String> ids) async {
+  Future<List<MediaItem>> fetchTitlesById(List<String> ids) async {
     asked.addAll(ids);
     return [
       if (answers)

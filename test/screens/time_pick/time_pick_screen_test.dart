@@ -39,7 +39,7 @@ class _Server implements TimedTitlesSource {
   ];
 
   @override
-  Future<List<MediaItem>> fetchTimedItems(List<String> ids) async => [
+  Future<List<MediaItem>> fetchTitlesById(List<String> ids) async => [
     for (final id in ids)
       testMediaItem(
         id: id,

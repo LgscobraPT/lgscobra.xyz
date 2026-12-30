@@ -79,7 +79,7 @@ abstract interface class TimedTitlesSource {
   Future<List<TimedTitle>> fetchTimedTitles(List<String> libraryIds);
 
   /// The titles themselves, in the order of [ids].
-  Future<List<MediaItem>> fetchTimedItems(List<String> ids);
+  Future<List<MediaItem>> fetchTitlesById(List<String> ids);
 
   /// What playing a series starts: the episode under way, the next one, or
   /// the first.
@@ -208,7 +208,7 @@ class TimePicker {
         if (!_films.containsKey(film.id)) film.id,
     ];
     if (unknown.isNotEmpty) {
-      for (final item in await source.fetchTimedItems(unknown)) {
+      for (final item in await source.fetchTitlesById(unknown)) {
         _films[item.id] = item;
       }
     }

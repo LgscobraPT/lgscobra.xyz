@@ -45,15 +45,6 @@ mixin _JellyfinTimePickMethods on _JellyfinClientInternals, _JellyfinViewerMetho
   }
 
   @override
-  Future<List<MediaItem>> fetchTimedItems(List<String> ids) async {
-    final rows = await _rowsById(ids, also: 'Genres');
-    return [
-      for (final id in ids)
-        if (rows[id] case final row?) ?_mapItem(row),
-    ];
-  }
-
-  @override
   Future<MediaItem?> fetchEpisodeToPlay(String seriesId) async {
     final next = await _safeFetchItemsArray('/Shows/NextUp', {
       'seriesId': seriesId,

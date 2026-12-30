@@ -77,7 +77,7 @@ void main() {
   });
 
   test('the titles come in the order they were asked for, with their genres', () async {
-    final items = await client.fetchTimedItems(['s', 'm']);
+    final items = await client.fetchTitlesById(['s', 'm']);
     expect([for (final item in items) item.id], ['s', 'm']);
     expect(asked.single.queryParameters['Fields'], contains('Genres'));
   });
