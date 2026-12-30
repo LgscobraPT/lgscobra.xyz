@@ -81,6 +81,16 @@ void main() {
         expect(tester.getRect(left).top, greaterThan(915 / 2));
         expect(tester.getRect(hour).top, greaterThanOrEqualTo(tester.getRect(left).bottom), reason: 'below the words');
 
+        // There the picture of the timeline takes its place for a moment.
+        final finger = await tester.startGesture(pause.bar.center);
+        await finger.moveBy(const Offset(40, 0));
+        await pause.settle();
+        expect(pause.madeWay(find.byType(PauseTime)), isTrue);
+        await finger.moveBy(const Offset(-40, 0));
+        await finger.up();
+        await pause.settle();
+        expect(pause.madeWay(find.byType(PauseTime)), isFalse);
+
         await press(Symbols.play_arrow_rounded, pauses: false);
         await pause.settle();
         expect(pause.run.pauseWrites.last, 'no');

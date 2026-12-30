@@ -223,9 +223,24 @@ void main() {
         await pause.settle();
         final time = tester.getRect(find.byType(PauseTime));
         expect(tester.getRect(skip).bottom, inInclusiveRange(time.top - 40, time.top - 8));
+        // Whatever stands where the picture of the timeline appears makes way.
+        final hand = await tester.createGesture(kind: mouse);
+        await hand.moveTo(pause.bar.centerRight - const Offset(20, 0));
+        await pause.settle();
+        expect((pause.madeWay(skip), pause.madeWay(find.byType(PauseTime))), (true, true));
+        await hand.moveTo(pause.bar.center);
+        await pause.settle();
+        expect((pause.madeWay(skip), pause.madeWay(find.byType(PauseTime))), (false, false));
         await tester.tap(cast, kind: mouse);
         await pause.settle();
         expect(skip, findsNothing);
+        expect(pause.madeWay(marta), isFalse);
+        await hand.moveTo(pause.bar.centerRight - const Offset(20, 0));
+        await pause.settle();
+        expect(pause.madeWay(marta), isTrue);
+        await hand.moveTo(picture);
+        await pause.settle();
+        expect(pause.madeWay(marta), isFalse);
         await escape();
         expect(skip, findsOneWidget);
         await tester.tap(skip, kind: mouse);

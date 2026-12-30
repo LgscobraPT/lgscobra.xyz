@@ -465,6 +465,7 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
   }
 
   Widget _buildBottomBarContent(BuildContext context) {
+    final preview = widget.chromeController?.preview;
     return _conditionalSafeArea(
       context: context,
       top: false, // Only respect bottom safe area when in portrait
@@ -479,6 +480,7 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
           onSeekEnd: widget.onSeekEnd,
           onScrubStart: widget.onScrubStart,
           onScrubEnd: widget.onScrubEnd,
+          onPreview: (span) => preview?.value = span,
           horizontalLayout: false,
           enabled: widget.canControl,
           showFinishTime: true,

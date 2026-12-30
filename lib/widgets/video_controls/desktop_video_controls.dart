@@ -209,8 +209,10 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
 
   FocusNode? _lastFocusedButtonNode;
 
+  final ValueNotifier<PreviewSpan?> _ownPreview = ValueNotifier(null);
+
   /// Where the timeline's preview is, for what has to make way for it.
-  final ValueNotifier<PreviewSpan?> _preview = ValueNotifier(null);
+  ValueNotifier<PreviewSpan?> get _preview => widget.chromeController?.preview ?? _ownPreview;
 
   bool get _hasStripContent {
     return widget.chapters.isNotEmpty || (widget.showQueueTab && widget.onQueueItemSelected != null);
@@ -273,7 +275,6 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     widget.chromeController?.removeListener(_onChromeControllerChanged);
     _keyRepeatThumbnailTimer?.cancel();
     _timelineSeek.dispose();
-    _preview.dispose();
     _prevItemFocusNode.dispose();
     _skipBackFocusNode.dispose();
     _playPauseFocusNode.dispose();
@@ -801,6 +802,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
         enabled: _canControl,
       );
     }
+    final preview = _preview;
     return VideoTimelineBar(
       player: widget.player,
       chapters: widget.chapters,
@@ -811,9 +813,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
       onScrubStart: widget.onScrubStart,
       onScrubEnd: widget.onScrubEnd,
       onHover: widget.onTimelineHover,
-      onPreview: (span) {
-        if (mounted) _preview.value = span;
-      },
+      onPreview: (span) => preview.value = span,
       horizontalLayout: true,
       focusNode: _timelineFocusNode,
       onKeyEvent: _handleTimelineKeyEvent,

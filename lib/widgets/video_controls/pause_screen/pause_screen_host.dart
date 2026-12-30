@@ -9,6 +9,7 @@ import '../../../media/media_server_client.dart';
 import '../../../mpv/mpv.dart';
 import '../../rasterized_gradient.dart';
 import '../player_chrome_controller.dart';
+import '../widgets/scrub_preview.dart';
 import 'pause_arriving.dart';
 import 'pause_cast_panel.dart';
 import 'pause_extras.dart';
@@ -303,7 +304,10 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
               Positioned.fromRect(
                 key: const ValueKey('cast'),
                 rect: layout.cast,
-                child: _buildCast(shown: shown),
+                child: MakesWayForPreview(
+                  preview: widget.chrome.preview,
+                  child: _buildCast(shown: shown),
+                ),
               ),
             ],
           ],
@@ -321,7 +325,10 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
           key: const ValueKey('time'),
           left: layout.time.left,
           bottom: _size.height - layout.time.bottom,
-          child: _overVideo(shown: shown, child: _aside(_buildTimeAtEnd(layout))),
+          child: _overVideo(
+            shown: shown,
+            child: MakesWayForPreview(preview: widget.chrome.preview, child: _aside(_buildTimeAtEnd(layout))),
+          ),
         ),
         Positioned(
           key: const ValueKey('extras'),
@@ -338,20 +345,28 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
           rect: layout.time,
           child: _overVideo(
             shown: shown,
-            child: _aside(
-              Row(
-                crossAxisAlignment: below ? CrossAxisAlignment.end : CrossAxisAlignment.center,
-                children: [
-                  Expanded(child: _buildTime(layout)),
-                  SizedBox(width: below ? 12 : 24),
-                  _buildExtras(closes: false, words: layout.time.width > 800),
-                ],
-              ),
-              towards: Offset(0, below ? 14 : -14),
-            ),
+            child: below
+                ? MakesWayForPreview(preview: widget.chrome.preview, child: _buildLine(layout))
+                : _buildLine(layout),
           ),
         ),
     ];
+  }
+
+  /// The time with the button for the cast at its side.
+  Widget _buildLine(PauseLayout layout) {
+    final below = layout.arrangement == PauseArrangement.below;
+    return _aside(
+      Row(
+        crossAxisAlignment: below ? CrossAxisAlignment.end : CrossAxisAlignment.center,
+        children: [
+          Expanded(child: _buildTime(layout)),
+          SizedBox(width: below ? 12 : 24),
+          _buildExtras(closes: false, words: layout.time.width > 800),
+        ],
+      ),
+      towards: Offset(0, below ? 14 : -14),
+    );
   }
 
   /// Something that makes room for the cast, and leaves [towards] an edge.
