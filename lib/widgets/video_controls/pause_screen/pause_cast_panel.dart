@@ -54,21 +54,22 @@ class _PauseCastPanelState extends State<PauseCastPanel> {
   final FocusNode _back = FocusNode(debugLabel: 'PauseScreenBack');
   final Map<int, FocusNode> _faces = {};
   int _lastFace = 0;
+  bool _shown = false;
   MediaRole? _person;
 
   @override
   void initState() {
     super.initState();
-    _person = widget.controller.person;
     widget.controller
       ..attachPanel(_focus)
-      ..addListener(_followPerson);
+      ..addListener(_follow);
+    _follow();
   }
 
   @override
   void dispose() {
     widget.controller
-      ..removeListener(_followPerson)
+      ..removeListener(_follow)
       ..detachPanel(_focus);
     _scroll.dispose();
     _back.dispose();
@@ -95,14 +96,22 @@ class _PauseCastPanelState extends State<PauseCastPanel> {
     widget.controller.showPerson(widget.controller.cast[index]);
   }
 
-  /// Keeps a remote or keyboard in the panel when what it stood on makes way.
-  void _followPerson() {
+  /// Leads a remote or keyboard on when what it stood on makes way.
+  void _follow() {
+    final shown = widget.controller.castShown;
     final person = widget.controller.person;
-    if (person == _person) return;
+    final asked = widget.controller.takePanelFocus();
+    if (shown == _shown && person == _person && !asked) return;
+    _shown = shown;
     _person = person;
-    if (!_scope.hasFocus) return;
+    if (!asked && !_scope.hasFocus) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && widget.controller.isOpen) _focus();
+      if (!mounted) return;
+      if (widget.controller.castShown) {
+        _focus();
+      } else if (!widget.controller.focusSpot(PauseSpot.cast)) {
+        widget.onLeave();
+      }
     });
   }
 
@@ -136,7 +145,7 @@ class _PauseCastPanelState extends State<PauseCastPanel> {
                 client: widget.client,
                 touch: widget.touch,
                 backNode: _back,
-                onBack: widget.controller.closePerson,
+                onBack: widget.controller.goBack,
               ),
       ),
     );
@@ -183,14 +192,7 @@ class _PauseCastPanelState extends State<PauseCastPanel> {
                     ],
                   ),
                 ),
-                PauseRoundButton(
-                  icon: Symbols.close_rounded,
-                  meaning: t.pauseScreen.close,
-                  onTap: () {
-                    if (_scope.hasFocus) widget.onLeave();
-                    widget.controller.dismiss();
-                  },
-                ),
+                PauseRoundButton(icon: Symbols.close_rounded, meaning: t.common.close, onTap: widget.controller.goBack),
               ],
             ),
           ),
@@ -285,6 +287,21 @@ class PauseFace extends StatelessWidget {
   final String? imagePath;
   final MediaServerClient? client;
   final double size;
+
+  /// Fetches the picture, so that it is there by the time the face is.
+  static Future<void> precache(
+    BuildContext context,
+    MediaRole person, {
+    required MediaServerClient? client,
+    required double size,
+  }) => OptimizedMediaImage.precache(
+    context,
+    client: client,
+    imagePath: person.thumbPath,
+    width: size,
+    height: size,
+    imageType: ImageType.avatar,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -397,12 +414,24 @@ class _PauseRowState extends State<PauseRow> {
 
 /// A round button of the pause screen.
 class PauseRoundButton extends StatelessWidget {
-  const PauseRoundButton({super.key, required this.icon, required this.meaning, required this.onTap, this.focusNode});
+  const PauseRoundButton({
+    super.key,
+    required this.icon,
+    required this.meaning,
+    required this.onTap,
+    this.focusNode,
+    this.onLeft,
+    this.onUp,
+    this.onDown,
+  });
 
   final IconData icon;
   final String meaning;
   final VoidCallback onTap;
   final FocusNode? focusNode;
+  final VoidCallback? onLeft;
+  final VoidCallback? onUp;
+  final VoidCallback? onDown;
 
   @override
   Widget build(BuildContext context) {
@@ -410,6 +439,9 @@ class PauseRoundButton extends StatelessWidget {
       focusNode: focusNode,
       semanticLabel: meaning,
       onSelect: onTap,
+      onNavigateLeft: onLeft,
+      onNavigateUp: onUp,
+      onNavigateDown: onDown,
       borderRadius: 20,
       useBackgroundFocus: true,
       focusColor: FocusTheme.onMediaFocusFill,

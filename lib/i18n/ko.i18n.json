@@ -2875,7 +2875,19 @@
     "more": "${name}의 다른 작품",
     "nothingElse": "이 사람이 나온 다른 작품이 아직 없습니다.",
     "setting": "일시정지 화면",
-    "settingDescription": "영화나 에피소드를 일시정지하면 출연진이 표시됩니다."
+    "settingDescription": "일시정지하면 지난 장면, 끝나는 시간, 출연진이 표시됩니다.",
+    "ago": "${time} 전",
+    "backTo": "${time}(으)로 돌아가기",
+    "whereYouWere": "보던 곳",
+    "fits": {
+      "one": "",
+      "other": "${n}화 더 볼 수 있어요"
+    },
+    "lastOne": "오늘은 이게 마지막",
+    "before": "정한 시간 ${time} 전",
+    "past": "정한 시간을 ${time} 넘겨요",
+    "hour": "그만 볼 시간",
+    "hourHint": "끌어서 변경, 클릭해서 해제"
   },
   "timePick": {
     "homeTitle": "시간이 얼마나 있나요?",

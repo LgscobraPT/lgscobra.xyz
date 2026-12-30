@@ -2543,7 +2543,19 @@ class _Translations$pauseScreen$nl extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => 'Meer met ${name}';
 	@override String get nothingElse => 'Hier is nog niets anders met deze persoon.';
 	@override String get setting => 'Pauzescherm';
-	@override String get settingDescription => 'Pauzeer een film of aflevering om te zien wie erin meespeelt.';
+	@override String get settingDescription => 'Pauzeer om de laatste scènes te zien, wanneer het eindigt en wie er meespelen.';
+	@override String ago({required Object time}) => '${time} geleden';
+	@override String backTo({required Object time}) => 'Terug naar ${time}';
+	@override String get whereYouWere => 'Waar je was';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
+		one: 'Tijd voor nog één aflevering',
+		other: 'Tijd voor nog ${n} afleveringen',
+	);
+	@override String get lastOne => 'De laatste voor vandaag';
+	@override String before({required Object time}) => '${time} vóór jouw tijd';
+	@override String past({required Object time}) => '${time} na jouw tijd';
+	@override String get hour => 'Tijd om te stoppen';
+	@override String get hourHint => 'Sleep om te wijzigen, klik om te verwijderen';
 }
 
 // Path: timePick
@@ -5883,7 +5895,16 @@ extension on TranslationsNl {
 			'pauseScreen.more' => ({required Object name}) => 'Meer met ${name}',
 			'pauseScreen.nothingElse' => 'Hier is nog niets anders met deze persoon.',
 			'pauseScreen.setting' => 'Pauzescherm',
-			'pauseScreen.settingDescription' => 'Pauzeer een film of aflevering om te zien wie erin meespeelt.',
+			'pauseScreen.settingDescription' => 'Pauzeer om de laatste scènes te zien, wanneer het eindigt en wie er meespelen.',
+			'pauseScreen.ago' => ({required Object time}) => '${time} geleden',
+			'pauseScreen.backTo' => ({required Object time}) => 'Terug naar ${time}',
+			'pauseScreen.whereYouWere' => 'Waar je was',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Tijd voor nog één aflevering', other: 'Tijd voor nog ${n} afleveringen', ), 
+			'pauseScreen.lastOne' => 'De laatste voor vandaag',
+			'pauseScreen.before' => ({required Object time}) => '${time} vóór jouw tijd',
+			'pauseScreen.past' => ({required Object time}) => '${time} na jouw tijd',
+			'pauseScreen.hour' => 'Tijd om te stoppen',
+			'pauseScreen.hourHint' => 'Sleep om te wijzigen, klik om te verwijderen',
 			'timePick.homeTitle' => 'Hoeveel tijd heb je?',
 			'timePick.have' => ({required Object time}) => 'Ik heb ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'en zin in ${mood}',

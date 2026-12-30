@@ -1,5 +1,7 @@
 #include "mpv_plugin.h"
 
+#include "../../../shared/mpv/mpv_picture.h"
+
 static flutter::EncodableMap DisplayModeToMap(const mpv::DisplayMode& mode) {
   flutter::EncodableMap m;
   m[flutter::EncodableValue("width")] = flutter::EncodableValue(static_cast<int32_t>(mode.width));
@@ -260,6 +262,43 @@ void MpvPlayerPlugin::HandleMethodCall(
         }
       });
     });
+    return;  // Response will be sent asynchronously
+  } else if (!audio_only_ && method == "capturePicture") {
+    if (!player_ || !player_->IsInitialized()) {
+      result->Error("NOT_INITIALIZED", "Player not initialized");
+      return;
+    }
+
+    int longest_side = 0;
+    if (const auto* args = std::get_if<flutter::EncodableMap>(method_call.arguments())) {
+      auto side_it = args->find(flutter::EncodableValue("longestSide"));
+      if (side_it != args->end() && std::holds_alternative<int32_t>(side_it->second)) {
+        longest_side = std::get<int32_t>(side_it->second);
+      }
+    }
+    if (longest_side <= 0) {
+      result->Error("INVALID_ARGS", "Missing 'longestSide'");
+      return;
+    }
+
+    auto result_ptr =
+        std::make_shared<std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>>>(std::move(result));
+    player_->CommandAsync(
+        plezy::mpv_common::SmallPictureCommand(), [this, result_ptr, longest_side](int error, const mpv_node* answer) {
+          auto picture = std::make_shared<plezy::mpv_common::SmallPicture>();
+          if (error >= 0) *picture = plezy::mpv_common::ShrinkScreenshot(answer, longest_side);
+          PostToPlatformThread([result_ptr, picture]() {
+            if (picture->empty()) {
+              (*result_ptr)->Success();
+              return;
+            }
+            flutter::EncodableMap reply;
+            reply[flutter::EncodableValue("width")] = flutter::EncodableValue(picture->width);
+            reply[flutter::EncodableValue("height")] = flutter::EncodableValue(picture->height);
+            reply[flutter::EncodableValue("rgba")] = flutter::EncodableValue(std::move(picture->rgba));
+            (*result_ptr)->Success(flutter::EncodableValue(std::move(reply)));
+          });
+        });
     return;  // Response will be sent asynchronously
   } else if (method == "setProperty") {
     if (!player_ || !player_->IsInitialized()) {

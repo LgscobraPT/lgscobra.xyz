@@ -2875,7 +2875,19 @@
     "more": "Plus avec ${name}",
     "nothingElse": "Rien d'autre avec cette personne pour l'instant.",
     "setting": "Écran de pause",
-    "settingDescription": "Mettez un film ou un épisode en pause pour voir qui y joue."
+    "settingDescription": "En pause, voyez les dernières scènes, l'heure de fin et qui joue dedans.",
+    "ago": "il y a ${time}",
+    "backTo": "Revenir à ${time}",
+    "whereYouWere": "Où vous étiez",
+    "fits": {
+      "one": "Le temps pour encore un épisode",
+      "other": "Le temps pour encore ${n} épisodes"
+    },
+    "lastOne": "Le dernier pour aujourd'hui",
+    "before": "${time} avant votre heure",
+    "past": "dépasse votre heure de ${time}",
+    "hour": "Heure d'arrêt",
+    "hourHint": "Glissez pour changer, cliquez pour retirer"
   },
   "timePick": {
     "homeTitle": "Combien de temps avez-vous ?",

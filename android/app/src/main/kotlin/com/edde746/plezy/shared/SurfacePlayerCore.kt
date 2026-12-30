@@ -12,6 +12,9 @@ package com.edde746.plezy.shared
 interface SurfacePlayerCore {
   fun setVisible(visible: Boolean)
   fun updateFrame()
+
+  /** See [PictureCapture.capture]. */
+  fun capturePicture(longestSide: Int, onDone: (Map<String, Any>?) -> Unit)
   fun onPipModeChanged(isInPipMode: Boolean)
   fun requestAudioFocus(): Boolean
   fun abandonAudioFocus()

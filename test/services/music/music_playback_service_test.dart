@@ -376,6 +376,9 @@ class FakePlayer implements Player {
   VideoDecoderHold? holdVideoDecoderAtPreload() => null;
 
   @override
+  Future<PlayerPicture?> capturePicture({int longestSide = 320}) async => null;
+
+  @override
   Future<void> configureSubtitleFonts() async {}
 
   /// Each setAudioPassthrough write with the number of opens before it, so a

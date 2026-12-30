@@ -2875,7 +2875,19 @@
     "more": "Meer met ${name}",
     "nothingElse": "Hier is nog niets anders met deze persoon.",
     "setting": "Pauzescherm",
-    "settingDescription": "Pauzeer een film of aflevering om te zien wie erin meespeelt."
+    "settingDescription": "Pauzeer om de laatste scènes te zien, wanneer het eindigt en wie er meespelen.",
+    "ago": "${time} geleden",
+    "backTo": "Terug naar ${time}",
+    "whereYouWere": "Waar je was",
+    "fits": {
+      "one": "Tijd voor nog één aflevering",
+      "other": "Tijd voor nog ${n} afleveringen"
+    },
+    "lastOne": "De laatste voor vandaag",
+    "before": "${time} vóór jouw tijd",
+    "past": "${time} na jouw tijd",
+    "hour": "Tijd om te stoppen",
+    "hourHint": "Sleep om te wijzigen, klik om te verwijderen"
   },
   "timePick": {
     "homeTitle": "Hoeveel tijd heb je?",

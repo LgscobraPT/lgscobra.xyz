@@ -2543,7 +2543,19 @@ class _Translations$pauseScreen$kk extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => '${name} қатысқан тағы да';
 	@override String get nothingElse => 'Бұл адаммен әзірге басқа ештеңе жоқ.';
 	@override String get setting => 'Кідірту экраны';
-	@override String get settingDescription => 'Кім ойнайтынын көру үшін фильмді немесе эпизодты кідіртіңіз.';
+	@override String get settingDescription => 'Соңғы көріністерді, қашан аяқталатынын және кім ойнайтынын көру үшін кідіртіңіз.';
+	@override String ago({required Object time}) => '${time} бұрын';
+	@override String backTo({required Object time}) => '${time} сәтіне оралу';
+	@override String get whereYouWere => 'Тоқтаған жеріңіз';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n,
+		one: 'Тағы бір бөлімге уақыт бар',
+		other: 'Тағы ${n} бөлімге уақыт бар',
+	);
+	@override String get lastOne => 'Бүгінгі соңғысы';
+	@override String before({required Object time}) => 'уақытыңыздан ${time} бұрын';
+	@override String past({required Object time}) => 'уақытыңыздан ${time} кейін';
+	@override String get hour => 'Тоқтау уақыты';
+	@override String get hourHint => 'Өзгерту үшін сүйреңіз, алып тастау үшін басыңыз';
 }
 
 // Path: timePick
@@ -5883,7 +5895,16 @@ extension on TranslationsKk {
 			'pauseScreen.more' => ({required Object name}) => '${name} қатысқан тағы да',
 			'pauseScreen.nothingElse' => 'Бұл адаммен әзірге басқа ештеңе жоқ.',
 			'pauseScreen.setting' => 'Кідірту экраны',
-			'pauseScreen.settingDescription' => 'Кім ойнайтынын көру үшін фильмді немесе эпизодты кідіртіңіз.',
+			'pauseScreen.settingDescription' => 'Соңғы көріністерді, қашан аяқталатынын және кім ойнайтынын көру үшін кідіртіңіз.',
+			'pauseScreen.ago' => ({required Object time}) => '${time} бұрын',
+			'pauseScreen.backTo' => ({required Object time}) => '${time} сәтіне оралу',
+			'pauseScreen.whereYouWere' => 'Тоқтаған жеріңіз',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n, one: 'Тағы бір бөлімге уақыт бар', other: 'Тағы ${n} бөлімге уақыт бар', ), 
+			'pauseScreen.lastOne' => 'Бүгінгі соңғысы',
+			'pauseScreen.before' => ({required Object time}) => 'уақытыңыздан ${time} бұрын',
+			'pauseScreen.past' => ({required Object time}) => 'уақытыңыздан ${time} кейін',
+			'pauseScreen.hour' => 'Тоқтау уақыты',
+			'pauseScreen.hourHint' => 'Өзгерту үшін сүйреңіз, алып тастау үшін басыңыз',
 			'timePick.homeTitle' => 'Қанша уақытың бар?',
 			'timePick.have' => ({required Object time}) => '${time} уақытым бар',
 			'timePick.feelLike' => ({required Object mood}) => 'және ${mood} келеді',

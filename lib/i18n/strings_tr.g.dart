@@ -2543,7 +2543,19 @@ class _Translations$pauseScreen$tr extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => '${name} ile daha fazlası';
 	@override String get nothingElse => 'Bu kişiyle başka bir şey henüz yok.';
 	@override String get setting => 'Duraklatma ekranı';
-	@override String get settingDescription => 'Kimlerin oynadığını görmek için bir filmi veya bölümü duraklatın.';
+	@override String get settingDescription => 'Son sahneleri, ne zaman biteceğini ve kimlerin oynadığını görmek için duraklatın.';
+	@override String ago({required Object time}) => '${time} önce';
+	@override String backTo({required Object time}) => '${time} anına dön';
+	@override String get whereYouWere => 'Kaldığınız yer';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: 'Bir bölüme daha vakit var',
+		other: '${n} bölüme daha vakit var',
+	);
+	@override String get lastOne => 'Bugünün sonuncusu';
+	@override String before({required Object time}) => 'saatinizden ${time} önce';
+	@override String past({required Object time}) => 'saatinizi ${time} geçiyor';
+	@override String get hour => 'Bırakma saati';
+	@override String get hourHint => 'Değiştirmek için sürükleyin, kaldırmak için tıklayın';
 }
 
 // Path: timePick
@@ -5883,7 +5895,16 @@ extension on TranslationsTr {
 			'pauseScreen.more' => ({required Object name}) => '${name} ile daha fazlası',
 			'pauseScreen.nothingElse' => 'Bu kişiyle başka bir şey henüz yok.',
 			'pauseScreen.setting' => 'Duraklatma ekranı',
-			'pauseScreen.settingDescription' => 'Kimlerin oynadığını görmek için bir filmi veya bölümü duraklatın.',
+			'pauseScreen.settingDescription' => 'Son sahneleri, ne zaman biteceğini ve kimlerin oynadığını görmek için duraklatın.',
+			'pauseScreen.ago' => ({required Object time}) => '${time} önce',
+			'pauseScreen.backTo' => ({required Object time}) => '${time} anına dön',
+			'pauseScreen.whereYouWere' => 'Kaldığınız yer',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Bir bölüme daha vakit var', other: '${n} bölüme daha vakit var', ), 
+			'pauseScreen.lastOne' => 'Bugünün sonuncusu',
+			'pauseScreen.before' => ({required Object time}) => 'saatinizden ${time} önce',
+			'pauseScreen.past' => ({required Object time}) => 'saatinizi ${time} geçiyor',
+			'pauseScreen.hour' => 'Bırakma saati',
+			'pauseScreen.hourHint' => 'Değiştirmek için sürükleyin, kaldırmak için tıklayın',
 			'timePick.homeTitle' => 'Ne kadar vaktin var?',
 			'timePick.have' => ({required Object time}) => '${time} vaktim var',
 			'timePick.feelLike' => ({required Object mood}) => 've canım ${mood} istiyor',

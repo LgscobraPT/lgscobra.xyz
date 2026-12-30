@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/utils/platform_detector.dart';
+import 'package:plezy/widgets/video_controls/pause_screen/pause_scenes.dart';
 
 import '../../test_helpers/pause_screen_run.dart';
 import '../../test_helpers/server_limit_harness.dart';
@@ -28,35 +29,62 @@ void main() {
       platform: TargetPlatform.android,
       size: const Size(915, 412),
       body: (pause) async {
+        final scene = find.text('20s ago').hitTestable();
+        final cast = find.text("Who's in it").hitTestable();
         final marta = find.text('Marta Lindqvist').hitTestable();
-        await pause.press(
+        final winter = find.text('North of Winter').hitTestable();
+        Future<void> pressPause() => pause.press(
           tester.getCenter(find.byIcon(Symbols.pause_rounded)),
           pauses: true,
           kind: PointerDeviceKind.touch,
         );
-        await tester.pump(const Duration(seconds: 1));
-        expect(marta, findsOneWidget);
-        expect(tester.getRect(marta).left, greaterThan(915 / 2));
+
+        await pressPause();
+        await pause.settle();
+        expect(scene, findsOneWidget);
+        expect(cast, findsOneWidget);
+        expect(find.text('1h 20min left'), findsOneWidget);
+        expect(marta, findsNothing);
 
         // It comes and goes with the buttons.
         await tester.pump(const Duration(seconds: 6));
         await pause.settle();
-        expect(marta, findsNothing);
-        await tester.tapAt(const Offset(460, 330));
+        expect(scene, findsNothing);
+        await tester.tapAt(const Offset(460, 120));
         await pause.settle();
-        expect(marta, findsOneWidget);
+        expect(scene, findsOneWidget);
 
         // Looking through a person's titles keeps both.
+        await tester.tap(cast);
+        await pause.settle();
+        expect(scene, findsNothing);
+        expect(tester.getRect(marta).left, greaterThan(915 / 2));
         await tester.tap(marta);
         await tester.pump(const Duration(seconds: 6));
         await pause.settle();
-        expect(find.text('North of Winter').hitTestable(), findsOneWidget);
+        expect(winter, findsOneWidget);
 
-        // Upright, the cast stands below the picture.
+        // Upright, the cast stands below the picture, and so do the scenes.
         tester.view.physicalSize = const Size(412, 915);
         await pause.settle();
-        expect(find.text('North of Winter').hitTestable(), findsOneWidget);
-        expect(tester.getRect(find.text('North of Winter')).top, greaterThan(915 / 2));
+        expect(winter, findsOneWidget);
+        expect(tester.getRect(winter).top, greaterThan(915 / 2));
+        await tester.binding.handlePopRoute();
+        await pause.settle();
+        expect(marta, findsOneWidget);
+        await tester.binding.handlePopRoute();
+        await pause.settle();
+        expect(marta, findsNothing);
+        expect(scene, findsOneWidget);
+        expect(tester.getRect(scene).top, greaterThan(915 / 2));
+
+        await tester.tap(find.byType(PauseScenePicture).last);
+        await pause.settle();
+        expect(pause.jumps, [const Duration(seconds: 580)]);
+        expect(pause.run.pauseWrites.last, 'no');
+        await pause.land(580);
+        await pause.settle();
+        expect(find.byType(PauseScenePicture), findsNothing);
       },
     );
   });

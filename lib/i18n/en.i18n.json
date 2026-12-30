@@ -2875,7 +2875,19 @@
     "more": "More with ${name}",
     "nothingElse": "Nothing else with them here yet.",
     "setting": "Pause screen",
-    "settingDescription": "Pause a film or an episode to see who is in it."
+    "settingDescription": "Pause to see the last scenes, when it ends and who is in it.",
+    "ago": "${time} ago",
+    "backTo": "Back to ${time}",
+    "whereYouWere": "Where you were",
+    "fits": {
+      "one": "Time for one more episode",
+      "other": "Time for ${n} more episodes"
+    },
+    "lastOne": "The last one for today",
+    "before": "${time} before your hour",
+    "past": "${time} past your hour",
+    "hour": "Hour to stop",
+    "hourHint": "Drag to change, click to remove"
   },
   "timePick": {
     "homeTitle": "How much time do you have?",

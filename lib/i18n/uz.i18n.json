@@ -2875,7 +2875,19 @@
     "more": "${name} bilan yana",
     "nothingElse": "Bu odam bilan hozircha boshqa hech narsa yo‘q.",
     "setting": "Pauza ekrani",
-    "settingDescription": "Kimlar o‘ynaganini ko‘rish uchun film yoki qismni pauza qiling."
+    "settingDescription": "So‘nggi sahnalar, qachon tugashi va kimlar o‘ynaganini ko‘rish uchun pauza qiling.",
+    "ago": "${time} oldin",
+    "backTo": "${time} ga qaytish",
+    "whereYouWere": "Qolgan joyingiz",
+    "fits": {
+      "one": "Yana bir qismga vaqt bor",
+      "other": "Yana ${n} qismga vaqt bor"
+    },
+    "lastOne": "Bugungi oxirgisi",
+    "before": "vaqtingizdan ${time} oldin",
+    "past": "vaqtingizdan ${time} keyin",
+    "hour": "To‘xtash vaqti",
+    "hourHint": "O‘zgartirish uchun suring, olib tashlash uchun bosing"
   },
   "timePick": {
     "homeTitle": "Qancha vaqtingiz bor?",

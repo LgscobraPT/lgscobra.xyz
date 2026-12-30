@@ -2534,7 +2534,18 @@ class _Translations$pauseScreen$zh_Hant extends Translations$pauseScreen$zh {
 	@override String more({required Object name}) => '${name}的更多作品';
 	@override String get nothingElse => '這裡還沒有此人的其他作品。';
 	@override String get setting => '暫停畫面';
-	@override String get settingDescription => '暫停電影或影集即可查看演員陣容。';
+	@override String get settingDescription => '暫停即可查看剛才的場景、結束時間和演員陣容。';
+	@override String ago({required Object time}) => '${time}前';
+	@override String backTo({required Object time}) => '回到 ${time}';
+	@override String get whereYouWere => '之前的位置';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '還能再看 ${n} 集',
+	);
+	@override String get lastOne => '今天最後一集';
+	@override String before({required Object time}) => '比你定的時間早${time}';
+	@override String past({required Object time}) => '比你定的時間晚${time}';
+	@override String get hour => '停止時間';
+	@override String get hourHint => '拖曳更改，點擊移除';
 }
 
 // Path: timePick
@@ -5872,7 +5883,16 @@ extension on TranslationsZhHant {
 			'pauseScreen.more' => ({required Object name}) => '${name}的更多作品',
 			'pauseScreen.nothingElse' => '這裡還沒有此人的其他作品。',
 			'pauseScreen.setting' => '暫停畫面',
-			'pauseScreen.settingDescription' => '暫停電影或影集即可查看演員陣容。',
+			'pauseScreen.settingDescription' => '暫停即可查看剛才的場景、結束時間和演員陣容。',
+			'pauseScreen.ago' => ({required Object time}) => '${time}前',
+			'pauseScreen.backTo' => ({required Object time}) => '回到 ${time}',
+			'pauseScreen.whereYouWere' => '之前的位置',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '還能再看 ${n} 集', ), 
+			'pauseScreen.lastOne' => '今天最後一集',
+			'pauseScreen.before' => ({required Object time}) => '比你定的時間早${time}',
+			'pauseScreen.past' => ({required Object time}) => '比你定的時間晚${time}',
+			'pauseScreen.hour' => '停止時間',
+			'pauseScreen.hourHint' => '拖曳更改，點擊移除',
 			'timePick.homeTitle' => '你有多少時間？',
 			'timePick.have' => ({required Object time}) => '我有${time}',
 			'timePick.feelLike' => ({required Object mood}) => '想看${mood}',

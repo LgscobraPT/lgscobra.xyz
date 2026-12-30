@@ -2701,7 +2701,19 @@ class Translations$pauseScreen$pt extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => 'Mais com ${name}';
 	@override String get nothingElse => 'Ainda não há mais nada com essa pessoa.';
 	@override String get setting => 'Tela de pausa';
-	@override String get settingDescription => 'Pause um filme ou episódio para ver quem está nele.';
+	@override String get settingDescription => 'Ao pausar, veja as últimas cenas, a que horas termina e quem está no elenco.';
+	@override String ago({required Object time}) => 'há ${time}';
+	@override String backTo({required Object time}) => 'Voltar para ${time}';
+	@override String get whereYouWere => 'Onde você estava';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'Dá tempo de mais um episódio',
+		other: 'Dá tempo de mais ${n} episódios',
+	);
+	@override String get lastOne => 'É o último de hoje';
+	@override String before({required Object time}) => '${time} antes da sua hora';
+	@override String past({required Object time}) => 'passa ${time} da sua hora';
+	@override String get hour => 'Hora de parar';
+	@override String get hourHint => 'Arraste para mudar, clique para remover';
 }
 
 // Path: timePick
@@ -6222,7 +6234,16 @@ extension on TranslationsPt {
 			'pauseScreen.more' => ({required Object name}) => 'Mais com ${name}',
 			'pauseScreen.nothingElse' => 'Ainda não há mais nada com essa pessoa.',
 			'pauseScreen.setting' => 'Tela de pausa',
-			'pauseScreen.settingDescription' => 'Pause um filme ou episódio para ver quem está nele.',
+			'pauseScreen.settingDescription' => 'Ao pausar, veja as últimas cenas, a que horas termina e quem está no elenco.',
+			'pauseScreen.ago' => ({required Object time}) => 'há ${time}',
+			'pauseScreen.backTo' => ({required Object time}) => 'Voltar para ${time}',
+			'pauseScreen.whereYouWere' => 'Onde você estava',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Dá tempo de mais um episódio', other: 'Dá tempo de mais ${n} episódios', ), 
+			'pauseScreen.lastOne' => 'É o último de hoje',
+			'pauseScreen.before' => ({required Object time}) => '${time} antes da sua hora',
+			'pauseScreen.past' => ({required Object time}) => 'passa ${time} da sua hora',
+			'pauseScreen.hour' => 'Hora de parar',
+			'pauseScreen.hourHint' => 'Arraste para mudar, clique para remover',
 			'timePick.homeTitle' => 'Quanto tempo você tem?',
 			'timePick.have' => ({required Object time}) => 'Tenho ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'e estou a fim de ${mood}',

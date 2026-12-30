@@ -2543,7 +2543,19 @@ class _Translations$pauseScreen$hu extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => 'Továbbiak: ${name}';
 	@override String get nothingElse => 'Egyelőre nincs más ezzel a személlyel.';
 	@override String get setting => 'Szünetképernyő';
-	@override String get settingDescription => 'Állíts meg egy filmet vagy epizódot, hogy lásd, kik szerepelnek benne.';
+	@override String get settingDescription => 'Szünetben látod az utolsó jeleneteket, mikor ér véget, és kik szerepelnek benne.';
+	@override String ago({required Object time}) => '${time} ezelőtt';
+	@override String backTo({required Object time}) => 'Vissza ide: ${time}';
+	@override String get whereYouWere => 'Ahol jártál';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: 'Még egy epizód belefér',
+		other: 'Még ${n} epizód belefér',
+	);
+	@override String get lastOne => 'Mára ez az utolsó';
+	@override String before({required Object time}) => '${time} a megadott idő előtt';
+	@override String past({required Object time}) => '${time} a megadott idő után';
+	@override String get hour => 'Mikor hagyd abba';
+	@override String get hourHint => 'Húzd a módosításhoz, kattints az eltávolításhoz';
 }
 
 // Path: timePick
@@ -5883,7 +5895,16 @@ extension on TranslationsHu {
 			'pauseScreen.more' => ({required Object name}) => 'Továbbiak: ${name}',
 			'pauseScreen.nothingElse' => 'Egyelőre nincs más ezzel a személlyel.',
 			'pauseScreen.setting' => 'Szünetképernyő',
-			'pauseScreen.settingDescription' => 'Állíts meg egy filmet vagy epizódot, hogy lásd, kik szerepelnek benne.',
+			'pauseScreen.settingDescription' => 'Szünetben látod az utolsó jeleneteket, mikor ér véget, és kik szerepelnek benne.',
+			'pauseScreen.ago' => ({required Object time}) => '${time} ezelőtt',
+			'pauseScreen.backTo' => ({required Object time}) => 'Vissza ide: ${time}',
+			'pauseScreen.whereYouWere' => 'Ahol jártál',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'Még egy epizód belefér', other: 'Még ${n} epizód belefér', ), 
+			'pauseScreen.lastOne' => 'Mára ez az utolsó',
+			'pauseScreen.before' => ({required Object time}) => '${time} a megadott idő előtt',
+			'pauseScreen.past' => ({required Object time}) => '${time} a megadott idő után',
+			'pauseScreen.hour' => 'Mikor hagyd abba',
+			'pauseScreen.hourHint' => 'Húzd a módosításhoz, kattints az eltávolításhoz',
 			'timePick.homeTitle' => 'Mennyi időd van?',
 			'timePick.have' => ({required Object time}) => 'Van ${time} időm',
 			'timePick.feelLike' => ({required Object mood}) => 'és ehhez van kedvem: ${mood}',

@@ -314,11 +314,11 @@ class PlayerNavigationCoordinator {
   final bool Function() _physicalEscapeExitsFullscreen;
   final bool Function() _exitPlayerBeforeChrome;
 
-  /// Goes back inside the pause screen, from a person to the cast. Returns
+  /// Goes back inside the pause screen, from the cast to the scenes. Returns
   /// whether there was anything to go back from; if so the press ends there.
   final bool Function() _backInPauseScreen;
 
-  /// Gives the picture its window back before the chrome hides.
+  /// Takes the pause screen off the picture before the chrome hides.
   final VoidCallback? _leavePauseScreen;
   final VoidCallback exitPlayer;
   final VoidCallback navigateHome;
@@ -1024,7 +1024,13 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
     bindEffect(SettingsService.skipIntroMode, (_) => _syncCurrentMarkerForCurrentPosition(), fireImmediately: false);
     bindEffect(SettingsService.skipCreditsMode, (_) => _syncCurrentMarkerForCurrentPosition(), fireImmediately: false);
     _releaseChromeListener = bindListenable(widget.chromeController, _onChromeChanged);
-    if (widget.pauseScreen case final pauseScreen?) bindListenable(pauseScreen.aside, _liftSubtitles);
+    if (widget.pauseScreen case final pauseScreen?) {
+      bindListenable(pauseScreen.covered, () {
+        _liftSubtitles();
+        // The skip button stands above it too.
+        if (mounted && _isSkipMarkerButtonVisible) setState(() {});
+      });
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) => _liftSubtitles());
     bindListenable(_chromeScopeNode, _onChromeScopeFocusChanged);
     _releaseSyncOffsetsListener = bindListenable(PlayerSyncOffsets.of(widget.player), _onSyncOffsetsChanged);
@@ -1391,8 +1397,6 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                                                 : isMobile
                                                 ? _phoneScrim
                                                 : _desktopScrim,
-                                            // Standing aside, the picture is clear of the buttons.
-                                            fade: widget.pauseScreen?.aside,
                                             child: child,
                                           );
                                         },
@@ -1548,7 +1552,7 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                         if (widget.chromeController.contentStripVisible) {
                           return 180.0;
                         }
-                        return isMobile ? 80.0 : 148.0;
+                        return (isMobile ? 80.0 : 148.0) + (widget.pauseScreen?.covered.value ?? 0);
                       }(),
                       child: AnimatedOpacity(
                         opacity: 1.0,

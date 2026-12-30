@@ -2563,7 +2563,21 @@ class _Translations$pauseScreen$pl extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => 'Więcej: ${name}';
 	@override String get nothingElse => 'Nie ma tu jeszcze nic innego z tą osobą.';
 	@override String get setting => 'Ekran pauzy';
-	@override String get settingDescription => 'Zatrzymaj film lub odcinek, aby zobaczyć, kto w nim występuje.';
+	@override String get settingDescription => 'Wstrzymaj, aby zobaczyć ostatnie sceny, godzinę zakończenia i obsadę.';
+	@override String ago({required Object time}) => '${time} temu';
+	@override String backTo({required Object time}) => 'Wróć do ${time}';
+	@override String get whereYouWere => 'Poprzednie miejsce';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n,
+		one: 'Zdążysz obejrzeć jeszcze jeden odcinek',
+		few: 'Zdążysz obejrzeć jeszcze ${n} odcinki',
+		many: 'Zdążysz obejrzeć jeszcze ${n} odcinków',
+		other: 'Zdążysz obejrzeć jeszcze ${n} odcinka',
+	);
+	@override String get lastOne => 'Ostatni na dziś';
+	@override String before({required Object time}) => '${time} przed twoją godziną';
+	@override String past({required Object time}) => '${time} po twojej godzinie';
+	@override String get hour => 'Godzina końca';
+	@override String get hourHint => 'Przeciągnij, aby zmienić, kliknij, aby usunąć';
 }
 
 // Path: timePick
@@ -5907,7 +5921,16 @@ extension on TranslationsPl {
 			'pauseScreen.more' => ({required Object name}) => 'Więcej: ${name}',
 			'pauseScreen.nothingElse' => 'Nie ma tu jeszcze nic innego z tą osobą.',
 			'pauseScreen.setting' => 'Ekran pauzy',
-			'pauseScreen.settingDescription' => 'Zatrzymaj film lub odcinek, aby zobaczyć, kto w nim występuje.',
+			'pauseScreen.settingDescription' => 'Wstrzymaj, aby zobaczyć ostatnie sceny, godzinę zakończenia i obsadę.',
+			'pauseScreen.ago' => ({required Object time}) => '${time} temu',
+			'pauseScreen.backTo' => ({required Object time}) => 'Wróć do ${time}',
+			'pauseScreen.whereYouWere' => 'Poprzednie miejsce',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: 'Zdążysz obejrzeć jeszcze jeden odcinek', few: 'Zdążysz obejrzeć jeszcze ${n} odcinki', many: 'Zdążysz obejrzeć jeszcze ${n} odcinków', other: 'Zdążysz obejrzeć jeszcze ${n} odcinka', ), 
+			'pauseScreen.lastOne' => 'Ostatni na dziś',
+			'pauseScreen.before' => ({required Object time}) => '${time} przed twoją godziną',
+			'pauseScreen.past' => ({required Object time}) => '${time} po twojej godzinie',
+			'pauseScreen.hour' => 'Godzina końca',
+			'pauseScreen.hourHint' => 'Przeciągnij, aby zmienić, kliknij, aby usunąć',
 			'timePick.homeTitle' => 'Ile masz czasu?',
 			'timePick.have' => ({required Object time}) => 'Mam ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'i mam ochotę na ${mood}',

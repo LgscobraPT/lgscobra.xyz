@@ -2563,7 +2563,21 @@ class _Translations$pauseScreen$ru extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => 'Ещё с участием: ${name}';
 	@override String get nothingElse => 'Пока здесь больше ничего нет с этим человеком.';
 	@override String get setting => 'Экран паузы';
-	@override String get settingDescription => 'Поставьте фильм или серию на паузу, чтобы увидеть, кто в нём снимался.';
+	@override String get settingDescription => 'На паузе видны последние сцены, время окончания и актёры.';
+	@override String ago({required Object time}) => '${time} назад';
+	@override String backTo({required Object time}) => 'Вернуться к ${time}';
+	@override String get whereYouWere => 'Где вы были';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: 'Успеете ещё ${n} серию',
+		few: 'Успеете ещё ${n} серии',
+		many: 'Успеете ещё ${n} серий',
+		other: 'Успеете ещё ${n} серии',
+	);
+	@override String get lastOne => 'Последняя на сегодня';
+	@override String before({required Object time}) => 'за ${time} до вашего часа';
+	@override String past({required Object time}) => 'на ${time} позже вашего часа';
+	@override String get hour => 'Когда закончить';
+	@override String get hourHint => 'Потяните, чтобы изменить, нажмите, чтобы убрать';
 }
 
 // Path: timePick
@@ -5907,7 +5921,16 @@ extension on TranslationsRu {
 			'pauseScreen.more' => ({required Object name}) => 'Ещё с участием: ${name}',
 			'pauseScreen.nothingElse' => 'Пока здесь больше ничего нет с этим человеком.',
 			'pauseScreen.setting' => 'Экран паузы',
-			'pauseScreen.settingDescription' => 'Поставьте фильм или серию на паузу, чтобы увидеть, кто в нём снимался.',
+			'pauseScreen.settingDescription' => 'На паузе видны последние сцены, время окончания и актёры.',
+			'pauseScreen.ago' => ({required Object time}) => '${time} назад',
+			'pauseScreen.backTo' => ({required Object time}) => 'Вернуться к ${time}',
+			'pauseScreen.whereYouWere' => 'Где вы были',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Успеете ещё ${n} серию', few: 'Успеете ещё ${n} серии', many: 'Успеете ещё ${n} серий', other: 'Успеете ещё ${n} серии', ), 
+			'pauseScreen.lastOne' => 'Последняя на сегодня',
+			'pauseScreen.before' => ({required Object time}) => 'за ${time} до вашего часа',
+			'pauseScreen.past' => ({required Object time}) => 'на ${time} позже вашего часа',
+			'pauseScreen.hour' => 'Когда закончить',
+			'pauseScreen.hourHint' => 'Потяните, чтобы изменить, нажмите, чтобы убрать',
 			'timePick.homeTitle' => 'Сколько у вас времени?',
 			'timePick.have' => ({required Object time}) => 'У меня есть ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'и хочется ${mood}',

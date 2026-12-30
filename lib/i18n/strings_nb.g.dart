@@ -2543,7 +2543,19 @@ class _Translations$pauseScreen$nb extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => 'Mer med ${name}';
 	@override String get nothingElse => 'Det er ikke noe mer med denne personen ennå.';
 	@override String get setting => 'Pauseskjerm';
-	@override String get settingDescription => 'Sett en film eller episode på pause for å se hvem som er med.';
+	@override String get settingDescription => 'Sett på pause for å se de siste scenene, når det slutter og hvem som er med.';
+	@override String ago({required Object time}) => 'for ${time} siden';
+	@override String backTo({required Object time}) => 'Tilbake til ${time}';
+	@override String get whereYouWere => 'Der du var';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
+		one: 'Tid til én episode til',
+		other: 'Tid til ${n} episoder til',
+	);
+	@override String get lastOne => 'Den siste for i dag';
+	@override String before({required Object time}) => '${time} før tiden din';
+	@override String past({required Object time}) => '${time} over tiden din';
+	@override String get hour => 'Tid for å stoppe';
+	@override String get hourHint => 'Dra for å endre, klikk for å fjerne';
 }
 
 // Path: timePick
@@ -5883,7 +5895,16 @@ extension on TranslationsNb {
 			'pauseScreen.more' => ({required Object name}) => 'Mer med ${name}',
 			'pauseScreen.nothingElse' => 'Det er ikke noe mer med denne personen ennå.',
 			'pauseScreen.setting' => 'Pauseskjerm',
-			'pauseScreen.settingDescription' => 'Sett en film eller episode på pause for å se hvem som er med.',
+			'pauseScreen.settingDescription' => 'Sett på pause for å se de siste scenene, når det slutter og hvem som er med.',
+			'pauseScreen.ago' => ({required Object time}) => 'for ${time} siden',
+			'pauseScreen.backTo' => ({required Object time}) => 'Tilbake til ${time}',
+			'pauseScreen.whereYouWere' => 'Der du var',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: 'Tid til én episode til', other: 'Tid til ${n} episoder til', ), 
+			'pauseScreen.lastOne' => 'Den siste for i dag',
+			'pauseScreen.before' => ({required Object time}) => '${time} før tiden din',
+			'pauseScreen.past' => ({required Object time}) => '${time} over tiden din',
+			'pauseScreen.hour' => 'Tid for å stoppe',
+			'pauseScreen.hourHint' => 'Dra for å endre, klikk for å fjerne',
 			'timePick.homeTitle' => 'Hvor mye tid har du?',
 			'timePick.have' => ({required Object time}) => 'Jeg har ${time}',
 			'timePick.feelLike' => ({required Object mood}) => 'og har lyst på ${mood}',

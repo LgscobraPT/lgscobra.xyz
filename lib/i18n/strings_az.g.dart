@@ -2543,7 +2543,19 @@ class _Translations$pauseScreen$az extends Translations$pauseScreen$en {
 	@override String more({required Object name}) => '${name} ilə daha çox';
 	@override String get nothingElse => 'Bu şəxslə hələ başqa heç nə yoxdur.';
 	@override String get setting => 'Fasilə ekranı';
-	@override String get settingDescription => 'Kimlərin oynadığını görmək üçün filmi və ya bölümü dayandırın.';
+	@override String get settingDescription => 'Son səhnələri, nə vaxt bitəcəyini və kimlərin oynadığını görmək üçün dayandırın.';
+	@override String ago({required Object time}) => '${time} əvvəl';
+	@override String backTo({required Object time}) => '${time} anına qayıt';
+	@override String get whereYouWere => 'Qaldığınız yer';
+	@override String fits({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('az'))(n,
+		one: 'Daha bir seriyaya vaxt var',
+		other: 'Daha ${n} seriyaya vaxt var',
+	);
+	@override String get lastOne => 'Bu gün üçün sonuncu';
+	@override String before({required Object time}) => 'saatınızdan ${time} əvvəl';
+	@override String past({required Object time}) => 'saatınızı ${time} keçir';
+	@override String get hour => 'Dayanma saatı';
+	@override String get hourHint => 'Dəyişmək üçün sürüşdürün, silmək üçün klikləyin';
 }
 
 // Path: timePick
@@ -5883,7 +5895,16 @@ extension on TranslationsAz {
 			'pauseScreen.more' => ({required Object name}) => '${name} ilə daha çox',
 			'pauseScreen.nothingElse' => 'Bu şəxslə hələ başqa heç nə yoxdur.',
 			'pauseScreen.setting' => 'Fasilə ekranı',
-			'pauseScreen.settingDescription' => 'Kimlərin oynadığını görmək üçün filmi və ya bölümü dayandırın.',
+			'pauseScreen.settingDescription' => 'Son səhnələri, nə vaxt bitəcəyini və kimlərin oynadığını görmək üçün dayandırın.',
+			'pauseScreen.ago' => ({required Object time}) => '${time} əvvəl',
+			'pauseScreen.backTo' => ({required Object time}) => '${time} anına qayıt',
+			'pauseScreen.whereYouWere' => 'Qaldığınız yer',
+			'pauseScreen.fits' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('az'))(n, one: 'Daha bir seriyaya vaxt var', other: 'Daha ${n} seriyaya vaxt var', ), 
+			'pauseScreen.lastOne' => 'Bu gün üçün sonuncu',
+			'pauseScreen.before' => ({required Object time}) => 'saatınızdan ${time} əvvəl',
+			'pauseScreen.past' => ({required Object time}) => 'saatınızı ${time} keçir',
+			'pauseScreen.hour' => 'Dayanma saatı',
+			'pauseScreen.hourHint' => 'Dəyişmək üçün sürüşdürün, silmək üçün klikləyin',
 			'timePick.homeTitle' => 'Nə qədər vaxtın var?',
 			'timePick.have' => ({required Object time}) => '${time} vaxtım var',
 			'timePick.feelLike' => ({required Object mood}) => 'və könlüm ${mood} istəyir',

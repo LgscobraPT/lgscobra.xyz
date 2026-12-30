@@ -150,8 +150,10 @@ extension _PlexVideoControlsVisibilityMethods on _PlexVideoControlsState {
   );
 
   void _toggleControls() {
-    // With the picture aside the controls stay, so this gives it back instead.
-    if ((widget.pauseScreen?.isAside ?? false) && widget.pauseScreen!.dismiss()) return;
+    // The pause screen holds the controls, so this closes it first.
+    if (widget.chromeController.isHeld(PlayerChromeHold.pauseScreen) && (widget.pauseScreen?.dismiss() ?? false)) {
+      return;
+    }
     widget.chromeController.toggle();
   }
 
@@ -275,7 +277,7 @@ extension _PlexVideoControlsVisibilityMethods on _PlexVideoControlsState {
 
   /// Hide controls when navigating up from timeline (keyboard mode)
   /// If skip marker button or Play Next dialog is visible, focus it instead of hiding controls
-  /// The cast of the pause screen comes before both.
+  /// The pause screen comes before both.
   void _hideControlsFromKeyboard() {
     if (widget.pauseScreen?.requestFocus() ?? false) return;
 
@@ -304,9 +306,8 @@ extension _PlexVideoControlsVisibilityMethods on _PlexVideoControlsState {
     if (height <= 0) return;
     final mobile = PlatformDetector.isMobile(context) && !PlatformDetector.isTV();
     final covered = mobile ? _mobileControlsHeight : _desktopControlsHeight;
-    // Standing aside, the picture is clear of the buttons.
-    final aside = widget.pauseScreen?.aside.value ?? 0;
-    _subtitleLift.keepFree(_showControls ? covered / height * (1 - aside) : 0);
+    final more = widget.pauseScreen?.covered.value ?? 0;
+    _subtitleLift.keepFree(_showControls ? (covered + more) / height : 0);
   }
 
   void _onChromeChanged() {
