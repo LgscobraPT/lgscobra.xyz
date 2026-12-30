@@ -99,6 +99,8 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$addServer$zh_Hant addServer = _Translations$addServer$zh_Hant._(_root);
 	@override late final _Translations$pauseScreen$zh_Hant pauseScreen = _Translations$pauseScreen$zh_Hant._(_root);
 	@override late final _Translations$timePick$zh_Hant timePick = _Translations$timePick$zh_Hant._(_root);
+	@override late final _Translations$swipe$zh_Hant swipe = _Translations$swipe$zh_Hant._(_root);
+	@override late final _Translations$finishLine$zh_Hant finishLine = _Translations$finishLine$zh_Hant._(_root);
 }
 
 // Path: cinema
@@ -2568,6 +2570,72 @@ class _Translations$timePick$zh_Hant extends Translations$timePick$zh {
 	@override String get failed => '無法載入影片。';
 }
 
+// Path: swipe
+class _Translations$swipe$zh_Hant extends Translations$swipe$zh {
+	_Translations$swipe$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '滑動探索';
+	@override String get homeHint => '每次滑動都會播放另一部作品的片段';
+	@override String get everything => '全部';
+	@override String get next => '向上滑動查看下一部';
+	@override String get picturesOnly => '僅顯示圖片，以節省行動數據。';
+	@override String get playAnyway => '播放片段';
+	@override String get mobileData => '使用行動數據播放片段';
+	@override String get mobileDataHint => '在沒有 Wi-Fi 時滑動瀏覽作品。一個片段約 5 MB。';
+	@override String get nothing => '這裡還沒有可探索的內容。';
+	@override String get soundOn => '開啟聲音';
+	@override String get soundOff => '關閉聲音';
+}
+
+// Path: finishLine
+class _Translations$finishLine$zh_Hant extends Translations$finishLine$zh {
+	_Translations$finishLine$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$finishLine$when$zh_Hant when = _Translations$finishLine$when$zh_Hant._(_root);
+	@override String finish({required Object when}) => '你將在${when}看完';
+	@override String finishIfStarted({required Object when}) => '現在開始，${when}就能看完';
+	@override String finishIfResumed({required Object when}) => '現在繼續，${when}就能看完';
+	@override String catchUp({required Object when}) => '你將在${when}追上進度';
+	@override String catchUpIfStarted({required Object when}) => '現在開始，${when}就能追上進度';
+	@override String catchUpIfResumed({required Object when}) => '現在繼續，${when}就能追上進度';
+	@override String finished({required Object when}) => '你在${when}看完了';
+	@override String get caughtUp => '已追到最新';
+	@override String left({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '還剩 ${n} 集',
+	);
+	@override String about({required Object episodes, required Object time}) => '${episodes}，約 ${time}';
+	@override String habit({required Object pace}) => '你大約${pace}';
+	@override String habitBefore({required Object pace}) => '你之前大約${pace}';
+	@override String habitOthers({required Object pace}) => '其他影集你大約${pace}';
+	@override String perDay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '每天 ${n} 集',
+	);
+	@override String perWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '每週 ${n} 集',
+	);
+	@override String tonight({required Object episodes, required Object time}) => '今天：${episodes}，${time}';
+	@override String get doneToday => '今天的看完了';
+	@override String next({required Object day}) => '下次：${day}';
+	@override String get noPace => '設定節奏，看看什麼時候能看完';
+	@override String get setPace => '設定節奏';
+	@override String daysPerWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '每週 ${n} 天',
+	);
+	@override String get episodesPerDay => '每天集數';
+	@override String get fewer => '減少一集';
+	@override String get more => '增加一集';
+	@override String get days => '在這些日子';
+	@override String get usualPace => '恢復我自己的節奏';
+	@override String get setting => '何時看完一部影集';
+	@override String get settingDescription => '在影集頁面顯示何時看完以及還需多久';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$zh_Hant extends Translations$appIcon$names$zh {
 	_Translations$appIcon$names$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -3514,6 +3582,18 @@ class _Translations$timePick$moods$zh_Hant extends Translations$timePick$moods$z
 	@override String get otherWorld => '另一個世界';
 	@override String get family => '闔家觀賞的';
 	@override String get trueStory => '真實故事';
+}
+
+// Path: finishLine.when
+class _Translations$finishLine$when$zh_Hant extends Translations$finishLine$when$zh {
+	_Translations$finishLine$when$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String on({required Object date}) => '${date}';
+	@override String get today => '今天';
+	@override String get tomorrow => '明天';
 }
 
 /// The flat map containing all translations for locale <zh-Hant>.
@@ -5910,6 +5990,48 @@ extension on TranslationsZhHant {
 			'timePick.shortest' => ({required Object time}) => '最短的一部要${time}。',
 			'timePick.giveTime' => ({required Object time}) => '改為${time}',
 			'timePick.failed' => '無法載入影片。',
+			'swipe.title' => '滑動探索',
+			'swipe.homeHint' => '每次滑動都會播放另一部作品的片段',
+			'swipe.everything' => '全部',
+			'swipe.next' => '向上滑動查看下一部',
+			'swipe.picturesOnly' => '僅顯示圖片，以節省行動數據。',
+			'swipe.playAnyway' => '播放片段',
+			'swipe.mobileData' => '使用行動數據播放片段',
+			'swipe.mobileDataHint' => '在沒有 Wi-Fi 時滑動瀏覽作品。一個片段約 5 MB。',
+			'swipe.nothing' => '這裡還沒有可探索的內容。',
+			'swipe.soundOn' => '開啟聲音',
+			'swipe.soundOff' => '關閉聲音',
+			'finishLine.when.on' => ({required Object date}) => '${date}',
+			'finishLine.when.today' => '今天',
+			'finishLine.when.tomorrow' => '明天',
+			'finishLine.finish' => ({required Object when}) => '你將在${when}看完',
+			'finishLine.finishIfStarted' => ({required Object when}) => '現在開始，${when}就能看完',
+			'finishLine.finishIfResumed' => ({required Object when}) => '現在繼續，${when}就能看完',
+			'finishLine.catchUp' => ({required Object when}) => '你將在${when}追上進度',
+			'finishLine.catchUpIfStarted' => ({required Object when}) => '現在開始，${when}就能追上進度',
+			'finishLine.catchUpIfResumed' => ({required Object when}) => '現在繼續，${when}就能追上進度',
+			'finishLine.finished' => ({required Object when}) => '你在${when}看完了',
+			'finishLine.caughtUp' => '已追到最新',
+			'finishLine.left' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '還剩 ${n} 集', ), 
+			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}，約 ${time}',
+			'finishLine.habit' => ({required Object pace}) => '你大約${pace}',
+			'finishLine.habitBefore' => ({required Object pace}) => '你之前大約${pace}',
+			'finishLine.habitOthers' => ({required Object pace}) => '其他影集你大約${pace}',
+			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '每天 ${n} 集', ), 
+			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '每週 ${n} 集', ), 
+			'finishLine.tonight' => ({required Object episodes, required Object time}) => '今天：${episodes}，${time}',
+			'finishLine.doneToday' => '今天的看完了',
+			'finishLine.next' => ({required Object day}) => '下次：${day}',
+			'finishLine.noPace' => '設定節奏，看看什麼時候能看完',
+			'finishLine.setPace' => '設定節奏',
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '每週 ${n} 天', ), 
+			'finishLine.episodesPerDay' => '每天集數',
+			'finishLine.fewer' => '減少一集',
+			'finishLine.more' => '增加一集',
+			'finishLine.days' => '在這些日子',
+			'finishLine.usualPace' => '恢復我自己的節奏',
+			'finishLine.setting' => '何時看完一部影集',
+			'finishLine.settingDescription' => '在影集頁面顯示何時看完以及還需多久',
 			_ => null,
 		};
 	}

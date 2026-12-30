@@ -2,6 +2,16 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.47.0
+
+- New on Home, on phones and tablets: "Swipe and discover". Every swipe plays a piece of another title from the server, silent until you turn the sound on, with Play, watchlist and details below the picture.
+- The pieces play on Wi-Fi. On mobile data you see pictures, until you allow more there or in Settings, Appearance. This is for Android; an iPhone shows the pictures.
+- A series now says on its page when you finish it, how many episodes and roughly how many hours are left, and by when each season is over. The date follows the pace you watch at.
+- Want to go faster or slower? "Set a pace": so many episodes a day, on the days that suit you, and the date moves along. Each profile has its own, on every device. You can turn this off in Settings, Appearance.
+- Move the mouse along the film's bar and see the scene at that place, larger and without holding up the film. For servers that make these pictures (Trickplay in Jellyfin).
+- When you jump to a part of the film that is not loaded yet, a loading sign shows until it is there. The picture used to just stand still.
+- On Windows, updating no longer shows the installer: the app closes and comes back by itself.
+
 ## 2.46.1
 
 - The pause screen is simpler. The outline around the picture and the small pictures of the last scenes are gone, and the film keeps its full size.

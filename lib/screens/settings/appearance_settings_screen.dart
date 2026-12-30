@@ -10,6 +10,7 @@ import '../../providers/theme_provider.dart';
 import '../../services/settings_service.dart' hide ThemeMode;
 import '../../focus/focusable_slider.dart';
 import '../../services/device_performance.dart';
+import '../../swipe/clip_player.dart';
 import '../../utils/platform_detector.dart';
 import '../../trailers/trailer_stage.dart';
 import '../../widgets/app_icon.dart';
@@ -125,6 +126,19 @@ class AppearanceSettingsScreen extends StatelessWidget {
                 title: t.cinema.autoplayTrailers,
                 subtitle: t.cinema.autoplayTrailersHint,
               ),
+            if (TextureClipPlayer.isSupported)
+              SettingSwitchTile(
+                pref: SettingsService.swipeOnMobileData,
+                icon: Symbols.swipe_vertical_rounded,
+                title: t.swipe.mobileData,
+                subtitle: t.swipe.mobileDataHint,
+              ),
+            SettingSwitchTile(
+              pref: SettingsService.showFinishLine,
+              icon: Symbols.sports_score_rounded,
+              title: t.finishLine.setting,
+              subtitle: t.finishLine.settingDescription,
+            ),
             SettingSwitchTile(
               pref: SettingsService.useGlobalHubs,
               icon: Symbols.home_rounded,

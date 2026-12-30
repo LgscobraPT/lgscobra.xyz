@@ -88,6 +88,7 @@ import 'widgets/mobile_edge_adjustment_indicator.dart';
 import 'widgets/mobile_skip_zones.dart';
 import 'widgets/skip_marker_button.dart';
 import 'widgets/screen_lock_overlay.dart';
+import 'widgets/scrub_preview.dart';
 import 'widgets/track_chapter_controls.dart';
 import 'widgets/performance_overlay/performance_overlay.dart';
 import '../rasterized_gradient.dart';
@@ -1556,10 +1557,13 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                         }
                         return math.max(isMobile ? 80.0 : 148.0, (widget.pauseScreen?.covered.value ?? 0) + 12);
                       }(),
-                      child: AnimatedOpacity(
-                        opacity: 1.0,
-                        duration: tokens(context).slow,
-                        child: _buildSkipMarkerButton(),
+                      child: MakesWayForPreview(
+                        preview: widget.chromeController.preview,
+                        child: AnimatedOpacity(
+                          opacity: 1.0,
+                          duration: tokens(context).slow,
+                          child: _buildSkipMarkerButton(),
+                        ),
                       ),
                     ),
                   if (_showPerformanceOverlay)

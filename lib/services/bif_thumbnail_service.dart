@@ -97,7 +97,7 @@ class BifThumbnailService implements ScrubPreviewSource {
   bool get isAvailable => _entries != null && _entries!.isNotEmpty;
 
   @override
-  ScrubFrame? getFrame(Duration time) {
+  ScrubFrame? getFrame(Duration time, {bool lineIsFree = true}) {
     final bytes = getThumbnail(time);
     if (bytes == null) return null;
     return BytesScrubFrame(bytes, aspectRatio: _aspectRatio ?? 16 / 9);
@@ -125,6 +125,10 @@ class BifThumbnailService implements ScrubPreviewSource {
 
     return entries[lo].imageBytes;
   }
+
+  /// The file came as a whole.
+  @override
+  Future<bool> loadAhead(Duration near, {bool lineIsFree = true}) async => false;
 
   /// Release cached data.
   @override

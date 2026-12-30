@@ -98,6 +98,8 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$pl addServer = _Translations$addServer$pl._(_root);
 	@override late final _Translations$pauseScreen$pl pauseScreen = _Translations$pauseScreen$pl._(_root);
 	@override late final _Translations$timePick$pl timePick = _Translations$timePick$pl._(_root);
+	@override late final _Translations$swipe$pl swipe = _Translations$swipe$pl._(_root);
+	@override late final _Translations$finishLine$pl finishLine = _Translations$finishLine$pl._(_root);
 }
 
 // Path: cinema
@@ -2600,6 +2602,84 @@ class _Translations$timePick$pl extends Translations$timePick$en {
 	@override String get failed => 'Nie udało się wczytać tytułów.';
 }
 
+// Path: swipe
+class _Translations$swipe$pl extends Translations$swipe$en {
+	_Translations$swipe$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Przesuwaj i odkrywaj';
+	@override String get homeHint => 'Każdy gest pokazuje fragment innego tytułu';
+	@override String get everything => 'Wszystko';
+	@override String get next => 'Przesuń w górę, aby zobaczyć kolejny';
+	@override String get picturesOnly => 'Tylko obrazy, aby oszczędzać dane komórkowe.';
+	@override String get playAnyway => 'Odtwarzaj fragmenty';
+	@override String get mobileData => 'Fragmenty przez dane komórkowe';
+	@override String get mobileDataHint => 'Podczas przeglądania tytułów bez Wi-Fi. Fragment zużywa około 5 MB.';
+	@override String get nothing => 'Nie ma tu jeszcze nic do odkrycia.';
+	@override String get soundOn => 'Włącz dźwięk';
+	@override String get soundOff => 'Wyłącz dźwięk';
+}
+
+// Path: finishLine
+class _Translations$finishLine$pl extends Translations$finishLine$en {
+	_Translations$finishLine$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$finishLine$when$pl when = _Translations$finishLine$when$pl._(_root);
+	@override String finish({required Object when}) => 'Skończysz ${when}';
+	@override String finishIfStarted({required Object when}) => 'Zacznij teraz, a skończysz ${when}';
+	@override String finishIfResumed({required Object when}) => 'Wróć teraz, a skończysz ${when}';
+	@override String catchUp({required Object when}) => 'Będziesz na bieżąco ${when}';
+	@override String catchUpIfStarted({required Object when}) => 'Zacznij teraz, a będziesz na bieżąco ${when}';
+	@override String catchUpIfResumed({required Object when}) => 'Wróć teraz, a będziesz na bieżąco ${when}';
+	@override String finished({required Object when}) => 'Koniec serialu: ${when}';
+	@override String get caughtUp => 'Jesteś na bieżąco';
+	@override String left({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n,
+		one: 'Został ${n} odcinek',
+		few: 'Zostały ${n} odcinki',
+		many: 'Zostało ${n} odcinków',
+		other: 'Zostało ${n} odcinka',
+	);
+	@override String about({required Object episodes, required Object time}) => '${episodes}, około ${time}';
+	@override String habit({required Object pace}) => 'Oglądasz około ${pace}';
+	@override String habitBefore({required Object pace}) => 'Wcześniej: około ${pace}';
+	@override String habitOthers({required Object pace}) => 'Inne seriale: około ${pace}';
+	@override String perDay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n,
+		one: '${n} dziennie',
+		few: '${n} dziennie',
+		many: '${n} dziennie',
+		other: '${n} dziennie',
+	);
+	@override String perWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n,
+		one: '${n} tygodniowo',
+		few: '${n} tygodniowo',
+		many: '${n} tygodniowo',
+		other: '${n} tygodniowo',
+	);
+	@override String tonight({required Object episodes, required Object time}) => 'Dzisiaj: ${episodes}, ${time}';
+	@override String get doneToday => 'Na dzisiaj wystarczy';
+	@override String next({required Object day}) => 'Następne: ${day}';
+	@override String get noPace => 'Wybierz tempo, aby zobaczyć, kiedy skończysz';
+	@override String get setPace => 'Wybierz tempo';
+	@override String daysPerWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n,
+		one: '${n} dzień w tygodniu',
+		few: '${n} dni w tygodniu',
+		many: '${n} dni w tygodniu',
+		other: '${n} dnia w tygodniu',
+	);
+	@override String get episodesPerDay => 'Odcinki dziennie';
+	@override String get fewer => 'Jeden odcinek mniej';
+	@override String get more => 'Jeden odcinek więcej';
+	@override String get days => 'W te dni';
+	@override String get usualPace => 'Wróć do mojego tempa';
+	@override String get setting => 'Kiedy skończysz serial';
+	@override String get settingDescription => 'Pokazuj na stronie serialu, kiedy go skończysz i ile to zajmie';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$pl extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$pl._(TranslationsPl root) : this._root = root, super.internal(root);
@@ -3552,6 +3632,18 @@ class _Translations$timePick$moods$pl extends Translations$timePick$moods$en {
 	@override String get otherWorld => 'inny świat';
 	@override String get family => 'coś rodzinnego';
 	@override String get trueStory => 'prawdziwą historię';
+}
+
+// Path: finishLine.when
+class _Translations$finishLine$when$pl extends Translations$finishLine$when$en {
+	_Translations$finishLine$when$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String on({required Object date}) => '${date}';
+	@override String get today => 'dzisiaj';
+	@override String get tomorrow => 'jutro';
 }
 
 /// The flat map containing all translations for locale <pl>.
@@ -5948,6 +6040,48 @@ extension on TranslationsPl {
 			'timePick.shortest' => ({required Object time}) => 'Najkrótszy tytuł trwa ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Ustaw ${time}',
 			'timePick.failed' => 'Nie udało się wczytać tytułów.',
+			'swipe.title' => 'Przesuwaj i odkrywaj',
+			'swipe.homeHint' => 'Każdy gest pokazuje fragment innego tytułu',
+			'swipe.everything' => 'Wszystko',
+			'swipe.next' => 'Przesuń w górę, aby zobaczyć kolejny',
+			'swipe.picturesOnly' => 'Tylko obrazy, aby oszczędzać dane komórkowe.',
+			'swipe.playAnyway' => 'Odtwarzaj fragmenty',
+			'swipe.mobileData' => 'Fragmenty przez dane komórkowe',
+			'swipe.mobileDataHint' => 'Podczas przeglądania tytułów bez Wi-Fi. Fragment zużywa około 5 MB.',
+			'swipe.nothing' => 'Nie ma tu jeszcze nic do odkrycia.',
+			'swipe.soundOn' => 'Włącz dźwięk',
+			'swipe.soundOff' => 'Wyłącz dźwięk',
+			'finishLine.when.on' => ({required Object date}) => '${date}',
+			'finishLine.when.today' => 'dzisiaj',
+			'finishLine.when.tomorrow' => 'jutro',
+			'finishLine.finish' => ({required Object when}) => 'Skończysz ${when}',
+			'finishLine.finishIfStarted' => ({required Object when}) => 'Zacznij teraz, a skończysz ${when}',
+			'finishLine.finishIfResumed' => ({required Object when}) => 'Wróć teraz, a skończysz ${when}',
+			'finishLine.catchUp' => ({required Object when}) => 'Będziesz na bieżąco ${when}',
+			'finishLine.catchUpIfStarted' => ({required Object when}) => 'Zacznij teraz, a będziesz na bieżąco ${when}',
+			'finishLine.catchUpIfResumed' => ({required Object when}) => 'Wróć teraz, a będziesz na bieżąco ${when}',
+			'finishLine.finished' => ({required Object when}) => 'Koniec serialu: ${when}',
+			'finishLine.caughtUp' => 'Jesteś na bieżąco',
+			'finishLine.left' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: 'Został ${n} odcinek', few: 'Zostały ${n} odcinki', many: 'Zostało ${n} odcinków', other: 'Zostało ${n} odcinka', ), 
+			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, około ${time}',
+			'finishLine.habit' => ({required Object pace}) => 'Oglądasz około ${pace}',
+			'finishLine.habitBefore' => ({required Object pace}) => 'Wcześniej: około ${pace}',
+			'finishLine.habitOthers' => ({required Object pace}) => 'Inne seriale: około ${pace}',
+			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: '${n} dziennie', few: '${n} dziennie', many: '${n} dziennie', other: '${n} dziennie', ), 
+			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: '${n} tygodniowo', few: '${n} tygodniowo', many: '${n} tygodniowo', other: '${n} tygodniowo', ), 
+			'finishLine.tonight' => ({required Object episodes, required Object time}) => 'Dzisiaj: ${episodes}, ${time}',
+			'finishLine.doneToday' => 'Na dzisiaj wystarczy',
+			'finishLine.next' => ({required Object day}) => 'Następne: ${day}',
+			'finishLine.noPace' => 'Wybierz tempo, aby zobaczyć, kiedy skończysz',
+			'finishLine.setPace' => 'Wybierz tempo',
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: '${n} dzień w tygodniu', few: '${n} dni w tygodniu', many: '${n} dni w tygodniu', other: '${n} dnia w tygodniu', ), 
+			'finishLine.episodesPerDay' => 'Odcinki dziennie',
+			'finishLine.fewer' => 'Jeden odcinek mniej',
+			'finishLine.more' => 'Jeden odcinek więcej',
+			'finishLine.days' => 'W te dni',
+			'finishLine.usualPace' => 'Wróć do mojego tempa',
+			'finishLine.setting' => 'Kiedy skończysz serial',
+			'finishLine.settingDescription' => 'Pokazuj na stronie serialu, kiedy go skończysz i ile to zajmie',
 			_ => null,
 		};
 	}

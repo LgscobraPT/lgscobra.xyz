@@ -98,6 +98,8 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$addServer$bg addServer = _Translations$addServer$bg._(_root);
 	@override late final _Translations$pauseScreen$bg pauseScreen = _Translations$pauseScreen$bg._(_root);
 	@override late final _Translations$timePick$bg timePick = _Translations$timePick$bg._(_root);
+	@override late final _Translations$swipe$bg swipe = _Translations$swipe$bg._(_root);
+	@override late final _Translations$finishLine$bg finishLine = _Translations$finishLine$bg._(_root);
 }
 
 // Path: cinema
@@ -2578,6 +2580,76 @@ class _Translations$timePick$bg extends Translations$timePick$en {
 	@override String get failed => 'Заглавията не можаха да се заредят.';
 }
 
+// Path: swipe
+class _Translations$swipe$bg extends Translations$swipe$en {
+	_Translations$swipe$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Плъзгай и откривай';
+	@override String get homeHint => 'Всяко плъзгане показва откъс от друго заглавие';
+	@override String get everything => 'Всички';
+	@override String get next => 'Плъзни нагоре за следващото';
+	@override String get picturesOnly => 'Само картини, за да пестим мобилни данни.';
+	@override String get playAnyway => 'Пускай откъси';
+	@override String get mobileData => 'Откъси с мобилни данни';
+	@override String get mobileDataHint => 'Когато разглеждаш заглавия без Wi-Fi. Един откъс е около 5 MB.';
+	@override String get nothing => 'Тук още няма нищо за откриване.';
+	@override String get soundOn => 'Включи звука';
+	@override String get soundOff => 'Изключи звука';
+}
+
+// Path: finishLine
+class _Translations$finishLine$bg extends Translations$finishLine$en {
+	_Translations$finishLine$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$finishLine$when$bg when = _Translations$finishLine$when$bg._(_root);
+	@override String finish({required Object when}) => 'Свършваш ${when}';
+	@override String finishIfStarted({required Object when}) => 'Започни сега и свършваш ${when}';
+	@override String finishIfResumed({required Object when}) => 'Продължи сега и свършваш ${when}';
+	@override String catchUp({required Object when}) => 'Наваксваш ${when}';
+	@override String catchUpIfStarted({required Object when}) => 'Започни сега и наваксваш ${when}';
+	@override String catchUpIfResumed({required Object when}) => 'Продължи сега и наваксваш ${when}';
+	@override String finished({required Object when}) => 'Свърши ${when}';
+	@override String get caughtUp => 'Няма повече за гледане засега';
+	@override String left({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n,
+		one: 'Остава ${n} епизод',
+		other: 'Остават ${n} епизода',
+	);
+	@override String about({required Object episodes, required Object time}) => '${episodes}, около ${time}';
+	@override String habit({required Object pace}) => 'Гледаш около ${pace}';
+	@override String habitBefore({required Object pace}) => 'Гледаше около ${pace}';
+	@override String habitOthers({required Object pace}) => 'От други сериали гледаш около ${pace}';
+	@override String perDay({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n,
+		one: '${n} на ден',
+		other: '${n} на ден',
+	);
+	@override String perWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n,
+		one: '${n} на седмица',
+		other: '${n} на седмица',
+	);
+	@override String tonight({required Object episodes, required Object time}) => 'Днес: ${episodes}, ${time}';
+	@override String get doneToday => 'Готово за днес';
+	@override String next({required Object day}) => 'Следващите: ${day}';
+	@override String get noPace => 'Избери темпо, за да видиш кога свършваш';
+	@override String get setPace => 'Избери темпо';
+	@override String daysPerWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n,
+		one: '${n} ден в седмицата',
+		other: '${n} дни в седмицата',
+	);
+	@override String get episodesPerDay => 'Епизоди на ден';
+	@override String get fewer => 'Един епизод по-малко';
+	@override String get more => 'Един епизод повече';
+	@override String get days => 'В тези дни';
+	@override String get usualPace => 'Обратно към моето темпо';
+	@override String get setting => 'Кога свършваш сериал';
+	@override String get settingDescription => 'Показвай на страницата на сериала кога го свършваш и колко време остава';
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$bg extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$bg._(TranslationsBg root) : this._root = root, super.internal(root);
@@ -3526,6 +3598,18 @@ class _Translations$timePick$moods$bg extends Translations$timePick$moods$en {
 	@override String get otherWorld => 'нещо от друг свят';
 	@override String get family => 'нещо семейно';
 	@override String get trueStory => 'истинска история';
+}
+
+// Path: finishLine.when
+class _Translations$finishLine$when$bg extends Translations$finishLine$when$en {
+	_Translations$finishLine$when$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String on({required Object date}) => 'на ${date}';
+	@override String get today => 'днес';
+	@override String get tomorrow => 'утре';
 }
 
 /// The flat map containing all translations for locale <bg>.
@@ -5922,6 +6006,48 @@ extension on TranslationsBg {
 			'timePick.shortest' => ({required Object time}) => 'Най-краткото е ${time}.',
 			'timePick.giveTime' => ({required Object time}) => 'Задай ${time}',
 			'timePick.failed' => 'Заглавията не можаха да се заредят.',
+			'swipe.title' => 'Плъзгай и откривай',
+			'swipe.homeHint' => 'Всяко плъзгане показва откъс от друго заглавие',
+			'swipe.everything' => 'Всички',
+			'swipe.next' => 'Плъзни нагоре за следващото',
+			'swipe.picturesOnly' => 'Само картини, за да пестим мобилни данни.',
+			'swipe.playAnyway' => 'Пускай откъси',
+			'swipe.mobileData' => 'Откъси с мобилни данни',
+			'swipe.mobileDataHint' => 'Когато разглеждаш заглавия без Wi-Fi. Един откъс е около 5 MB.',
+			'swipe.nothing' => 'Тук още няма нищо за откриване.',
+			'swipe.soundOn' => 'Включи звука',
+			'swipe.soundOff' => 'Изключи звука',
+			'finishLine.when.on' => ({required Object date}) => 'на ${date}',
+			'finishLine.when.today' => 'днес',
+			'finishLine.when.tomorrow' => 'утре',
+			'finishLine.finish' => ({required Object when}) => 'Свършваш ${when}',
+			'finishLine.finishIfStarted' => ({required Object when}) => 'Започни сега и свършваш ${when}',
+			'finishLine.finishIfResumed' => ({required Object when}) => 'Продължи сега и свършваш ${when}',
+			'finishLine.catchUp' => ({required Object when}) => 'Наваксваш ${when}',
+			'finishLine.catchUpIfStarted' => ({required Object when}) => 'Започни сега и наваксваш ${when}',
+			'finishLine.catchUpIfResumed' => ({required Object when}) => 'Продължи сега и наваксваш ${when}',
+			'finishLine.finished' => ({required Object when}) => 'Свърши ${when}',
+			'finishLine.caughtUp' => 'Няма повече за гледане засега',
+			'finishLine.left' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n, one: 'Остава ${n} епизод', other: 'Остават ${n} епизода', ), 
+			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, около ${time}',
+			'finishLine.habit' => ({required Object pace}) => 'Гледаш около ${pace}',
+			'finishLine.habitBefore' => ({required Object pace}) => 'Гледаше около ${pace}',
+			'finishLine.habitOthers' => ({required Object pace}) => 'От други сериали гледаш около ${pace}',
+			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n, one: '${n} на ден', other: '${n} на ден', ), 
+			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n, one: '${n} на седмица', other: '${n} на седмица', ), 
+			'finishLine.tonight' => ({required Object episodes, required Object time}) => 'Днес: ${episodes}, ${time}',
+			'finishLine.doneToday' => 'Готово за днес',
+			'finishLine.next' => ({required Object day}) => 'Следващите: ${day}',
+			'finishLine.noPace' => 'Избери темпо, за да видиш кога свършваш',
+			'finishLine.setPace' => 'Избери темпо',
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n, one: '${n} ден в седмицата', other: '${n} дни в седмицата', ), 
+			'finishLine.episodesPerDay' => 'Епизоди на ден',
+			'finishLine.fewer' => 'Един епизод по-малко',
+			'finishLine.more' => 'Един епизод повече',
+			'finishLine.days' => 'В тези дни',
+			'finishLine.usualPace' => 'Обратно към моето темпо',
+			'finishLine.setting' => 'Кога свършваш сериал',
+			'finishLine.settingDescription' => 'Показвай на страницата на сериала кога го свършваш и колко време остава',
 			_ => null,
 		};
 	}

@@ -2912,5 +2912,65 @@
     "shortest": "Eng qisqasi ${time} davom etadi.",
     "giveTime": "${time} qilish",
     "failed": "Nomlarni yuklab bo‘lmadi."
+  },
+  "swipe": {
+    "title": "Suring va kashf eting",
+    "homeHint": "Har bir surish boshqa asardan parcha ko‘rsatadi",
+    "everything": "Hammasi",
+    "next": "Keyingisi uchun yuqoriga suring",
+    "picturesOnly": "Mobil internetni tejash uchun faqat rasmlar.",
+    "playAnyway": "Parchalarni ijro etish",
+    "mobileData": "Mobil internetda parchalar",
+    "mobileDataHint": "Wi-Fi bo‘lmaganda asarlarni varaqlaganda. Bitta parcha taxminan 5 MB sarflaydi.",
+    "nothing": "Bu yerda hali kashf etadigan narsa yo‘q.",
+    "soundOn": "Ovozni yoqish",
+    "soundOff": "Ovozni o‘chirish"
+  },
+  "finishLine": {
+    "when": {
+      "on": "${date}",
+      "today": "bugun",
+      "tomorrow": "ertaga"
+    },
+    "finish": "Tugatasiz: ${when}",
+    "finishIfStarted": "Hozir boshlasangiz, tugatasiz: ${when}",
+    "finishIfResumed": "Hozir davom etsangiz, tugatasiz: ${when}",
+    "catchUp": "Yetib olasiz: ${when}",
+    "catchUpIfStarted": "Hozir boshlasangiz, yetib olasiz: ${when}",
+    "catchUpIfResumed": "Hozir davom etsangiz, yetib olasiz: ${when}",
+    "finished": "Tugatdingiz: ${when}",
+    "caughtUp": "Hammasini ko‘rib bo‘ldingiz",
+    "left": {
+      "one": "${n} ta qism qoldi",
+      "other": "${n} ta qism qoldi"
+    },
+    "about": "${episodes}, taxminan ${time}",
+    "habit": "Taxminan ${pace} ko‘rasiz",
+    "habitBefore": "Taxminan ${pace} ko‘rardingiz",
+    "habitOthers": "Boshqa seriallardan taxminan ${pace} ko‘rasiz",
+    "perDay": {
+      "one": "kuniga ${n} ta",
+      "other": "kuniga ${n} ta"
+    },
+    "perWeek": {
+      "one": "haftasiga ${n} ta",
+      "other": "haftasiga ${n} ta"
+    },
+    "tonight": "Bugun: ${episodes}, ${time}",
+    "doneToday": "Bugunga yetarli",
+    "next": "Keyingilari: ${day}",
+    "noPace": "Qachon tugatishingizni bilish uchun sur’at tanlang",
+    "setPace": "Sur’at tanlash",
+    "daysPerWeek": {
+      "one": "haftada ${n} kun",
+      "other": "haftada ${n} kun"
+    },
+    "episodesPerDay": "Kuniga qismlar",
+    "fewer": "Bitta qism kam",
+    "more": "Bitta qism ko‘p",
+    "days": "Shu kunlarda",
+    "usualPace": "O‘z sur’atimga qaytish",
+    "setting": "Serialni qachon tugatasiz",
+    "settingDescription": "Serial sahifasida uni qachon tugatishingiz va qancha qolganini ko‘rsatish"
   }
 }

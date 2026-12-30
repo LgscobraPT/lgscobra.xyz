@@ -2912,5 +2912,65 @@
     "shortest": "Den korteste varer ${time}.",
     "giveTime": "Skift til ${time}",
     "failed": "Titlerne kunne ikke indlæses."
+  },
+  "swipe": {
+    "title": "Stryg og opdag",
+    "homeHint": "Hvert strøg viser et stykke af en anden titel",
+    "everything": "Alle",
+    "next": "Stryg op for at se en ny",
+    "picturesOnly": "Kun billeder for at spare på mobildata.",
+    "playAnyway": "Afspil klip",
+    "mobileData": "Klip på mobildata",
+    "mobileDataHint": "Når du stryger gennem titler uden Wi-Fi. Et klip bruger omkring 5 MB.",
+    "nothing": "Der er intet at opdage her endnu.",
+    "soundOn": "Slå lyden til",
+    "soundOff": "Slå lyden fra"
+  },
+  "finishLine": {
+    "when": {
+      "on": "den ${date}",
+      "today": "i dag",
+      "tomorrow": "i morgen"
+    },
+    "finish": "Du er færdig ${when}",
+    "finishIfStarted": "Begynd nu, så er du færdig ${when}",
+    "finishIfResumed": "Fortsæt nu, så er du færdig ${when}",
+    "catchUp": "Du er med ${when}",
+    "catchUpIfStarted": "Begynd nu, så er du med ${when}",
+    "catchUpIfResumed": "Fortsæt nu, så er du med ${when}",
+    "finished": "Du blev færdig ${when}",
+    "caughtUp": "Du er helt med",
+    "left": {
+      "one": "${n} afsnit tilbage",
+      "other": "${n} afsnit tilbage"
+    },
+    "about": "${episodes}, cirka ${time}",
+    "habit": "Du ser cirka ${pace}",
+    "habitBefore": "Du så cirka ${pace}",
+    "habitOthers": "Af andre serier ser du cirka ${pace}",
+    "perDay": {
+      "one": "${n} om dagen",
+      "other": "${n} om dagen"
+    },
+    "perWeek": {
+      "one": "${n} om ugen",
+      "other": "${n} om ugen"
+    },
+    "tonight": "I dag: ${episodes}, ${time}",
+    "doneToday": "Færdig for i dag",
+    "next": "De næste: ${day}",
+    "noPace": "Vælg et tempo for at se, hvornår du er færdig",
+    "setPace": "Vælg tempo",
+    "daysPerWeek": {
+      "one": "${n} dag om ugen",
+      "other": "${n} dage om ugen"
+    },
+    "episodesPerDay": "Afsnit om dagen",
+    "fewer": "Et afsnit mindre",
+    "more": "Et afsnit mere",
+    "days": "På disse dage",
+    "usualPace": "Tilbage til mit eget tempo",
+    "setting": "Hvornår du er færdig med en serie",
+    "settingDescription": "Vis på en series side, hvornår du er færdig, og hvor lang tid det tager"
   }
 }

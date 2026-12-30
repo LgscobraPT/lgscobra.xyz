@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import '../media/ids.dart';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 
 import '../navigation/profile_navigation_scope.dart';
@@ -32,6 +33,7 @@ import '../media/media_hub.dart';
 import '../utils/provider_extensions.dart';
 import '../utils/plex_season_display.dart';
 import '../media/media_item.dart';
+import '../media/finish_line.dart';
 import '../media/primary_trailer.dart';
 import '../media/episode_collection.dart';
 import '../media/media_item_types.dart';
@@ -67,6 +69,7 @@ import '../providers/download_provider.dart';
 import '../providers/multi_server_provider.dart';
 import '../providers/offline_watch_provider.dart';
 import '../providers/watch_state_store.dart';
+import '../profiles/series_paces.dart';
 import '../services/catalog/catalog_source.dart';
 import '../services/catalog/community_ratings.dart';
 import '../services/catalog/library_watchlist_candidates.dart';
@@ -87,6 +90,9 @@ import '../widgets/horizontal_scroll_with_arrows.dart';
 import '../widgets/media_context_menu.dart';
 import '../widgets/watchlist_source_chooser.dart';
 import '../watchlist/watchlist_entry.dart';
+import 'finish_line/finish_line_controller.dart';
+import 'finish_line/finish_line_labels.dart';
+import 'finish_line/finish_line_panel.dart';
 import 'libraries/state_messages.dart';
 import '../widgets/overlay_sheet.dart';
 import '../widgets/media_details_sheet.dart';
@@ -510,6 +516,12 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   late final FocusNode _overviewFocusNode;
   final _overviewSectionKey = GlobalKey();
 
+  // When the series will be finished, once that is known
+  FinishLineController? _finishLine;
+  bool _finishLineIsStale = false;
+  final FocusNode _finishLineFocusNode = FocusNode(debugLabel: 'finish_line');
+  final _finishLineSectionKey = GlobalKey();
+
   // Focus target for the TV hero information block (opens the details sheet)
   late final FocusNode _tvDetailInfoFocusNode;
 
@@ -594,6 +606,13 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     if (!_canUseDetail) return;
     _watchStateChanged = true;
     if (event.changeType == WatchStateChangeType.removedFromContinueWatching) return;
+
+    // The player reports all the way through: once is enough, on the way back.
+    if (_route?.isCurrent ?? true) {
+      _finishLine?.refresh();
+    } else {
+      _finishLineIsStale = true;
+    }
 
     // Lists keep their server snapshots untouched; cards and the hero resolve
     // them against [WatchStateStore] at build, so a rebuild is all the
@@ -978,6 +997,19 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
         });
   }
 
+  /// Works out when the series is finished, for those who want to know.
+  void _initFinishLine(MediaItem series, MediaServerClient client) {
+    if (_finishLine != null) return _finishLine!.refresh();
+    final paces = Provider.of<SeriesPaces?>(context, listen: false);
+    if (paces == null || client is! SeriesProgressSource) return;
+    if (!SettingsService.instance.read(SettingsService.showFinishLine)) return;
+    setState(() {
+      _finishLine = FinishLineController(seriesId: series.id, source: client as SeriesProgressSource, paces: paces);
+      // On TV it is part of the hero.
+      if (PlatformDetector.isTV()) _finishLine!.addListener(() => setStateIfMounted(() {}));
+    });
+  }
+
   /// [metadata]'s scores with the connected trackers' merged in.
   List<MediaRatingSource> _titleRatings(MediaItem metadata) =>
       withCommunityRatings(mediaRatingsFor(metadata), _communityRatings);
@@ -1074,6 +1106,10 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   @override
   void didPopNext() {
     _invalidatePlaybackProbes(refreshItems: true);
+    if (_finishLineIsStale) {
+      _finishLineIsStale = false;
+      _finishLine?.refresh();
+    }
     setStateIfMounted(() {});
     _suppressBackAfterPop = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -1216,6 +1252,8 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     _ratingChipFocusNode.dispose();
     _backButtonFocusNode.dispose();
     _overviewFocusNode.dispose();
+    _finishLine?.dispose();
+    _finishLineFocusNode.dispose();
     _tvDetailInfoFocusNode.dispose();
     _infoRowsFocusNode.dispose();
     _extrasSelectLongPress.dispose();
@@ -1856,6 +1894,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
       final base = publish(metadata ?? _metadata, onDeckEpisode: result.onDeckEpisode, onDeckSettled: true);
 
       if (base.isShow) {
+        _initFinishLine(base, client);
         unawaited(_loadSeasons());
       } else if (base.isSeason) {
         _seasons = [base];
@@ -2428,20 +2467,36 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     );
   }
 
-  /// Focus the first visible section above cast: season tabs → overview → play button.
+  /// Focus the first visible section above cast: season tabs → finish line → overview → play button.
   /// Shared by cast UP, extras UP, and related hub UP handlers.
   void _focusSectionAboveCast() {
     final metadata = _metadata;
     if (metadata.isShow && !_showEpisodesDirectly && _seasons.isNotEmpty && _seasonTabFocusNodes.isNotEmpty) {
       _seasonTabFocusNodes[_selectedSeasonIndex].requestFocus();
       _scrollSectionIntoView(_seasonsSectionKey);
-    } else if (!PlatformDetector.isTV() && metadata.summary != null && metadata.summary!.isNotEmpty) {
+    } else {
+      _focusAboveEpisodes();
+    }
+  }
+
+  /// Focus the first visible section above the seasons: finish line → overview → play button.
+  void _focusAboveEpisodes() {
+    if (_finishLineFocusNode.context != null) {
+      _finishLineFocusNode.requestFocus();
+      _scrollSectionIntoView(_finishLineSectionKey);
+      return;
+    }
+    _focusAboveFinishLine();
+  }
+
+  void _focusAboveFinishLine() {
+    if (!PlatformDetector.isTV() && _metadata.summary?.isNotEmpty == true) {
       _overviewFocusNode.requestFocus();
       _scrollSectionIntoView(_overviewSectionKey);
-    } else {
-      _scrollController.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.easeOut);
-      _playButtonFocusNode.requestFocus();
+      return;
     }
+    _scrollController.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.easeOut);
+    _playButtonFocusNode.requestFocus();
   }
 
   /// Focus the first visible section above extras: cast → season tabs → overview → play button.
@@ -2601,6 +2656,15 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
 
   /// Focus the first available content section after the overview.
   void _focusBelowOverview() {
+    if (_finishLineFocusNode.context != null) {
+      _finishLineFocusNode.requestFocus();
+      _scrollSectionIntoView(_finishLineSectionKey);
+      return;
+    }
+    _focusBelowFinishLine();
+  }
+
+  void _focusBelowFinishLine() {
     final metadata = _metadata;
 
     // DOWN order: season tabs → episodes → cast → extras → related hubs → info rows.
@@ -2781,6 +2845,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                             _scrollSeasonTabIntoView(newIndex);
                           }
                         : null,
+                    onNavigateUp: PlatformDetector.isTV() ? null : _focusAboveEpisodes,
                     onNavigateDown: () {
                       if (PlatformDetector.isTV()) {
                         _tvDetailRailKey.currentState?.requestFocus();
@@ -3024,12 +3089,8 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
               ? () {
                   if (!_showEpisodesDirectly) {
                     _focusSelectedSeasonTab();
-                  } else if (!PlatformDetector.isTV() && _metadata.summary?.isNotEmpty == true) {
-                    _overviewFocusNode.requestFocus();
-                    _scrollSectionIntoView(_overviewSectionKey);
                   } else {
-                    _scrollController.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.easeOut);
-                    _playButtonFocusNode.requestFocus();
+                    _focusAboveEpisodes();
                   }
                 }
               : null,
@@ -3658,6 +3719,8 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                                 const SizedBox(height: 12),
                               ],
 
+                              if (_finishLine case final finishLine?) _buildFinishLine(finishLine),
+
                               // Seasons / Episodes (for TV shows and seasons)
                               if (isShow && !_showEpisodesDirectly) ...[
                                 // Season tabs + inline episodes
@@ -4182,10 +4245,24 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     final genres = metadata.genres ?? const <String>[];
     unawaited(
       OverlaySheetController.of(context).show<void>(
-        builder: (_) =>
-            MediaDetailsSheet(item: item, description: description, genres: [...genres.map(serverNameInAppLanguage)]),
+        builder: (_) => MediaDetailsSheet(
+          item: item,
+          description: description,
+          genres: [...genres.map(serverNameInAppLanguage)],
+          finishLine: _finishLineInWords(),
+        ),
       ),
     );
+  }
+
+  /// All the TV says about the end of the series: the pace is chosen on a
+  /// phone or computer and holds here too.
+  List<String> _finishLineInWords() {
+    final line = _finishLine?.line;
+    if (line == null) return const [];
+    final now = clock.now();
+    final note = line.origin == PaceOrigin.unknown ? null : line.paceNote(now);
+    return {line.headline(now), line.left, ?note}.where((words) => words.isNotEmpty).toList();
   }
 
   /// The ordered metadata fields the TV detail line renders and its announcement
@@ -4211,6 +4288,10 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     }
     if (lineMetadata.durationMs != null) {
       parts.add(MetadataLineText(formatDurationTextual(lineMetadata.durationMs!), dropPriority: 1));
+    }
+    final finishLine = _finishLine?.line;
+    if (focusedEpisode == null && finishLine != null && finishLine.endsOn != null) {
+      parts.add(MetadataLineText(finishLine.headline(clock.now()), dropPriority: 3));
     }
     final episodeRatings = focusedEpisode == null
         ? const <MediaRatingSource>[]
@@ -5112,6 +5193,33 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
           );
         },
       ),
+    );
+  }
+
+  Widget _buildFinishLine(FinishLineController controller) {
+    return ListenableBuilder(
+      key: _finishLineSectionKey,
+      listenable: controller,
+      builder: (context, _) {
+        final line = controller.line;
+        return AnimatedSize(
+          duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : tokens(context).slow,
+          curve: Easing.emphasizedDecelerate,
+          alignment: Alignment.topCenter,
+          child: line == null || !FinishLinePanel.hasSomethingToSay(line)
+              ? const SizedBox(width: double.infinity)
+              : Padding(
+                  padding: const EdgeInsets.only(top: 12, bottom: 28),
+                  child: FinishLinePanel(
+                    line: line,
+                    onPace: controller.choose,
+                    focusNode: _finishLineFocusNode,
+                    onNavigateUp: _focusAboveFinishLine,
+                    onNavigateDown: _focusBelowFinishLine,
+                  ),
+                ),
+        );
+      },
     );
   }
 

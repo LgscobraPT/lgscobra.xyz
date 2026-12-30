@@ -37,6 +37,11 @@ class PlayerStreams {
   /// Stream of buffering state changes.
   final Stream<bool> buffering;
 
+  /// Whether a jump is still on its way: from the request until the picture of
+  /// the new place is on screen. mpv does not count that time as [buffering].
+  /// ExoPlayer does, and never emits here.
+  final Stream<bool> seeking;
+
   /// Stream of position updates.
   final Stream<Duration> position;
 
@@ -156,6 +161,7 @@ class PlayerStreams {
     required this.playing,
     required this.completed,
     required this.buffering,
+    this.seeking = const Stream<bool>.empty(),
     required this.position,
     required this.duration,
     required this.seekable,

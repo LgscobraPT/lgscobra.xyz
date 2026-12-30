@@ -817,15 +817,22 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
 
   /// What can show a glimpse of [item], in the order to try it: its trailer
   /// file when the server has one, then the title itself from the resume point,
-  /// or a tenth of the way in, past the opening titles. A series shows its first
-  /// episode, which gives nothing away. Empty when there is nothing to play.
+  /// or a tenth of the way in, past the opening titles ([into]). A series shows
+  /// its first episode, which gives nothing away. Empty when there is nothing to
+  /// play.
   ///
   /// Last comes a small version for when the original is too large for the
   /// connection or the player can't read it. It is not for a mouse that moves
   /// over a row: that must not start encoding jobs on the server. As a
   /// transport stream it has its first picture soonest, but browsers need `mp4`
-  /// for its [smallContainer].
-  Future<List<PreviewStream>> resolvePreviewStreams(MediaItem item, {String smallContainer = 'ts'}) async {
+  /// for its [smallContainer]. How small it is depends on the screen it is for.
+  Future<List<PreviewStream>> resolvePreviewStreams(
+    MediaItem item, {
+    String smallContainer = 'ts',
+    int smallWidth = 1280,
+    int smallKbps = 4000,
+    double into = 0.1,
+  }) async {
     final isSeries = item.kind == MediaKind.show || item.kind == MediaKind.season;
     Future<Map<String, dynamic>?> find(Map<String, dynamic> which) async => (await _safeFetchItemsArray('/Items', {
       'userId': connection.userId,
@@ -854,7 +861,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
       _ => isSeries ? null : item.durationMs,
     };
     final resumeMs = isSeries ? 0 : item.viewOffsetMs ?? 0;
-    final start = Duration(milliseconds: resumeMs > 0 ? resumeMs : (durationMs ?? 0) ~/ 10);
+    final start = Duration(milliseconds: resumeMs > 0 ? resumeMs : ((durationMs ?? 0) * into).round());
     return [
       if (trailers.firstOrNull?['Id'] case final String trailer)
         (url: buildDirectStreamUrl(trailer), start: Duration.zero, kind: PreviewKind.trailer, kbps: null),
@@ -877,6 +884,8 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
             itemId: id,
             start: start,
             container: smallContainer,
+            width: smallWidth,
+            kbps: smallKbps,
           ),
           start: Duration.zero,
           kind: PreviewKind.encoded,
