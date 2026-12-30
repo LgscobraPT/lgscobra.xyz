@@ -74,11 +74,7 @@ class _PauseExtrasState extends State<PauseExtras> {
     return true;
   }
 
-  void _up() => widget.controller.focusAbove(PauseSpot.cast);
-
-  void _down() {
-    if (!widget.controller.focusBelow(PauseSpot.cast)) widget.onLeave();
-  }
+  void _toTime() => widget.controller.focusSpot(PauseSpot.time);
 
   @override
   Widget build(BuildContext context) {
@@ -96,8 +92,8 @@ class _PauseExtrasState extends State<PauseExtras> {
               words: widget.words,
               focusNode: _cast,
               onRight: widget.closes ? _close.requestFocus : null,
-              onUp: _up,
-              onDown: _down,
+              onUp: _toTime,
+              onDown: widget.onLeave,
             ),
           if (widget.closes) ...[
             if (cast.isNotEmpty) const SizedBox(width: 4),
@@ -106,9 +102,9 @@ class _PauseExtrasState extends State<PauseExtras> {
               meaning: t.pauseScreen.close,
               focusNode: _close,
               onLeft: cast.isNotEmpty ? _cast.requestFocus : null,
-              onRight: () => widget.controller.focusRightOf(PauseSpot.cast),
-              onUp: _up,
-              onDown: _down,
+              onRight: _toTime,
+              onUp: _toTime,
+              onDown: widget.onLeave,
               onTap: widget.controller.dismiss,
             ),
           ],

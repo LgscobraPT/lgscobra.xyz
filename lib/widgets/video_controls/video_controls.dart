@@ -314,8 +314,9 @@ class PlayerNavigationCoordinator {
   final bool Function() _physicalEscapeExitsFullscreen;
   final bool Function() _exitPlayerBeforeChrome;
 
-  /// Goes back inside the pause screen, from the cast to the scenes. Returns
-  /// whether there was anything to go back from; if so the press ends there.
+  /// Goes back inside the pause screen, from a person to the cast to the time.
+  /// Returns whether there was anything to go back from; if so the press ends
+  /// there.
   final bool Function() _backInPauseScreen;
 
   /// Takes the pause screen off the picture before the chrome hides.

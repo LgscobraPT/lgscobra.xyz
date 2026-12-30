@@ -23,7 +23,6 @@ import com.edde746.plezy.exoplayer.DoviBridge
 import com.edde746.plezy.shared.AudioFocusManager
 import com.edde746.plezy.shared.DeviceQuirks
 import com.edde746.plezy.shared.FrameRateManager
-import com.edde746.plezy.shared.PictureCapture
 import com.edde746.plezy.shared.PlayerDebugLog
 import com.edde746.plezy.shared.PlayerDelegate
 import com.edde746.plezy.shared.PlayerSurfaceHost
@@ -3182,10 +3181,6 @@ class MpvPlayerCore private constructor(
 
   override fun onPipModeChanged(isInPipMode: Boolean) {
     // MPV handles aspect ratio internally via its own surface management
-  }
-
-  override fun capturePicture(longestSide: Int, onDone: (Map<String, Any>?) -> Unit) = runOnMain {
-    PictureCapture.capture(surfaceView.takeUnless { disposing || !hasReadyVideoOutput() }, longestSide, onDone)
   }
 
   override fun updateFrame() {

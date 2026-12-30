@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "Kik szerepelnek benne",
-    "close": "Vissza a teljes képhez",
+    "close": "Csak a film",
     "more": "Továbbiak: ${name}",
     "nothingElse": "Egyelőre nincs más ezzel a személlyel.",
     "setting": "Szünetképernyő",
-    "settingDescription": "Szünetben látod az utolsó jeleneteket, mikor ér véget, és kik szerepelnek benne.",
-    "ago": "${time} ezelőtt",
-    "backTo": "Vissza ide: ${time}",
-    "whereYouWere": "Ahol jártál",
+    "settingDescription": "Szünetben látod, mikor ér véget, és kik szerepelnek benne.",
     "fits": {
       "one": "Még egy epizód belefér",
       "other": "Még ${n} epizód belefér"

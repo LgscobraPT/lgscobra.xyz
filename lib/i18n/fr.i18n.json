@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "Qui joue dedans",
-    "close": "Revenir à l'image entière",
+    "close": "Juste le film",
     "more": "Plus avec ${name}",
     "nothingElse": "Rien d'autre avec cette personne pour l'instant.",
     "setting": "Écran de pause",
-    "settingDescription": "En pause, voyez les dernières scènes, l'heure de fin et qui joue dedans.",
-    "ago": "il y a ${time}",
-    "backTo": "Revenir à ${time}",
-    "whereYouWere": "Où vous étiez",
+    "settingDescription": "En pause, voyez l'heure de fin et qui joue dedans.",
     "fits": {
       "one": "Le temps pour encore un épisode",
       "other": "Le temps pour encore ${n} épisodes"

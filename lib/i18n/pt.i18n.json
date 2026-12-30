@@ -2871,14 +2871,11 @@
   },
   "pauseScreen": {
     "title": "Quem está no elenco",
-    "close": "Voltar à imagem inteira",
+    "close": "Só o filme",
     "more": "Mais com ${name}",
     "nothingElse": "Ainda não há mais nada com essa pessoa.",
     "setting": "Tela de pausa",
-    "settingDescription": "Ao pausar, veja as últimas cenas, a que horas termina e quem está no elenco.",
-    "ago": "há ${time}",
-    "backTo": "Voltar para ${time}",
-    "whereYouWere": "Onde você estava",
+    "settingDescription": "Ao pausar, veja a que horas termina e quem está no elenco.",
     "fits": {
       "one": "Dá tempo de mais um episódio",
       "other": "Dá tempo de mais ${n} episódios"

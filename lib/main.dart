@@ -1065,6 +1065,12 @@ void _startNonessentialInitialization(SettingsService settings) {
     }
   });
 
+  // 2.46.0 kept small pictures of what was watched, up to 96 MB of them.
+  bestEffort('Film scenes cleanup', () async {
+    final scenes = Directory('${(await getApplicationCacheDirectory()).path}/scenes');
+    if (await scenes.exists()) await scenes.delete(recursive: true);
+  });
+
   bestEffort('Native window', () {
     if (Platform.isAndroid) PipService();
     NativeWindowService.initialize();

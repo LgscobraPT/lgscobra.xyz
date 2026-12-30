@@ -163,13 +163,15 @@ class _PauseTimeState extends State<PauseTime> {
 
   bool get _atEnd => widget.shape == PauseTimeShape.end;
 
+  void _toCast() => widget.controller.focusSpot(PauseSpot.cast);
+
   Widget _buildLine(PauseEvening evening) => PauseArriving(
     arrival: widget.arrival,
     from: 0.12,
     length: 0.88,
     builder: (context, drawn, _) => _EveningLine(
       evening: evening,
-      shrinks: _atEnd,
+      shape: widget.shape,
       drawn: drawn,
       dragging: _dragged != null,
       clock: _clock,
@@ -180,12 +182,9 @@ class _PauseTimeState extends State<PauseTime> {
         setState(() => _dragged = null);
       },
       onChanged: _setHour,
-      onLeft: _atEnd ? () => widget.controller.focusLeftOf(PauseSpot.time) : null,
-      onUp: () => widget.controller.focusAbove(PauseSpot.time),
-      onDown: () {
-        // At the end of the line there is only the timeline below it.
-        if (_atEnd || !widget.controller.focusBelow(PauseSpot.time)) widget.onLeave();
-      },
+      onLeft: _atEnd ? _toCast : null,
+      onUp: _toCast,
+      onDown: widget.onLeave,
     ),
   );
 
@@ -280,7 +279,7 @@ class _PauseTimeState extends State<PauseTime> {
 class _EveningLine extends StatefulWidget {
   const _EveningLine({
     required this.evening,
-    required this.shrinks,
+    required this.shape,
     required this.drawn,
     required this.dragging,
     required this.clock,
@@ -294,9 +293,7 @@ class _EveningLine extends StatefulWidget {
   });
 
   final PauseEvening evening;
-
-  /// Whether it is lower while there is no line to draw.
-  final bool shrinks;
+  final PauseTimeShape shape;
 
   /// How much of it is there already, 0 to 1.
   final double drawn;
@@ -321,10 +318,12 @@ class _EveningLineState extends State<_EveningLine> {
   static const double _lineTop = 28;
   static const double _thickness = 4;
 
-  /// The invitation alone, in line with the small button above the title.
+  /// The invitation alone: level with the small button above the title, and
+  /// below the words of an upright phone.
   static const double _lowHeight = 42;
+  static const double _lowestHeight = 18;
 
-  static const double _invitationSpace = 4;
+  static const EdgeInsets _invitationSpace = EdgeInsets.fromLTRB(10, 5, 4, 5);
 
   /// Half the width of the moon with its hour at the left.
   static const double _moonReach = 84;
@@ -367,7 +366,11 @@ class _EveningLineState extends State<_EveningLine> {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 260),
       curve: Curves.easeOutCubic,
-      height: widget.shrinks && _shown.isEmpty ? _lowHeight : _height,
+      height: switch (widget.shape) {
+        PauseTimeShape.end when _shown.isEmpty => _lowHeight,
+        PauseTimeShape.stacked when _shown.isEmpty => _lowestHeight,
+        _ => _height,
+      },
       child: LayoutBuilder(
         builder: (context, constraints) => TweenAnimationBuilder(
           tween: Tween(end: target),
@@ -385,6 +388,8 @@ class _EveningLineState extends State<_EveningLine> {
     double place(DateTime time) => math.max(0, reach * time.difference(evening.now).inMilliseconds / span);
     final stop = evening.stop;
     final shown = _shown;
+    // Without a line it stands with the words, and not where that would end.
+    final withWords = shown.isEmpty && widget.shape != PauseTimeShape.end;
     final marks = <(int, double, String, bool)>[];
     // Where there is no room for every hour, the last one in time and the end
     // of this title are the ones to know.
@@ -450,8 +455,9 @@ class _EveningLineState extends State<_EveningLine> {
         if (stop == null)
           Positioned(
             key: const ValueKey('invitation'),
-            right: PauseTime.beyond - _invitationSpace,
-            top: -7,
+            left: withWords ? -_invitationSpace.left : null,
+            right: withWords ? null : PauseTime.beyond - _invitationSpace.right,
+            top: withWords && widget.shape == PauseTimeShape.beside ? 16 : -7,
             child: _buildInvitation(evening),
           )
         else
@@ -479,7 +485,7 @@ class _EveningLineState extends State<_EveningLine> {
         onUp: widget.onUp,
         onDown: widget.onDown,
         builder: (context, lit) => Padding(
-          padding: const EdgeInsets.fromLTRB(10, 5, _invitationSpace, 5),
+          padding: _invitationSpace,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -662,20 +668,20 @@ class _Lit extends StatefulWidget {
     required this.meaning,
     required this.onTap,
     required this.builder,
+    required this.onUp,
+    required this.onDown,
     this.onLeft,
     this.onRight,
-    this.onUp,
-    this.onDown,
     this.cursor = SystemMouseCursors.click,
   });
 
   final FocusNode focusNode;
   final String meaning;
   final VoidCallback onTap;
+  final VoidCallback onUp;
+  final VoidCallback onDown;
   final VoidCallback? onLeft;
   final VoidCallback? onRight;
-  final VoidCallback? onUp;
-  final VoidCallback? onDown;
   final MouseCursor cursor;
   final Widget Function(BuildContext context, bool lit) builder;
 

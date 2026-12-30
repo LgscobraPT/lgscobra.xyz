@@ -7,7 +7,6 @@ import '../../../media/media_item.dart';
 import '../../../media/media_kind.dart';
 import '../../../media/media_server_client.dart';
 import '../../../mpv/mpv.dart';
-import '../../../services/film_scenes/film_scene.dart';
 import '../../rasterized_gradient.dart';
 import '../player_chrome_controller.dart';
 import 'pause_arriving.dart';
@@ -15,13 +14,11 @@ import 'pause_cast_panel.dart';
 import 'pause_extras.dart';
 import 'pause_layout.dart';
 import 'pause_picture.dart';
-import 'pause_scenes.dart';
 import 'pause_screen_controller.dart';
 import 'pause_screen_scope.dart';
 import 'pause_time.dart';
 
-/// The player with its pause screen: the last scenes, the time, and who is in
-/// the film.
+/// The player with its pause screen: the time, and who is in the film.
 ///
 /// The film's own picture stays where it is, whole and in full size. It could
 /// only be moved as often as the film shows a new picture, 24 times a second,
@@ -37,11 +34,9 @@ class PauseScreenHost extends StatefulWidget {
     required this.player,
     required this.item,
     required this.client,
-    required this.scenes,
     required this.following,
     required this.fills,
     required this.touch,
-    required this.onJump,
     required this.child,
   });
 
@@ -50,9 +45,6 @@ class PauseScreenHost extends StatefulWidget {
   final Player player;
   final MediaItem item;
   final MediaServerClient? client;
-
-  /// The scenes kept of this film so far, in order of time.
-  final List<FilmScene> Function() scenes;
 
   /// How long each of the next episodes is.
   final List<Duration> following;
@@ -63,9 +55,6 @@ class PauseScreenHost extends StatefulWidget {
   /// A phone's or tablet's controls.
   final bool touch;
 
-  /// Goes to a moment of the film and plays on from there. Null for somebody
-  /// who may not.
-  final ValueChanged<Duration>? onJump;
   final Widget child;
 
   @override
@@ -84,9 +73,6 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
   /// What both small buttons take with their words, in any language.
   static const double _wordsWidth = 300;
 
-  /// How far ahead of a pause the pictures for it are decoded.
-  static const Duration _ahead = Duration(seconds: 4);
-
   /// Things come in one after the other, and go all at once.
   late final AnimationController _arrival = AnimationController(vsync: this, duration: _in);
   late final AnimationController _stay = AnimationController(vsync: this, value: 1, duration: _out)
@@ -103,9 +89,6 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
   late final Animation<double> _besideCast = ReverseAnimation(_makingRoom);
   late final Animation<double> _endTimeGone = AnimationMin(_early, _stay);
   late PausePicture _picture = PausePicture(widget.player);
-  List<StreamSubscription<Object?>> _subscriptions = const [];
-  Timer? _jumpTimer;
-  Duration? _readyAt;
 
   /// Where things go while it is up or on its way. Null while the player is
   /// as it always was.
@@ -114,24 +97,13 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
   double? _aspect;
   bool _asking = false;
 
-  /// Where the film stands, and what is kept of it.
-  Duration _at = Duration.zero;
-  List<FilmScene> _kept = const [];
-
-  /// The scene that was chosen, on its way to being the film again, and the
-  /// place of the film's picture.
-  ({ChosenScene chosen, Rect film})? _dive;
-
   PauseScreenController get _screen => widget.controller;
-
-  bool get _hasScenes => PauseScenes.hasAny(_at, _kept, cameFrom: _screen.cameFrom);
 
   @override
   void initState() {
     super.initState();
     _screen.addListener(_onScreenChanged);
     widget.chrome.addListener(_onChromeChanged);
-    _listenToPlayer();
   }
 
   @override
@@ -148,8 +120,6 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
     if (oldWidget.player != widget.player) {
       _picture = PausePicture(widget.player);
       _aspect = null;
-      _dive = null;
-      _listenToPlayer();
     }
     if (oldWidget.fills != widget.fills || oldWidget.touch != widget.touch) _followAfterBuild();
   }
@@ -166,8 +136,6 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
   void dispose() {
     _screen.removeListener(_onScreenChanged);
     widget.chrome.removeListener(_onChromeChanged);
-    _stopListening();
-    _jumpTimer?.cancel();
     _early.dispose();
     _arrival.dispose();
     _stay.dispose();
@@ -176,57 +144,12 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
     super.dispose();
   }
 
-  void _stopListening() {
-    for (final subscription in _subscriptions) {
-      unawaited(subscription.cancel());
-    }
-  }
-
-  void _listenToPlayer() {
-    _stopListening();
-    final streams = widget.player.streams;
-    _subscriptions = [streams.playheadJump.listen((_) => _onJump()), streams.position.listen(_haveReady)];
-  }
-
-  /// Somebody looks through the film while it is paused.
-  void _onJump() {
-    _jumpTimer?.cancel();
-    if (!_screen.isComing) return;
-    _jumpTimer = Timer(const Duration(milliseconds: 260), () {
-      if (mounted && _screen.isComing) setState(_look);
-    });
-  }
-
-  /// Decodes the pictures that a pause would show, so that they are there from
-  /// its first frame on.
-  void _haveReady(Duration position) {
-    final last = _readyAt;
-    if (_layout != null || (last != null && (position - last).abs() < _ahead)) return;
-    final kept = widget.scenes();
-    if (kept.isEmpty) return;
-    _readyAt = position;
-    for (final scene in PauseScenes.candidates(position + _ahead, kept, cameFrom: _screen.cameFrom)) {
-      unawaited(precacheImage(scene.picture, context, onError: (_, _) {}));
-    }
-  }
-
-  void _look() {
-    _at = widget.player.state.position;
-    _kept = widget.scenes();
-    _reserve();
-  }
-
   void _onScreenChanged() {
     if (!mounted) return;
     if (_screen.isComing) {
       if (_layout == null) {
         unawaited(_prepare());
       } else {
-        if (_stay.status == AnimationStatus.reverse) {
-          // It was still leaving; the film can stand elsewhere by now.
-          _dive = null;
-          _look();
-        }
         unawaited(_stay.forward());
         if (_screen.isOpen) unawaited(_arrival.forward());
       }
@@ -265,24 +188,23 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
     }
   }
 
-  /// Puts everything in its place, unseen, while the pause is still young: the
-  /// pictures are there then when it opens.
+  /// Puts everything in its place, unseen, while the pause is still young.
   Future<void> _prepare() async {
     if (_asking) return;
-    _asking = true;
-    try {
-      _aspect = await _picture.aspect() ?? _aspect;
-    } finally {
-      _asking = false;
+    // Only a phone has to know where the picture ends.
+    if (widget.touch) {
+      _asking = true;
+      try {
+        _aspect = await _picture.aspect() ?? _aspect;
+      } finally {
+        _asking = false;
+      }
+      if (!mounted || !_screen.isComing) return;
     }
-    if (!mounted || !_screen.isComing) return;
     final layout = _resolve();
     if (layout == null) return;
-    setState(() {
-      _layout = layout;
-      _dive = null;
-      _look();
-    });
+    setState(() => _layout = layout);
+    _reserve();
     _holdButtons();
     _keepSubtitlesInside();
     if (_screen.isOpen) unawaited(_arrival.forward());
@@ -296,12 +218,12 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
     touch: widget.touch,
   );
 
-  /// Tells how far up the scenes reach, for subtitles and the skip button.
+  /// Tells how far up the time reaches, for subtitles and the skip button.
   void _reserve() {
     final layout = _layout;
     if (layout == null || layout.timeShape != PauseTimeShape.end) return;
     final free = layout.arrangement == PauseArrangement.wide ? _keptFree : _keptFreeTouch;
-    _screen.covered.value = math.max(0, _size.height - layout.top(scenes: _hasScenes) + 16 - free);
+    _screen.covered.value = math.max(0, _size.height - layout.time.top + 16 - free);
   }
 
   void _followAfterBuild() => WidgetsBinding.instance.addPostFrameCallback((_) => _follow());
@@ -337,22 +259,6 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
     _keepSubtitlesInside();
   }
 
-  void _choose(ChosenScene chosen) {
-    final jump = widget.onJump;
-    final film = _layout?.picture;
-    if (jump == null || film == null || !_screen.isOpen) return;
-    final box = context.findRenderObject()! as RenderBox;
-    final origin = box.globalToLocal(chosen.place.topLeft);
-    _screen.leaveFor(chosen.time, position: _at);
-    setState(
-      () => _dive = (
-        chosen: (scene: chosen.scene, frame: chosen.frame, time: chosen.time, place: origin & chosen.place.size),
-        film: film,
-      ),
-    );
-    jump(chosen.time);
-  }
-
   /// Whether a remote or keyboard stands on something of the pause screen.
   bool get _hasFocus =>
       FocusManager.instance.primaryFocus?.context?.findAncestorWidgetOfExactType<_PausePart>() != null;
@@ -385,30 +291,14 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
                   ),
                 ),
               ),
-            if (_dive case final dive?)
-              Positioned.fill(
-                key: const ValueKey('dive'),
-                child: IgnorePointer(
-                  child: _Dive(
-                    key: ValueKey(dive.chosen.time),
-                    chosen: dive.chosen,
-                    film: dive.film,
-                    player: widget.player,
-                    onDone: () {
-                      if (mounted && _dive == dive) setState(() => _dive = null);
-                    },
-                  ),
-                ),
-              ),
             Positioned.fill(
               key: const ValueKey('player'),
               child: PauseScreenScope(
                 endTimeGone: wide ? _endTimeGone : null,
-                titleRoom: wide ? layout!.titleRoom(scenes: _hasScenes) : null,
-                scenes: wide ? _aside(_buildScenes(layout!)) : null,
+                titleRoom: wide ? layout!.titleRoom : null,
                 time: wide ? _aside(_buildTimeAtEnd(layout!)) : null,
                 extras: wide
-                    ? _aside(_buildExtras(closes: true, words: layout!.titleRoom() - layout.side >= _wordsWidth))
+                    ? _aside(_buildExtras(closes: true, words: layout!.titleRoom - layout.side >= _wordsWidth))
                     : null,
                 child: widget.child,
               ),
@@ -431,11 +321,6 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
     final below = layout.arrangement == PauseArrangement.below;
     final extras = layout.extras;
     return [
-      Positioned.fromRect(
-        key: const ValueKey('scenes'),
-        rect: layout.scenes,
-        child: _overVideo(shown: shown, child: _aside(_buildScenes(layout))),
-      ),
       if (extras != null) ...[
         Positioned(
           key: const ValueKey('time'),
@@ -460,7 +345,7 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
             shown: shown,
             child: _aside(
               Row(
-                crossAxisAlignment: below ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+                crossAxisAlignment: below ? CrossAxisAlignment.end : CrossAxisAlignment.center,
                 children: [
                   Expanded(child: _buildTime(layout)),
                   SizedBox(width: below ? 12 : 24),
@@ -489,26 +374,6 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
       ),
     ),
   );
-
-  Widget _buildScenes(PauseLayout layout) {
-    // Beside the time there is an end to them.
-    final scrolls = layout.timeShape != PauseTimeShape.end;
-    return Material(
-      type: MaterialType.transparency,
-      child: PauseScenes(
-        controller: _screen,
-        at: _at,
-        kept: _kept,
-        cardOf: layout.cardOf,
-        arrival: _arrival,
-        onChoose: widget.onJump == null ? null : _choose,
-        onLeave: _giveBackFocus,
-        scrolls: scrolls,
-        wordsInside: layout.arrangement == PauseArrangement.across,
-        padding: scrolls ? EdgeInsets.symmetric(horizontal: layout.side) : EdgeInsets.zero,
-      ),
-    );
-  }
 
   Widget _buildExtras({required bool closes, bool words = true}) => Material(
     type: MaterialType.transparency,
@@ -638,11 +503,11 @@ class _Surroundings extends StatelessWidget {
     stops: [0, 0.3, 0.55, 1],
   );
 
-  /// What the title, the scenes and the time stand on.
+  /// What the title and the time stand on.
   static const LinearGradient _ground = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0x00000308), Color(0x1F000308), Color(0x66000308), Color(0x99000308), Color(0xB3000308)],
+    colors: [Color(0x00000308), Color(0x0F000308), Color(0x2E000308), Color(0x57000308), Color(0x80000308)],
     stops: [0, 0.2, 0.45, 0.7, 1],
   );
 
@@ -667,7 +532,7 @@ class _Surroundings extends StatelessWidget {
                 Positioned(
                   left: 0,
                   right: 0,
-                  top: math.max(0, layout.top() - height * 0.16),
+                  top: math.max(0, layout.time.top - height * 0.1),
                   bottom: 0,
                   child: RasterizedGradient(gradient: _ground, fade: fade),
                 ),
@@ -713,96 +578,6 @@ class _CastShade extends StatelessWidget {
               ),
             ),
           ),
-        );
-      },
-    );
-  }
-}
-
-/// A chosen scene grows from its small picture to the size of the film, and
-/// gives way to the film once that is there.
-class _Dive extends StatefulWidget {
-  const _Dive({super.key, required this.chosen, required this.film, required this.player, required this.onDone});
-
-  final ChosenScene chosen;
-
-  /// Where the film's picture is.
-  final Rect film;
-  final Player player;
-  final VoidCallback onDone;
-
-  @override
-  State<_Dive> createState() => _DiveState();
-}
-
-class _DiveState extends State<_Dive> with TickerProviderStateMixin {
-  late final AnimationController _growth = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 340),
-  );
-  late final AnimationController _leaving = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 260),
-  );
-  late final CurvedAnimation _size = CurvedAnimation(parent: _growth, curve: Curves.easeInOutCubic);
-  StreamSubscription<void>? _restart;
-  Timer? _patience;
-  bool _landed = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _restart = widget.player.streams.playbackRestart.listen((_) => _land());
-    // The film can be slow to come; the player shows that itself.
-    _patience = Timer(const Duration(seconds: 8), _land);
-    unawaited(_growth.forward().then((_) => _leave()));
-  }
-
-  @override
-  void dispose() {
-    unawaited(_restart?.cancel());
-    _patience?.cancel();
-    _size.dispose();
-    _growth.dispose();
-    _leaving.dispose();
-    super.dispose();
-  }
-
-  void _land() {
-    _landed = true;
-    _leave();
-  }
-
-  void _leave() {
-    if (!mounted || !_landed || !_growth.isCompleted || _leaving.isAnimating) return;
-    unawaited(_leaving.forward().then((_) => widget.onDone()));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final chosen = widget.chosen;
-    return AnimatedBuilder(
-      animation: Listenable.merge([_size, _leaving]),
-      builder: (context, picture) {
-        final place = Rect.lerp(chosen.place, widget.film, _size.value)!;
-        return Stack(
-          children: [
-            Positioned.fromRect(
-              rect: place,
-              child: Opacity(
-                opacity: 1 - Curves.easeOut.transform(_leaving.value),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(10 * (1 - _size.value)),
-                  child: PauseScenePicture(
-                    scene: chosen.scene,
-                    frame: chosen.frame,
-                    size: place.size,
-                    quality: FilterQuality.high,
-                  ),
-                ),
-              ),
-            ),
-          ],
         );
       },
     );

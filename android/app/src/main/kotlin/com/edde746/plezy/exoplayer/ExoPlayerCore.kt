@@ -77,7 +77,6 @@ import com.edde746.plezy.shared.AudioFocusManager
 import com.edde746.plezy.shared.DeviceQuirks
 import com.edde746.plezy.shared.FlutterOverlayHelper
 import com.edde746.plezy.shared.FrameRateManager
-import com.edde746.plezy.shared.PictureCapture
 import com.edde746.plezy.shared.PlayerSurfaceHost
 import com.edde746.plezy.shared.SurfacePlayerCore
 import java.util.concurrent.Executors
@@ -4097,10 +4096,6 @@ class ExoPlayerCore(private val activity: Activity) :
         }
       }, 100)
     }
-  }
-
-  override fun capturePicture(longestSide: Int, onDone: (Map<String, Any>?) -> Unit) = activity.runOnUiThread {
-    PictureCapture.capture(surfaceView.takeUnless { disposing }, longestSide, onDone)
   }
 
   override fun updateFrame() {

@@ -6,7 +6,6 @@ import '../models.dart';
 import 'audio_rendering_mode.dart';
 import 'platform/player_android.dart';
 import 'player_native.dart';
-import 'player_picture.dart';
 import 'player_state.dart';
 import 'player_streams.dart';
 import 'platform/player_linux.dart';
@@ -14,7 +13,6 @@ import 'platform/player_windows.dart';
 import 'video_decoder_hold.dart';
 
 export 'player_base.dart';
-export 'player_picture.dart';
 export 'video_decoder_hold.dart';
 
 /// Abstract interface for the video player.
@@ -281,14 +279,6 @@ abstract class Player {
   /// window size. Call this when the layout changes (e.g., device rotation).
   /// On other platforms, this is a no-op.
   Future<void> updateFrame();
-
-  /// A small copy of the picture on screen, without subtitles, its longer side
-  /// at most [longestSide] pixels.
-  ///
-  /// Null while nothing is shown, and where the backend can't give one (Apple).
-  /// On mpv it waits for the picture that is due, so while the film plays it
-  /// takes up to the time one picture stays on screen.
-  Future<PlayerPicture?> capturePicture({int longestSide = 320});
 
   /// Whether this player's video output can currently carry HDR.
   ///

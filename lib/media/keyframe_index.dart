@@ -85,13 +85,6 @@ class KeyframeIndex {
     return (offset: _offsets[at], length: min(_largestStretch, bytes * needed ~/ time + _smallestStretch));
   }
 
-  /// Where to aim for the last keyframe at or before [time]. Null before the
-  /// first one.
-  Duration? lastBefore(Duration time) {
-    final next = _firstAfter((time - margin).inMilliseconds);
-    return next == 0 ? null : Duration(milliseconds: _timesMs[next - 1]) + margin;
-  }
-
   static const Duration _toGetGoing = Duration(milliseconds: 1200);
   static const int _smallestStretch = 256 * 1024;
   static const int _largestStretch = 8 * 1024 * 1024;
