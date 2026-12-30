@@ -56,6 +56,18 @@ class TimedTitle {
     List<String> genres = const [],
   }) : genres = [for (final genre in genres) commonServerName(genre)];
 
+  factory TimedTitle.of(MediaItem item) => TimedTitle(
+    id: item.id,
+    name: item.title ?? '',
+    kind: item.kind,
+    length: Duration(milliseconds: item.durationMs ?? 0),
+    position: Duration(milliseconds: item.viewOffsetMs ?? 0),
+    watched: item.isWatched,
+    rating: item.rating,
+    year: item.year,
+    genres: item.genres ?? const [],
+  );
+
   final String id;
   final String name;
   final MediaKind kind;
@@ -175,6 +187,63 @@ Duration? shortestFilm(Iterable<TimedTitle> titles, Mood mood) {
     if (shortest == null || title.left < shortest) shortest = title.left;
   }
   return shortest;
+}
+
+/// Titles to stand along an evening, each at the time it ends, in that order
+/// and at least [apart] from one another.
+///
+/// The first one chosen is the best that ends close to [around]; the others
+/// follow from there to both sides.
+List<TimePick> titlesAlong(
+  Iterable<MediaItem> titles, {
+  required Duration around,
+  required Duration apart,
+  required Duration most,
+  int seed = 0,
+}) {
+  final scores = <TimePick, double>{};
+  final names = <(String, int?)>{};
+  for (final item in titles) {
+    if (!item.isMovie && !item.isEpisode) continue;
+    final title = TimedTitle.of(item);
+    // The same film can be in two libraries, and a series is there once.
+    if (title.left > most || !names.add((foldTitle(item.grandparentTitle ?? title.name), title.year))) continue;
+    // One episode of it, not as many as there is time for.
+    if (TimePick.of(item, title.left) case final pick?) {
+      scores[pick] = _worth(title, 0, seed) - (title.watched ? 9 : 0);
+    }
+  }
+
+  TimePick? best(Duration from, Duration to) {
+    TimePick? found;
+    for (final MapEntry(key: pick, value: score) in scores.entries) {
+      if (pick.left < from || pick.left > to) continue;
+      if (found == null || score > scores[found]!) found = pick;
+    }
+    return found;
+  }
+
+  const reach = Duration(minutes: 15);
+  final first =
+      best(around - reach * 0.5, around) ??
+      best(around - reach, around) ??
+      best(Duration.zero, around) ??
+      best(around, most);
+  if (first == null) return const [];
+  final along = [first];
+  while (true) {
+    final from = along.last.left + apart;
+    final next = best(from, from + reach) ?? best(from, most);
+    if (next == null) break;
+    along.add(next);
+  }
+  while (true) {
+    final to = along.first.left - apart;
+    final next = best(to - reach, to) ?? best(Duration.zero, to);
+    if (next == null) break;
+    along.insert(0, next);
+  }
+  return along;
 }
 
 /// Finds what to watch in the time there is: films, and episodes where there

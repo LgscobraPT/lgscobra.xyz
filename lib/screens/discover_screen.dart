@@ -208,6 +208,17 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     return _heroItemsMemo = picked.values.toList();
   }
 
+  List<MediaItem> _timedTitlesMemo = const [];
+  (List<MediaItem>, List<MediaHub>)? _timedTitlesKey;
+
+  /// Everything on the page, to show something that ends on time.
+  List<MediaItem> get _timedTitles {
+    final key = (_onDeck, _hubs);
+    if (_timedTitlesKey == key) return _timedTitlesMemo;
+    _timedTitlesKey = key;
+    return _timedTitlesMemo = [..._onDeck, for (final hub in _hubs) ...hub.items];
+  }
+
   bool get _isHeroSectionVisible => _heroItems.isNotEmpty && context.settingsRead(SettingsService.showHeroSection);
 
   // Memoized on provider list identity (the provider always replaces _onDeck/
@@ -989,7 +1000,12 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                     child: SwipeInvite(titles: _hubs.expand((hub) => hub.items), clientFor: _getMediaClientForItem),
                   ),
 
-                if (_hubs.isNotEmpty) const SliverToBoxAdapter(child: ExcludeFocus(child: TimePickInvite())),
+                if (_hubs.isNotEmpty)
+                  SliverToBoxAdapter(
+                    child: ExcludeFocus(
+                      child: TimePickInvite(titles: _timedTitles, clientFor: _getMediaClientForItem),
+                    ),
+                  ),
 
                 SliverToBoxAdapter(
                   child: ExcludeFocus(

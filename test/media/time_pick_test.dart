@@ -234,4 +234,78 @@ void main() {
       expect(TimePicker(source: server, titles: server.titles).pick(available: evening), throwsStateError);
     });
   });
+
+  group('titlesAlong', () {
+    MediaItem title(
+      String id,
+      int minutes, {
+      double rating = 7,
+      int position = 0,
+      bool watched = false,
+      String? name,
+    }) => testMediaItem(
+      id: id,
+      title: name ?? 'Film $id',
+      rating: rating,
+      viewCount: watched ? 1 : null,
+      durationMs: Duration(minutes: minutes).inMilliseconds,
+      viewOffsetMs: position == 0 ? null : Duration(minutes: position).inMilliseconds,
+    );
+    List<String> along(List<MediaItem> titles, {int around = 90, int apart = 25, int most = 210}) => [
+      for (final pick in titlesAlong(
+        titles,
+        around: Duration(minutes: around),
+        apart: Duration(minutes: apart),
+        most: Duration(minutes: most),
+      ))
+        pick.item.id,
+    ];
+
+    test('stand in the order they end, with room between them', () {
+      final titles = [for (var minutes = 40; minutes <= 240; minutes += 5) title('$minutes', minutes)];
+      final picks = titlesAlong(
+        titles,
+        around: const Duration(minutes: 90),
+        apart: const Duration(minutes: 25),
+        most: const Duration(minutes: 210),
+      );
+      expect(picks.length, greaterThan(4));
+      for (final (i, pick) in picks.indexed.skip(1)) {
+        expect(pick.left - picks[i - 1].left, greaterThanOrEqualTo(const Duration(minutes: 25)));
+      }
+      expect(picks.last.left, lessThanOrEqualTo(const Duration(minutes: 210)));
+      expect(picks.where((pick) => pick.left.inMinutes > 82 && pick.left.inMinutes <= 90), hasLength(1));
+    });
+
+    test('a better one stands for its part of the evening, one already seen only without another', () {
+      expect(along([title('plain', 88, rating: 5), title('good', 87, rating: 9)]), ['good']);
+      expect(along([title('seen', 88, rating: 9, watched: true), title('new', 86, rating: 5)]), ['new']);
+      expect(along([title('seen', 88, watched: true)]), ['seen']);
+    });
+
+    test('one that was started stands where what is left of it ends', () {
+      expect(along([title('long', 150, position: 65), title('hour', 60)]), ['hour', 'long']);
+    });
+
+    test('the same film and the same series are there once', () {
+      expect(along([title('a', 60, name: 'Twin'), title('b', 90, name: 'Twin')]), hasLength(1));
+      expect(along([_episode('s', 24), _episode('s', 50), title('film', 90)]), ['next-s', 'film']);
+    });
+
+    test('an episode counts once, however much time there is', () {
+      final picks = titlesAlong(
+        [_episode('s', 24)],
+        around: const Duration(minutes: 90),
+        apart: const Duration(minutes: 25),
+        most: const Duration(minutes: 210),
+      );
+      expect(picks.single.left, const Duration(minutes: 24));
+      expect(picks.single.episodes, 1);
+    });
+
+    test('without a length, or without anything, there is nothing', () {
+      expect(along([testMediaItem(id: 'x', title: 'X')]), isEmpty);
+      expect(along(const []), isEmpty);
+    });
+  });
 }

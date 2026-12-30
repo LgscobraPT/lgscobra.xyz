@@ -2,6 +2,11 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.48.0
+
+- "How much time do you have?" on Home has a new look. In place of the grey boxes there is one evening, from now on, with pictures of titles from your server standing where each of them ends.
+- Point at a picture and it lights up, with its name and the time it ends. A click opens the page you know, with that title already on it. On a phone, slide along the line and let go.
+
 ## 2.47.1
 
 - The "Yes or no?" pile on the Requests page no longer runs out. It goes on through tens of thousands of movies, series and anime, first the popular, well rated and new ones, then every genre.
