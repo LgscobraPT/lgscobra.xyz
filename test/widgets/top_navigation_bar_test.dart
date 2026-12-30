@@ -13,7 +13,6 @@ import 'package:plezy/providers/hidden_libraries_provider.dart';
 import 'package:plezy/providers/libraries_provider.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/watch_together/providers/watch_together_provider.dart';
-import 'package:plezy/widgets/language_switch.dart';
 import 'package:plezy/widgets/top_navigation_bar.dart';
 import 'package:provider/provider.dart';
 
@@ -114,7 +113,6 @@ void main() {
   for (final width in [420.0, 700.0, 960.0, 1100.0]) {
     testWidgets('every place can be reached at $width wide', (tester) async {
       final picked = await pumpBar(tester, width);
-      expect(find.byType(LanguageSwitch).hitTestable(), findsOneWidget);
       const places = ['Home', 'Anime', 'Films', 'Series', 'Downloads'];
       bool pressable(String name) => find.text(name).hitTestable().evaluate().isNotEmpty;
       final inBar = places.where(pressable).toSet();
@@ -128,14 +126,13 @@ void main() {
     });
   }
 
-  testWidgets('going to the bar lands on Home, not on the language switch before it', (tester) async {
+  testWidgets('going to the bar lands on Home', (tester) async {
     final picked = await pumpBar(tester, 1900);
     tester.state<TopNavigationBarState>(find.byType(TopNavigationBar)).focusHomeItem();
     await tester.pump();
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
     expect(picked, ['discover']);
-    expect(LocaleSettings.currentLocale, AppLocale.en);
   });
 
   testWidgets('the number of new episodes shows once, also with the watchlist in the menu', (tester) async {

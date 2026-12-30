@@ -13,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Zwiastuny na stronach tytułów",
-    "autoplayTrailersHint": "Odtwarzaj fragment lub zwiastun na obrazie po otwarciu filmu, serialu lub anime",
-    "switchLanguage": ""
+    "autoplayTrailersHint": "Odtwarzaj fragment lub zwiastun na obrazie po otwarciu filmu, serialu lub anime"
   },
   "app": {
     "title": "lgscobra.xyz"

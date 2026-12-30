@@ -13,8 +13,7 @@
     "postersFailed": "O servidor não aceitou a alteração.",
     "signInPage": "Página de login",
     "autoplayTrailers": "Trailers nas páginas dos títulos",
-    "autoplayTrailersHint": "Reproduzir um trecho ou o trailer na imagem ao abrir um filme, uma série ou um anime",
-    "switchLanguage": "Alternar entre inglês e português"
+    "autoplayTrailersHint": "Reproduzir um trecho ou o trailer na imagem ao abrir um filme, uma série ou um anime"
   },
   "app": {
     "title": "lgscobra.xyz"

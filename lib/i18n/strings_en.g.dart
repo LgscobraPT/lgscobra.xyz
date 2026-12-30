@@ -152,9 +152,6 @@ class Translations$cinema$en {
 
 	/// en: 'Play a clip or the trailer in the picture when you open a film, series or anime'
 	String get autoplayTrailersHint => 'Play a clip or the trailer in the picture when you open a film, series or anime';
-
-	/// en: 'Switch between English and Portuguese'
-	String get switchLanguage => 'Switch between English and Portuguese';
 }
 
 // Path: app
@@ -8921,7 +8918,6 @@ extension on Translations {
 			'cinema.signInPage' => 'Sign-in page',
 			'cinema.autoplayTrailers' => 'Trailers on title pages',
 			'cinema.autoplayTrailersHint' => 'Play a clip or the trailer in the picture when you open a film, series or anime',
-			'cinema.switchLanguage' => 'Switch between English and Portuguese',
 			'app.title' => 'lgscobra.xyz',
 			'appIcon.title' => 'App icon',
 			'appIcon.defaultIcon' => 'Default',
@@ -9419,9 +9415,9 @@ extension on Translations {
 			'settings.scopeSyncOffsets' => 'Audio & Subtitle Sync',
 			'settings.playerScopeOff' => 'Don\'t save',
 			'settings.playerScopeGlobal' => 'Everywhere',
+			'settings.playerScopeLibrary' => 'Per library',
 			_ => null,
 		} ?? switch (path) {
-			'settings.playerScopeLibrary' => 'Per library',
 			'settings.playerScopeTitle' => 'Per show or movie',
 			'settings.exportDialogTitle' => 'Export lgscobra.xyz settings',
 			'themeEditor.builtIn' => 'Built-in',
@@ -9933,9 +9929,9 @@ extension on Translations {
 			'profiles.connectionDefault' => 'Default',
 			'profiles.connectionAs' => ({required Object displayName}) => 'as ${displayName}',
 			'profiles.makeDefault' => 'Make default',
+			'profiles.removeConnection' => 'Remove',
 			_ => null,
 		} ?? switch (path) {
-			'profiles.removeConnection' => 'Remove',
 			'profiles.profileRenamed' => 'Profile renamed.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Add to ${displayName}',
 			'profiles.borrowExplain' => 'Borrow another profile\'s connection. PIN-protected profiles require a PIN.',
@@ -10447,9 +10443,9 @@ extension on Translations {
 			'watchlist.connectTitle' => 'Turn on requests',
 			'watchlist.connectMessage' => ({required Object user}) => 'To ask for titles, confirm the password of ${user} once.',
 			'watchlist.connectAction' => 'Turn on',
+			'watchlist.connectFailed' => 'Requests could not be reached. Try again.',
 			_ => null,
 		} ?? switch (path) {
-			'watchlist.connectFailed' => 'Requests could not be reached. Try again.',
 			'watchlist.connectNeeded' => 'Searching beyond the server needs requests to be turned on.',
 			'watchlist.importTitle' => 'Import a list',
 			'watchlist.importIntro' => 'Bring what you want to watch from another site. Your list there stays as it is.',
@@ -10961,9 +10957,9 @@ extension on Translations {
 			'downloads.syncRuleSignInRequired' => 'Sign in required',
 			'downloads.syncRuleAccessDenied' => 'Access denied',
 			'downloads.syncRuleNotAvailableForProfile' => 'Not available for current profile',
+			'downloads.syncRuleUnknownServer' => 'Unknown server',
 			_ => null,
 		} ?? switch (path) {
-			'downloads.syncRuleUnknownServer' => 'Unknown server',
 			'downloads.syncRuleListCreated' => 'Sync rule created',
 			'downloads.backgroundWarning.bannerBlocked' => 'Downloads will stop when you leave the app',
 			'downloads.backgroundWarning.bannerDegraded' => 'Background downloads may be limited',

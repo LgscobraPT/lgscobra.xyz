@@ -13,8 +13,7 @@
     "postersFailed": "",
     "signInPage": "",
     "autoplayTrailers": "Tráileres en las fichas",
-    "autoplayTrailersHint": "Reproducir un fragmento o el tráiler en la imagen al abrir una película, serie o anime",
-    "switchLanguage": ""
+    "autoplayTrailersHint": "Reproducir un fragmento o el tráiler en la imagen al abrir una película, serie o anime"
   },
   "app": {
     "title": "lgscobra.xyz"

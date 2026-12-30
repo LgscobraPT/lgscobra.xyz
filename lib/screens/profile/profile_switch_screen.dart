@@ -20,7 +20,6 @@ import '../../theme/aurora.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/navigation_transitions.dart';
 import '../../widgets/app_icon.dart';
-import '../../widgets/language_switch.dart';
 import 'pin_screen.dart';
 import 'profile_editor_screen.dart';
 import 'viewer_accounts.dart';
@@ -244,17 +243,9 @@ class _ProfileSwitchScreenState extends State<ProfileSwitchScreen> with MountedS
                             ),
                           ),
                         ),
-                      // Beside the back button; without one it has the corner.
-                      if (!widget.requireSelection)
-                        const Positioned(
-                          top: 12 + (44 - LanguageSwitch.height) / 2,
-                          left: 12 + 44 + 14,
-                          child: LanguageSwitch(),
-                        ),
                     ],
                   ),
                 ),
-                if (widget.requireSelection) const LanguageSwitchCorner(),
               ],
             ),
           ),

@@ -34,8 +34,7 @@ class LanguageReveal extends StatefulWidget {
     final host = context.findAncestorStateOfType<_LanguageRevealState>();
     if (host == null) return _apply(context, locale);
     final box = context.findRenderObject();
-    final origin = box is RenderBox && box.hasSize ? box.localToGlobal(Offset.zero) & box.size : null;
-    await host._switchTo(locale, origin: origin, corners: corners);
+    await host._switchTo(locale, from: box is RenderBox && box.hasSize ? box : null, corners: corners);
   }
 
   static Future<void> _apply(BuildContext context, AppLocale locale) async {
@@ -76,7 +75,7 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
     super.dispose();
   }
 
-  Future<void> _switchTo(AppLocale locale, {Rect? origin, Radius? corners}) async {
+  Future<void> _switchTo(AppLocale locale, {RenderBox? from, Radius? corners}) async {
     if (_switching) return;
     _switching = true;
     try {
@@ -88,10 +87,15 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
         // the page still while the one for the wave is on its way.
         final still = _takeStill();
         final ready = _takePicture();
+        final page = _page;
+        // On the page itself, which a television shows enlarged.
+        final origin = from == null || page == null || !from.attached
+            ? null
+            : MatrixUtils.transformRect(from.getTransformTo(page), Offset.zero & from.size);
         setState(() {
           _before = still;
-          _fromRight = origin != null && origin.center.dx > MediaQuery.sizeOf(context).width / 2;
-          _inFront = origin == null || corners == null ? null : RRect.fromRectAndRadius(_onPage(origin), corners);
+          _fromRight = origin != null && origin.center.dx > page!.size.width / 2;
+          _inFront = origin == null || corners == null ? null : RRect.fromRectAndRadius(origin, corners);
         });
         final before = await ready;
         if (!mounted) {
@@ -127,11 +131,6 @@ class _LanguageRevealState extends State<LanguageReveal> with SingleTickerProvid
         }
       }
     }
-  }
-
-  Rect _onPage(Rect global) {
-    final page = _pageKey.currentContext?.findRenderObject();
-    return page is RenderBox ? page.globalToLocal(global.topLeft) & global.size : global;
   }
 
   RenderRepaintBoundary? get _page {
