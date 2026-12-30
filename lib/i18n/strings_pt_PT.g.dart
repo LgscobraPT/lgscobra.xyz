@@ -1319,8 +1319,16 @@ class _Translations$profiles$pt_PT extends Translations$profiles$pt {
 	@override String get pickOwnPhoto => 'Usar uma foto minha';
 	@override String get photoCharacters => 'Personagens';
 	@override String get photoTitles => 'Filmes e séries';
-	@override String get photoSymbols => 'Símbolos';
-	@override String get photosUnavailable => 'Não foi possível carregar as imagens do servidor.';
+	@override String get photoActors => 'Atores';
+	@override String get photoDrawings => 'Desenhos';
+	@override String get photoFromFilms => 'Dos filmes';
+	@override String get photoFromSeries => 'Das séries';
+	@override String get photoFromAnimation => 'Da animação';
+	@override String get photoHeroes => 'Heróis e monstros';
+	@override String get photoAnimals => 'Animais';
+	@override String get photoFaces => 'Caras';
+	@override String get photoThings => 'Cinema, comida e outras coisas';
+	@override String get photosUnavailable => 'Não foi possível carregar estas imagens.';
 	@override String get photoUnreadable => 'Não foi possível ler esse ficheiro como foto.';
 	@override String get saveFailed => 'Não foi possível guardar o perfil.';
 	@override String deleteViewerMessage({required Object displayName}) => 'Eliminar ${displayName} e tudo o que já viu?';
@@ -5427,8 +5435,16 @@ extension on TranslationsPtPt {
 			'profiles.pickOwnPhoto' => 'Usar uma foto minha',
 			'profiles.photoCharacters' => 'Personagens',
 			'profiles.photoTitles' => 'Filmes e séries',
-			'profiles.photoSymbols' => 'Símbolos',
-			'profiles.photosUnavailable' => 'Não foi possível carregar as imagens do servidor.',
+			'profiles.photoActors' => 'Atores',
+			'profiles.photoDrawings' => 'Desenhos',
+			'profiles.photoFromFilms' => 'Dos filmes',
+			'profiles.photoFromSeries' => 'Das séries',
+			'profiles.photoFromAnimation' => 'Da animação',
+			'profiles.photoHeroes' => 'Heróis e monstros',
+			'profiles.photoAnimals' => 'Animais',
+			'profiles.photoFaces' => 'Caras',
+			'profiles.photoThings' => 'Cinema, comida e outras coisas',
+			'profiles.photosUnavailable' => 'Não foi possível carregar estas imagens.',
 			'profiles.photoUnreadable' => 'Não foi possível ler esse ficheiro como foto.',
 			'profiles.saveFailed' => 'Não foi possível guardar o perfil.',
 			'profiles.deleteViewerMessage' => ({required Object displayName}) => 'Eliminar ${displayName} e tudo o que já viu?',
@@ -5889,6 +5905,8 @@ extension on TranslationsPtPt {
 			'watchlist.import' => 'Importar uma lista',
 			'watchlist.anime' => 'Anime',
 			'watchlist.onServer' => 'Prontos a ver',
+			_ => null,
+		} ?? switch (path) {
 			'watchlist.notOnServer' => 'Ainda não estão no servidor',
 			'watchlist.availableNow' => 'No servidor',
 			'watchlist.empty' => 'A tua lista está vazia',
@@ -5897,8 +5915,6 @@ extension on TranslationsPtPt {
 			'watchlist.checkFailed' => 'Não foi possível consultar o servidor, por isso o que já lá está não aparece assinalado.',
 			'watchlist.searchHint' => 'Procurar qualquer filme, série ou anime',
 			'watchlist.trending' => 'Populares neste momento',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.searchFailed' => 'A pesquisa não funcionou. Tenta outra vez.',
 			'watchlist.alreadyRequested' => 'Alguém já pediu este título.',
 			'watchlist.requestNotAllowed' => 'A tua conta não pode pedir títulos.',
@@ -6403,6 +6419,8 @@ extension on TranslationsPtPt {
 			'downloads.keepSynced' => 'Manter sincronizado',
 			'downloads.downloadOnce' => 'Transferir uma vez',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Manter ${count} episódios não vistos',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Editar regra de sincronização',
 			'downloads.removeSyncRule' => 'Remover regra de sincronização',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => 'Parar de sincronizar "${title}"? Os episódios transferidos serão mantidos.',
@@ -6411,8 +6429,6 @@ extension on TranslationsPtPt {
 			'downloads.deleteSyncRuleDownloadsDescription' => 'As transferências usadas por outra regra de sincronização ou perfil serão mantidas.',
 			'downloads.syncRuleCreated' => ({required Object count}) => 'Regra de sincronização criada — a manter ${count} episódios não vistos',
 			'downloads.syncRuleUpdated' => 'Regra de sincronização atualizada',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.syncRuleRemoved' => 'Regra de sincronização removida',
 			'downloads.syncRuleAndDownloadsRemoved' => 'Regra de sincronização e transferências associadas removidas',
 			'downloads.syncRuleCleanupBusy' => 'As regras de sincronização estão a ser atualizadas. Tente novamente daqui a pouco.',
@@ -6917,6 +6933,8 @@ extension on TranslationsPtPt {
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Abrir como ${name}',
 			'deepLinks.copy' => 'Copiar',
 			'deepLinks.copied' => 'Link copiado',
+			_ => null,
+		} ?? switch (path) {
 			'discord.browsing' => 'A escolher o que ver',
 			'discord.inRoom' => 'Ver juntos',
 			'discord.waitingForFriends' => 'À espera que os amigos entrem',
@@ -6925,8 +6943,6 @@ extension on TranslationsPtPt {
 			'discord.join' => 'Entrar e ver juntos',
 			'discord.offerTitle' => 'Mostrar no Discord o que está a ver?',
 			'discord.offer' => 'Com a aplicação aberta, o seu estado no Discord mostra o título e a capa, em que ponto vai e a que horas termina. Numa sala de Ver juntos tem também um botão para entrar, para quem conseguir ver o seu estado. Pode mudar isto em qualquer altura nas Definições, em Serviços.',
-			_ => null,
-		} ?? switch (path) {
 			'discord.offerAccept' => 'Mostrar',
 			'yearReview.title' => 'O teu ano',
 			'yearReview.yours' => ({required Object year}) => 'O teu ${year}',

@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 import '../utils/initials_palette.dart';
-import '../utils/media_image_helper.dart';
 import '../widgets/app_icon.dart';
+import 'avatar_cut.dart';
 import 'builtin_avatar.dart';
 import 'profile.dart';
 
@@ -83,17 +83,17 @@ class ProfileAvatar extends StatelessWidget {
     if (thumb != null) {
       final builtin = BuiltinAvatar.parse(thumb);
       if (builtin != null) return BuiltinAvatarImage(avatar: builtin, size: size);
-      return Image(
-        image: _pictureAt(thumb, memCacheSize),
-        fit: BoxFit.cover,
-        // Portraits and posters keep the face, which sits in the upper part.
-        alignment: const Alignment(0, -0.7),
-        errorBuilder: (context, error, stackTrace) => _initialFallback(theme, p),
-        frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
-          if (wasSynchronouslyLoaded || frame != null) return child;
-          return _initialFallback(theme, p);
-        },
-      );
+      if (ownPhoto(thumb) case final photo?) {
+        return Image(
+          image: photo,
+          fit: BoxFit.cover,
+          filterQuality: FilterQuality.medium,
+          errorBuilder: (_, _, _) => _initialFallback(theme, p),
+          frameBuilder: (_, child, frame, wasSynchronouslyLoaded) =>
+              wasSynchronouslyLoaded || frame != null ? child : _initialFallback(theme, p),
+        );
+      }
+      return AvatarPicture(thumb, size: size, pixels: memCacheSize, placeholder: _initialFallback(theme, p));
     }
     return _initialFallback(theme, p);
   }
@@ -105,9 +105,6 @@ class ProfileAvatar extends StatelessWidget {
     return thumb != null && thumb.isNotEmpty ? thumb : null;
   }
 
-  static ImageProvider _pictureAt(String thumb, int pixels) =>
-      ownPhoto(thumb) ?? MediaImageHelper.serverArtworkProvider(imageUrl: thumb, memWidth: pixels, memHeight: pixels);
-
   /// Loads the picture of [profile] ahead of a [ProfileAvatar] with the same
   /// [decodeSize], which then has it from its first frame.
   static Future<void> preload(
@@ -117,10 +114,11 @@ class ProfileAvatar extends StatelessWidget {
     required double decodeSize,
   }) async {
     final thumb = _thumbOf(profile, avatarUrl);
-    if (thumb == null || BuiltinAvatar.parse(thumb) != null) return;
+    if (thumb == null) return;
     final pixels = (decodeSize * MediaQuery.devicePixelRatioOf(context)).round();
+    final picture = BuiltinAvatar.parse(thumb)?.picture ?? ownPhoto(thumb) ?? AvatarPicture.provider(thumb, pixels);
     // Without the picture the avatar shows the initial, as it always does.
-    await precacheImage(_pictureAt(thumb, pixels), context, onError: (_, _) {});
+    await precacheImage(picture, context, onError: (_, _) {});
   }
 
   static const _photoScheme = 'data:image/png;base64,';
