@@ -179,7 +179,7 @@
     "now": "Atualizar agora",
     "notes": "Novidades",
     "downloading": "Baixando… ${percent}%",
-    "installing": "Instalando… O app já volta.",
+    "installing": "Instalando…",
     "failed": "Não foi possível instalar a atualização. Você também pode baixá-la no GitHub.",
     "openPage": "Abrir o GitHub",
     "latestVersion": "Você está na versão mais recente",

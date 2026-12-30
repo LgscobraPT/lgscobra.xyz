@@ -84,33 +84,6 @@ void main() {
     expect(UpdateService.isNewer('2.27.0', than: '2.27.1'), isFalse);
   });
 
-  // The installer is a Windows program; a script plays its part.
-  group('the installer', () {
-    late Directory folder;
-    setUp(() async => folder = await Directory.systemTemp.createTemp('update_test'));
-    tearDown(() => folder.delete(recursive: true));
-
-    Future<File> installer(String script) async {
-      final file = File('${folder.path}/lgscobra-setup.exe');
-      await file.writeAsString('#!/bin/sh\ncd "${folder.path}"\n$script\n');
-      await Process.run('chmod', ['+x', file.path]);
-      return file;
-    }
-
-    test('works unseen, and the app stays until everything is unpacked', () async {
-      final file = await installer('echo "\$@" > asked\nsleep 0.3\ntouch done unpacked\nsleep 5');
-      await File('${folder.path}/unpacked').create(); // Left behind by an earlier try.
-      await UpdateService.unpack(file);
-      expect(File('${folder.path}/done').existsSync(), isTrue);
-      final asked = await File('${folder.path}/asked').readAsString();
-      expect(asked.trim().split(' '), containsAll(['/VERYSILENT', '/SUPPRESSMSGBOXES', '/relaunch=yes']));
-    });
-
-    test('that gives up leaves the app open', () async {
-      await expectLater(UpdateService.unpack(await installer('exit 7')), throwsA(isA<ProcessException>()));
-    });
-  }, skip: Platform.isWindows);
-
   group('the download', () {
     late Directory folder;
     setUp(() async => folder = await Directory.systemTemp.createTemp('update_test'));

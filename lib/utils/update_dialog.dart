@@ -74,8 +74,8 @@ class _UpdateDialogState extends State<_UpdateDialog> {
           }
         },
       );
-      // Windows is closing the app, and the page behind this would flash up.
-      if (mounted && !Platform.isWindows) Navigator.of(context).pop();
+      // On Windows the app is closing by now; Android shows its own page.
+      if (mounted) Navigator.of(context).pop();
     } catch (error, stackTrace) {
       if (download.isAborted) return;
       appLogger.w('Update not installed', error: error, stackTrace: stackTrace);
@@ -137,15 +137,7 @@ class _UpdateDialogState extends State<_UpdateDialog> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                AnimatedSize(
-                  duration: tk.normal,
-                  curve: Curves.easeOutCubic,
-                  alignment: Alignment.topCenter,
-                  child: Column(
-                    crossAxisAlignment: .stretch,
-                    children: downloading ? _buildProgress(tk) : _buildActions(),
-                  ),
-                ),
+                if (downloading) ..._buildProgress(tk) else ..._buildActions(),
               ],
             ),
           ),
@@ -205,15 +197,12 @@ class _UpdateDialogState extends State<_UpdateDialog> {
       textAlign: TextAlign.center,
       style: TextStyle(fontSize: 14, color: tk.textMuted),
     ),
-    // The installer cannot be stopped halfway.
-    if (_progress < 1) ...[
-      const SizedBox(height: 12),
-      FocusableButton(
-        useBackgroundFocus: true,
-        autofocus: true,
-        onPressed: _close,
-        child: GlassButton(onPressed: _close, size: 44, child: Text(t.common.cancel)),
-      ),
-    ],
+    const SizedBox(height: 12),
+    FocusableButton(
+      useBackgroundFocus: true,
+      autofocus: true,
+      onPressed: _close,
+      child: GlassButton(onPressed: _close, size: 44, child: Text(t.common.cancel)),
+    ),
   ];
 }

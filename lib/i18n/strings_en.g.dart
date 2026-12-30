@@ -516,8 +516,8 @@ class Translations$update$en {
 	/// en: 'Downloading… ${percent}%'
 	String downloading({required Object percent}) => 'Downloading… ${percent}%';
 
-	/// en: 'Installing… The app will be right back.'
-	String get installing => 'Installing… The app will be right back.';
+	/// en: 'Installing…'
+	String get installing => 'Installing…';
 
 	/// en: 'The update could not be installed. You can also get it from GitHub.'
 	String get failed => 'The update could not be installed. You can also get it from GitHub.';
@@ -9296,7 +9296,7 @@ extension on Translations {
 			'update.now' => 'Update now',
 			'update.notes' => 'What\'s new',
 			'update.downloading' => ({required Object percent}) => 'Downloading… ${percent}%',
-			'update.installing' => 'Installing… The app will be right back.',
+			'update.installing' => 'Installing…',
 			'update.failed' => 'The update could not be installed. You can also get it from GitHub.',
 			'update.openPage' => 'Open GitHub',
 			'update.latestVersion' => 'You are on the latest version',
