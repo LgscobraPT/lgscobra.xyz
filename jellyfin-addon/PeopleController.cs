@@ -69,7 +69,9 @@ public sealed class PeopleController(PeopleReader reader, Presence presence, IAu
             return Forbid();
         }
 
-        presence.Put(user.Id, device, here, reader.Speaker(user, here.Profile).Profile);
+        var profile = reader.Speaker(user, here.Profile).Profile;
+        presence.Put(user.Id, device, here, profile);
+        reader.Tell(user, device, here, profile);
         return NoContent();
     }
 

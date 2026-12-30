@@ -1312,8 +1312,16 @@ class Translations$profiles$pt extends Translations$profiles$en {
 	@override String get pickOwnPhoto => 'Usar uma foto minha';
 	@override String get photoCharacters => 'Personagens';
 	@override String get photoTitles => 'Filmes e séries';
-	@override String get photoSymbols => 'Símbolos';
-	@override String get photosUnavailable => 'Não foi possível carregar as imagens do servidor.';
+	@override String get photoActors => 'Atores';
+	@override String get photoDrawings => 'Desenhos';
+	@override String get photoFromFilms => 'Dos filmes';
+	@override String get photoFromSeries => 'Das séries';
+	@override String get photoFromAnimation => 'Da animação';
+	@override String get photoHeroes => 'Heróis e monstros';
+	@override String get photoAnimals => 'Animais';
+	@override String get photoFaces => 'Caras';
+	@override String get photoThings => 'Cinema, comida e outras coisas';
+	@override String get photosUnavailable => 'Não foi possível carregar estas imagens.';
 	@override String get photoUnreadable => 'Não foi possível ler esse arquivo como foto.';
 	@override String get saveFailed => 'Não foi possível salvar o perfil.';
 	@override String deleteViewerMessage({required Object displayName}) => 'Excluir ${displayName} e tudo o que já assistiu?';
@@ -2824,7 +2832,6 @@ class Translations$people$pt extends Translations$people$en {
 	@override String get watchingNow => 'Assistindo agora';
 	@override String get everyone => 'Todo mundo';
 	@override String get nobodyWatching => 'Ninguém mais está assistindo agora.';
-	@override String open({required Object name}) => 'Abrir o perfil de ${name}';
 	@override String onAccount({required Object name}) => 'Na conta de ${name}';
 	@override String listening({required Object title}) => 'Ouvindo ${title}';
 	@override String get watchingSomething => 'Assistindo a alguma coisa';
@@ -2845,8 +2852,6 @@ class Translations$people$pt extends Translations$people$en {
 	@override String get notice => 'Todo mundo neste servidor agora pode ver o que você assiste. Você pode desativar aqui.';
 	@override String get noticeShort => 'Seu perfil agora é público. Você pode desativar em Amigos.';
 	@override String since({required Object date}) => 'Assistindo desde ${date}';
-	@override String get inTotal => 'assistidas no total';
-	@override String get thisWeek => 'nos últimos 7 dias';
 	@override String get films => 'filmes';
 	@override String get episodes => 'episódios';
 	@override String get series => 'Séries';
@@ -2855,7 +2860,6 @@ class Translations$people$pt extends Translations$people$en {
 	@override String get recent => 'Assistidos há pouco';
 	@override String get both => 'Vocês dois assistiram';
 	@override String get favorites => 'Favoritos';
-	@override String get months => 'Últimos 12 meses';
 	@override String get genres => 'O que mais assiste';
 	@override String seeTitle({required Object title}) => 'Ir para ${title}';
 	@override String get emptyProfile => 'Ainda não há nada aqui';
@@ -2873,6 +2877,77 @@ class Translations$people$pt extends Translations$people$en {
 	@override String get setUpFailed => 'Não foi possível instalar o complemento. Veja se o servidor tem acesso à internet e tente de novo.';
 	@override String get setUpLate => 'O Jellyfin ainda não voltou. Veja o servidor e tente de novo.';
 	@override String get setUpDone => 'Os perfis estão ativados';
+	@override String get newer => 'Mais recente';
+	@override String get older => 'Mais antigo';
+	@override String get takeOff => 'Tirar do meu perfil';
+	@override String takenOff({required Object title}) => '${title} saiu do seu perfil';
+	@override String get putBack => 'Repor';
+	@override String get notTakenOff => 'Não foi possível salvar. Tente de novo.';
+	@override String picksOf({required Object name}) => 'Escolhas de ${name}';
+	@override String get myPicks => 'Suas escolhas';
+	@override String get addPicks => 'Coloque aqui até quatro títulos que digam quem você é.';
+	@override String filmCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} filme',
+		other: '${n} filmes',
+	);
+	@override String seriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} série',
+		other: '${n} séries',
+	);
+	@override String behind({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'Você está 1 episódio atrás',
+		other: 'Você está ${n} episódios atrás',
+	);
+	@override String ahead({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'Você está 1 episódio à frente',
+		other: 'Você está ${n} episódios à frente',
+	);
+	@override String get even => 'Você viu os mesmos episódios';
+	@override String get notStarted => 'Você ainda não começou';
+	@override String pair({required Object name}) => 'Você e ${name}';
+	@override String get alike => 'parecidos';
+	@override String bothLike({required Object genres}) => 'Ambos veem muito ${genres}.';
+	@override String inCommon({required Object what}) => '${what} em comum.';
+	@override String and({required Object list, required Object last}) => '${list} e ${last}';
+	@override String tips({required Object name}) => '${name} já viu, você ainda não';
+	@override String nonstop({required Object time}) => 'São ${time} sem parar.';
+	@override String get clock => 'Hora do dia';
+	@override String get earlyBird => 'Madrugador';
+	@override String get dayViewer => 'Pessoa da tarde';
+	@override String get eveningViewer => 'Pessoa da noite';
+	@override String get nightOwl => 'Coruja';
+	@override String get year => 'O último ano';
+	@override String longestDay({required Object date, required Object time}) => 'Dia mais longo: ${date}, ${time}';
+	@override String inARow({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '1 dia seguido',
+		other: '${n} dias seguidos',
+	);
+	@override String onDay({required Object date, required Object time}) => '${date}: ${time}';
+	@override String nothingOn({required Object date}) => '${date}: nada';
+	@override String get update => 'Atualizar';
+	@override String get updateReady => 'Há mais para ver aqui';
+	@override String get updateHint => 'O extra no seu servidor precisa de uma atualização. O Jellyfin reinicia, e o que estiver tocando para por cerca de um minuto.';
+	@override String get updateQuestion => 'Atualizar os perfis?';
+	@override String get updateDone => 'Os perfis estão atualizados';
+	@override String get unfinished => 'Não terminou';
+	@override String hoursWatched({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'hora assistida',
+		other: 'horas assistidas',
+	);
+	@override String minutesWatched({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'minuto assistido',
+		other: 'minutos assistidos',
+	);
+	@override String hoursThisWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'hora nos últimos 7 dias',
+		other: 'horas nos últimos 7 dias',
+	);
+	@override String get showAll => 'Mostrar todas';
+	@override String minutesThisWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'minuto nos últimos 7 dias',
+		other: 'minutos nos últimos 7 dias',
+	);
+	@override late final Translations$people$look$pt look = Translations$people$look$pt.internal(_root);
 }
 
 // Path: badges
@@ -3909,6 +3984,40 @@ class Translations$finishLine$when$pt extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => 'em ${date}';
 	@override String get today => 'hoje';
 	@override String get tomorrow => 'amanhã';
+}
+
+// Path: people.look
+class Translations$people$look$pt extends Translations$people$look$en {
+	Translations$people$look$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Deixe com a sua cara';
+	@override String get open => 'Personalizar';
+	@override String get line => 'Uma frase sobre você';
+	@override String get lineHint => 'Diga o que quiser';
+	@override String get light => 'Cor';
+	@override String get appLight => 'A do aplicativo';
+	@override String get teal => 'Verde-azulado';
+	@override String get green => 'Verde';
+	@override String get amber => 'Âmbar';
+	@override String get orange => 'Laranja';
+	@override String get red => 'Vermelho';
+	@override String get pink => 'Rosa';
+	@override String get silver => 'Prata';
+	@override String get picks => 'Suas escolhas';
+	@override String get picksHint => 'Até quatro filmes ou séries, em destaque no seu perfil.';
+	@override String get choose => 'Escolher um título';
+	@override String get search => 'Buscar filmes e séries';
+	@override String get nothingFound => 'Nada encontrado.';
+	@override String takeDown({required Object title}) => 'Tirar ${title}';
+	@override String removed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '1 título fora do seu perfil',
+		other: '${n} títulos fora do seu perfil',
+	);
+	@override String get putBack => 'Repor todos';
+	@override String get failed => 'Não foi possível salvar o seu perfil. Tente de novo.';
 }
 
 // Path: badges.yesOrNo
@@ -5184,8 +5293,16 @@ extension on TranslationsPt {
 			'profiles.pickOwnPhoto' => 'Usar uma foto minha',
 			'profiles.photoCharacters' => 'Personagens',
 			'profiles.photoTitles' => 'Filmes e séries',
-			'profiles.photoSymbols' => 'Símbolos',
-			'profiles.photosUnavailable' => 'Não foi possível carregar as imagens do servidor.',
+			'profiles.photoActors' => 'Atores',
+			'profiles.photoDrawings' => 'Desenhos',
+			'profiles.photoFromFilms' => 'Dos filmes',
+			'profiles.photoFromSeries' => 'Das séries',
+			'profiles.photoFromAnimation' => 'Da animação',
+			'profiles.photoHeroes' => 'Heróis e monstros',
+			'profiles.photoAnimals' => 'Animais',
+			'profiles.photoFaces' => 'Caras',
+			'profiles.photoThings' => 'Cinema, comida e outras coisas',
+			'profiles.photosUnavailable' => 'Não foi possível carregar estas imagens.',
 			'profiles.photoUnreadable' => 'Não foi possível ler esse arquivo como foto.',
 			'profiles.saveFailed' => 'Não foi possível salvar o perfil.',
 			'profiles.deleteViewerMessage' => ({required Object displayName}) => 'Excluir ${displayName} e tudo o que já assistiu?',
@@ -5649,6 +5766,8 @@ extension on TranslationsPt {
 			'requests.popular' => 'Populares',
 			'requests.bestRated' => 'Mais bem avaliados',
 			'requests.newest' => 'Mais recentes',
+			_ => null,
+		} ?? switch (path) {
 			'requests.stepAsked' => 'Pedido',
 			'requests.stepApproved' => 'Aprovado',
 			'requests.downloading' => ({required Object percent}) => 'Baixando, ${percent}%',
@@ -5657,8 +5776,6 @@ extension on TranslationsPt {
 			'requests.pile' => 'Sim ou não?',
 			'requests.pileHint' => 'Arraste uma carta para a direita para pedir, para a esquerda para pular. Toque nela para saber mais.',
 			'requests.pass' => 'Pular',
-			_ => null,
-		} ?? switch (path) {
 			'requests.takeBack' => 'Desfazer',
 			'requests.picks' => 'Suas escolhas',
 			'requests.picksEmpty' => 'O que você pedir aparece aqui',
@@ -6163,6 +6280,8 @@ extension on TranslationsPt {
 			'shaders.noShaderDescription' => 'Sem aprimoramento de vídeo',
 			'shaders.nvscalerDescription' => 'Dimensionamento de imagem da NVIDIA para vídeos mais nítidos',
 			'shaders.artcnnVariantNeutral' => 'Neutro',
+			_ => null,
+		} ?? switch (path) {
 			'shaders.artcnnVariantDenoise' => 'Redução de ruído',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Redução de ruído + nitidez',
 			'shaders.qualityFast' => 'Rápido',
@@ -6171,8 +6290,6 @@ extension on TranslationsPt {
 			'shaders.importShader' => 'Importar Shader',
 			'shaders.customShaderDescription' => 'Shader GLSL personalizado',
 			'shaders.shaderImported' => 'Shader importado',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.shaderImportFailed' => 'Falha ao importar shader',
 			'shaders.deleteShader' => 'Excluir Shader',
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Excluir "${name}"?',
@@ -6677,6 +6794,8 @@ extension on TranslationsPt {
 			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, cerca de ${time}',
 			'finishLine.habit' => ({required Object pace}) => 'Você assiste a cerca de ${pace}',
 			'finishLine.habitBefore' => ({required Object pace}) => 'Você assistia a cerca de ${pace}',
+			_ => null,
+		} ?? switch (path) {
 			'finishLine.habitOthers' => ({required Object pace}) => 'De outras séries, você assiste a cerca de ${pace}',
 			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} por dia', other: '${n} por dia', ), 
 			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} por semana', other: '${n} por semana', ), 
@@ -6685,8 +6804,6 @@ extension on TranslationsPt {
 			'finishLine.next' => ({required Object day}) => 'Os próximos: ${day}',
 			'finishLine.noPace' => 'Escolha um ritmo para saber quando termina',
 			'finishLine.setPace' => 'Escolher ritmo',
-			_ => null,
-		} ?? switch (path) {
 			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} dia por semana', other: '${n} dias por semana', ), 
 			'finishLine.episodesPerDay' => 'Episódios por dia',
 			'finishLine.fewer' => 'Um episódio a menos',
@@ -6701,7 +6818,6 @@ extension on TranslationsPt {
 			'people.watchingNow' => 'Assistindo agora',
 			'people.everyone' => 'Todo mundo',
 			'people.nobodyWatching' => 'Ninguém mais está assistindo agora.',
-			'people.open' => ({required Object name}) => 'Abrir o perfil de ${name}',
 			'people.onAccount' => ({required Object name}) => 'Na conta de ${name}',
 			'people.listening' => ({required Object title}) => 'Ouvindo ${title}',
 			'people.watchingSomething' => 'Assistindo a alguma coisa',
@@ -6722,8 +6838,6 @@ extension on TranslationsPt {
 			'people.notice' => 'Todo mundo neste servidor agora pode ver o que você assiste. Você pode desativar aqui.',
 			'people.noticeShort' => 'Seu perfil agora é público. Você pode desativar em Amigos.',
 			'people.since' => ({required Object date}) => 'Assistindo desde ${date}',
-			'people.inTotal' => 'assistidas no total',
-			'people.thisWeek' => 'nos últimos 7 dias',
 			'people.films' => 'filmes',
 			'people.episodes' => 'episódios',
 			'people.series' => 'Séries',
@@ -6732,7 +6846,6 @@ extension on TranslationsPt {
 			'people.recent' => 'Assistidos há pouco',
 			'people.both' => 'Vocês dois assistiram',
 			'people.favorites' => 'Favoritos',
-			'people.months' => 'Últimos 12 meses',
 			'people.genres' => 'O que mais assiste',
 			'people.seeTitle' => ({required Object title}) => 'Ir para ${title}',
 			'people.emptyProfile' => 'Ainda não há nada aqui',
@@ -6750,6 +6863,71 @@ extension on TranslationsPt {
 			'people.setUpFailed' => 'Não foi possível instalar o complemento. Veja se o servidor tem acesso à internet e tente de novo.',
 			'people.setUpLate' => 'O Jellyfin ainda não voltou. Veja o servidor e tente de novo.',
 			'people.setUpDone' => 'Os perfis estão ativados',
+			'people.newer' => 'Mais recente',
+			'people.older' => 'Mais antigo',
+			'people.takeOff' => 'Tirar do meu perfil',
+			'people.takenOff' => ({required Object title}) => '${title} saiu do seu perfil',
+			'people.putBack' => 'Repor',
+			'people.notTakenOff' => 'Não foi possível salvar. Tente de novo.',
+			'people.picksOf' => ({required Object name}) => 'Escolhas de ${name}',
+			'people.myPicks' => 'Suas escolhas',
+			'people.addPicks' => 'Coloque aqui até quatro títulos que digam quem você é.',
+			'people.filmCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} filme', other: '${n} filmes', ), 
+			'people.seriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} série', other: '${n} séries', ), 
+			'people.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Você está 1 episódio atrás', other: 'Você está ${n} episódios atrás', ), 
+			'people.ahead' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Você está 1 episódio à frente', other: 'Você está ${n} episódios à frente', ), 
+			'people.even' => 'Você viu os mesmos episódios',
+			'people.notStarted' => 'Você ainda não começou',
+			'people.pair' => ({required Object name}) => 'Você e ${name}',
+			'people.alike' => 'parecidos',
+			'people.bothLike' => ({required Object genres}) => 'Ambos veem muito ${genres}.',
+			'people.inCommon' => ({required Object what}) => '${what} em comum.',
+			'people.and' => ({required Object list, required Object last}) => '${list} e ${last}',
+			'people.tips' => ({required Object name}) => '${name} já viu, você ainda não',
+			'people.nonstop' => ({required Object time}) => 'São ${time} sem parar.',
+			'people.clock' => 'Hora do dia',
+			'people.earlyBird' => 'Madrugador',
+			'people.dayViewer' => 'Pessoa da tarde',
+			'people.eveningViewer' => 'Pessoa da noite',
+			'people.nightOwl' => 'Coruja',
+			'people.year' => 'O último ano',
+			'people.longestDay' => ({required Object date, required Object time}) => 'Dia mais longo: ${date}, ${time}',
+			'people.inARow' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '1 dia seguido', other: '${n} dias seguidos', ), 
+			'people.onDay' => ({required Object date, required Object time}) => '${date}: ${time}',
+			'people.nothingOn' => ({required Object date}) => '${date}: nada',
+			'people.update' => 'Atualizar',
+			'people.updateReady' => 'Há mais para ver aqui',
+			'people.updateHint' => 'O extra no seu servidor precisa de uma atualização. O Jellyfin reinicia, e o que estiver tocando para por cerca de um minuto.',
+			'people.updateQuestion' => 'Atualizar os perfis?',
+			'people.updateDone' => 'Os perfis estão atualizados',
+			'people.unfinished' => 'Não terminou',
+			'people.hoursWatched' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'hora assistida', other: 'horas assistidas', ), 
+			'people.minutesWatched' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'minuto assistido', other: 'minutos assistidos', ), 
+			'people.hoursThisWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'hora nos últimos 7 dias', other: 'horas nos últimos 7 dias', ), 
+			'people.showAll' => 'Mostrar todas',
+			'people.minutesThisWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'minuto nos últimos 7 dias', other: 'minutos nos últimos 7 dias', ), 
+			'people.look.title' => 'Deixe com a sua cara',
+			'people.look.open' => 'Personalizar',
+			'people.look.line' => 'Uma frase sobre você',
+			'people.look.lineHint' => 'Diga o que quiser',
+			'people.look.light' => 'Cor',
+			'people.look.appLight' => 'A do aplicativo',
+			'people.look.teal' => 'Verde-azulado',
+			'people.look.green' => 'Verde',
+			'people.look.amber' => 'Âmbar',
+			'people.look.orange' => 'Laranja',
+			'people.look.red' => 'Vermelho',
+			'people.look.pink' => 'Rosa',
+			'people.look.silver' => 'Prata',
+			'people.look.picks' => 'Suas escolhas',
+			'people.look.picksHint' => 'Até quatro filmes ou séries, em destaque no seu perfil.',
+			'people.look.choose' => 'Escolher um título',
+			'people.look.search' => 'Buscar filmes e séries',
+			'people.look.nothingFound' => 'Nada encontrado.',
+			'people.look.takeDown' => ({required Object title}) => 'Tirar ${title}',
+			'people.look.removed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '1 título fora do seu perfil', other: '${n} títulos fora do seu perfil', ), 
+			'people.look.putBack' => 'Repor todos',
+			'people.look.failed' => 'Não foi possível salvar o seu perfil. Tente de novo.',
 			'badges.title' => 'Emblemas',
 			'badges.count' => ({required Object earned, required Object total}) => '${earned} de ${total}',
 			'badges.none' => 'Você ainda não tem emblemas',

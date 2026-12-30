@@ -3260,11 +3260,35 @@ class Translations$profiles$en {
 	/// en: 'Films and series'
 	String get photoTitles => 'Films and series';
 
-	/// en: 'Symbols'
-	String get photoSymbols => 'Symbols';
+	/// en: 'Actors'
+	String get photoActors => 'Actors';
 
-	/// en: 'The server's pictures could not be loaded.'
-	String get photosUnavailable => 'The server\'s pictures could not be loaded.';
+	/// en: 'Drawings'
+	String get photoDrawings => 'Drawings';
+
+	/// en: 'From films'
+	String get photoFromFilms => 'From films';
+
+	/// en: 'From series'
+	String get photoFromSeries => 'From series';
+
+	/// en: 'From animated films and series'
+	String get photoFromAnimation => 'From animated films and series';
+
+	/// en: 'Heroes and monsters'
+	String get photoHeroes => 'Heroes and monsters';
+
+	/// en: 'Animals'
+	String get photoAnimals => 'Animals';
+
+	/// en: 'Faces'
+	String get photoFaces => 'Faces';
+
+	/// en: 'Films, food and other things'
+	String get photoThings => 'Films, food and other things';
+
+	/// en: 'These pictures could not be loaded.'
+	String get photosUnavailable => 'These pictures could not be loaded.';
 
 	/// en: 'That file could not be read as a photo.'
 	String get photoUnreadable => 'That file could not be read as a photo.';
@@ -7255,9 +7279,6 @@ class Translations$people$en {
 	/// en: 'Nobody else is watching right now.'
 	String get nobodyWatching => 'Nobody else is watching right now.';
 
-	/// en: 'Open ${name}'s profile'
-	String open({required Object name}) => 'Open ${name}\'s profile';
-
 	/// en: 'On ${name}'s account'
 	String onAccount({required Object name}) => 'On ${name}\'s account';
 
@@ -7318,12 +7339,6 @@ class Translations$people$en {
 	/// en: 'Watching since ${date}'
 	String since({required Object date}) => 'Watching since ${date}';
 
-	/// en: 'watched in total'
-	String get inTotal => 'watched in total';
-
-	/// en: 'in the last 7 days'
-	String get thisWeek => 'in the last 7 days';
-
 	/// en: 'films'
 	String get films => 'films';
 
@@ -7347,9 +7362,6 @@ class Translations$people$en {
 
 	/// en: 'Favourites'
 	String get favorites => 'Favourites';
-
-	/// en: 'Last 12 months'
-	String get months => 'Last 12 months';
 
 	/// en: 'Watches most'
 	String get genres => 'Watches most';
@@ -7401,6 +7413,164 @@ class Translations$people$en {
 
 	/// en: 'Profiles are on'
 	String get setUpDone => 'Profiles are on';
+
+	/// en: 'Newer'
+	String get newer => 'Newer';
+
+	/// en: 'Older'
+	String get older => 'Older';
+
+	/// en: 'Take off my page'
+	String get takeOff => 'Take off my page';
+
+	/// en: '${title} is off your page'
+	String takenOff({required Object title}) => '${title} is off your page';
+
+	/// en: 'Put back'
+	String get putBack => 'Put back';
+
+	/// en: 'That could not be saved. Try again.'
+	String get notTakenOff => 'That could not be saved. Try again.';
+
+	/// en: 'Picked by ${name}'
+	String picksOf({required Object name}) => 'Picked by ${name}';
+
+	/// en: 'Your picks'
+	String get myPicks => 'Your picks';
+
+	/// en: 'Put up to four titles here that say who you are.'
+	String get addPicks => 'Put up to four titles here that say who you are.';
+
+	/// en: '(one) {${n} film} (other) {${n} films}'
+	String filmCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} film',
+		other: '${n} films',
+	);
+
+	/// en: '(one) {${n} series} (other) {${n} series}'
+	String seriesCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} series',
+		other: '${n} series',
+	);
+
+	/// en: '(one) {You are 1 episode behind} (other) {You are ${n} episodes behind}'
+	String behind({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'You are 1 episode behind',
+		other: 'You are ${n} episodes behind',
+	);
+
+	/// en: '(one) {You are 1 episode ahead} (other) {You are ${n} episodes ahead}'
+	String ahead({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'You are 1 episode ahead',
+		other: 'You are ${n} episodes ahead',
+	);
+
+	/// en: 'You have seen just as many'
+	String get even => 'You have seen just as many';
+
+	/// en: 'You have not started it'
+	String get notStarted => 'You have not started it';
+
+	/// en: 'You and ${name}'
+	String pair({required Object name}) => 'You and ${name}';
+
+	/// en: 'alike'
+	String get alike => 'alike';
+
+	/// en: 'You both watch a lot of ${genres}.'
+	String bothLike({required Object genres}) => 'You both watch a lot of ${genres}.';
+
+	/// en: '${what} in common.'
+	String inCommon({required Object what}) => '${what} in common.';
+
+	/// en: '${list} and ${last}'
+	String and({required Object list, required Object last}) => '${list} and ${last}';
+
+	/// en: 'Seen by ${name}, new to you'
+	String tips({required Object name}) => 'Seen by ${name}, new to you';
+
+	/// en: 'That is ${time} without a break.'
+	String nonstop({required Object time}) => 'That is ${time} without a break.';
+
+	/// en: 'Time of day'
+	String get clock => 'Time of day';
+
+	/// en: 'Early bird'
+	String get earlyBird => 'Early bird';
+
+	/// en: 'Afternoon person'
+	String get dayViewer => 'Afternoon person';
+
+	/// en: 'Evening person'
+	String get eveningViewer => 'Evening person';
+
+	/// en: 'Night owl'
+	String get nightOwl => 'Night owl';
+
+	/// en: 'The last year'
+	String get year => 'The last year';
+
+	/// en: 'Longest day: ${date}, ${time}'
+	String longestDay({required Object date, required Object time}) => 'Longest day: ${date}, ${time}';
+
+	/// en: '(one) {1 day in a row} (other) {${n} days in a row}'
+	String inARow({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 day in a row',
+		other: '${n} days in a row',
+	);
+
+	/// en: '${date}: ${time}'
+	String onDay({required Object date, required Object time}) => '${date}: ${time}';
+
+	/// en: '${date}: nothing'
+	String nothingOn({required Object date}) => '${date}: nothing';
+
+	/// en: 'Update'
+	String get update => 'Update';
+
+	/// en: 'There is more to see here'
+	String get updateReady => 'There is more to see here';
+
+	/// en: 'The add-on on your server needs an update. Jellyfin restarts, and anything playing stops for about a minute.'
+	String get updateHint => 'The add-on on your server needs an update. Jellyfin restarts, and anything playing stops for about a minute.';
+
+	/// en: 'Update profiles?'
+	String get updateQuestion => 'Update profiles?';
+
+	/// en: 'Profiles are up to date'
+	String get updateDone => 'Profiles are up to date';
+
+	/// en: 'Not finished'
+	String get unfinished => 'Not finished';
+
+	/// en: '(one) {hour watched} (other) {hours watched}'
+	String hoursWatched({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'hour watched',
+		other: 'hours watched',
+	);
+
+	/// en: '(one) {minute watched} (other) {minutes watched}'
+	String minutesWatched({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'minute watched',
+		other: 'minutes watched',
+	);
+
+	/// en: '(one) {hour in the last 7 days} (other) {hours in the last 7 days}'
+	String hoursThisWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'hour in the last 7 days',
+		other: 'hours in the last 7 days',
+	);
+
+	/// en: 'Show all'
+	String get showAll => 'Show all';
+
+	/// en: '(one) {minute in the last 7 days} (other) {minutes in the last 7 days}'
+	String minutesThisWeek({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'minute in the last 7 days',
+		other: 'minutes in the last 7 days',
+	);
+
+	late final Translations$people$look$en look = Translations$people$look$en.internal(_root);
 }
 
 // Path: badges
@@ -9543,6 +9713,84 @@ class Translations$finishLine$when$en {
 	String get tomorrow => 'tomorrow';
 }
 
+// Path: people.look
+class Translations$people$look$en {
+	Translations$people$look$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Make it yours'
+	String get title => 'Make it yours';
+
+	/// en: 'Make it yours'
+	String get open => 'Make it yours';
+
+	/// en: 'A line about you'
+	String get line => 'A line about you';
+
+	/// en: 'Say anything'
+	String get lineHint => 'Say anything';
+
+	/// en: 'Colour'
+	String get light => 'Colour';
+
+	/// en: 'The app's own'
+	String get appLight => 'The app\'s own';
+
+	/// en: 'Teal'
+	String get teal => 'Teal';
+
+	/// en: 'Green'
+	String get green => 'Green';
+
+	/// en: 'Amber'
+	String get amber => 'Amber';
+
+	/// en: 'Orange'
+	String get orange => 'Orange';
+
+	/// en: 'Red'
+	String get red => 'Red';
+
+	/// en: 'Pink'
+	String get pink => 'Pink';
+
+	/// en: 'Silver'
+	String get silver => 'Silver';
+
+	/// en: 'Your picks'
+	String get picks => 'Your picks';
+
+	/// en: 'Up to four films or series, large on your page.'
+	String get picksHint => 'Up to four films or series, large on your page.';
+
+	/// en: 'Choose a title'
+	String get choose => 'Choose a title';
+
+	/// en: 'Search films and series'
+	String get search => 'Search films and series';
+
+	/// en: 'Nothing found.'
+	String get nothingFound => 'Nothing found.';
+
+	/// en: 'Take ${title} down'
+	String takeDown({required Object title}) => 'Take ${title} down';
+
+	/// en: '(one) {1 title is off your page} (other) {${n} titles are off your page}'
+	String removed({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '1 title is off your page',
+		other: '${n} titles are off your page',
+	);
+
+	/// en: 'Put them back'
+	String get putBack => 'Put them back';
+
+	/// en: 'Your page could not be saved. Try again.'
+	String get failed => 'Your page could not be saved. Try again.';
+}
+
 // Path: badges.yesOrNo
 class Translations$badges$yesOrNo$en {
 	Translations$badges$yesOrNo$en.internal(this._root);
@@ -10891,8 +11139,16 @@ extension on Translations {
 			'profiles.pickOwnPhoto' => 'Use my own photo',
 			'profiles.photoCharacters' => 'Characters',
 			'profiles.photoTitles' => 'Films and series',
-			'profiles.photoSymbols' => 'Symbols',
-			'profiles.photosUnavailable' => 'The server\'s pictures could not be loaded.',
+			'profiles.photoActors' => 'Actors',
+			'profiles.photoDrawings' => 'Drawings',
+			'profiles.photoFromFilms' => 'From films',
+			'profiles.photoFromSeries' => 'From series',
+			'profiles.photoFromAnimation' => 'From animated films and series',
+			'profiles.photoHeroes' => 'Heroes and monsters',
+			'profiles.photoAnimals' => 'Animals',
+			'profiles.photoFaces' => 'Faces',
+			'profiles.photoThings' => 'Films, food and other things',
+			'profiles.photosUnavailable' => 'These pictures could not be loaded.',
 			'profiles.photoUnreadable' => 'That file could not be read as a photo.',
 			'profiles.saveFailed' => 'The profile could not be saved.',
 			'profiles.deleteViewerMessage' => ({required Object displayName}) => 'Delete ${displayName} and everything it has watched?',
@@ -11353,6 +11609,8 @@ extension on Translations {
 			'watchlist.import' => 'Import a list',
 			'watchlist.anime' => 'Anime',
 			'watchlist.onServer' => 'Ready to watch',
+			_ => null,
+		} ?? switch (path) {
 			'watchlist.notOnServer' => 'Not on the server yet',
 			'watchlist.availableNow' => 'On the server',
 			'watchlist.empty' => 'Your list is empty',
@@ -11361,8 +11619,6 @@ extension on Translations {
 			'watchlist.checkFailed' => 'The server could not be checked, so what is already on it is not marked.',
 			'watchlist.searchHint' => 'Search any film, series or anime',
 			'watchlist.trending' => 'Popular right now',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.searchFailed' => 'The search did not work. Try again.',
 			'watchlist.alreadyRequested' => 'Someone already asked for this one.',
 			'watchlist.requestNotAllowed' => 'Your account is not allowed to ask for titles.',
@@ -11867,6 +12123,8 @@ extension on Translations {
 			'downloads.keepSynced' => 'Keep synced',
 			'downloads.downloadOnce' => 'Download once',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Keep ${count} unwatched',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Edit sync rule',
 			'downloads.removeSyncRule' => 'Remove sync rule',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => 'Stop syncing "${title}"? Downloaded episodes will be kept.',
@@ -11875,8 +12133,6 @@ extension on Translations {
 			'downloads.deleteSyncRuleDownloadsDescription' => 'Downloads used by another sync rule or profile will be kept.',
 			'downloads.syncRuleCreated' => ({required Object count}) => 'Sync rule created — keeping ${count} unwatched episodes',
 			'downloads.syncRuleUpdated' => 'Sync rule updated',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.syncRuleRemoved' => 'Sync rule removed',
 			'downloads.syncRuleAndDownloadsRemoved' => 'Sync rule and associated downloads removed',
 			'downloads.syncRuleCleanupBusy' => 'Sync rules are currently updating. Try again in a moment.',
@@ -12381,6 +12637,8 @@ extension on Translations {
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Open as ${name}',
 			'deepLinks.copy' => 'Copy',
 			'deepLinks.copied' => 'Link copied',
+			_ => null,
+		} ?? switch (path) {
 			'discord.browsing' => 'Choosing what to watch',
 			'discord.inRoom' => 'Watch Together',
 			'discord.waitingForFriends' => 'Waiting for friends to join',
@@ -12389,8 +12647,6 @@ extension on Translations {
 			'discord.join' => 'Join Watch Together',
 			'discord.offerTitle' => 'Show what you watch on Discord?',
 			'discord.offer' => 'While the app is open, your Discord status shows the title and its poster, how far in you are and when it ends. In a Watch Together room it also has a button to join, for anyone who can see your status. You can change this at any time in Settings, under Services.',
-			_ => null,
-		} ?? switch (path) {
 			'discord.offerAccept' => 'Show it',
 			'yearReview.title' => 'Year in review',
 			'yearReview.yours' => ({required Object year}) => 'Your ${year}',
@@ -12501,7 +12757,6 @@ extension on Translations {
 			'people.watchingNow' => 'Watching now',
 			'people.everyone' => 'Everyone',
 			'people.nobodyWatching' => 'Nobody else is watching right now.',
-			'people.open' => ({required Object name}) => 'Open ${name}\'s profile',
 			'people.onAccount' => ({required Object name}) => 'On ${name}\'s account',
 			'people.listening' => ({required Object title}) => 'Listening to ${title}',
 			'people.watchingSomething' => 'Watching something',
@@ -12522,8 +12777,6 @@ extension on Translations {
 			'people.notice' => 'Everyone on this server can now see what you watch. You can turn it off here.',
 			'people.noticeShort' => 'Your profile is public now. Turn it off in Friends.',
 			'people.since' => ({required Object date}) => 'Watching since ${date}',
-			'people.inTotal' => 'watched in total',
-			'people.thisWeek' => 'in the last 7 days',
 			'people.films' => 'films',
 			'people.episodes' => 'episodes',
 			'people.series' => 'Series',
@@ -12532,7 +12785,6 @@ extension on Translations {
 			'people.recent' => 'Recently watched',
 			'people.both' => 'You both watched',
 			'people.favorites' => 'Favourites',
-			'people.months' => 'Last 12 months',
 			'people.genres' => 'Watches most',
 			'people.seeTitle' => ({required Object title}) => 'Go to ${title}',
 			'people.emptyProfile' => 'Nothing here yet',
@@ -12550,6 +12802,71 @@ extension on Translations {
 			'people.setUpFailed' => 'The add-on could not be installed. Check that your server can reach the internet and try again.',
 			'people.setUpLate' => 'Jellyfin has not come back yet. Look at the server, then try again.',
 			'people.setUpDone' => 'Profiles are on',
+			'people.newer' => 'Newer',
+			'people.older' => 'Older',
+			'people.takeOff' => 'Take off my page',
+			'people.takenOff' => ({required Object title}) => '${title} is off your page',
+			'people.putBack' => 'Put back',
+			'people.notTakenOff' => 'That could not be saved. Try again.',
+			'people.picksOf' => ({required Object name}) => 'Picked by ${name}',
+			'people.myPicks' => 'Your picks',
+			'people.addPicks' => 'Put up to four titles here that say who you are.',
+			'people.filmCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} film', other: '${n} films', ), 
+			'people.seriesCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} series', other: '${n} series', ), 
+			'people.behind' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'You are 1 episode behind', other: 'You are ${n} episodes behind', ), 
+			'people.ahead' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'You are 1 episode ahead', other: 'You are ${n} episodes ahead', ), 
+			'people.even' => 'You have seen just as many',
+			'people.notStarted' => 'You have not started it',
+			'people.pair' => ({required Object name}) => 'You and ${name}',
+			'people.alike' => 'alike',
+			'people.bothLike' => ({required Object genres}) => 'You both watch a lot of ${genres}.',
+			'people.inCommon' => ({required Object what}) => '${what} in common.',
+			'people.and' => ({required Object list, required Object last}) => '${list} and ${last}',
+			'people.tips' => ({required Object name}) => 'Seen by ${name}, new to you',
+			'people.nonstop' => ({required Object time}) => 'That is ${time} without a break.',
+			'people.clock' => 'Time of day',
+			'people.earlyBird' => 'Early bird',
+			'people.dayViewer' => 'Afternoon person',
+			'people.eveningViewer' => 'Evening person',
+			'people.nightOwl' => 'Night owl',
+			'people.year' => 'The last year',
+			'people.longestDay' => ({required Object date, required Object time}) => 'Longest day: ${date}, ${time}',
+			'people.inARow' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 day in a row', other: '${n} days in a row', ), 
+			'people.onDay' => ({required Object date, required Object time}) => '${date}: ${time}',
+			'people.nothingOn' => ({required Object date}) => '${date}: nothing',
+			'people.update' => 'Update',
+			'people.updateReady' => 'There is more to see here',
+			'people.updateHint' => 'The add-on on your server needs an update. Jellyfin restarts, and anything playing stops for about a minute.',
+			'people.updateQuestion' => 'Update profiles?',
+			'people.updateDone' => 'Profiles are up to date',
+			'people.unfinished' => 'Not finished',
+			'people.hoursWatched' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'hour watched', other: 'hours watched', ), 
+			'people.minutesWatched' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'minute watched', other: 'minutes watched', ), 
+			'people.hoursThisWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'hour in the last 7 days', other: 'hours in the last 7 days', ), 
+			'people.showAll' => 'Show all',
+			'people.minutesThisWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'minute in the last 7 days', other: 'minutes in the last 7 days', ), 
+			'people.look.title' => 'Make it yours',
+			'people.look.open' => 'Make it yours',
+			'people.look.line' => 'A line about you',
+			'people.look.lineHint' => 'Say anything',
+			'people.look.light' => 'Colour',
+			'people.look.appLight' => 'The app\'s own',
+			'people.look.teal' => 'Teal',
+			'people.look.green' => 'Green',
+			'people.look.amber' => 'Amber',
+			'people.look.orange' => 'Orange',
+			'people.look.red' => 'Red',
+			'people.look.pink' => 'Pink',
+			'people.look.silver' => 'Silver',
+			'people.look.picks' => 'Your picks',
+			'people.look.picksHint' => 'Up to four films or series, large on your page.',
+			'people.look.choose' => 'Choose a title',
+			'people.look.search' => 'Search films and series',
+			'people.look.nothingFound' => 'Nothing found.',
+			'people.look.takeDown' => ({required Object title}) => 'Take ${title} down',
+			'people.look.removed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 title is off your page', other: '${n} titles are off your page', ), 
+			'people.look.putBack' => 'Put them back',
+			'people.look.failed' => 'Your page could not be saved. Try again.',
 			'badges.title' => 'Badges',
 			'badges.count' => ({required Object earned, required Object total}) => '${earned} of ${total}',
 			'badges.none' => 'No badges yet',

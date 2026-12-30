@@ -44,6 +44,31 @@ WatchedTitle _episode(int number, {DateTime? at, String series = 'Show', String 
 );
 
 void main() {
+  test('a title that was only opened does not count', () {
+    bool counts(Duration position, Duration runtime, {bool finished = false}) => WatchedTitle(
+      id: 'a',
+      name: 'A',
+      kind: MediaKind.movie,
+      runtime: runtime,
+      finished: finished,
+      position: position,
+    ).counts;
+
+    expect(counts(const Duration(minutes: 4, seconds: 59), _hour * 2), isFalse);
+    expect(counts(const Duration(minutes: 5), _hour * 2), isTrue);
+    expect(counts(const Duration(minutes: 2), _hour * 0.4), isFalse);
+    expect(counts(const Duration(minutes: 3), _hour * 0.4), isTrue, reason: 'a tenth of something short');
+    expect(counts(const Duration(minutes: 4), Duration.zero), isFalse, reason: 'the length is not known');
+    expect(counts(Duration.zero, _hour), isFalse);
+    expect(counts(Duration.zero, _hour, finished: true), isTrue);
+
+    final diary = WatchDiary([
+      _film('Slip', at: DateTime(2026, 5, 1), finished: false, position: const Duration(minutes: 2)),
+      _film('Seen', at: DateTime(2026, 5, 2)),
+    ]);
+    expect(YearReview.of(diary, year: 2026).watched, _hour * 2);
+  });
+
   test('adds up the year asked for', () {
     final diary = WatchDiary([
       _film('A', at: DateTime(2026, 3, 1)),

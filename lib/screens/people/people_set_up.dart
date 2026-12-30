@@ -32,28 +32,34 @@ class PeopleSetUp extends StatefulWidget {
   State<PeopleSetUp> createState() => _PeopleSetUpState();
 }
 
-enum _Step { waiting, installing, restarting }
+/// Where putting the add-on on the server stands.
+enum PeopleInstallStep { waiting, installing, restarting }
 
-class _PeopleSetUpState extends State<PeopleSetUp> {
+/// Asks, installs the add-on and waits for the server to come back.
+mixin PeopleInstall<T extends StatefulWidget> on State<T> {
   static const _askEvery = Duration(seconds: 3);
 
-  _Step _step = _Step.waiting;
+  PeopleInstallStep step = PeopleInstallStep.waiting;
 
-  Future<void> _start() async {
-    if (_step != _Step.waiting) return;
+  Future<void> putOnServer({
+    required Future<void> Function()? install,
+    required String question,
+    required String action,
+    required String done,
+    required bool Function(PeopleBoard board) isDone,
+    required Duration patience,
+  }) async {
+    if (step != PeopleInstallStep.waiting || install == null) return;
     final board = context.read<PeopleBoard>();
-    final JellyfinClient? client = widget.install == null ? administratorClient(context) : null;
-    final install = widget.install ?? client?.installPeopleAddOn;
-    if (install == null) return;
     final agreed = await showConfirmDialog(
       context,
-      title: t.people.setUpQuestion,
+      title: question,
       message: t.people.setUpWarning,
-      confirmText: t.people.setUp,
+      confirmText: action,
       cancelText: t.common.cancel,
     );
     if (!agreed || !mounted) return;
-    setState(() => _step = _Step.installing);
+    setState(() => step = PeopleInstallStep.installing);
     try {
       await install();
     } catch (error, stackTrace) {
@@ -62,14 +68,14 @@ class _PeopleSetUpState extends State<PeopleSetUp> {
       return;
     }
     if (!mounted) return;
-    setState(() => _step = _Step.restarting);
-    final until = DateTime.now().add(widget.patience);
+    setState(() => step = PeopleInstallStep.restarting);
+    final until = DateTime.now().add(patience);
     while (mounted && DateTime.now().isBefore(until)) {
       await Future<void>.delayed(_askEvery);
       await board.refresh();
-      // This page makes way for the people as soon as there are any.
-      if (board.isAvailable ?? false) {
-        showMainSnackBar(t.people.setUpDone);
+      if (isDone(board)) {
+        showMainSnackBar(done);
+        if (mounted) setState(() => step = PeopleInstallStep.waiting);
         return;
       }
     }
@@ -78,9 +84,40 @@ class _PeopleSetUpState extends State<PeopleSetUp> {
 
   void _end(String message) {
     if (!mounted) return;
-    setState(() => _step = _Step.waiting);
+    setState(() => step = PeopleInstallStep.waiting);
     showErrorSnackBar(context, message);
   }
+
+  /// What is happening, in place of the button that began it.
+  Widget buildProgress(BuildContext context) {
+    final tk = tokens(context);
+    return Row(
+      key: const ValueKey('busy'),
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: tk.text)),
+        const SizedBox(width: 14),
+        Flexible(
+          child: Text(
+            step == PeopleInstallStep.installing ? t.people.installing : t.people.restarting,
+            style: TextStyle(color: tk.text, fontSize: 15, fontWeight: FontWeight.w600),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PeopleSetUpState extends State<PeopleSetUp> with PeopleInstall {
+  Future<void> _start() => putOnServer(
+    install: widget.install ?? administratorClient(context)?.installPeopleAddOn,
+    question: t.people.setUpQuestion,
+    action: t.people.setUp,
+    done: t.people.setUpDone,
+    // This page makes way for the people as soon as there are any.
+    isDone: (board) => board.isAvailable ?? false,
+    patience: widget.patience,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -111,35 +148,93 @@ class _PeopleSetUpState extends State<PeopleSetUp> {
                 const SizedBox(height: 26),
                 AnimatedSwitcher(
                   duration: tk.normal,
-                  child: _step == _Step.waiting
+                  child: step == PeopleInstallStep.waiting
                       ? FocusableButton(
                           key: const ValueKey('start'),
                           autofocus: true,
                           onPressed: () => unawaited(_start()),
                           child: AuroraButton(onPressed: () => unawaited(_start()), child: Text(t.people.setUp)),
                         )
-                      : Row(
-                          key: const ValueKey('busy'),
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            SizedBox.square(
-                              dimension: 22,
-                              child: CircularProgressIndicator(strokeWidth: 2.5, color: tk.text),
-                            ),
-                            const SizedBox(width: 14),
-                            Flexible(
-                              child: Text(
-                                _step == _Step.installing ? t.people.installing : t.people.restarting,
-                                style: TextStyle(color: tk.text, fontSize: 15, fontWeight: FontWeight.w600),
-                              ),
-                            ),
-                          ],
-                        ),
+                      : buildProgress(context),
                 ),
               ],
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Offers whoever runs the server the add-on this app was made with, while the
+/// server has an older one. Draws nothing for everyone else.
+class PeopleUpdate extends StatefulWidget {
+  const PeopleUpdate({super.key, this.install, this.isAdministrator, this.patience = const Duration(minutes: 3)});
+
+  /// Replace the server in tests.
+  final Future<void> Function()? install;
+  final bool? isAdministrator;
+  final Duration patience;
+
+  @override
+  State<PeopleUpdate> createState() => _PeopleUpdateState();
+}
+
+class _PeopleUpdateState extends State<PeopleUpdate> with PeopleInstall {
+  Future<void> _start() => putOnServer(
+    install: widget.install ?? administratorClient(context)?.installPeopleAddOn,
+    question: t.people.updateQuestion,
+    action: t.people.update,
+    done: t.people.updateDone,
+    isDone: (board) => (board.isAvailable ?? false) && !board.isOutdated,
+    patience: widget.patience,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final outdated = context.select<PeopleBoard, bool>((board) => board.isOutdated);
+    if (!outdated && step == PeopleInstallStep.waiting) return const SizedBox.shrink();
+    final runsServer = widget.isAdministrator ?? administratorClient(context) != null;
+    if (!runsServer) return const SizedBox.shrink();
+    final tk = tokens(context);
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          t.people.updateReady,
+          style: TextStyle(color: tk.text, fontSize: 16.5, height: 1.3, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 3),
+        Text(t.people.updateHint, style: TextStyle(color: tk.text.withValues(alpha: 0.7), fontSize: 14, height: 1.4)),
+      ],
+    );
+    final action = step == PeopleInstallStep.waiting
+        ? FocusableButton(
+            onPressed: () => unawaited(_start()),
+            child: AuroraButton(height: 42, onPressed: () => unawaited(_start()), child: Text(t.people.update)),
+          )
+        : buildProgress(context);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
+      decoration: BoxDecoration(
+        color: tk.text.withValues(alpha: 0.055),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: tk.text.withValues(alpha: 0.10)),
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) => constraints.maxWidth < 560
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [words, const SizedBox(height: 14), action],
+              )
+            : Row(
+                children: [
+                  Expanded(child: words),
+                  const SizedBox(width: 24),
+                  action,
+                ],
+              ),
       ),
     );
   }

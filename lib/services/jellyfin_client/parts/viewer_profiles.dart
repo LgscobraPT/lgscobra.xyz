@@ -1,8 +1,5 @@
 part of '../../jellyfin_client.dart';
 
-/// A picture offered for a profile.
-typedef AvatarChoice = ({String name, String imageUrl});
-
 /// Rows and reports for a viewer profile, which keeps its own history over the
 /// account's (see [ViewerHistory]), and the artwork the app shows where no
 /// one is signed in.
@@ -242,44 +239,70 @@ mixin _JellyfinViewerMethods on _JellyfinClientInternals implements ViewerStore 
     return ids;
   }
 
-  /// Pictures a profile can wear: the faces of the library's best rated
-  /// titles, named after the part they play, and the titles' own posters.
-  Future<({List<AvatarChoice> characters, List<AvatarChoice> titles})> fetchAvatarChoices({int count = 60}) async {
-    final response = await _http.get(
-      '/Items',
-      queryParameters: {
-        'userId': connection.userId,
-        'Recursive': 'true',
-        'IncludeItemTypes': 'Movie,Series',
-        'ImageTypes': 'Primary',
-        'Fields': 'People',
-        'SortBy': 'CommunityRating',
-        'SortOrder': 'Descending',
-        'Limit': '$count',
-        'EnableUserData': 'false',
-        'EnableTotalRecordCount': 'false',
-      },
-    );
-    throwIfHttpError(response);
-    final titles = <AvatarChoice>[];
-    final characters = <String, AvatarChoice>{};
-    String picture(String id) => publicImageUrl(connection.baseUrl, id, height: 360);
-    for (final row in _viewerItems(response.data)) {
-      final id = row['Id'];
-      if (id is! String) continue;
-      titles.add((name: '${row['Name'] ?? ''}', imageUrl: picture(id)));
-      final cast = (row['People'] as List? ?? const []).whereType<Map<String, dynamic>>().where(
-        (person) => person['Type'] == 'Actor' && person['PrimaryImageTag'] != null,
+  /// The library's best rated titles with the pictures a profile can wear, and
+  /// after them the rest of its best animated ones for their characters.
+  Future<List<AvatarTitle>> fetchAvatarTitles({int count = 80, int animated = 60}) async {
+    Future<List<Map<String, dynamic>>> best(int limit, Map<String, String> only) async {
+      final response = await _http.get(
+        '/Items',
+        queryParameters: {
+          'userId': connection.userId,
+          'Recursive': 'true',
+          'IncludeItemTypes': 'Movie,Series',
+          'SortBy': 'CommunityRating',
+          'SortOrder': 'Descending',
+          'Limit': '$limit',
+          'EnableUserData': 'false',
+          'EnableTotalRecordCount': 'false',
+          ...only,
+        },
       );
-      for (final person in cast.take(2)) {
-        final personId = person['Id'];
-        if (personId is! String) continue;
-        final role = person['Role'];
-        final name = role is String && role.isNotEmpty ? role : '${person['Name'] ?? ''}';
-        characters.putIfAbsent(personId, () => (name: name, imageUrl: picture(personId)));
-      }
+      throwIfHttpError(response);
+      return _viewerItems(response.data);
     }
-    return (characters: characters.values.toList(), titles: titles);
+
+    final (rows, animations) = await (
+      best(count, const {'Fields': 'People,Genres'}),
+      best(animated, {'Fields': 'Genres', 'Genres': _animationGenres.join('|')}),
+    ).wait;
+    final ids = {for (final row in rows) row['Id']};
+    return [
+      for (final row in rows) _avatarTitle(row),
+      for (final row in animations)
+        if (!ids.contains(row['Id'])) _avatarTitle(row),
+    ];
+  }
+
+  static const _animationGenres = ['Anime', 'Animation', 'Animação', 'Animación'];
+
+  AvatarTitle _avatarTitle(Map<String, dynamic> row) {
+    final id = '${row['Id']}';
+    final name = '${row['Name'] ?? ''}';
+    final genres = row['Genres'] as List? ?? const [];
+    final backdrops = row['BackdropImageTags'] as List? ?? const [];
+    final cast = [
+      for (final person in (row['People'] as List? ?? const []).whereType<Map<String, dynamic>>())
+        if (person['Type'] == 'Actor') person,
+    ];
+    final voices = cast.where((person) => '${person['Role']}'.contains('(voice')).length;
+    return AvatarTitle(
+      name: name,
+      year: row['ProductionYear'] as int?,
+      drawn: genres.any(_animationGenres.contains) || voices * 2 > cast.length,
+      scene: backdrops.isEmpty ? null : _avatarChoice(name, id, 'Backdrop/0', tag: '${backdrops.first}'),
+      actors: [
+        for (final person in cast)
+          if (person case {'Id': final String id, 'PrimaryImageTag': final String tag})
+            _avatarChoice('${person['Name'] ?? ''}', id, 'Primary', tag: tag),
+      ].take(4).toList(),
+    );
+  }
+
+  AvatarChoice _avatarChoice(String name, String itemId, String image, {required String tag}) {
+    String address(int height) =>
+        '${connection.baseUrl}/Items/${Uri.encodeComponent(itemId)}/Images/$image'
+        '?maxHeight=$height&quality=90&format=Webp&tag=${Uri.encodeQueryComponent(tag)}';
+    return AvatarChoice(name: name, value: address(720), preview: address(420));
   }
 
   Future<Map<String, dynamic>> _brandingOptions() async {

@@ -22,7 +22,10 @@ OUT = HERE.parent / "docs" / "addon"
 SITE = os.environ.get("ADDON_SITE", "https://lgscobrapt.github.io/lgscobra.xyz/addon")
 
 # The server version it is built against is the oldest one it runs on.
-CHANGES = "Public profiles, and what everyone on the server is watching."
+CHANGES = (
+    "Richer profile pages. A title that was only opened no longer counts: it takes 5 minutes of watching, "
+    "or a tenth of something shorter."
+)
 
 
 def main():
@@ -57,7 +60,7 @@ def main():
         "guid": "5a0c6f0e-6f0b-4f5e-9d0a-7f3c1b1f6c21",
         "name": "lgscobra.xyz People",
         "description": "Lets the accounts of this server see each other's public profile and what they are "
-        "watching in the lgscobra.xyz app. It only reads: your library, accounts and history stay as they are. "
+        "watching in the lgscobra.xyz app. Your library, accounts and history stay as they are. "
         "Everyone can turn their own profile off in the app.",
         "overview": "Public profiles for the lgscobra.xyz app.",
         "owner": "LgscobraPT",

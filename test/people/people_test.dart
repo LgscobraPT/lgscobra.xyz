@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/people/people.dart';
+import 'package:plezy/profiles/avatar_gallery.dart';
+import 'package:plezy/profiles/famous_faces.dart';
 import 'package:plezy/utils/formatters.dart';
 
 const _base = 'https://media.test';
@@ -53,6 +55,10 @@ void main() {
     expect(person({'Avatar': 'https://elsewhere.test/me.png'}).picture, isNull);
     expect(person({'Avatar': '$_base.elsewhere.test/me.png'}).picture, isNull);
     expect(person({'Avatar': '$_base/me.png'}).picture, '$_base/me.png');
+    const character = '${AvatarGallery.charactersFrom}large/b1.png';
+    expect(person({'Avatar': character}).picture, character);
+    expect(person({'Avatar': FamousFaces.films.first.value}).picture, FamousFaces.films.first.value);
+    expect(person({'Avatar': 'https://s4.anilist.co/file/anilistcdn/user/me.png'}).picture, isNull);
     expect(person({'Photo': 'a b'}).picture, '$_base/Lgscobra/People/a1/Photo?tag=a+b');
   });
 
@@ -66,12 +72,19 @@ void main() {
     final profile = PersonProfile.fromJson({
       'Person': {'Id': 'a1', 'Name': 'Rita'},
       'Totals': {'WatchedTicks': 936000000000, 'WeekTicks': 72000000000, 'Films': 5, 'Episodes': 26},
-      'Months': [
-        {'Year': 2026, 'Month': 12, 'WatchedTicks': 36000000000},
-        {'Year': 'soon'},
-      ],
       'Series': [
-        {'SeriesId': 's', 'EpisodeId': 'e', 'Season': 1, 'Number': 6, 'Progress': 0.5, 'Seen': 5, 'Episodes': 16},
+        {
+          'SeriesId': 's',
+          'EpisodeId': 'e',
+          'Season': 1,
+          'Number': 6,
+          'Progress': 0.5,
+          'Seen': 5,
+          'Episodes': 16,
+          'Seasons': [1, 2],
+          'Marks': ['11111', '000'],
+          'Mine': ['11000', '000'],
+        },
         {'SeriesId': 'no episode'},
       ],
       'Recent': [
@@ -90,14 +103,35 @@ void main() {
     expect(profile.watched, const Duration(hours: 26));
     expect(profile.thisWeek, const Duration(hours: 2));
     expect((profile.films, profile.episodes), (5, 26));
-    expect(profile.months.single.month, DateTime(2026, 12));
-    expect(profile.series.single.share, 5 / 16);
+    expect(profile.series.single.seasons.map((season) => season.seen.length), [5, 3]);
+    expect(profile.series.single.mySeen, 2);
     expect(profile.series.single.isComplete, isFalse);
     expect(profile.recent.single.itemId, 'f');
     expect(profile.genres.single.watched, const Duration(hours: 1));
     expect(profile.shared, ['f']);
     expect(profile.badges, '{"night-owl":[1]}');
     expect(profile.isEmpty, isFalse);
+  });
+
+  test('an older add-on says less, and that is no reason to fail', () {
+    final profile = PersonProfile.fromJson({
+      'Person': {'Id': 'a1', 'Name': 'Rita'},
+      'Series': [
+        {'SeriesId': 's', 'EpisodeId': 'e', 'Season': 1, 'Number': 6, 'Seen': 5, 'Episodes': 16},
+        // Marks that do not go with the seasons are none.
+        {
+          'SeriesId': 't',
+          'EpisodeId': 'e',
+          'Seasons': [1, 2],
+          'Marks': ['1'],
+        },
+      ],
+    }, baseUrl: _base)!;
+    expect(profile.series.map((place) => place.seasons), everyElement(isEmpty));
+    expect(profile.series.first.mySeen, isNull);
+    expect(profile.days, isEmpty);
+    expect(profile.hours, isEmpty);
+    expect(profile.alike, isNull);
   });
 
   test('how long ago, in the largest unit alone', () {

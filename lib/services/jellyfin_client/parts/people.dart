@@ -12,6 +12,9 @@ mixin _JellyfinPeopleMethods on _JellyfinClientInternals {
   bool? _hasPeople;
   ({String itemId, bool paused, DateTime at})? _told;
 
+  String? get peopleVersion => _peopleVersion;
+  String? _peopleVersion;
+
   static String _profileParam() => ViewerHistory.active?.profileId ?? 'main';
 
   Future<List<Person>?> fetchPeople() async {
@@ -23,7 +26,9 @@ mixin _JellyfinPeopleMethods on _JellyfinClientInternals {
     _hasPeople = response.statusCode != 404;
     if (response.statusCode == 404) return null;
     throwIfHttpError(response);
-    final people = response.data is Map<String, dynamic> ? response.data['People'] : null;
+    final answer = response.data is Map<String, dynamic> ? response.data as Map<String, dynamic> : const {};
+    _peopleVersion = answer['Version'] as String?;
+    final people = answer['People'];
     return [
       if (people is List)
         for (final person in people) ?Person.fromJson(person, baseUrl: connection.baseUrl),

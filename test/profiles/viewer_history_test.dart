@@ -64,6 +64,15 @@ void main() {
     expect(history.resumable, ['m']);
   });
 
+  test('a finished title opened by mistake stays as it was', () async {
+    ViewerHistory.select('viewer-a');
+    final history = ViewerHistory.active!..mark('m', played: true);
+    final before = history['m']!;
+    await Future<void>.delayed(const Duration(milliseconds: 2));
+    history.report('m', position: hour * 0.02, duration: hour);
+    expect(history['m'], same(before));
+  });
+
   test('a series leaves the up-next list while one of its episodes is under way', () async {
     ViewerHistory.select('viewer-a');
     final history = ViewerHistory.active!;

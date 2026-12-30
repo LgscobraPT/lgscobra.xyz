@@ -10,7 +10,15 @@ import '../../theme/mono_tokens.dart';
 /// Someone's picture. While they watch, a ring around it shows how far they
 /// are; a small mark says that they have the app open.
 class PersonFace extends StatelessWidget {
-  const PersonFace({super.key, required this.person, required this.size, this.progress, this.lit = false});
+  const PersonFace({
+    super.key,
+    required this.person,
+    required this.size,
+    this.progress,
+    this.lit = false,
+    this.line,
+    this.flush = false,
+  });
 
   final Person person;
 
@@ -23,11 +31,17 @@ class PersonFace extends StatelessWidget {
   /// Under the mouse or in focus.
   final bool lit;
 
+  /// Of the ring; the colour of the app without one.
+  final LinearGradient? line;
+
+  /// Leaves no room for a ring that is not there.
+  final bool flush;
+
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
     final ring = math.max(2.0, size * 0.045);
-    final picture = size - 4 * ring;
+    final picture = flush && progress == null ? size : size - 4 * ring;
     final mark = math.max(9.0, size * 0.2);
     return SizedBox.square(
       dimension: size,
@@ -40,7 +54,7 @@ class PersonFace extends StatelessWidget {
               painter: _RingPainter(
                 progress: progress,
                 width: ring,
-                line: tk.auroraLine,
+                line: line ?? tk.auroraLine,
                 rest: tk.text.withValues(
                   alpha: lit
                       ? 0.7
@@ -65,7 +79,7 @@ class PersonFace extends StatelessWidget {
                 height: mark,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: tk.auroraMark,
+                  color: line?.colors.last ?? tk.auroraMark,
                   border: Border.all(color: tk.bg, width: math.max(2, mark * 0.18)),
                 ),
               ),

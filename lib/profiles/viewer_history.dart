@@ -169,7 +169,8 @@ class ViewerHistory {
     final fraction = total > 0 ? position.inMilliseconds / total : null;
     final finished = fraction != null && fraction >= _finishedFraction;
     final started = fraction == null ? position > const Duration(minutes: 1) : fraction >= _startedFraction;
-    if (!finished && !started && previous == null) return;
+    // Opened by mistake, most likely: nothing about it has changed.
+    if (!finished && !started && (previous?.positionMs ?? 0) == 0) return;
     _put(
       itemId,
       positionMs: finished || !started ? 0 : position.inMilliseconds,

@@ -113,7 +113,7 @@ void main() {
     expect(find.text(initialOf(profile.displayName)), findsOneWidget);
   });
 
-  testWidgets('network image decoding is bounded by the physical avatar size', (tester) async {
+  testWidgets('a portrait is decoded with enough pixels across, and no more than twice as many', (tester) async {
     const size = 44.0;
     const devicePixelRatio = 2.5;
 
@@ -125,7 +125,9 @@ void main() {
       devicePixelRatio: devicePixelRatio,
     );
     final resize = avatarResizeImage(tester);
-    final expectedDecodeSize = (size * devicePixelRatio).round();
+    // The bound holds the whole picture. At once the size of the avatar, one
+    // twice as high as it is wide would be stretched from half the pixels.
+    final expectedDecodeSize = (size * devicePixelRatio).round() * 2;
     expect(resize.width, expectedDecodeSize);
     expect(resize.height, expectedDecodeSize);
   });

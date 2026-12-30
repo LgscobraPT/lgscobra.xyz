@@ -98,7 +98,9 @@ abstract final class _Mesh {
 Future<LightField?> lightOf(ImageProvider still) async {
   const columns = 8;
   const rows = 5;
-  final stream = ResizeImage(still, width: columns, height: rows).resolve(ImageConfiguration.empty);
+  // One size after another is not possible.
+  final source = still is ResizeImage ? still.imageProvider : still;
+  final stream = ResizeImage(source, width: columns, height: rows).resolve(ImageConfiguration.empty);
   final image = await _firstFrameOf(stream);
   if (image == null) return null;
   try {

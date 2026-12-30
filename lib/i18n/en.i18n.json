@@ -1143,8 +1143,16 @@
     "pickOwnPhoto": "Use my own photo",
     "photoCharacters": "Characters",
     "photoTitles": "Films and series",
-    "photoSymbols": "Symbols",
-    "photosUnavailable": "The server's pictures could not be loaded.",
+    "photoActors": "Actors",
+    "photoDrawings": "Drawings",
+    "photoFromFilms": "From films",
+    "photoFromSeries": "From series",
+    "photoFromAnimation": "From animated films and series",
+    "photoHeroes": "Heroes and monsters",
+    "photoAnimals": "Animals",
+    "photoFaces": "Faces",
+    "photoThings": "Films, food and other things",
+    "photosUnavailable": "These pictures could not be loaded.",
     "photoUnreadable": "That file could not be read as a photo.",
     "saveFailed": "The profile could not be saved.",
     "deleteViewerMessage": "Delete ${displayName} and everything it has watched?",
@@ -2981,7 +2989,6 @@
     "watchingNow": "Watching now",
     "everyone": "Everyone",
     "nobodyWatching": "Nobody else is watching right now.",
-    "open": "Open ${name}'s profile",
     "onAccount": "On ${name}'s account",
     "listening": "Listening to ${title}",
     "watchingSomething": "Watching something",
@@ -3002,8 +3009,6 @@
     "notice": "Everyone on this server can now see what you watch. You can turn it off here.",
     "noticeShort": "Your profile is public now. Turn it off in Friends.",
     "since": "Watching since ${date}",
-    "inTotal": "watched in total",
-    "thisWeek": "in the last 7 days",
     "films": "films",
     "episodes": "episodes",
     "series": "Series",
@@ -3012,7 +3017,6 @@
     "recent": "Recently watched",
     "both": "You both watched",
     "favorites": "Favourites",
-    "months": "Last 12 months",
     "genres": "Watches most",
     "seeTitle": "Go to ${title}",
     "emptyProfile": "Nothing here yet",
@@ -3029,7 +3033,104 @@
     "restarting": "Waiting for Jellyfin to come back",
     "setUpFailed": "The add-on could not be installed. Check that your server can reach the internet and try again.",
     "setUpLate": "Jellyfin has not come back yet. Look at the server, then try again.",
-    "setUpDone": "Profiles are on"
+    "setUpDone": "Profiles are on",
+    "newer": "Newer",
+    "older": "Older",
+    "takeOff": "Take off my page",
+    "takenOff": "${title} is off your page",
+    "putBack": "Put back",
+    "notTakenOff": "That could not be saved. Try again.",
+    "picksOf": "Picked by ${name}",
+    "myPicks": "Your picks",
+    "addPicks": "Put up to four titles here that say who you are.",
+    "filmCount": {
+      "one": "${n} film",
+      "other": "${n} films"
+    },
+    "seriesCount": {
+      "one": "${n} series",
+      "other": "${n} series"
+    },
+    "behind": {
+      "one": "You are 1 episode behind",
+      "other": "You are ${n} episodes behind"
+    },
+    "ahead": {
+      "one": "You are 1 episode ahead",
+      "other": "You are ${n} episodes ahead"
+    },
+    "even": "You have seen just as many",
+    "notStarted": "You have not started it",
+    "pair": "You and ${name}",
+    "alike": "alike",
+    "bothLike": "You both watch a lot of ${genres}.",
+    "inCommon": "${what} in common.",
+    "and": "${list} and ${last}",
+    "tips": "Seen by ${name}, new to you",
+    "nonstop": "That is ${time} without a break.",
+    "clock": "Time of day",
+    "earlyBird": "Early bird",
+    "dayViewer": "Afternoon person",
+    "eveningViewer": "Evening person",
+    "nightOwl": "Night owl",
+    "year": "The last year",
+    "longestDay": "Longest day: ${date}, ${time}",
+    "inARow": {
+      "one": "1 day in a row",
+      "other": "${n} days in a row"
+    },
+    "onDay": "${date}: ${time}",
+    "nothingOn": "${date}: nothing",
+    "update": "Update",
+    "updateReady": "There is more to see here",
+    "updateHint": "The add-on on your server needs an update. Jellyfin restarts, and anything playing stops for about a minute.",
+    "updateQuestion": "Update profiles?",
+    "updateDone": "Profiles are up to date",
+    "unfinished": "Not finished",
+    "hoursWatched": {
+      "one": "hour watched",
+      "other": "hours watched"
+    },
+    "minutesWatched": {
+      "one": "minute watched",
+      "other": "minutes watched"
+    },
+    "hoursThisWeek": {
+      "one": "hour in the last 7 days",
+      "other": "hours in the last 7 days"
+    },
+    "showAll": "Show all",
+    "minutesThisWeek": {
+      "one": "minute in the last 7 days",
+      "other": "minutes in the last 7 days"
+    },
+    "look": {
+      "title": "Make it yours",
+      "open": "Make it yours",
+      "line": "A line about you",
+      "lineHint": "Say anything",
+      "light": "Colour",
+      "appLight": "The app's own",
+      "teal": "Teal",
+      "green": "Green",
+      "amber": "Amber",
+      "orange": "Orange",
+      "red": "Red",
+      "pink": "Pink",
+      "silver": "Silver",
+      "picks": "Your picks",
+      "picksHint": "Up to four films or series, large on your page.",
+      "choose": "Choose a title",
+      "search": "Search films and series",
+      "nothingFound": "Nothing found.",
+      "takeDown": "Take ${title} down",
+      "removed": {
+        "one": "1 title is off your page",
+        "other": "${n} titles are off your page"
+      },
+      "putBack": "Put them back",
+      "failed": "Your page could not be saved. Try again."
+    }
   },
   "badges": {
     "title": "Badges",

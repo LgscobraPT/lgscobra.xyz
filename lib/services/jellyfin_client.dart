@@ -98,6 +98,7 @@ import '../mpv/mpv.dart';
 import '../app_config.dart';
 import '../people/people.dart';
 import '../people/people_source.dart';
+import '../profiles/avatar_gallery.dart';
 import '../profiles/viewer_history.dart';
 import '../watch_together/services/vote_board.dart';
 import 'sign_in_posters.dart';

@@ -1143,8 +1143,16 @@
     "pickOwnPhoto": "Usar uma foto minha",
     "photoCharacters": "Personagens",
     "photoTitles": "Filmes e séries",
-    "photoSymbols": "Símbolos",
-    "photosUnavailable": "Não foi possível carregar as imagens do servidor.",
+    "photoActors": "Atores",
+    "photoDrawings": "Desenhos",
+    "photoFromFilms": "Dos filmes",
+    "photoFromSeries": "Das séries",
+    "photoFromAnimation": "Da animação",
+    "photoHeroes": "Heróis e monstros",
+    "photoAnimals": "Animais",
+    "photoFaces": "Caras",
+    "photoThings": "Cinema, comida e outras coisas",
+    "photosUnavailable": "Não foi possível carregar estas imagens.",
     "photoUnreadable": "Não foi possível ler esse arquivo como foto.",
     "saveFailed": "Não foi possível salvar o perfil.",
     "deleteViewerMessage": "Excluir ${displayName} e tudo o que já assistiu?",
@@ -2981,7 +2989,6 @@
     "watchingNow": "Assistindo agora",
     "everyone": "Todo mundo",
     "nobodyWatching": "Ninguém mais está assistindo agora.",
-    "open": "Abrir o perfil de ${name}",
     "onAccount": "Na conta de ${name}",
     "listening": "Ouvindo ${title}",
     "watchingSomething": "Assistindo a alguma coisa",
@@ -3002,8 +3009,6 @@
     "notice": "Todo mundo neste servidor agora pode ver o que você assiste. Você pode desativar aqui.",
     "noticeShort": "Seu perfil agora é público. Você pode desativar em Amigos.",
     "since": "Assistindo desde ${date}",
-    "inTotal": "assistidas no total",
-    "thisWeek": "nos últimos 7 dias",
     "films": "filmes",
     "episodes": "episódios",
     "series": "Séries",
@@ -3012,7 +3017,6 @@
     "recent": "Assistidos há pouco",
     "both": "Vocês dois assistiram",
     "favorites": "Favoritos",
-    "months": "Últimos 12 meses",
     "genres": "O que mais assiste",
     "seeTitle": "Ir para ${title}",
     "emptyProfile": "Ainda não há nada aqui",
@@ -3029,7 +3033,104 @@
     "restarting": "Esperando o Jellyfin voltar",
     "setUpFailed": "Não foi possível instalar o complemento. Veja se o servidor tem acesso à internet e tente de novo.",
     "setUpLate": "O Jellyfin ainda não voltou. Veja o servidor e tente de novo.",
-    "setUpDone": "Os perfis estão ativados"
+    "setUpDone": "Os perfis estão ativados",
+    "newer": "Mais recente",
+    "older": "Mais antigo",
+    "takeOff": "Tirar do meu perfil",
+    "takenOff": "${title} saiu do seu perfil",
+    "putBack": "Repor",
+    "notTakenOff": "Não foi possível salvar. Tente de novo.",
+    "picksOf": "Escolhas de ${name}",
+    "myPicks": "Suas escolhas",
+    "addPicks": "Coloque aqui até quatro títulos que digam quem você é.",
+    "filmCount": {
+      "one": "${n} filme",
+      "other": "${n} filmes"
+    },
+    "seriesCount": {
+      "one": "${n} série",
+      "other": "${n} séries"
+    },
+    "behind": {
+      "one": "Você está 1 episódio atrás",
+      "other": "Você está ${n} episódios atrás"
+    },
+    "ahead": {
+      "one": "Você está 1 episódio à frente",
+      "other": "Você está ${n} episódios à frente"
+    },
+    "even": "Você viu os mesmos episódios",
+    "notStarted": "Você ainda não começou",
+    "pair": "Você e ${name}",
+    "alike": "parecidos",
+    "bothLike": "Ambos veem muito ${genres}.",
+    "inCommon": "${what} em comum.",
+    "and": "${list} e ${last}",
+    "tips": "${name} já viu, você ainda não",
+    "nonstop": "São ${time} sem parar.",
+    "clock": "Hora do dia",
+    "earlyBird": "Madrugador",
+    "dayViewer": "Pessoa da tarde",
+    "eveningViewer": "Pessoa da noite",
+    "nightOwl": "Coruja",
+    "year": "O último ano",
+    "longestDay": "Dia mais longo: ${date}, ${time}",
+    "inARow": {
+      "one": "1 dia seguido",
+      "other": "${n} dias seguidos"
+    },
+    "onDay": "${date}: ${time}",
+    "nothingOn": "${date}: nada",
+    "update": "Atualizar",
+    "updateReady": "Há mais para ver aqui",
+    "updateHint": "O extra no seu servidor precisa de uma atualização. O Jellyfin reinicia, e o que estiver tocando para por cerca de um minuto.",
+    "updateQuestion": "Atualizar os perfis?",
+    "updateDone": "Os perfis estão atualizados",
+    "unfinished": "Não terminou",
+    "hoursWatched": {
+      "one": "hora assistida",
+      "other": "horas assistidas"
+    },
+    "minutesWatched": {
+      "one": "minuto assistido",
+      "other": "minutos assistidos"
+    },
+    "hoursThisWeek": {
+      "one": "hora nos últimos 7 dias",
+      "other": "horas nos últimos 7 dias"
+    },
+    "showAll": "Mostrar todas",
+    "minutesThisWeek": {
+      "one": "minuto nos últimos 7 dias",
+      "other": "minutos nos últimos 7 dias"
+    },
+    "look": {
+      "title": "Deixe com a sua cara",
+      "open": "Personalizar",
+      "line": "Uma frase sobre você",
+      "lineHint": "Diga o que quiser",
+      "light": "Cor",
+      "appLight": "A do aplicativo",
+      "teal": "Verde-azulado",
+      "green": "Verde",
+      "amber": "Âmbar",
+      "orange": "Laranja",
+      "red": "Vermelho",
+      "pink": "Rosa",
+      "silver": "Prata",
+      "picks": "Suas escolhas",
+      "picksHint": "Até quatro filmes ou séries, em destaque no seu perfil.",
+      "choose": "Escolher um título",
+      "search": "Buscar filmes e séries",
+      "nothingFound": "Nada encontrado.",
+      "takeDown": "Tirar ${title}",
+      "removed": {
+        "one": "1 título fora do seu perfil",
+        "other": "${n} títulos fora do seu perfil"
+      },
+      "putBack": "Repor todos",
+      "failed": "Não foi possível salvar o seu perfil. Tente de novo."
+    }
   },
   "badges": {
     "title": "Emblemas",
