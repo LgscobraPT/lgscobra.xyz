@@ -5,9 +5,11 @@ import 'package:clock/clock.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/mpv/mpv.dart';
+import 'package:plezy/mpv/player/player_native.dart';
 import 'package:plezy/services/film_scenes/film_scene_keeper.dart';
 import 'package:plezy/services/film_scenes/film_scene_store.dart';
 
+import '../../test_helpers/mock_player_channels.dart';
 import '../../test_helpers/player_streams.dart';
 import '../../test_helpers/scene_pictures.dart';
 
@@ -44,7 +46,13 @@ class _FilmPlayer implements Player {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+final class _RealPlayer extends PlayerNative {
+  void markInitialized() => initialized = true;
+}
+
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   late _FilmPlayer player;
   late FilmSceneStore store;
   late DateTime now;
@@ -94,6 +102,7 @@ void main() {
         duration: const Duration(hours: 1),
       );
       player.position.add(player.state.position);
+      await null;
       if (player.asked != before) await settle();
       now = now.add(const Duration(milliseconds: 500));
     }
@@ -158,25 +167,67 @@ void main() {
       mayTake = true;
 
       // Someone jumps: until the picture is there, and has settled, it waits.
+      player.position.add(const Duration(seconds: 500));
       player.jumps.add(const Duration(seconds: 500));
       await play(500, 502);
       expect(player.asked, 0);
       player.restarts.add(null);
-      await play(502, 502.5);
+      await play(502, 503);
       expect(player.asked, 0);
-      await play(503, 503);
-      expect(times(keeper), [503]);
+      await play(503.5, 503.5);
+      expect(times(keeper), [503.5]);
 
       player.state = const PlayerState(playing: true, buffering: true, position: Duration(seconds: 600));
       player.position.add(const Duration(seconds: 600));
+      await null;
       expect(player.asked, 1);
 
       // Not every player says when a jump has landed.
       player.jumps.add(const Duration(seconds: 700));
       await play(700, 706);
-      expect(times(keeper), [503, 705]);
+      expect(times(keeper), [503.5, 705]);
       keeper.dispose();
     });
+  });
+
+  test('a jump of the real player is left alone until the film is there', () async {
+    var pictures = 0;
+    await withMockPlayerChannels(
+      methodChannelName: 'com.plezy/mpv_player',
+      eventChannelName: 'com.plezy/mpv_player/events',
+      methodHandler: (call) async {
+        if (call.method == 'initialize') return true;
+        if (call.method != 'capturePicture') return null;
+        final PlayerPicture(:width, :height, :rgba) = shotOf(pictures++);
+        return {'width': width, 'height': height, 'rgba': rgba};
+      },
+      testBody: () => during(() async {
+        final film = _RealPlayer()..markInitialized();
+        final keeper = keeperOf()..follow(film, 'film');
+        await settle();
+        film
+          ..handlePropertyChange('duration', 3600.0)
+          ..handlePropertyChange('pause', false);
+
+        // It tells where it is going before it says that it jumps, and the old
+        // picture is still on screen.
+        await film.seek(const Duration(minutes: 5));
+        await settle();
+        expect(pictures, 0);
+
+        film.handlePlayerEvent('playback-restart', null);
+        await settle();
+        now = now.add(const Duration(milliseconds: 1500));
+        // It reports at most four times a second.
+        await Future<void>.delayed(const Duration(milliseconds: 260));
+        film.handlePropertyChange('time-pos', 301.0);
+        await settle();
+        expect(pictures, 1);
+        expect(times(keeper), [301]);
+        keeper.dispose();
+        await film.dispose();
+      }),
+    );
   });
 
   test('stops where taking pictures would be seen in the film', () async {

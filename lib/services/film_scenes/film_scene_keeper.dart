@@ -41,6 +41,11 @@ class FilmSceneKeeper {
   static const Duration _untilNextShot = Duration(seconds: 6);
   static const double _sameShot = 0.03;
 
+  /// Somebody looking for a place jumps on within a moment, and that must not
+  /// wait for a picture. Not longer, or a jump to a keyframe leaves no scene
+  /// that is called by it.
+  static const Duration _afterJump = Duration(milliseconds: 1200);
+
   /// Not every player says when the picture is there after a jump.
   static const Duration _landing = Duration(seconds: 5);
 
@@ -116,7 +121,7 @@ class FilmSceneKeeper {
       streams.playheadJump.listen((_) => _jumped = clock.now()),
       streams.playbackRestart.listen((_) {
         _jumped = null;
-        _wait(const Duration(milliseconds: 600));
+        _wait(_afterJump);
       }),
     ]);
   }
@@ -141,7 +146,11 @@ class FilmSceneKeeper {
     });
   }
 
-  void _onPosition(Duration position) {
+  /// A jump reports where it is going before it is announced as one, with the
+  /// old picture still on screen. The announcement is on its way by now.
+  void _onPosition(Duration position) => scheduleMicrotask(() => _takeIfDue(position));
+
+  void _takeIfDue(Duration position) {
     final player = _player;
     if (player == null || !player.state.playing || !_mayTakeFrom(player) || _toll.tooHigh) return;
     final notBefore = _notBefore;
