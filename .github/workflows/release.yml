@@ -131,20 +131,32 @@ jobs:
           $copies = @(Get-Process lgscobra -ErrorAction SilentlyContinue)
           if ($copies.Count -ne 1 -or $copies[0].Id -ne $app.Id) { throw "The link left $($copies.Count) copies running" }
 
-          # As the app updates itself: over the running copy, which must come back as a new process.
-          # Not -Wait: that also waits for the reopened app, which stays open.
-          "Updating over process $($app.Id)"
-          $update = Start-Process .\lgscobra-setup.exe -ArgumentList '/SILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CLOSEAPPLICATIONS', '/relaunch=yes', '/LOG=update.log' -PassThru
-          $null = $update.Handle # Without it the exit code is lost.
-          $done = $update.WaitForExit(120000)
-          Start-Sleep -Seconds 10
-          Get-Content update.log | Select-Object -Last 40
-          if (-not $done) { throw "Updating took over two minutes" }
-          if ($update.ExitCode -ne 0) { throw "Updating exited with $($update.ExitCode)" }
-          $again = Get-Process lgscobra -ErrorAction SilentlyContinue | Where-Object Id -ne $app.Id
-          if (-not $again) { throw "The app did not open again after the update" }
-          "Reopened as process $($again.Id)"
-          $again | Stop-Process
+          # As the app updates itself: it closes once Setup has unpacked, and must come back as a
+          # new process with new files. Up to 2.46.0 it asks for /SILENT, which Setup keeps out of sight.
+          $folder = $exe.DirectoryName
+          $deep = 'data\flutter_assets\NOTICES.Z'
+          foreach ($quiet in '/VERYSILENT', '/SILENT') {
+            "Updating over process $($app.Id) with $quiet"
+            Remove-Item unpacked -ErrorAction Ignore
+            Set-Content "$folder\$deep" 'from the version before'
+            Start-Process .\lgscobra-setup.exe -ArgumentList $quiet, '/SUPPRESSMSGBOXES', '/NORESTART', '/CLOSEAPPLICATIONS', '/relaunch=yes'
+            for ($i = 0; $i -lt 600 -and -not (Test-Path unpacked); $i++) { Start-Sleep -Milliseconds 200 }
+            if (-not (Test-Path unpacked)) { throw "Unpacking took over two minutes" }
+            $null = $app.CloseMainWindow()
+            $again = $null
+            for ($i = 0; $i -lt 600 -and -not $again; $i++) {
+              Start-Sleep -Milliseconds 200
+              $again = Get-Process lgscobra -ErrorAction SilentlyContinue | Where-Object Id -ne $app.Id
+            }
+            if (-not $again) { throw "The app did not open again after the update" }
+            Start-Sleep -Seconds 10
+            $again.Refresh()
+            if ($again.HasExited) { throw "The new version closed again" }
+            if ((Get-FileHash "$folder\$deep").Hash -ne (Get-FileHash "build\windows\x64\runner\Release\$deep").Hash) { throw "The files are still the ones from before" }
+            "Reopened as process $($again.Id)"
+            $app = $again
+          }
+          $app | Stop-Process
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
