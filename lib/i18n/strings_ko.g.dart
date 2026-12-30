@@ -1652,6 +1652,7 @@ class _Translations$requests$ko extends Translations$requests$en {
 	@override String askFailed({required Object title}) => '${title} 요청에 실패했습니다';
 	@override String get pileEmpty => '지금은 모두 확인했습니다';
 	@override String get pileAgain => '건너뛴 작품 다시 보기';
+	@override String get pileSurprise => '색다른 추천';
 }
 
 // Path: liveTv
@@ -5089,6 +5090,7 @@ extension on TranslationsKo {
 			'requests.askFailed' => ({required Object title}) => '${title} 요청에 실패했습니다',
 			'requests.pileEmpty' => '지금은 모두 확인했습니다',
 			'requests.pileAgain' => '건너뛴 작품 다시 보기',
+			'requests.pileSurprise' => '색다른 추천',
 			'liveTv.title' => '실시간 TV',
 			'liveTv.guide' => '편성표',
 			'liveTv.noChannels' => '사용 가능한 채널이 없습니다',
@@ -5142,9 +5144,9 @@ extension on TranslationsKo {
 			'liveTv.noScheduledRecordings' => '예약된 녹화 없음',
 			'liveTv.manageRecording' => '녹화 관리',
 			'liveTv.cancelRecording' => '녹화 취소',
-			'liveTv.cancelRecordingTitle' => '이 녹화를 취소할까요?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.cancelRecordingTitle' => '이 녹화를 취소할까요?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title}이(가) 더 이상 녹화되지 않습니다.',
 			'liveTv.deleteRule' => '규칙 삭제',
 			'liveTv.deleteRuleTitle' => '녹화 규칙을 삭제할까요?',
@@ -5656,9 +5658,9 @@ extension on TranslationsKo {
 			'performanceOverlay.tunneling' => '터널링',
 			'performanceOverlay.passthrough' => '패스스루',
 			'performanceOverlay.aspect' => '화면비',
-			'performanceOverlay.rotation' => '회전',
 			_ => null,
 		} ?? switch (path) {
+			'performanceOverlay.rotation' => '회전',
 			'performanceOverlay.dvSource' => 'DV 소스',
 			'performanceOverlay.dvPath' => 'DV 경로',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision 디코더',

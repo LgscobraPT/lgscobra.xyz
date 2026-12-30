@@ -1660,6 +1660,7 @@ class _Translations$requests$it extends Translations$requests$en {
 	@override String askFailed({required Object title}) => 'Impossibile richiedere ${title}';
 	@override String get pileEmpty => 'Per ora li hai visti tutti';
 	@override String get pileAgain => 'Mostra di nuovo quelli saltati';
+	@override String get pileSurprise => 'Qualcosa di diverso';
 }
 
 // Path: liveTv
@@ -5106,6 +5107,7 @@ extension on TranslationsIt {
 			'requests.askFailed' => ({required Object title}) => 'Impossibile richiedere ${title}',
 			'requests.pileEmpty' => 'Per ora li hai visti tutti',
 			'requests.pileAgain' => 'Mostra di nuovo quelli saltati',
+			'requests.pileSurprise' => 'Qualcosa di diverso',
 			'liveTv.title' => 'TV in diretta',
 			'liveTv.guide' => 'Guida',
 			'liveTv.noChannels' => 'Nessun canale disponibile',
@@ -5159,9 +5161,9 @@ extension on TranslationsIt {
 			'liveTv.noScheduledRecordings' => 'Nessuna registrazione in programma',
 			'liveTv.manageRecording' => 'Gestisci registrazione',
 			'liveTv.cancelRecording' => 'Annulla registrazione',
-			'liveTv.cancelRecordingTitle' => 'Annullare questa registrazione?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.cancelRecordingTitle' => 'Annullare questa registrazione?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} non sarà più registrato.',
 			'liveTv.deleteRule' => 'Elimina regola',
 			'liveTv.deleteRuleTitle' => 'Eliminare la regola di registrazione?',
@@ -5673,9 +5675,9 @@ extension on TranslationsIt {
 			'performanceOverlay.tunneling' => 'Tunneling',
 			'performanceOverlay.passthrough' => 'Passthrough',
 			'performanceOverlay.aspect' => 'Proporzioni',
-			'performanceOverlay.rotation' => 'Rotazione',
 			_ => null,
 		} ?? switch (path) {
+			'performanceOverlay.rotation' => 'Rotazione',
 			'performanceOverlay.dvSource' => 'Sorgente DV',
 			'performanceOverlay.dvPath' => 'Percorso DV',
 			'performanceOverlay.dvRouteDecoder' => 'Decoder Dolby Vision',

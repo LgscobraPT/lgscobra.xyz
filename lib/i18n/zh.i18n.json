@@ -1790,7 +1790,8 @@
     "firstSeason": "请求第一季",
     "askFailed": "无法请求${title}",
     "pileEmpty": "暂时都看完了",
-    "pileAgain": "再次显示跳过的"
+    "pileAgain": "再次显示跳过的",
+    "pileSurprise": "换个口味"
   },
   "alerts": {
     "title": "",

@@ -1790,7 +1790,8 @@
     "firstSeason": "pide la primera temporada",
     "askFailed": "No se pudo pedir ${title}",
     "pileEmpty": "Por ahora ya los has visto todos",
-    "pileAgain": "Mostrar otra vez los saltados"
+    "pileAgain": "Mostrar otra vez los saltados",
+    "pileSurprise": "Algo distinto"
   },
   "alerts": {
     "title": "",

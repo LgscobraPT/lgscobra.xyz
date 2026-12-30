@@ -1790,7 +1790,8 @@
     "firstSeason": "az első évadot kéri",
     "askFailed": "Nem sikerült kérni: ${title}",
     "pileEmpty": "Egyelőre mindet láttad",
-    "pileAgain": "A kihagyottak újra"
+    "pileAgain": "A kihagyottak újra",
+    "pileSurprise": "Valami más"
   },
   "alerts": {
     "title": "",

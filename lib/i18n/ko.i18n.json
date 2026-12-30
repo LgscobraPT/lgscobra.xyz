@@ -1790,7 +1790,8 @@
     "firstSeason": "첫 시즌을 요청합니다",
     "askFailed": "${title} 요청에 실패했습니다",
     "pileEmpty": "지금은 모두 확인했습니다",
-    "pileAgain": "건너뛴 작품 다시 보기"
+    "pileAgain": "건너뛴 작품 다시 보기",
+    "pileSurprise": "색다른 추천"
   },
   "alerts": {
     "title": "",

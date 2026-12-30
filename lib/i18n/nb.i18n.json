@@ -1790,7 +1790,8 @@
     "firstSeason": "ber om første sesong",
     "askFailed": "Kunne ikke be om ${title}",
     "pileEmpty": "Du har sett alle for nå",
-    "pileAgain": "Vis de du hoppet over igjen"
+    "pileAgain": "Vis de du hoppet over igjen",
+    "pileSurprise": "Noe annet"
   },
   "alerts": {
     "title": "",

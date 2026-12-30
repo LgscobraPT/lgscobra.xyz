@@ -1660,6 +1660,7 @@ class _Translations$requests$da extends Translations$requests$en {
 	@override String askFailed({required Object title}) => 'Der kunne ikke anmodes om ${title}';
 	@override String get pileEmpty => 'Du har set dem alle for nu';
 	@override String get pileAgain => 'Vis de oversprungne igen';
+	@override String get pileSurprise => 'Noget andet';
 }
 
 // Path: liveTv
@@ -5106,6 +5107,7 @@ extension on TranslationsDa {
 			'requests.askFailed' => ({required Object title}) => 'Der kunne ikke anmodes om ${title}',
 			'requests.pileEmpty' => 'Du har set dem alle for nu',
 			'requests.pileAgain' => 'Vis de oversprungne igen',
+			'requests.pileSurprise' => 'Noget andet',
 			'liveTv.title' => 'Live TV',
 			'liveTv.guide' => 'Guide',
 			'liveTv.noChannels' => 'Ingen kanaler tilgængelige',
@@ -5159,9 +5161,9 @@ extension on TranslationsDa {
 			'liveTv.noScheduledRecordings' => 'Ingen optagelser planlagt',
 			'liveTv.manageRecording' => 'Administrer optagelse',
 			'liveTv.cancelRecording' => 'Annuller optagelse',
-			'liveTv.cancelRecordingTitle' => 'Annuller denne optagelse?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.cancelRecordingTitle' => 'Annuller denne optagelse?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} bliver ikke længere optaget.',
 			'liveTv.deleteRule' => 'Slet regel',
 			'liveTv.deleteRuleTitle' => 'Slet optagelsesregel?',
@@ -5673,9 +5675,9 @@ extension on TranslationsDa {
 			'performanceOverlay.tunneling' => 'Tunneling',
 			'performanceOverlay.passthrough' => 'Passthrough',
 			'performanceOverlay.aspect' => 'Billedformat',
-			'performanceOverlay.rotation' => 'Rotation',
 			_ => null,
 		} ?? switch (path) {
+			'performanceOverlay.rotation' => 'Rotation',
 			'performanceOverlay.dvSource' => 'DV-kilde',
 			'performanceOverlay.dvPath' => 'DV-sti',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision-dekoder',

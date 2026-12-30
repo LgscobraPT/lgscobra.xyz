@@ -1790,7 +1790,8 @@
     "firstSeason": "ilk sezonu ister",
     "askFailed": "${title} istenemedi",
     "pileEmpty": "Şimdilik hepsini gördün",
-    "pileAgain": "Geçilenleri yeniden göster"
+    "pileAgain": "Geçilenleri yeniden göster",
+    "pileSurprise": "Farklı bir şey"
   },
   "alerts": {
     "title": "",

@@ -1790,7 +1790,8 @@
     "firstSeason": "anmoder om første sæson",
     "askFailed": "Der kunne ikke anmodes om ${title}",
     "pileEmpty": "Du har set dem alle for nu",
-    "pileAgain": "Vis de oversprungne igen"
+    "pileAgain": "Vis de oversprungne igen",
+    "pileSurprise": "Noget andet"
   },
   "alerts": {
     "title": "",

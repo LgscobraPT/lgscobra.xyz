@@ -1790,7 +1790,8 @@
     "firstSeason": "vraagt het eerste seizoen aan",
     "askFailed": "${title} kon niet worden aangevraagd",
     "pileEmpty": "Je hebt ze voorlopig allemaal gezien",
-    "pileAgain": "Overgeslagen titels weer tonen"
+    "pileAgain": "Overgeslagen titels weer tonen",
+    "pileSurprise": "Eens iets anders"
   },
   "alerts": {
     "title": "",

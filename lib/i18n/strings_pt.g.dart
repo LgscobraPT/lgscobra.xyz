@@ -1724,6 +1724,7 @@ class Translations$requests$pt extends Translations$requests$en {
 	@override String askFailed({required Object title}) => 'Não foi possível pedir ${title}';
 	@override String get pileEmpty => 'Por enquanto você já viu todos';
 	@override String get pileAgain => 'Mostrar de novo os que você pulou';
+	@override String get pileSurprise => 'Algo diferente';
 }
 
 // Path: liveTv
@@ -5362,6 +5363,7 @@ extension on TranslationsPt {
 			'requests.askFailed' => ({required Object title}) => 'Não foi possível pedir ${title}',
 			'requests.pileEmpty' => 'Por enquanto você já viu todos',
 			'requests.pileAgain' => 'Mostrar de novo os que você pulou',
+			'requests.pileSurprise' => 'Algo diferente',
 			'liveTv.title' => 'TV ao Vivo',
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
@@ -5865,9 +5867,9 @@ extension on TranslationsPt {
 			'shaders.importShader' => 'Importar Shader',
 			'shaders.customShaderDescription' => 'Shader GLSL personalizado',
 			'shaders.shaderImported' => 'Shader importado',
-			'shaders.shaderImportFailed' => 'Falha ao importar shader',
 			_ => null,
 		} ?? switch (path) {
+			'shaders.shaderImportFailed' => 'Falha ao importar shader',
 			'shaders.deleteShader' => 'Excluir Shader',
 			'shaders.deleteShaderConfirm' => ({required Object name}) => 'Excluir "${name}"?',
 			'companionRemote.title' => 'Controle remoto',
@@ -6379,9 +6381,9 @@ extension on TranslationsPt {
 			'finishLine.next' => ({required Object day}) => 'Os próximos: ${day}',
 			'finishLine.noPace' => 'Escolha um ritmo para saber quando termina',
 			'finishLine.setPace' => 'Escolher ritmo',
-			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} dia por semana', other: '${n} dias por semana', ), 
 			_ => null,
 		} ?? switch (path) {
+			'finishLine.daysPerWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} dia por semana', other: '${n} dias por semana', ), 
 			'finishLine.episodesPerDay' => 'Episódios por dia',
 			'finishLine.fewer' => 'Um episódio a menos',
 			'finishLine.more' => 'Um episódio a mais',

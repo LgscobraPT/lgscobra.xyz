@@ -1660,6 +1660,7 @@ class _Translations$requests$uz extends Translations$requests$en {
 	@override String askFailed({required Object title}) => '${title} so‘ralmadi';
 	@override String get pileEmpty => 'Hozircha hammasini ko‘rdingiz';
 	@override String get pileAgain => 'O‘tkazilganlarni yana ko‘rsatish';
+	@override String get pileSurprise => 'Boshqacha narsa';
 }
 
 // Path: liveTv
@@ -5106,6 +5107,7 @@ extension on TranslationsUz {
 			'requests.askFailed' => ({required Object title}) => '${title} so‘ralmadi',
 			'requests.pileEmpty' => 'Hozircha hammasini ko‘rdingiz',
 			'requests.pileAgain' => 'O‘tkazilganlarni yana ko‘rsatish',
+			'requests.pileSurprise' => 'Boshqacha narsa',
 			'liveTv.title' => 'Jonli TV',
 			'liveTv.guide' => 'Dasturlar jadvali',
 			'liveTv.noChannels' => 'Mavjud kanallar yoʻq',
@@ -5159,9 +5161,9 @@ extension on TranslationsUz {
 			'liveTv.noScheduledRecordings' => 'Rejalashtirilgan yozuvlar yoʻq',
 			'liveTv.manageRecording' => 'Yozuvni boshqarish',
 			'liveTv.cancelRecording' => 'Yozishni bekor qilish',
-			'liveTv.cancelRecordingTitle' => 'Yozish toʻxtatilsinmi?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.cancelRecordingTitle' => 'Yozish toʻxtatilsinmi?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} endi yozib olinmaydi.',
 			'liveTv.deleteRule' => 'Qoidani oʻchirish',
 			'liveTv.deleteRuleTitle' => 'Yozib olish qoidasi oʻchirilsinmi?',
@@ -5673,9 +5675,9 @@ extension on TranslationsUz {
 			'performanceOverlay.tunneling' => 'Tunnellash',
 			'performanceOverlay.passthrough' => 'Toʻgʻridan-toʻgʻri oʻtkazish',
 			'performanceOverlay.aspect' => 'Nisbat',
-			'performanceOverlay.rotation' => 'Aylanish',
 			_ => null,
 		} ?? switch (path) {
+			'performanceOverlay.rotation' => 'Aylanish',
 			'performanceOverlay.dvSource' => 'DV manbasi',
 			'performanceOverlay.dvPath' => 'DV yoʻli',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision dekoderi',

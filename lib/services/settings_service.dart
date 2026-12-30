@@ -954,6 +954,9 @@ class SettingsService extends BaseSharedPreferencesService {
   /// first. All of them are kept, or they would be dealt again.
   static const answeredTitles = StringListPref('requests_skipped_titles');
 
+  /// What the pile deals, as `PileChoice.toList` has it.
+  static const pileChoice = StringListPref('requests_pile_choice');
+
   /// How far the pile has followed each of its lists, as `movies/popular=12`.
   static const pilePlaces = StringListPref('requests_pile_places');
 

@@ -1790,7 +1790,8 @@
     "firstSeason": "シーズン1をリクエスト",
     "askFailed": "${title}をリクエストできませんでした",
     "pileEmpty": "今はこれで全部です",
-    "pileAgain": "スキップした作品をもう一度表示"
+    "pileAgain": "スキップした作品をもう一度表示",
+    "pileSurprise": "いつもと違う一本"
   },
   "alerts": {
     "title": "",

@@ -1652,6 +1652,7 @@ class _Translations$requests$ja extends Translations$requests$en {
 	@override String askFailed({required Object title}) => '${title}をリクエストできませんでした';
 	@override String get pileEmpty => '今はこれで全部です';
 	@override String get pileAgain => 'スキップした作品をもう一度表示';
+	@override String get pileSurprise => 'いつもと違う一本';
 }
 
 // Path: liveTv
@@ -5089,6 +5090,7 @@ extension on TranslationsJa {
 			'requests.askFailed' => ({required Object title}) => '${title}をリクエストできませんでした',
 			'requests.pileEmpty' => '今はこれで全部です',
 			'requests.pileAgain' => 'スキップした作品をもう一度表示',
+			'requests.pileSurprise' => 'いつもと違う一本',
 			'liveTv.title' => 'ライブTV',
 			'liveTv.guide' => '番組表',
 			'liveTv.noChannels' => 'チャンネルがありません',
@@ -5142,9 +5144,9 @@ extension on TranslationsJa {
 			'liveTv.noScheduledRecordings' => '予約された録画はありません',
 			'liveTv.manageRecording' => '録画を管理',
 			'liveTv.cancelRecording' => '録画をキャンセル',
-			'liveTv.cancelRecordingTitle' => 'この録画をキャンセルしますか？',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.cancelRecordingTitle' => 'この録画をキャンセルしますか？',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title}は録画されなくなります。',
 			'liveTv.deleteRule' => 'ルールを削除',
 			'liveTv.deleteRuleTitle' => '録画ルールを削除しますか？',
@@ -5656,9 +5658,9 @@ extension on TranslationsJa {
 			'performanceOverlay.tunneling' => 'トンネリング',
 			'performanceOverlay.passthrough' => 'パススルー',
 			'performanceOverlay.aspect' => 'アスペクト',
-			'performanceOverlay.rotation' => '回転',
 			_ => null,
 		} ?? switch (path) {
+			'performanceOverlay.rotation' => '回転',
 			'performanceOverlay.dvSource' => 'DV ソース',
 			'performanceOverlay.dvPath' => 'DV パス',
 			'performanceOverlay.dvRouteDecoder' => 'Dolby Vision デコーダー',

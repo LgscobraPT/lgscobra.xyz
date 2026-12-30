@@ -13,16 +13,21 @@ import '../../focus/focusable_wrapper.dart';
 import '../../i18n/strings.g.dart';
 import '../../media/media_kind.dart';
 import '../../models/catalog/catalog_item.dart';
+import '../../services/catalog/seerr_catalog_source.dart';
 import '../../services/device_performance.dart';
+import '../../services/settings_service.dart';
 import '../../theme/aurora.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/formatters.dart';
 import '../../utils/media_image_helper.dart';
 import '../../utils/snackbar_helper.dart';
+import '../../watchlist/pile_choice.dart';
 import '../../watchlist/request_dealer.dart';
+import '../../watchlist/request_desk.dart';
 import '../../watchlist/watchlist_entry.dart';
 import '../../widgets/app_icon.dart';
+import '../../widgets/focusable_tab_chip.dart';
 import '../../widgets/optimized_media_image.dart';
 import 'request_flow.dart';
 import 'wanted_title.dart';
@@ -36,14 +41,18 @@ class RequestPile extends StatefulWidget {
   const RequestPile({
     super.key,
     required this.dealer,
+    this.genres = const {},
     required this.ask,
     required this.onAnswered,
     required this.onForget,
     this.onNavigateUp,
   });
 
-  /// Makes the one who puts cards at the bottom of the pile.
-  final RequestDealer Function() dealer;
+  /// Makes the one who puts what was chosen at the bottom of the pile.
+  final RequestDealer Function(PileChoice choice) dealer;
+
+  /// The genres of films and series, once they are known.
+  final Map<MediaKind, List<CatalogGenre>> genres;
   final Future<void> Function(WatchlistEntry entry) ask;
 
   /// Told of every title that was skipped or asked for, and of those that were
@@ -106,7 +115,12 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
   late final AppLifecycleListener _lifecycle;
 
   final List<CatalogItem> _cards = [];
-  late RequestDealer _dealer = widget.dealer();
+  static const _kinds = [BrowseKind.all, ...PileChoice.kinds];
+  final _kindFocus = {for (final kind in _kinds) kind: FocusNode(debugLabel: 'RequestPile:${kind.name}')};
+  final _genresFocus = FocusNode(debugLabel: 'RequestPile:Genres');
+  late PileChoice _choice = PileChoice.fromList(SettingsService.instance.read(SettingsService.pileChoice));
+  late RequestDealer _dealer = widget.dealer(_choice);
+  bool _choosing = false;
   final List<_Flight> _flights = [];
   final List<_Pick> _picks = [];
 
@@ -150,6 +164,10 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
     _spark.dispose();
     _tilt.dispose();
     _cardFocus.dispose();
+    _genresFocus.dispose();
+    for (final node in _kindFocus.values) {
+      node.dispose();
+    }
     super.dispose();
   }
 
@@ -162,17 +180,20 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
     try {
       final found = await dealer.deal();
       if (!mounted) return;
+      // Something else was chosen in the meantime.
+      if (!identical(dealer, _dealer)) return;
       setState(() {
-        final asked = {for (final pick in _picks) pick.item.identityKey};
-        _cards.addAll(found.where((item) => !asked.contains(item.identityKey)));
+        final here = {for (final pick in _picks) pick.item.identityKey, for (final card in _cards) card.identityKey};
+        _cards.addAll(found.where((item) => !here.contains(item.identityKey)));
         _done = found.isEmpty;
         _failed = false;
       });
     } catch (error) {
       appLogger.w('Requests: no cards for the pile', error: error);
-      if (mounted) setState(() => _failed = true);
+      if (mounted && identical(dealer, _dealer)) setState(() => _failed = true);
     } finally {
       _loading = false;
+      if (mounted && !identical(dealer, _dealer)) unawaited(_fill());
     }
     if (mounted && _cards.length < _low && !_failed) unawaited(_fill());
   }
@@ -182,12 +203,29 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
     unawaited(_fill());
   }
 
+  void _choose(PileChoice choice) {
+    if (choice == _choice) return;
+    unawaited(SettingsService.instance.write(SettingsService.pileChoice, choice.toList()));
+    _turned.value = 0;
+    _settle();
+    setState(() {
+      // What fits stays on the pile; the new dealer brings the rest back later.
+      final sameGenres = _choice.genres.isEmpty && choice.genres.isEmpty;
+      _cards.removeWhere((card) => !sameGenres || !choice.fits(card));
+      _choice = choice;
+      _dealer = widget.dealer(choice);
+      _done = false;
+      _failed = false;
+    });
+    if (_cards.length < _low) unawaited(_fill());
+  }
+
   Future<void> _startOver() async {
     await widget.onForget();
     if (!mounted) return;
     setState(() {
       _thrown.clear();
-      _dealer = widget.dealer();
+      _dealer = widget.dealer(_choice);
       _done = false;
     });
     unawaited(_fill());
@@ -393,7 +431,12 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
               ),
             ),
             const SizedBox(height: 8),
-            Text(t.requests.pileHint, style: TextStyle(color: tk.textMuted, fontSize: 14, height: 1.45)),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: wide ? 380 : double.infinity),
+              child: Text(t.requests.pileHint, style: TextStyle(color: tk.textMuted, fontSize: 14, height: 1.45)),
+            ),
+            const SizedBox(height: 18),
+            _chooser(context),
           ],
         );
         return Container(
@@ -418,10 +461,11 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
                             crossAxisAlignment: .start,
                             children: [
                               const SizedBox(height: 46),
-                              ConstrainedBox(constraints: const BoxConstraints(maxWidth: 380), child: heading),
+                              ConstrainedBox(constraints: const BoxConstraints(maxWidth: 520), child: heading),
                               const Spacer(),
-                              _about(context),
-                              const SizedBox(height: 96),
+                              // The genres need the room.
+                              if (!_choosing) _about(context),
+                              SizedBox(height: _choosing ? 24 : 96),
                             ],
                           ),
                         ),
@@ -458,6 +502,108 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
           ),
         );
       },
+    );
+  }
+
+  /// Everything, or only films, series or anime, and which genres of those.
+  Widget _chooser(BuildContext context) {
+    final tk = tokens(context);
+    final options = _choice.options(widget.genres);
+    final chosen = [
+      for (final option in options)
+        if (_choice.genres.contains(option.genre)) option.name,
+    ];
+    void toggle() => setState(() => _choosing = !_choosing);
+    return Column(
+      crossAxisAlignment: .start,
+      mainAxisSize: .min,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 10,
+          crossAxisAlignment: .center,
+          children: [
+            for (final (index, kind) in _kinds.indexed)
+              FocusableTabChip(
+                label: switch (kind) {
+                  BrowseKind.movies => t.libraries.groupings.movies,
+                  BrowseKind.shows => t.libraries.groupings.shows,
+                  BrowseKind.anime => t.watchlist.anime,
+                  _ => t.libraries.groupings.all,
+                },
+                isSelected: kind == _choice.only,
+                focusNode: _kindFocus[kind],
+                onSelect: () => _choose(_choice.of(kind)),
+                onNavigateLeft: index == 0 ? null : _kindFocus[_kinds[index - 1]]!.requestFocus,
+                onNavigateRight: index + 1 < _kinds.length ? _kindFocus[_kinds[index + 1]]!.requestFocus : null,
+                onNavigateDown: options.isEmpty ? _cardFocus.requestFocus : _genresFocus.requestFocus,
+                onNavigateUp: widget.onNavigateUp,
+              ),
+            if (options.isNotEmpty)
+              FocusableButton(
+                focusNode: _genresFocus,
+                onPressed: toggle,
+                onNavigateUp: _kindFocus[_choice.only]!.requestFocus,
+                onNavigateDown: _choosing || _cards.isEmpty ? null : _cardFocus.requestFocus,
+                child: GlassButton(
+                  size: 38,
+                  onPressed: toggle,
+                  child: Row(
+                    mainAxisSize: .min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          chosen.isNotEmpty
+                              ? chosen.join(', ')
+                              : _choosing
+                              ? t.libraries.tabs.genres
+                              : t.requests.allGenres,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      AnimatedRotation(
+                        turns: _choosing ? 0.5 : 0,
+                        duration: Duration(milliseconds: _still ? 0 : 220),
+                        child: AppIcon(Symbols.keyboard_arrow_down_rounded, size: 20, color: tk.text),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+        if (options.isNotEmpty)
+          AnimatedSize(
+            duration: Duration(milliseconds: _still ? 0 : 260),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topLeft,
+            child: !_choosing
+                ? const SizedBox(width: double.infinity)
+                : Padding(
+                    padding: const EdgeInsets.only(top: 14),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        FocusableTabChip(
+                          label: t.requests.allGenres,
+                          isSelected: _choice.genres.isEmpty,
+                          onSelect: () => _choose(PileChoice(only: _choice.only)),
+                        ),
+                        for (final option in options)
+                          FocusableTabChip(
+                            key: ValueKey(option.genre.key),
+                            label: option.name,
+                            isSelected: _choice.genres.contains(option.genre),
+                            onSelect: () => _choose(_choice.toggle(option.genre)),
+                          ),
+                      ],
+                    ),
+                  ),
+          ),
+      ],
     );
   }
 
@@ -552,7 +698,7 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
                     const SizedBox(height: 18),
                     FocusableButton(
                       onPressed: _done ? _startOver : _tryAgain,
-                      onNavigateUp: widget.onNavigateUp,
+                      onNavigateUp: _genresFocus.requestFocus,
                       child: GlassButton(
                         size: 44,
                         onPressed: _done ? _startOver : _tryAgain,
@@ -572,7 +718,7 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
       // Without a mouse, a second press goes where the button on the back does.
       onSelect: () => _turned.value < 0.5 ? _turn() : openWantedTitle(context, entry),
       onKeyEvent: _onKey,
-      onNavigateUp: widget.onNavigateUp,
+      onNavigateUp: _genresFocus.requestFocus,
       child: MouseRegion(
         cursor: SystemMouseCursors.grab,
         onHover: (event) => _tilt.value = Offset(
@@ -636,7 +782,7 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
         ..scaleByDouble(1 - 0.045 * depth, 1 - 0.045 * depth, 1, 1),
       child: Opacity(
         opacity: (3 - depth).clamp(0.0, 1.0),
-        child: _Face(item: item, dim: (0.17 * depth).clamp(0.0, 0.5)),
+        child: _Face(item: item, dim: (0.17 * depth).clamp(0.0, 0.5), surprise: _dealer.isSurprise(item)),
       ),
     );
   }
@@ -662,7 +808,7 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
           : Stack(
               fit: StackFit.expand,
               children: [
-                _Face(item: item, shine: tilt),
+                _Face(item: item, shine: tilt, surprise: _dealer.isSurprise(item)),
                 _Stamp(
                   text: t.requests.pass,
                   icon: Symbols.close_rounded,
@@ -734,7 +880,7 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
         ],
       );
     },
-    child: _Face(item: flight.item),
+    child: _Face(item: flight.item, surprise: _dealer.isSurprise(flight.item)),
   );
 
   Widget _sparks(BuildContext context) {
@@ -907,10 +1053,13 @@ class _RequestPileState extends State<RequestPile> with TickerProviderStateMixin
 
 /// The poster side of a card.
 class _Face extends StatelessWidget {
-  const _Face({required this.item, this.dim = 0, this.shine});
+  const _Face({required this.item, this.dim = 0, this.shine, this.surprise = false});
 
   final CatalogItem item;
   final double dim;
+
+  /// Says that it is not from the chosen genres, and why it is there.
+  final bool surprise;
 
   /// Where the light falls, from the middle.
   final Offset? shine;
@@ -930,6 +1079,30 @@ class _Face extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             WantedPoster(entry: entry, url: item.posterFor(600) ?? item.posterUrl),
+            if (surprise)
+              Align(
+                alignment: Alignment.bottomLeft,
+                child: Container(
+                  margin: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.fromLTRB(9, 6, 12, 6),
+                  decoration: BoxDecoration(color: const Color(0xD9000000), borderRadius: BorderRadius.circular(20)),
+                  child: Row(
+                    mainAxisSize: .min,
+                    children: [
+                      const AppIcon(Symbols.auto_awesome_rounded, size: 16, color: Colors.white),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          t.requests.pileSurprise,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             if (dim > 0) ColoredBox(color: Colors.black.withValues(alpha: dim)),
             if (shine != null && shine != Offset.zero)
               DecoratedBox(

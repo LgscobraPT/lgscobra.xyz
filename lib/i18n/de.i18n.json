@@ -1790,7 +1790,8 @@
     "firstSeason": "fragt die erste Staffel an",
     "askFailed": "${title} konnte nicht angefragt werden",
     "pileEmpty": "Du hast vorerst alle gesehen",
-    "pileAgain": "Übersprungene wieder zeigen"
+    "pileAgain": "Übersprungene wieder zeigen",
+    "pileSurprise": "Mal was anderes"
   },
   "alerts": {
     "title": "",
