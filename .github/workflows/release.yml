@@ -132,7 +132,7 @@ jobs:
           if ($copies.Count -ne 1 -or $copies[0].Id -ne $app.Id) { throw "The link left $($copies.Count) copies running" }
 
           # As the app updates itself: it closes once Setup has unpacked, and must come back as a
-          # new process with new files. Up to 2.46.0 it asks for /SILENT, which Setup hands on.
+          # new process with new files. Up to 2.46.0 it asks for /SILENT, which Setup keeps out of sight.
           $folder = $exe.DirectoryName
           $deep = 'data\flutter_assets\NOTICES.Z'
           foreach ($quiet in '/VERYSILENT', '/SILENT') {

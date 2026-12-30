@@ -44,7 +44,7 @@ Filename: "{app}\lgscobra.exe"; Parameters: "--updated"; Flags: nowait skipifnot
 
 [Code]
 var
-  HandedOver, FilesUnpacked, Installed: Boolean;
+  FilesUnpacked, Installed: Boolean;
 
 // The app passes /relaunch=yes when it updates itself. Nothing of Setup is to
 // be seen then: the app closes, and comes back as the new version.
@@ -58,16 +58,36 @@ begin
   Result := FilesUnpacked;
 end;
 
-// Up to 2.46.0 the app asks for /SILENT, which still shows a window with the
-// progress. Setup starts itself again without one.
-function InitializeSetup: Boolean;
-var
-  Code: Integer;
+function GetWindow(Wnd: HWND; Which: Cardinal): HWND; external 'GetWindow@user32.dll stdcall';
+function GetWindowLong(Wnd: HWND; Index: Integer): Integer; external 'GetWindowLongW@user32.dll stdcall';
+function SetWindowLong(Wnd: HWND; Index, Value: Integer): Integer; external 'SetWindowLongW@user32.dll stdcall';
+function SetLayeredWindowAttributes(Wnd: HWND; Key: Integer; Alpha: Byte; Flags: Cardinal): BOOL;
+  external 'SetLayeredWindowAttributes@user32.dll stdcall';
+
+// Makes a window see-through, and keeps it off the taskbar.
+procedure Hide(Wnd: HWND);
 begin
-  HandedOver := Relaunch and (Pos('/VERYSILENT', Uppercase(GetCmdTail)) = 0) and
-    Exec(ExpandConstant('{srcexe}'), '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /relaunch=yes',
-      '', SW_SHOWNORMAL, ewNoWait, Code);
-  Result := not HandedOver;
+  SetWindowLong(Wnd, -20 { GWL_EXSTYLE }, (GetWindowLong(Wnd, -20) or $80000 { WS_EX_LAYERED } or
+    $80 { WS_EX_TOOLWINDOW }) and not $40000 { WS_EX_APPWINDOW });
+  SetLayeredWindowAttributes(Wnd, 0, 0, 2 { LWA_ALPHA });
+end;
+
+// Up to 2.46.0 the app asks for /SILENT, which still shows a window with the
+// progress. Setup cannot be told otherwise, so nobody gets to see it.
+procedure InitializeWizard;
+begin
+  if not (Relaunch and WizardSilent) then Exit;
+  Hide(WizardForm.Handle);
+  Hide(GetWindow(WizardForm.Handle, 4 { GW_OWNER }));
+end;
+
+// That window has the keyboard, and Enter would press its only button.
+procedure CancelButtonClick(CurPageID: Integer; var Cancel, Confirm: Boolean);
+begin
+  if Relaunch and WizardSilent then begin
+    Cancel := False;
+    Confirm := False;
+  end;
 end;
 
 // Unpacking takes the longest, so the app stays open for it. The file
@@ -102,6 +122,6 @@ procedure DeinitializeSetup;
 var
   Code: Integer;
 begin
-  if Relaunch and not HandedOver and not Installed then
+  if Relaunch and not Installed then
     Exec(AddBackslash(WizardDirValue) + 'lgscobra.exe', '--updated', '', SW_SHOWNORMAL, ewNoWait, Code);
 end;

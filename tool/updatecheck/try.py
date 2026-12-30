@@ -31,6 +31,8 @@ for how in ('/SILENT', '/VERYSILENT'):
     subprocess.Popen([setup, how, '/SUPPRESSMSGBOXES', '/NORESTART', '/CLOSEAPPLICATIONS', '/relaunch=yes', rf'/LOG=C:\{how[1:]}.log'])
     time.sleep(2.5)
     look(f'try-{how[1:]}', 800)
+    key(ENTER)
+    key(27)
     time.sleep(9)
     watching = False
     for t in threads:
