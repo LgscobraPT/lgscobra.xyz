@@ -1620,6 +1620,17 @@ class Translations$requests$zh extends Translations$requests$en {
 	@override String downloading({required Object percent}) => '正在下载 ${percent}%';
 	@override String readyIn({required Object time}) => '约 ${time}后就绪';
 	@override String outOn({required Object date}) => '${date} 上映';
+	@override String get pile => '要还是不要？';
+	@override String get pileHint => '向右拖动卡片即可请求，向左跳过。点按查看更多。';
+	@override String get pass => '跳过';
+	@override String get takeBack => '撤销';
+	@override String get picks => '你的选择';
+	@override String get picksEmpty => '你请求的内容会出现在这里';
+	@override String get picksHint => '几秒后发送。点按即可撤回。';
+	@override String get firstSeason => '请求第一季';
+	@override String askFailed({required Object title}) => '无法请求${title}';
+	@override String get pileEmpty => '暂时都看完了';
+	@override String get pileAgain => '再次显示跳过的';
 }
 
 // Path: liveTv
@@ -4886,6 +4897,17 @@ extension on TranslationsZh {
 			'requests.downloading' => ({required Object percent}) => '正在下载 ${percent}%',
 			'requests.readyIn' => ({required Object time}) => '约 ${time}后就绪',
 			'requests.outOn' => ({required Object date}) => '${date} 上映',
+			'requests.pile' => '要还是不要？',
+			'requests.pileHint' => '向右拖动卡片即可请求，向左跳过。点按查看更多。',
+			'requests.pass' => '跳过',
+			'requests.takeBack' => '撤销',
+			'requests.picks' => '你的选择',
+			'requests.picksEmpty' => '你请求的内容会出现在这里',
+			'requests.picksHint' => '几秒后发送。点按即可撤回。',
+			'requests.firstSeason' => '请求第一季',
+			'requests.askFailed' => ({required Object title}) => '无法请求${title}',
+			'requests.pileEmpty' => '暂时都看完了',
+			'requests.pileAgain' => '再次显示跳过的',
 			'liveTv.title' => '直播电视',
 			'liveTv.guide' => '节目指南',
 			'liveTv.noChannels' => '没有可用的频道',
@@ -4947,6 +4969,8 @@ extension on TranslationsZh {
 			'liveTv.recordingScheduled' => '录制已安排',
 			'liveTv.alreadyScheduled' => '此节目已安排录制',
 			'liveTv.dvrAdminRequired' => 'DVR 设置需要管理员账户',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingFailed' => '无法安排录制',
 			'liveTv.recordingTargetMissing' => '无法确定录制库',
 			'liveTv.recordNotAvailable' => '此节目无法录制',
@@ -4958,8 +4982,6 @@ extension on TranslationsZh {
 			'liveTv.editRule' => '编辑规则',
 			'liveTv.editRuleAction' => '编辑',
 			'liveTv.recordingRuleUpdated' => '录制规则已更新',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => '已请求更新节目指南',
 			'liveTv.guideReloadFailed' => '无法刷新节目指南',
 			'liveTv.rulesProcessRequested' => '已请求重新评估规则',
@@ -5461,6 +5483,8 @@ extension on TranslationsZh {
 			'performanceOverlay.primaries' => '基色',
 			'performanceOverlay.transfer' => '传递特性',
 			'performanceOverlay.renderFps' => '渲染 FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.displayFps' => '显示 FPS',
 			'performanceOverlay.avSync' => 'A/V 同步',
 			'performanceOverlay.dropped' => '丢帧',
@@ -5472,8 +5496,6 @@ extension on TranslationsZh {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => '已用缓存',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => '缓存限制',
 			'performanceOverlay.speed' => '速度',
 			'performanceOverlay.player' => '播放器',

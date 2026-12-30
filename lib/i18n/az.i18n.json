@@ -1771,7 +1771,18 @@
     "stepApproved": "Təsdiqlənib",
     "downloading": "Yüklənir, ${percent}%",
     "readyIn": "təxminən ${time} sonra hazır olacaq",
-    "outOn": "Çıxış: ${date}"
+    "outOn": "Çıxış: ${date}",
+    "pile": "Hə, yoxsa yox?",
+    "pileHint": "Kartı istəmək üçün sağa, keçmək üçün sola çək. Ətraflı üçün toxun.",
+    "pass": "Keç",
+    "takeBack": "Geri al",
+    "picks": "Seçimlərin",
+    "picksEmpty": "İstədiklərin bura düşür",
+    "picksHint": "Bir neçə saniyə sonra göndərilir. Geri almaq üçün birinə bas.",
+    "firstSeason": "birinci mövsümü istəyir",
+    "askFailed": "${title} istənilə bilmədi",
+    "pileEmpty": "Hələlik hamısını gördün",
+    "pileAgain": "Keçilənləri yenidən göstər"
   },
   "alerts": {
     "title": "",

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/gestures.dart';
@@ -12,6 +13,7 @@ import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/models/catalog/catalog_item.dart';
 import 'package:plezy/providers/seerr_account_provider.dart';
+import 'package:plezy/screens/watchlist/request_pile.dart';
 import 'package:plezy/screens/watchlist/request_stage.dart';
 import 'package:plezy/screens/watchlist/request_top_ten.dart';
 import 'package:plezy/screens/watchlist/requests_screen.dart';
@@ -52,6 +54,7 @@ void main() {
     'mediaType': 'movie',
     'title': 'Film $id',
     'overview': 'About $id',
+    'posterPath': '/p$id.jpg',
     'backdropPath': '/$id.jpg',
   };
 
@@ -81,7 +84,7 @@ void main() {
         'page': page,
         'totalPages': 1,
         'results': [
-          {'id': 80, 'name': 'Series 80', 'backdropPath': '/80.jpg'},
+          {'id': 80, 'name': 'Series 80', 'posterPath': '/p80.jpg', 'backdropPath': '/80.jpg'},
         ],
       }),
       '/discover/movies/upcoming' => jsonResponse({
@@ -119,6 +122,14 @@ void main() {
             'originalLanguage': 'ja',
             'genreIds': [16],
           },
+        ],
+      }),
+      '/request' when request.method == 'POST' => jsonResponse({'id': 10, 'status': 1, 'type': 'movie'}, status: 201),
+      '/tv/80' => jsonResponse({
+        'id': 80,
+        'name': 'Series 80',
+        'seasons': [
+          for (final season in [0, 1, 2]) {'id': season, 'seasonNumber': season, 'episodeCount': 8},
         ],
       }),
       '/request' => jsonResponse({
@@ -294,6 +305,97 @@ void main() {
     expect(find.descendant(of: topTen, matching: find.text('About 6')), findsOneWidget);
   });
 
+  Future<Finder> showPile(WidgetTester tester) async {
+    await scrollTo(tester, find.byType(RequestPile));
+    await settle(tester);
+    await Scrollable.ensureVisible(tester.element(find.byTooltip(t.requests.takeBack)), alignment: 0.9);
+    await settle(tester);
+    return find.byType(RequestPile);
+  }
+
+  Iterable<Map<String, Object?>> asked() => requests
+      .where((request) => request.method == 'POST' && request.url.path.endsWith('/request'))
+      .map((request) => jsonDecode(request.body) as Map<String, Object?>);
+
+  List<String> skipped() => SettingsService.instance.read(SettingsService.skippedTitles);
+
+  testWidgets('asks for a card thrown to the right, but not at once', (tester) async {
+    await open(tester);
+    final pile = await showPile(tester);
+    final card = find.descendant(of: pile, matching: find.byType(GestureDetector)).first;
+    await tester.drag(card, const Offset(220, 0));
+    await settle(tester);
+    expect(asked(), isEmpty);
+    await tester.pump(RequestPile.patience);
+    await settle(tester);
+    expect(asked(), hasLength(1));
+    final body = asked().single;
+    expect(body['is4k'], false);
+    // Of a series only the beginning.
+    if (body['mediaType'] == 'tv') expect(body['seasons'], [1]);
+    expect(skipped(), isEmpty);
+  });
+
+  testWidgets('a card that was thrown by mistake can be taken back', (tester) async {
+    await open(tester);
+    await showPile(tester);
+    await tester.tap(find.byTooltip(t.seerr.request));
+    await settle(tester);
+    await tester.tap(find.byTooltip(t.requests.takeBack).first);
+    await tester.pump(RequestPile.patience * 2);
+    await settle(tester);
+    expect(asked(), isEmpty);
+
+    await tester.tap(find.byTooltip(t.requests.pass));
+    await settle(tester);
+    expect(skipped(), hasLength(1));
+    await tester.tap(find.byTooltip(t.requests.takeBack));
+    await settle(tester);
+    expect(skipped(), isEmpty);
+    await tester.pump(RequestPile.patience);
+    expect(asked(), isEmpty);
+  });
+
+  testWidgets('a card that is only nudged stays, and a tap turns it over', (tester) async {
+    await open(tester);
+    final pile = await showPile(tester);
+    final card = find.descendant(of: pile, matching: find.byType(GestureDetector)).first;
+    await tester.timedDrag(card, const Offset(40, 0), const Duration(milliseconds: 600));
+    await settle(tester);
+    expect(skipped(), isEmpty);
+    expect(find.descendant(of: pile, matching: find.text(t.cinema.moreInfo)), findsNothing);
+    await tester.tap(card);
+    await settle(tester);
+    expect(find.descendant(of: pile, matching: find.text(t.cinema.moreInfo)), findsOneWidget);
+    await tester.pump(RequestPile.patience);
+    expect(asked(), isEmpty);
+  });
+
+  testWidgets('what was thrown is still asked for when the page is left', (tester) async {
+    await open(tester);
+    await showPile(tester);
+    await tester.tap(find.byTooltip(t.seerr.request));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pumpWidget(const SizedBox());
+    await settle(tester);
+    expect(asked(), hasLength(1));
+  });
+
+  testWidgets('says when the pile is through and deals the skipped cards again', (tester) async {
+    await open(tester);
+    await showPile(tester);
+    for (var card = 0; card < 12 && find.text(t.requests.pileEmpty).evaluate().isEmpty; card++) {
+      await tester.tap(find.byTooltip(t.requests.pass), warnIfMissed: false);
+      await settle(tester);
+    }
+    expect(find.text(t.requests.pileEmpty), findsOneWidget);
+    expect(skipped(), isNotEmpty);
+    await tester.tap(find.text(t.requests.pileAgain));
+    await settle(tester);
+    expect(skipped(), isEmpty);
+    expect(find.text(t.requests.pileEmpty), findsNothing);
+  });
+
   testWidgets('fits a phone: the chosen view is in sight and the buttons share a line', (tester) async {
     await open(tester);
     final stage = find.byType(RequestStage);
@@ -326,6 +428,8 @@ void main() {
   testWidgets('opens a genre, and the order can be changed', (tester) async {
     await open(tester);
     await scrollTo(tester, find.text('Horror'));
+    await tester.ensureVisible(find.text('Horror'));
+    await tester.pump();
     await tester.tap(find.text('Horror'));
     await settle(tester);
     expect(find.text('Film 61'), findsOneWidget);

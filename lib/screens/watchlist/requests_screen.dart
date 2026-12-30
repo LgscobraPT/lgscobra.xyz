@@ -18,6 +18,7 @@ import '../../models/catalog/catalog_item.dart';
 import '../../navigation/main_screen_scope.dart';
 import '../../services/catalog/seerr_catalog_source.dart';
 import '../../services/seerr/seerr_client.dart';
+import '../../services/settings_service.dart';
 import '../../theme/aurora.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/app_logger.dart';
@@ -35,6 +36,7 @@ import '../../widgets/search_input_field.dart';
 import '../libraries/state_messages.dart';
 import 'add_titles_screen.dart';
 import 'request_flow.dart';
+import 'request_pile.dart';
 import 'request_progress.dart';
 import 'request_shelves.dart';
 import 'request_stage.dart';
@@ -412,6 +414,61 @@ class _RequestsScreenState extends State<RequestsScreen>
     return null;
   }
 
+  // ---------- The pile ----------
+
+  static const _skippedKept = 500;
+
+  bool get _canAsk =>
+      (_desk.source?.canRequest(MediaKind.movie) ?? false) || (_desk.source?.canRequest(MediaKind.show) ?? false);
+
+  /// A mixture of what is popular and what is liked, without anything that is
+  /// on the server, was asked for or was skipped before.
+  Future<List<CatalogItem>> _pileCards(bool Function(CatalogItem item) seen) async {
+    final random = Random();
+    final settings = await SettingsService.getInstance();
+    // First from anywhere, where the surprises are; a kind may have few pages.
+    for (final deepest in const [8, 3, 1]) {
+      final order = random.nextInt(3) == 0 ? SeerrOrder.bestRated : SeerrOrder.popular;
+      final found = await [
+        for (final kind in const [BrowseKind.movies, BrowseKind.shows, BrowseKind.anime])
+          _pileSource(kind, page: 1 + random.nextInt(deepest), order: order),
+      ].wait;
+      final skipped = settings.read(SettingsService.skippedTitles).toSet();
+      final cards = [
+        for (final items in found)
+          for (final item in items)
+            if (item.posterUrl != null &&
+                (_desk.source?.canRequest(item.kind) ?? false) &&
+                _isOpen(item) &&
+                !seen(item) &&
+                !skipped.contains(item.identityKey))
+              item,
+      ];
+      if (cards.isEmpty) continue;
+      return cards..shuffle(random);
+    }
+    return const [];
+  }
+
+  /// One kind that does not answer must not empty the pile.
+  Future<List<CatalogItem>> _pileSource(BrowseKind kind, {required int page, required SeerrOrder order}) async {
+    try {
+      return (await _desk.browse(kind, page: page, order: order)).items;
+    } catch (error) {
+      appLogger.d('Requests: nothing for the pile from ${kind.name}', error: error);
+      return const [];
+    }
+  }
+
+  void _noteSkipped(CatalogItem item, {required bool skipped}) {
+    final settings = SettingsService.instance;
+    final others = settings.read(SettingsService.skippedTitles).where((key) => key != item.identityKey).toList();
+    final now = [...others, if (skipped) item.identityKey];
+    unawaited(settings.write(SettingsService.skippedTitles, now.skip(max(0, now.length - _skippedKept)).toList()));
+  }
+
+  Future<void> _forgetSkipped() => SettingsService.instance.write(SettingsService.skippedTitles, const <String>[]);
+
   Future<void> _play(LibraryTitle title) async {
     try {
       final items = await context.read<ServerTitles>().items([title.id]);
@@ -705,6 +762,11 @@ class _RequestsScreenState extends State<RequestsScreen>
               ),
             ),
           RequestTopTen(title: t.requests.topTen, items: top, onServer: _isOnServer, onNavigateLeft: _toSidebar),
+          if (_canAsk)
+            Padding(
+              padding: EdgeInsets.fromLTRB(gutter, 40, gutter, 8),
+              child: RequestPile(more: _pileCards, ask: _desk.ask, onSkipped: _noteSkipped, onForget: _forgetSkipped),
+            ),
           if (_genres[MediaKind.movie] case final genres?)
             GenreShelf(genres: genres, onSelected: _openGenre, onNavigateLeft: _toSidebar),
           if (movies.isNotEmpty) shelf(t.explore.rows.popularMovies, movies, view: _View.movies),

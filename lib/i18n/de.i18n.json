@@ -1771,7 +1771,18 @@
     "stepApproved": "Genehmigt",
     "downloading": "Wird geladen, ${percent} %",
     "readyIn": "fertig in etwa ${time}",
-    "outOn": "Ab ${date}"
+    "outOn": "Ab ${date}",
+    "pile": "Ja oder nein?",
+    "pileHint": "Zieh eine Karte nach rechts, um sie anzufragen, nach links zum Überspringen. Tippe sie an für mehr.",
+    "pass": "Überspringen",
+    "takeBack": "Rückgängig",
+    "picks": "Deine Auswahl",
+    "picksEmpty": "Was du anfragst, landet hier",
+    "picksHint": "Wird nach ein paar Sekunden gesendet. Drücke auf einen Titel, um ihn zurückzunehmen.",
+    "firstSeason": "fragt die erste Staffel an",
+    "askFailed": "${title} konnte nicht angefragt werden",
+    "pileEmpty": "Du hast vorerst alle gesehen",
+    "pileAgain": "Übersprungene wieder zeigen"
   },
   "alerts": {
     "title": "",

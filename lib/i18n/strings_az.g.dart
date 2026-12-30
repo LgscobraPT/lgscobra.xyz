@@ -1628,6 +1628,17 @@ class _Translations$requests$az extends Translations$requests$en {
 	@override String downloading({required Object percent}) => 'Yüklənir, ${percent}%';
 	@override String readyIn({required Object time}) => 'təxminən ${time} sonra hazır olacaq';
 	@override String outOn({required Object date}) => 'Çıxış: ${date}';
+	@override String get pile => 'Hə, yoxsa yox?';
+	@override String get pileHint => 'Kartı istəmək üçün sağa, keçmək üçün sola çək. Ətraflı üçün toxun.';
+	@override String get pass => 'Keç';
+	@override String get takeBack => 'Geri al';
+	@override String get picks => 'Seçimlərin';
+	@override String get picksEmpty => 'İstədiklərin bura düşür';
+	@override String get picksHint => 'Bir neçə saniyə sonra göndərilir. Geri almaq üçün birinə bas.';
+	@override String get firstSeason => 'birinci mövsümü istəyir';
+	@override String askFailed({required Object title}) => '${title} istənilə bilmədi';
+	@override String get pileEmpty => 'Hələlik hamısını gördün';
+	@override String get pileAgain => 'Keçilənləri yenidən göstər';
 }
 
 // Path: liveTv
@@ -4898,6 +4909,17 @@ extension on TranslationsAz {
 			'requests.downloading' => ({required Object percent}) => 'Yüklənir, ${percent}%',
 			'requests.readyIn' => ({required Object time}) => 'təxminən ${time} sonra hazır olacaq',
 			'requests.outOn' => ({required Object date}) => 'Çıxış: ${date}',
+			'requests.pile' => 'Hə, yoxsa yox?',
+			'requests.pileHint' => 'Kartı istəmək üçün sağa, keçmək üçün sola çək. Ətraflı üçün toxun.',
+			'requests.pass' => 'Keç',
+			'requests.takeBack' => 'Geri al',
+			'requests.picks' => 'Seçimlərin',
+			'requests.picksEmpty' => 'İstədiklərin bura düşür',
+			'requests.picksHint' => 'Bir neçə saniyə sonra göndərilir. Geri almaq üçün birinə bas.',
+			'requests.firstSeason' => 'birinci mövsümü istəyir',
+			'requests.askFailed' => ({required Object title}) => '${title} istənilə bilmədi',
+			'requests.pileEmpty' => 'Hələlik hamısını gördün',
+			'requests.pileAgain' => 'Keçilənləri yenidən göstər',
 			'liveTv.title' => 'Canlı TV',
 			'liveTv.guide' => 'Bələdçi',
 			'liveTv.noChannels' => 'Əlçatan kanal yoxdur',
@@ -4959,6 +4981,8 @@ extension on TranslationsAz {
 			'liveTv.recordingScheduled' => 'Yazma planlaşdırıldı',
 			'liveTv.alreadyScheduled' => 'Bu proqram artıq planlaşdırılıb',
 			'liveTv.dvrAdminRequired' => 'DVR tənzimləmələri inzibatçı hesabı tələb edir',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Yazma planlaşdırıla bilmədi',
 			'liveTv.recordingTargetMissing' => 'Yazma kitabxanası müəyyən edilə bilmədi',
 			'liveTv.recordNotAvailable' => 'Bu proqram üçün yazma əlçatan deyil',
@@ -4970,8 +4994,6 @@ extension on TranslationsAz {
 			'liveTv.editRule' => 'Qaydanı dəyişdir',
 			'liveTv.editRuleAction' => 'Düzəliş et',
 			'liveTv.recordingRuleUpdated' => 'Yazma qaydası yeniləndi',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Bələdçi yenilənməsi tələb olundu',
 			'liveTv.guideReloadFailed' => 'Bələdçi yenilənmədi',
 			'liveTv.rulesProcessRequested' => 'Qaydaların yenidən qiymətləndirilməsi tələb olundu',
@@ -5473,6 +5495,8 @@ extension on TranslationsAz {
 			'performanceOverlay.primaries' => 'Əsas rənglər',
 			'performanceOverlay.transfer' => 'Ötürmə',
 			'performanceOverlay.renderFps' => 'Emal FPS-i',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Ekran FPS-i',
 			'performanceOverlay.avSync' => 'A/V Eyniləşdirilməsi',
 			'performanceOverlay.dropped' => 'İtirilmiş kadrlar',
@@ -5484,8 +5508,6 @@ extension on TranslationsAz {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'İstifadə olunan keş',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Keş limiti',
 			'performanceOverlay.speed' => 'Sürət',
 			'performanceOverlay.player' => 'Oynadıcı',

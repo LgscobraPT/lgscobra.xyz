@@ -1783,6 +1783,17 @@ class _Translations$requests$pt_PT extends Translations$requests$pt {
 	@override String downloading({required Object percent}) => 'A transferir, ${percent}%';
 	@override String readyIn({required Object time}) => 'pronto em cerca de ${time}';
 	@override String outOn({required Object date}) => 'Estreia a ${date}';
+	@override String get pile => 'Sim ou não?';
+	@override String get pileHint => 'Arrasta uma carta para a direita para pedir, para a esquerda para passar. Toca nela para saberes mais.';
+	@override String get pass => 'Passar';
+	@override String get takeBack => 'Desfazer';
+	@override String get picks => 'As tuas escolhas';
+	@override String get picksEmpty => 'O que pedires aparece aqui';
+	@override String get picksHint => 'Enviado passados uns segundos. Carrega num para voltar atrás.';
+	@override String get firstSeason => 'pede a primeira temporada';
+	@override String askFailed({required Object title}) => 'Não foi possível pedir ${title}';
+	@override String get pileEmpty => 'Por agora já viste todos';
+	@override String get pileAgain => 'Mostrar de novo os que passaste';
 }
 
 // Path: alerts
@@ -5364,6 +5375,17 @@ extension on TranslationsPtPt {
 			'requests.downloading' => ({required Object percent}) => 'A transferir, ${percent}%',
 			'requests.readyIn' => ({required Object time}) => 'pronto em cerca de ${time}',
 			'requests.outOn' => ({required Object date}) => 'Estreia a ${date}',
+			'requests.pile' => 'Sim ou não?',
+			'requests.pileHint' => 'Arrasta uma carta para a direita para pedir, para a esquerda para passar. Toca nela para saberes mais.',
+			'requests.pass' => 'Passar',
+			'requests.takeBack' => 'Desfazer',
+			'requests.picks' => 'As tuas escolhas',
+			'requests.picksEmpty' => 'O que pedires aparece aqui',
+			'requests.picksHint' => 'Enviado passados uns segundos. Carrega num para voltar atrás.',
+			'requests.firstSeason' => 'pede a primeira temporada',
+			'requests.askFailed' => ({required Object title}) => 'Não foi possível pedir ${title}',
+			'requests.pileEmpty' => 'Por agora já viste todos',
+			'requests.pileAgain' => 'Mostrar de novo os que passaste',
 			'alerts.title' => 'Episódios novos',
 			'alerts.episode' => ({required Object code}) => 'Episódio novo: ${code}',
 			'alerts.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio novo', other: '${n} episódios novos', ), 
@@ -5805,6 +5827,8 @@ extension on TranslationsPtPt {
 			'downloads.syncedNewEpisodes' => ({required Object count, required Object title}) => '${count} novos episódios sincronizados para ${title}',
 			'downloads.activeSyncRules' => 'Regras de sincronização',
 			'downloads.noSyncRules' => 'Nenhuma regra de sincronização',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.manageSyncRule' => 'Gerir sincronização',
 			'downloads.editEpisodeCount' => 'Número de episódios',
 			'downloads.editSyncFilter' => 'Filtro de sincronização',
@@ -5816,8 +5840,6 @@ extension on TranslationsPtPt {
 			'downloads.syncRuleSignInRequired' => 'É necessário iniciar sessão',
 			'downloads.syncRuleAccessDenied' => 'Acesso negado',
 			'downloads.syncRuleNotAvailableForProfile' => 'Indisponível para o perfil atual',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.syncRuleUnknownServer' => 'Servidor desconhecido',
 			'downloads.syncRuleListCreated' => 'Regra de sincronização criada',
 			'downloads.backgroundWarning.bannerBlocked' => 'As transferências serão interrompidas ao sair da aplicação',
@@ -6319,6 +6341,8 @@ extension on TranslationsPtPt {
 			'yearReview.topSeries' => 'As tuas séries',
 			'yearReview.topGenre' => ({required Object genre}) => 'Sobretudo ${genre}',
 			'yearReview.summary' => ({required Object name, required Object year}) => '${name}, ${year}',
+			_ => null,
+		} ?? switch (path) {
 			'yearReview.summaryAll' => ({required Object name}) => '${name}, até agora',
 			'yearReview.howCounted' => 'Contado a partir da última vez que cada título foi visto. Os títulos que já não estão no servidor ficam de fora.',
 			'yearReview.empty' => 'Ainda não há nada aqui',

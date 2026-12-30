@@ -1771,7 +1771,18 @@
     "stepApproved": "Godkänd",
     "downloading": "Hämtas, ${percent} %",
     "readyIn": "klar om cirka ${time}",
-    "outOn": "Kommer ${date}"
+    "outOn": "Kommer ${date}",
+    "pile": "Ja eller nej?",
+    "pileHint": "Dra ett kort åt höger för att begära det, åt vänster för att hoppa över. Tryck på det för mer.",
+    "pass": "Hoppa över",
+    "takeBack": "Ångra",
+    "picks": "Dina val",
+    "picksEmpty": "Det du begär hamnar här",
+    "picksHint": "Skickas efter några sekunder. Tryck på en titel för att ta tillbaka den.",
+    "firstSeason": "begär första säsongen",
+    "askFailed": "${title} kunde inte begäras",
+    "pileEmpty": "Du har sett alla för tillfället",
+    "pileAgain": "Visa de överhoppade igen"
   },
   "alerts": {
     "title": "",

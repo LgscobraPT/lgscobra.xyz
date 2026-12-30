@@ -1628,6 +1628,17 @@ class _Translations$requests$uz extends Translations$requests$en {
 	@override String downloading({required Object percent}) => 'Yuklanmoqda, ${percent}%';
 	@override String readyIn({required Object time}) => 'taxminan ${time} ichida tayyor';
 	@override String outOn({required Object date}) => 'Chiqadi: ${date}';
+	@override String get pile => 'Ha yoki yo‘q?';
+	@override String get pileHint => 'Kartani so‘rash uchun o‘ngga, o‘tkazish uchun chapga torting. Batafsil uchun bosing.';
+	@override String get pass => 'O‘tkazish';
+	@override String get takeBack => 'Qaytarish';
+	@override String get picks => 'Tanlaganlaringiz';
+	@override String get picksEmpty => 'So‘raganlaringiz shu yerga tushadi';
+	@override String get picksHint => 'Bir necha soniyadan keyin yuboriladi. Qaytarish uchun birini bosing.';
+	@override String get firstSeason => 'birinchi faslni so‘raydi';
+	@override String askFailed({required Object title}) => '${title} so‘ralmadi';
+	@override String get pileEmpty => 'Hozircha hammasini ko‘rdingiz';
+	@override String get pileAgain => 'O‘tkazilganlarni yana ko‘rsatish';
 }
 
 // Path: liveTv
@@ -4898,6 +4909,17 @@ extension on TranslationsUz {
 			'requests.downloading' => ({required Object percent}) => 'Yuklanmoqda, ${percent}%',
 			'requests.readyIn' => ({required Object time}) => 'taxminan ${time} ichida tayyor',
 			'requests.outOn' => ({required Object date}) => 'Chiqadi: ${date}',
+			'requests.pile' => 'Ha yoki yo‘q?',
+			'requests.pileHint' => 'Kartani so‘rash uchun o‘ngga, o‘tkazish uchun chapga torting. Batafsil uchun bosing.',
+			'requests.pass' => 'O‘tkazish',
+			'requests.takeBack' => 'Qaytarish',
+			'requests.picks' => 'Tanlaganlaringiz',
+			'requests.picksEmpty' => 'So‘raganlaringiz shu yerga tushadi',
+			'requests.picksHint' => 'Bir necha soniyadan keyin yuboriladi. Qaytarish uchun birini bosing.',
+			'requests.firstSeason' => 'birinchi faslni so‘raydi',
+			'requests.askFailed' => ({required Object title}) => '${title} so‘ralmadi',
+			'requests.pileEmpty' => 'Hozircha hammasini ko‘rdingiz',
+			'requests.pileAgain' => 'O‘tkazilganlarni yana ko‘rsatish',
 			'liveTv.title' => 'Jonli TV',
 			'liveTv.guide' => 'Dasturlar jadvali',
 			'liveTv.noChannels' => 'Mavjud kanallar yoʻq',
@@ -4959,6 +4981,8 @@ extension on TranslationsUz {
 			'liveTv.recordingScheduled' => 'Yozib olish rejalashtirildi',
 			'liveTv.alreadyScheduled' => 'Ushbu dastur avvaldan rejalashtirilgan',
 			'liveTv.dvrAdminRequired' => 'DVR sozlamalari administrator huquqini talab qiladi',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Yozib olishni rejalashtirib boʻlmadi',
 			'liveTv.recordingTargetMissing' => 'Yozib olinadigan kutubxona aniqlanmadi',
 			'liveTv.recordNotAvailable' => 'Ushbu dasturni yozib olib boʻlmaydi',
@@ -4970,8 +4994,6 @@ extension on TranslationsUz {
 			'liveTv.editRule' => 'Qoidani tahrirlash',
 			'liveTv.editRuleAction' => 'Tahrirlash',
 			'liveTv.recordingRuleUpdated' => 'Yozib olish qoidasi yangilandi',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Jadvalni yangilash soʻraldi',
 			'liveTv.guideReloadFailed' => 'Dasturlar jadvalini yangilab boʻlmadi',
 			'liveTv.rulesProcessRequested' => 'Qoidalarni qayta baholash soʻraldi',
@@ -5473,6 +5495,8 @@ extension on TranslationsUz {
 			'performanceOverlay.primaries' => 'Asosiy ranglar',
 			'performanceOverlay.transfer' => 'Uzatish',
 			'performanceOverlay.renderFps' => 'Render FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Displey FPS',
 			'performanceOverlay.avSync' => 'A/V sinxronlash',
 			'performanceOverlay.dropped' => 'Tushirib qoldirilgan kadrlar',
@@ -5484,8 +5508,6 @@ extension on TranslationsUz {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Foydalanilgan kesh',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Kesh chegarasi',
 			'performanceOverlay.speed' => 'Tezlik',
 			'performanceOverlay.player' => 'Pleyer',

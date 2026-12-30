@@ -1628,6 +1628,17 @@ class _Translations$requests$kk extends Translations$requests$en {
 	@override String downloading({required Object percent}) => 'Жүктелуде, ${percent}%';
 	@override String readyIn({required Object time}) => 'шамамен ${time} кейін дайын';
 	@override String outOn({required Object date}) => 'Шығады: ${date}';
+	@override String get pile => 'Иә ме, жоқ па?';
+	@override String get pileHint => 'Картаны сұрау үшін оңға, өткізу үшін солға сүйреңіз. Толығырақ білу үшін түртіңіз.';
+	@override String get pass => 'Өткізу';
+	@override String get takeBack => 'Қайтару';
+	@override String get picks => 'Таңдауларыңыз';
+	@override String get picksEmpty => 'Сұрағандарыңыз осында түседі';
+	@override String get picksHint => 'Бірнеше секундтан кейін жіберіледі. Қайтару үшін біреуін басыңыз.';
+	@override String get firstSeason => 'бірінші маусымды сұрайды';
+	@override String askFailed({required Object title}) => '${title} сұралмады';
+	@override String get pileEmpty => 'Әзірге бәрін көрдіңіз';
+	@override String get pileAgain => 'Өткізілгендерді қайта көрсету';
 }
 
 // Path: liveTv
@@ -4898,6 +4909,17 @@ extension on TranslationsKk {
 			'requests.downloading' => ({required Object percent}) => 'Жүктелуде, ${percent}%',
 			'requests.readyIn' => ({required Object time}) => 'шамамен ${time} кейін дайын',
 			'requests.outOn' => ({required Object date}) => 'Шығады: ${date}',
+			'requests.pile' => 'Иә ме, жоқ па?',
+			'requests.pileHint' => 'Картаны сұрау үшін оңға, өткізу үшін солға сүйреңіз. Толығырақ білу үшін түртіңіз.',
+			'requests.pass' => 'Өткізу',
+			'requests.takeBack' => 'Қайтару',
+			'requests.picks' => 'Таңдауларыңыз',
+			'requests.picksEmpty' => 'Сұрағандарыңыз осында түседі',
+			'requests.picksHint' => 'Бірнеше секундтан кейін жіберіледі. Қайтару үшін біреуін басыңыз.',
+			'requests.firstSeason' => 'бірінші маусымды сұрайды',
+			'requests.askFailed' => ({required Object title}) => '${title} сұралмады',
+			'requests.pileEmpty' => 'Әзірге бәрін көрдіңіз',
+			'requests.pileAgain' => 'Өткізілгендерді қайта көрсету',
 			'liveTv.title' => 'Тікелей TV',
 			'liveTv.guide' => 'Телебағдарлама',
 			'liveTv.noChannels' => 'Қолжетімді арналар жоқ',
@@ -4959,6 +4981,8 @@ extension on TranslationsKk {
 			'liveTv.recordingScheduled' => 'Жазу жоспарланды',
 			'liveTv.alreadyScheduled' => 'Бұл бағдарлама бұрыннан жоспарланған',
 			'liveTv.dvrAdminRequired' => 'DVR баптаулары администратор құқығын талап етеді',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.recordingFailed' => 'Жазуды жоспарлау мүмкін болмады',
 			'liveTv.recordingTargetMissing' => 'Жазатын кітапхана анықталмады',
 			'liveTv.recordNotAvailable' => 'Бұл бағдарламаны жазу мүмкін емес',
@@ -4970,8 +4994,6 @@ extension on TranslationsKk {
 			'liveTv.editRule' => 'Ережені өңдеу',
 			'liveTv.editRuleAction' => 'Өңдеу',
 			'liveTv.recordingRuleUpdated' => 'Жазу ережесі жаңартылды',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.guideReloadRequested' => 'Бағдарламаны жаңарту сұралды',
 			'liveTv.guideReloadFailed' => 'Телебағдарламаны жаңарту мүмкін болмады',
 			'liveTv.rulesProcessRequested' => 'Ережелерді қайта бағалау сұралды',
@@ -5473,6 +5495,8 @@ extension on TranslationsKk {
 			'performanceOverlay.primaries' => 'Негізгі түстер',
 			'performanceOverlay.transfer' => 'Беріліс',
 			'performanceOverlay.renderFps' => 'Рендер FPS',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.displayFps' => 'Дисплей FPS',
 			'performanceOverlay.avSync' => 'A/V синхрондау',
 			'performanceOverlay.dropped' => 'Өткізілген кадрлар',
@@ -5484,8 +5508,6 @@ extension on TranslationsKk {
 			'performanceOverlay.maxCll' => 'MaxCLL',
 			'performanceOverlay.maxFall' => 'MaxFALL',
 			'performanceOverlay.cacheUsed' => 'Пайдаланылған кэш',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.cacheLimit' => 'Кэш шегі',
 			'performanceOverlay.speed' => 'Жылдамдық',
 			'performanceOverlay.player' => 'Ойнатқыш',

@@ -1771,7 +1771,18 @@
     "stepApproved": "승인됨",
     "downloading": "다운로드 중 ${percent}%",
     "readyIn": "약 ${time} 후 준비 완료",
-    "outOn": "${date} 공개"
+    "outOn": "${date} 공개",
+    "pile": "볼까요, 말까요?",
+    "pileHint": "카드를 오른쪽으로 끌면 요청, 왼쪽으로 끌면 건너뜁니다. 탭하면 자세히 볼 수 있어요.",
+    "pass": "건너뛰기",
+    "takeBack": "되돌리기",
+    "picks": "내가 고른 작품",
+    "picksEmpty": "요청한 작품이 여기에 모입니다",
+    "picksHint": "몇 초 뒤에 전송됩니다. 누르면 취소할 수 있어요.",
+    "firstSeason": "첫 시즌을 요청합니다",
+    "askFailed": "${title} 요청에 실패했습니다",
+    "pileEmpty": "지금은 모두 확인했습니다",
+    "pileAgain": "건너뛴 작품 다시 보기"
   },
   "alerts": {
     "title": "",

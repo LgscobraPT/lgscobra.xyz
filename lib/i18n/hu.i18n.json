@@ -1771,7 +1771,18 @@
     "stepApproved": "Jóváhagyva",
     "downloading": "Letöltés, ${percent}%",
     "readyIn": "kész körülbelül ${time} múlva",
-    "outOn": "Megjelenik: ${date}"
+    "outOn": "Megjelenik: ${date}",
+    "pile": "Igen vagy nem?",
+    "pileHint": "Húzz egy kártyát jobbra a kéréshez, balra a kihagyáshoz. Koppints rá a részletekért.",
+    "pass": "Kihagyás",
+    "takeBack": "Visszavonás",
+    "picks": "Választásaid",
+    "picksEmpty": "Amit kérsz, ide kerül",
+    "picksHint": "Néhány másodperc múlva elküldjük. Nyomj egy címre a visszavonáshoz.",
+    "firstSeason": "az első évadot kéri",
+    "askFailed": "Nem sikerült kérni: ${title}",
+    "pileEmpty": "Egyelőre mindet láttad",
+    "pileAgain": "A kihagyottak újra"
   },
   "alerts": {
     "title": "",

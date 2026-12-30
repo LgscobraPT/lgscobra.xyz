@@ -1771,7 +1771,18 @@
     "stepApproved": "Approvato",
     "downloading": "Download in corso, ${percent}%",
     "readyIn": "pronto tra circa ${time}",
-    "outOn": "Uscita: ${date}"
+    "outOn": "Uscita: ${date}",
+    "pile": "Sì o no?",
+    "pileHint": "Trascina una carta a destra per richiederla, a sinistra per saltarla. Toccala per saperne di più.",
+    "pass": "Salta",
+    "takeBack": "Annulla",
+    "picks": "Le tue scelte",
+    "picksEmpty": "Quello che richiedi arriva qui",
+    "picksHint": "Inviato dopo qualche secondo. Premi un titolo per ritirarlo.",
+    "firstSeason": "richiede la prima stagione",
+    "askFailed": "Impossibile richiedere ${title}",
+    "pileEmpty": "Per ora li hai visti tutti",
+    "pileAgain": "Mostra di nuovo quelli saltati"
   },
   "alerts": {
     "title": "",

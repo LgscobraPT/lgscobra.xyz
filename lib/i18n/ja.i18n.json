@@ -1771,7 +1771,18 @@
     "stepApproved": "承認済み",
     "downloading": "ダウンロード中 ${percent}%",
     "readyIn": "あと約${time}で完了",
-    "outOn": "${date}公開"
+    "outOn": "${date}公開",
+    "pile": "見る？見ない？",
+    "pileHint": "カードを右へドラッグでリクエスト、左でスキップ。タップで詳細。",
+    "pass": "スキップ",
+    "takeBack": "元に戻す",
+    "picks": "選んだ作品",
+    "picksEmpty": "リクエストした作品がここに入ります",
+    "picksHint": "数秒後に送信されます。押すと取り消せます。",
+    "firstSeason": "シーズン1をリクエスト",
+    "askFailed": "${title}をリクエストできませんでした",
+    "pileEmpty": "今はこれで全部です",
+    "pileAgain": "スキップした作品をもう一度表示"
   },
   "alerts": {
     "title": "",
