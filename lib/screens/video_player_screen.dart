@@ -129,6 +129,7 @@ import 'video_player/live_tv_session_state.dart';
 import 'video_player/tv_background_suspend_policy.dart';
 import 'video_player/tv_background_suspend_state.dart';
 import 'video_player/visual_effects_controller.dart';
+import 'video_player/waiting_for_picture.dart';
 import 'video_player/widgets/player_prompt_overlays.dart';
 import 'what_next/what_next_screen.dart';
 import '../widgets/overlay_sheet.dart';
@@ -1314,7 +1315,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     return currentPlayer.playOrPause();
   }
 
-  final ValueNotifier<bool> _isBuffering = ValueNotifier<bool>(false);
+  final _isBuffering = WaitingForPicture();
   final FirstFrameGate _firstFrame = FirstFrameGate();
   bool _hasFatalPlaybackError = false;
 

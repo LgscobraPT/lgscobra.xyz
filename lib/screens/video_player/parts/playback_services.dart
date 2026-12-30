@@ -201,11 +201,9 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
       _playerStreamSubscriptions.add(currentPlayer.streams.backendSwitched.listen((_) => _onBackendSwitched()));
     }
 
-    _playerStreamSubscriptions.add(
-      currentPlayer.streams.buffering.listen((isBuffering) {
-        _isBuffering.value = isBuffering;
-      }),
-    );
+    _playerStreamSubscriptions
+      ..add(currentPlayer.streams.buffering.listen(_isBuffering.setBuffering))
+      ..add(currentPlayer.streams.seeking.listen(_isBuffering.setSeeking));
 
     // When server comes back online while buffering, force mpv to reconnect
     // immediately instead of waiting for ffmpeg's exponential backoff.
@@ -399,7 +397,7 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
     await _wakelockController.setEnabled(false);
 
     if (mounted) {
-      _isBuffering.value = false;
+      _isBuffering.reset();
       _firstFrame.reset();
       _http503Watchdog.disarm();
     }

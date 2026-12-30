@@ -7,6 +7,7 @@ mixin PlayerStreamControllersMixin {
   final playingController = StreamController<bool>.broadcast();
   final completedController = StreamController<bool>.broadcast();
   final bufferingController = StreamController<bool>.broadcast();
+  final seekingController = StreamController<bool>.broadcast();
   final positionController = StreamController<Duration>.broadcast();
   final playheadJumpController = StreamController<Duration?>.broadcast();
   final durationController = StreamController<Duration>.broadcast();
@@ -39,6 +40,7 @@ mixin PlayerStreamControllersMixin {
       playing: playingController.stream,
       completed: completedController.stream,
       buffering: bufferingController.stream,
+      seeking: seekingController.stream,
       position: positionController.stream,
       playheadJump: playheadJumpController.stream,
       duration: durationController.stream,
@@ -72,6 +74,7 @@ mixin PlayerStreamControllersMixin {
     await playingController.close();
     await completedController.close();
     await bufferingController.close();
+    await seekingController.close();
     await positionController.close();
     await playheadJumpController.close();
     await durationController.close();

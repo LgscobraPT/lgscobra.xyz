@@ -28,6 +28,7 @@ void main() {
     'seekable',
     'pause',
     'paused-for-cache',
+    'seeking',
     'eof-reached',
     'volume',
     'speed',
@@ -101,6 +102,31 @@ void main() {
     player.handlePlayerEvent('playback-restart', null);
     await Future<void>.delayed(Duration.zero);
     expect(restartCount, 1);
+  });
+
+  test('a jump on its way is told apart from buffering', () async {
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    const channel = MethodChannel('com.plezy/mpv_player');
+    messenger.setMockMethodCallHandler(channel, (_) async => null);
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+    final player = PlayerNative();
+    final seeking = <bool>[];
+    final buffering = <bool>[];
+    final subscriptions = [player.streams.seeking.listen(seeking.add), player.streams.buffering.listen(buffering.add)];
+    addTearDown(() async {
+      for (final subscription in subscriptions) {
+        await subscription.cancel();
+      }
+      await player.dispose();
+    });
+
+    player.handlePropertyChange('seeking', true);
+    // Without a file mpv has no value for it.
+    player.handlePropertyChange('seeking', null);
+    await Future<void>.delayed(Duration.zero);
+    expect(seeking, [true, false]);
+    expect(buffering, isEmpty);
   });
 
   test('mpv registers the core properties (plus its track/device extras)', () async {
