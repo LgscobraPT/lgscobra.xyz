@@ -2,6 +2,14 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.44.0
+
+- Going forward or back in a film is about twice as fast, and more on big jumps and 4K. The app now looks up where a film can start at once and lands there, so a skip can end up to 5 seconds away from the exact spot.
+- Continuing a film shows its picture sooner. It can start a few seconds before the place where you left it.
+- The arrow keys skip as soon as you press them.
+- The pause, back and forward buttons react when you press the mouse button, not when you let go.
+- Windows computers with 8 GB of memory or more keep more of the film ready, so more skips need no download.
+
 ## 2.43.0
 
 - The language moved into the card behind your profile picture. English and Português stand side by side there, each under its own flag that waves when you point at it or choose it.
