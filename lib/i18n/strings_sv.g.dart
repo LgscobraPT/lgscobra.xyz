@@ -687,10 +687,26 @@ class _Translations$search$sv extends Translations$search$en {
 	final TranslationsSv _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Sök filmer, serier, musik...';
+	@override String get hint => 'En titel, en person eller en idé';
+	@override String tryIt({required Object idea}) => 'Prova ”${idea}”';
+	@override String get recent => 'Senaste sökningar';
+	@override String get clearRecent => 'Rensa';
+	@override String removeRecent({required Object name}) => 'Ta bort ${name}';
+	@override String get ideasTitle => 'Eller säg bara vad du är sugen på';
+	@override String get wanted => 'Populära, men inte på servern än';
+	@override String get moreTitles => 'Fler titlar';
+	@override String get closest => 'Det närmaste som finns';
+	@override String withPerson({required Object name}) => 'Med ${name}';
+	@override String alike({required Object title}) => 'Som ${title}';
+	@override String decade({required Object decade}) => '${decade}-talet';
+	@override String since({required Object year}) => 'Från ${year}';
+	@override String until({required Object year}) => 'Till ${year}';
+	@override String atMost({required Object time}) => 'Upp till ${time}';
+	@override String atLeast({required Object time}) => 'Över ${time}';
+	@override String get unseen => 'Inte sedda än';
+	@override String get best => 'Högt betyg';
+	@override String takeOut({required Object part}) => 'Ta bort ${part}';
 	@override String get tryDifferentTerm => 'Prova en annan sökterm';
-	@override String get searchYourMedia => 'Sök i dina media';
-	@override String get enterTitleActorOrKeyword => 'Ange en titel, skådespelare eller nyckelord';
 	@override String get people => 'Personer';
 }
 
@@ -4177,10 +4193,26 @@ extension on TranslationsSv {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min kvar',
 			'themeEditor.previewSwitch' => 'Autouppspelning',
 			'themeEditor.previewMutedText' => 'Sekundär text ser ut så här',
-			'search.hint' => 'Sök filmer, serier, musik...',
+			'search.hint' => 'En titel, en person eller en idé',
+			'search.tryIt' => ({required Object idea}) => 'Prova ”${idea}”',
+			'search.recent' => 'Senaste sökningar',
+			'search.clearRecent' => 'Rensa',
+			'search.removeRecent' => ({required Object name}) => 'Ta bort ${name}',
+			'search.ideasTitle' => 'Eller säg bara vad du är sugen på',
+			'search.wanted' => 'Populära, men inte på servern än',
+			'search.moreTitles' => 'Fler titlar',
+			'search.closest' => 'Det närmaste som finns',
+			'search.withPerson' => ({required Object name}) => 'Med ${name}',
+			'search.alike' => ({required Object title}) => 'Som ${title}',
+			'search.decade' => ({required Object decade}) => '${decade}-talet',
+			'search.since' => ({required Object year}) => 'Från ${year}',
+			'search.until' => ({required Object year}) => 'Till ${year}',
+			'search.atMost' => ({required Object time}) => 'Upp till ${time}',
+			'search.atLeast' => ({required Object time}) => 'Över ${time}',
+			'search.unseen' => 'Inte sedda än',
+			'search.best' => 'Högt betyg',
+			'search.takeOut' => ({required Object part}) => 'Ta bort ${part}',
 			'search.tryDifferentTerm' => 'Prova en annan sökterm',
-			'search.searchYourMedia' => 'Sök i dina media',
-			'search.enterTitleActorOrKeyword' => 'Ange en titel, skådespelare eller nyckelord',
 			'search.people' => 'Personer',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Sätt genväg för ${actionName}',
 			'hotkeys.clearShortcut' => 'Rensa genväg',
@@ -4646,6 +4678,8 @@ extension on TranslationsSv {
 			'profiles.profileRenamed' => 'Profilen har bytt namn.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Lägg till i ${displayName}',
 			'profiles.borrowExplain' => 'Låna en annan profils anslutning. PIN-skyddade profiler kräver en PIN.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowEmpty' => 'Inget att låna ännu.',
 			'profiles.borrowEmptySubtitle' => 'Anslut Plex, Jellyfin eller Emby till en annan profil först.',
 			'profiles.borrowLoadFailed' => 'Det gick inte att läsa in tillgängliga anslutningar. Försök igen.',
@@ -4662,8 +4696,6 @@ extension on TranslationsSv {
 			'profiles.continueButton' => 'Fortsätt',
 			'profiles.pinsDontMatch' => 'PIN-koderna stämmer inte överens',
 			'profiles.tokenIdentityMismatch' => 'Plex-profiltoken kopplades till en oväntad server',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Anslutningar',
 			'connections.addConnection' => 'Lägg till anslutning',
 			'connections.addConnectionSubtitleNoProfile' => 'Logga in med Plex eller anslut en Jellyfin- eller Emby-server',
@@ -5160,6 +5192,8 @@ extension on TranslationsSv {
 			'liveTv.noFavoriteChannelsHint' => 'Visa alla kanaler och tryck sedan länge på en kanal för att lägga till den som favorit.',
 			'liveTv.showAllChannels' => 'Visa alla kanaler',
 			'liveTv.favoritesLoadFailed' => 'Det gick inte att läsa in favoriter. Kontrollera anslutningen och försök igen.',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.favoritesUpdateFailed' => 'Det gick inte att uppdatera favoriterna. Kontrollera anslutningen och försök igen.',
 			'liveTv.joinSession' => 'Gå med i pågående session',
 			'liveTv.watchFromStart' => ({required Object minutes}) => 'Titta från början (${minutes} min sedan)',
@@ -5176,8 +5210,6 @@ extension on TranslationsSv {
 			'liveTv.noScheduledRecordings' => 'Inga schemalagda inspelningar',
 			'liveTv.manageRecording' => 'Hantera inspelning',
 			'liveTv.cancelRecording' => 'Avbryt inspelning',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Avbryt denna inspelning?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} kommer inte längre att spelas in.',
 			'liveTv.deleteRule' => 'Ta bort regel',
@@ -5674,6 +5706,8 @@ extension on TranslationsSv {
 			'videoSettings.on' => 'På',
 			'videoSettings.playback' => 'Uppspelning',
 			'videoSettings.picture' => 'Bild',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.sound' => 'Ljud',
 			'videoSettings.moreSpeeds' => 'Fler hastigheter',
 			'videoSettings.fewerSpeeds' => 'Färre hastigheter',
@@ -5690,8 +5724,6 @@ extension on TranslationsSv {
 			'performanceOverlay.tunneling' => 'Tunnling',
 			'performanceOverlay.passthrough' => 'Genomströmning',
 			'performanceOverlay.aspect' => 'Bildformat',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Rotation',
 			'performanceOverlay.dvSource' => 'DV-källa',
 			'performanceOverlay.dvPath' => 'DV-sökväg',

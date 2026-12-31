@@ -713,11 +713,28 @@ class Translations$search$pt extends Translations$search$en {
 	final TranslationsPt _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Buscar filmes, séries, músicas...';
+	@override String get hint => 'Um título, uma pessoa ou uma ideia';
+	@override String tryIt({required Object idea}) => 'Tente “${idea}”';
+	@override String get recent => 'Buscas recentes';
+	@override String get clearRecent => 'Limpar';
+	@override String removeRecent({required Object name}) => 'Remover ${name}';
+	@override String get ideasTitle => 'Ou diga só o que você quer ver';
+	@override String get wanted => 'Populares, mas ainda não estão no servidor';
+	@override String get moreTitles => 'Mais títulos';
+	@override String get closest => 'O mais parecido que há';
+	@override String withPerson({required Object name}) => 'Com ${name}';
+	@override String alike({required Object title}) => 'Parecido com ${title}';
+	@override String decade({required Object decade}) => 'Anos ${decade}';
+	@override String since({required Object year}) => 'Desde ${year}';
+	@override String until({required Object year}) => 'Até ${year}';
+	@override String atMost({required Object time}) => 'Até ${time}';
+	@override String atLeast({required Object time}) => 'Mais de ${time}';
+	@override String get unseen => 'Não assistidos';
+	@override String get best => 'Bem avaliados';
+	@override String takeOut({required Object part}) => 'Tirar ${part}';
 	@override String get tryDifferentTerm => 'Tente um termo de busca diferente';
-	@override String get searchYourMedia => 'Buscar suas mídias';
-	@override String get enterTitleActorOrKeyword => 'Insira um título, ator ou palavra-chave';
 	@override String get people => 'Pessoas';
+	@override late final Translations$search$ideas$pt ideas = Translations$search$ideas$pt.internal(_root);
 }
 
 // Path: hotkeys
@@ -3127,6 +3144,38 @@ class Translations$themeEditor$contrast$pt extends Translations$themeEditor$cont
 	@override String get labelOnAccent => 'Rótulo do botão sobre o destaque';
 }
 
+// Path: search.ideas
+class Translations$search$ideas$pt extends Translations$search$ideas$en {
+	Translations$search$ideas$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get comedies90s => 'Comédias dos anos 90';
+	@override String get thrillersShort => 'Thrillers com menos de 2 horas';
+	@override String get horrorUnseen => 'Terror que ainda não vi';
+	@override String get bestUnseen => 'Os melhores filmes por ver';
+	@override String get funnyShort => 'Algo para rir até 100 minutos';
+	@override String get scifiSeries => 'Séries de ficção científica';
+	@override String get cry => 'Filmes que fazem chorar';
+	@override String get trueStories => 'Histórias reais';
+	@override String get eighties => 'Filmes dos anos 80';
+	@override String get newMovies => 'Filmes recentes';
+	@override String get kids => 'Filmes para crianças';
+	@override String get animeUnseen => 'Anime por ver';
+	@override String get short => 'Filmes até 90 minutos';
+	@override String get crimeSeries => 'Séries policiais';
+	@override String get romcoms => 'Comédias românticas';
+	@override String get war => 'Filmes de guerra';
+	@override String get documentaries => 'Documentários';
+	@override String get fantasy => 'Filmes de fantasia';
+	@override String get recentAction => 'Filmes de ação depois de 2015';
+	@override String get old => 'Filmes antes de 1985';
+	@override String get mysteries => 'Mistérios até 2 horas';
+	@override String get bestAnime => 'O melhor anime';
+	@override String like({required Object title}) => 'Algo parecido com ${title}';
+}
+
 // Path: hotkeys.actions
 class Translations$hotkeys$actions$pt extends Translations$hotkeys$actions$en {
 	Translations$hotkeys$actions$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
@@ -4805,11 +4854,50 @@ extension on TranslationsPt {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min restantes',
 			'themeEditor.previewSwitch' => 'Reprodução automática',
 			'themeEditor.previewMutedText' => 'O texto secundário fica assim',
-			'search.hint' => 'Buscar filmes, séries, músicas...',
+			'search.hint' => 'Um título, uma pessoa ou uma ideia',
+			'search.tryIt' => ({required Object idea}) => 'Tente “${idea}”',
+			'search.recent' => 'Buscas recentes',
+			'search.clearRecent' => 'Limpar',
+			'search.removeRecent' => ({required Object name}) => 'Remover ${name}',
+			'search.ideasTitle' => 'Ou diga só o que você quer ver',
+			'search.wanted' => 'Populares, mas ainda não estão no servidor',
+			'search.moreTitles' => 'Mais títulos',
+			'search.closest' => 'O mais parecido que há',
+			'search.withPerson' => ({required Object name}) => 'Com ${name}',
+			'search.alike' => ({required Object title}) => 'Parecido com ${title}',
+			'search.decade' => ({required Object decade}) => 'Anos ${decade}',
+			'search.since' => ({required Object year}) => 'Desde ${year}',
+			'search.until' => ({required Object year}) => 'Até ${year}',
+			'search.atMost' => ({required Object time}) => 'Até ${time}',
+			'search.atLeast' => ({required Object time}) => 'Mais de ${time}',
+			'search.unseen' => 'Não assistidos',
+			'search.best' => 'Bem avaliados',
+			'search.takeOut' => ({required Object part}) => 'Tirar ${part}',
 			'search.tryDifferentTerm' => 'Tente um termo de busca diferente',
-			'search.searchYourMedia' => 'Buscar suas mídias',
-			'search.enterTitleActorOrKeyword' => 'Insira um título, ator ou palavra-chave',
 			'search.people' => 'Pessoas',
+			'search.ideas.comedies90s' => 'Comédias dos anos 90',
+			'search.ideas.thrillersShort' => 'Thrillers com menos de 2 horas',
+			'search.ideas.horrorUnseen' => 'Terror que ainda não vi',
+			'search.ideas.bestUnseen' => 'Os melhores filmes por ver',
+			'search.ideas.funnyShort' => 'Algo para rir até 100 minutos',
+			'search.ideas.scifiSeries' => 'Séries de ficção científica',
+			'search.ideas.cry' => 'Filmes que fazem chorar',
+			'search.ideas.trueStories' => 'Histórias reais',
+			'search.ideas.eighties' => 'Filmes dos anos 80',
+			'search.ideas.newMovies' => 'Filmes recentes',
+			'search.ideas.kids' => 'Filmes para crianças',
+			'search.ideas.animeUnseen' => 'Anime por ver',
+			'search.ideas.short' => 'Filmes até 90 minutos',
+			'search.ideas.crimeSeries' => 'Séries policiais',
+			'search.ideas.romcoms' => 'Comédias românticas',
+			'search.ideas.war' => 'Filmes de guerra',
+			'search.ideas.documentaries' => 'Documentários',
+			'search.ideas.fantasy' => 'Filmes de fantasia',
+			'search.ideas.recentAction' => 'Filmes de ação depois de 2015',
+			'search.ideas.old' => 'Filmes antes de 1985',
+			'search.ideas.mysteries' => 'Mistérios até 2 horas',
+			'search.ideas.bestAnime' => 'O melhor anime',
+			'search.ideas.like' => ({required Object title}) => 'Algo parecido com ${title}',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Definir Atalho para ${actionName}',
 			'hotkeys.clearShortcut' => 'Limpar atalho',
 			'hotkeys.noShortcutSet' => 'Nenhum atalho definido',
@@ -5229,6 +5317,8 @@ extension on TranslationsPt {
 			'mpvConfig.addLine' => 'Adicionar linha',
 			'mpvConfig.removeLine' => 'Remover linha',
 			'mpvConfig.embeddedVoHint' => 'vo, gpu-context e gpu-api são ignorados no Linux: o vídeo incorporado é sempre renderizado via vo=libmpv no plano de vídeo, e gpu-next (necessário para shaders de computação como ArtCNN) não pode ser executado incorporado.',
+			_ => null,
+		} ?? switch (path) {
 			'dialog.confirmAction' => 'Confirmar Ação',
 			'profiles.addPlezyProfile' => 'Adicionar perfil lgscobra.xyz',
 			'profiles.switchingProfile' => 'Mudando perfil…',
@@ -5268,8 +5358,6 @@ extension on TranslationsPt {
 			'profiles.plexHomeAccount' => 'Conta Plex Home',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Conta Plex: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.connectionDefault' => 'Padrão',
 			'profiles.connectionAs' => ({required Object displayName}) => 'como ${displayName}',
 			'profiles.makeDefault' => 'Definir como padrão',
@@ -5743,6 +5831,8 @@ extension on TranslationsPt {
 			'explore.detail.country' => 'País',
 			'explore.detail.language' => 'Idioma',
 			'explore.detail.released' => 'Lançado',
+			_ => null,
+		} ?? switch (path) {
 			'explore.detail.physicalRelease' => 'Em disco',
 			'explore.detail.ended' => 'Encerrado',
 			'explore.detail.addedOn' => ({required Object date}) => 'Adicionado em ${date}',
@@ -5782,8 +5872,6 @@ extension on TranslationsPt {
 			'requests.popular' => 'Populares',
 			'requests.bestRated' => 'Mais bem avaliados',
 			'requests.newest' => 'Mais recentes',
-			_ => null,
-		} ?? switch (path) {
 			'requests.stepAsked' => 'Pedido',
 			'requests.stepApproved' => 'Aprovado',
 			'requests.downloading' => ({required Object percent}) => 'Baixando, ${percent}%',
@@ -6257,6 +6345,8 @@ extension on TranslationsPt {
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'O Android colocou o lgscobra.xyz em um modo de espera restrito. Defina o uso da bateria como "Sem restrições".',
 			'downloads.backgroundWarning.reasonDownloadChannelBlocked' => 'As notificações de download estão desativadas; por isso, o progresso e os controles podem ficar indisponíveis.',
 			'downloads.backgroundWarning.reasonNotificationsDisabled' => 'As notificações estão desativadas. No Android 13 ou mais recente, elas são necessárias para downloads longos em segundo plano.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.backgroundWarning.reasonDataSaver' => 'A Economia de dados está ativada e bloqueia downloads em segundo plano usando dados móveis. Os downloads ainda devem funcionar no Wi-Fi.',
 			'downloads.backgroundWarning.reasonOemUnknown' => 'Os downloads foram interrompidos várias vezes enquanto o lgscobra.xyz estava em segundo plano. Verifique as configurações de bateria ou uso em segundo plano do lgscobra.xyz.',
 			'downloads.backgroundWarning.openSettings' => 'Abrir configurações',
@@ -6296,8 +6386,6 @@ extension on TranslationsPt {
 			'shaders.noShaderDescription' => 'Sem aprimoramento de vídeo',
 			'shaders.nvscalerDescription' => 'Dimensionamento de imagem da NVIDIA para vídeos mais nítidos',
 			'shaders.artcnnVariantNeutral' => 'Neutro',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.artcnnVariantDenoise' => 'Redução de ruído',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Redução de ruído + nitidez',
 			'shaders.qualityFast' => 'Rápido',
@@ -6771,6 +6859,8 @@ extension on TranslationsPt {
 			'timePick.moods.cry' => 'chorar',
 			'timePick.moods.suspense' => 'suspense',
 			'timePick.moods.action' => 'ação',
+			_ => null,
+		} ?? switch (path) {
 			'timePick.moods.scare' => 'um susto',
 			'timePick.moods.romance' => 'romance',
 			'timePick.moods.otherWorld' => 'outro mundo',
@@ -6810,8 +6900,6 @@ extension on TranslationsPt {
 			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, cerca de ${time}',
 			'finishLine.habit' => ({required Object pace}) => 'Você assiste a cerca de ${pace}',
 			'finishLine.habitBefore' => ({required Object pace}) => 'Você assistia a cerca de ${pace}',
-			_ => null,
-		} ?? switch (path) {
 			'finishLine.habitOthers' => ({required Object pace}) => 'De outras séries, você assiste a cerca de ${pace}',
 			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} por dia', other: '${n} por dia', ), 
 			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} por semana', other: '${n} por semana', ), 

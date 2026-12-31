@@ -687,10 +687,26 @@ class _Translations$search$kk extends Translations$search$en {
 	final TranslationsKk _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Фильмдер, сериалдар, музыка іздеу...';
+	@override String get hint => 'Атауы, адам немесе ой';
+	@override String tryIt({required Object idea}) => '«${idea}» деп көріңіз';
+	@override String get recent => 'Соңғы іздеулер';
+	@override String get clearRecent => 'Тазалау';
+	@override String removeRecent({required Object name}) => '${name} жою';
+	@override String get ideasTitle => 'Немесе не көргіңіз келетінін айтыңыз';
+	@override String get wanted => 'Танымал, бірақ серверде әлі жоқ';
+	@override String get moreTitles => 'Басқа атаулар';
+	@override String get closest => 'Ең жақыны';
+	@override String withPerson({required Object name}) => '${name} қатысуымен';
+	@override String alike({required Object title}) => '${title} сияқты';
+	@override String decade({required Object decade}) => '${decade}-жылдар';
+	@override String since({required Object year}) => '${year} жылдан';
+	@override String until({required Object year}) => '${year} жылға дейін';
+	@override String atMost({required Object time}) => '${time} дейін';
+	@override String atLeast({required Object time}) => '${time} артық';
+	@override String get unseen => 'Әлі көрілмеген';
+	@override String get best => 'Жоғары бағаланған';
+	@override String takeOut({required Object part}) => '${part} алып тастау';
 	@override String get tryDifferentTerm => 'Басқа іздеу сөзін байқап көріңіз';
-	@override String get searchYourMedia => 'Медиафайлдардан іздеу';
-	@override String get enterTitleActorOrKeyword => 'Атауын, актерді немесе кілт сөзді енгізіңіз';
 	@override String get people => 'Адамдар';
 }
 
@@ -4177,10 +4193,26 @@ extension on TranslationsKk {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} мин қалды',
 			'themeEditor.previewSwitch' => 'Автоойнату',
 			'themeEditor.previewMutedText' => 'Қосалқы мәтін осылай көрінеді',
-			'search.hint' => 'Фильмдер, сериалдар, музыка іздеу...',
+			'search.hint' => 'Атауы, адам немесе ой',
+			'search.tryIt' => ({required Object idea}) => '«${idea}» деп көріңіз',
+			'search.recent' => 'Соңғы іздеулер',
+			'search.clearRecent' => 'Тазалау',
+			'search.removeRecent' => ({required Object name}) => '${name} жою',
+			'search.ideasTitle' => 'Немесе не көргіңіз келетінін айтыңыз',
+			'search.wanted' => 'Танымал, бірақ серверде әлі жоқ',
+			'search.moreTitles' => 'Басқа атаулар',
+			'search.closest' => 'Ең жақыны',
+			'search.withPerson' => ({required Object name}) => '${name} қатысуымен',
+			'search.alike' => ({required Object title}) => '${title} сияқты',
+			'search.decade' => ({required Object decade}) => '${decade}-жылдар',
+			'search.since' => ({required Object year}) => '${year} жылдан',
+			'search.until' => ({required Object year}) => '${year} жылға дейін',
+			'search.atMost' => ({required Object time}) => '${time} дейін',
+			'search.atLeast' => ({required Object time}) => '${time} артық',
+			'search.unseen' => 'Әлі көрілмеген',
+			'search.best' => 'Жоғары бағаланған',
+			'search.takeOut' => ({required Object part}) => '${part} алып тастау',
 			'search.tryDifferentTerm' => 'Басқа іздеу сөзін байқап көріңіз',
-			'search.searchYourMedia' => 'Медиафайлдардан іздеу',
-			'search.enterTitleActorOrKeyword' => 'Атауын, актерді немесе кілт сөзді енгізіңіз',
 			'search.people' => 'Адамдар',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName} үшін пернелер тіркесін орнату',
 			'hotkeys.clearShortcut' => 'Тіркесті тазалау',
@@ -4646,6 +4678,8 @@ extension on TranslationsKk {
 			'profiles.profileRenamed' => 'Профиль атауы өзгертілді.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => '${displayName} профиліне қосу',
 			'profiles.borrowExplain' => 'Басқа профильдің қосылымын пайдалану. PIN кодпен қорғалған профильдер PIN кодты талап етеді.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowEmpty' => 'Әлі де пайдаланатын ештеңе жоқ.',
 			'profiles.borrowEmptySubtitle' => 'Алдымен басқа профильге Plex, Jellyfin немесе Emby қосыңыз.',
 			'profiles.borrowLoadFailed' => 'Қолжетімді қосылымдарды жүктеу мүмкін болмады.',
@@ -4662,8 +4696,6 @@ extension on TranslationsKk {
 			'profiles.continueButton' => 'Жалғастыру',
 			'profiles.pinsDontMatch' => 'PIN кодтар сәйкес келмейді',
 			'profiles.tokenIdentityMismatch' => 'Plex профилінің токені күтілмеген серверді анықтады',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Қосылымдар',
 			'connections.addConnection' => 'Қосылым қосу',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex арқылы кіріңіз немесе Jellyfin не Emby серверіне қосылыңыз',
@@ -5160,6 +5192,8 @@ extension on TranslationsKk {
 			'liveTv.noFavoriteChannelsHint' => 'Барлық арнаны көрсетіп, таңдаулыларға қосу үшін арнаны ұзақ басып тұрыңыз.',
 			'liveTv.showAllChannels' => 'Барлық арнаны көрсету',
 			'liveTv.favoritesLoadFailed' => 'Таңдаулыларды жүктеу мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.favoritesUpdateFailed' => 'Таңдаулыларды жаңарту мүмкін болмады.',
 			'liveTv.joinSession' => 'Сеансқа қосылу',
 			'liveTv.watchFromStart' => ({required Object minutes}) => 'Басынан бастап көру (${minutes} мин бұрын)',
@@ -5176,8 +5210,6 @@ extension on TranslationsKk {
 			'liveTv.noScheduledRecordings' => 'Жоспарланған жазбалар жоқ',
 			'liveTv.manageRecording' => 'Жазбаны басқару',
 			'liveTv.cancelRecording' => 'Жазудан бас тарту',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Жазу тоқтатылсын ба?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} енді жазылмайды.',
 			'liveTv.deleteRule' => 'Ережені өшіру',
@@ -5674,6 +5706,8 @@ extension on TranslationsKk {
 			'videoSettings.on' => 'Қосулы',
 			'videoSettings.playback' => 'Ойнату',
 			'videoSettings.picture' => 'Сурет',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.sound' => 'Дыбыс',
 			'videoSettings.moreSpeeds' => 'Көбірек жылдамдық',
 			'videoSettings.fewerSpeeds' => 'Азырақ жылдамдық',
@@ -5690,8 +5724,6 @@ extension on TranslationsKk {
 			'performanceOverlay.tunneling' => 'Туннельдеу',
 			'performanceOverlay.passthrough' => 'Тікелей өткізу',
 			'performanceOverlay.aspect' => 'Қатынас',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Бұрылыс',
 			'performanceOverlay.dvSource' => 'DV дереккөзі',
 			'performanceOverlay.dvPath' => 'DV жолы',

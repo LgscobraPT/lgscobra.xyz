@@ -35,6 +35,7 @@ import '../providers/watch_state_store.dart';
 import '../database/app_database.dart';
 import '../screens/main_screen.dart';
 import '../screens/video_player_screen.dart';
+import '../search/recent_searches.dart';
 import '../services/jellyfin_client.dart';
 import '../services/api_cache.dart';
 import '../services/agent_control_service.dart';
@@ -281,6 +282,10 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
               ChangeNotifierProvider(
                 create: (context) =>
                     EpisodeAlerts(profileId: activeId ?? '', prefs: context.read<StorageService>().prefs),
+              ),
+              ChangeNotifierProvider(
+                create: (context) =>
+                    RecentSearches(profileId: activeId ?? '', prefs: context.read<StorageService>().prefs),
               ),
               ChangeNotifierProvider(
                 create: (context) {

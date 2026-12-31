@@ -717,11 +717,28 @@ class _Translations$search$pt_PT extends Translations$search$pt {
 	final TranslationsPtPt _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Pesquisar filmes, séries, músicas...';
+	@override String get hint => 'Um título, uma pessoa ou uma ideia';
+	@override String tryIt({required Object idea}) => 'Experimenta “${idea}”';
+	@override String get recent => 'Pesquisas recentes';
+	@override String get clearRecent => 'Limpar';
+	@override String removeRecent({required Object name}) => 'Remover ${name}';
+	@override String get ideasTitle => 'Ou diz só o que te apetece';
+	@override String get wanted => 'Populares, mas ainda não estão no servidor';
+	@override String get moreTitles => 'Mais títulos';
+	@override String get closest => 'O mais parecido que há';
+	@override String withPerson({required Object name}) => 'Com ${name}';
+	@override String alike({required Object title}) => 'Parecido com ${title}';
+	@override String decade({required Object decade}) => 'Anos ${decade}';
+	@override String since({required Object year}) => 'Desde ${year}';
+	@override String until({required Object year}) => 'Até ${year}';
+	@override String atMost({required Object time}) => 'Até ${time}';
+	@override String atLeast({required Object time}) => 'Mais de ${time}';
+	@override String get unseen => 'Por ver';
+	@override String get best => 'Bem avaliados';
+	@override String takeOut({required Object part}) => 'Tirar ${part}';
 	@override String get tryDifferentTerm => 'Tente um termo de pesquisa diferente';
-	@override String get searchYourMedia => 'Pesquisar o seu conteúdo multimédia';
-	@override String get enterTitleActorOrKeyword => 'Introduza um título, ator ou palavra-chave';
 	@override String get people => 'Pessoas';
+	@override late final _Translations$search$ideas$pt_PT ideas = _Translations$search$ideas$pt_PT._(_root);
 }
 
 // Path: hotkeys
@@ -3265,6 +3282,38 @@ class _Translations$themeEditor$contrast$pt_PT extends Translations$themeEditor$
 	@override String get labelOnAccent => 'Rótulo do botão sobre o destaque';
 }
 
+// Path: search.ideas
+class _Translations$search$ideas$pt_PT extends Translations$search$ideas$pt {
+	_Translations$search$ideas$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get comedies90s => 'Comédias dos anos 90';
+	@override String get thrillersShort => 'Thrillers com menos de 2 horas';
+	@override String get horrorUnseen => 'Terror que ainda não vi';
+	@override String get bestUnseen => 'Os melhores filmes por ver';
+	@override String get funnyShort => 'Algo para rir até 100 minutos';
+	@override String get scifiSeries => 'Séries de ficção científica';
+	@override String get cry => 'Filmes que fazem chorar';
+	@override String get trueStories => 'Histórias reais';
+	@override String get eighties => 'Filmes dos anos 80';
+	@override String get newMovies => 'Filmes recentes';
+	@override String get kids => 'Filmes para crianças';
+	@override String get animeUnseen => 'Anime por ver';
+	@override String get short => 'Filmes até 90 minutos';
+	@override String get crimeSeries => 'Séries policiais';
+	@override String get romcoms => 'Comédias românticas';
+	@override String get war => 'Filmes de guerra';
+	@override String get documentaries => 'Documentários';
+	@override String get fantasy => 'Filmes de fantasia';
+	@override String get recentAction => 'Filmes de ação depois de 2015';
+	@override String get old => 'Filmes antes de 1985';
+	@override String get mysteries => 'Mistérios até 2 horas';
+	@override String get bestAnime => 'O melhor anime';
+	@override String like({required Object title}) => 'Algo parecido com ${title}';
+}
+
 // Path: hotkeys.actions
 class _Translations$hotkeys$actions$pt_PT extends Translations$hotkeys$actions$pt {
 	_Translations$hotkeys$actions$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
@@ -4944,11 +4993,50 @@ extension on TranslationsPtPt {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min restantes',
 			'themeEditor.previewSwitch' => 'Reprodução automática',
 			'themeEditor.previewMutedText' => 'O texto secundário fica assim',
-			'search.hint' => 'Pesquisar filmes, séries, músicas...',
+			'search.hint' => 'Um título, uma pessoa ou uma ideia',
+			'search.tryIt' => ({required Object idea}) => 'Experimenta “${idea}”',
+			'search.recent' => 'Pesquisas recentes',
+			'search.clearRecent' => 'Limpar',
+			'search.removeRecent' => ({required Object name}) => 'Remover ${name}',
+			'search.ideasTitle' => 'Ou diz só o que te apetece',
+			'search.wanted' => 'Populares, mas ainda não estão no servidor',
+			'search.moreTitles' => 'Mais títulos',
+			'search.closest' => 'O mais parecido que há',
+			'search.withPerson' => ({required Object name}) => 'Com ${name}',
+			'search.alike' => ({required Object title}) => 'Parecido com ${title}',
+			'search.decade' => ({required Object decade}) => 'Anos ${decade}',
+			'search.since' => ({required Object year}) => 'Desde ${year}',
+			'search.until' => ({required Object year}) => 'Até ${year}',
+			'search.atMost' => ({required Object time}) => 'Até ${time}',
+			'search.atLeast' => ({required Object time}) => 'Mais de ${time}',
+			'search.unseen' => 'Por ver',
+			'search.best' => 'Bem avaliados',
+			'search.takeOut' => ({required Object part}) => 'Tirar ${part}',
 			'search.tryDifferentTerm' => 'Tente um termo de pesquisa diferente',
-			'search.searchYourMedia' => 'Pesquisar o seu conteúdo multimédia',
-			'search.enterTitleActorOrKeyword' => 'Introduza um título, ator ou palavra-chave',
 			'search.people' => 'Pessoas',
+			'search.ideas.comedies90s' => 'Comédias dos anos 90',
+			'search.ideas.thrillersShort' => 'Thrillers com menos de 2 horas',
+			'search.ideas.horrorUnseen' => 'Terror que ainda não vi',
+			'search.ideas.bestUnseen' => 'Os melhores filmes por ver',
+			'search.ideas.funnyShort' => 'Algo para rir até 100 minutos',
+			'search.ideas.scifiSeries' => 'Séries de ficção científica',
+			'search.ideas.cry' => 'Filmes que fazem chorar',
+			'search.ideas.trueStories' => 'Histórias reais',
+			'search.ideas.eighties' => 'Filmes dos anos 80',
+			'search.ideas.newMovies' => 'Filmes recentes',
+			'search.ideas.kids' => 'Filmes para crianças',
+			'search.ideas.animeUnseen' => 'Anime por ver',
+			'search.ideas.short' => 'Filmes até 90 minutos',
+			'search.ideas.crimeSeries' => 'Séries policiais',
+			'search.ideas.romcoms' => 'Comédias românticas',
+			'search.ideas.war' => 'Filmes de guerra',
+			'search.ideas.documentaries' => 'Documentários',
+			'search.ideas.fantasy' => 'Filmes de fantasia',
+			'search.ideas.recentAction' => 'Filmes de ação depois de 2015',
+			'search.ideas.old' => 'Filmes antes de 1985',
+			'search.ideas.mysteries' => 'Mistérios até 2 horas',
+			'search.ideas.bestAnime' => 'O melhor anime',
+			'search.ideas.like' => ({required Object title}) => 'Algo parecido com ${title}',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Definir atalho para ${actionName}',
 			'hotkeys.clearShortcut' => 'Limpar atalho',
 			'hotkeys.noShortcutSet' => 'Nenhum atalho definido',
@@ -5368,6 +5456,8 @@ extension on TranslationsPtPt {
 			'mpvConfig.confirmDeletePreset' => 'Tem a certeza de que pretende eliminar esta predefinição?',
 			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
 			'mpvConfig.lineHint' => 'option=value',
+			_ => null,
+		} ?? switch (path) {
 			'mpvConfig.addLine' => 'Adicionar linha',
 			'mpvConfig.removeLine' => 'Remover linha',
 			'mpvConfig.embeddedVoHint' => 'vo, gpu-context e gpu-api são ignorados no Linux: o vídeo incorporado é sempre renderizado via vo=libmpv no plano de vídeo, e gpu-next (necessário para shaders de computação como ArtCNN) não pode ser executado incorporado.',
@@ -5407,8 +5497,6 @@ extension on TranslationsPtPt {
 			'profiles.deleteProfileButton' => 'Eliminar perfil',
 			'profiles.noConnectionsHint' => 'Sem ligações — adicione uma para usar este perfil.',
 			'profiles.noConnections' => 'Sem ligações',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.plexHomeAccount' => 'Conta Plex Home',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Conta Plex: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
@@ -5882,6 +5970,8 @@ extension on TranslationsPtPt {
 			'explore.relation.adaptation' => 'Adaptação',
 			'explore.relation.other' => 'Relacionado',
 			'explore.broadcast' => ({required Object day, required Object time}) => 'Exibido ${day} às ${time}',
+			_ => null,
+		} ?? switch (path) {
 			'explore.broadcastWithZone' => ({required Object day, required Object time, required Object timezone}) => 'Exibido ${day} às ${time} ${timezone}',
 			'explore.detail.originalTitle' => 'Título original',
 			'explore.detail.alsoKnownAs' => 'Também conhecido como',
@@ -5921,8 +6011,6 @@ extension on TranslationsPtPt {
 			'watchlist.import' => 'Importar uma lista',
 			'watchlist.anime' => 'Anime',
 			'watchlist.onServer' => 'Prontos a ver',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.notOnServer' => 'Ainda não estão no servidor',
 			'watchlist.availableNow' => 'No servidor',
 			'watchlist.empty' => 'A tua lista está vazia',
@@ -6396,6 +6484,8 @@ extension on TranslationsPtPt {
 			'downloads.downloadQueued' => 'Transferência na fila',
 			'downloads.downloadResumed' => 'Transferência retomada',
 			'downloads.serverErrorBitrate' => 'Erro do servidor: o ficheiro pode exceder o limite remoto de taxa de bits',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.storageFull' => 'As transferências foram interrompidas para proteger o espaço disponível. Liberte espaço ou escolha outro local de transferência e tente novamente.',
 			'downloads.storageUnavailable' => 'As transferências foram interrompidas porque não foi possível verificar o armazenamento disponível. Verifique o local de transferência e tente novamente.',
 			'downloads.episodesQueued' => ({required Object count}) => '${count} episódios na fila de transferência',
@@ -6435,8 +6525,6 @@ extension on TranslationsPtPt {
 			'downloads.keepSynced' => 'Manter sincronizado',
 			'downloads.downloadOnce' => 'Transferir uma vez',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Manter ${count} episódios não vistos',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Editar regra de sincronização',
 			'downloads.removeSyncRule' => 'Remover regra de sincronização',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => 'Parar de sincronizar "${title}"? Os episódios transferidos serão mantidos.',
@@ -6910,6 +6998,8 @@ extension on TranslationsPtPt {
 			'addServer.signInWithPlexCardSubtitleScoped' => 'Autorize uma conta Plex. Os utilizadores do Plex Home tornam-se perfis.',
 			'addServer.connectToMediaBrowserCard' => ({required Object product}) => 'Ligar ao ${product}',
 			'addServer.connectToMediaBrowserCardSubtitle' => 'Introduza o URL do servidor, o nome de utilizador e a palavra-passe.',
+			_ => null,
+		} ?? switch (path) {
 			'addServer.connectToMediaBrowserCardSubtitleScoped' => ({required Object product, required Object name}) => 'Inicie sessão no seu servidor ${product}. Associado a ${name}.',
 			'addServer.borrowFromAnotherProfile' => 'Usar a ligação de outro perfil',
 			'addServer.borrowFromAnotherProfileSubtitle' => 'Reutilize a ligação de outro perfil. Os perfis protegidos por PIN exigem o PIN.',
@@ -6949,8 +7039,6 @@ extension on TranslationsPtPt {
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Abrir como ${name}',
 			'deepLinks.copy' => 'Copiar',
 			'deepLinks.copied' => 'Link copiado',
-			_ => null,
-		} ?? switch (path) {
 			'discord.browsing' => 'A escolher o que ver',
 			'discord.inRoom' => 'Ver juntos',
 			'discord.waitingForFriends' => 'À espera que os amigos entrem',

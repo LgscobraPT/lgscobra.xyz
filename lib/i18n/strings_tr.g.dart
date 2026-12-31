@@ -687,10 +687,26 @@ class _Translations$search$tr extends Translations$search$en {
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Film, dizi, müzik ara...';
+	@override String get hint => 'Bir başlık, bir kişi veya bir fikir';
+	@override String tryIt({required Object idea}) => '“${idea}” deneyin';
+	@override String get recent => 'Son aramalar';
+	@override String get clearRecent => 'Temizle';
+	@override String removeRecent({required Object name}) => '${name} kaldır';
+	@override String get ideasTitle => 'Ya da canınızın ne istediğini söyleyin';
+	@override String get wanted => 'Popüler ama henüz sunucuda değil';
+	@override String get moreTitles => 'Diğer başlıklar';
+	@override String get closest => 'En yakın sonuçlar';
+	@override String withPerson({required Object name}) => '${name} ile';
+	@override String alike({required Object title}) => '${title} gibi';
+	@override String decade({required Object decade}) => '${decade}’lar';
+	@override String since({required Object year}) => '${year} sonrası';
+	@override String until({required Object year}) => '${year} öncesi';
+	@override String atMost({required Object time}) => 'En fazla ${time}';
+	@override String atLeast({required Object time}) => '${time} üzeri';
+	@override String get unseen => 'Henüz izlenmedi';
+	@override String get best => 'Yüksek puanlı';
+	@override String takeOut({required Object part}) => '${part} çıkar';
 	@override String get tryDifferentTerm => 'Farklı bir arama terimi deneyin';
-	@override String get searchYourMedia => 'Medyanızda arayın';
-	@override String get enterTitleActorOrKeyword => 'Başlık, oyuncu veya anahtar kelime girin';
 	@override String get people => 'Kişiler';
 }
 
@@ -4177,10 +4193,26 @@ extension on TranslationsTr {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} dk kaldı',
 			'themeEditor.previewSwitch' => 'Otomatik oynatma',
 			'themeEditor.previewMutedText' => 'İkincil metin böyle görünür',
-			'search.hint' => 'Film, dizi, müzik ara...',
+			'search.hint' => 'Bir başlık, bir kişi veya bir fikir',
+			'search.tryIt' => ({required Object idea}) => '“${idea}” deneyin',
+			'search.recent' => 'Son aramalar',
+			'search.clearRecent' => 'Temizle',
+			'search.removeRecent' => ({required Object name}) => '${name} kaldır',
+			'search.ideasTitle' => 'Ya da canınızın ne istediğini söyleyin',
+			'search.wanted' => 'Popüler ama henüz sunucuda değil',
+			'search.moreTitles' => 'Diğer başlıklar',
+			'search.closest' => 'En yakın sonuçlar',
+			'search.withPerson' => ({required Object name}) => '${name} ile',
+			'search.alike' => ({required Object title}) => '${title} gibi',
+			'search.decade' => ({required Object decade}) => '${decade}’lar',
+			'search.since' => ({required Object year}) => '${year} sonrası',
+			'search.until' => ({required Object year}) => '${year} öncesi',
+			'search.atMost' => ({required Object time}) => 'En fazla ${time}',
+			'search.atLeast' => ({required Object time}) => '${time} üzeri',
+			'search.unseen' => 'Henüz izlenmedi',
+			'search.best' => 'Yüksek puanlı',
+			'search.takeOut' => ({required Object part}) => '${part} çıkar',
 			'search.tryDifferentTerm' => 'Farklı bir arama terimi deneyin',
-			'search.searchYourMedia' => 'Medyanızda arayın',
-			'search.enterTitleActorOrKeyword' => 'Başlık, oyuncu veya anahtar kelime girin',
 			'search.people' => 'Kişiler',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName} için Kısayol Ayarla',
 			'hotkeys.clearShortcut' => 'Kısayolu temizle',
@@ -4646,6 +4678,8 @@ extension on TranslationsTr {
 			'profiles.profileRenamed' => 'Profil yeniden adlandırıldı.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => '${displayName} profiline ekle',
 			'profiles.borrowExplain' => 'Başka bir profilin bağlantısını ödünç alın. PIN korumalı profiller bir PIN gerektirir.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowEmpty' => 'Henüz ödünç alınacak bir şey yok.',
 			'profiles.borrowEmptySubtitle' => 'Önce başka bir profile Plex, Jellyfin veya Emby bağlayın.',
 			'profiles.borrowLoadFailed' => 'Mevcut bağlantılar yüklenemedi. Tekrar deneyin.',
@@ -4662,8 +4696,6 @@ extension on TranslationsTr {
 			'profiles.continueButton' => 'Devam Et',
 			'profiles.pinsDontMatch' => 'PIN\'ler eşleşmiyor',
 			'profiles.tokenIdentityMismatch' => 'Plex profil belirtecinin beklenmeyen bir sunucuya ait olduğu belirlendi',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Bağlantılar',
 			'connections.addConnection' => 'Bağlantı ekle',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex ile giriş yapın veya bir Jellyfin ya da Emby sunucusu bağlayın',
@@ -5160,6 +5192,8 @@ extension on TranslationsTr {
 			'liveTv.noFavoriteChannelsHint' => 'Tüm kanalları gösterin, ardından favorilerinize eklemek için bir kanalı basılı tutun.',
 			'liveTv.showAllChannels' => 'Tüm kanalları göster',
 			'liveTv.favoritesLoadFailed' => 'Favoriler yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.favoritesUpdateFailed' => 'Favoriler güncellenemedi. Bağlantınızı kontrol edip tekrar deneyin.',
 			'liveTv.joinSession' => 'Devam Eden Oturuma Katıl',
 			'liveTv.watchFromStart' => ({required Object minutes}) => 'Baştan izle (${minutes} dk önce)',
@@ -5176,8 +5210,6 @@ extension on TranslationsTr {
 			'liveTv.noScheduledRecordings' => 'Kaydedilecek planlanmış bir şey yok',
 			'liveTv.manageRecording' => 'Kaydı yönet',
 			'liveTv.cancelRecording' => 'Kaydı iptal et',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Bu kayıt iptal edilsin mi?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} artık kaydedilmeyecek.',
 			'liveTv.deleteRule' => 'Kuralı sil',
@@ -5674,6 +5706,8 @@ extension on TranslationsTr {
 			'videoSettings.on' => 'Açık',
 			'videoSettings.playback' => 'Oynatma',
 			'videoSettings.picture' => 'Görüntü',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.sound' => 'Ses',
 			'videoSettings.moreSpeeds' => 'Daha fazla hız',
 			'videoSettings.fewerSpeeds' => 'Daha az hız',
@@ -5690,8 +5724,6 @@ extension on TranslationsTr {
 			'performanceOverlay.tunneling' => 'Tünelleme',
 			'performanceOverlay.passthrough' => 'Doğrudan geçiş',
 			'performanceOverlay.aspect' => 'Oran',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Döndürme',
 			'performanceOverlay.dvSource' => 'DV Kaynağı',
 			'performanceOverlay.dvPath' => 'DV Yolu',

@@ -687,10 +687,26 @@ class _Translations$search$ko extends Translations$search$en {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => '영화, 시리즈, 음악 등을 검색하세요...';
+	@override String get hint => '제목, 인물 또는 아이디어';
+	@override String tryIt({required Object idea}) => '“${idea}” 검색해 보기';
+	@override String get recent => '최근 검색';
+	@override String get clearRecent => '지우기';
+	@override String removeRecent({required Object name}) => '${name} 삭제';
+	@override String get ideasTitle => '보고 싶은 것을 그대로 말해 보세요';
+	@override String get wanted => '인기 있지만 아직 서버에 없는 작품';
+	@override String get moreTitles => '다른 작품';
+	@override String get closest => '가장 비슷한 결과';
+	@override String withPerson({required Object name}) => '${name} 출연';
+	@override String alike({required Object title}) => '${title}와(과) 비슷한 작품';
+	@override String decade({required Object decade}) => '${decade}년대';
+	@override String since({required Object year}) => '${year}년부터';
+	@override String until({required Object year}) => '${year}년까지';
+	@override String atMost({required Object time}) => '${time} 이하';
+	@override String atLeast({required Object time}) => '${time} 이상';
+	@override String get unseen => '아직 안 본 작품';
+	@override String get best => '높은 평점';
+	@override String takeOut({required Object part}) => '${part} 빼기';
 	@override String get tryDifferentTerm => '다른 검색어를 시도해 보세요';
-	@override String get searchYourMedia => '미디어 검색';
-	@override String get enterTitleActorOrKeyword => '제목, 배우 또는 키워드를 입력하세요';
 	@override String get people => '인물';
 }
 
@@ -4160,10 +4176,26 @@ extension on TranslationsKo {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes}분 남음',
 			'themeEditor.previewSwitch' => '자동 재생',
 			'themeEditor.previewMutedText' => '보조 텍스트는 이렇게 표시됩니다',
-			'search.hint' => '영화, 시리즈, 음악 등을 검색하세요...',
+			'search.hint' => '제목, 인물 또는 아이디어',
+			'search.tryIt' => ({required Object idea}) => '“${idea}” 검색해 보기',
+			'search.recent' => '최근 검색',
+			'search.clearRecent' => '지우기',
+			'search.removeRecent' => ({required Object name}) => '${name} 삭제',
+			'search.ideasTitle' => '보고 싶은 것을 그대로 말해 보세요',
+			'search.wanted' => '인기 있지만 아직 서버에 없는 작품',
+			'search.moreTitles' => '다른 작품',
+			'search.closest' => '가장 비슷한 결과',
+			'search.withPerson' => ({required Object name}) => '${name} 출연',
+			'search.alike' => ({required Object title}) => '${title}와(과) 비슷한 작품',
+			'search.decade' => ({required Object decade}) => '${decade}년대',
+			'search.since' => ({required Object year}) => '${year}년부터',
+			'search.until' => ({required Object year}) => '${year}년까지',
+			'search.atMost' => ({required Object time}) => '${time} 이하',
+			'search.atLeast' => ({required Object time}) => '${time} 이상',
+			'search.unseen' => '아직 안 본 작품',
+			'search.best' => '높은 평점',
+			'search.takeOut' => ({required Object part}) => '${part} 빼기',
 			'search.tryDifferentTerm' => '다른 검색어를 시도해 보세요',
-			'search.searchYourMedia' => '미디어 검색',
-			'search.enterTitleActorOrKeyword' => '제목, 배우 또는 키워드를 입력하세요',
 			'search.people' => '인물',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName}에 대한 단축키 설정',
 			'hotkeys.clearShortcut' => '단축키 삭제',
@@ -4629,6 +4661,8 @@ extension on TranslationsKo {
 			'profiles.profileRenamed' => '프로필 이름이 변경되었습니다.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => '${displayName}에 추가',
 			'profiles.borrowExplain' => '다른 프로필의 연결을 빌립니다. PIN으로 보호된 프로필에는 PIN이 필요합니다.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowEmpty' => '아직 빌릴 것이 없습니다.',
 			'profiles.borrowEmptySubtitle' => '먼저 다른 프로필에 Plex, Jellyfin 또는 Emby를 연결하세요.',
 			'profiles.borrowLoadFailed' => '사용 가능한 연결을 불러오지 못했습니다. 다시 시도하세요.',
@@ -4645,8 +4679,6 @@ extension on TranslationsKo {
 			'profiles.continueButton' => '계속',
 			'profiles.pinsDontMatch' => 'PIN이 일치하지 않습니다',
 			'profiles.tokenIdentityMismatch' => 'Plex 프로필 토큰이 예상과 다른 서버로 확인되었습니다',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => '연결',
 			'connections.addConnection' => '연결 추가',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex로 로그인하거나 Jellyfin 또는 Emby 서버에 연결',
@@ -5143,6 +5175,8 @@ extension on TranslationsKo {
 			'liveTv.noFavoriteChannelsHint' => '모든 채널을 표시한 다음 채널을 길게 눌러 즐겨찾기에 추가하세요.',
 			'liveTv.showAllChannels' => '모든 채널 표시',
 			'liveTv.favoritesLoadFailed' => '즐겨찾기를 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.favoritesUpdateFailed' => '즐겨찾기를 업데이트할 수 없습니다. 연결을 확인하고 다시 시도하세요.',
 			'liveTv.joinSession' => '진행 중인 세션 참여',
 			'liveTv.watchFromStart' => ({required Object minutes}) => '처음부터 시청 (${minutes}분 전 시작)',
@@ -5159,8 +5193,6 @@ extension on TranslationsKo {
 			'liveTv.noScheduledRecordings' => '예약된 녹화 없음',
 			'liveTv.manageRecording' => '녹화 관리',
 			'liveTv.cancelRecording' => '녹화 취소',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => '이 녹화를 취소할까요?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title}이(가) 더 이상 녹화되지 않습니다.',
 			'liveTv.deleteRule' => '규칙 삭제',
@@ -5657,6 +5689,8 @@ extension on TranslationsKo {
 			'videoSettings.on' => '켜짐',
 			'videoSettings.playback' => '재생',
 			'videoSettings.picture' => '화면',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.sound' => '소리',
 			'videoSettings.moreSpeeds' => '속도 더 보기',
 			'videoSettings.fewerSpeeds' => '속도 간단히',
@@ -5673,8 +5707,6 @@ extension on TranslationsKo {
 			'performanceOverlay.tunneling' => '터널링',
 			'performanceOverlay.passthrough' => '패스스루',
 			'performanceOverlay.aspect' => '화면비',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => '회전',
 			'performanceOverlay.dvSource' => 'DV 소스',
 			'performanceOverlay.dvPath' => 'DV 경로',

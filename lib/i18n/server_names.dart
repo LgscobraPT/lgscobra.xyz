@@ -64,6 +64,13 @@ final Map<String, String> _common = {
     for (final word in name.en.followedBy(name.pt)) word.toLowerCase(): name.en.first.toLowerCase(),
 };
 
+/// Every way servers write a genre, in lower case, with its common English
+/// name. Libraries, which stand first in the list, are none.
+final Map<String, String> knownServerGenres = {
+  for (final name in _names.skipWhile((name) => name.en.first != 'Action'))
+    for (final word in name.en.followedBy(name.pt)) word.toLowerCase(): name.en.first.toLowerCase(),
+};
+
 /// One name for a genre whichever way the server writes it: its common English
 /// name in lower case, or [name] itself when it is not a known one.
 String commonServerName(String name) {

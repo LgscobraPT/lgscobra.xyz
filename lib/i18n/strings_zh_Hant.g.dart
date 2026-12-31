@@ -688,10 +688,26 @@ class _Translations$search$zh_Hant extends Translations$search$zh {
 	final TranslationsZhHant _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => '搜尋電影、影集、音樂…';
+	@override String get hint => '片名、人物或想法';
+	@override String tryIt({required Object idea}) => '試試「${idea}」';
+	@override String get recent => '最近搜尋';
+	@override String get clearRecent => '清除';
+	@override String removeRecent({required Object name}) => '移除${name}';
+	@override String get ideasTitle => '或者直接說說想看什麼';
+	@override String get wanted => '熱門但伺服器上還沒有';
+	@override String get moreTitles => '更多作品';
+	@override String get closest => '最接近的結果';
+	@override String withPerson({required Object name}) => '${name} 的作品';
+	@override String alike({required Object title}) => '類似《${title}》';
+	@override String decade({required Object decade}) => '${decade}年代';
+	@override String since({required Object year}) => '${year}年以後';
+	@override String until({required Object year}) => '${year}年以前';
+	@override String atMost({required Object time}) => '${time}以內';
+	@override String atLeast({required Object time}) => '超過${time}';
+	@override String get unseen => '還沒看過';
+	@override String get best => '高分';
+	@override String takeOut({required Object part}) => '去掉${part}';
 	@override String get tryDifferentTerm => '嘗試不同的關鍵字';
-	@override String get searchYourMedia => '搜尋媒體庫';
-	@override String get enterTitleActorOrKeyword => '輸入標題、演員或關鍵字';
 	@override String get people => '人物';
 }
 
@@ -4161,10 +4177,26 @@ extension on TranslationsZhHant {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '剩餘 ${minutes} 分鐘',
 			'themeEditor.previewSwitch' => '自動播放',
 			'themeEditor.previewMutedText' => '次要文字看起來像這樣',
-			'search.hint' => '搜尋電影、影集、音樂…',
+			'search.hint' => '片名、人物或想法',
+			'search.tryIt' => ({required Object idea}) => '試試「${idea}」',
+			'search.recent' => '最近搜尋',
+			'search.clearRecent' => '清除',
+			'search.removeRecent' => ({required Object name}) => '移除${name}',
+			'search.ideasTitle' => '或者直接說說想看什麼',
+			'search.wanted' => '熱門但伺服器上還沒有',
+			'search.moreTitles' => '更多作品',
+			'search.closest' => '最接近的結果',
+			'search.withPerson' => ({required Object name}) => '${name} 的作品',
+			'search.alike' => ({required Object title}) => '類似《${title}》',
+			'search.decade' => ({required Object decade}) => '${decade}年代',
+			'search.since' => ({required Object year}) => '${year}年以後',
+			'search.until' => ({required Object year}) => '${year}年以前',
+			'search.atMost' => ({required Object time}) => '${time}以內',
+			'search.atLeast' => ({required Object time}) => '超過${time}',
+			'search.unseen' => '還沒看過',
+			'search.best' => '高分',
+			'search.takeOut' => ({required Object part}) => '去掉${part}',
 			'search.tryDifferentTerm' => '嘗試不同的關鍵字',
-			'search.searchYourMedia' => '搜尋媒體庫',
-			'search.enterTitleActorOrKeyword' => '輸入標題、演員或關鍵字',
 			'search.people' => '人物',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '為 ${actionName} 設定快速鍵',
 			'hotkeys.clearShortcut' => '清除快速鍵',
@@ -4630,6 +4662,8 @@ extension on TranslationsZhHant {
 			'profiles.profileRenamed' => '使用者設定檔已重新命名。',
 			'profiles.borrowAddTo' => ({required Object displayName}) => '新增至 ${displayName}',
 			'profiles.borrowExplain' => '共用另一個使用者設定檔的連線資訊。受 PIN 碼保護的設定檔需輸入 PIN 碼。',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowEmpty' => '目前沒有可共用的連線。',
 			'profiles.borrowEmptySubtitle' => '請先將 Plex、Jellyfin 或 Emby 連線至另一個使用者設定檔。',
 			'profiles.borrowLoadFailed' => '無法載入可用的連線。請重試。',
@@ -4646,8 +4680,6 @@ extension on TranslationsZhHant {
 			'profiles.continueButton' => '繼續',
 			'profiles.pinsDontMatch' => 'PIN 碼不符合',
 			'profiles.tokenIdentityMismatch' => 'Plex 使用者設定檔權杖解析到非預期的伺服器',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => '連線',
 			'connections.addConnection' => '新增連線',
 			'connections.addConnectionSubtitleNoProfile' => '使用 Plex 登入或連線至 Jellyfin 或 Emby 伺服器',
@@ -5144,6 +5176,8 @@ extension on TranslationsZhHant {
 			'liveTv.noFavoriteChannelsHint' => '顯示所有頻道，然後長按頻道即可將其加入最愛。',
 			'liveTv.showAllChannels' => '顯示所有頻道',
 			'liveTv.favoritesLoadFailed' => '無法載入最愛頻道。請檢查網路連線後重試。',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.favoritesUpdateFailed' => '無法更新最愛頻道。請檢查網路連線後重試。',
 			'liveTv.joinSession' => '加入進行中的「一起看」',
 			'liveTv.watchFromStart' => ({required Object minutes}) => '從頭觀看（自 ${minutes} 分鐘前開始）',
@@ -5160,8 +5194,6 @@ extension on TranslationsZhHant {
 			'liveTv.noScheduledRecordings' => '沒有排程的錄製任務',
 			'liveTv.manageRecording' => '管理錄製',
 			'liveTv.cancelRecording' => '取消錄製',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => '取消此次錄製？',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '將不再錄製 ${title}。',
 			'liveTv.deleteRule' => '刪除規則',
@@ -5658,6 +5690,8 @@ extension on TranslationsZhHant {
 			'videoSettings.on' => '開',
 			'videoSettings.playback' => '播放',
 			'videoSettings.picture' => '畫面',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.sound' => '聲音',
 			'videoSettings.moreSpeeds' => '更多速度',
 			'videoSettings.fewerSpeeds' => '收起速度',
@@ -5674,8 +5708,6 @@ extension on TranslationsZhHant {
 			'performanceOverlay.tunneling' => '通道模式',
 			'performanceOverlay.passthrough' => '直通',
 			'performanceOverlay.aspect' => '寬高比',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => '旋轉角度',
 			'performanceOverlay.dvSource' => 'DV 來源',
 			'performanceOverlay.dvPath' => 'DV 路徑',

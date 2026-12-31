@@ -687,10 +687,26 @@ class _Translations$search$uz extends Translations$search$en {
 	final TranslationsUz _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Filmlar, seriallar, musiqa qidirish...';
+	@override String get hint => 'Nom, shaxs yoki g‘oya';
+	@override String tryIt({required Object idea}) => '“${idea}” deb ko‘ring';
+	@override String get recent => 'So‘nggi qidiruvlar';
+	@override String get clearRecent => 'Tozalash';
+	@override String removeRecent({required Object name}) => '${name} olib tashlash';
+	@override String get ideasTitle => 'Yoki nima ko‘rgingiz kelayotganini ayting';
+	@override String get wanted => 'Mashhur, lekin hali serverda yo‘q';
+	@override String get moreTitles => 'Boshqa nomlar';
+	@override String get closest => 'Eng yaqinlari';
+	@override String withPerson({required Object name}) => '${name} bilan';
+	@override String alike({required Object title}) => '${title} kabi';
+	@override String decade({required Object decade}) => '${decade}-yillar';
+	@override String since({required Object year}) => '${year} yildan';
+	@override String until({required Object year}) => '${year} yilgacha';
+	@override String atMost({required Object time}) => '${time} gacha';
+	@override String atLeast({required Object time}) => '${time} dan ortiq';
+	@override String get unseen => 'Hali ko‘rilmagan';
+	@override String get best => 'Yuqori baholangan';
+	@override String takeOut({required Object part}) => '${part} olib tashlash';
 	@override String get tryDifferentTerm => 'Boshqa qidiruv soʻzini kiriting';
-	@override String get searchYourMedia => 'Medialaringizdan qidiring';
-	@override String get enterTitleActorOrKeyword => 'Nomini, aktyorni yoki kalit soʻzni kiriting';
 	@override String get people => 'Odamlar';
 }
 
@@ -4177,10 +4193,26 @@ extension on TranslationsUz {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} daq qoldi',
 			'themeEditor.previewSwitch' => 'Avtomatik ijro',
 			'themeEditor.previewMutedText' => 'Ikkilamchi matn shunday koʻrinadi',
-			'search.hint' => 'Filmlar, seriallar, musiqa qidirish...',
+			'search.hint' => 'Nom, shaxs yoki g‘oya',
+			'search.tryIt' => ({required Object idea}) => '“${idea}” deb ko‘ring',
+			'search.recent' => 'So‘nggi qidiruvlar',
+			'search.clearRecent' => 'Tozalash',
+			'search.removeRecent' => ({required Object name}) => '${name} olib tashlash',
+			'search.ideasTitle' => 'Yoki nima ko‘rgingiz kelayotganini ayting',
+			'search.wanted' => 'Mashhur, lekin hali serverda yo‘q',
+			'search.moreTitles' => 'Boshqa nomlar',
+			'search.closest' => 'Eng yaqinlari',
+			'search.withPerson' => ({required Object name}) => '${name} bilan',
+			'search.alike' => ({required Object title}) => '${title} kabi',
+			'search.decade' => ({required Object decade}) => '${decade}-yillar',
+			'search.since' => ({required Object year}) => '${year} yildan',
+			'search.until' => ({required Object year}) => '${year} yilgacha',
+			'search.atMost' => ({required Object time}) => '${time} gacha',
+			'search.atLeast' => ({required Object time}) => '${time} dan ortiq',
+			'search.unseen' => 'Hali ko‘rilmagan',
+			'search.best' => 'Yuqori baholangan',
+			'search.takeOut' => ({required Object part}) => '${part} olib tashlash',
 			'search.tryDifferentTerm' => 'Boshqa qidiruv soʻzini kiriting',
-			'search.searchYourMedia' => 'Medialaringizdan qidiring',
-			'search.enterTitleActorOrKeyword' => 'Nomini, aktyorni yoki kalit soʻzni kiriting',
 			'search.people' => 'Odamlar',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName} uchun tugmalar birlashmasini oʻrnatish',
 			'hotkeys.clearShortcut' => 'Birlashmani tozalash',
@@ -4646,6 +4678,8 @@ extension on TranslationsUz {
 			'profiles.profileRenamed' => 'Profil nomi oʻzgartirildi.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => '${displayName} profiliga qoʻshish',
 			'profiles.borrowExplain' => 'Boshqa profilning ulanishidan foydalanish. PIN bilan himoyalangan profillar PIN talab qiladi.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowEmpty' => 'Hali foydalanadigan hech narsa yoʻq.',
 			'profiles.borrowEmptySubtitle' => 'Avval boshqa profilga Plex, Jellyfin yoki Emby ulang.',
 			'profiles.borrowLoadFailed' => 'Mavjud ulanishlarni yuklab boʻlmadi.',
@@ -4662,8 +4696,6 @@ extension on TranslationsUz {
 			'profiles.continueButton' => 'Davom ettirish',
 			'profiles.pinsDontMatch' => 'PIN kodlar mos kelmadi',
 			'profiles.tokenIdentityMismatch' => 'Plex profil tokeni kutilmagan serverga tegishli boʻlib chiqdi',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Ulanishlar',
 			'connections.addConnection' => 'Ulanish qoʻshish',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex orqali kiring yoki Jellyfin yoki Emby serveriga ulaning',
@@ -5160,6 +5192,8 @@ extension on TranslationsUz {
 			'liveTv.noFavoriteChannelsHint' => 'Barcha kanallarni koʻrsating, soʻng kanalni sevimlilarga qoʻshish uchun uni bosib turing.',
 			'liveTv.showAllChannels' => 'Barcha kanallarni koʻrsatish',
 			'liveTv.favoritesLoadFailed' => 'Tanlanganlarni yuklab boʻlmadi. Ulanishni tekshirib, qayta urinib koʻring.',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.favoritesUpdateFailed' => 'Tanlanganlarni yangilab boʻlmadi.',
 			'liveTv.joinSession' => 'Davom etayotgan seansga qoʻshilish',
 			'liveTv.watchFromStart' => ({required Object minutes}) => 'Boshidan tomosha qilish (${minutes} daq ilgari)',
@@ -5176,8 +5210,6 @@ extension on TranslationsUz {
 			'liveTv.noScheduledRecordings' => 'Rejalashtirilgan yozuvlar yoʻq',
 			'liveTv.manageRecording' => 'Yozuvni boshqarish',
 			'liveTv.cancelRecording' => 'Yozishni bekor qilish',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Yozish toʻxtatilsinmi?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} endi yozib olinmaydi.',
 			'liveTv.deleteRule' => 'Qoidani oʻchirish',
@@ -5674,6 +5706,8 @@ extension on TranslationsUz {
 			'videoSettings.on' => 'Yoqilgan',
 			'videoSettings.playback' => 'Ijro',
 			'videoSettings.picture' => 'Tasvir',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.sound' => 'Ovoz',
 			'videoSettings.moreSpeeds' => 'Ko‘proq tezlik',
 			'videoSettings.fewerSpeeds' => 'Kamroq tezlik',
@@ -5690,8 +5724,6 @@ extension on TranslationsUz {
 			'performanceOverlay.tunneling' => 'Tunnellash',
 			'performanceOverlay.passthrough' => 'Toʻgʻridan-toʻgʻri oʻtkazish',
 			'performanceOverlay.aspect' => 'Nisbat',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Aylanish',
 			'performanceOverlay.dvSource' => 'DV manbasi',
 			'performanceOverlay.dvPath' => 'DV yoʻli',

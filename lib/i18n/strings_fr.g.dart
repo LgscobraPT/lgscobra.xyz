@@ -687,10 +687,26 @@ class _Translations$search$fr extends Translations$search$en {
 	final TranslationsFr _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Rechercher des films, des séries, de la musique...';
+	@override String get hint => 'Un titre, une personne ou une idée';
+	@override String tryIt({required Object idea}) => 'Essaie « ${idea} »';
+	@override String get recent => 'Recherches récentes';
+	@override String get clearRecent => 'Effacer';
+	@override String removeRecent({required Object name}) => 'Retirer ${name}';
+	@override String get ideasTitle => 'Ou dis simplement ce dont tu as envie';
+	@override String get wanted => 'Populaires, mais pas encore sur le serveur';
+	@override String get moreTitles => 'Autres titres';
+	@override String get closest => 'Ce qui s’en approche le plus';
+	@override String withPerson({required Object name}) => 'Avec ${name}';
+	@override String alike({required Object title}) => 'Comme ${title}';
+	@override String decade({required Object decade}) => 'Années ${decade}';
+	@override String since({required Object year}) => 'Depuis ${year}';
+	@override String until({required Object year}) => 'Jusqu’à ${year}';
+	@override String atMost({required Object time}) => 'Jusqu’à ${time}';
+	@override String atLeast({required Object time}) => 'Plus de ${time}';
+	@override String get unseen => 'Pas encore vus';
+	@override String get best => 'Bien notés';
+	@override String takeOut({required Object part}) => 'Retirer ${part}';
 	@override String get tryDifferentTerm => 'Essayez un autre terme de recherche';
-	@override String get searchYourMedia => 'Rechercher dans vos médias';
-	@override String get enterTitleActorOrKeyword => 'Entrez un titre, un acteur ou un mot-clé';
 	@override String get people => 'Personnes';
 }
 
@@ -4177,10 +4193,26 @@ extension on TranslationsFr {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min restantes',
 			'themeEditor.previewSwitch' => 'Lecture automatique',
 			'themeEditor.previewMutedText' => 'Voici à quoi ressemble le texte secondaire',
-			'search.hint' => 'Rechercher des films, des séries, de la musique...',
+			'search.hint' => 'Un titre, une personne ou une idée',
+			'search.tryIt' => ({required Object idea}) => 'Essaie « ${idea} »',
+			'search.recent' => 'Recherches récentes',
+			'search.clearRecent' => 'Effacer',
+			'search.removeRecent' => ({required Object name}) => 'Retirer ${name}',
+			'search.ideasTitle' => 'Ou dis simplement ce dont tu as envie',
+			'search.wanted' => 'Populaires, mais pas encore sur le serveur',
+			'search.moreTitles' => 'Autres titres',
+			'search.closest' => 'Ce qui s’en approche le plus',
+			'search.withPerson' => ({required Object name}) => 'Avec ${name}',
+			'search.alike' => ({required Object title}) => 'Comme ${title}',
+			'search.decade' => ({required Object decade}) => 'Années ${decade}',
+			'search.since' => ({required Object year}) => 'Depuis ${year}',
+			'search.until' => ({required Object year}) => 'Jusqu’à ${year}',
+			'search.atMost' => ({required Object time}) => 'Jusqu’à ${time}',
+			'search.atLeast' => ({required Object time}) => 'Plus de ${time}',
+			'search.unseen' => 'Pas encore vus',
+			'search.best' => 'Bien notés',
+			'search.takeOut' => ({required Object part}) => 'Retirer ${part}',
 			'search.tryDifferentTerm' => 'Essayez un autre terme de recherche',
-			'search.searchYourMedia' => 'Rechercher dans vos médias',
-			'search.enterTitleActorOrKeyword' => 'Entrez un titre, un acteur ou un mot-clé',
 			'search.people' => 'Personnes',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Définir un raccourci pour ${actionName}',
 			'hotkeys.clearShortcut' => 'Effacer le raccourci',
@@ -4646,6 +4678,8 @@ extension on TranslationsFr {
 			'profiles.profileRenamed' => 'Profil renommé.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Ajouter à ${displayName}',
 			'profiles.borrowExplain' => 'Emprunter la connexion d\'un autre profil. Les profils protégés par PIN exigent un PIN.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowEmpty' => 'Rien à emprunter pour le moment.',
 			'profiles.borrowEmptySubtitle' => 'Connectez d\'abord Plex, Jellyfin ou Emby à un autre profil.',
 			'profiles.borrowLoadFailed' => 'Impossible de charger les connexions disponibles. Réessayez.',
@@ -4662,8 +4696,6 @@ extension on TranslationsFr {
 			'profiles.continueButton' => 'Continuer',
 			'profiles.pinsDontMatch' => 'Les PIN ne correspondent pas',
 			'profiles.tokenIdentityMismatch' => 'Le jeton du profil Plex correspond à un serveur inattendu',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Connexions',
 			'connections.addConnection' => 'Ajouter une connexion',
 			'connections.addConnectionSubtitleNoProfile' => 'Connectez-vous avec Plex ou connectez un serveur Jellyfin ou Emby',
@@ -5160,6 +5192,8 @@ extension on TranslationsFr {
 			'liveTv.noFavoriteChannelsHint' => 'Affichez toutes les chaînes, puis appuyez longuement sur une chaîne pour l’ajouter à vos favoris.',
 			'liveTv.showAllChannels' => 'Afficher toutes les chaînes',
 			'liveTv.favoritesLoadFailed' => 'Impossible de charger les favoris. Vérifiez votre connexion et réessayez.',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.favoritesUpdateFailed' => 'Impossible de mettre à jour les favoris. Vérifiez votre connexion et réessayez.',
 			'liveTv.joinSession' => 'Rejoindre la session en cours',
 			'liveTv.watchFromStart' => ({required Object minutes}) => 'Regarder depuis le début (il y a ${minutes} min)',
@@ -5176,8 +5210,6 @@ extension on TranslationsFr {
 			'liveTv.noScheduledRecordings' => 'Aucun enregistrement programmé',
 			'liveTv.manageRecording' => 'Gérer l\'enregistrement',
 			'liveTv.cancelRecording' => 'Annuler l\'enregistrement',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Annuler cet enregistrement ?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} ne sera plus enregistré.',
 			'liveTv.deleteRule' => 'Supprimer la règle',
@@ -5674,6 +5706,8 @@ extension on TranslationsFr {
 			'videoSettings.on' => 'Activé',
 			'videoSettings.playback' => 'Lecture',
 			'videoSettings.picture' => 'Image',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.sound' => 'Son',
 			'videoSettings.moreSpeeds' => 'Plus de vitesses',
 			'videoSettings.fewerSpeeds' => 'Moins de vitesses',
@@ -5690,8 +5724,6 @@ extension on TranslationsFr {
 			'performanceOverlay.tunneling' => 'Tunnel',
 			'performanceOverlay.passthrough' => 'Transmission directe',
 			'performanceOverlay.aspect' => 'Format',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Rotation',
 			'performanceOverlay.dvSource' => 'Source DV',
 			'performanceOverlay.dvPath' => 'Chemin DV',

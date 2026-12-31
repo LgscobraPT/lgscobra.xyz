@@ -687,10 +687,26 @@ class _Translations$search$nl extends Translations$search$en {
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Zoek films, series, muziek...';
+	@override String get hint => 'Een titel, een persoon of een idee';
+	@override String tryIt({required Object idea}) => 'Probeer “${idea}”';
+	@override String get recent => 'Recente zoekopdrachten';
+	@override String get clearRecent => 'Wissen';
+	@override String removeRecent({required Object name}) => '${name} verwijderen';
+	@override String get ideasTitle => 'Of zeg gewoon waar je zin in hebt';
+	@override String get wanted => 'Populair, maar nog niet op de server';
+	@override String get moreTitles => 'Meer titels';
+	@override String get closest => 'Komt het dichtst in de buurt';
+	@override String withPerson({required Object name}) => 'Met ${name}';
+	@override String alike({required Object title}) => 'Zoals ${title}';
+	@override String decade({required Object decade}) => 'Jaren ${decade}';
+	@override String since({required Object year}) => 'Vanaf ${year}';
+	@override String until({required Object year}) => 'Tot ${year}';
+	@override String atMost({required Object time}) => 'Tot ${time}';
+	@override String atLeast({required Object time}) => 'Langer dan ${time}';
+	@override String get unseen => 'Nog niet gezien';
+	@override String get best => 'Hoog gewaardeerd';
+	@override String takeOut({required Object part}) => '${part} weghalen';
 	@override String get tryDifferentTerm => 'Probeer een andere zoekterm';
-	@override String get searchYourMedia => 'Zoek in je media';
-	@override String get enterTitleActorOrKeyword => 'Voer een titel, acteur of trefwoord in';
 	@override String get people => 'Personen';
 }
 
@@ -4177,10 +4193,26 @@ extension on TranslationsNl {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => 'Nog ${minutes} min',
 			'themeEditor.previewSwitch' => 'Automatisch afspelen',
 			'themeEditor.previewMutedText' => 'Secundaire tekst ziet er zo uit',
-			'search.hint' => 'Zoek films, series, muziek...',
+			'search.hint' => 'Een titel, een persoon of een idee',
+			'search.tryIt' => ({required Object idea}) => 'Probeer “${idea}”',
+			'search.recent' => 'Recente zoekopdrachten',
+			'search.clearRecent' => 'Wissen',
+			'search.removeRecent' => ({required Object name}) => '${name} verwijderen',
+			'search.ideasTitle' => 'Of zeg gewoon waar je zin in hebt',
+			'search.wanted' => 'Populair, maar nog niet op de server',
+			'search.moreTitles' => 'Meer titels',
+			'search.closest' => 'Komt het dichtst in de buurt',
+			'search.withPerson' => ({required Object name}) => 'Met ${name}',
+			'search.alike' => ({required Object title}) => 'Zoals ${title}',
+			'search.decade' => ({required Object decade}) => 'Jaren ${decade}',
+			'search.since' => ({required Object year}) => 'Vanaf ${year}',
+			'search.until' => ({required Object year}) => 'Tot ${year}',
+			'search.atMost' => ({required Object time}) => 'Tot ${time}',
+			'search.atLeast' => ({required Object time}) => 'Langer dan ${time}',
+			'search.unseen' => 'Nog niet gezien',
+			'search.best' => 'Hoog gewaardeerd',
+			'search.takeOut' => ({required Object part}) => '${part} weghalen',
 			'search.tryDifferentTerm' => 'Probeer een andere zoekterm',
-			'search.searchYourMedia' => 'Zoek in je media',
-			'search.enterTitleActorOrKeyword' => 'Voer een titel, acteur of trefwoord in',
 			'search.people' => 'Personen',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Stel sneltoets in voor ${actionName}',
 			'hotkeys.clearShortcut' => 'Wis sneltoets',
@@ -4646,6 +4678,8 @@ extension on TranslationsNl {
 			'profiles.profileRenamed' => 'Profiel hernoemd.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Toevoegen aan ${displayName}',
 			'profiles.borrowExplain' => 'Leen de verbinding van een ander profiel. Voor profielen met pincodebeveiliging is een pincode vereist.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowEmpty' => 'Nog niets te lenen.',
 			'profiles.borrowEmptySubtitle' => 'Verbind Plex, Jellyfin of Emby eerst met een ander profiel.',
 			'profiles.borrowLoadFailed' => 'Beschikbare verbindingen konden niet worden geladen. Probeer het opnieuw.',
@@ -4662,8 +4696,6 @@ extension on TranslationsNl {
 			'profiles.continueButton' => 'Doorgaan',
 			'profiles.pinsDontMatch' => 'De pincodes komen niet overeen',
 			'profiles.tokenIdentityMismatch' => 'Het token van het Plex-profiel bleek bij een onverwachte server te horen',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Verbindingen',
 			'connections.addConnection' => 'Verbinding toevoegen',
 			'connections.addConnectionSubtitleNoProfile' => 'Meld je aan met Plex of verbind een Jellyfin- of Emby-server',
@@ -5160,6 +5192,8 @@ extension on TranslationsNl {
 			'liveTv.noFavoriteChannelsHint' => 'Toon alle zenders en houd daarna een zender ingedrukt om deze aan je favorieten toe te voegen.',
 			'liveTv.showAllChannels' => 'Alle zenders tonen',
 			'liveTv.favoritesLoadFailed' => 'Favorieten konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.favoritesUpdateFailed' => 'Favorieten konden niet worden bijgewerkt. Controleer je verbinding en probeer het opnieuw.',
 			'liveTv.joinSession' => 'Deelnemen aan lopende sessie',
 			'liveTv.watchFromStart' => ({required Object minutes}) => 'Vanaf het begin kijken (${minutes} min geleden)',
@@ -5176,8 +5210,6 @@ extension on TranslationsNl {
 			'liveTv.noScheduledRecordings' => 'Geen geplande opnames',
 			'liveTv.manageRecording' => 'Opname beheren',
 			'liveTv.cancelRecording' => 'Opname annuleren',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Deze opname annuleren?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} wordt niet meer opgenomen.',
 			'liveTv.deleteRule' => 'Regel verwijderen',
@@ -5674,6 +5706,8 @@ extension on TranslationsNl {
 			'videoSettings.on' => 'Aan',
 			'videoSettings.playback' => 'Afspelen',
 			'videoSettings.picture' => 'Beeld',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.sound' => 'Geluid',
 			'videoSettings.moreSpeeds' => 'Meer snelheden',
 			'videoSettings.fewerSpeeds' => 'Minder snelheden',
@@ -5690,8 +5724,6 @@ extension on TranslationsNl {
 			'performanceOverlay.tunneling' => 'Tunneling',
 			'performanceOverlay.passthrough' => 'Doorvoer',
 			'performanceOverlay.aspect' => 'Verhouding',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Rotatie',
 			'performanceOverlay.dvSource' => 'DV-bron',
 			'performanceOverlay.dvPath' => 'DV-pad',

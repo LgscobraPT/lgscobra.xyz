@@ -687,10 +687,26 @@ class _Translations$search$hu extends Translations$search$en {
 	final TranslationsHu _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Keresés filmek, sorozatok és zenék között...';
+	@override String get hint => 'Egy cím, egy név vagy egy ötlet';
+	@override String tryIt({required Object idea}) => 'Próbáld ki: „${idea}”';
+	@override String get recent => 'Legutóbbi keresések';
+	@override String get clearRecent => 'Törlés';
+	@override String removeRecent({required Object name}) => '${name} eltávolítása';
+	@override String get ideasTitle => 'Vagy csak mondd el, mihez van kedved';
+	@override String get wanted => 'Népszerűek, de még nincsenek a szerveren';
+	@override String get moreTitles => 'További címek';
+	@override String get closest => 'Ami a legközelebb áll hozzá';
+	@override String withPerson({required Object name}) => 'Vele: ${name}';
+	@override String alike({required Object title}) => 'Hasonló ehhez: ${title}';
+	@override String decade({required Object decade}) => '${decade}-es évek';
+	@override String since({required Object year}) => '${year} óta';
+	@override String until({required Object year}) => '${year}-ig';
+	@override String atMost({required Object time}) => 'Legfeljebb ${time}';
+	@override String atLeast({required Object time}) => 'Több mint ${time}';
+	@override String get unseen => 'Még nem látott';
+	@override String get best => 'Magasra értékelt';
+	@override String takeOut({required Object part}) => '${part} elhagyása';
 	@override String get tryDifferentTerm => 'Próbálj másik keresési kifejezést';
-	@override String get searchYourMedia => 'Keresés a saját médiatartalmak között';
-	@override String get enterTitleActorOrKeyword => 'Adj meg egy címet, színészt vagy kulcsszót';
 	@override String get people => 'Személyek';
 }
 
@@ -4177,10 +4193,26 @@ extension on TranslationsHu {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} perc van hátra',
 			'themeEditor.previewSwitch' => 'Automatikus lejátszás',
 			'themeEditor.previewMutedText' => 'Így néz ki a másodlagos szöveg',
-			'search.hint' => 'Keresés filmek, sorozatok és zenék között...',
+			'search.hint' => 'Egy cím, egy név vagy egy ötlet',
+			'search.tryIt' => ({required Object idea}) => 'Próbáld ki: „${idea}”',
+			'search.recent' => 'Legutóbbi keresések',
+			'search.clearRecent' => 'Törlés',
+			'search.removeRecent' => ({required Object name}) => '${name} eltávolítása',
+			'search.ideasTitle' => 'Vagy csak mondd el, mihez van kedved',
+			'search.wanted' => 'Népszerűek, de még nincsenek a szerveren',
+			'search.moreTitles' => 'További címek',
+			'search.closest' => 'Ami a legközelebb áll hozzá',
+			'search.withPerson' => ({required Object name}) => 'Vele: ${name}',
+			'search.alike' => ({required Object title}) => 'Hasonló ehhez: ${title}',
+			'search.decade' => ({required Object decade}) => '${decade}-es évek',
+			'search.since' => ({required Object year}) => '${year} óta',
+			'search.until' => ({required Object year}) => '${year}-ig',
+			'search.atMost' => ({required Object time}) => 'Legfeljebb ${time}',
+			'search.atLeast' => ({required Object time}) => 'Több mint ${time}',
+			'search.unseen' => 'Még nem látott',
+			'search.best' => 'Magasra értékelt',
+			'search.takeOut' => ({required Object part}) => '${part} elhagyása',
 			'search.tryDifferentTerm' => 'Próbálj másik keresési kifejezést',
-			'search.searchYourMedia' => 'Keresés a saját médiatartalmak között',
-			'search.enterTitleActorOrKeyword' => 'Adj meg egy címet, színészt vagy kulcsszót',
 			'search.people' => 'Személyek',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Billentyűparancs beállítása ehhez: ${actionName}',
 			'hotkeys.clearShortcut' => 'Billentyűparancs törlése',
@@ -4646,6 +4678,8 @@ extension on TranslationsHu {
 			'profiles.profileRenamed' => 'Profil átnevezve.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Hozzáadás a következőhöz: ${displayName}',
 			'profiles.borrowExplain' => 'Használd egy másik profil kapcsolatát. A PIN-kóddal védett profilokhoz PIN-kód szükséges.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowEmpty' => 'Még nincs használható kapcsolat.',
 			'profiles.borrowEmptySubtitle' => 'Először csatlakoztasd a Plexet, a Jellyfint vagy az Embyt egy másik profilhoz.',
 			'profiles.borrowLoadFailed' => 'Nem sikerült betölteni az elérhető kapcsolatokat. Próbáld újra.',
@@ -4662,8 +4696,6 @@ extension on TranslationsHu {
 			'profiles.continueButton' => 'Folytatás',
 			'profiles.pinsDontMatch' => 'A PIN-kódok nem egyeznek',
 			'profiles.tokenIdentityMismatch' => 'A Plex-profil tokenje nem a várt szerverhez tartozik',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Kapcsolatok',
 			'connections.addConnection' => 'Kapcsolat hozzáadása',
 			'connections.addConnectionSubtitleNoProfile' => 'Jelentkezz be Plexszel, vagy csatlakoztass egy Jellyfin- vagy Emby-szervert',
@@ -5160,6 +5192,8 @@ extension on TranslationsHu {
 			'liveTv.noFavoriteChannelsHint' => 'Jelenítsd meg az összes csatornát, majd hosszan nyomj meg egy csatornát, hogy hozzáadd a kedvenceidhez.',
 			'liveTv.showAllChannels' => 'Összes csatorna megjelenítése',
 			'liveTv.favoritesLoadFailed' => 'Nem sikerült a kedvencek betöltése. Ellenőrizd a kapcsolatot és próbáld újra.',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.favoritesUpdateFailed' => 'Nem sikerült frissíteni a kedvenceket. Ellenőrizd a kapcsolatot, majd próbáld újra.',
 			'liveTv.joinSession' => 'Csatlakozás a folyamatban lévő adáshoz',
 			'liveTv.watchFromStart' => ({required Object minutes}) => 'Nézés az elejétől (${minutes} perce megy)',
@@ -5176,8 +5210,6 @@ extension on TranslationsHu {
 			'liveTv.noScheduledRecordings' => 'Nincs semmi felvételre ütemezve',
 			'liveTv.manageRecording' => 'Felvétel kezelése',
 			'liveTv.cancelRecording' => 'Felvétel megszakítása',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Megszakítod ezt a felvételt?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => 'A(z) ${title} nem kerül rögzítésre.',
 			'liveTv.deleteRule' => 'Szabály törlése',
@@ -5674,6 +5706,8 @@ extension on TranslationsHu {
 			'videoSettings.on' => 'Be',
 			'videoSettings.playback' => 'Lejátszás',
 			'videoSettings.picture' => 'Kép',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.sound' => 'Hang',
 			'videoSettings.moreSpeeds' => 'Több sebesség',
 			'videoSettings.fewerSpeeds' => 'Kevesebb sebesség',
@@ -5690,8 +5724,6 @@ extension on TranslationsHu {
 			'performanceOverlay.tunneling' => 'Alagutazás',
 			'performanceOverlay.passthrough' => 'Passthrough',
 			'performanceOverlay.aspect' => 'Méretarány',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Forgatás',
 			'performanceOverlay.dvSource' => 'DV-forrás',
 			'performanceOverlay.dvPath' => 'DV-útvonal',

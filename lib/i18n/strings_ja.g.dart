@@ -687,10 +687,26 @@ class _Translations$search$ja extends Translations$search$en {
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => '映画、番組、音楽を検索…';
+	@override String get hint => 'タイトル、人物、または気分';
+	@override String tryIt({required Object idea}) => '「${idea}」と入力してみる';
+	@override String get recent => '最近の検索';
+	@override String get clearRecent => '消去';
+	@override String removeRecent({required Object name}) => '${name}を削除';
+	@override String get ideasTitle => '見たい気分をそのまま入力してもOK';
+	@override String get wanted => '人気だがサーバーにまだない作品';
+	@override String get moreTitles => 'ほかの作品';
+	@override String get closest => '最も近いもの';
+	@override String withPerson({required Object name}) => '${name}の出演作';
+	@override String alike({required Object title}) => '${title}に似た作品';
+	@override String decade({required Object decade}) => '${decade}年代';
+	@override String since({required Object year}) => '${year}年以降';
+	@override String until({required Object year}) => '${year}年まで';
+	@override String atMost({required Object time}) => '${time}以内';
+	@override String atLeast({required Object time}) => '${time}以上';
+	@override String get unseen => '未視聴';
+	@override String get best => '高評価';
+	@override String takeOut({required Object part}) => '${part}を外す';
 	@override String get tryDifferentTerm => '別の検索語をお試しください';
-	@override String get searchYourMedia => 'メディアを検索';
-	@override String get enterTitleActorOrKeyword => 'タイトル、俳優、またはキーワードを入力';
 	@override String get people => '人物';
 }
 
@@ -4160,10 +4176,26 @@ extension on TranslationsJa {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '残り${minutes}分',
 			'themeEditor.previewSwitch' => '自動再生',
 			'themeEditor.previewMutedText' => '補助テキストはこのように表示されます',
-			'search.hint' => '映画、番組、音楽を検索…',
+			'search.hint' => 'タイトル、人物、または気分',
+			'search.tryIt' => ({required Object idea}) => '「${idea}」と入力してみる',
+			'search.recent' => '最近の検索',
+			'search.clearRecent' => '消去',
+			'search.removeRecent' => ({required Object name}) => '${name}を削除',
+			'search.ideasTitle' => '見たい気分をそのまま入力してもOK',
+			'search.wanted' => '人気だがサーバーにまだない作品',
+			'search.moreTitles' => 'ほかの作品',
+			'search.closest' => '最も近いもの',
+			'search.withPerson' => ({required Object name}) => '${name}の出演作',
+			'search.alike' => ({required Object title}) => '${title}に似た作品',
+			'search.decade' => ({required Object decade}) => '${decade}年代',
+			'search.since' => ({required Object year}) => '${year}年以降',
+			'search.until' => ({required Object year}) => '${year}年まで',
+			'search.atMost' => ({required Object time}) => '${time}以内',
+			'search.atLeast' => ({required Object time}) => '${time}以上',
+			'search.unseen' => '未視聴',
+			'search.best' => '高評価',
+			'search.takeOut' => ({required Object part}) => '${part}を外す',
 			'search.tryDifferentTerm' => '別の検索語をお試しください',
-			'search.searchYourMedia' => 'メディアを検索',
-			'search.enterTitleActorOrKeyword' => 'タイトル、俳優、またはキーワードを入力',
 			'search.people' => '人物',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName}のショートカットを設定',
 			'hotkeys.clearShortcut' => 'ショートカットをクリア',
@@ -4629,6 +4661,8 @@ extension on TranslationsJa {
 			'profiles.profileRenamed' => 'プロフィール名を変更しました。',
 			'profiles.borrowAddTo' => ({required Object displayName}) => '${displayName}に追加',
 			'profiles.borrowExplain' => '別のプロフィールの接続を利用します。PINで保護されたプロフィールにはPINが必要です。',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowEmpty' => '利用できる接続はまだありません。',
 			'profiles.borrowEmptySubtitle' => 'まず、別のプロフィールをPlex、JellyfinまたはEmbyに接続してください。',
 			'profiles.borrowLoadFailed' => '利用可能な接続を読み込めませんでした。もう一度お試しください。',
@@ -4645,8 +4679,6 @@ extension on TranslationsJa {
 			'profiles.continueButton' => '続ける',
 			'profiles.pinsDontMatch' => 'PINが一致しません',
 			'profiles.tokenIdentityMismatch' => 'Plexプロフィールのトークンから予期しないサーバーが特定されました',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => '接続',
 			'connections.addConnection' => '接続を追加',
 			'connections.addConnectionSubtitleNoProfile' => 'Plexでサインインするか、JellyfinまたはEmbyサーバーに接続',
@@ -5143,6 +5175,8 @@ extension on TranslationsJa {
 			'liveTv.noFavoriteChannelsHint' => 'すべてのチャンネルを表示し、チャンネルを長押ししてお気に入りに追加してください。',
 			'liveTv.showAllChannels' => 'すべてのチャンネルを表示',
 			'liveTv.favoritesLoadFailed' => 'お気に入りを読み込めませんでした。接続を確認してもう一度お試しください。',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.favoritesUpdateFailed' => 'お気に入りを更新できませんでした。接続を確認してもう一度お試しください。',
 			'liveTv.joinSession' => '進行中のセッションに参加',
 			'liveTv.watchFromStart' => ({required Object minutes}) => '最初から視聴（${minutes}分前に開始）',
@@ -5159,8 +5193,6 @@ extension on TranslationsJa {
 			'liveTv.noScheduledRecordings' => '予約された録画はありません',
 			'liveTv.manageRecording' => '録画を管理',
 			'liveTv.cancelRecording' => '録画をキャンセル',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'この録画をキャンセルしますか？',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title}は録画されなくなります。',
 			'liveTv.deleteRule' => 'ルールを削除',
@@ -5657,6 +5689,8 @@ extension on TranslationsJa {
 			'videoSettings.on' => 'オン',
 			'videoSettings.playback' => '再生',
 			'videoSettings.picture' => '映像',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.sound' => '音声',
 			'videoSettings.moreSpeeds' => '速度をもっと見る',
 			'videoSettings.fewerSpeeds' => '速度を減らす',
@@ -5673,8 +5707,6 @@ extension on TranslationsJa {
 			'performanceOverlay.tunneling' => 'トンネリング',
 			'performanceOverlay.passthrough' => 'パススルー',
 			'performanceOverlay.aspect' => 'アスペクト',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => '回転',
 			'performanceOverlay.dvSource' => 'DV ソース',
 			'performanceOverlay.dvPath' => 'DV パス',

@@ -98,6 +98,8 @@ import '../mpv/mpv.dart';
 import '../app_config.dart';
 import '../people/people.dart';
 import '../people/people_source.dart';
+import '../search/search_catalog.dart';
+import '../search/title_index.dart';
 import '../profiles/avatar_gallery.dart';
 import '../profiles/viewer_history.dart';
 import '../watch_together/services/vote_board.dart';
@@ -111,6 +113,7 @@ part 'jellyfin_client/parts/people.dart';
 part 'jellyfin_client/parts/shelves.dart';
 part 'jellyfin_client/parts/series_progress.dart';
 part 'jellyfin_client/parts/time_pick.dart';
+part 'jellyfin_client/parts/search_titles.dart';
 part 'jellyfin_client/parts/year_review.dart';
 part 'jellyfin_client/parts/account_preferences.dart';
 part 'jellyfin_client/parts/browse.dart';
@@ -303,6 +306,7 @@ class JellyfinClient
         _JellyfinShelfMethods,
         _JellyfinYearReviewMethods,
         _JellyfinTimePickMethods,
+        _JellyfinSearchMethods,
         _JellyfinSeriesProgressMethods,
         _JellyfinAccountPreferencesMethods,
         _JellyfinBrowseMethods,

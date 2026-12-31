@@ -687,10 +687,26 @@ class _Translations$search$bg extends Translations$search$en {
 	final TranslationsBg _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Търсене на филми, сериали, музика...';
+	@override String get hint => 'Заглавие, човек или идея';
+	@override String tryIt({required Object idea}) => 'Опитайте „${idea}“';
+	@override String get recent => 'Последни търсения';
+	@override String get clearRecent => 'Изчистване';
+	@override String removeRecent({required Object name}) => 'Премахване на ${name}';
+	@override String get ideasTitle => 'Или просто кажете какво ви се гледа';
+	@override String get wanted => 'Популярни, но още не са на сървъра';
+	@override String get moreTitles => 'Още заглавия';
+	@override String get closest => 'Най-близкото, което има';
+	@override String withPerson({required Object name}) => 'С ${name}';
+	@override String alike({required Object title}) => 'Като ${title}';
+	@override String decade({required Object decade}) => '${decade}-те';
+	@override String since({required Object year}) => 'От ${year}';
+	@override String until({required Object year}) => 'До ${year}';
+	@override String atMost({required Object time}) => 'До ${time}';
+	@override String atLeast({required Object time}) => 'Над ${time}';
+	@override String get unseen => 'Още негледани';
+	@override String get best => 'С висока оценка';
+	@override String takeOut({required Object part}) => 'Махане на ${part}';
 	@override String get tryDifferentTerm => 'Опитайте с различна дума за търсене';
-	@override String get searchYourMedia => 'Търсете в медийното си съдържание';
-	@override String get enterTitleActorOrKeyword => 'Въведете заглавие, актьор или ключова дума';
 	@override String get people => 'Хора';
 }
 
@@ -4177,10 +4193,26 @@ extension on TranslationsBg {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => 'Остават ${minutes} мин',
 			'themeEditor.previewSwitch' => 'Автоматично пускане',
 			'themeEditor.previewMutedText' => 'Вторичният текст изглежда така',
-			'search.hint' => 'Търсене на филми, сериали, музика...',
+			'search.hint' => 'Заглавие, човек или идея',
+			'search.tryIt' => ({required Object idea}) => 'Опитайте „${idea}“',
+			'search.recent' => 'Последни търсения',
+			'search.clearRecent' => 'Изчистване',
+			'search.removeRecent' => ({required Object name}) => 'Премахване на ${name}',
+			'search.ideasTitle' => 'Или просто кажете какво ви се гледа',
+			'search.wanted' => 'Популярни, но още не са на сървъра',
+			'search.moreTitles' => 'Още заглавия',
+			'search.closest' => 'Най-близкото, което има',
+			'search.withPerson' => ({required Object name}) => 'С ${name}',
+			'search.alike' => ({required Object title}) => 'Като ${title}',
+			'search.decade' => ({required Object decade}) => '${decade}-те',
+			'search.since' => ({required Object year}) => 'От ${year}',
+			'search.until' => ({required Object year}) => 'До ${year}',
+			'search.atMost' => ({required Object time}) => 'До ${time}',
+			'search.atLeast' => ({required Object time}) => 'Над ${time}',
+			'search.unseen' => 'Още негледани',
+			'search.best' => 'С висока оценка',
+			'search.takeOut' => ({required Object part}) => 'Махане на ${part}',
 			'search.tryDifferentTerm' => 'Опитайте с различна дума за търсене',
-			'search.searchYourMedia' => 'Търсете в медийното си съдържание',
-			'search.enterTitleActorOrKeyword' => 'Въведете заглавие, актьор или ключова дума',
 			'search.people' => 'Хора',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Задай клавишна комбинация за ${actionName}',
 			'hotkeys.clearShortcut' => 'Изчисти клавишната комбинация',
@@ -4646,6 +4678,8 @@ extension on TranslationsBg {
 			'profiles.profileRenamed' => 'Профилът е преименуван.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Добави към ${displayName}',
 			'profiles.borrowExplain' => 'Използвай връзка от друг профил. PIN-защитените профили изискват PIN.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowEmpty' => 'Все още няма какво да се използва.',
 			'profiles.borrowEmptySubtitle' => 'Първо свържете Plex, Jellyfin или Emby към друг профил.',
 			'profiles.borrowLoadFailed' => 'Наличните връзки не можаха да бъдат заредени. Опитайте отново.',
@@ -4662,8 +4696,6 @@ extension on TranslationsBg {
 			'profiles.continueButton' => 'Продължи',
 			'profiles.pinsDontMatch' => 'PIN кодовете не съвпадат',
 			'profiles.tokenIdentityMismatch' => 'Токенът на профила в Plex съответства на неочакван сървър',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Връзки',
 			'connections.addConnection' => 'Добави връзка',
 			'connections.addConnectionSubtitleNoProfile' => 'Влезте с Plex или свържете Jellyfin или Emby сървър',
@@ -5160,6 +5192,8 @@ extension on TranslationsBg {
 			'liveTv.noFavoriteChannelsHint' => 'Покажете всички канали, след което натиснете и задръжте канал, за да го добавите към любимите си.',
 			'liveTv.showAllChannels' => 'Покажи всички канали',
 			'liveTv.favoritesLoadFailed' => 'Любимите не можаха да се заредят. Проверете връзката си и опитайте отново.',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.favoritesUpdateFailed' => 'Любимите не можаха да бъдат обновени. Проверете връзката си и опитайте отново.',
 			'liveTv.joinSession' => 'Присъедини се към текуща сесия',
 			'liveTv.watchFromStart' => ({required Object minutes}) => 'Гледай от началото (преди ${minutes} мин)',
@@ -5176,8 +5210,6 @@ extension on TranslationsBg {
 			'liveTv.noScheduledRecordings' => 'Няма планирани записи',
 			'liveTv.manageRecording' => 'Управление на запис',
 			'liveTv.cancelRecording' => 'Отмени запис',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Да се отмени ли този запис?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} вече няма да се записва.',
 			'liveTv.deleteRule' => 'Изтрий правило',
@@ -5674,6 +5706,8 @@ extension on TranslationsBg {
 			'videoSettings.on' => 'Вкл.',
 			'videoSettings.playback' => 'Възпроизвеждане',
 			'videoSettings.picture' => 'Картина',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.sound' => 'Звук',
 			'videoSettings.moreSpeeds' => 'Още скорости',
 			'videoSettings.fewerSpeeds' => 'По-малко скорости',
@@ -5690,8 +5724,6 @@ extension on TranslationsBg {
 			'performanceOverlay.tunneling' => 'Тунелиране',
 			'performanceOverlay.passthrough' => 'Директно предаване',
 			'performanceOverlay.aspect' => 'Съотношение',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Завъртане',
 			'performanceOverlay.dvSource' => 'DV източник',
 			'performanceOverlay.dvPath' => 'DV път',

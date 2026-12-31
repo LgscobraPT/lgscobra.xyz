@@ -687,10 +687,26 @@ class _Translations$search$nb extends Translations$search$en {
 	final TranslationsNb _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Søk i filmer, serier, musikk...';
+	@override String get hint => 'En tittel, en person eller en idé';
+	@override String tryIt({required Object idea}) => 'Prøv «${idea}»';
+	@override String get recent => 'Siste søk';
+	@override String get clearRecent => 'Tøm';
+	@override String removeRecent({required Object name}) => 'Fjern ${name}';
+	@override String get ideasTitle => 'Eller bare si hva du har lyst på';
+	@override String get wanted => 'Populære, men ikke på serveren ennå';
+	@override String get moreTitles => 'Flere titler';
+	@override String get closest => 'Det nærmeste som finnes';
+	@override String withPerson({required Object name}) => 'Med ${name}';
+	@override String alike({required Object title}) => 'Som ${title}';
+	@override String decade({required Object decade}) => '${decade}-tallet';
+	@override String since({required Object year}) => 'Fra ${year}';
+	@override String until({required Object year}) => 'Til ${year}';
+	@override String atMost({required Object time}) => 'Opptil ${time}';
+	@override String atLeast({required Object time}) => 'Over ${time}';
+	@override String get unseen => 'Ikke sett ennå';
+	@override String get best => 'Høyt vurdert';
+	@override String takeOut({required Object part}) => 'Fjern ${part}';
 	@override String get tryDifferentTerm => 'Prøv et annet søkeord';
-	@override String get searchYourMedia => 'Søk i mediene dine';
-	@override String get enterTitleActorOrKeyword => 'Skriv inn tittel, skuespiller eller nøkkelord';
 	@override String get people => 'Personer';
 }
 
@@ -4177,10 +4193,26 @@ extension on TranslationsNb {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min igjen',
 			'themeEditor.previewSwitch' => 'Autospill',
 			'themeEditor.previewMutedText' => 'Sekundærtekst ser slik ut',
-			'search.hint' => 'Søk i filmer, serier, musikk...',
+			'search.hint' => 'En tittel, en person eller en idé',
+			'search.tryIt' => ({required Object idea}) => 'Prøv «${idea}»',
+			'search.recent' => 'Siste søk',
+			'search.clearRecent' => 'Tøm',
+			'search.removeRecent' => ({required Object name}) => 'Fjern ${name}',
+			'search.ideasTitle' => 'Eller bare si hva du har lyst på',
+			'search.wanted' => 'Populære, men ikke på serveren ennå',
+			'search.moreTitles' => 'Flere titler',
+			'search.closest' => 'Det nærmeste som finnes',
+			'search.withPerson' => ({required Object name}) => 'Med ${name}',
+			'search.alike' => ({required Object title}) => 'Som ${title}',
+			'search.decade' => ({required Object decade}) => '${decade}-tallet',
+			'search.since' => ({required Object year}) => 'Fra ${year}',
+			'search.until' => ({required Object year}) => 'Til ${year}',
+			'search.atMost' => ({required Object time}) => 'Opptil ${time}',
+			'search.atLeast' => ({required Object time}) => 'Over ${time}',
+			'search.unseen' => 'Ikke sett ennå',
+			'search.best' => 'Høyt vurdert',
+			'search.takeOut' => ({required Object part}) => 'Fjern ${part}',
 			'search.tryDifferentTerm' => 'Prøv et annet søkeord',
-			'search.searchYourMedia' => 'Søk i mediene dine',
-			'search.enterTitleActorOrKeyword' => 'Skriv inn tittel, skuespiller eller nøkkelord',
 			'search.people' => 'Personer',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Angi snarvei for ${actionName}',
 			'hotkeys.clearShortcut' => 'Fjern snarvei',
@@ -4646,6 +4678,8 @@ extension on TranslationsNb {
 			'profiles.profileRenamed' => 'Profilen er omdøpt.',
 			'profiles.borrowAddTo' => ({required Object displayName}) => 'Legg til ${displayName}',
 			'profiles.borrowExplain' => 'Lån en annen profils tilkobling. PIN-beskyttede profiler krever PIN.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.borrowEmpty' => 'Ingenting å låne enda.',
 			'profiles.borrowEmptySubtitle' => 'Koble Plex, Jellyfin eller Emby til en annen profil først.',
 			'profiles.borrowLoadFailed' => 'Kunne ikke laste inn tilgjengelige tilkoblinger. Prøv igjen.',
@@ -4662,8 +4696,6 @@ extension on TranslationsNb {
 			'profiles.continueButton' => 'Fortsett',
 			'profiles.pinsDontMatch' => 'PIN-ene samsvarer ikke',
 			'profiles.tokenIdentityMismatch' => 'Plex-profiltokenet ble knyttet til en uventet server',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Tilkoblinger',
 			'connections.addConnection' => 'Legg til tilkobling',
 			'connections.addConnectionSubtitleNoProfile' => 'Logg inn med Plex eller koble til en Jellyfin- eller Emby-server',
@@ -5160,6 +5192,8 @@ extension on TranslationsNb {
 			'liveTv.noFavoriteChannelsHint' => 'Vis alle kanaler, og trykk deretter lenge på en kanal for å legge den til i favorittene dine.',
 			'liveTv.showAllChannels' => 'Vis alle kanaler',
 			'liveTv.favoritesLoadFailed' => 'Kunne ikke laste inn favoritter. Kontroller tilkoblingen og prøv på nytt.',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.favoritesUpdateFailed' => 'Kunne ikke oppdatere favorittene. Kontroller tilkoblingen og prøv på nytt.',
 			'liveTv.joinSession' => 'Bli med i pågående økt',
 			'liveTv.watchFromStart' => ({required Object minutes}) => 'Se fra starten (${minutes} min siden)',
@@ -5176,8 +5210,6 @@ extension on TranslationsNb {
 			'liveTv.noScheduledRecordings' => 'Ingen planlagte opptak',
 			'liveTv.manageRecording' => 'Administrer opptak',
 			'liveTv.cancelRecording' => 'Avbryt opptak',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Avbryte dette opptaket?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} blir ikke lenger tatt opp.',
 			'liveTv.deleteRule' => 'Slett regel',
@@ -5674,6 +5706,8 @@ extension on TranslationsNb {
 			'videoSettings.on' => 'På',
 			'videoSettings.playback' => 'Avspilling',
 			'videoSettings.picture' => 'Bilde',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.sound' => 'Lyd',
 			'videoSettings.moreSpeeds' => 'Flere hastigheter',
 			'videoSettings.fewerSpeeds' => 'Færre hastigheter',
@@ -5690,8 +5724,6 @@ extension on TranslationsNb {
 			'performanceOverlay.tunneling' => 'Tunneling',
 			'performanceOverlay.passthrough' => 'Direkte utgang',
 			'performanceOverlay.aspect' => 'Format',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Rotasjon',
 			'performanceOverlay.dvSource' => 'DV-kilde',
 			'performanceOverlay.dvPath' => 'DV-sti',
