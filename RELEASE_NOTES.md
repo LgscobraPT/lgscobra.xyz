@@ -2,6 +2,13 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.55.0
+
+- Stop a movie or an episode on one device, and the others offer to carry on from that same second. If the app is open there, a small card slides in within a moment. If not, it is waiting when you open the app.
+- Still playing on the TV or the PC? Open the app on your phone, press "Carry on", and it stops there and goes on in your hand. "Bring it back" does the reverse.
+- Works between phones, tablets, TVs and computers with the same account, for each profile on its own. On a slow connection it may start a few seconds earlier instead of making you wait.
+- It can be turned off in Settings, Playback. Both devices need this version.
+
 ## 2.49.1
 
 - The owner of the server has a gold tag beside their name: on their profile, on Friends, in "Watching now" and in the card behind their picture. Nobody else can give it to themselves.
