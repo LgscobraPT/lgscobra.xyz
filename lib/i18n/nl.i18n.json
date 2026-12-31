@@ -798,6 +798,13 @@
     "playFromBeginning": "Afspelen vanaf het begin",
     "playVersion": "Versie afspelen..."
   },
+  "spoilers": {
+    "show": "Afbeelding en beschrijving tonen",
+    "hide": "Weer vervagen",
+    "tapToSee": "Tik om te bekijken",
+    "holdToSee": "Verborgen zodat er niets wordt verklapt. Houd OK ingedrukt om het te zien.",
+    "hidden": "Beschrijving verborgen om spoilers te voorkomen"
+  },
   "rateSheet": {
     "title": "Beoordelen",
     "server": "Server",

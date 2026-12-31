@@ -54,6 +54,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$az hotkeys = _Translations$hotkeys$az._(_root);
 	@override late final _Translations$fileInfo$az fileInfo = _Translations$fileInfo$az._(_root);
 	@override late final _Translations$mediaMenu$az mediaMenu = _Translations$mediaMenu$az._(_root);
+	@override late final _Translations$spoilers$az spoilers = _Translations$spoilers$az._(_root);
 	@override late final _Translations$rateSheet$az rateSheet = _Translations$rateSheet$az._(_root);
 	@override late final _Translations$accessibility$az accessibility = _Translations$accessibility$az._(_root);
 	@override late final _Translations$tooltips$az tooltips = _Translations$tooltips$az._(_root);
@@ -882,6 +883,20 @@ class _Translations$mediaMenu$az extends Translations$mediaMenu$en {
 	@override String get rate => 'Qiymətləndir';
 	@override String get playFromBeginning => 'Əvvəldən oynat';
 	@override String get playVersion => 'Versiyanı oynat...';
+}
+
+// Path: spoilers
+class _Translations$spoilers$az extends Translations$spoilers$en {
+	_Translations$spoilers$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Şəkli və təsviri göstər';
+	@override String get hide => 'Yenidən bulanıqlaşdır';
+	@override String get tapToSee => 'Görmək üçün toxunun';
+	@override String get holdToSee => 'Sürprizi pozmamaq üçün gizlədilib. Görmək üçün OK düyməsini basılı saxlayın.';
+	@override String get hidden => 'Təsvir spoylerlərə görə gizlədilib';
 }
 
 // Path: rateSheet
@@ -4346,6 +4361,11 @@ extension on TranslationsAz {
 			'mediaMenu.rate' => 'Qiymətləndir',
 			'mediaMenu.playFromBeginning' => 'Əvvəldən oynat',
 			'mediaMenu.playVersion' => 'Versiyanı oynat...',
+			'spoilers.show' => 'Şəkli və təsviri göstər',
+			'spoilers.hide' => 'Yenidən bulanıqlaşdır',
+			'spoilers.tapToSee' => 'Görmək üçün toxunun',
+			'spoilers.holdToSee' => 'Sürprizi pozmamaq üçün gizlədilib. Görmək üçün OK düyməsini basılı saxlayın.',
+			'spoilers.hidden' => 'Təsvir spoylerlərə görə gizlədilib',
 			'rateSheet.title' => 'Qiymətləndir',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Sevimli',
@@ -4642,13 +4662,13 @@ extension on TranslationsAz {
 			'profiles.failedToLoadHomeUsers' => 'Plex Home istifadəçiləriniz yüklənə bilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.',
 			'profiles.failedToVerifyPin' => 'PIN təsdiqlənə bilmədi.',
 			'profiles.newProfile' => 'Yeni profil',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileNameHint' => 'məs. Qonaqlar, Uşaqlar, Qonaq otağı',
 			'profiles.pinExplain' => 'Profillər arası keçid üçün 4 rəqəmli PIN tələb olunur.',
 			'profiles.continueButton' => 'Davam et',
 			'profiles.pinsDontMatch' => 'PIN-lər uyğun gəlmir',
 			'profiles.tokenIdentityMismatch' => 'Plex profil tokeni gözlənilməyən serveri müəyyən etdi',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Qoşulmalar',
 			'connections.addConnection' => 'Qoşulma əlavə et',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex ilə daxil olun və ya Jellyfin yaxud Emby serverinə qoşulun',
@@ -5156,13 +5176,13 @@ extension on TranslationsAz {
 			'liveTv.recordOptions' => 'Yazma seçimləri',
 			'liveTv.saveTo' => 'Buraya saxla',
 			'liveTv.recordings' => 'Yazılmışlar',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Planlaşdırılmışlar',
 			'liveTv.recordingRules' => 'Yazma qaydaları',
 			'liveTv.noScheduledRecordings' => 'Yazılacaq heç nə planlaşdırılmayıb',
 			'liveTv.manageRecording' => 'Yazmanı idarə et',
 			'liveTv.cancelRecording' => 'Yazmanı ləğv et',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Bu yazma ləğv edilsin?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} artıq yazılmayacaq.',
 			'liveTv.deleteRule' => 'Qaydanı sil',
@@ -5670,13 +5690,13 @@ extension on TranslationsAz {
 			'performanceOverlay.performance' => 'Məhsuldarlıq',
 			'performanceOverlay.buffer' => 'Bufer',
 			'performanceOverlay.app' => 'Tətbiq',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Çözücü',
 			'performanceOverlay.rawDecoder' => 'Xam çözücü',
 			'performanceOverlay.tunneling' => 'Tünelləmə',
 			'performanceOverlay.passthrough' => 'Birbaşa ötürmə',
 			'performanceOverlay.aspect' => 'Nisbət',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Dönmə',
 			'performanceOverlay.dvSource' => 'DV mənbəyi',
 			'performanceOverlay.dvPath' => 'DV yolu',

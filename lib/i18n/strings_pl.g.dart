@@ -54,6 +54,7 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$pl hotkeys = _Translations$hotkeys$pl._(_root);
 	@override late final _Translations$fileInfo$pl fileInfo = _Translations$fileInfo$pl._(_root);
 	@override late final _Translations$mediaMenu$pl mediaMenu = _Translations$mediaMenu$pl._(_root);
+	@override late final _Translations$spoilers$pl spoilers = _Translations$spoilers$pl._(_root);
 	@override late final _Translations$rateSheet$pl rateSheet = _Translations$rateSheet$pl._(_root);
 	@override late final _Translations$accessibility$pl accessibility = _Translations$accessibility$pl._(_root);
 	@override late final _Translations$tooltips$pl tooltips = _Translations$tooltips$pl._(_root);
@@ -888,6 +889,20 @@ class _Translations$mediaMenu$pl extends Translations$mediaMenu$en {
 	@override String get rate => 'Oceń';
 	@override String get playFromBeginning => 'Odtwórz od początku';
 	@override String get playVersion => 'Odtwórz wersję...';
+}
+
+// Path: spoilers
+class _Translations$spoilers$pl extends Translations$spoilers$en {
+	_Translations$spoilers$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Pokaż obraz i opis';
+	@override String get hide => 'Rozmyj ponownie';
+	@override String get tapToSee => 'Dotknij, aby zobaczyć';
+	@override String get holdToSee => 'Ukryte, żeby niczego nie zdradzić. Przytrzymaj OK, aby zobaczyć.';
+	@override String get hidden => 'Opis ukryty, aby uniknąć spoilerów';
 }
 
 // Path: rateSheet
@@ -4380,6 +4395,11 @@ extension on TranslationsPl {
 			'mediaMenu.rate' => 'Oceń',
 			'mediaMenu.playFromBeginning' => 'Odtwórz od początku',
 			'mediaMenu.playVersion' => 'Odtwórz wersję...',
+			'spoilers.show' => 'Pokaż obraz i opis',
+			'spoilers.hide' => 'Rozmyj ponownie',
+			'spoilers.tapToSee' => 'Dotknij, aby zobaczyć',
+			'spoilers.holdToSee' => 'Ukryte, żeby niczego nie zdradzić. Przytrzymaj OK, aby zobaczyć.',
+			'spoilers.hidden' => 'Opis ukryty, aby uniknąć spoilerów',
 			'rateSheet.title' => 'Oceń',
 			'rateSheet.server' => 'Serwer',
 			'rateSheet.favorite' => 'Dodaj do ulubionych',
@@ -4676,13 +4696,13 @@ extension on TranslationsPl {
 			'profiles.failedToLoadHomeUsers' => 'Nie udało się wczytać użytkowników Plex Home. Sprawdź połączenie i spróbuj ponownie.',
 			'profiles.failedToVerifyPin' => 'Nie udało się zweryfikować PIN-u.',
 			'profiles.newProfile' => 'Nowy profil',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileNameHint' => 'np. Goście, Dzieci, Salon',
 			'profiles.pinExplain' => 'Do przełączania profili wymagany jest 4-cyfrowy PIN.',
 			'profiles.continueButton' => 'Kontynuuj',
 			'profiles.pinsDontMatch' => 'PIN-y nie pasują',
 			'profiles.tokenIdentityMismatch' => 'Token profilu Plex został powiązany z nieoczekiwanym serwerem',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Połączenia',
 			'connections.addConnection' => 'Dodaj połączenie',
 			'connections.addConnectionSubtitleNoProfile' => 'Zaloguj się przez Plex lub połącz serwer Jellyfin albo Emby',
@@ -5190,13 +5210,13 @@ extension on TranslationsPl {
 			'liveTv.recordOptions' => 'Opcje nagrywania',
 			'liveTv.saveTo' => 'Zapisz w',
 			'liveTv.recordings' => 'Nagrania',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Zaplanowane',
 			'liveTv.recordingRules' => 'Reguły nagrywania',
 			'liveTv.noScheduledRecordings' => 'Brak zaplanowanych nagrań',
 			'liveTv.manageRecording' => 'Zarządzaj nagraniem',
 			'liveTv.cancelRecording' => 'Anuluj nagrywanie',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Anulować to nagrywanie?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} nie będzie już nagrywane.',
 			'liveTv.deleteRule' => 'Usuń regułę',
@@ -5704,13 +5724,13 @@ extension on TranslationsPl {
 			'performanceOverlay.performance' => 'Wydajność',
 			'performanceOverlay.buffer' => 'Bufor',
 			'performanceOverlay.app' => 'Aplikacja',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Dekoder',
 			'performanceOverlay.rawDecoder' => 'Surowy dekoder',
 			'performanceOverlay.tunneling' => 'Tunelowanie',
 			'performanceOverlay.passthrough' => 'Przekazywanie',
 			'performanceOverlay.aspect' => 'Proporcje',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Obrót',
 			'performanceOverlay.dvSource' => 'Źródło DV',
 			'performanceOverlay.dvPath' => 'Ścieżka DV',

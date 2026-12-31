@@ -574,15 +574,12 @@ class PlayerCardOption extends StatelessWidget {
 
 /// A still from a film, at the start of a [PlayerCardOption].
 class PlayerCardPicture extends StatelessWidget {
-  const PlayerCardPicture({super.key, required this.thumbnail, this.blurred = false, this.progress});
+  const PlayerCardPicture({super.key, required this.thumbnail, this.progress});
 
   static const double width = 128;
   static const double height = 72;
 
   final Widget thumbnail;
-
-  /// Hides what the picture would give away.
-  final bool blurred;
 
   /// How much of it has been watched, from 0 to 1, drawn along its foot.
   final double? progress;
@@ -596,7 +593,6 @@ class PlayerCardPicture extends StatelessWidget {
       height: height,
       radius: 10,
       thumbnail: thumbnail,
-      blurThumbnail: blurred,
       // The row it stands in shows which one is taken.
       isCurrent: false,
       borderColor: tk.accent,

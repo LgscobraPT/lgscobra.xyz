@@ -798,6 +798,13 @@
     "playFromBeginning": "Spela från början",
     "playVersion": "Spela version..."
   },
+  "spoilers": {
+    "show": "Visa bild och beskrivning",
+    "hide": "Gör suddigt igen",
+    "tapToSee": "Tryck för att se",
+    "holdToSee": "Dolt så att inget avslöjas. Håll ned OK för att se.",
+    "hidden": "Beskrivningen är dold för att undvika spoilers"
+  },
   "rateSheet": {
     "title": "Betygsätt",
     "server": "Server",

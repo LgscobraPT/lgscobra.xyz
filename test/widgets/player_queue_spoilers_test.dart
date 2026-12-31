@@ -12,6 +12,7 @@ import 'package:plezy/mpv/mpv.dart';
 import 'package:plezy/media/media_source_info.dart';
 import 'package:plezy/providers/playback_state_provider.dart';
 import 'package:plezy/services/settings_service.dart';
+import 'package:plezy/widgets/spoiler_veil.dart';
 import 'package:plezy/widgets/video_controls/sheets/queue_sheet.dart';
 import 'package:plezy/widgets/video_controls/widgets/content_strip.dart';
 import 'package:plezy/widgets/video_controls/widgets/media_selector_thumbnail.dart';
@@ -21,6 +22,16 @@ import '../test_helpers/prefs.dart';
 import '../test_helpers/media_items.dart';
 import '../test_helpers/theme.dart';
 
+/// Which of the thumbnails is out of focus, in the order they stand in.
+List<bool> _blurred(WidgetTester tester) => [
+  for (final thumbnail in tester.elementList(find.byType(MediaSelectorThumbnail)))
+    tester
+        .renderObjectList<RenderSpoilerBlur>(
+          find.descendant(of: find.byWidget(thumbnail.widget), matching: find.byType(SpoilerBlur)),
+        )
+        .any((blur) => blur.sigma.dx > 0),
+];
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -29,38 +40,6 @@ void main() {
     resetSharedPreferencesForTest();
     SettingsService.resetForTesting();
     await SettingsService.getInstance();
-  });
-
-  testWidgets('MediaSelectorThumbnail applies blur only to real thumbnails', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: MediaSelectorThumbnail(
-          width: 60,
-          height: 34,
-          thumbnail: ColoredBox(color: Colors.red),
-          isCurrent: true,
-          borderColor: Colors.white,
-          blurThumbnail: true,
-        ),
-      ),
-    );
-
-    expect(find.byType(ImageFiltered), findsOneWidget);
-
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: MediaSelectorThumbnail(
-          width: 60,
-          height: 34,
-          thumbnail: null,
-          isCurrent: true,
-          borderColor: Colors.white,
-          blurThumbnail: true,
-        ),
-      ),
-    );
-
-    expect(find.byType(ImageFiltered), findsNothing);
   });
 
   testWidgets('content strip queue blurs spoiler episode thumbnails', (tester) async {
@@ -82,9 +61,7 @@ void main() {
     );
     await tester.pump();
 
-    final thumbnails = tester.widgetList<MediaSelectorThumbnail>(find.byType(MediaSelectorThumbnail)).toList();
-
-    expect(thumbnails.map((thumbnail) => thumbnail.blurThumbnail), [true, false, false]);
+    expect(_blurred(tester), [true, false, false]);
   });
 
   testWidgets('content strip falls back from chapters to a focusable queue', (tester) async {
@@ -296,9 +273,7 @@ void main() {
     );
     await tester.pump();
 
-    final thumbnails = tester.widgetList<MediaSelectorThumbnail>(find.byType(MediaSelectorThumbnail)).toList();
-
-    expect(thumbnails.map((thumbnail) => thumbnail.blurThumbnail), [true, false, false]);
+    expect(_blurred(tester), [true, false, false]);
   });
 }
 

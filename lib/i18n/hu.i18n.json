@@ -798,6 +798,13 @@
     "playFromBeginning": "Lejátszás az elejétől",
     "playVersion": "Verzió lejátszása..."
   },
+  "spoilers": {
+    "show": "Kép és leírás megjelenítése",
+    "hide": "Elhomályosítás újra",
+    "tapToSee": "Koppints a megtekintéshez",
+    "holdToSee": "Elrejtve, hogy semmi ne derüljön ki előre. Tartsd nyomva az OK gombot a megtekintéshez.",
+    "hidden": "A leírás a spoilerek elkerülése miatt rejtve van"
+  },
   "rateSheet": {
     "title": "Értékelés",
     "server": "Szerver",

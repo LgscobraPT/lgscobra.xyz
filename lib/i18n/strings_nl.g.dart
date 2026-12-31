@@ -54,6 +54,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$nl hotkeys = _Translations$hotkeys$nl._(_root);
 	@override late final _Translations$fileInfo$nl fileInfo = _Translations$fileInfo$nl._(_root);
 	@override late final _Translations$mediaMenu$nl mediaMenu = _Translations$mediaMenu$nl._(_root);
+	@override late final _Translations$spoilers$nl spoilers = _Translations$spoilers$nl._(_root);
 	@override late final _Translations$rateSheet$nl rateSheet = _Translations$rateSheet$nl._(_root);
 	@override late final _Translations$accessibility$nl accessibility = _Translations$accessibility$nl._(_root);
 	@override late final _Translations$tooltips$nl tooltips = _Translations$tooltips$nl._(_root);
@@ -882,6 +883,20 @@ class _Translations$mediaMenu$nl extends Translations$mediaMenu$en {
 	@override String get rate => 'Beoordelen';
 	@override String get playFromBeginning => 'Afspelen vanaf het begin';
 	@override String get playVersion => 'Versie afspelen...';
+}
+
+// Path: spoilers
+class _Translations$spoilers$nl extends Translations$spoilers$en {
+	_Translations$spoilers$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Afbeelding en beschrijving tonen';
+	@override String get hide => 'Weer vervagen';
+	@override String get tapToSee => 'Tik om te bekijken';
+	@override String get holdToSee => 'Verborgen zodat er niets wordt verklapt. Houd OK ingedrukt om het te zien.';
+	@override String get hidden => 'Beschrijving verborgen om spoilers te voorkomen';
 }
 
 // Path: rateSheet
@@ -4346,6 +4361,11 @@ extension on TranslationsNl {
 			'mediaMenu.rate' => 'Beoordelen',
 			'mediaMenu.playFromBeginning' => 'Afspelen vanaf het begin',
 			'mediaMenu.playVersion' => 'Versie afspelen...',
+			'spoilers.show' => 'Afbeelding en beschrijving tonen',
+			'spoilers.hide' => 'Weer vervagen',
+			'spoilers.tapToSee' => 'Tik om te bekijken',
+			'spoilers.holdToSee' => 'Verborgen zodat er niets wordt verklapt. Houd OK ingedrukt om het te zien.',
+			'spoilers.hidden' => 'Beschrijving verborgen om spoilers te voorkomen',
 			'rateSheet.title' => 'Beoordelen',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Favoriet',
@@ -4642,13 +4662,13 @@ extension on TranslationsNl {
 			'profiles.failedToLoadHomeUsers' => 'Je Plex Home-gebruikers konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.',
 			'profiles.failedToVerifyPin' => 'De pincode kon niet worden geverifieerd.',
 			'profiles.newProfile' => 'Nieuw profiel',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileNameHint' => 'bijv. Gasten, Kinderen, Woonkamer',
 			'profiles.pinExplain' => 'Een viercijferige pincode is vereist om van profiel te wisselen.',
 			'profiles.continueButton' => 'Doorgaan',
 			'profiles.pinsDontMatch' => 'De pincodes komen niet overeen',
 			'profiles.tokenIdentityMismatch' => 'Het token van het Plex-profiel bleek bij een onverwachte server te horen',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Verbindingen',
 			'connections.addConnection' => 'Verbinding toevoegen',
 			'connections.addConnectionSubtitleNoProfile' => 'Meld je aan met Plex of verbind een Jellyfin- of Emby-server',
@@ -5156,13 +5176,13 @@ extension on TranslationsNl {
 			'liveTv.recordOptions' => 'Opnameopties',
 			'liveTv.saveTo' => 'Opslaan in',
 			'liveTv.recordings' => 'Opnames',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Gepland',
 			'liveTv.recordingRules' => 'Opnameregels',
 			'liveTv.noScheduledRecordings' => 'Geen geplande opnames',
 			'liveTv.manageRecording' => 'Opname beheren',
 			'liveTv.cancelRecording' => 'Opname annuleren',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Deze opname annuleren?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} wordt niet meer opgenomen.',
 			'liveTv.deleteRule' => 'Regel verwijderen',
@@ -5670,13 +5690,13 @@ extension on TranslationsNl {
 			'performanceOverlay.performance' => 'Prestaties',
 			'performanceOverlay.buffer' => 'Buffer',
 			'performanceOverlay.app' => 'App',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Decoder',
 			'performanceOverlay.rawDecoder' => 'Raw-decoder',
 			'performanceOverlay.tunneling' => 'Tunneling',
 			'performanceOverlay.passthrough' => 'Doorvoer',
 			'performanceOverlay.aspect' => 'Verhouding',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Rotatie',
 			'performanceOverlay.dvSource' => 'DV-bron',
 			'performanceOverlay.dvPath' => 'DV-pad',

@@ -1,4 +1,3 @@
-import 'dart:ui';
 import '../../media/ids.dart';
 
 import 'package:flutter/material.dart';
@@ -19,6 +18,7 @@ import '../../utils/provider_extensions.dart';
 import '../../widgets/app_menu.dart';
 import '../../widgets/media_context_menu.dart';
 import '../../widgets/optimized_media_image.dart';
+import '../../widgets/spoiler_veil.dart';
 import '../../widgets/watched_indicator.dart';
 import '../../theme/mono_tokens.dart';
 import '../../i18n/strings.g.dart';
@@ -243,7 +243,6 @@ class _FolderTreeItemState extends State<FolderTreeItem> with ContextMenuTapMixi
     final indentation = widget.depth * 24.0;
     final svc = SettingsService.instance;
     final episodePosterMode = svc.read(SettingsService.episodePosterMode);
-    final hideSpoilers = svc.read(SettingsService.hideSpoilers);
     final showUnwatchedCount = svc.read(SettingsService.showUnwatchedCount);
     final expandIcon = widget.isExpanded ? Symbols.keyboard_arrow_down_rounded : Symbols.keyboard_arrow_right_rounded;
 
@@ -254,95 +253,90 @@ class _FolderTreeItemState extends State<FolderTreeItem> with ContextMenuTapMixi
     final subtitle = _buildSubtitle();
     final metadataLine = _buildMetadataLine();
 
-    return Container(
-      padding: .only(left: 16.0 + indentation, right: 16.0, top: 6.0, bottom: 6.0),
-      child: Row(
-        crossAxisAlignment: .center,
-        children: [
-          if (widget.isExpandable) ...[
+    return SpoilerArea(
+      item: widget.item,
+      child: Container(
+        padding: .only(left: 16.0 + indentation, right: 16.0, top: 6.0, bottom: 6.0),
+        child: Row(
+          crossAxisAlignment: .center,
+          children: [
+            if (widget.isExpandable) ...[
+              SizedBox(
+                width: 24,
+                child: widget.isLoading ? const LoadingIndicatorBox(size: 16) : AppIcon(expandIcon, fill: 1, size: 20),
+              ),
+              const SizedBox(width: 8),
+            ],
+            // Thumbnail with progress overlay
             SizedBox(
-              width: 24,
-              child: widget.isLoading ? const LoadingIndicatorBox(size: 16) : AppIcon(expandIcon, fill: 1, size: 20),
+              width: thumbWidth,
+              height: thumbHeight,
+              child: Stack(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: _buildThumbnail(context, episodePosterMode, thumbWidth, thumbHeight),
+                  ),
+                  // Watch progress overlay
+                  _buildWatchOverlay(context, showUnwatchedCount),
+                ],
+              ),
             ),
-            const SizedBox(width: 8),
+
+            const SizedBox(width: 12),
+
+            // Metadata column
+            Expanded(
+              child: Column(
+                crossAxisAlignment: .start,
+                mainAxisSize: .min,
+                children: [
+                  Text(
+                    _rowTitle(),
+                    style: const TextStyle(fontSize: 13, fontWeight: .w500, height: 1.2),
+                    maxLines: 1,
+                    overflow: .ellipsis,
+                  ),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: tokens(context).textMuted.withValues(alpha: 0.85),
+                        height: 1.2,
+                      ),
+                      maxLines: 1,
+                      overflow: .ellipsis,
+                    ),
+                  ],
+                  if (metadataLine.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      metadataLine,
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: tokens(context).textMuted.withValues(alpha: 0.7),
+                        height: 1.2,
+                      ),
+                      maxLines: 1,
+                      overflow: .ellipsis,
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ],
-          // Thumbnail with progress overlay
-          SizedBox(
-            width: thumbWidth,
-            height: thumbHeight,
-            child: Stack(
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
-                  child: _buildThumbnail(context, episodePosterMode, hideSpoilers, thumbWidth, thumbHeight),
-                ),
-                // Watch progress overlay
-                _buildWatchOverlay(context, showUnwatchedCount),
-              ],
-            ),
-          ),
-
-          const SizedBox(width: 12),
-
-          // Metadata column
-          Expanded(
-            child: Column(
-              crossAxisAlignment: .start,
-              mainAxisSize: .min,
-              children: [
-                Text(
-                  _rowTitle(),
-                  style: const TextStyle(fontSize: 13, fontWeight: .w500, height: 1.2),
-                  maxLines: 1,
-                  overflow: .ellipsis,
-                ),
-                if (subtitle != null) ...[
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: tokens(context).textMuted.withValues(alpha: 0.85),
-                      height: 1.2,
-                    ),
-                    maxLines: 1,
-                    overflow: .ellipsis,
-                  ),
-                ],
-                if (metadataLine.isNotEmpty) ...[
-                  const SizedBox(height: 2),
-                  Text(
-                    metadataLine,
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: tokens(context).textMuted.withValues(alpha: 0.7),
-                      height: 1.2,
-                    ),
-                    maxLines: 1,
-                    overflow: .ellipsis,
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
 
-  Widget _buildThumbnail(
-    BuildContext context,
-    EpisodePosterMode episodePosterMode,
-    bool hideSpoilers,
-    double width,
-    double height,
-  ) {
+  Widget _buildThumbnail(BuildContext context, EpisodePosterMode episodePosterMode, double width, double height) {
     final item = widget.item;
     final posterUrl = item.posterThumb(mode: episodePosterMode);
     // Backend-neutral so Jellyfin items render via Jellyfin's transcoder.
     final client = context.tryGetMediaClientWithFallback(serverIdOrNull(widget.serverId));
-    final shouldBlur =
-        hideSpoilers && item.shouldHideSpoiler && episodePosterMode == EpisodePosterMode.episodeThumbnail;
 
     Widget image;
     if (item.usesWideAspectRatio(episodePosterMode)) {
@@ -363,12 +357,7 @@ class _FolderTreeItemState extends State<FolderTreeItem> with ContextMenuTapMixi
       );
     }
 
-    if (shouldBlur) {
-      return ClipRect(
-        child: ImageFiltered(imageFilter: ImageFilter.blur(sigmaX: 12, sigmaY: 12), child: image),
-      );
-    }
-    return image;
+    return posterUrl == item.thumbPath ? SpoilerVeil(child: image) : image;
   }
 
   Widget _buildWatchOverlay(BuildContext context, bool showUnwatchedCount) {
@@ -390,7 +379,6 @@ class _FolderTreeItemState extends State<FolderTreeItem> with ContextMenuTapMixi
         : SettingsBuilder(
             prefs: const [
               SettingsService.episodePosterMode,
-              SettingsService.hideSpoilers,
               SettingsService.showUnwatchedCount,
               SettingsService.showWatchedIndicators,
             ],

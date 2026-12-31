@@ -23,6 +23,7 @@ import 'cycling_media_backdrop.dart';
 import 'fitting_title_text.dart';
 import 'gliding_bar.dart';
 import 'optimized_media_image.dart';
+import 'spoiler_veil.dart';
 import '../utils/platform_detector.dart';
 
 /// Left edge shared by the stage and the rows under it.
@@ -47,7 +48,6 @@ class TitleStage extends StatelessWidget {
     required this.onSelected,
     this.active = true,
     this.blurArtwork,
-    this.hidesSummaryOf,
   });
 
   final List<MediaItem> items;
@@ -60,8 +60,6 @@ class TitleStage extends StatelessWidget {
   /// Whether the page is showing; its artwork holds still otherwise.
   final bool active;
   final Widget Function(Widget artwork)? blurArtwork;
-
-  final bool Function(MediaItem item)? hidesSummaryOf;
 
   static const _compactWidth = 720.0;
   static const _deckGap = 32.0;
@@ -155,7 +153,6 @@ class TitleStage extends StatelessWidget {
   Widget _details(MediaItem item, {required bool centered}) => StageDetails(
     item: item,
     client: clientFor(item),
-    hideSummary: hidesSummaryOf?.call(item) ?? false,
     centered: centered,
     summaryLines: height < 620 ? 2 : 3,
     logoHeight: centered
@@ -334,7 +331,6 @@ class StageDetails extends StatelessWidget {
     super.key,
     required this.item,
     required this.client,
-    required this.hideSummary,
     this.centered = false,
     this.summaryLines = 3,
     this.logoHeight = 130,
@@ -342,7 +338,6 @@ class StageDetails extends StatelessWidget {
 
   final MediaItem item;
   final MediaServerClient? client;
-  final bool hideSummary;
   final bool centered;
   final int summaryLines;
   final double logoHeight;
@@ -414,13 +409,19 @@ class StageDetails extends StatelessWidget {
             style: TextStyle(color: tk.text, fontSize: centered ? 14 : 16, fontWeight: FontWeight.w700),
           ),
         ],
-        if (!hideSummary && !centered && summary != null && summary.isNotEmpty) ...[
+        if (!centered && summary != null && summary.isNotEmpty) ...[
           const SizedBox(height: 10),
-          Text(
-            summary,
-            maxLines: summaryLines,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: tk.text.withValues(alpha: 0.78), fontSize: 15.5, height: 1.5),
+          SpoilerArea(
+            item: fresh,
+            child: SpoilerStory(
+              tapToSee: PlatformDetector.isMobile(context),
+              child: Text(
+                summary,
+                maxLines: summaryLines,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: tk.text.withValues(alpha: 0.78), fontSize: 15.5, height: 1.5),
+              ),
+            ),
           ),
         ],
         SizedBox(height: centered ? 16 : 24),

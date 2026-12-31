@@ -54,6 +54,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$uz hotkeys = _Translations$hotkeys$uz._(_root);
 	@override late final _Translations$fileInfo$uz fileInfo = _Translations$fileInfo$uz._(_root);
 	@override late final _Translations$mediaMenu$uz mediaMenu = _Translations$mediaMenu$uz._(_root);
+	@override late final _Translations$spoilers$uz spoilers = _Translations$spoilers$uz._(_root);
 	@override late final _Translations$rateSheet$uz rateSheet = _Translations$rateSheet$uz._(_root);
 	@override late final _Translations$accessibility$uz accessibility = _Translations$accessibility$uz._(_root);
 	@override late final _Translations$tooltips$uz tooltips = _Translations$tooltips$uz._(_root);
@@ -882,6 +883,20 @@ class _Translations$mediaMenu$uz extends Translations$mediaMenu$en {
 	@override String get rate => 'Baho berish';
 	@override String get playFromBeginning => 'Boshidan ijro etish';
 	@override String get playVersion => 'Versiyani ijro etish...';
+}
+
+// Path: spoilers
+class _Translations$spoilers$uz extends Translations$spoilers$en {
+	_Translations$spoilers$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Rasm va tavsifni koʻrsatish';
+	@override String get hide => 'Yana xiralashtirish';
+	@override String get tapToSee => 'Koʻrish uchun bosing';
+	@override String get holdToSee => 'Hech narsa oshkor boʻlmasligi uchun yashirilgan. Koʻrish uchun OK tugmasini bosib turing.';
+	@override String get hidden => 'Spoylerlardan saqlanish uchun tavsif yashirilgan';
 }
 
 // Path: rateSheet
@@ -4346,6 +4361,11 @@ extension on TranslationsUz {
 			'mediaMenu.rate' => 'Baho berish',
 			'mediaMenu.playFromBeginning' => 'Boshidan ijro etish',
 			'mediaMenu.playVersion' => 'Versiyani ijro etish...',
+			'spoilers.show' => 'Rasm va tavsifni koʻrsatish',
+			'spoilers.hide' => 'Yana xiralashtirish',
+			'spoilers.tapToSee' => 'Koʻrish uchun bosing',
+			'spoilers.holdToSee' => 'Hech narsa oshkor boʻlmasligi uchun yashirilgan. Koʻrish uchun OK tugmasini bosib turing.',
+			'spoilers.hidden' => 'Spoylerlardan saqlanish uchun tavsif yashirilgan',
 			'rateSheet.title' => 'Baho berish',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Tanlangan',
@@ -4642,13 +4662,13 @@ extension on TranslationsUz {
 			'profiles.failedToLoadHomeUsers' => 'Plex Home foydalanuvchilarini yuklab boʻlmadi.',
 			'profiles.failedToVerifyPin' => 'PIN kodni tekshirib boʻlmadi.',
 			'profiles.newProfile' => 'Yangi profil',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileNameHint' => 'masalan, Mehmonlar, Bolalar',
 			'profiles.pinExplain' => 'Profillar orasida oʻtish uchun 4 xonali PIN kod talab qilinadi.',
 			'profiles.continueButton' => 'Davom ettirish',
 			'profiles.pinsDontMatch' => 'PIN kodlar mos kelmadi',
 			'profiles.tokenIdentityMismatch' => 'Plex profil tokeni kutilmagan serverga tegishli boʻlib chiqdi',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Ulanishlar',
 			'connections.addConnection' => 'Ulanish qoʻshish',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex orqali kiring yoki Jellyfin yoki Emby serveriga ulaning',
@@ -5156,13 +5176,13 @@ extension on TranslationsUz {
 			'liveTv.recordOptions' => 'Yozib olish parametrlari',
 			'liveTv.saveTo' => 'Shu yerga saqlash',
 			'liveTv.recordings' => 'Yozib olinganlar',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Rejalashtirilganlar',
 			'liveTv.recordingRules' => 'Yozib olish qoidalari',
 			'liveTv.noScheduledRecordings' => 'Rejalashtirilgan yozuvlar yoʻq',
 			'liveTv.manageRecording' => 'Yozuvni boshqarish',
 			'liveTv.cancelRecording' => 'Yozishni bekor qilish',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Yozish toʻxtatilsinmi?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} endi yozib olinmaydi.',
 			'liveTv.deleteRule' => 'Qoidani oʻchirish',
@@ -5670,13 +5690,13 @@ extension on TranslationsUz {
 			'performanceOverlay.performance' => 'Unumdorlik',
 			'performanceOverlay.buffer' => 'Bufer',
 			'performanceOverlay.app' => 'Ilova',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Dekoder',
 			'performanceOverlay.rawDecoder' => 'Ishlov berilmagan dekoder',
 			'performanceOverlay.tunneling' => 'Tunnellash',
 			'performanceOverlay.passthrough' => 'Toʻgʻridan-toʻgʻri oʻtkazish',
 			'performanceOverlay.aspect' => 'Nisbat',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Aylanish',
 			'performanceOverlay.dvSource' => 'DV manbasi',
 			'performanceOverlay.dvPath' => 'DV yoʻli',

@@ -54,6 +54,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$bg hotkeys = _Translations$hotkeys$bg._(_root);
 	@override late final _Translations$fileInfo$bg fileInfo = _Translations$fileInfo$bg._(_root);
 	@override late final _Translations$mediaMenu$bg mediaMenu = _Translations$mediaMenu$bg._(_root);
+	@override late final _Translations$spoilers$bg spoilers = _Translations$spoilers$bg._(_root);
 	@override late final _Translations$rateSheet$bg rateSheet = _Translations$rateSheet$bg._(_root);
 	@override late final _Translations$accessibility$bg accessibility = _Translations$accessibility$bg._(_root);
 	@override late final _Translations$tooltips$bg tooltips = _Translations$tooltips$bg._(_root);
@@ -882,6 +883,20 @@ class _Translations$mediaMenu$bg extends Translations$mediaMenu$en {
 	@override String get rate => 'Оцени';
 	@override String get playFromBeginning => 'Пусни от началото';
 	@override String get playVersion => 'Пусни версия...';
+}
+
+// Path: spoilers
+class _Translations$spoilers$bg extends Translations$spoilers$en {
+	_Translations$spoilers$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Показване на кадъра и описанието';
+	@override String get hide => 'Замъгляване отново';
+	@override String get tapToSee => 'Докоснете, за да видите';
+	@override String get holdToSee => 'Скрито, за да не се издаде нищо. Задръжте OK, за да видите.';
+	@override String get hidden => 'Описанието е скрито, за да се избегнат спойлери';
 }
 
 // Path: rateSheet
@@ -4346,6 +4361,11 @@ extension on TranslationsBg {
 			'mediaMenu.rate' => 'Оцени',
 			'mediaMenu.playFromBeginning' => 'Пусни от началото',
 			'mediaMenu.playVersion' => 'Пусни версия...',
+			'spoilers.show' => 'Показване на кадъра и описанието',
+			'spoilers.hide' => 'Замъгляване отново',
+			'spoilers.tapToSee' => 'Докоснете, за да видите',
+			'spoilers.holdToSee' => 'Скрито, за да не се издаде нищо. Задръжте OK, за да видите.',
+			'spoilers.hidden' => 'Описанието е скрито, за да се избегнат спойлери',
 			'rateSheet.title' => 'Оцени',
 			'rateSheet.server' => 'Сървър',
 			'rateSheet.favorite' => 'Добави в любими',
@@ -4642,13 +4662,13 @@ extension on TranslationsBg {
 			'profiles.failedToLoadHomeUsers' => 'Потребителите на Plex Home не можаха да бъдат заредени. Проверете връзката си и опитайте отново.',
 			'profiles.failedToVerifyPin' => 'Неуспешна проверка на PIN.',
 			'profiles.newProfile' => 'Нов профил',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileNameHint' => 'напр. Гости, Деца, Семейна стая',
 			'profiles.pinExplain' => 'Изисква се 4-цифрен PIN за смяна на профили.',
 			'profiles.continueButton' => 'Продължи',
 			'profiles.pinsDontMatch' => 'PIN кодовете не съвпадат',
 			'profiles.tokenIdentityMismatch' => 'Токенът на профила в Plex съответства на неочакван сървър',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Връзки',
 			'connections.addConnection' => 'Добави връзка',
 			'connections.addConnectionSubtitleNoProfile' => 'Влезте с Plex или свържете Jellyfin или Emby сървър',
@@ -5156,13 +5176,13 @@ extension on TranslationsBg {
 			'liveTv.recordOptions' => 'Опции за запис',
 			'liveTv.saveTo' => 'Запази в',
 			'liveTv.recordings' => 'Записи',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Планирани',
 			'liveTv.recordingRules' => 'Правила за запис',
 			'liveTv.noScheduledRecordings' => 'Няма планирани записи',
 			'liveTv.manageRecording' => 'Управление на запис',
 			'liveTv.cancelRecording' => 'Отмени запис',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Да се отмени ли този запис?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} вече няма да се записва.',
 			'liveTv.deleteRule' => 'Изтрий правило',
@@ -5670,13 +5690,13 @@ extension on TranslationsBg {
 			'performanceOverlay.performance' => 'Производителност',
 			'performanceOverlay.buffer' => 'Буфер',
 			'performanceOverlay.app' => 'Приложение',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Декодер',
 			'performanceOverlay.rawDecoder' => 'Суров декодер',
 			'performanceOverlay.tunneling' => 'Тунелиране',
 			'performanceOverlay.passthrough' => 'Директно предаване',
 			'performanceOverlay.aspect' => 'Съотношение',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Завъртане',
 			'performanceOverlay.dvSource' => 'DV източник',
 			'performanceOverlay.dvPath' => 'DV път',

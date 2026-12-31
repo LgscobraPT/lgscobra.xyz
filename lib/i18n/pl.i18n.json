@@ -804,6 +804,13 @@
     "playFromBeginning": "Odtwórz od początku",
     "playVersion": "Odtwórz wersję..."
   },
+  "spoilers": {
+    "show": "Pokaż obraz i opis",
+    "hide": "Rozmyj ponownie",
+    "tapToSee": "Dotknij, aby zobaczyć",
+    "holdToSee": "Ukryte, żeby niczego nie zdradzić. Przytrzymaj OK, aby zobaczyć.",
+    "hidden": "Opis ukryty, aby uniknąć spoilerów"
+  },
   "rateSheet": {
     "title": "Oceń",
     "server": "Serwer",

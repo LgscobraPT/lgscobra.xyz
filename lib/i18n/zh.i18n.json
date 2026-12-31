@@ -798,6 +798,13 @@
     "playFromBeginning": "从头播放",
     "playVersion": "播放版本…"
   },
+  "spoilers": {
+    "show": "显示图片和简介",
+    "hide": "重新模糊",
+    "tapToSee": "点按查看",
+    "holdToSee": "已隐藏以免剧透。长按 OK 键查看。",
+    "hidden": "为避免剧透，简介已隐藏"
+  },
   "rateSheet": {
     "title": "评分",
     "server": "服务器",

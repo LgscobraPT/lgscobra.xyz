@@ -54,6 +54,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$es hotkeys = _Translations$hotkeys$es._(_root);
 	@override late final _Translations$fileInfo$es fileInfo = _Translations$fileInfo$es._(_root);
 	@override late final _Translations$mediaMenu$es mediaMenu = _Translations$mediaMenu$es._(_root);
+	@override late final _Translations$spoilers$es spoilers = _Translations$spoilers$es._(_root);
 	@override late final _Translations$rateSheet$es rateSheet = _Translations$rateSheet$es._(_root);
 	@override late final _Translations$accessibility$es accessibility = _Translations$accessibility$es._(_root);
 	@override late final _Translations$tooltips$es tooltips = _Translations$tooltips$es._(_root);
@@ -882,6 +883,20 @@ class _Translations$mediaMenu$es extends Translations$mediaMenu$en {
 	@override String get rate => 'Calificar';
 	@override String get playFromBeginning => 'Reproducir desde el inicio';
 	@override String get playVersion => 'Reproducir versión...';
+}
+
+// Path: spoilers
+class _Translations$spoilers$es extends Translations$spoilers$en {
+	_Translations$spoilers$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Mostrar imagen y descripción';
+	@override String get hide => 'Volver a desenfocar';
+	@override String get tapToSee => 'Toca para ver';
+	@override String get holdToSee => 'Oculto para no estropearte nada. Mantén pulsado OK para verlo.';
+	@override String get hidden => 'Descripción oculta para evitar spoilers';
 }
 
 // Path: rateSheet
@@ -4346,6 +4361,11 @@ extension on TranslationsEs {
 			'mediaMenu.rate' => 'Calificar',
 			'mediaMenu.playFromBeginning' => 'Reproducir desde el inicio',
 			'mediaMenu.playVersion' => 'Reproducir versión...',
+			'spoilers.show' => 'Mostrar imagen y descripción',
+			'spoilers.hide' => 'Volver a desenfocar',
+			'spoilers.tapToSee' => 'Toca para ver',
+			'spoilers.holdToSee' => 'Oculto para no estropearte nada. Mantén pulsado OK para verlo.',
+			'spoilers.hidden' => 'Descripción oculta para evitar spoilers',
 			'rateSheet.title' => 'Calificar',
 			'rateSheet.server' => 'Servidor',
 			'rateSheet.favorite' => 'Favorito',
@@ -4642,13 +4662,13 @@ extension on TranslationsEs {
 			'profiles.failedToLoadHomeUsers' => 'No se pudieron cargar tus usuarios de Plex Home. Comprueba tu conexión e inténtalo de nuevo.',
 			'profiles.failedToVerifyPin' => 'No se pudo verificar el PIN.',
 			'profiles.newProfile' => 'Nuevo perfil',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileNameHint' => 'p. ej., Invitados, Niños, Sala familiar',
 			'profiles.pinExplain' => 'Se requiere PIN de 4 dígitos para cambiar de perfil.',
 			'profiles.continueButton' => 'Continuar',
 			'profiles.pinsDontMatch' => 'Los PIN no coinciden',
 			'profiles.tokenIdentityMismatch' => 'El token del perfil de Plex correspondía a un servidor inesperado',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Conexiones',
 			'connections.addConnection' => 'Añadir conexión',
 			'connections.addConnectionSubtitleNoProfile' => 'Inicia sesión con Plex o conecta un servidor de Jellyfin o Emby',
@@ -5156,13 +5176,13 @@ extension on TranslationsEs {
 			'liveTv.recordOptions' => 'Opciones de grabación',
 			'liveTv.saveTo' => 'Guardar en',
 			'liveTv.recordings' => 'Grabaciones',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Programadas',
 			'liveTv.recordingRules' => 'Reglas de grabación',
 			'liveTv.noScheduledRecordings' => 'No hay grabaciones programadas',
 			'liveTv.manageRecording' => 'Gestionar grabación',
 			'liveTv.cancelRecording' => 'Cancelar grabación',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => '¿Cancelar esta grabación?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} ya no se grabará.',
 			'liveTv.deleteRule' => 'Eliminar regla',
@@ -5670,13 +5690,13 @@ extension on TranslationsEs {
 			'performanceOverlay.performance' => 'Rendimiento',
 			'performanceOverlay.buffer' => 'Búfer',
 			'performanceOverlay.app' => 'App',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Decodificador',
 			'performanceOverlay.rawDecoder' => 'Decodificador sin procesar',
 			'performanceOverlay.tunneling' => 'Túnel',
 			'performanceOverlay.passthrough' => 'Transferencia directa',
 			'performanceOverlay.aspect' => 'Aspecto',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Rotación',
 			'performanceOverlay.dvSource' => 'Origen DV',
 			'performanceOverlay.dvPath' => 'Ruta DV',

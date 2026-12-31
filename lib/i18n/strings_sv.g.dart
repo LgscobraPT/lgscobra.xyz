@@ -54,6 +54,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$sv hotkeys = _Translations$hotkeys$sv._(_root);
 	@override late final _Translations$fileInfo$sv fileInfo = _Translations$fileInfo$sv._(_root);
 	@override late final _Translations$mediaMenu$sv mediaMenu = _Translations$mediaMenu$sv._(_root);
+	@override late final _Translations$spoilers$sv spoilers = _Translations$spoilers$sv._(_root);
 	@override late final _Translations$rateSheet$sv rateSheet = _Translations$rateSheet$sv._(_root);
 	@override late final _Translations$accessibility$sv accessibility = _Translations$accessibility$sv._(_root);
 	@override late final _Translations$tooltips$sv tooltips = _Translations$tooltips$sv._(_root);
@@ -882,6 +883,20 @@ class _Translations$mediaMenu$sv extends Translations$mediaMenu$en {
 	@override String get rate => 'Betygsätt';
 	@override String get playFromBeginning => 'Spela från början';
 	@override String get playVersion => 'Spela version...';
+}
+
+// Path: spoilers
+class _Translations$spoilers$sv extends Translations$spoilers$en {
+	_Translations$spoilers$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Visa bild och beskrivning';
+	@override String get hide => 'Gör suddigt igen';
+	@override String get tapToSee => 'Tryck för att se';
+	@override String get holdToSee => 'Dolt så att inget avslöjas. Håll ned OK för att se.';
+	@override String get hidden => 'Beskrivningen är dold för att undvika spoilers';
 }
 
 // Path: rateSheet
@@ -4346,6 +4361,11 @@ extension on TranslationsSv {
 			'mediaMenu.rate' => 'Betygsätt',
 			'mediaMenu.playFromBeginning' => 'Spela från början',
 			'mediaMenu.playVersion' => 'Spela version...',
+			'spoilers.show' => 'Visa bild och beskrivning',
+			'spoilers.hide' => 'Gör suddigt igen',
+			'spoilers.tapToSee' => 'Tryck för att se',
+			'spoilers.holdToSee' => 'Dolt så att inget avslöjas. Håll ned OK för att se.',
+			'spoilers.hidden' => 'Beskrivningen är dold för att undvika spoilers',
 			'rateSheet.title' => 'Betygsätt',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Favorit',
@@ -4642,13 +4662,13 @@ extension on TranslationsSv {
 			'profiles.failedToLoadHomeUsers' => 'Kunde inte läsa in dina Plex Home-användare. Kontrollera anslutningen och försök igen.',
 			'profiles.failedToVerifyPin' => 'Kunde inte verifiera PIN.',
 			'profiles.newProfile' => 'Ny profil',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileNameHint' => 't.ex. Gäster, Barn eller Familjerum',
 			'profiles.pinExplain' => 'En fyrsiffrig PIN-kod krävs för att byta profil.',
 			'profiles.continueButton' => 'Fortsätt',
 			'profiles.pinsDontMatch' => 'PIN-koderna stämmer inte överens',
 			'profiles.tokenIdentityMismatch' => 'Plex-profiltoken kopplades till en oväntad server',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Anslutningar',
 			'connections.addConnection' => 'Lägg till anslutning',
 			'connections.addConnectionSubtitleNoProfile' => 'Logga in med Plex eller anslut en Jellyfin- eller Emby-server',
@@ -5156,13 +5176,13 @@ extension on TranslationsSv {
 			'liveTv.recordOptions' => 'Inspelningsalternativ',
 			'liveTv.saveTo' => 'Spara till',
 			'liveTv.recordings' => 'Inspelningar',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Schemalagda',
 			'liveTv.recordingRules' => 'Inspelningsregler',
 			'liveTv.noScheduledRecordings' => 'Inga schemalagda inspelningar',
 			'liveTv.manageRecording' => 'Hantera inspelning',
 			'liveTv.cancelRecording' => 'Avbryt inspelning',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Avbryt denna inspelning?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} kommer inte längre att spelas in.',
 			'liveTv.deleteRule' => 'Ta bort regel',
@@ -5670,13 +5690,13 @@ extension on TranslationsSv {
 			'performanceOverlay.performance' => 'Prestanda',
 			'performanceOverlay.buffer' => 'Buffert',
 			'performanceOverlay.app' => 'App',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Dekoder',
 			'performanceOverlay.rawDecoder' => 'Rå dekoder',
 			'performanceOverlay.tunneling' => 'Tunnling',
 			'performanceOverlay.passthrough' => 'Genomströmning',
 			'performanceOverlay.aspect' => 'Bildformat',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Rotation',
 			'performanceOverlay.dvSource' => 'DV-källa',
 			'performanceOverlay.dvPath' => 'DV-sökväg',

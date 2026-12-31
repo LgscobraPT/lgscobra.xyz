@@ -21,6 +21,7 @@ import 'settings_builder.dart';
 import 'media_rating_badge.dart';
 import 'optimized_media_image.dart' show ClearLogoImage, blurArtwork;
 import 'rasterized_gradient.dart';
+import 'spoiler_veil.dart';
 
 class TvSpotlightBackground extends StatelessWidget {
   final MediaItem? item;
@@ -195,7 +196,7 @@ class TvSpotlightBackground extends StatelessWidget {
   Widget _buildInfo(BuildContext context, MediaItem media, double width) {
     final scale = _scale(context);
     final colorScheme = Theme.of(context).colorScheme;
-    final shouldHideSpoiler = hideSpoilers && media.shouldHideSpoiler;
+    final shouldHideSpoiler = hideSpoilers && media.shouldHideSpoiler && !SpoilerPeeks.instance.contains(media);
     final summary = shouldHideSpoiler ? null : media.summary;
     final title = media.grandparentTitle ?? media.displayTitle;
 

@@ -798,6 +798,13 @@
     "playFromBeginning": "Spill fra begynnelsen",
     "playVersion": "Spill av versjon..."
   },
+  "spoilers": {
+    "show": "Vis bilde og beskrivelse",
+    "hide": "Gjør uskarpt igjen",
+    "tapToSee": "Trykk for å se",
+    "holdToSee": "Skjult så ingenting blir avslørt. Hold inne OK for å se.",
+    "hidden": "Beskrivelse skjult for å unngå spoilere"
+  },
   "rateSheet": {
     "title": "Vurder",
     "server": "Server",

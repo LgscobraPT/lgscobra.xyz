@@ -798,6 +798,13 @@
     "playFromBeginning": "Afspil fra begyndelsen",
     "playVersion": "Afspil version..."
   },
+  "spoilers": {
+    "show": "Vis billede og beskrivelse",
+    "hide": "Slør igen",
+    "tapToSee": "Tryk for at se",
+    "holdToSee": "Skjult, så intet bliver afsløret. Hold OK nede for at se det.",
+    "hidden": "Beskrivelse skjult for at undgå spoilere"
+  },
   "rateSheet": {
     "title": "Bedøm",
     "server": "Server",

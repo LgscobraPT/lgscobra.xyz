@@ -55,6 +55,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$hotkeys$en hotkeys = Translations$hotkeys$en.internal(_root);
 	late final Translations$fileInfo$en fileInfo = Translations$fileInfo$en.internal(_root);
 	late final Translations$mediaMenu$en mediaMenu = Translations$mediaMenu$en.internal(_root);
+	late final Translations$spoilers$en spoilers = Translations$spoilers$en.internal(_root);
 	late final Translations$rateSheet$en rateSheet = Translations$rateSheet$en.internal(_root);
 	late final Translations$accessibility$en accessibility = Translations$accessibility$en.internal(_root);
 	late final Translations$tooltips$en tooltips = Translations$tooltips$en.internal(_root);
@@ -2228,6 +2229,30 @@ class Translations$mediaMenu$en {
 
 	/// en: 'Play Version...'
 	String get playVersion => 'Play Version...';
+}
+
+// Path: spoilers
+class Translations$spoilers$en {
+	Translations$spoilers$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Show picture and description'
+	String get show => 'Show picture and description';
+
+	/// en: 'Blur again'
+	String get hide => 'Blur again';
+
+	/// en: 'Tap to see'
+	String get tapToSee => 'Tap to see';
+
+	/// en: 'Hidden so nothing gets spoiled. Hold OK to see it.'
+	String get holdToSee => 'Hidden so nothing gets spoiled. Hold OK to see it.';
+
+	/// en: 'Description hidden to avoid spoilers'
+	String get hidden => 'Description hidden to avoid spoilers';
 }
 
 // Path: rateSheet
@@ -10820,6 +10845,11 @@ extension on Translations {
 			'mediaMenu.rate' => 'Rate',
 			'mediaMenu.playFromBeginning' => 'Play from Beginning',
 			'mediaMenu.playVersion' => 'Play Version...',
+			'spoilers.show' => 'Show picture and description',
+			'spoilers.hide' => 'Blur again',
+			'spoilers.tapToSee' => 'Tap to see',
+			'spoilers.holdToSee' => 'Hidden so nothing gets spoiled. Hold OK to see it.',
+			'spoilers.hidden' => 'Description hidden to avoid spoilers',
 			'rateSheet.title' => 'Rate',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Favorite',
@@ -11093,13 +11123,13 @@ extension on Translations {
 			'profiles.pinSet' => 'PIN set',
 			'profiles.changePin' => 'Change',
 			'profiles.removePin' => 'Remove',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.connectionsLabel' => 'Connections',
 			'profiles.add' => 'Add',
 			'profiles.deleteProfileButton' => 'Delete profile',
 			'profiles.noConnectionsHint' => 'No connections — add one to use this profile.',
 			'profiles.noConnections' => 'No connections',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.plexHomeAccount' => 'Plex Home account',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex account: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
@@ -11607,13 +11637,13 @@ extension on Translations {
 			'explore.detail.background' => 'Background',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} result', other: '${n} results', ), 
 			'watchlist.title' => 'Watchlist',
+			_ => null,
+		} ?? switch (path) {
 			'watchlist.titles' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} title', other: '${n} titles', ), 
 			'watchlist.add' => 'Add titles',
 			'watchlist.import' => 'Import a list',
 			'watchlist.anime' => 'Anime',
 			'watchlist.onServer' => 'Ready to watch',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.notOnServer' => 'Not on the server yet',
 			'watchlist.availableNow' => 'On the server',
 			'watchlist.empty' => 'Your list is empty',
@@ -12121,13 +12151,13 @@ extension on Translations {
 			'downloads.nextNUnwatched' => ({required Object count}) => 'Next ${count} unwatched',
 			'downloads.customAmount' => 'Custom amount...',
 			'downloads.includeSpecials' => 'Include Specials',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.howManyEpisodes' => 'How many episodes?',
 			'downloads.invalidEpisodeCount' => 'Enter a valid episode count.',
 			'downloads.keepSynced' => 'Keep synced',
 			'downloads.downloadOnce' => 'Download once',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Keep ${count} unwatched',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Edit sync rule',
 			'downloads.removeSyncRule' => 'Remove sync rule',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => 'Stop syncing "${title}"? Downloaded episodes will be kept.',
@@ -12635,13 +12665,13 @@ extension on Translations {
 			'deepLinks.dialogTitle' => 'Link',
 			'deepLinks.showHint' => 'Opening this link plays the next episode. Add &mode=shuffle to play the show on shuffle.',
 			'deepLinks.movieHint' => 'Opening this link plays the movie.',
+			_ => null,
+		} ?? switch (path) {
 			'deepLinks.episodeHint' => 'Opening this link plays this episode.',
 			'deepLinks.profileHint' => 'Opening this link switches to this profile.',
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Open as ${name}',
 			'deepLinks.copy' => 'Copy',
 			'deepLinks.copied' => 'Link copied',
-			_ => null,
-		} ?? switch (path) {
 			'discord.browsing' => 'Choosing what to watch',
 			'discord.inRoom' => 'Watch Together',
 			'discord.waitingForFriends' => 'Waiting for friends to join',

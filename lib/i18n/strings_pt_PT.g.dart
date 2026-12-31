@@ -55,6 +55,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$hotkeys$pt_PT hotkeys = _Translations$hotkeys$pt_PT._(_root);
 	@override late final _Translations$fileInfo$pt_PT fileInfo = _Translations$fileInfo$pt_PT._(_root);
 	@override late final _Translations$mediaMenu$pt_PT mediaMenu = _Translations$mediaMenu$pt_PT._(_root);
+	@override late final _Translations$spoilers$pt_PT spoilers = _Translations$spoilers$pt_PT._(_root);
 	@override late final _Translations$rateSheet$pt_PT rateSheet = _Translations$rateSheet$pt_PT._(_root);
 	@override late final _Translations$accessibility$pt_PT accessibility = _Translations$accessibility$pt_PT._(_root);
 	@override late final _Translations$tooltips$pt_PT tooltips = _Translations$tooltips$pt_PT._(_root);
@@ -913,6 +914,20 @@ class _Translations$mediaMenu$pt_PT extends Translations$mediaMenu$pt {
 	@override String get rate => 'Avaliar';
 	@override String get playFromBeginning => 'Reproduzir do início';
 	@override String get playVersion => 'Reproduzir versão...';
+}
+
+// Path: spoilers
+class _Translations$spoilers$pt_PT extends Translations$spoilers$pt {
+	_Translations$spoilers$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Mostrar imagem e descrição';
+	@override String get hide => 'Voltar a desfocar';
+	@override String get tapToSee => 'Toca para ver';
+	@override String get holdToSee => 'Escondido para não te estragar a surpresa. Mantém OK premido para ver.';
+	@override String get hidden => 'Descrição escondida para evitar spoilers';
 }
 
 // Path: rateSheet
@@ -5114,6 +5129,11 @@ extension on TranslationsPtPt {
 			'mediaMenu.rate' => 'Avaliar',
 			'mediaMenu.playFromBeginning' => 'Reproduzir do início',
 			'mediaMenu.playVersion' => 'Reproduzir versão...',
+			'spoilers.show' => 'Mostrar imagem e descrição',
+			'spoilers.hide' => 'Voltar a desfocar',
+			'spoilers.tapToSee' => 'Toca para ver',
+			'spoilers.holdToSee' => 'Escondido para não te estragar a surpresa. Mantém OK premido para ver.',
+			'spoilers.hidden' => 'Descrição escondida para evitar spoilers',
 			'rateSheet.title' => 'Avaliar',
 			'rateSheet.server' => 'Servidor',
 			'rateSheet.favorite' => 'Favorito',
@@ -5387,13 +5407,13 @@ extension on TranslationsPtPt {
 			'profiles.pinSet' => 'PIN definido',
 			'profiles.changePin' => 'Alterar',
 			'profiles.removePin' => 'Remover',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.connectionsLabel' => 'Ligações',
 			'profiles.add' => 'Adicionar',
 			'profiles.deleteProfileButton' => 'Eliminar perfil',
 			'profiles.noConnectionsHint' => 'Sem ligações — adicione uma para usar este perfil.',
 			'profiles.noConnections' => 'Sem ligações',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.plexHomeAccount' => 'Conta Plex Home',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Conta Plex: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
@@ -5901,13 +5921,13 @@ extension on TranslationsPtPt {
 			'explore.detail.background' => 'Contexto',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} resultado', other: '${n} resultados', ), 
 			'watchlist.title' => 'Lista para ver',
+			_ => null,
+		} ?? switch (path) {
 			'watchlist.titles' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} título', other: '${n} títulos', ), 
 			'watchlist.add' => 'Adicionar títulos',
 			'watchlist.import' => 'Importar uma lista',
 			'watchlist.anime' => 'Anime',
 			'watchlist.onServer' => 'Prontos a ver',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.notOnServer' => 'Ainda não estão no servidor',
 			'watchlist.availableNow' => 'No servidor',
 			'watchlist.empty' => 'A tua lista está vazia',
@@ -6415,13 +6435,13 @@ extension on TranslationsPtPt {
 			'downloads.nextNUnwatched' => ({required Object count}) => 'Próximos ${count} episódios não vistos',
 			'downloads.customAmount' => 'Quantidade personalizada...',
 			'downloads.includeSpecials' => 'Incluir especiais',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.howManyEpisodes' => 'Quantos episódios?',
 			'downloads.invalidEpisodeCount' => 'Introduza um número de episódios válido.',
 			'downloads.keepSynced' => 'Manter sincronizado',
 			'downloads.downloadOnce' => 'Transferir uma vez',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Manter ${count} episódios não vistos',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Editar regra de sincronização',
 			'downloads.removeSyncRule' => 'Remover regra de sincronização',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => 'Parar de sincronizar "${title}"? Os episódios transferidos serão mantidos.',
@@ -6929,13 +6949,13 @@ extension on TranslationsPtPt {
 			'deepLinks.dialogTitle' => 'Link',
 			'deepLinks.showHint' => 'Abrir este link reproduz o próximo episódio. Adicione &mode=shuffle para reproduzir a série em modo aleatório.',
 			'deepLinks.movieHint' => 'Abrir este link reproduz o filme.',
+			_ => null,
+		} ?? switch (path) {
 			'deepLinks.episodeHint' => 'Abrir este link reproduz este episódio.',
 			'deepLinks.profileHint' => 'Abrir este link muda para este perfil.',
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Abrir como ${name}',
 			'deepLinks.copy' => 'Copiar',
 			'deepLinks.copied' => 'Link copiado',
-			_ => null,
-		} ?? switch (path) {
 			'discord.browsing' => 'A escolher o que ver',
 			'discord.inRoom' => 'Ver juntos',
 			'discord.waitingForFriends' => 'À espera que os amigos entrem',

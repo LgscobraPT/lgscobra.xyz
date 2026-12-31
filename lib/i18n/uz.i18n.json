@@ -798,6 +798,13 @@
     "playFromBeginning": "Boshidan ijro etish",
     "playVersion": "Versiyani ijro etish..."
   },
+  "spoilers": {
+    "show": "Rasm va tavsifni koʻrsatish",
+    "hide": "Yana xiralashtirish",
+    "tapToSee": "Koʻrish uchun bosing",
+    "holdToSee": "Hech narsa oshkor boʻlmasligi uchun yashirilgan. Koʻrish uchun OK tugmasini bosib turing.",
+    "hidden": "Spoylerlardan saqlanish uchun tavsif yashirilgan"
+  },
   "rateSheet": {
     "title": "Baho berish",
     "server": "Server",

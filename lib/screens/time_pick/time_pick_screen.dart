@@ -19,7 +19,6 @@ import '../../profiles/active_profile_provider.dart';
 import '../../providers/discover_provider.dart';
 import '../../providers/hidden_libraries_provider.dart';
 import '../../providers/libraries_provider.dart';
-import '../../services/settings_service.dart';
 import '../../theme/aurora.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/app_logger.dart';
@@ -32,6 +31,7 @@ import '../../widgets/app_icon.dart';
 import '../../widgets/fitting_title_text.dart';
 import '../../widgets/home_stage.dart';
 import '../../widgets/optimized_media_image.dart';
+import '../../widgets/spoiler_veil.dart';
 import '../profile/viewer_accounts.dart';
 import 'evening_line.dart';
 import 'mood_labels.dart';
@@ -703,7 +703,7 @@ class _Answer extends StatelessWidget {
     final episode = item.isEpisode && item.parentIndex != null && item.index != null
         ? 'S${item.parentIndex} E${item.index} · ${item.title ?? ''}'
         : null;
-    final hideSummary = !showSummary || summary == null || summary.isEmpty || hidesSpoilerOf(item);
+    final hideSummary = !showSummary || summary == null || summary.isEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -740,11 +740,17 @@ class _Answer extends StatelessWidget {
           MediaFacts(item: item, fontSize: compact ? 13 : 14),
         if (!hideSummary) ...[
           const SizedBox(height: 10),
-          Text(
-            summary,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: tk.text.withValues(alpha: 0.78), fontSize: 15, height: 1.5),
+          SpoilerArea(
+            item: item,
+            child: SpoilerStory(
+              tapToSee: PlatformDetector.isMobile(context),
+              child: Text(
+                summary,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: tk.text.withValues(alpha: 0.78), fontSize: 15, height: 1.5),
+              ),
+            ),
           ),
         ],
         const SizedBox(height: 16),
@@ -778,9 +784,6 @@ class _Answer extends StatelessWidget {
       ],
     );
   }
-
-  static bool hidesSpoilerOf(MediaItem item) =>
-      (SettingsService.instanceOrNull?.read(SettingsService.hideSpoilers) ?? false) && item.shouldHideSpoiler;
 
   Widget _buildActions() {
     final height = compact ? 48.0 : 52.0;

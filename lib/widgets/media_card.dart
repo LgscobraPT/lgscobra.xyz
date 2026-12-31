@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui';
 import '../media/ids.dart';
 
 import 'package:flutter/material.dart';
@@ -42,6 +41,7 @@ import 'media_context_menu.dart';
 import 'media_card_list_layout.dart';
 import 'backend_badge.dart';
 import 'optimized_media_image.dart';
+import 'spoiler_veil.dart';
 
 const _failedPosterUrlCacheLimit = 512;
 final _failedPosterUrls = <String>{};
@@ -471,7 +471,6 @@ class MediaCardState extends State<MediaCard> with ContextMenuTapMixin<MediaCard
         SettingsService.libraryDensity,
         SettingsService.episodePosterMode,
         SettingsService.showEpisodeNumberOnCards,
-        SettingsService.hideSpoilers,
         SettingsService.showUnwatchedCount,
         SettingsService.showWatchedIndicators,
       ],
@@ -511,6 +510,7 @@ class MediaCardState extends State<MediaCard> with ContextMenuTapMixin<MediaCard
             enableDetailLinks: enableDetailLinks,
           );
 
+    cardWidget = SpoilerArea(item: item, child: cardWidget);
     cardWidget = Semantics(
       container: preserveDetailSemantics,
       explicitChildNodes: preserveDetailSemantics,
@@ -992,24 +992,23 @@ class _MediaCardList extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                     ],
-                    if (!(item is MediaItem &&
-                            SettingsService.instance.read(SettingsService.hideSpoilers) &&
-                            (item as MediaItem).shouldHideSpoiler) &&
-                        _summary() != null) ...[
+                    if (_summary() != null) ...[
                       ExcludeSemantics(
-                        child: Text(
-                          _summary()!,
-                          // The wide episode thumb makes the shortest list
-                          // row: the source line below must not grow it, so
-                          // it trades the summary's last line instead (#1970).
-                          maxLines: _showsSource && _cardShape() == CardShape.wide
-                              ? (_summaryMaxLines > 1 ? _summaryMaxLines - 1 : 1)
-                              : _summaryMaxLines,
-                          overflow: .ellipsis,
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: tokens(context).textMuted.withValues(alpha: 0.7),
-                            fontSize: _summaryFontSize,
-                            height: 1.3,
+                        child: SpoilerStory(
+                          child: Text(
+                            _summary()!,
+                            // The wide episode thumb makes the shortest list
+                            // row: the source line below must not grow it, so
+                            // it trades the summary's last line instead (#1970).
+                            maxLines: _showsSource && _cardShape() == CardShape.wide
+                                ? (_summaryMaxLines > 1 ? _summaryMaxLines - 1 : 1)
+                                : _summaryMaxLines,
+                            overflow: .ellipsis,
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: tokens(context).textMuted.withValues(alpha: 0.7),
+                              fontSize: _summaryFontSize,
+                              height: 1.3,
+                            ),
                           ),
                         ),
                       ),
@@ -1130,9 +1129,6 @@ Widget _buildPosterImage(
   } else if (item is MediaItem) {
     final EpisodePosterMode episodePosterMode =
         episodePosterModeOverride ?? SettingsService.instance.read(SettingsService.episodePosterMode);
-    final hideSpoilers = SettingsService.instance.read(SettingsService.hideSpoilers);
-    final shouldBlur =
-        hideSpoilers && item.shouldHideSpoiler && episodePosterMode == EpisodePosterMode.episodeThumbnail;
     // Catalog artwork is absolute provider URLs already sized by variant
     // selection, and may sit on a host only this device can reach — a LAN
     // Seerr image proxy (#2800). Load it directly: a fallback server's
@@ -1204,12 +1200,8 @@ Widget _buildPosterImage(
       errorWidget: imageType == ImageType.thumb ? null : retryWithFallback(),
     );
 
-    if (shouldBlur) {
-      return ClipRect(
-        child: ImageFiltered(imageFilter: ImageFilter.blur(sigmaX: 12, sigmaY: 12), child: image),
-      );
-    }
-    return image;
+    // A download keeps the picture of the episode itself, whatever is asked for.
+    return localPosterPath != null || posterUrl == item.thumbPath ? SpoilerVeil(child: image) : image;
   }
 
   return SkeletonLoader(

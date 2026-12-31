@@ -54,6 +54,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$kk hotkeys = _Translations$hotkeys$kk._(_root);
 	@override late final _Translations$fileInfo$kk fileInfo = _Translations$fileInfo$kk._(_root);
 	@override late final _Translations$mediaMenu$kk mediaMenu = _Translations$mediaMenu$kk._(_root);
+	@override late final _Translations$spoilers$kk spoilers = _Translations$spoilers$kk._(_root);
 	@override late final _Translations$rateSheet$kk rateSheet = _Translations$rateSheet$kk._(_root);
 	@override late final _Translations$accessibility$kk accessibility = _Translations$accessibility$kk._(_root);
 	@override late final _Translations$tooltips$kk tooltips = _Translations$tooltips$kk._(_root);
@@ -882,6 +883,20 @@ class _Translations$mediaMenu$kk extends Translations$mediaMenu$en {
 	@override String get rate => 'Бағалау';
 	@override String get playFromBeginning => 'Басынан бастап ойнату';
 	@override String get playVersion => 'Нұсқаны ойнату...';
+}
+
+// Path: spoilers
+class _Translations$spoilers$kk extends Translations$spoilers$en {
+	_Translations$spoilers$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Сурет пен сипаттаманы көрсету';
+	@override String get hide => 'Қайта бұлдырату';
+	@override String get tapToSee => 'Көру үшін түртіңіз';
+	@override String get holdToSee => 'Ештеңе ашылып қалмас үшін жасырылған. Көру үшін OK түймесін басып тұрыңыз.';
+	@override String get hidden => 'Спойлер болмас үшін сипаттама жасырылған';
 }
 
 // Path: rateSheet
@@ -4346,6 +4361,11 @@ extension on TranslationsKk {
 			'mediaMenu.rate' => 'Бағалау',
 			'mediaMenu.playFromBeginning' => 'Басынан бастап ойнату',
 			'mediaMenu.playVersion' => 'Нұсқаны ойнату...',
+			'spoilers.show' => 'Сурет пен сипаттаманы көрсету',
+			'spoilers.hide' => 'Қайта бұлдырату',
+			'spoilers.tapToSee' => 'Көру үшін түртіңіз',
+			'spoilers.holdToSee' => 'Ештеңе ашылып қалмас үшін жасырылған. Көру үшін OK түймесін басып тұрыңыз.',
+			'spoilers.hidden' => 'Спойлер болмас үшін сипаттама жасырылған',
 			'rateSheet.title' => 'Бағалау',
 			'rateSheet.server' => 'Сервер',
 			'rateSheet.favorite' => 'Таңдаулы',
@@ -4642,13 +4662,13 @@ extension on TranslationsKk {
 			'profiles.failedToLoadHomeUsers' => 'Plex Home пайдаланушыларын жүктеу мүмкін болмады.',
 			'profiles.failedToVerifyPin' => 'PIN кодын тексеру мүмкін болмады.',
 			'profiles.newProfile' => 'Жаңа профиль',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileNameHint' => 'мысалы, Қонақтар, Балалар',
 			'profiles.pinExplain' => 'Профильдер арасында ауысу үшін 4 таңбалы PIN код қажет.',
 			'profiles.continueButton' => 'Жалғастыру',
 			'profiles.pinsDontMatch' => 'PIN кодтар сәйкес келмейді',
 			'profiles.tokenIdentityMismatch' => 'Plex профилінің токені күтілмеген серверді анықтады',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Қосылымдар',
 			'connections.addConnection' => 'Қосылым қосу',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex арқылы кіріңіз немесе Jellyfin не Emby серверіне қосылыңыз',
@@ -5156,13 +5176,13 @@ extension on TranslationsKk {
 			'liveTv.recordOptions' => 'Жазу параметрлері',
 			'liveTv.saveTo' => 'Мұнда сақтау',
 			'liveTv.recordings' => 'Жазылғандар',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Жоспарланғандар',
 			'liveTv.recordingRules' => 'Жазу ережелері',
 			'liveTv.noScheduledRecordings' => 'Жоспарланған жазбалар жоқ',
 			'liveTv.manageRecording' => 'Жазбаны басқару',
 			'liveTv.cancelRecording' => 'Жазудан бас тарту',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Жазу тоқтатылсын ба?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} енді жазылмайды.',
 			'liveTv.deleteRule' => 'Ережені өшіру',
@@ -5670,13 +5690,13 @@ extension on TranslationsKk {
 			'performanceOverlay.performance' => 'Өнімділік',
 			'performanceOverlay.buffer' => 'Буфер',
 			'performanceOverlay.app' => 'Қолданба',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Декодер',
 			'performanceOverlay.rawDecoder' => 'Өңделмеген декодер',
 			'performanceOverlay.tunneling' => 'Туннельдеу',
 			'performanceOverlay.passthrough' => 'Тікелей өткізу',
 			'performanceOverlay.aspect' => 'Қатынас',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Бұрылыс',
 			'performanceOverlay.dvSource' => 'DV дереккөзі',
 			'performanceOverlay.dvPath' => 'DV жолы',

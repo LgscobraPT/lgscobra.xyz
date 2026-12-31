@@ -798,6 +798,13 @@
     "playFromBeginning": "Play from Beginning",
     "playVersion": "Play Version..."
   },
+  "spoilers": {
+    "show": "Show picture and description",
+    "hide": "Blur again",
+    "tapToSee": "Tap to see",
+    "holdToSee": "Hidden so nothing gets spoiled. Hold OK to see it.",
+    "hidden": "Description hidden to avoid spoilers"
+  },
   "rateSheet": {
     "title": "Rate",
     "server": "Server",

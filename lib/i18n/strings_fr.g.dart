@@ -54,6 +54,7 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$fr hotkeys = _Translations$hotkeys$fr._(_root);
 	@override late final _Translations$fileInfo$fr fileInfo = _Translations$fileInfo$fr._(_root);
 	@override late final _Translations$mediaMenu$fr mediaMenu = _Translations$mediaMenu$fr._(_root);
+	@override late final _Translations$spoilers$fr spoilers = _Translations$spoilers$fr._(_root);
 	@override late final _Translations$rateSheet$fr rateSheet = _Translations$rateSheet$fr._(_root);
 	@override late final _Translations$accessibility$fr accessibility = _Translations$accessibility$fr._(_root);
 	@override late final _Translations$tooltips$fr tooltips = _Translations$tooltips$fr._(_root);
@@ -882,6 +883,20 @@ class _Translations$mediaMenu$fr extends Translations$mediaMenu$en {
 	@override String get rate => 'Noter';
 	@override String get playFromBeginning => 'Lire depuis le début';
 	@override String get playVersion => 'Lire la version...';
+}
+
+// Path: spoilers
+class _Translations$spoilers$fr extends Translations$spoilers$en {
+	_Translations$spoilers$fr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Afficher l\'image et la description';
+	@override String get hide => 'Flouter à nouveau';
+	@override String get tapToSee => 'Touchez pour voir';
+	@override String get holdToSee => 'Masqué pour ne rien dévoiler. Maintenez OK pour voir.';
+	@override String get hidden => 'Description masquée pour éviter les spoilers';
 }
 
 // Path: rateSheet
@@ -4346,6 +4361,11 @@ extension on TranslationsFr {
 			'mediaMenu.rate' => 'Noter',
 			'mediaMenu.playFromBeginning' => 'Lire depuis le début',
 			'mediaMenu.playVersion' => 'Lire la version...',
+			'spoilers.show' => 'Afficher l\'image et la description',
+			'spoilers.hide' => 'Flouter à nouveau',
+			'spoilers.tapToSee' => 'Touchez pour voir',
+			'spoilers.holdToSee' => 'Masqué pour ne rien dévoiler. Maintenez OK pour voir.',
+			'spoilers.hidden' => 'Description masquée pour éviter les spoilers',
 			'rateSheet.title' => 'Noter',
 			'rateSheet.server' => 'Serveur',
 			'rateSheet.favorite' => 'Favori',
@@ -4642,13 +4662,13 @@ extension on TranslationsFr {
 			'profiles.failedToLoadHomeUsers' => 'Impossible de charger vos utilisateurs Plex Home. Vérifiez votre connexion et réessayez.',
 			'profiles.failedToVerifyPin' => 'Impossible de vérifier le PIN.',
 			'profiles.newProfile' => 'Nouveau profil',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileNameHint' => 'ex. Invités, Enfants, Salon familial',
 			'profiles.pinExplain' => 'PIN à 4 chiffres requis pour changer de profil.',
 			'profiles.continueButton' => 'Continuer',
 			'profiles.pinsDontMatch' => 'Les PIN ne correspondent pas',
 			'profiles.tokenIdentityMismatch' => 'Le jeton du profil Plex correspond à un serveur inattendu',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Connexions',
 			'connections.addConnection' => 'Ajouter une connexion',
 			'connections.addConnectionSubtitleNoProfile' => 'Connectez-vous avec Plex ou connectez un serveur Jellyfin ou Emby',
@@ -5156,13 +5176,13 @@ extension on TranslationsFr {
 			'liveTv.recordOptions' => 'Options d\'enregistrement',
 			'liveTv.saveTo' => 'Enregistrer dans',
 			'liveTv.recordings' => 'Enregistrements',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Programmés',
 			'liveTv.recordingRules' => 'Règles d\'enregistrement',
 			'liveTv.noScheduledRecordings' => 'Aucun enregistrement programmé',
 			'liveTv.manageRecording' => 'Gérer l\'enregistrement',
 			'liveTv.cancelRecording' => 'Annuler l\'enregistrement',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Annuler cet enregistrement ?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} ne sera plus enregistré.',
 			'liveTv.deleteRule' => 'Supprimer la règle',
@@ -5670,13 +5690,13 @@ extension on TranslationsFr {
 			'performanceOverlay.performance' => 'Performances',
 			'performanceOverlay.buffer' => 'Tampon',
 			'performanceOverlay.app' => 'Application',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Décodeur',
 			'performanceOverlay.rawDecoder' => 'Décodeur brut',
 			'performanceOverlay.tunneling' => 'Tunnel',
 			'performanceOverlay.passthrough' => 'Transmission directe',
 			'performanceOverlay.aspect' => 'Format',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Rotation',
 			'performanceOverlay.dvSource' => 'Source DV',
 			'performanceOverlay.dvPath' => 'Chemin DV',

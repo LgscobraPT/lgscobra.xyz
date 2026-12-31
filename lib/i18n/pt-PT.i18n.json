@@ -798,6 +798,13 @@
     "playFromBeginning": "Reproduzir do início",
     "playVersion": "Reproduzir versão..."
   },
+  "spoilers": {
+    "show": "Mostrar imagem e descrição",
+    "hide": "Voltar a desfocar",
+    "tapToSee": "Toca para ver",
+    "holdToSee": "Escondido para não te estragar a surpresa. Mantém OK premido para ver.",
+    "hidden": "Descrição escondida para evitar spoilers"
+  },
   "rateSheet": {
     "title": "Avaliar",
     "server": "Servidor",

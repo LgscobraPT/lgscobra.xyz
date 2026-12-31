@@ -798,6 +798,13 @@
     "playFromBeginning": "Əvvəldən oynat",
     "playVersion": "Versiyanı oynat..."
   },
+  "spoilers": {
+    "show": "Şəkli və təsviri göstər",
+    "hide": "Yenidən bulanıqlaşdır",
+    "tapToSee": "Görmək üçün toxunun",
+    "holdToSee": "Sürprizi pozmamaq üçün gizlədilib. Görmək üçün OK düyməsini basılı saxlayın.",
+    "hidden": "Təsvir spoylerlərə görə gizlədilib"
+  },
   "rateSheet": {
     "title": "Qiymətləndir",
     "server": "Server",

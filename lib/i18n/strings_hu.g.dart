@@ -54,6 +54,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$hu hotkeys = _Translations$hotkeys$hu._(_root);
 	@override late final _Translations$fileInfo$hu fileInfo = _Translations$fileInfo$hu._(_root);
 	@override late final _Translations$mediaMenu$hu mediaMenu = _Translations$mediaMenu$hu._(_root);
+	@override late final _Translations$spoilers$hu spoilers = _Translations$spoilers$hu._(_root);
 	@override late final _Translations$rateSheet$hu rateSheet = _Translations$rateSheet$hu._(_root);
 	@override late final _Translations$accessibility$hu accessibility = _Translations$accessibility$hu._(_root);
 	@override late final _Translations$tooltips$hu tooltips = _Translations$tooltips$hu._(_root);
@@ -882,6 +883,20 @@ class _Translations$mediaMenu$hu extends Translations$mediaMenu$en {
 	@override String get rate => 'Értékelés';
 	@override String get playFromBeginning => 'Lejátszás az elejétől';
 	@override String get playVersion => 'Verzió lejátszása...';
+}
+
+// Path: spoilers
+class _Translations$spoilers$hu extends Translations$spoilers$en {
+	_Translations$spoilers$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Kép és leírás megjelenítése';
+	@override String get hide => 'Elhomályosítás újra';
+	@override String get tapToSee => 'Koppints a megtekintéshez';
+	@override String get holdToSee => 'Elrejtve, hogy semmi ne derüljön ki előre. Tartsd nyomva az OK gombot a megtekintéshez.';
+	@override String get hidden => 'A leírás a spoilerek elkerülése miatt rejtve van';
 }
 
 // Path: rateSheet
@@ -4346,6 +4361,11 @@ extension on TranslationsHu {
 			'mediaMenu.rate' => 'Értékelés',
 			'mediaMenu.playFromBeginning' => 'Lejátszás az elejétől',
 			'mediaMenu.playVersion' => 'Verzió lejátszása...',
+			'spoilers.show' => 'Kép és leírás megjelenítése',
+			'spoilers.hide' => 'Elhomályosítás újra',
+			'spoilers.tapToSee' => 'Koppints a megtekintéshez',
+			'spoilers.holdToSee' => 'Elrejtve, hogy semmi ne derüljön ki előre. Tartsd nyomva az OK gombot a megtekintéshez.',
+			'spoilers.hidden' => 'A leírás a spoilerek elkerülése miatt rejtve van',
 			'rateSheet.title' => 'Értékelés',
 			'rateSheet.server' => 'Szerver',
 			'rateSheet.favorite' => 'Kedvenc',
@@ -4642,13 +4662,13 @@ extension on TranslationsHu {
 			'profiles.failedToLoadHomeUsers' => 'Nem sikerült betölteni a Plex Home-felhasználókat. Ellenőrizd a kapcsolatot, majd próbáld újra.',
 			'profiles.failedToVerifyPin' => 'Nem sikerült a PIN-kód ellenőrzése.',
 			'profiles.newProfile' => 'Új profil',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileNameHint' => 'pl. Vendégek, Gyerekek, Nappali',
 			'profiles.pinExplain' => '4 jegyű PIN-kód szükséges a profilváltáshoz.',
 			'profiles.continueButton' => 'Folytatás',
 			'profiles.pinsDontMatch' => 'A PIN-kódok nem egyeznek',
 			'profiles.tokenIdentityMismatch' => 'A Plex-profil tokenje nem a várt szerverhez tartozik',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Kapcsolatok',
 			'connections.addConnection' => 'Kapcsolat hozzáadása',
 			'connections.addConnectionSubtitleNoProfile' => 'Jelentkezz be Plexszel, vagy csatlakoztass egy Jellyfin- vagy Emby-szervert',
@@ -5156,13 +5176,13 @@ extension on TranslationsHu {
 			'liveTv.recordOptions' => 'Felvételi beállítások',
 			'liveTv.saveTo' => 'Mentés ide',
 			'liveTv.recordings' => 'Felvételek',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Ütemezve',
 			'liveTv.recordingRules' => 'Felvételi szabályok',
 			'liveTv.noScheduledRecordings' => 'Nincs semmi felvételre ütemezve',
 			'liveTv.manageRecording' => 'Felvétel kezelése',
 			'liveTv.cancelRecording' => 'Felvétel megszakítása',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Megszakítod ezt a felvételt?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => 'A(z) ${title} nem kerül rögzítésre.',
 			'liveTv.deleteRule' => 'Szabály törlése',
@@ -5670,13 +5690,13 @@ extension on TranslationsHu {
 			'performanceOverlay.performance' => 'Teljesítmény',
 			'performanceOverlay.buffer' => 'Puffer',
 			'performanceOverlay.app' => 'Alkalmazás',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Dekóder',
 			'performanceOverlay.rawDecoder' => 'Nyers dekóder',
 			'performanceOverlay.tunneling' => 'Alagutazás',
 			'performanceOverlay.passthrough' => 'Passthrough',
 			'performanceOverlay.aspect' => 'Méretarány',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Forgatás',
 			'performanceOverlay.dvSource' => 'DV-forrás',
 			'performanceOverlay.dvPath' => 'DV-útvonal',

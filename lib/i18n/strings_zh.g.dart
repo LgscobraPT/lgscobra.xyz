@@ -54,6 +54,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$hotkeys$zh hotkeys = Translations$hotkeys$zh.internal(_root);
 	@override late final Translations$fileInfo$zh fileInfo = Translations$fileInfo$zh.internal(_root);
 	@override late final Translations$mediaMenu$zh mediaMenu = Translations$mediaMenu$zh.internal(_root);
+	@override late final Translations$spoilers$zh spoilers = Translations$spoilers$zh.internal(_root);
 	@override late final Translations$rateSheet$zh rateSheet = Translations$rateSheet$zh.internal(_root);
 	@override late final Translations$accessibility$zh accessibility = Translations$accessibility$zh.internal(_root);
 	@override late final Translations$tooltips$zh tooltips = Translations$tooltips$zh.internal(_root);
@@ -879,6 +880,20 @@ class Translations$mediaMenu$zh extends Translations$mediaMenu$en {
 	@override String get rate => '评分';
 	@override String get playFromBeginning => '从头播放';
 	@override String get playVersion => '播放版本…';
+}
+
+// Path: spoilers
+class Translations$spoilers$zh extends Translations$spoilers$en {
+	Translations$spoilers$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => '显示图片和简介';
+	@override String get hide => '重新模糊';
+	@override String get tapToSee => '点按查看';
+	@override String get holdToSee => '已隐藏以免剧透。长按 OK 键查看。';
+	@override String get hidden => '为避免剧透，简介已隐藏';
 }
 
 // Path: rateSheet
@@ -4329,6 +4344,11 @@ extension on TranslationsZh {
 			'mediaMenu.rate' => '评分',
 			'mediaMenu.playFromBeginning' => '从头播放',
 			'mediaMenu.playVersion' => '播放版本…',
+			'spoilers.show' => '显示图片和简介',
+			'spoilers.hide' => '重新模糊',
+			'spoilers.tapToSee' => '点按查看',
+			'spoilers.holdToSee' => '已隐藏以免剧透。长按 OK 键查看。',
+			'spoilers.hidden' => '为避免剧透，简介已隐藏',
 			'rateSheet.title' => '评分',
 			'rateSheet.server' => '服务器',
 			'rateSheet.favorite' => '收藏',
@@ -4625,13 +4645,13 @@ extension on TranslationsZh {
 			'profiles.failedToLoadHomeUsers' => '无法加载您的 Plex Home 用户。请检查网络连接后重试。',
 			'profiles.failedToVerifyPin' => '无法验证 PIN。',
 			'profiles.newProfile' => '新建用户资料',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileNameHint' => '例如：访客、儿童、客厅',
 			'profiles.pinExplain' => '切换用户资料时需要输入 4 位 PIN。',
 			'profiles.continueButton' => '继续',
 			'profiles.pinsDontMatch' => 'PIN 不匹配',
 			'profiles.tokenIdentityMismatch' => 'Plex 用户资料令牌解析到了非预期服务器',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => '连接',
 			'connections.addConnection' => '添加连接',
 			'connections.addConnectionSubtitleNoProfile' => '使用 Plex 登录，或连接 Jellyfin 或 Emby 服务器',
@@ -5139,13 +5159,13 @@ extension on TranslationsZh {
 			'liveTv.recordOptions' => '录制选项',
 			'liveTv.saveTo' => '保存到',
 			'liveTv.recordings' => '录制内容',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => '计划录制',
 			'liveTv.recordingRules' => '录制规则',
 			'liveTv.noScheduledRecordings' => '没有安排的录制',
 			'liveTv.manageRecording' => '管理录制',
 			'liveTv.cancelRecording' => '取消录制',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => '取消此次录制？',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '将不再录制 ${title}。',
 			'liveTv.deleteRule' => '删除规则',
@@ -5653,13 +5673,13 @@ extension on TranslationsZh {
 			'performanceOverlay.performance' => '性能',
 			'performanceOverlay.buffer' => '缓冲',
 			'performanceOverlay.app' => '应用',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoder' => '解码器',
 			'performanceOverlay.rawDecoder' => '原始解码器',
 			'performanceOverlay.tunneling' => '隧道',
 			'performanceOverlay.passthrough' => '直通',
 			'performanceOverlay.aspect' => '宽高比',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => '旋转',
 			'performanceOverlay.dvSource' => 'DV 来源',
 			'performanceOverlay.dvPath' => 'DV 路径',

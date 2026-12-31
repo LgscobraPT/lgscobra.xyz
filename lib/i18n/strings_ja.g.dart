@@ -54,6 +54,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$ja hotkeys = _Translations$hotkeys$ja._(_root);
 	@override late final _Translations$fileInfo$ja fileInfo = _Translations$fileInfo$ja._(_root);
 	@override late final _Translations$mediaMenu$ja mediaMenu = _Translations$mediaMenu$ja._(_root);
+	@override late final _Translations$spoilers$ja spoilers = _Translations$spoilers$ja._(_root);
 	@override late final _Translations$rateSheet$ja rateSheet = _Translations$rateSheet$ja._(_root);
 	@override late final _Translations$accessibility$ja accessibility = _Translations$accessibility$ja._(_root);
 	@override late final _Translations$tooltips$ja tooltips = _Translations$tooltips$ja._(_root);
@@ -879,6 +880,20 @@ class _Translations$mediaMenu$ja extends Translations$mediaMenu$en {
 	@override String get rate => '評価';
 	@override String get playFromBeginning => '最初から再生';
 	@override String get playVersion => 'バージョンを選んで再生…';
+}
+
+// Path: spoilers
+class _Translations$spoilers$ja extends Translations$spoilers$en {
+	_Translations$spoilers$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => '画像とあらすじを表示';
+	@override String get hide => 'もう一度ぼかす';
+	@override String get tapToSee => 'タップして表示';
+	@override String get holdToSee => 'ネタバレ防止のため非表示です。OKを長押しすると表示されます。';
+	@override String get hidden => 'ネタバレ防止のためあらすじを非表示にしています';
 }
 
 // Path: rateSheet
@@ -4329,6 +4344,11 @@ extension on TranslationsJa {
 			'mediaMenu.rate' => '評価',
 			'mediaMenu.playFromBeginning' => '最初から再生',
 			'mediaMenu.playVersion' => 'バージョンを選んで再生…',
+			'spoilers.show' => '画像とあらすじを表示',
+			'spoilers.hide' => 'もう一度ぼかす',
+			'spoilers.tapToSee' => 'タップして表示',
+			'spoilers.holdToSee' => 'ネタバレ防止のため非表示です。OKを長押しすると表示されます。',
+			'spoilers.hidden' => 'ネタバレ防止のためあらすじを非表示にしています',
 			'rateSheet.title' => '評価',
 			'rateSheet.server' => 'サーバー',
 			'rateSheet.favorite' => 'お気に入り',
@@ -4625,13 +4645,13 @@ extension on TranslationsJa {
 			'profiles.failedToLoadHomeUsers' => 'Plex Homeユーザーを読み込めませんでした。接続を確認して、もう一度お試しください。',
 			'profiles.failedToVerifyPin' => 'PINを確認できませんでした。',
 			'profiles.newProfile' => '新しいプロフィール',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileNameHint' => '例：ゲスト、キッズ、ファミリールーム',
 			'profiles.pinExplain' => 'プロフィール切り替えには4桁のPINが必要です。',
 			'profiles.continueButton' => '続ける',
 			'profiles.pinsDontMatch' => 'PINが一致しません',
 			'profiles.tokenIdentityMismatch' => 'Plexプロフィールのトークンから予期しないサーバーが特定されました',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => '接続',
 			'connections.addConnection' => '接続を追加',
 			'connections.addConnectionSubtitleNoProfile' => 'Plexでサインインするか、JellyfinまたはEmbyサーバーに接続',
@@ -5139,13 +5159,13 @@ extension on TranslationsJa {
 			'liveTv.recordOptions' => '録画オプション',
 			'liveTv.saveTo' => '保存先',
 			'liveTv.recordings' => '録画',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => '予約',
 			'liveTv.recordingRules' => '録画ルール',
 			'liveTv.noScheduledRecordings' => '予約された録画はありません',
 			'liveTv.manageRecording' => '録画を管理',
 			'liveTv.cancelRecording' => '録画をキャンセル',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'この録画をキャンセルしますか？',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title}は録画されなくなります。',
 			'liveTv.deleteRule' => 'ルールを削除',
@@ -5653,13 +5673,13 @@ extension on TranslationsJa {
 			'performanceOverlay.performance' => 'パフォーマンス',
 			'performanceOverlay.buffer' => 'バッファ',
 			'performanceOverlay.app' => 'アプリ',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'デコーダー',
 			'performanceOverlay.rawDecoder' => 'Raw デコーダー',
 			'performanceOverlay.tunneling' => 'トンネリング',
 			'performanceOverlay.passthrough' => 'パススルー',
 			'performanceOverlay.aspect' => 'アスペクト',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => '回転',
 			'performanceOverlay.dvSource' => 'DV ソース',
 			'performanceOverlay.dvPath' => 'DV パス',

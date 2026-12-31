@@ -54,6 +54,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$hotkeys$pt hotkeys = Translations$hotkeys$pt.internal(_root);
 	@override late final Translations$fileInfo$pt fileInfo = Translations$fileInfo$pt.internal(_root);
 	@override late final Translations$mediaMenu$pt mediaMenu = Translations$mediaMenu$pt.internal(_root);
+	@override late final Translations$spoilers$pt spoilers = Translations$spoilers$pt.internal(_root);
 	@override late final Translations$rateSheet$pt rateSheet = Translations$rateSheet$pt.internal(_root);
 	@override late final Translations$accessibility$pt accessibility = Translations$accessibility$pt.internal(_root);
 	@override late final Translations$tooltips$pt tooltips = Translations$tooltips$pt.internal(_root);
@@ -909,6 +910,20 @@ class Translations$mediaMenu$pt extends Translations$mediaMenu$en {
 	@override String get rate => 'Avaliar';
 	@override String get playFromBeginning => 'Reproduzir do início';
 	@override String get playVersion => 'Reproduzir versão...';
+}
+
+// Path: spoilers
+class Translations$spoilers$pt extends Translations$spoilers$en {
+	Translations$spoilers$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Mostrar imagem e descrição';
+	@override String get hide => 'Desfocar de novo';
+	@override String get tapToSee => 'Toque para ver';
+	@override String get holdToSee => 'Oculto para não estragar a surpresa. Segure OK para ver.';
+	@override String get hidden => 'Descrição oculta para evitar spoilers';
 }
 
 // Path: rateSheet
@@ -4975,6 +4990,11 @@ extension on TranslationsPt {
 			'mediaMenu.rate' => 'Avaliar',
 			'mediaMenu.playFromBeginning' => 'Reproduzir do início',
 			'mediaMenu.playVersion' => 'Reproduzir versão...',
+			'spoilers.show' => 'Mostrar imagem e descrição',
+			'spoilers.hide' => 'Desfocar de novo',
+			'spoilers.tapToSee' => 'Toque para ver',
+			'spoilers.holdToSee' => 'Oculto para não estragar a surpresa. Segure OK para ver.',
+			'spoilers.hidden' => 'Descrição oculta para evitar spoilers',
 			'rateSheet.title' => 'Avaliar',
 			'rateSheet.server' => 'Servidor',
 			'rateSheet.favorite' => 'Favorito',
@@ -5248,13 +5268,13 @@ extension on TranslationsPt {
 			'profiles.connectionsLabel' => 'Conexões',
 			'profiles.add' => 'Adicionar',
 			'profiles.deleteProfileButton' => 'Excluir perfil',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.noConnectionsHint' => 'Sem conexões — adicione uma para usar este perfil.',
 			'profiles.noConnections' => 'Sem conexões',
 			'profiles.plexHomeAccount' => 'Conta Plex Home',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Conta Plex: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.connectionDefault' => 'Padrão',
 			'profiles.connectionAs' => ({required Object displayName}) => 'como ${displayName}',
 			'profiles.makeDefault' => 'Definir como padrão',
@@ -5762,13 +5782,13 @@ extension on TranslationsPt {
 			'requests.byGenre' => 'Escolha um gênero',
 			'requests.allGenres' => 'Todos os gêneros',
 			'requests.comingSoon' => 'Em breve',
+			_ => null,
+		} ?? switch (path) {
 			'requests.inProgress' => 'Em andamento',
 			'requests.notDone' => 'Não avançaram',
 			'requests.popular' => 'Populares',
 			'requests.bestRated' => 'Mais bem avaliados',
 			'requests.newest' => 'Mais recentes',
-			_ => null,
-		} ?? switch (path) {
 			'requests.stepAsked' => 'Pedido',
 			'requests.stepApproved' => 'Aprovado',
 			'requests.downloading' => ({required Object percent}) => 'Baixando, ${percent}%',
@@ -6276,13 +6296,13 @@ extension on TranslationsPt {
 			'downloads.reasonDeviceStorageFull' => 'este dispositivo está sem espaço de armazenamento',
 			'downloads.notificationDownloading' => 'Baixando...',
 			'downloads.notificationComplete' => 'Download concluído',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.notificationPaused' => 'Download pausado',
 			'shaders.title' => 'Shaders',
 			'shaders.noShaderDescription' => 'Sem aprimoramento de vídeo',
 			'shaders.nvscalerDescription' => 'Dimensionamento de imagem da NVIDIA para vídeos mais nítidos',
 			'shaders.artcnnVariantNeutral' => 'Neutro',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.artcnnVariantDenoise' => 'Redução de ruído',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Redução de ruído + nitidez',
 			'shaders.qualityFast' => 'Rápido',
@@ -6790,13 +6810,13 @@ extension on TranslationsPt {
 			'finishLine.catchUpIfStarted' => ({required Object when}) => 'Se começar agora, você fica em dia ${when}',
 			'finishLine.catchUpIfResumed' => ({required Object when}) => 'Se retomar agora, você fica em dia ${when}',
 			'finishLine.finished' => ({required Object when}) => 'Você terminou ${when}',
+			_ => null,
+		} ?? switch (path) {
 			'finishLine.caughtUp' => 'Você está em dia',
 			'finishLine.left' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Falta ${n} episódio', other: 'Faltam ${n} episódios', ), 
 			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, cerca de ${time}',
 			'finishLine.habit' => ({required Object pace}) => 'Você assiste a cerca de ${pace}',
 			'finishLine.habitBefore' => ({required Object pace}) => 'Você assistia a cerca de ${pace}',
-			_ => null,
-		} ?? switch (path) {
 			'finishLine.habitOthers' => ({required Object pace}) => 'De outras séries, você assiste a cerca de ${pace}',
 			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} por dia', other: '${n} por dia', ), 
 			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} por semana', other: '${n} por semana', ), 

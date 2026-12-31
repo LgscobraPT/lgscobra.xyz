@@ -798,6 +798,13 @@
     "playFromBeginning": "最初から再生",
     "playVersion": "バージョンを選んで再生…"
   },
+  "spoilers": {
+    "show": "画像とあらすじを表示",
+    "hide": "もう一度ぼかす",
+    "tapToSee": "タップして表示",
+    "holdToSee": "ネタバレ防止のため非表示です。OKを長押しすると表示されます。",
+    "hidden": "ネタバレ防止のためあらすじを非表示にしています"
+  },
   "rateSheet": {
     "title": "評価",
     "server": "サーバー",

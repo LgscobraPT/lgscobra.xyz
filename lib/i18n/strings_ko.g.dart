@@ -54,6 +54,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$ko hotkeys = _Translations$hotkeys$ko._(_root);
 	@override late final _Translations$fileInfo$ko fileInfo = _Translations$fileInfo$ko._(_root);
 	@override late final _Translations$mediaMenu$ko mediaMenu = _Translations$mediaMenu$ko._(_root);
+	@override late final _Translations$spoilers$ko spoilers = _Translations$spoilers$ko._(_root);
 	@override late final _Translations$rateSheet$ko rateSheet = _Translations$rateSheet$ko._(_root);
 	@override late final _Translations$accessibility$ko accessibility = _Translations$accessibility$ko._(_root);
 	@override late final _Translations$tooltips$ko tooltips = _Translations$tooltips$ko._(_root);
@@ -879,6 +880,20 @@ class _Translations$mediaMenu$ko extends Translations$mediaMenu$en {
 	@override String get rate => '평가';
 	@override String get playFromBeginning => '처음부터 재생';
 	@override String get playVersion => '버전 재생...';
+}
+
+// Path: spoilers
+class _Translations$spoilers$ko extends Translations$spoilers$en {
+	_Translations$spoilers$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => '이미지와 설명 보기';
+	@override String get hide => '다시 흐리게';
+	@override String get tapToSee => '탭하여 보기';
+	@override String get holdToSee => '스포일러 방지를 위해 숨겼습니다. 보려면 OK를 길게 누르세요.';
+	@override String get hidden => '스포일러 방지를 위해 설명을 숨겼습니다';
 }
 
 // Path: rateSheet
@@ -4329,6 +4344,11 @@ extension on TranslationsKo {
 			'mediaMenu.rate' => '평가',
 			'mediaMenu.playFromBeginning' => '처음부터 재생',
 			'mediaMenu.playVersion' => '버전 재생...',
+			'spoilers.show' => '이미지와 설명 보기',
+			'spoilers.hide' => '다시 흐리게',
+			'spoilers.tapToSee' => '탭하여 보기',
+			'spoilers.holdToSee' => '스포일러 방지를 위해 숨겼습니다. 보려면 OK를 길게 누르세요.',
+			'spoilers.hidden' => '스포일러 방지를 위해 설명을 숨겼습니다',
 			'rateSheet.title' => '평가',
 			'rateSheet.server' => '서버',
 			'rateSheet.favorite' => '즐겨찾기',
@@ -4625,13 +4645,13 @@ extension on TranslationsKo {
 			'profiles.failedToLoadHomeUsers' => 'Plex Home 사용자를 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.',
 			'profiles.failedToVerifyPin' => 'PIN을 확인하지 못했습니다.',
 			'profiles.newProfile' => '새 프로필',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileNameHint' => '예: 손님, 어린이, 가족실',
 			'profiles.pinExplain' => '프로필 전환에는 4자리 PIN이 필요합니다.',
 			'profiles.continueButton' => '계속',
 			'profiles.pinsDontMatch' => 'PIN이 일치하지 않습니다',
 			'profiles.tokenIdentityMismatch' => 'Plex 프로필 토큰이 예상과 다른 서버로 확인되었습니다',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => '연결',
 			'connections.addConnection' => '연결 추가',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex로 로그인하거나 Jellyfin 또는 Emby 서버에 연결',
@@ -5139,13 +5159,13 @@ extension on TranslationsKo {
 			'liveTv.recordOptions' => '녹화 옵션',
 			'liveTv.saveTo' => '저장 위치',
 			'liveTv.recordings' => '녹화',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => '예약됨',
 			'liveTv.recordingRules' => '녹화 규칙',
 			'liveTv.noScheduledRecordings' => '예약된 녹화 없음',
 			'liveTv.manageRecording' => '녹화 관리',
 			'liveTv.cancelRecording' => '녹화 취소',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => '이 녹화를 취소할까요?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title}이(가) 더 이상 녹화되지 않습니다.',
 			'liveTv.deleteRule' => '규칙 삭제',
@@ -5653,13 +5673,13 @@ extension on TranslationsKo {
 			'performanceOverlay.performance' => '성능',
 			'performanceOverlay.buffer' => '버퍼',
 			'performanceOverlay.app' => '앱',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoder' => '디코더',
 			'performanceOverlay.rawDecoder' => '원본 디코더',
 			'performanceOverlay.tunneling' => '터널링',
 			'performanceOverlay.passthrough' => '패스스루',
 			'performanceOverlay.aspect' => '화면비',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => '회전',
 			'performanceOverlay.dvSource' => 'DV 소스',
 			'performanceOverlay.dvPath' => 'DV 경로',

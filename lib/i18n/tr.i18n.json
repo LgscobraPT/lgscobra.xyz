@@ -798,6 +798,13 @@
     "playFromBeginning": "Baştan Oynat",
     "playVersion": "Sürümü Oynat..."
   },
+  "spoilers": {
+    "show": "Resmi ve açıklamayı göster",
+    "hide": "Yeniden bulanıklaştır",
+    "tapToSee": "Görmek için dokun",
+    "holdToSee": "Sürprizi bozmamak için gizlendi. Görmek için OK tuşunu basılı tut.",
+    "hidden": "Açıklama spoiler vermemek için gizlendi"
+  },
   "rateSheet": {
     "title": "Oyla",
     "server": "Sunucu",

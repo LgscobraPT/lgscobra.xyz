@@ -54,6 +54,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$de hotkeys = _Translations$hotkeys$de._(_root);
 	@override late final _Translations$fileInfo$de fileInfo = _Translations$fileInfo$de._(_root);
 	@override late final _Translations$mediaMenu$de mediaMenu = _Translations$mediaMenu$de._(_root);
+	@override late final _Translations$spoilers$de spoilers = _Translations$spoilers$de._(_root);
 	@override late final _Translations$rateSheet$de rateSheet = _Translations$rateSheet$de._(_root);
 	@override late final _Translations$accessibility$de accessibility = _Translations$accessibility$de._(_root);
 	@override late final _Translations$tooltips$de tooltips = _Translations$tooltips$de._(_root);
@@ -882,6 +883,20 @@ class _Translations$mediaMenu$de extends Translations$mediaMenu$en {
 	@override String get rate => 'Bewerten';
 	@override String get playFromBeginning => 'Von Anfang an abspielen';
 	@override String get playVersion => 'Version abspielen …';
+}
+
+// Path: spoilers
+class _Translations$spoilers$de extends Translations$spoilers$en {
+	_Translations$spoilers$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Bild und Beschreibung anzeigen';
+	@override String get hide => 'Wieder unscharf machen';
+	@override String get tapToSee => 'Zum Ansehen tippen';
+	@override String get holdToSee => 'Ausgeblendet, damit nichts verraten wird. OK gedrückt halten, um es zu sehen.';
+	@override String get hidden => 'Beschreibung ausgeblendet, um Spoiler zu vermeiden';
 }
 
 // Path: rateSheet
@@ -4346,6 +4361,11 @@ extension on TranslationsDe {
 			'mediaMenu.rate' => 'Bewerten',
 			'mediaMenu.playFromBeginning' => 'Von Anfang an abspielen',
 			'mediaMenu.playVersion' => 'Version abspielen …',
+			'spoilers.show' => 'Bild und Beschreibung anzeigen',
+			'spoilers.hide' => 'Wieder unscharf machen',
+			'spoilers.tapToSee' => 'Zum Ansehen tippen',
+			'spoilers.holdToSee' => 'Ausgeblendet, damit nichts verraten wird. OK gedrückt halten, um es zu sehen.',
+			'spoilers.hidden' => 'Beschreibung ausgeblendet, um Spoiler zu vermeiden',
 			'rateSheet.title' => 'Bewerten',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Favorit',
@@ -4642,13 +4662,13 @@ extension on TranslationsDe {
 			'profiles.failedToLoadHomeUsers' => 'Deine Plex-Home-Benutzer konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.',
 			'profiles.failedToVerifyPin' => 'PIN konnte nicht verifiziert werden.',
 			'profiles.newProfile' => 'Neues Profil',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.profileNameHint' => 'z. B. Gäste, Kinder, Wohnzimmer',
 			'profiles.pinExplain' => '4-stellige PIN zum Profilwechsel erforderlich.',
 			'profiles.continueButton' => 'Weiter',
 			'profiles.pinsDontMatch' => 'PINs stimmen nicht überein',
 			'profiles.tokenIdentityMismatch' => 'Das Plex-Profil-Token wurde einem unerwarteten Server zugeordnet',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Verbindungen',
 			'connections.addConnection' => 'Verbindung hinzufügen',
 			'connections.addConnectionSubtitleNoProfile' => 'Mit Plex anmelden oder mit einem Jellyfin- oder Emby-Server verbinden',
@@ -5156,13 +5176,13 @@ extension on TranslationsDe {
 			'liveTv.recordOptions' => 'Aufnahmeoptionen',
 			'liveTv.saveTo' => 'Speichern in',
 			'liveTv.recordings' => 'Aufnahmen',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Geplant',
 			'liveTv.recordingRules' => 'Aufnahmeregeln',
 			'liveTv.noScheduledRecordings' => 'Keine geplanten Aufnahmen',
 			'liveTv.manageRecording' => 'Aufnahme verwalten',
 			'liveTv.cancelRecording' => 'Aufnahme abbrechen',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Diese Aufnahme abbrechen?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} wird nicht mehr aufgenommen.',
 			'liveTv.deleteRule' => 'Regel löschen',
@@ -5670,13 +5690,13 @@ extension on TranslationsDe {
 			'performanceOverlay.performance' => 'Leistung',
 			'performanceOverlay.buffer' => 'Puffer',
 			'performanceOverlay.app' => 'App',
+			_ => null,
+		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Decoder',
 			'performanceOverlay.rawDecoder' => 'Raw-Decoder',
 			'performanceOverlay.tunneling' => 'Tunneling',
 			'performanceOverlay.passthrough' => 'Durchleitung',
 			'performanceOverlay.aspect' => 'Seitenverhältnis',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Drehung',
 			'performanceOverlay.dvSource' => 'DV-Quelle',
 			'performanceOverlay.dvPath' => 'DV-Pfad',

@@ -22,6 +22,7 @@ import 'app_icon.dart';
 import 'home_stage.dart';
 import 'media_card.dart';
 import 'optimized_media_image.dart';
+import 'spoiler_veil.dart';
 
 /// A title that widens where it stands when the mouse rests on it, pushing its
 /// neighbours aside, and plays a piece of the film. One at a time, desktop only.
@@ -539,8 +540,12 @@ class _RenderPushed extends RenderProxyBox {
   }
 }
 
+/// An episode that came into focus under the mouse goes on as the picture it
+/// turned out to be.
 String? _previewArt(MediaItem item) =>
-    item.heroArtCandidates(containerAspectRatio: 16 / 9).firstOrNull ?? item.thumbPath;
+    (canPeekAt(item) ? item.thumbPath : null) ??
+    item.heroArtCandidates(containerAspectRatio: 16 / 9).firstOrNull ??
+    item.thumbPath;
 
 /// How far a title at [card] widens, and to which side.
 class _PreviewLayout {

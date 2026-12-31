@@ -798,6 +798,13 @@
     "playFromBeginning": "처음부터 재생",
     "playVersion": "버전 재생..."
   },
+  "spoilers": {
+    "show": "이미지와 설명 보기",
+    "hide": "다시 흐리게",
+    "tapToSee": "탭하여 보기",
+    "holdToSee": "스포일러 방지를 위해 숨겼습니다. 보려면 OK를 길게 누르세요.",
+    "hidden": "스포일러 방지를 위해 설명을 숨겼습니다"
+  },
   "rateSheet": {
     "title": "평가",
     "server": "서버",

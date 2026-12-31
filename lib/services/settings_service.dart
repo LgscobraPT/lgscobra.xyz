@@ -913,7 +913,10 @@ class SettingsService extends BaseSharedPreferencesService {
   static const showWatchedIndicators = BoolPref('show_watched_indicators', defaultValue: true);
   static const showEpisodeNumberOnCards = BoolPref('show_episode_number_on_cards', defaultValue: true);
   static const showSeasonPostersOnTabs = BoolPref('show_season_posters_on_tabs');
-  static const hideSpoilers = BoolPref('hide_spoilers');
+
+  /// Blurs the pictures and the stories of episodes not watched yet, until
+  /// someone points at them. See SpoilerVeil.
+  static const hideSpoilers = BoolPref('hide_spoilers', defaultValue: true);
   static const showNavBarLabels = BoolPref('show_nav_bar_labels', defaultValue: true);
   static const globalShaderPreset = StringPref('global_shader_preset', defaultValue: 'none');
   static const requireProfileSelectionOnOpen = BoolPref('require_profile_selection_on_open', defaultValue: true);
