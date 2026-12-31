@@ -3219,5 +3219,28 @@
       "name": "Hiding from the family",
       "how": "Watch something on Christmas Day."
     }
+  },
+  "handoff": {
+    "playing": "Playing ${where}",
+    "paused": "Paused ${where}",
+    "stopped": "You stopped ${where}",
+    "moved": "Now ${where}",
+    "go": "Carry on from ${time}",
+    "back": "Bring it back",
+    "failed": "This title could not be opened here.",
+    "setting": "Carry on from another device",
+    "settingDescription": "Stop on one device, and the next one you open offers to go on from the same second.",
+    "where": {
+      "phone": "on your phone",
+      "tablet": "on your tablet",
+      "tv": "on the TV",
+      "pc": "on your PC",
+      "mac": "on your Mac",
+      "otherPhone": "on your other phone",
+      "otherTablet": "on your other tablet",
+      "otherTv": "on the other TV",
+      "otherPc": "on your other PC",
+      "otherMac": "on your other Mac"
+    }
   }
 }

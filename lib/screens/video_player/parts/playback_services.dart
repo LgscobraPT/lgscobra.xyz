@@ -543,6 +543,7 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
           );
           return burned ? sourceStreamId : null;
         },
+        onMoment: (state, position, duration) => _tellOtherDevices(metadata, state, position, duration),
         onPausedKeepalive: mediaClient is PlexClient && effectivePlayMethod == 'Transcode'
             ? () => mediaClient.pingTranscodeSession(_playbackTranscodeSessionId)
             : null,
@@ -575,6 +576,22 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
       );
       _progressTracker!.startTracking();
     }
+  }
+
+  /// Lets the viewer's other devices know where this one is, so that they can
+  /// go on from here. A room is not one device's to carry away.
+  void _tellOtherDevices(MediaItem metadata, String state, Duration position, Duration duration) {
+    final desk = _handoffDesk;
+    if (desk == null || (metadata.kind != MediaKind.movie && metadata.kind != MediaKind.episode)) return;
+    if (_watchTogetherProvider?.isInSession ?? false) return desk.keepToSelf();
+    desk.report(
+      itemId: metadata.id,
+      state: SpotState.values.asNameMap()[state] ?? SpotState.stopped,
+      position: position,
+      duration: duration,
+      rate: player?.state.rate ?? 1,
+      leaving: _shuttingDown || !mounted,
+    );
   }
 
   /// Initialize the service layer

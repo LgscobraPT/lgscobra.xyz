@@ -289,6 +289,7 @@ extension _VideoPlayerPlaybackStartMethods on VideoPlayerScreenState {
         watchTogetherOwnsStart: _watchTogetherOwnsPlaybackStart,
         resolveShouldAutoStart: (wtOwnsStart) => !wtOwnsStart,
         resumePosition: () => resumePosition,
+        startsExactly: widget.startsExactly,
         mediaClient: () => mediaClientForTracks,
         getProfileSettings: () => context.read<AccountPreferencesController>().activePreferences,
         preferredAudioTrack: _preferredAudioTrack,

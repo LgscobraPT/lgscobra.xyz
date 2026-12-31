@@ -108,6 +108,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$finishLine$pt_PT finishLine = _Translations$finishLine$pt_PT._(_root);
 	@override late final _Translations$people$pt_PT people = _Translations$people$pt_PT._(_root);
 	@override late final _Translations$badges$pt_PT badges = _Translations$badges$pt_PT._(_root);
+	@override late final _Translations$handoff$pt_PT handoff = _Translations$handoff$pt_PT._(_root);
 }
 
 // Path: cinema
@@ -3129,6 +3130,25 @@ class _Translations$badges$pt_PT extends Translations$badges$pt {
 	@override late final _Translations$badges$hidingFromTheFamily$pt_PT hidingFromTheFamily = _Translations$badges$hidingFromTheFamily$pt_PT._(_root);
 }
 
+// Path: handoff
+class _Translations$handoff$pt_PT extends Translations$handoff$pt {
+	_Translations$handoff$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String playing({required Object where}) => 'A dar ${where}';
+	@override String paused({required Object where}) => 'Em pausa ${where}';
+	@override String stopped({required Object where}) => 'Paraste ${where}';
+	@override String moved({required Object where}) => 'Agora ${where}';
+	@override String go({required Object time}) => 'Continuar em ${time}';
+	@override String get back => 'Trazer de volta';
+	@override String get failed => 'Não foi possível abrir este título aqui.';
+	@override String get setting => 'Continuar de outro aparelho';
+	@override String get settingDescription => 'Paras num aparelho, e o próximo que abrires oferece-se para continuar no mesmo segundo.';
+	@override late final _Translations$handoff$where$pt_PT where = _Translations$handoff$where$pt_PT._(_root);
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$pt_PT extends Translations$appIcon$names$pt {
 	_Translations$appIcon$names$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
@@ -4356,6 +4376,25 @@ class _Translations$badges$hidingFromTheFamily$pt_PT extends Translations$badges
 	// Translations
 	@override String get name => 'A fugir da família';
 	@override String get how => 'Ver alguma coisa no dia de Natal.';
+}
+
+// Path: handoff.where
+class _Translations$handoff$where$pt_PT extends Translations$handoff$where$pt {
+	_Translations$handoff$where$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get phone => 'no telemóvel';
+	@override String get tablet => 'no tablet';
+	@override String get tv => 'na TV';
+	@override String get pc => 'no PC';
+	@override String get mac => 'no Mac';
+	@override String get otherPhone => 'no outro telemóvel';
+	@override String get otherTablet => 'no outro tablet';
+	@override String get otherTv => 'na outra TV';
+	@override String get otherPc => 'no outro PC';
+	@override String get otherMac => 'no outro Mac';
 }
 
 /// The flat map containing all translations for locale <pt-PT>.
@@ -7214,6 +7253,25 @@ extension on TranslationsPtPt {
 			'badges.theUsual.how' => 'Carregar no play do mesmo título dez vezes.',
 			'badges.hidingFromTheFamily.name' => 'A fugir da família',
 			'badges.hidingFromTheFamily.how' => 'Ver alguma coisa no dia de Natal.',
+			'handoff.playing' => ({required Object where}) => 'A dar ${where}',
+			'handoff.paused' => ({required Object where}) => 'Em pausa ${where}',
+			'handoff.stopped' => ({required Object where}) => 'Paraste ${where}',
+			'handoff.moved' => ({required Object where}) => 'Agora ${where}',
+			'handoff.go' => ({required Object time}) => 'Continuar em ${time}',
+			'handoff.back' => 'Trazer de volta',
+			'handoff.failed' => 'Não foi possível abrir este título aqui.',
+			'handoff.setting' => 'Continuar de outro aparelho',
+			'handoff.settingDescription' => 'Paras num aparelho, e o próximo que abrires oferece-se para continuar no mesmo segundo.',
+			'handoff.where.phone' => 'no telemóvel',
+			'handoff.where.tablet' => 'no tablet',
+			'handoff.where.tv' => 'na TV',
+			'handoff.where.pc' => 'no PC',
+			'handoff.where.mac' => 'no Mac',
+			'handoff.where.otherPhone' => 'no outro telemóvel',
+			'handoff.where.otherTablet' => 'no outro tablet',
+			'handoff.where.otherTv' => 'na outra TV',
+			'handoff.where.otherPc' => 'no outro PC',
+			'handoff.where.otherMac' => 'no outro Mac',
 			_ => null,
 		};
 	}

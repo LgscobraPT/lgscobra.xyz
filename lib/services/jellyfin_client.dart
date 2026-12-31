@@ -96,6 +96,7 @@ import 'track_selection_service.dart';
 import 'video_decode_capabilities.dart';
 import '../mpv/mpv.dart';
 import '../app_config.dart';
+import '../handoff/device_link.dart';
 import '../people/people.dart';
 import '../people/people_source.dart';
 import '../profiles/avatar_gallery.dart';
@@ -106,6 +107,7 @@ import 'world_trends.dart';
 import '../utils/codec_utils.dart';
 
 part 'jellyfin_client/parts/viewer_profiles.dart';
+part 'jellyfin_client/parts/device_link.dart';
 part 'jellyfin_client/parts/vote_board.dart';
 part 'jellyfin_client/parts/people.dart';
 part 'jellyfin_client/parts/shelves.dart';
@@ -298,6 +300,7 @@ class JellyfinClient
         MediaServerCacheMixin,
         _JellyfinClientInternals,
         _JellyfinViewerMethods,
+        _JellyfinDeviceLinkMethods,
         _JellyfinVoteBoardMethods,
         _JellyfinPeopleMethods,
         _JellyfinShelfMethods,
@@ -542,6 +545,7 @@ class JellyfinClient
       registerCapabilities: dialect.requiresSessionCapabilitiesForLibraryEvents
           ? _registerSessionCapabilitiesForEvents
           : null,
+      onCommand: _handleDeviceCommand,
     );
   }
 

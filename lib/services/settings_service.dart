@@ -730,6 +730,10 @@ class SettingsService extends BaseSharedPreferencesService {
   /// The time and the cast while a film or an episode is paused.
   static const pauseScreen = BoolPref('pause_screen', defaultValue: true);
 
+  /// Tells the profile's other devices where this one is, and offers to go on
+  /// with what they stopped at.
+  static const handoff = BoolPref('carry_on_elsewhere', defaultValue: true);
+
   /// When the viewer wants to stop for the day, in minutes after midnight.
   /// Below zero there is no such hour.
   static const pauseStopAt = IntPref('pause_stop_at', defaultValue: -1);
@@ -1645,6 +1649,7 @@ class SettingsService extends BaseSharedPreferencesService {
     showChapterMarkersOnTimeline,
     clickVideoTogglesPlayback,
     pauseScreen,
+    handoff,
     pauseStopAt,
     skipIntroMode,
     skipCreditsMode,

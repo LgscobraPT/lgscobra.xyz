@@ -108,6 +108,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$finishLine$en finishLine = Translations$finishLine$en.internal(_root);
 	late final Translations$people$en people = Translations$people$en.internal(_root);
 	late final Translations$badges$en badges = Translations$badges$en.internal(_root);
+	late final Translations$handoff$en handoff = Translations$handoff$en.internal(_root);
 }
 
 // Path: cinema
@@ -7643,6 +7644,44 @@ class Translations$badges$en {
 	late final Translations$badges$hidingFromTheFamily$en hidingFromTheFamily = Translations$badges$hidingFromTheFamily$en.internal(_root);
 }
 
+// Path: handoff
+class Translations$handoff$en {
+	Translations$handoff$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Playing ${where}'
+	String playing({required Object where}) => 'Playing ${where}';
+
+	/// en: 'Paused ${where}'
+	String paused({required Object where}) => 'Paused ${where}';
+
+	/// en: 'You stopped ${where}'
+	String stopped({required Object where}) => 'You stopped ${where}';
+
+	/// en: 'Now ${where}'
+	String moved({required Object where}) => 'Now ${where}';
+
+	/// en: 'Carry on from ${time}'
+	String go({required Object time}) => 'Carry on from ${time}';
+
+	/// en: 'Bring it back'
+	String get back => 'Bring it back';
+
+	/// en: 'This title could not be opened here.'
+	String get failed => 'This title could not be opened here.';
+
+	/// en: 'Carry on from another device'
+	String get setting => 'Carry on from another device';
+
+	/// en: 'Stop on one device, and the next one you open offers to go on from the same second.'
+	String get settingDescription => 'Stop on one device, and the next one you open offers to go on from the same second.';
+
+	late final Translations$handoff$where$en where = Translations$handoff$where$en.internal(_root);
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$en {
 	Translations$appIcon$names$en.internal(this._root);
@@ -10062,6 +10101,45 @@ class Translations$badges$hidingFromTheFamily$en {
 
 	/// en: 'Watch something on Christmas Day.'
 	String get how => 'Watch something on Christmas Day.';
+}
+
+// Path: handoff.where
+class Translations$handoff$where$en {
+	Translations$handoff$where$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'on your phone'
+	String get phone => 'on your phone';
+
+	/// en: 'on your tablet'
+	String get tablet => 'on your tablet';
+
+	/// en: 'on the TV'
+	String get tv => 'on the TV';
+
+	/// en: 'on your PC'
+	String get pc => 'on your PC';
+
+	/// en: 'on your Mac'
+	String get mac => 'on your Mac';
+
+	/// en: 'on your other phone'
+	String get otherPhone => 'on your other phone';
+
+	/// en: 'on your other tablet'
+	String get otherTablet => 'on your other tablet';
+
+	/// en: 'on the other TV'
+	String get otherTv => 'on the other TV';
+
+	/// en: 'on your other PC'
+	String get otherPc => 'on your other PC';
+
+	/// en: 'on your other Mac'
+	String get otherMac => 'on your other Mac';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -12920,6 +12998,25 @@ extension on Translations {
 			'badges.theUsual.how' => 'Press play on the same title ten times.',
 			'badges.hidingFromTheFamily.name' => 'Hiding from the family',
 			'badges.hidingFromTheFamily.how' => 'Watch something on Christmas Day.',
+			'handoff.playing' => ({required Object where}) => 'Playing ${where}',
+			'handoff.paused' => ({required Object where}) => 'Paused ${where}',
+			'handoff.stopped' => ({required Object where}) => 'You stopped ${where}',
+			'handoff.moved' => ({required Object where}) => 'Now ${where}',
+			'handoff.go' => ({required Object time}) => 'Carry on from ${time}',
+			'handoff.back' => 'Bring it back',
+			'handoff.failed' => 'This title could not be opened here.',
+			'handoff.setting' => 'Carry on from another device',
+			'handoff.settingDescription' => 'Stop on one device, and the next one you open offers to go on from the same second.',
+			'handoff.where.phone' => 'on your phone',
+			'handoff.where.tablet' => 'on your tablet',
+			'handoff.where.tv' => 'on the TV',
+			'handoff.where.pc' => 'on your PC',
+			'handoff.where.mac' => 'on your Mac',
+			'handoff.where.otherPhone' => 'on your other phone',
+			'handoff.where.otherTablet' => 'on your other tablet',
+			'handoff.where.otherTv' => 'on the other TV',
+			'handoff.where.otherPc' => 'on your other PC',
+			'handoff.where.otherMac' => 'on your other Mac',
 			_ => null,
 		};
 	}
