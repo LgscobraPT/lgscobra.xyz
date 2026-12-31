@@ -3002,8 +3002,18 @@
     "yours": "",
     "everything": "",
     "allTime": "",
-    "hoursWatched": "",
-    "minutesWatched": "",
+    "hoursWatched": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "minutesWatched": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
     "hours": {
       "one": "",
       "few": "",
@@ -3187,11 +3197,26 @@
     "notice": "",
     "noticeShort": "",
     "since": "",
-    "films": "",
-    "episodes": "",
+    "films": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
     "series": "",
     "episodesSeen": "",
-    "allSeen": "",
+    "allSeen": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
     "recent": "",
     "both": "",
     "favorites": "",

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 
+import '../handoff/handoff_desk.dart';
 import '../i18n/strings.g.dart';
 import '../services/settings_service.dart';
 import '../utils/snackbar_helper.dart';
@@ -40,6 +41,9 @@ class _PublicProfileTellerState extends State<PublicProfileTeller> {
     final me = _board.me;
     final settings = SettingsService.instanceOrNull;
     if (me == null || settings == null) return;
+    // It would lie over the buttons of the film to go on with, which is there
+    // for a moment only. This can wait for the next time people are asked for.
+    if (Provider.of<HandoffDesk?>(context, listen: false)?.offer != null) return;
     _board.removeListener(_look);
     final told = settings.read(_pref);
     if (told.contains(_board.profileId)) return;

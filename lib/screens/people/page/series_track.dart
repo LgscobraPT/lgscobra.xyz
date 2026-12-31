@@ -46,7 +46,7 @@ class SeriesTrack extends StatelessWidget {
     final tk = tokens(context);
     final at = formatSeasonEpisodeLabel(place.season, place.number);
     final count = place.isComplete
-        ? t.people.allSeen(total: place.episodes)
+        ? t.people.allSeen(n: place.episodes)
         : t.people.episodesSeen(seen: place.seen, total: place.episodes);
     final beside = _beside();
     return LitTile(

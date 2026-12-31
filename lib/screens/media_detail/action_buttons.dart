@@ -333,8 +333,8 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
     // Membership reads each source's session snapshot — no per-open API
     // call. Filled when the item is on ANY source's watchlist; with several
     // candidates the press opens a source chooser.
-    // Not in the compact tiers: on narrow screens it drops away first and
-    // stays reachable through the ⋮ menu's watchlist entry.
+    // Not in the smallest tiers: where it does not fit it stays reachable
+    // through the ⋮ menu's watchlist entry.
     final watchlistStates = [
       for (final candidate in _watchlistCandidates) candidate.source.isOnWatchlist(metadata.kind, candidate.ids),
     ];
@@ -421,6 +421,13 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
         if (maxWidth.isFinite && estimatedRowWidth(compact) > maxWidth) return [playAction];
         return compact;
       }
+
+      // A series has one button more than a film, which gives way first.
+      final roomy = <FocusableAction>[
+        for (final action in allActions)
+          if (!identical(action, shuffleAction)) action,
+      ];
+      if (maxWidth.isFinite && estimatedRowWidth(roomy) <= maxWidth) return roomy;
 
       // While a trailer plays, its sound is worth more than a download button.
       final medium = <FocusableAction>[

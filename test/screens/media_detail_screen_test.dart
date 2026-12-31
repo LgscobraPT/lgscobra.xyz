@@ -25,10 +25,12 @@ import 'package:plezy/media/media_server_client.dart';
 import 'package:plezy/media/server_capabilities.dart';
 import 'package:plezy/media/viewing_pace.dart';
 import 'package:plezy/mixins/deletion_aware.dart';
+import 'package:plezy/providers/catalog_sources_provider.dart';
 import 'package:plezy/providers/download_provider.dart';
 import 'package:plezy/providers/multi_server_provider.dart';
 import 'package:plezy/providers/watch_state_store.dart';
 import 'package:plezy/screens/media_detail_screen.dart';
+import 'package:plezy/models/catalog/catalog_item.dart';
 import 'package:plezy/models/download_models.dart';
 import 'package:plezy/navigation/profile_navigation_scope.dart';
 import 'package:plezy/profiles/series_paces.dart';
@@ -37,6 +39,8 @@ import 'package:plezy/services/plex_mappers.dart';
 import '../test_helpers/download_fixtures.dart';
 import '../test_helpers/fake_trailer_view.dart';
 import '../test_helpers/paged_fakes.dart';
+import 'package:plezy/services/catalog/catalog_source.dart';
+import 'package:plezy/services/catalog/library_watchlist_candidates.dart';
 import 'package:plezy/services/download_manager_service.dart';
 import 'package:plezy/services/download_storage_service.dart';
 import 'package:plezy/services/jellyfin_api_cache.dart';
@@ -1822,6 +1826,7 @@ void main() {
       NavigatorObserver? observer,
       ThemeData? theme,
       SeriesPaces? paces,
+      CatalogSourcesProvider? catalogSources,
     }) async {
       TvDetectionService.debugSetAppleTVOverride(false);
       await SettingsService.getInstance();
@@ -1867,6 +1872,7 @@ void main() {
               ChangeNotifierProvider<WatchStateStore>.value(value: watchStateOverlay),
               ChangeNotifierProvider<OfflineWatchSyncService>.value(value: offlineWatch),
               if (paces != null) ChangeNotifierProvider<SeriesPaces>.value(value: paces),
+              if (catalogSources != null) ChangeNotifierProvider<CatalogSourcesProvider>.value(value: catalogSources),
             ],
             child: MaterialApp(
               navigatorObservers: [?observer],
@@ -2384,6 +2390,29 @@ void main() {
       }
       expect(tester.widget<FittingTitleText>(title()).textAlign, TextAlign.center);
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a series keeps its watchlist button on a phone, as a film does', (tester) async {
+      final show = buildShow();
+      final catalogSources = _WatchlistOnly();
+      addTearDown(catalogSources.dispose);
+      await pumpPhoneDetail(tester, singleSeasonClient(show), show, catalogSources: catalogSources);
+      expect(find.byTooltip(t.tooltips.shufflePlay), findsOneWidget);
+
+      Future<void> resizeTo(double width) async {
+        tester.view.physicalSize = Size(width, 2400);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 50));
+        expect(tester.takeException(), isNull);
+      }
+
+      // The one button more than a film has gives way first.
+      await resizeTo(430);
+      expect(find.byTooltip(t.explore.addToWatchlist), findsOneWidget);
+      expect(find.byTooltip(t.tooltips.shufflePlay), findsNothing);
+
+      await resizeTo(320);
+      expect(find.byTooltip(t.explore.addToWatchlist), findsNothing);
     });
 
     testWidgets('logo-less title gets a wider slot than the logo and shrinks to fit it', (tester) async {
@@ -3694,6 +3723,37 @@ class _SeriesProgressClient extends _FakeMediaServerClient implements SeriesProg
 
   @override
   Future<Map<String, List<DateTime>>> fetchEpisodeTimes() async => const {};
+}
+
+class _WatchlistOnly extends CatalogSourcesProvider {
+  final CatalogSource _source = _WatchlistSource();
+
+  @override
+  List<CatalogSource> get connectedSources => [_source];
+
+  @override
+  Future<List<WatchlistCandidate>> watchlistCandidatesFor(MediaItem item, {required MediaServerClient? client}) async =>
+      [(source: _source, ids: const CatalogItemIds(tmdb: 1))];
+}
+
+class _WatchlistSource implements CatalogSource {
+  @override
+  final Listenable watchlistChanges = ChangeNotifier();
+
+  @override
+  CatalogSourceId get id => CatalogSourceId.trakt;
+
+  @override
+  bool get supportsWatchlist => true;
+
+  @override
+  Future<void> ensureWatchlistLoaded() async {}
+
+  @override
+  bool? isOnWatchlist(MediaKind kind, CatalogItemIds ids) => false;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 class _RecordingNavigatorObserver extends NavigatorObserver {

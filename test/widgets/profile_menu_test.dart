@@ -363,6 +363,28 @@ void main() {
     expect(profiles.activeId, 'Rui');
   });
 
+  testWidgets('the friends of the profile one leaves go away while the card waits', (tester) async {
+    final source = FakePeopleSource()..people = const [Person(id: 'a', name: 'Ana', isMe: true, isOwner: true)];
+    final board = PeopleBoard(profileId: 'Ana', source: () => source, store: () => null);
+    await board.refresh();
+    final profiles = _Profiles([_profile('Ana'), _profile('Rui')])..release = Completer<void>();
+    await pumpButton(tester, profiles, people: board);
+    await open(tester);
+    expect(find.byType(OwnerTag), findsOneWidget);
+    await tester.tap(find.text('Rui'));
+    await _frames(tester, 10);
+    // The session of the new profile opens underneath, with a board of its own.
+    board.dispose();
+    profiles.notifyListeners();
+    await _frames(tester, 10);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(OwnerTag), findsNothing);
+    profiles.release!.complete();
+    await tester.pumpAndSettle();
+    expect(card, findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('backing out of the PIN leaves the card as it was', (tester) async {
     final profiles = _Profiles([_profile('Ana'), _profile('Rui', pin: '1234')]);
     await pumpButton(tester, profiles);

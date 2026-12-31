@@ -583,7 +583,8 @@ class _ProfileCardState extends State<_ProfileCard> with SingleTickerProviderSta
 
   Widget _buildName(BuildContext context, Profile? profile) {
     final tk = tokens(context);
-    final people = widget.people;
+    // Gone together with the profile it belongs to, once another takes over.
+    final people = widget.people?.profileId == profile?.id ? widget.people : null;
     final hour = DateTime.now().hour;
     final greeting = hour >= 5 && hour < 12
         ? t.profiles.goodMorning
@@ -613,12 +614,12 @@ class _ProfileCardState extends State<_ProfileCard> with SingleTickerProviderSta
                   Stack(alignment: Alignment.centerLeft, children: [...previous, ?current]),
               child: ListenableBuilder(
                 key: ValueKey(profile?.id),
-                listenable: Listenable.merge([people]),
+                listenable: people ?? const AlwaysStoppedAnimation(0),
                 builder: (context, _) => Text.rich(
                   TextSpan(
                     children: [
                       TextSpan(text: profile?.displayName ?? t.profiles.sectionTitle),
-                      if (people != null && people.profileId == profile?.id && (people.me?.isOwner ?? false))
+                      if (people?.me?.isOwner ?? false)
                         const WidgetSpan(
                           alignment: PlaceholderAlignment.middle,
                           child: Padding(padding: EdgeInsets.only(left: 10), child: OwnerTag()),

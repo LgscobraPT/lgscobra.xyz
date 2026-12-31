@@ -2952,8 +2952,14 @@
     "yours": "Seu ${year}",
     "everything": "Tudo até agora",
     "allTime": "Desde sempre",
-    "hoursWatched": "horas assistidas",
-    "minutesWatched": "minutos assistidos",
+    "hoursWatched": {
+      "one": "hora assistida",
+      "other": "horas assistidas"
+    },
+    "minutesWatched": {
+      "one": "minuto assistido",
+      "other": "minutos assistidos"
+    },
     "hours": {
       "one": "${n} hora",
       "other": "${n} horas"
@@ -3119,11 +3125,20 @@
     "notice": "Todo mundo neste servidor agora pode ver o que você assiste. Você pode desativar aqui.",
     "noticeShort": "Seu perfil agora é público. Você pode desativar em Amigos.",
     "since": "Assistindo desde ${date}",
-    "films": "filmes",
-    "episodes": "episódios",
+    "films": {
+      "one": "filme",
+      "other": "filmes"
+    },
+    "episodes": {
+      "one": "episódio",
+      "other": "episódios"
+    },
     "series": "Séries",
     "episodesSeen": "${seen} de ${total} episódios",
-    "allSeen": "Assistiu aos ${total} episódios",
+    "allSeen": {
+      "one": "Assistido",
+      "other": "Assistiu aos ${n} episódios"
+    },
     "recent": "Assistidos há pouco",
     "both": "Vocês dois assistiram",
     "favorites": "Favoritos",

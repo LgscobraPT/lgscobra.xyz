@@ -2952,8 +2952,14 @@
     "yours": "Your ${year}",
     "everything": "Everything so far",
     "allTime": "All time",
-    "hoursWatched": "hours watched",
-    "minutesWatched": "minutes watched",
+    "hoursWatched": {
+      "one": "hour watched",
+      "other": "hours watched"
+    },
+    "minutesWatched": {
+      "one": "minute watched",
+      "other": "minutes watched"
+    },
     "hours": {
       "one": "${n} hour",
       "other": "${n} hours"
@@ -3119,11 +3125,20 @@
     "notice": "Everyone on this server can now see what you watch. You can turn it off here.",
     "noticeShort": "Your profile is public now. Turn it off in Friends.",
     "since": "Watching since ${date}",
-    "films": "films",
-    "episodes": "episodes",
+    "films": {
+      "one": "film",
+      "other": "films"
+    },
+    "episodes": {
+      "one": "episode",
+      "other": "episodes"
+    },
     "series": "Series",
     "episodesSeen": "${seen} of ${total} episodes",
-    "allSeen": "All ${total} episodes watched",
+    "allSeen": {
+      "one": "Watched",
+      "other": "All ${n} episodes watched"
+    },
     "recent": "Recently watched",
     "both": "You both watched",
     "favorites": "Favourites",
