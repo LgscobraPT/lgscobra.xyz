@@ -688,9 +688,12 @@ class _RequestsScreenState extends State<RequestsScreen>
                 onSelect: () => _show(view),
                 onNavigateLeft: index == 0 ? _toSidebar : _chipFocus[views[index - 1]]!.requestFocus,
                 onNavigateRight: index + 1 < views.length ? _chipFocus[views[index + 1]]!.requestFocus : null,
-                onNavigateDown: _connected && _view.browse != null
-                    ? searchFocusNode.requestFocus
-                    : () => _chipFocus[view]!.focusInDirection(TraversalDirection.down),
+                onNavigateDown: switch (_view) {
+                  _ when !_connected => () => _chipFocus[view]!.focusInDirection(TraversalDirection.down),
+                  _View.missing => firstResultFocusNode.requestFocus,
+                  _View.mine => () => _chipFocus[view]!.focusInDirection(TraversalDirection.down),
+                  _ => searchFocusNode.requestFocus,
+                },
                 onBack: _toSidebar,
               ),
             ],
