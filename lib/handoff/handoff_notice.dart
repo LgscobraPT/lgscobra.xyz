@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../focus/key_event_utils.dart';
@@ -65,6 +67,9 @@ class _HandoffNoticeState extends State<HandoffNotice> with SingleTickerProvider
   bool _hovered = false;
   bool _taking = false;
 
+  /// Nobody has touched anything since the card came.
+  bool _unseen = false;
+
   @override
   void initState() {
     super.initState();
@@ -91,6 +96,7 @@ class _HandoffNoticeState extends State<HandoffNotice> with SingleTickerProvider
     _desk?.removeListener(_offerChanged);
     _timer?.cancel();
     _lookAgain?.cancel();
+    _stopWaiting();
     _shown.dispose();
     _scope.dispose();
     super.dispose();
@@ -204,13 +210,48 @@ class _HandoffNoticeState extends State<HandoffNotice> with SingleTickerProvider
         if (mounted && _card != null) _scope.requestFocus();
       });
     }
+    _waitForSomeone();
+    _countDown();
+  }
+
+  void _countDown() {
     _timer?.cancel();
     _timer = Timer((_card?.offer.leftHere ?? false) ? _staysAfterLeaving : _stays, _letGo);
   }
 
+  /// The app can be open where nobody is, as on the PC while someone stops a
+  /// film in the living room. The card waits for them to come.
+  void _waitForSomeone() {
+    if (_unseen) return;
+    _unseen = true;
+    GestureBinding.instance.pointerRouter.addGlobalRoute(_pointerUsed);
+    HardwareKeyboard.instance.addHandler(_keyUsed);
+  }
+
+  void _stopWaiting() {
+    if (!_unseen) return;
+    _unseen = false;
+    GestureBinding.instance.pointerRouter.removeGlobalRoute(_pointerUsed);
+    HardwareKeyboard.instance.removeHandler(_keyUsed);
+  }
+
+  void _someoneIsHere() {
+    _stopWaiting();
+    if (_card != null && !_taking) _countDown();
+  }
+
+  void _pointerUsed(PointerEvent event) {
+    if (event is PointerHoverEvent || event is PointerDownEvent || event is PointerSignalEvent) _someoneIsHere();
+  }
+
+  bool _keyUsed(KeyEvent event) {
+    _someoneIsHere();
+    return false;
+  }
+
   void _letGo() {
     if (_taking) return;
-    if (_hovered) {
+    if (_hovered || _unseen) {
       _timer = Timer(_again, _letGo);
     } else {
       _desk?.dismiss();
@@ -219,10 +260,22 @@ class _HandoffNoticeState extends State<HandoffNotice> with SingleTickerProvider
 
   Future<void> _leave() async {
     _timer?.cancel();
+    _stopWaiting();
+    // Taken away under the pointer, it is not told of its leaving.
+    _hovered = false;
     if (_scope.hasFocus && (_focusedBefore?.context?.mounted ?? false)) _focusedBefore?.requestFocus();
     _focusedBefore = null;
     await _shown.reverse();
     if (mounted && !_shown.isAnimating) setState(() => _card = null);
+  }
+
+  /// It is off the screen already.
+  void _swiped() {
+    _timer?.cancel();
+    _stopWaiting();
+    _shown.value = 0;
+    setState(() => _card = null);
+    _desk?.dismiss();
   }
 
   Future<void> _take() async {
@@ -280,18 +333,25 @@ class _HandoffNoticeState extends State<HandoffNotice> with SingleTickerProvider
           child: FocusScope(
             node: _scope,
             onKeyEvent: (_, event) => handleBackKeyAction(event, () => _desk?.dismiss()),
-            child: MouseRegion(
-              onEnter: (_) => _hovered = true,
-              onExit: (_) => _hovered = false,
-              child: HandoffCard(
-                offer: card.offer,
-                item: card.item,
-                client: _client,
-                here: deviceKindHere(),
-                drawn: _shown,
-                busy: _taking,
-                onTake: _take,
-                onDismiss: () => _desk?.dismiss(),
+            child: _Swipeable(
+              // On a phone it can also be pushed away, down to where it came from.
+              enabled: narrow,
+              isFree: () => !_taking,
+              id: '${card.offer.spot.device.id}/${card.offer.spot.began}',
+              onSwiped: _swiped,
+              child: MouseRegion(
+                onEnter: (_) => _hovered = true,
+                onExit: (_) => _hovered = false,
+                child: HandoffCard(
+                  offer: card.offer,
+                  item: card.item,
+                  client: _client,
+                  here: deviceKindHere(),
+                  drawn: _shown,
+                  busy: _taking,
+                  onTake: _take,
+                  onDismiss: () => _desk?.dismiss(),
+                ),
               ),
             ),
           ),
@@ -299,4 +359,32 @@ class _HandoffNoticeState extends State<HandoffNotice> with SingleTickerProvider
       ),
     );
   }
+}
+
+class _Swipeable extends StatelessWidget {
+  const _Swipeable({
+    required this.enabled,
+    required this.isFree,
+    required this.id,
+    required this.onSwiped,
+    required this.child,
+  });
+
+  final bool enabled;
+
+  /// Whether it can go right now.
+  final bool Function() isFree;
+  final String id;
+  final VoidCallback onSwiped;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Dismissible(
+    key: ValueKey(id),
+    direction: enabled ? DismissDirection.down : DismissDirection.none,
+    resizeDuration: null,
+    confirmDismiss: (_) async => isFree(),
+    onDismissed: (_) => onSwiped(),
+    child: child,
+  );
 }

@@ -128,6 +128,12 @@ class _HandoffCardState extends State<HandoffCard> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(2, 0, 2, 11),
+                    child: ExcludeSemantics(
+                      child: _Where(spot: spot, text: _state, color: tk.textMuted),
+                    ),
+                  ),
                   Row(
                     children: [
                       _Still(item: item, client: widget.client, spot: spot, position: position, drawn: widget.drawn),
@@ -137,16 +143,12 @@ class _HandoffCardState extends State<HandoffCard> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            ExcludeSemantics(
-                              child: _Where(spot: spot, text: _state, color: tk.textMuted),
-                            ),
-                            const SizedBox(height: 5),
                             Text(
                               item.displayTitle,
-                              maxLines: below == null ? 2 : 1,
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 18,
+                                fontSize: 19,
                                 height: 1.2,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: -0.3,
@@ -154,7 +156,7 @@ class _HandoffCardState extends State<HandoffCard> {
                               ),
                             ),
                             if (below != null) ...[
-                              const SizedBox(height: 3),
+                              const SizedBox(height: 4),
                               Text(
                                 below,
                                 maxLines: 1,
@@ -239,7 +241,7 @@ class _Where extends StatelessWidget {
           text,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: color),
+          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: color),
         ),
       ),
     ],

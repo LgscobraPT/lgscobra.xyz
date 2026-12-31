@@ -80,6 +80,7 @@ void main() {
     addTearDown(listening.cancel);
     channel.start();
     final socket = await connected.future;
+    addTearDown(socket.close);
 
     void command(String sender, Object? note, {String name = 'SendString', String argument = 'lgscobra'}) => socket.add(
       jsonEncode({
