@@ -189,6 +189,7 @@ class PersonStage extends StatelessWidget {
       Align(
         alignment: Alignment.topCenter,
         child: SizedBox(
+          width: double.infinity,
           height: 120,
           child: shade(Alignment.topCenter, Alignment.bottomCenter, const [0.6, 0.22, 0], const [0, 0.5, 1]),
         ),

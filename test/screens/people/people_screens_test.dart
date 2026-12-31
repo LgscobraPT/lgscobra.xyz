@@ -531,6 +531,16 @@ void main() {
         greaterThan(tester.getBottomLeft(find.byType(PersonStage)).dy),
       );
       expect(source.piecesAsked, contains('f1/loop-180000'));
+      final shades = [
+        for (final element
+            in find.descendant(of: find.byType(PersonStage), matching: find.byType(DecoratedBox)).evaluate())
+          if ((element.widget as DecoratedBox).decoration case BoxDecoration(gradient: LinearGradient())) element.size!,
+      ];
+      expect(
+        shades.where((shade) => shade.width == 1280 && shade.height == 120),
+        hasLength(1),
+        reason: 'behind the buttons of the window',
+      );
     });
 
     pageTest('a page without one is as before', (tester) async {

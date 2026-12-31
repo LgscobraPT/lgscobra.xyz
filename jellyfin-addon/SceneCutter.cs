@@ -196,7 +196,7 @@ public sealed partial class SceneCutter(IMediaEncoder encoder, IApplicationPaths
                     + $"[body][head]xfade=duration={Number(Melt)}:offset={Number(Seconds - Melt)},format=yuv420p[scene]",
                     // Not libwebp_anim: it saves on what hardly changes between two
                     // pictures, which leaves blocks in walls and skies.
-                    "-map", "[scene]", "-c:v", "libwebp", "-preset", "photo", "-quality", draft ? "52" : "60",
+                    "-map", "[scene]", "-c:v", "libwebp", "-preset", "photo", "-quality", draft ? "52" : "70",
                     "-compression_level", draft ? "1" : "4", "-loop", "0", "-f", "webp",
                 ];
         }
