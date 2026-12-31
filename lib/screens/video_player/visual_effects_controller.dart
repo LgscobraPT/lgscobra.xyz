@@ -111,6 +111,7 @@ class VisualEffectsController {
       _ambientDirty = false;
       final service = _ambientLighting();
       if (service == null || !_isMounted()) return;
+      if (_noShaders) await service.giveUp();
       final aspect = service.isSupported ? await _aspectToLight() : null;
       // Something changed while the player was asked.
       if (_ambientDirty) continue;
@@ -135,11 +136,18 @@ class VisualEffectsController {
     return 1 - (shape < 1 ? shape : 1 / shape) >= _thinnestBars ? aspect : null;
   }
 
+  /// mpv said so, maybe before there was anything to light.
+  bool _noShaders = false;
+
   /// The driver could not run what lights the bars.
   void onPlayerLog(String prefix, String text) {
     final service = _ambientLighting();
-    if (service == null || !service.isEnabled || !AmbientLightingService.tellsOfBrokenShader(prefix, text)) return;
-    unawaited(service.giveUp());
+    if (AmbientLightingService.tellsOfNoShaders(prefix, text)) {
+      _noShaders = true;
+      unawaited(service?.giveUp());
+    } else if (service != null && service.isEnabled && AmbientLightingService.tellsOfBrokenShader(prefix, text)) {
+      unawaited(service.giveUp());
+    }
   }
 
   bool _hadFirstFrame = false;

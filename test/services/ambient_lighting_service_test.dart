@@ -122,6 +122,28 @@ void main() {
     expect(player.propertyWrites, isEmpty);
   });
 
+  test('no light, and no stretched film, where mpv is told to leave shaders out', () async {
+    final player = _AmbientPlayer()..properties['gpu-dumb-mode'] = 'yes';
+    final service = AmbientLightingService(player);
+
+    await service.enable(2.39);
+
+    expect(service.isEnabled, isFalse);
+    expect(service.isSupported, isFalse);
+    expect(player.propertyWrites, isEmpty);
+    expect(player.commands, isEmpty);
+  });
+
+  test('knows a graphics card without shaders from what the player says about other things', () {
+    const none = AmbientLightingService.tellsOfNoShaders;
+    expect(none('libmpv_render', 'High bit depth FBOs unsupported. Enabling dumb mode.'), isTrue);
+    expect(none('vo/gpu', 'High bit depth FBOs unsupported. Enabling dumb mode.'), isTrue);
+
+    // It says this when there is nothing to do that needs one.
+    expect(none('libmpv_render', 'No advanced processing required. Enabling dumb mode.'), isFalse);
+    expect(none('ffmpeg', 'FBOs unsupported'), isFalse);
+  });
+
   test('knows a broken shader from what the player says about other things', () {
     const broken = AmbientLightingService.tellsOfBrokenShader;
     // As mpv 0.41 says it with each of its two renderers.
@@ -143,6 +165,10 @@ void main() {
     expect(service.isEnabled, isTrue);
     expect(service.paintedAspect.value, 2.39);
 
+    // That is about mpv's shaders.
+    await service.giveUp();
+    expect(service.paintedAspect.value, 2.39);
+
     await service.disable();
     expect(service.paintedAspect.value, isNull);
     expect(player.propertyWrites, isEmpty);
@@ -153,7 +179,11 @@ void main() {
 class _AmbientPlayer implements Player {
   final List<(String, String)> propertyWrites = [];
   final List<List<String>> commands = [];
+  final Map<String, String> properties = {};
   Object? setPropertyError;
+
+  @override
+  Future<String?> getProperty(String name) async => properties[name];
 
   @override
   PlayerState get state => const PlayerState();
