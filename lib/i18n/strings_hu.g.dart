@@ -688,10 +688,26 @@ class _Translations$search$hu extends Translations$search$en {
 	final TranslationsHu _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Keresés filmek, sorozatok és zenék között...';
+	@override String get hint => 'Egy cím, egy név vagy egy ötlet';
+	@override String tryIt({required Object idea}) => 'Próbáld ki: „${idea}”';
+	@override String get recent => 'Legutóbbi keresések';
+	@override String get clearRecent => 'Törlés';
+	@override String removeRecent({required Object name}) => '${name} eltávolítása';
+	@override String get ideasTitle => 'Vagy csak mondd el, mihez van kedved';
+	@override String get wanted => 'Népszerűek, de még nincsenek a szerveren';
+	@override String get moreTitles => 'További címek';
+	@override String get closest => 'Ami a legközelebb áll hozzá';
+	@override String withPerson({required Object name}) => 'Vele: ${name}';
+	@override String alike({required Object title}) => 'Hasonló ehhez: ${title}';
+	@override String decade({required Object decade}) => '${decade}-es évek';
+	@override String since({required Object year}) => '${year} óta';
+	@override String until({required Object year}) => '${year}-ig';
+	@override String atMost({required Object time}) => 'Legfeljebb ${time}';
+	@override String atLeast({required Object time}) => 'Több mint ${time}';
+	@override String get unseen => 'Még nem látott';
+	@override String get best => 'Magasra értékelt';
+	@override String takeOut({required Object part}) => '${part} elhagyása';
 	@override String get tryDifferentTerm => 'Próbálj másik keresési kifejezést';
-	@override String get searchYourMedia => 'Keresés a saját médiatartalmak között';
-	@override String get enterTitleActorOrKeyword => 'Adj meg egy címet, színészt vagy kulcsszót';
 	@override String get people => 'Személyek';
 }
 
@@ -4192,10 +4208,26 @@ extension on TranslationsHu {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} perc van hátra',
 			'themeEditor.previewSwitch' => 'Automatikus lejátszás',
 			'themeEditor.previewMutedText' => 'Így néz ki a másodlagos szöveg',
-			'search.hint' => 'Keresés filmek, sorozatok és zenék között...',
+			'search.hint' => 'Egy cím, egy név vagy egy ötlet',
+			'search.tryIt' => ({required Object idea}) => 'Próbáld ki: „${idea}”',
+			'search.recent' => 'Legutóbbi keresések',
+			'search.clearRecent' => 'Törlés',
+			'search.removeRecent' => ({required Object name}) => '${name} eltávolítása',
+			'search.ideasTitle' => 'Vagy csak mondd el, mihez van kedved',
+			'search.wanted' => 'Népszerűek, de még nincsenek a szerveren',
+			'search.moreTitles' => 'További címek',
+			'search.closest' => 'Ami a legközelebb áll hozzá',
+			'search.withPerson' => ({required Object name}) => 'Vele: ${name}',
+			'search.alike' => ({required Object title}) => 'Hasonló ehhez: ${title}',
+			'search.decade' => ({required Object decade}) => '${decade}-es évek',
+			'search.since' => ({required Object year}) => '${year} óta',
+			'search.until' => ({required Object year}) => '${year}-ig',
+			'search.atMost' => ({required Object time}) => 'Legfeljebb ${time}',
+			'search.atLeast' => ({required Object time}) => 'Több mint ${time}',
+			'search.unseen' => 'Még nem látott',
+			'search.best' => 'Magasra értékelt',
+			'search.takeOut' => ({required Object part}) => '${part} elhagyása',
 			'search.tryDifferentTerm' => 'Próbálj másik keresési kifejezést',
-			'search.searchYourMedia' => 'Keresés a saját médiatartalmak között',
-			'search.enterTitleActorOrKeyword' => 'Adj meg egy címet, színészt vagy kulcsszót',
 			'search.people' => 'Személyek',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Billentyűparancs beállítása ehhez: ${actionName}',
 			'hotkeys.clearShortcut' => 'Billentyűparancs törlése',
@@ -4661,6 +4693,8 @@ extension on TranslationsHu {
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} fiókján keresztül: ${user}',
 			'profiles.connectionDefault' => 'Alapértelmezett',
 			'profiles.connectionAs' => ({required Object displayName}) => 'mint ${displayName}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'Beállítás alapértelmezettként',
 			'profiles.removeConnection' => 'Eltávolítás',
 			'profiles.profileRenamed' => 'Profil átnevezve.',
@@ -4677,8 +4711,6 @@ extension on TranslationsHu {
 			'profiles.failedToLoadHomeUsers' => 'Nem sikerült betölteni a Plex Home-felhasználókat. Ellenőrizd a kapcsolatot, majd próbáld újra.',
 			'profiles.failedToVerifyPin' => 'Nem sikerült a PIN-kód ellenőrzése.',
 			'profiles.newProfile' => 'Új profil',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.profileNameHint' => 'pl. Vendégek, Gyerekek, Nappali',
 			'profiles.pinExplain' => '4 jegyű PIN-kód szükséges a profilváltáshoz.',
 			'profiles.continueButton' => 'Folytatás',
@@ -5175,6 +5207,8 @@ extension on TranslationsHu {
 			'liveTv.whatsOn' => 'Mi megy most?',
 			'liveTv.watchChannel' => 'Csatorna nézése',
 			'liveTv.favorites' => 'Kedvencek',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'Kedvencek rendezése',
 			'liveTv.noFavoriteChannels' => 'Nincsenek kedvenc csatornák',
 			'liveTv.noFavoriteChannelsHint' => 'Jelenítsd meg az összes csatornát, majd hosszan nyomj meg egy csatornát, hogy hozzáadd a kedvenceidhez.',
@@ -5191,8 +5225,6 @@ extension on TranslationsHu {
 			'liveTv.recordOptions' => 'Felvételi beállítások',
 			'liveTv.saveTo' => 'Mentés ide',
 			'liveTv.recordings' => 'Felvételek',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Ütemezve',
 			'liveTv.recordingRules' => 'Felvételi szabályok',
 			'liveTv.noScheduledRecordings' => 'Nincs semmi felvételre ütemezve',
@@ -5689,6 +5721,8 @@ extension on TranslationsHu {
 			'videoSettings.audioOutputSurround' => 'Térhatású',
 			'videoSettings.audioOutputSpatial' => 'Térbeli hang',
 			'videoSettings.audioOutputStereo' => 'Sztereó',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'Hangerő normalizálása',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'PCM-mé dekódolja a hangot; a passthrough ki van kapcsolva, amíg ez be van kapcsolva',
 			'videoSettings.on' => 'Be',
@@ -5705,8 +5739,6 @@ extension on TranslationsHu {
 			'performanceOverlay.performance' => 'Teljesítmény',
 			'performanceOverlay.buffer' => 'Puffer',
 			'performanceOverlay.app' => 'Alkalmazás',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Dekóder',
 			'performanceOverlay.rawDecoder' => 'Nyers dekóder',
 			'performanceOverlay.tunneling' => 'Alagutazás',

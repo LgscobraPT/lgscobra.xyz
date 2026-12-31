@@ -68,7 +68,23 @@ abstract final class HoverPreview {
   static Offset? _scrolledAt;
   static const _nudge = 6.0;
 
+  /// The page changed under the mouse, which has not told where it is since.
+  static bool _changedUnderIt = false;
+
+  /// For a page that changes while someone types: nobody pointed at what comes
+  /// to lie under the mouse, so nothing opens there until it moves.
+  static void waitForMouse() {
+    _changedUnderIt = true;
+    _hovered?._cancel();
+    dismiss();
+  }
+
   static bool _restsAfterScroll(Offset position) {
+    if (_changedUnderIt) {
+      _changedUnderIt = false;
+      _scrolledAt = position;
+      return true;
+    }
     final scrolledAt = _scrolledAt;
     if (scrolledAt == null) return false;
     if ((position - scrolledAt).distance <= _nudge) return true;
@@ -468,7 +484,8 @@ class _HoverPreviewRegionState extends State<HoverPreviewRegion> with SingleTick
         },
         onHover: (event) {
           _mouse = event.position;
-          if (HoverPreview._scrolledAt == null || HoverPreview._restsAfterScroll(event.position)) return;
+          if (HoverPreview._scrolledAt == null && !HoverPreview._changedUnderIt) return;
+          if (HoverPreview._restsAfterScroll(event.position)) return;
           _await(HoverPreview._dwell);
         },
         onExit: (_) {

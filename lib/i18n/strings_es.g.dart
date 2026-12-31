@@ -688,10 +688,26 @@ class _Translations$search$es extends Translations$search$en {
 	final TranslationsEs _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Buscar películas, series, música...';
+	@override String get hint => 'Un título, una persona o una idea';
+	@override String tryIt({required Object idea}) => 'Prueba “${idea}”';
+	@override String get recent => 'Búsquedas recientes';
+	@override String get clearRecent => 'Borrar';
+	@override String removeRecent({required Object name}) => 'Quitar ${name}';
+	@override String get ideasTitle => 'O di simplemente qué te apetece';
+	@override String get wanted => 'Populares, pero aún no están en el servidor';
+	@override String get moreTitles => 'Más títulos';
+	@override String get closest => 'Lo más parecido que hay';
+	@override String withPerson({required Object name}) => 'Con ${name}';
+	@override String alike({required Object title}) => 'Parecido a ${title}';
+	@override String decade({required Object decade}) => 'Años ${decade}';
+	@override String since({required Object year}) => 'Desde ${year}';
+	@override String until({required Object year}) => 'Hasta ${year}';
+	@override String atMost({required Object time}) => 'Hasta ${time}';
+	@override String atLeast({required Object time}) => 'Más de ${time}';
+	@override String get unseen => 'Sin ver';
+	@override String get best => 'Bien valorados';
+	@override String takeOut({required Object part}) => 'Quitar ${part}';
 	@override String get tryDifferentTerm => 'Prueba con un término de búsqueda diferente';
-	@override String get searchYourMedia => 'Busca en tu contenido';
-	@override String get enterTitleActorOrKeyword => 'Introduce un título, actor o palabra clave';
 	@override String get people => 'Personas';
 }
 
@@ -4192,10 +4208,26 @@ extension on TranslationsEs {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => 'Quedan ${minutes} min',
 			'themeEditor.previewSwitch' => 'Reproducción automática',
 			'themeEditor.previewMutedText' => 'Así se ve el texto secundario',
-			'search.hint' => 'Buscar películas, series, música...',
+			'search.hint' => 'Un título, una persona o una idea',
+			'search.tryIt' => ({required Object idea}) => 'Prueba “${idea}”',
+			'search.recent' => 'Búsquedas recientes',
+			'search.clearRecent' => 'Borrar',
+			'search.removeRecent' => ({required Object name}) => 'Quitar ${name}',
+			'search.ideasTitle' => 'O di simplemente qué te apetece',
+			'search.wanted' => 'Populares, pero aún no están en el servidor',
+			'search.moreTitles' => 'Más títulos',
+			'search.closest' => 'Lo más parecido que hay',
+			'search.withPerson' => ({required Object name}) => 'Con ${name}',
+			'search.alike' => ({required Object title}) => 'Parecido a ${title}',
+			'search.decade' => ({required Object decade}) => 'Años ${decade}',
+			'search.since' => ({required Object year}) => 'Desde ${year}',
+			'search.until' => ({required Object year}) => 'Hasta ${year}',
+			'search.atMost' => ({required Object time}) => 'Hasta ${time}',
+			'search.atLeast' => ({required Object time}) => 'Más de ${time}',
+			'search.unseen' => 'Sin ver',
+			'search.best' => 'Bien valorados',
+			'search.takeOut' => ({required Object part}) => 'Quitar ${part}',
 			'search.tryDifferentTerm' => 'Prueba con un término de búsqueda diferente',
-			'search.searchYourMedia' => 'Busca en tu contenido',
-			'search.enterTitleActorOrKeyword' => 'Introduce un título, actor o palabra clave',
 			'search.people' => 'Personas',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Establecer atajo para ${actionName}',
 			'hotkeys.clearShortcut' => 'Borrar atajo',
@@ -4661,6 +4693,8 @@ extension on TranslationsEs {
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} a través de ${account}',
 			'profiles.connectionDefault' => 'Predeterminada',
 			'profiles.connectionAs' => ({required Object displayName}) => 'como ${displayName}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'Establecer como predeterminada',
 			'profiles.removeConnection' => 'Eliminar',
 			'profiles.profileRenamed' => 'Se cambió el nombre del perfil.',
@@ -4677,8 +4711,6 @@ extension on TranslationsEs {
 			'profiles.failedToLoadHomeUsers' => 'No se pudieron cargar tus usuarios de Plex Home. Comprueba tu conexión e inténtalo de nuevo.',
 			'profiles.failedToVerifyPin' => 'No se pudo verificar el PIN.',
 			'profiles.newProfile' => 'Nuevo perfil',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.profileNameHint' => 'p. ej., Invitados, Niños, Sala familiar',
 			'profiles.pinExplain' => 'Se requiere PIN de 4 dígitos para cambiar de perfil.',
 			'profiles.continueButton' => 'Continuar',
@@ -5175,6 +5207,8 @@ extension on TranslationsEs {
 			'liveTv.whatsOn' => 'En emisión',
 			'liveTv.watchChannel' => 'Ver canal',
 			'liveTv.favorites' => 'Favoritos',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'Reordenar favoritos',
 			'liveTv.noFavoriteChannels' => 'No hay canales favoritos',
 			'liveTv.noFavoriteChannelsHint' => 'Muestra todos los canales y mantén pulsado uno para añadirlo a tus favoritos.',
@@ -5191,8 +5225,6 @@ extension on TranslationsEs {
 			'liveTv.recordOptions' => 'Opciones de grabación',
 			'liveTv.saveTo' => 'Guardar en',
 			'liveTv.recordings' => 'Grabaciones',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Programadas',
 			'liveTv.recordingRules' => 'Reglas de grabación',
 			'liveTv.noScheduledRecordings' => 'No hay grabaciones programadas',
@@ -5689,6 +5721,8 @@ extension on TranslationsEs {
 			'videoSettings.audioOutputSurround' => 'Envolvente',
 			'videoSettings.audioOutputSpatial' => 'Audio espacial',
 			'videoSettings.audioOutputStereo' => 'Estéreo',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'Normalizar volumen',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Decodifica el audio a PCM; la transferencia directa está desactivada mientras esta opción esté activa',
 			'videoSettings.on' => 'Activado',
@@ -5705,8 +5739,6 @@ extension on TranslationsEs {
 			'performanceOverlay.performance' => 'Rendimiento',
 			'performanceOverlay.buffer' => 'Búfer',
 			'performanceOverlay.app' => 'App',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Decodificador',
 			'performanceOverlay.rawDecoder' => 'Decodificador sin procesar',
 			'performanceOverlay.tunneling' => 'Túnel',

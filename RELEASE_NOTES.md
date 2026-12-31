@@ -4,6 +4,11 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 
 ## 2.51.0
 
+- Search is new. Before you type anything it shows what is popular right now, what you searched for last, and ideas such as "Comedies from the 90s" or "Horror I haven't seen". The picture of the title you are at lights the page.
+- Type what you feel like watching: "funny movies under 100 minutes", "movies like Inception", "comedies with Tom Hanks". Every part of it that was understood is shown as a small label; take one away and the search goes on without it. It works in English and in Portuguese.
+- Results are there from the first letter, and typos are forgiven: "interstelar" finds Interstellar.
+- The best match has the page to itself, with its picture, its story and a play button. Search for an actor or a director and their titles from your server come up.
+- Titles are found by their name in another language too, and what your server does not have can be requested right there.
 - No more spoilers: pictures and descriptions of episodes you have not watched are blurred. Point at one and it comes into focus.
 - On a phone, tap the description or hold the episode to see it. On a TV, hold OK. You can turn it off in Settings, Appearance.
 - Stop a movie or an episode on one device, and the others offer to carry on from that same second. If the app is open there, a small card slides in within a moment. If not, it is waiting when you open the app.

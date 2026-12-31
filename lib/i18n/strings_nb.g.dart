@@ -688,10 +688,26 @@ class _Translations$search$nb extends Translations$search$en {
 	final TranslationsNb _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Søk i filmer, serier, musikk...';
+	@override String get hint => 'En tittel, en person eller en idé';
+	@override String tryIt({required Object idea}) => 'Prøv «${idea}»';
+	@override String get recent => 'Siste søk';
+	@override String get clearRecent => 'Tøm';
+	@override String removeRecent({required Object name}) => 'Fjern ${name}';
+	@override String get ideasTitle => 'Eller bare si hva du har lyst på';
+	@override String get wanted => 'Populære, men ikke på serveren ennå';
+	@override String get moreTitles => 'Flere titler';
+	@override String get closest => 'Det nærmeste som finnes';
+	@override String withPerson({required Object name}) => 'Med ${name}';
+	@override String alike({required Object title}) => 'Som ${title}';
+	@override String decade({required Object decade}) => '${decade}-tallet';
+	@override String since({required Object year}) => 'Fra ${year}';
+	@override String until({required Object year}) => 'Til ${year}';
+	@override String atMost({required Object time}) => 'Opptil ${time}';
+	@override String atLeast({required Object time}) => 'Over ${time}';
+	@override String get unseen => 'Ikke sett ennå';
+	@override String get best => 'Høyt vurdert';
+	@override String takeOut({required Object part}) => 'Fjern ${part}';
 	@override String get tryDifferentTerm => 'Prøv et annet søkeord';
-	@override String get searchYourMedia => 'Søk i mediene dine';
-	@override String get enterTitleActorOrKeyword => 'Skriv inn tittel, skuespiller eller nøkkelord';
 	@override String get people => 'Personer';
 }
 
@@ -4192,10 +4208,26 @@ extension on TranslationsNb {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min igjen',
 			'themeEditor.previewSwitch' => 'Autospill',
 			'themeEditor.previewMutedText' => 'Sekundærtekst ser slik ut',
-			'search.hint' => 'Søk i filmer, serier, musikk...',
+			'search.hint' => 'En tittel, en person eller en idé',
+			'search.tryIt' => ({required Object idea}) => 'Prøv «${idea}»',
+			'search.recent' => 'Siste søk',
+			'search.clearRecent' => 'Tøm',
+			'search.removeRecent' => ({required Object name}) => 'Fjern ${name}',
+			'search.ideasTitle' => 'Eller bare si hva du har lyst på',
+			'search.wanted' => 'Populære, men ikke på serveren ennå',
+			'search.moreTitles' => 'Flere titler',
+			'search.closest' => 'Det nærmeste som finnes',
+			'search.withPerson' => ({required Object name}) => 'Med ${name}',
+			'search.alike' => ({required Object title}) => 'Som ${title}',
+			'search.decade' => ({required Object decade}) => '${decade}-tallet',
+			'search.since' => ({required Object year}) => 'Fra ${year}',
+			'search.until' => ({required Object year}) => 'Til ${year}',
+			'search.atMost' => ({required Object time}) => 'Opptil ${time}',
+			'search.atLeast' => ({required Object time}) => 'Over ${time}',
+			'search.unseen' => 'Ikke sett ennå',
+			'search.best' => 'Høyt vurdert',
+			'search.takeOut' => ({required Object part}) => 'Fjern ${part}',
 			'search.tryDifferentTerm' => 'Prøv et annet søkeord',
-			'search.searchYourMedia' => 'Søk i mediene dine',
-			'search.enterTitleActorOrKeyword' => 'Skriv inn tittel, skuespiller eller nøkkelord',
 			'search.people' => 'Personer',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Angi snarvei for ${actionName}',
 			'hotkeys.clearShortcut' => 'Fjern snarvei',
@@ -4661,6 +4693,8 @@ extension on TranslationsNb {
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
 			'profiles.connectionDefault' => 'Standard',
 			'profiles.connectionAs' => ({required Object displayName}) => 'som ${displayName}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'Gjør til standard',
 			'profiles.removeConnection' => 'Fjern',
 			'profiles.profileRenamed' => 'Profilen er omdøpt.',
@@ -4677,8 +4711,6 @@ extension on TranslationsNb {
 			'profiles.failedToLoadHomeUsers' => 'Kunne ikke laste inn Plex Home-brukerne dine. Sjekk tilkoblingen og prøv igjen.',
 			'profiles.failedToVerifyPin' => 'Kunne ikke bekrefte PIN.',
 			'profiles.newProfile' => 'Ny profil',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.profileNameHint' => 'f.eks. Gjester, Barn, Familierom',
 			'profiles.pinExplain' => '4-sifret PIN kreves for å bytte profiler.',
 			'profiles.continueButton' => 'Fortsett',
@@ -5175,6 +5207,8 @@ extension on TranslationsNb {
 			'liveTv.whatsOn' => 'På TV nå',
 			'liveTv.watchChannel' => 'Se kanal',
 			'liveTv.favorites' => 'Favoritter',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'Endre rekkefølge på favoritter',
 			'liveTv.noFavoriteChannels' => 'Ingen favorittkanaler',
 			'liveTv.noFavoriteChannelsHint' => 'Vis alle kanaler, og trykk deretter lenge på en kanal for å legge den til i favorittene dine.',
@@ -5191,8 +5225,6 @@ extension on TranslationsNb {
 			'liveTv.recordOptions' => 'Opptaksvalg',
 			'liveTv.saveTo' => 'Lagre i',
 			'liveTv.recordings' => 'Opptak',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Planlagt',
 			'liveTv.recordingRules' => 'Opptaksregler',
 			'liveTv.noScheduledRecordings' => 'Ingen planlagte opptak',
@@ -5689,6 +5721,8 @@ extension on TranslationsNb {
 			'videoSettings.audioOutputSurround' => 'Surround',
 			'videoSettings.audioOutputSpatial' => 'Romlig lyd',
 			'videoSettings.audioOutputStereo' => 'Stereo',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'Normaliser lydstyrke',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Dekoder lyd til PCM; direkte lydutgang er av mens dette er på',
 			'videoSettings.on' => 'På',
@@ -5705,8 +5739,6 @@ extension on TranslationsNb {
 			'performanceOverlay.performance' => 'Ytelse',
 			'performanceOverlay.buffer' => 'Buffer',
 			'performanceOverlay.app' => 'App',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Dekoder',
 			'performanceOverlay.rawDecoder' => 'Rå dekoder',
 			'performanceOverlay.tunneling' => 'Tunneling',

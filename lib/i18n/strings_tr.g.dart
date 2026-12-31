@@ -688,10 +688,26 @@ class _Translations$search$tr extends Translations$search$en {
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Film, dizi, müzik ara...';
+	@override String get hint => 'Bir başlık, bir kişi veya bir fikir';
+	@override String tryIt({required Object idea}) => '“${idea}” deneyin';
+	@override String get recent => 'Son aramalar';
+	@override String get clearRecent => 'Temizle';
+	@override String removeRecent({required Object name}) => '${name} kaldır';
+	@override String get ideasTitle => 'Ya da canınızın ne istediğini söyleyin';
+	@override String get wanted => 'Popüler ama henüz sunucuda değil';
+	@override String get moreTitles => 'Diğer başlıklar';
+	@override String get closest => 'En yakın sonuçlar';
+	@override String withPerson({required Object name}) => '${name} ile';
+	@override String alike({required Object title}) => '${title} gibi';
+	@override String decade({required Object decade}) => '${decade}’lar';
+	@override String since({required Object year}) => '${year} sonrası';
+	@override String until({required Object year}) => '${year} öncesi';
+	@override String atMost({required Object time}) => 'En fazla ${time}';
+	@override String atLeast({required Object time}) => '${time} üzeri';
+	@override String get unseen => 'Henüz izlenmedi';
+	@override String get best => 'Yüksek puanlı';
+	@override String takeOut({required Object part}) => '${part} çıkar';
 	@override String get tryDifferentTerm => 'Farklı bir arama terimi deneyin';
-	@override String get searchYourMedia => 'Medyanızda arayın';
-	@override String get enterTitleActorOrKeyword => 'Başlık, oyuncu veya anahtar kelime girin';
 	@override String get people => 'Kişiler';
 }
 
@@ -4192,10 +4208,26 @@ extension on TranslationsTr {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} dk kaldı',
 			'themeEditor.previewSwitch' => 'Otomatik oynatma',
 			'themeEditor.previewMutedText' => 'İkincil metin böyle görünür',
-			'search.hint' => 'Film, dizi, müzik ara...',
+			'search.hint' => 'Bir başlık, bir kişi veya bir fikir',
+			'search.tryIt' => ({required Object idea}) => '“${idea}” deneyin',
+			'search.recent' => 'Son aramalar',
+			'search.clearRecent' => 'Temizle',
+			'search.removeRecent' => ({required Object name}) => '${name} kaldır',
+			'search.ideasTitle' => 'Ya da canınızın ne istediğini söyleyin',
+			'search.wanted' => 'Popüler ama henüz sunucuda değil',
+			'search.moreTitles' => 'Diğer başlıklar',
+			'search.closest' => 'En yakın sonuçlar',
+			'search.withPerson' => ({required Object name}) => '${name} ile',
+			'search.alike' => ({required Object title}) => '${title} gibi',
+			'search.decade' => ({required Object decade}) => '${decade}’lar',
+			'search.since' => ({required Object year}) => '${year} sonrası',
+			'search.until' => ({required Object year}) => '${year} öncesi',
+			'search.atMost' => ({required Object time}) => 'En fazla ${time}',
+			'search.atLeast' => ({required Object time}) => '${time} üzeri',
+			'search.unseen' => 'Henüz izlenmedi',
+			'search.best' => 'Yüksek puanlı',
+			'search.takeOut' => ({required Object part}) => '${part} çıkar',
 			'search.tryDifferentTerm' => 'Farklı bir arama terimi deneyin',
-			'search.searchYourMedia' => 'Medyanızda arayın',
-			'search.enterTitleActorOrKeyword' => 'Başlık, oyuncu veya anahtar kelime girin',
 			'search.people' => 'Kişiler',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName} için Kısayol Ayarla',
 			'hotkeys.clearShortcut' => 'Kısayolu temizle',
@@ -4661,6 +4693,8 @@ extension on TranslationsTr {
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} hesabı üzerinden ${user}',
 			'profiles.connectionDefault' => 'Varsayılan',
 			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} olarak',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'Varsayılan yap',
 			'profiles.removeConnection' => 'Kaldır',
 			'profiles.profileRenamed' => 'Profil yeniden adlandırıldı.',
@@ -4677,8 +4711,6 @@ extension on TranslationsTr {
 			'profiles.failedToLoadHomeUsers' => 'Plex Ev kullanıcılarınız yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.',
 			'profiles.failedToVerifyPin' => 'PIN doğrulanamadı.',
 			'profiles.newProfile' => 'Yeni profil',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.profileNameHint' => 'ör. Misafirler, Çocuklar, Oturma Odası',
 			'profiles.pinExplain' => 'Profiller arasında geçiş yapmak için 4 haneli PIN gereklidir.',
 			'profiles.continueButton' => 'Devam Et',
@@ -5175,6 +5207,8 @@ extension on TranslationsTr {
 			'liveTv.whatsOn' => 'Şimdi Ne Var?',
 			'liveTv.watchChannel' => 'Kanalı İzle',
 			'liveTv.favorites' => 'Favoriler',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'Favorileri Yeniden Sırala',
 			'liveTv.noFavoriteChannels' => 'Favori kanal yok',
 			'liveTv.noFavoriteChannelsHint' => 'Tüm kanalları gösterin, ardından favorilerinize eklemek için bir kanalı basılı tutun.',
@@ -5191,8 +5225,6 @@ extension on TranslationsTr {
 			'liveTv.recordOptions' => 'Kayıt Seçenekleri',
 			'liveTv.saveTo' => 'Şuraya kaydet',
 			'liveTv.recordings' => 'Kayıtlar',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Planlananlar',
 			'liveTv.recordingRules' => 'Kayıt Kuralları',
 			'liveTv.noScheduledRecordings' => 'Kaydedilecek planlanmış bir şey yok',
@@ -5689,6 +5721,8 @@ extension on TranslationsTr {
 			'videoSettings.audioOutputSurround' => 'Çevreleyen Ses',
 			'videoSettings.audioOutputSpatial' => 'Uzamsal Ses',
 			'videoSettings.audioOutputStereo' => 'Stereo',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'Ses Yüksekliğini Normalleştir',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Sesi PCM\'e çözer; bu açıkken doğrudan geçiş kapalıdır',
 			'videoSettings.on' => 'Açık',
@@ -5705,8 +5739,6 @@ extension on TranslationsTr {
 			'performanceOverlay.performance' => 'Performans',
 			'performanceOverlay.buffer' => 'Arabellek',
 			'performanceOverlay.app' => 'Uygulama',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Çözücü',
 			'performanceOverlay.rawDecoder' => 'Ham Çözücü',
 			'performanceOverlay.tunneling' => 'Tünelleme',

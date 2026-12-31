@@ -688,10 +688,26 @@ class Translations$search$zh extends Translations$search$en {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => '搜索电影、剧集、音乐…';
+	@override String get hint => '片名、人物或想法';
+	@override String tryIt({required Object idea}) => '试试“${idea}”';
+	@override String get recent => '最近搜索';
+	@override String get clearRecent => '清除';
+	@override String removeRecent({required Object name}) => '移除${name}';
+	@override String get ideasTitle => '或者直接说说想看什么';
+	@override String get wanted => '热门但服务器上还没有';
+	@override String get moreTitles => '更多作品';
+	@override String get closest => '最接近的结果';
+	@override String withPerson({required Object name}) => '${name} 的作品';
+	@override String alike({required Object title}) => '类似《${title}》';
+	@override String decade({required Object decade}) => '${decade}年代';
+	@override String since({required Object year}) => '${year}年以后';
+	@override String until({required Object year}) => '${year}年以前';
+	@override String atMost({required Object time}) => '${time}以内';
+	@override String atLeast({required Object time}) => '超过${time}';
+	@override String get unseen => '还没看过';
+	@override String get best => '高分';
+	@override String takeOut({required Object part}) => '去掉${part}';
 	@override String get tryDifferentTerm => '尝试不同的搜索词';
-	@override String get searchYourMedia => '搜索媒体';
-	@override String get enterTitleActorOrKeyword => '输入标题、演员或关键词';
 	@override String get people => '人物';
 }
 
@@ -4175,10 +4191,26 @@ extension on TranslationsZh {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '剩余 ${minutes} 分钟',
 			'themeEditor.previewSwitch' => '自动播放',
 			'themeEditor.previewMutedText' => '次要文字看起来是这样的',
-			'search.hint' => '搜索电影、剧集、音乐…',
+			'search.hint' => '片名、人物或想法',
+			'search.tryIt' => ({required Object idea}) => '试试“${idea}”',
+			'search.recent' => '最近搜索',
+			'search.clearRecent' => '清除',
+			'search.removeRecent' => ({required Object name}) => '移除${name}',
+			'search.ideasTitle' => '或者直接说说想看什么',
+			'search.wanted' => '热门但服务器上还没有',
+			'search.moreTitles' => '更多作品',
+			'search.closest' => '最接近的结果',
+			'search.withPerson' => ({required Object name}) => '${name} 的作品',
+			'search.alike' => ({required Object title}) => '类似《${title}》',
+			'search.decade' => ({required Object decade}) => '${decade}年代',
+			'search.since' => ({required Object year}) => '${year}年以后',
+			'search.until' => ({required Object year}) => '${year}年以前',
+			'search.atMost' => ({required Object time}) => '${time}以内',
+			'search.atLeast' => ({required Object time}) => '超过${time}',
+			'search.unseen' => '还没看过',
+			'search.best' => '高分',
+			'search.takeOut' => ({required Object part}) => '去掉${part}',
 			'search.tryDifferentTerm' => '尝试不同的搜索词',
-			'search.searchYourMedia' => '搜索媒体',
-			'search.enterTitleActorOrKeyword' => '输入标题、演员或关键词',
 			'search.people' => '人物',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '为 ${actionName} 设置快捷键',
 			'hotkeys.clearShortcut' => '清除快捷键',
@@ -4644,6 +4676,8 @@ extension on TranslationsZh {
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 账户下的 ${user}',
 			'profiles.connectionDefault' => '默认',
 			'profiles.connectionAs' => ({required Object displayName}) => '以 ${displayName} 身份',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => '设为默认',
 			'profiles.removeConnection' => '移除',
 			'profiles.profileRenamed' => '用户资料已重命名。',
@@ -4660,8 +4694,6 @@ extension on TranslationsZh {
 			'profiles.failedToLoadHomeUsers' => '无法加载您的 Plex Home 用户。请检查网络连接后重试。',
 			'profiles.failedToVerifyPin' => '无法验证 PIN。',
 			'profiles.newProfile' => '新建用户资料',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.profileNameHint' => '例如：访客、儿童、客厅',
 			'profiles.pinExplain' => '切换用户资料时需要输入 4 位 PIN。',
 			'profiles.continueButton' => '继续',
@@ -5158,6 +5190,8 @@ extension on TranslationsZh {
 			'liveTv.whatsOn' => '正在播出',
 			'liveTv.watchChannel' => '观看频道',
 			'liveTv.favorites' => '收藏',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => '重新排序收藏',
 			'liveTv.noFavoriteChannels' => '没有收藏的频道',
 			'liveTv.noFavoriteChannelsHint' => '显示所有频道，然后长按某个频道将其加入收藏。',
@@ -5174,8 +5208,6 @@ extension on TranslationsZh {
 			'liveTv.recordOptions' => '录制选项',
 			'liveTv.saveTo' => '保存到',
 			'liveTv.recordings' => '录制内容',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => '计划录制',
 			'liveTv.recordingRules' => '录制规则',
 			'liveTv.noScheduledRecordings' => '没有安排的录制',
@@ -5672,6 +5704,8 @@ extension on TranslationsZh {
 			'videoSettings.audioOutputSurround' => '环绕声',
 			'videoSettings.audioOutputSpatial' => '空间音频',
 			'videoSettings.audioOutputStereo' => '立体声',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => '响度标准化',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '将音频解码为 PCM；开启时直通关闭',
 			'videoSettings.on' => '开',
@@ -5688,8 +5722,6 @@ extension on TranslationsZh {
 			'performanceOverlay.performance' => '性能',
 			'performanceOverlay.buffer' => '缓冲',
 			'performanceOverlay.app' => '应用',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoder' => '解码器',
 			'performanceOverlay.rawDecoder' => '原始解码器',
 			'performanceOverlay.tunneling' => '隧道',

@@ -37,6 +37,9 @@ mixin DebouncedMediaSearch<T extends StatefulWidget, R> on State<T> {
   bool lastSearchFailed = false;
   String lastSearchedQuery = '';
 
+  /// Typed words that have not been sent off yet.
+  bool get isSearchPending => _debounceTimer?.isActive ?? false;
+
   int _searchGeneration = 0;
   String? _inFlightQuery;
   bool _showedClearButton = false;

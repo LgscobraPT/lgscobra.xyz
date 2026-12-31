@@ -688,10 +688,26 @@ class _Translations$search$az extends Translations$search$en {
 	final TranslationsAz _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Kino, serial, musiqi axtar...';
+	@override String get hint => 'Ad, şəxs və ya ideya';
+	@override String tryIt({required Object idea}) => '“${idea}” yoxlayın';
+	@override String get recent => 'Son axtarışlar';
+	@override String get clearRecent => 'Təmizlə';
+	@override String removeRecent({required Object name}) => '${name} sil';
+	@override String get ideasTitle => 'Və ya sadəcə nə istədiyinizi deyin';
+	@override String get wanted => 'Populyardır, amma hələ serverdə yoxdur';
+	@override String get moreTitles => 'Digər adlar';
+	@override String get closest => 'Ən yaxın olanlar';
+	@override String withPerson({required Object name}) => '${name} ilə';
+	@override String alike({required Object title}) => '${title} kimi';
+	@override String decade({required Object decade}) => '${decade}-cı illər';
+	@override String since({required Object year}) => '${year} ilindən';
+	@override String until({required Object year}) => '${year} ilinədək';
+	@override String atMost({required Object time}) => 'Ən çox ${time}';
+	@override String atLeast({required Object time}) => '${time} üzərində';
+	@override String get unseen => 'Hələ baxılmayıb';
+	@override String get best => 'Yüksək qiymətli';
+	@override String takeOut({required Object part}) => '${part} çıxar';
 	@override String get tryDifferentTerm => 'Fərqli axtarış sözü cəhd edin';
-	@override String get searchYourMedia => 'Mediyanızda axtarın';
-	@override String get enterTitleActorOrKeyword => 'Ad, aktyor və ya açar söz daxil edin';
 	@override String get people => 'Şəxslər';
 }
 
@@ -4192,10 +4208,26 @@ extension on TranslationsAz {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} dəq qaldı',
 			'themeEditor.previewSwitch' => 'Avtomatik oynatma',
 			'themeEditor.previewMutedText' => 'Köməkçi mətn belə görünür',
-			'search.hint' => 'Kino, serial, musiqi axtar...',
+			'search.hint' => 'Ad, şəxs və ya ideya',
+			'search.tryIt' => ({required Object idea}) => '“${idea}” yoxlayın',
+			'search.recent' => 'Son axtarışlar',
+			'search.clearRecent' => 'Təmizlə',
+			'search.removeRecent' => ({required Object name}) => '${name} sil',
+			'search.ideasTitle' => 'Və ya sadəcə nə istədiyinizi deyin',
+			'search.wanted' => 'Populyardır, amma hələ serverdə yoxdur',
+			'search.moreTitles' => 'Digər adlar',
+			'search.closest' => 'Ən yaxın olanlar',
+			'search.withPerson' => ({required Object name}) => '${name} ilə',
+			'search.alike' => ({required Object title}) => '${title} kimi',
+			'search.decade' => ({required Object decade}) => '${decade}-cı illər',
+			'search.since' => ({required Object year}) => '${year} ilindən',
+			'search.until' => ({required Object year}) => '${year} ilinədək',
+			'search.atMost' => ({required Object time}) => 'Ən çox ${time}',
+			'search.atLeast' => ({required Object time}) => '${time} üzərində',
+			'search.unseen' => 'Hələ baxılmayıb',
+			'search.best' => 'Yüksək qiymətli',
+			'search.takeOut' => ({required Object part}) => '${part} çıxar',
 			'search.tryDifferentTerm' => 'Fərqli axtarış sözü cəhd edin',
-			'search.searchYourMedia' => 'Mediyanızda axtarın',
-			'search.enterTitleActorOrKeyword' => 'Ad, aktyor və ya açar söz daxil edin',
 			'search.people' => 'Şəxslər',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName} üçün qısayol təyin et',
 			'hotkeys.clearShortcut' => 'Qısayolu təmizlə',
@@ -4661,6 +4693,8 @@ extension on TranslationsAz {
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} hesabı vasitəsilə ${user}',
 			'profiles.connectionDefault' => 'Defolt',
 			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} olaraq',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'Defolt et',
 			'profiles.removeConnection' => 'Sil',
 			'profiles.profileRenamed' => 'Profil adı dəyişdirildi.',
@@ -4677,8 +4711,6 @@ extension on TranslationsAz {
 			'profiles.failedToLoadHomeUsers' => 'Plex Home istifadəçiləriniz yüklənə bilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.',
 			'profiles.failedToVerifyPin' => 'PIN təsdiqlənə bilmədi.',
 			'profiles.newProfile' => 'Yeni profil',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.profileNameHint' => 'məs. Qonaqlar, Uşaqlar, Qonaq otağı',
 			'profiles.pinExplain' => 'Profillər arası keçid üçün 4 rəqəmli PIN tələb olunur.',
 			'profiles.continueButton' => 'Davam et',
@@ -5175,6 +5207,8 @@ extension on TranslationsAz {
 			'liveTv.whatsOn' => 'İndi nə var?',
 			'liveTv.watchChannel' => 'Kanala bax',
 			'liveTv.favorites' => 'Sevimlilər',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'Sevimliləri yenidən sırala',
 			'liveTv.noFavoriteChannels' => 'Sevimli kanal yoxdur',
 			'liveTv.noFavoriteChannelsHint' => 'Bütün kanalları göstərin, sonra kanalı sevimlilərə əlavə etmək üçün üzərinə uzun basın.',
@@ -5191,8 +5225,6 @@ extension on TranslationsAz {
 			'liveTv.recordOptions' => 'Yazma seçimləri',
 			'liveTv.saveTo' => 'Buraya saxla',
 			'liveTv.recordings' => 'Yazılmışlar',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Planlaşdırılmışlar',
 			'liveTv.recordingRules' => 'Yazma qaydaları',
 			'liveTv.noScheduledRecordings' => 'Yazılacaq heç nə planlaşdırılmayıb',
@@ -5689,6 +5721,8 @@ extension on TranslationsAz {
 			'videoSettings.audioOutputSurround' => 'Əhatəli səs',
 			'videoSettings.audioOutputSpatial' => 'Məkan səsi',
 			'videoSettings.audioOutputStereo' => 'Stereo',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'Səsin gurluğunu normallaşdır',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Səsi PCM-ə dekodlayır; bu aktivkən birbaşa ötürmə söndürülür',
 			'videoSettings.on' => 'Aktiv',
@@ -5705,8 +5739,6 @@ extension on TranslationsAz {
 			'performanceOverlay.performance' => 'Məhsuldarlıq',
 			'performanceOverlay.buffer' => 'Bufer',
 			'performanceOverlay.app' => 'Tətbiq',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Çözücü',
 			'performanceOverlay.rawDecoder' => 'Xam çözücü',
 			'performanceOverlay.tunneling' => 'Tünelləmə',

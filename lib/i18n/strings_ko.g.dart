@@ -688,10 +688,26 @@ class _Translations$search$ko extends Translations$search$en {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => '영화, 시리즈, 음악 등을 검색하세요...';
+	@override String get hint => '제목, 인물 또는 아이디어';
+	@override String tryIt({required Object idea}) => '“${idea}” 검색해 보기';
+	@override String get recent => '최근 검색';
+	@override String get clearRecent => '지우기';
+	@override String removeRecent({required Object name}) => '${name} 삭제';
+	@override String get ideasTitle => '보고 싶은 것을 그대로 말해 보세요';
+	@override String get wanted => '인기 있지만 아직 서버에 없는 작품';
+	@override String get moreTitles => '다른 작품';
+	@override String get closest => '가장 비슷한 결과';
+	@override String withPerson({required Object name}) => '${name} 출연';
+	@override String alike({required Object title}) => '${title}와(과) 비슷한 작품';
+	@override String decade({required Object decade}) => '${decade}년대';
+	@override String since({required Object year}) => '${year}년부터';
+	@override String until({required Object year}) => '${year}년까지';
+	@override String atMost({required Object time}) => '${time} 이하';
+	@override String atLeast({required Object time}) => '${time} 이상';
+	@override String get unseen => '아직 안 본 작품';
+	@override String get best => '높은 평점';
+	@override String takeOut({required Object part}) => '${part} 빼기';
 	@override String get tryDifferentTerm => '다른 검색어를 시도해 보세요';
-	@override String get searchYourMedia => '미디어 검색';
-	@override String get enterTitleActorOrKeyword => '제목, 배우 또는 키워드를 입력하세요';
 	@override String get people => '인물';
 }
 
@@ -4175,10 +4191,26 @@ extension on TranslationsKo {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes}분 남음',
 			'themeEditor.previewSwitch' => '자동 재생',
 			'themeEditor.previewMutedText' => '보조 텍스트는 이렇게 표시됩니다',
-			'search.hint' => '영화, 시리즈, 음악 등을 검색하세요...',
+			'search.hint' => '제목, 인물 또는 아이디어',
+			'search.tryIt' => ({required Object idea}) => '“${idea}” 검색해 보기',
+			'search.recent' => '최근 검색',
+			'search.clearRecent' => '지우기',
+			'search.removeRecent' => ({required Object name}) => '${name} 삭제',
+			'search.ideasTitle' => '보고 싶은 것을 그대로 말해 보세요',
+			'search.wanted' => '인기 있지만 아직 서버에 없는 작품',
+			'search.moreTitles' => '다른 작품',
+			'search.closest' => '가장 비슷한 결과',
+			'search.withPerson' => ({required Object name}) => '${name} 출연',
+			'search.alike' => ({required Object title}) => '${title}와(과) 비슷한 작품',
+			'search.decade' => ({required Object decade}) => '${decade}년대',
+			'search.since' => ({required Object year}) => '${year}년부터',
+			'search.until' => ({required Object year}) => '${year}년까지',
+			'search.atMost' => ({required Object time}) => '${time} 이하',
+			'search.atLeast' => ({required Object time}) => '${time} 이상',
+			'search.unseen' => '아직 안 본 작품',
+			'search.best' => '높은 평점',
+			'search.takeOut' => ({required Object part}) => '${part} 빼기',
 			'search.tryDifferentTerm' => '다른 검색어를 시도해 보세요',
-			'search.searchYourMedia' => '미디어 검색',
-			'search.enterTitleActorOrKeyword' => '제목, 배우 또는 키워드를 입력하세요',
 			'search.people' => '인물',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName}에 대한 단축키 설정',
 			'hotkeys.clearShortcut' => '단축키 삭제',
@@ -4644,6 +4676,8 @@ extension on TranslationsKo {
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 계정의 ${user}',
 			'profiles.connectionDefault' => '기본값',
 			'profiles.connectionAs' => ({required Object displayName}) => '${displayName}(으)로',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => '기본값으로 설정',
 			'profiles.removeConnection' => '제거',
 			'profiles.profileRenamed' => '프로필 이름이 변경되었습니다.',
@@ -4660,8 +4694,6 @@ extension on TranslationsKo {
 			'profiles.failedToLoadHomeUsers' => 'Plex Home 사용자를 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.',
 			'profiles.failedToVerifyPin' => 'PIN을 확인하지 못했습니다.',
 			'profiles.newProfile' => '새 프로필',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.profileNameHint' => '예: 손님, 어린이, 가족실',
 			'profiles.pinExplain' => '프로필 전환에는 4자리 PIN이 필요합니다.',
 			'profiles.continueButton' => '계속',
@@ -5158,6 +5190,8 @@ extension on TranslationsKo {
 			'liveTv.whatsOn' => '지금 방송 중',
 			'liveTv.watchChannel' => '채널 시청',
 			'liveTv.favorites' => '즐겨찾기',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => '즐겨찾기 순서 변경',
 			'liveTv.noFavoriteChannels' => '즐겨찾기 채널 없음',
 			'liveTv.noFavoriteChannelsHint' => '모든 채널을 표시한 다음 채널을 길게 눌러 즐겨찾기에 추가하세요.',
@@ -5174,8 +5208,6 @@ extension on TranslationsKo {
 			'liveTv.recordOptions' => '녹화 옵션',
 			'liveTv.saveTo' => '저장 위치',
 			'liveTv.recordings' => '녹화',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => '예약됨',
 			'liveTv.recordingRules' => '녹화 규칙',
 			'liveTv.noScheduledRecordings' => '예약된 녹화 없음',
@@ -5672,6 +5704,8 @@ extension on TranslationsKo {
 			'videoSettings.audioOutputSurround' => '서라운드',
 			'videoSettings.audioOutputSpatial' => '공간 음향',
 			'videoSettings.audioOutputStereo' => '스테레오',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => '음량 정규화',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '오디오를 PCM으로 디코딩합니다. 켜져 있는 동안 패스스루가 꺼집니다',
 			'videoSettings.on' => '켜짐',
@@ -5688,8 +5722,6 @@ extension on TranslationsKo {
 			'performanceOverlay.performance' => '성능',
 			'performanceOverlay.buffer' => '버퍼',
 			'performanceOverlay.app' => '앱',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoder' => '디코더',
 			'performanceOverlay.rawDecoder' => '원본 디코더',
 			'performanceOverlay.tunneling' => '터널링',

@@ -1714,20 +1714,70 @@ class Translations$search$en {
 
 	// Translations
 
-	/// en: 'Search movies, shows, music...'
-	String get hint => 'Search movies, shows, music...';
+	/// en: 'A title, a person or an idea'
+	String get hint => 'A title, a person or an idea';
+
+	/// en: 'Try “${idea}”'
+	String tryIt({required Object idea}) => 'Try “${idea}”';
+
+	/// en: 'Recent searches'
+	String get recent => 'Recent searches';
+
+	/// en: 'Clear'
+	String get clearRecent => 'Clear';
+
+	/// en: 'Remove ${name}'
+	String removeRecent({required Object name}) => 'Remove ${name}';
+
+	/// en: 'Or just say what you feel like'
+	String get ideasTitle => 'Or just say what you feel like';
+
+	/// en: 'Popular, but not on the server yet'
+	String get wanted => 'Popular, but not on the server yet';
+
+	/// en: 'More titles'
+	String get moreTitles => 'More titles';
+
+	/// en: 'The closest there is'
+	String get closest => 'The closest there is';
+
+	/// en: 'With ${name}'
+	String withPerson({required Object name}) => 'With ${name}';
+
+	/// en: 'Like ${title}'
+	String alike({required Object title}) => 'Like ${title}';
+
+	/// en: '${decade}s'
+	String decade({required Object decade}) => '${decade}s';
+
+	/// en: 'From ${year}'
+	String since({required Object year}) => 'From ${year}';
+
+	/// en: 'Until ${year}'
+	String until({required Object year}) => 'Until ${year}';
+
+	/// en: 'Up to ${time}'
+	String atMost({required Object time}) => 'Up to ${time}';
+
+	/// en: 'Over ${time}'
+	String atLeast({required Object time}) => 'Over ${time}';
+
+	/// en: 'Not watched yet'
+	String get unseen => 'Not watched yet';
+
+	/// en: 'Highly rated'
+	String get best => 'Highly rated';
+
+	/// en: 'Take out ${part}'
+	String takeOut({required Object part}) => 'Take out ${part}';
 
 	/// en: 'Try a different search term'
 	String get tryDifferentTerm => 'Try a different search term';
 
-	/// en: 'Search your media'
-	String get searchYourMedia => 'Search your media';
-
-	/// en: 'Enter a title, actor, or keyword'
-	String get enterTitleActorOrKeyword => 'Enter a title, actor, or keyword';
-
 	/// en: 'People'
 	String get people => 'People';
+
+	late final Translations$search$ideas$en ideas = Translations$search$ideas$en.internal(_root);
 }
 
 // Path: hotkeys
@@ -7987,6 +8037,84 @@ class Translations$themeEditor$contrast$en {
 	String get labelOnAccent => 'Button label on accent';
 }
 
+// Path: search.ideas
+class Translations$search$ideas$en {
+	Translations$search$ideas$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Comedies from the 90s'
+	String get comedies90s => 'Comedies from the 90s';
+
+	/// en: 'Thrillers under 2 hours'
+	String get thrillersShort => 'Thrillers under 2 hours';
+
+	/// en: 'Horror I haven’t seen'
+	String get horrorUnseen => 'Horror I haven’t seen';
+
+	/// en: 'Best movies I haven’t seen'
+	String get bestUnseen => 'Best movies I haven’t seen';
+
+	/// en: 'Something funny under 100 minutes'
+	String get funnyShort => 'Something funny under 100 minutes';
+
+	/// en: 'Sci-fi series'
+	String get scifiSeries => 'Sci-fi series';
+
+	/// en: 'Movies that make me cry'
+	String get cry => 'Movies that make me cry';
+
+	/// en: 'True stories'
+	String get trueStories => 'True stories';
+
+	/// en: 'Movies from the 80s'
+	String get eighties => 'Movies from the 80s';
+
+	/// en: 'New movies'
+	String get newMovies => 'New movies';
+
+	/// en: 'Movies for kids'
+	String get kids => 'Movies for kids';
+
+	/// en: 'Anime I haven’t seen'
+	String get animeUnseen => 'Anime I haven’t seen';
+
+	/// en: 'Movies under 90 minutes'
+	String get short => 'Movies under 90 minutes';
+
+	/// en: 'Crime series'
+	String get crimeSeries => 'Crime series';
+
+	/// en: 'Romantic comedies'
+	String get romcoms => 'Romantic comedies';
+
+	/// en: 'War movies'
+	String get war => 'War movies';
+
+	/// en: 'Documentaries'
+	String get documentaries => 'Documentaries';
+
+	/// en: 'Fantasy movies'
+	String get fantasy => 'Fantasy movies';
+
+	/// en: 'Action movies after 2015'
+	String get recentAction => 'Action movies after 2015';
+
+	/// en: 'Movies before 1985'
+	String get old => 'Movies before 1985';
+
+	/// en: 'Mysteries under 2 hours'
+	String get mysteries => 'Mysteries under 2 hours';
+
+	/// en: 'The best anime'
+	String get bestAnime => 'The best anime';
+
+	/// en: 'Something like ${title}'
+	String like({required Object title}) => 'Something like ${title}';
+}
+
 // Path: hotkeys.actions
 class Translations$hotkeys$actions$en {
 	Translations$hotkeys$actions$en.internal(this._root);
@@ -10763,11 +10891,50 @@ extension on Translations {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min left',
 			'themeEditor.previewSwitch' => 'Autoplay',
 			'themeEditor.previewMutedText' => 'Secondary text reads like this',
-			'search.hint' => 'Search movies, shows, music...',
+			'search.hint' => 'A title, a person or an idea',
+			'search.tryIt' => ({required Object idea}) => 'Try “${idea}”',
+			'search.recent' => 'Recent searches',
+			'search.clearRecent' => 'Clear',
+			'search.removeRecent' => ({required Object name}) => 'Remove ${name}',
+			'search.ideasTitle' => 'Or just say what you feel like',
+			'search.wanted' => 'Popular, but not on the server yet',
+			'search.moreTitles' => 'More titles',
+			'search.closest' => 'The closest there is',
+			'search.withPerson' => ({required Object name}) => 'With ${name}',
+			'search.alike' => ({required Object title}) => 'Like ${title}',
+			'search.decade' => ({required Object decade}) => '${decade}s',
+			'search.since' => ({required Object year}) => 'From ${year}',
+			'search.until' => ({required Object year}) => 'Until ${year}',
+			'search.atMost' => ({required Object time}) => 'Up to ${time}',
+			'search.atLeast' => ({required Object time}) => 'Over ${time}',
+			'search.unseen' => 'Not watched yet',
+			'search.best' => 'Highly rated',
+			'search.takeOut' => ({required Object part}) => 'Take out ${part}',
 			'search.tryDifferentTerm' => 'Try a different search term',
-			'search.searchYourMedia' => 'Search your media',
-			'search.enterTitleActorOrKeyword' => 'Enter a title, actor, or keyword',
 			'search.people' => 'People',
+			'search.ideas.comedies90s' => 'Comedies from the 90s',
+			'search.ideas.thrillersShort' => 'Thrillers under 2 hours',
+			'search.ideas.horrorUnseen' => 'Horror I haven’t seen',
+			'search.ideas.bestUnseen' => 'Best movies I haven’t seen',
+			'search.ideas.funnyShort' => 'Something funny under 100 minutes',
+			'search.ideas.scifiSeries' => 'Sci-fi series',
+			'search.ideas.cry' => 'Movies that make me cry',
+			'search.ideas.trueStories' => 'True stories',
+			'search.ideas.eighties' => 'Movies from the 80s',
+			'search.ideas.newMovies' => 'New movies',
+			'search.ideas.kids' => 'Movies for kids',
+			'search.ideas.animeUnseen' => 'Anime I haven’t seen',
+			'search.ideas.short' => 'Movies under 90 minutes',
+			'search.ideas.crimeSeries' => 'Crime series',
+			'search.ideas.romcoms' => 'Romantic comedies',
+			'search.ideas.war' => 'War movies',
+			'search.ideas.documentaries' => 'Documentaries',
+			'search.ideas.fantasy' => 'Fantasy movies',
+			'search.ideas.recentAction' => 'Action movies after 2015',
+			'search.ideas.old' => 'Movies before 1985',
+			'search.ideas.mysteries' => 'Mysteries under 2 hours',
+			'search.ideas.bestAnime' => 'The best anime',
+			'search.ideas.like' => ({required Object title}) => 'Something like ${title}',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Set Shortcut for ${actionName}',
 			'hotkeys.clearShortcut' => 'Clear shortcut',
 			'hotkeys.noShortcutSet' => 'No shortcut set',
@@ -11187,6 +11354,8 @@ extension on Translations {
 			'mpvConfig.loadPreset' => 'Load',
 			'mpvConfig.deletePreset' => 'Delete',
 			'mpvConfig.presetSaved' => 'Preset saved',
+			_ => null,
+		} ?? switch (path) {
 			'mpvConfig.presetLoaded' => 'Preset loaded',
 			'mpvConfig.presetDeleted' => 'Preset deleted',
 			'mpvConfig.confirmDeletePreset' => 'Are you sure you want to delete this preset?',
@@ -11226,8 +11395,6 @@ extension on Translations {
 			'profiles.pinSet' => 'PIN set',
 			'profiles.changePin' => 'Change',
 			'profiles.removePin' => 'Remove',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.connectionsLabel' => 'Connections',
 			'profiles.add' => 'Add',
 			'profiles.deleteProfileButton' => 'Delete profile',
@@ -11701,6 +11868,8 @@ extension on Translations {
 			'explore.relation.sideStory' => 'Side story',
 			'explore.relation.spinOff' => 'Spin-off',
 			'explore.relation.alternativeVersion' => 'Alternative version',
+			_ => null,
+		} ?? switch (path) {
 			'explore.relation.summary' => 'Summary',
 			'explore.relation.parentStory' => 'Parent story',
 			'explore.relation.adaptation' => 'Adaptation',
@@ -11740,8 +11909,6 @@ extension on Translations {
 			'explore.detail.background' => 'Background',
 			'explore.totalResults' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} result', other: '${n} results', ), 
 			'watchlist.title' => 'Watchlist',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.titles' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} title', other: '${n} titles', ), 
 			'watchlist.add' => 'Add titles',
 			'watchlist.import' => 'Import a list',
@@ -12215,6 +12382,8 @@ extension on Translations {
 			'downloads.noDownloads' => 'No downloads yet',
 			'downloads.noDownloadsDescription' => 'Downloaded content will appear here for offline viewing',
 			'downloads.downloadNow' => 'Download',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deleteDownload' => 'Delete download',
 			'downloads.retryDownload' => 'Retry download',
 			'downloads.downloadQueued' => 'Download queued',
@@ -12254,8 +12423,6 @@ extension on Translations {
 			'downloads.nextNUnwatched' => ({required Object count}) => 'Next ${count} unwatched',
 			'downloads.customAmount' => 'Custom amount...',
 			'downloads.includeSpecials' => 'Include Specials',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.howManyEpisodes' => 'How many episodes?',
 			'downloads.invalidEpisodeCount' => 'Enter a valid episode count.',
 			'downloads.keepSynced' => 'Keep synced',
@@ -12729,6 +12896,8 @@ extension on Translations {
 			'addServer.enterMediaBrowserUrlError' => ({required Object product}) => 'Enter your ${product} server URL',
 			'addServer.addConnectionTitle' => 'Add connection',
 			'addServer.addConnectionTitleScoped' => ({required Object name}) => 'Add to ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'addServer.signInWithPlexCard' => 'Sign in with Plex',
 			'addServer.signInWithPlexCardSubtitle' => 'Authorize this device. Shared servers are added.',
 			'addServer.signInWithPlexCardSubtitleScoped' => 'Authorize a Plex account. Home users become profiles.',
@@ -12768,8 +12937,6 @@ extension on Translations {
 			'deepLinks.dialogTitle' => 'Link',
 			'deepLinks.showHint' => 'Opening this link plays the next episode. Add &mode=shuffle to play the show on shuffle.',
 			'deepLinks.movieHint' => 'Opening this link plays the movie.',
-			_ => null,
-		} ?? switch (path) {
 			'deepLinks.episodeHint' => 'Opening this link plays this episode.',
 			'deepLinks.profileHint' => 'Opening this link switches to this profile.',
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Open as ${name}',

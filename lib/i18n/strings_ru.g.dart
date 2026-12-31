@@ -688,10 +688,26 @@ class _Translations$search$ru extends Translations$search$en {
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Поиск фильмов, сериалов, музыки...';
+	@override String get hint => 'Название, имя или идея';
+	@override String tryIt({required Object idea}) => 'Попробуйте «${idea}»';
+	@override String get recent => 'Недавние запросы';
+	@override String get clearRecent => 'Очистить';
+	@override String removeRecent({required Object name}) => 'Убрать ${name}';
+	@override String get ideasTitle => 'Или просто скажите, чего хочется';
+	@override String get wanted => 'Популярное, чего ещё нет на сервере';
+	@override String get moreTitles => 'Ещё названия';
+	@override String get closest => 'Самое похожее';
+	@override String withPerson({required Object name}) => 'С участием: ${name}';
+	@override String alike({required Object title}) => 'Похоже на «${title}»';
+	@override String decade({required Object decade}) => '${decade}-е';
+	@override String since({required Object year}) => 'С ${year}';
+	@override String until({required Object year}) => 'До ${year}';
+	@override String atMost({required Object time}) => 'До ${time}';
+	@override String atLeast({required Object time}) => 'Больше ${time}';
+	@override String get unseen => 'Ещё не просмотрено';
+	@override String get best => 'С высокой оценкой';
+	@override String takeOut({required Object part}) => 'Убрать: ${part}';
 	@override String get tryDifferentTerm => 'Попробуйте другой запрос';
-	@override String get searchYourMedia => 'Поиск в вашей медиатеке';
-	@override String get enterTitleActorOrKeyword => 'Введите название, актёра или ключевое слово';
 	@override String get people => 'Люди';
 }
 
@@ -4226,10 +4242,26 @@ extension on TranslationsRu {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => 'Осталось ${minutes} мин',
 			'themeEditor.previewSwitch' => 'Автовоспроизведение',
 			'themeEditor.previewMutedText' => 'Так выглядит второстепенный текст',
-			'search.hint' => 'Поиск фильмов, сериалов, музыки...',
+			'search.hint' => 'Название, имя или идея',
+			'search.tryIt' => ({required Object idea}) => 'Попробуйте «${idea}»',
+			'search.recent' => 'Недавние запросы',
+			'search.clearRecent' => 'Очистить',
+			'search.removeRecent' => ({required Object name}) => 'Убрать ${name}',
+			'search.ideasTitle' => 'Или просто скажите, чего хочется',
+			'search.wanted' => 'Популярное, чего ещё нет на сервере',
+			'search.moreTitles' => 'Ещё названия',
+			'search.closest' => 'Самое похожее',
+			'search.withPerson' => ({required Object name}) => 'С участием: ${name}',
+			'search.alike' => ({required Object title}) => 'Похоже на «${title}»',
+			'search.decade' => ({required Object decade}) => '${decade}-е',
+			'search.since' => ({required Object year}) => 'С ${year}',
+			'search.until' => ({required Object year}) => 'До ${year}',
+			'search.atMost' => ({required Object time}) => 'До ${time}',
+			'search.atLeast' => ({required Object time}) => 'Больше ${time}',
+			'search.unseen' => 'Ещё не просмотрено',
+			'search.best' => 'С высокой оценкой',
+			'search.takeOut' => ({required Object part}) => 'Убрать: ${part}',
 			'search.tryDifferentTerm' => 'Попробуйте другой запрос',
-			'search.searchYourMedia' => 'Поиск в вашей медиатеке',
-			'search.enterTitleActorOrKeyword' => 'Введите название, актёра или ключевое слово',
 			'search.people' => 'Люди',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Назначить клавишу для ${actionName}',
 			'hotkeys.clearShortcut' => 'Очистить клавишу',
@@ -4695,6 +4727,8 @@ extension on TranslationsRu {
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} через ${account}',
 			'profiles.connectionDefault' => 'По умолчанию',
 			'profiles.connectionAs' => ({required Object displayName}) => 'как ${displayName}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'Сделать по умолчанию',
 			'profiles.removeConnection' => 'Удалить',
 			'profiles.profileRenamed' => 'Профиль переименован.',
@@ -4711,8 +4745,6 @@ extension on TranslationsRu {
 			'profiles.failedToLoadHomeUsers' => 'Не удалось загрузить пользователей Plex Home. Проверьте подключение и попробуйте ещё раз.',
 			'profiles.failedToVerifyPin' => 'Не удалось проверить PIN.',
 			'profiles.newProfile' => 'Новый профиль',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.profileNameHint' => 'например, Гости, Дети, Семейная комната',
 			'profiles.pinExplain' => 'Для переключения профилей нужен 4-значный PIN.',
 			'profiles.continueButton' => 'Продолжить',
@@ -5209,6 +5241,8 @@ extension on TranslationsRu {
 			'liveTv.whatsOn' => 'Что идёт',
 			'liveTv.watchChannel' => 'Смотреть канал',
 			'liveTv.favorites' => 'Избранное',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'Изменить порядок избранного',
 			'liveTv.noFavoriteChannels' => 'Нет избранных каналов',
 			'liveTv.noFavoriteChannelsHint' => 'Покажите все каналы, затем нажмите и удерживайте канал, чтобы добавить его в избранное.',
@@ -5225,8 +5259,6 @@ extension on TranslationsRu {
 			'liveTv.recordOptions' => 'Параметры записи',
 			'liveTv.saveTo' => 'Сохранить в',
 			'liveTv.recordings' => 'Записи',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Запланировано',
 			'liveTv.recordingRules' => 'Правила записи',
 			'liveTv.noScheduledRecordings' => 'Нет запланированных записей',
@@ -5723,6 +5755,8 @@ extension on TranslationsRu {
 			'videoSettings.audioOutputSurround' => 'Объёмный звук',
 			'videoSettings.audioOutputSpatial' => 'Пространственное аудио',
 			'videoSettings.audioOutputStereo' => 'Стерео',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'Нормализация громкости',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Декодирует аудио в PCM; сквозной вывод отключён, пока эта опция включена',
 			'videoSettings.on' => 'Вкл.',
@@ -5739,8 +5773,6 @@ extension on TranslationsRu {
 			'performanceOverlay.performance' => 'Производительность',
 			'performanceOverlay.buffer' => 'Буфер',
 			'performanceOverlay.app' => 'Приложение',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Декодер',
 			'performanceOverlay.rawDecoder' => 'Raw-декодер',
 			'performanceOverlay.tunneling' => 'Туннелирование',

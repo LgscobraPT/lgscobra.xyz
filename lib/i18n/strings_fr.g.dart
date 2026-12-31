@@ -688,10 +688,26 @@ class _Translations$search$fr extends Translations$search$en {
 	final TranslationsFr _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Rechercher des films, des séries, de la musique...';
+	@override String get hint => 'Un titre, une personne ou une idée';
+	@override String tryIt({required Object idea}) => 'Essaie « ${idea} »';
+	@override String get recent => 'Recherches récentes';
+	@override String get clearRecent => 'Effacer';
+	@override String removeRecent({required Object name}) => 'Retirer ${name}';
+	@override String get ideasTitle => 'Ou dis simplement ce dont tu as envie';
+	@override String get wanted => 'Populaires, mais pas encore sur le serveur';
+	@override String get moreTitles => 'Autres titres';
+	@override String get closest => 'Ce qui s’en approche le plus';
+	@override String withPerson({required Object name}) => 'Avec ${name}';
+	@override String alike({required Object title}) => 'Comme ${title}';
+	@override String decade({required Object decade}) => 'Années ${decade}';
+	@override String since({required Object year}) => 'Depuis ${year}';
+	@override String until({required Object year}) => 'Jusqu’à ${year}';
+	@override String atMost({required Object time}) => 'Jusqu’à ${time}';
+	@override String atLeast({required Object time}) => 'Plus de ${time}';
+	@override String get unseen => 'Pas encore vus';
+	@override String get best => 'Bien notés';
+	@override String takeOut({required Object part}) => 'Retirer ${part}';
 	@override String get tryDifferentTerm => 'Essayez un autre terme de recherche';
-	@override String get searchYourMedia => 'Rechercher dans vos médias';
-	@override String get enterTitleActorOrKeyword => 'Entrez un titre, un acteur ou un mot-clé';
 	@override String get people => 'Personnes';
 }
 
@@ -4192,10 +4208,26 @@ extension on TranslationsFr {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min restantes',
 			'themeEditor.previewSwitch' => 'Lecture automatique',
 			'themeEditor.previewMutedText' => 'Voici à quoi ressemble le texte secondaire',
-			'search.hint' => 'Rechercher des films, des séries, de la musique...',
+			'search.hint' => 'Un titre, une personne ou une idée',
+			'search.tryIt' => ({required Object idea}) => 'Essaie « ${idea} »',
+			'search.recent' => 'Recherches récentes',
+			'search.clearRecent' => 'Effacer',
+			'search.removeRecent' => ({required Object name}) => 'Retirer ${name}',
+			'search.ideasTitle' => 'Ou dis simplement ce dont tu as envie',
+			'search.wanted' => 'Populaires, mais pas encore sur le serveur',
+			'search.moreTitles' => 'Autres titres',
+			'search.closest' => 'Ce qui s’en approche le plus',
+			'search.withPerson' => ({required Object name}) => 'Avec ${name}',
+			'search.alike' => ({required Object title}) => 'Comme ${title}',
+			'search.decade' => ({required Object decade}) => 'Années ${decade}',
+			'search.since' => ({required Object year}) => 'Depuis ${year}',
+			'search.until' => ({required Object year}) => 'Jusqu’à ${year}',
+			'search.atMost' => ({required Object time}) => 'Jusqu’à ${time}',
+			'search.atLeast' => ({required Object time}) => 'Plus de ${time}',
+			'search.unseen' => 'Pas encore vus',
+			'search.best' => 'Bien notés',
+			'search.takeOut' => ({required Object part}) => 'Retirer ${part}',
 			'search.tryDifferentTerm' => 'Essayez un autre terme de recherche',
-			'search.searchYourMedia' => 'Rechercher dans vos médias',
-			'search.enterTitleActorOrKeyword' => 'Entrez un titre, un acteur ou un mot-clé',
 			'search.people' => 'Personnes',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Définir un raccourci pour ${actionName}',
 			'hotkeys.clearShortcut' => 'Effacer le raccourci',
@@ -4661,6 +4693,8 @@ extension on TranslationsFr {
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
 			'profiles.connectionDefault' => 'Par défaut',
 			'profiles.connectionAs' => ({required Object displayName}) => 'en tant que ${displayName}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'Définir par défaut',
 			'profiles.removeConnection' => 'Retirer',
 			'profiles.profileRenamed' => 'Profil renommé.',
@@ -4677,8 +4711,6 @@ extension on TranslationsFr {
 			'profiles.failedToLoadHomeUsers' => 'Impossible de charger vos utilisateurs Plex Home. Vérifiez votre connexion et réessayez.',
 			'profiles.failedToVerifyPin' => 'Impossible de vérifier le PIN.',
 			'profiles.newProfile' => 'Nouveau profil',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.profileNameHint' => 'ex. Invités, Enfants, Salon familial',
 			'profiles.pinExplain' => 'PIN à 4 chiffres requis pour changer de profil.',
 			'profiles.continueButton' => 'Continuer',
@@ -5175,6 +5207,8 @@ extension on TranslationsFr {
 			'liveTv.whatsOn' => 'En ce moment',
 			'liveTv.watchChannel' => 'Regarder la chaîne',
 			'liveTv.favorites' => 'Favoris',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'Réorganiser les favoris',
 			'liveTv.noFavoriteChannels' => 'Aucune chaîne favorite',
 			'liveTv.noFavoriteChannelsHint' => 'Affichez toutes les chaînes, puis appuyez longuement sur une chaîne pour l’ajouter à vos favoris.',
@@ -5191,8 +5225,6 @@ extension on TranslationsFr {
 			'liveTv.recordOptions' => 'Options d\'enregistrement',
 			'liveTv.saveTo' => 'Enregistrer dans',
 			'liveTv.recordings' => 'Enregistrements',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.scheduledRecordings' => 'Programmés',
 			'liveTv.recordingRules' => 'Règles d\'enregistrement',
 			'liveTv.noScheduledRecordings' => 'Aucun enregistrement programmé',
@@ -5689,6 +5721,8 @@ extension on TranslationsFr {
 			'videoSettings.audioOutputSurround' => 'Surround',
 			'videoSettings.audioOutputSpatial' => 'Audio spatial',
 			'videoSettings.audioOutputStereo' => 'Stéréo',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'Normaliser le volume',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Décode l’audio en PCM ; la transmission directe est désactivée tant que cette option est active',
 			'videoSettings.on' => 'Activé',
@@ -5705,8 +5739,6 @@ extension on TranslationsFr {
 			'performanceOverlay.performance' => 'Performances',
 			'performanceOverlay.buffer' => 'Tampon',
 			'performanceOverlay.app' => 'Application',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoder' => 'Décodeur',
 			'performanceOverlay.rawDecoder' => 'Décodeur brut',
 			'performanceOverlay.tunneling' => 'Tunnel',
