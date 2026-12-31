@@ -23,6 +23,7 @@ import com.edde746.plezy.exoplayer.DoviBridge
 import com.edde746.plezy.shared.AudioFocusManager
 import com.edde746.plezy.shared.DeviceQuirks
 import com.edde746.plezy.shared.FrameRateManager
+import com.edde746.plezy.shared.PictureColors
 import com.edde746.plezy.shared.PlayerDebugLog
 import com.edde746.plezy.shared.PlayerDelegate
 import com.edde746.plezy.shared.PlayerSurfaceHost
@@ -3181,6 +3182,15 @@ class MpvPlayerCore private constructor(
 
   override fun onPipModeChanged(isInPipMode: Boolean) {
     // MPV handles aspect ratio internally via its own surface management
+  }
+
+  override fun readPicture(aspect: Double, columns: Int, rows: Int, onRead: (Map<String, Any>?) -> Unit) {
+    val view = surfaceView
+    if (audioOnly || disposing || view == null) return onRead(null)
+    // The decoder's own output has the picture's size (applyVideoRectLayout);
+    // the gpu outputs draw picture and bars into one full-size surface.
+    val isPicture = view.layoutParams.width != android.view.ViewGroup.LayoutParams.MATCH_PARENT
+    PictureColors.read(view, if (isPicture) null else aspect, columns, rows, onRead)
   }
 
   override fun updateFrame() {

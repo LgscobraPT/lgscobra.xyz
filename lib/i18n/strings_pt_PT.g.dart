@@ -1076,7 +1076,7 @@ class _Translations$videoControls$pt_PT extends Translations$videoControls$pt {
 	@override String get subtitleUnavailableFallback => 'Não foi possível carregar as legendas selecionadas — a reprodução continuará sem legendas';
 	@override String get pipButton => 'Modo Picture-in-Picture';
 	@override String get aspectRatioButton => 'Proporção';
-	@override String get ambientLighting => 'Iluminação ambiente';
+	@override String get ambientLighting => 'Luz à volta da imagem';
 	@override String get fullscreenButton => 'Entrar em ecrã inteiro';
 	@override String get exitFullscreenButton => 'Sair do ecrã inteiro';
 	@override String get alwaysOnTopButton => 'Sempre no topo';
@@ -5456,7 +5456,7 @@ extension on TranslationsPtPt {
 			'videoControls.subtitleUnavailableFallback' => 'Não foi possível carregar as legendas selecionadas — a reprodução continuará sem legendas',
 			'videoControls.pipButton' => 'Modo Picture-in-Picture',
 			'videoControls.aspectRatioButton' => 'Proporção',
-			'videoControls.ambientLighting' => 'Iluminação ambiente',
+			'videoControls.ambientLighting' => 'Luz à volta da imagem',
 			'videoControls.fullscreenButton' => 'Entrar em ecrã inteiro',
 			'videoControls.exitFullscreenButton' => 'Sair do ecrã inteiro',
 			'videoControls.alwaysOnTopButton' => 'Sempre no topo',

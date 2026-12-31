@@ -938,7 +938,7 @@
     "subtitleUnavailableFallback": "Die ausgewählten Untertitel konnten nicht geladen werden – die Wiedergabe wird ohne Untertitel fortgesetzt",
     "pipButton": "Bild-in-Bild-Modus",
     "aspectRatioButton": "Seitenverhältnis",
-    "ambientLighting": "Umgebungsbeleuchtung",
+    "ambientLighting": "Leuchten um das Bild",
     "fullscreenButton": "Vollbild aktivieren",
     "exitFullscreenButton": "Vollbild verlassen",
     "alwaysOnTopButton": "Immer im Vordergrund",

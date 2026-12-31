@@ -1043,7 +1043,7 @@ class _Translations$videoControls$az extends Translations$videoControls$en {
 	@override String get subtitleUnavailableFallback => 'Seçilmiş altyazı yüklənə bilmədi — altyazısız davam edilir';
 	@override String get pipButton => 'Pəncərə daxilində pəncərə rejimi';
 	@override String get aspectRatioButton => 'Tərəf nisbəti';
-	@override String get ambientLighting => 'Ətraf işıqlandırması';
+	@override String get ambientLighting => 'Görüntünün ətrafında işıq';
 	@override String get fullscreenButton => 'Tam ekrana keç';
 	@override String get exitFullscreenButton => 'Tam ekrandan çıx';
 	@override String get alwaysOnTopButton => 'Həmişə üstə';
@@ -4534,7 +4534,7 @@ extension on TranslationsAz {
 			'videoControls.subtitleUnavailableFallback' => 'Seçilmiş altyazı yüklənə bilmədi — altyazısız davam edilir',
 			'videoControls.pipButton' => 'Pəncərə daxilində pəncərə rejimi',
 			'videoControls.aspectRatioButton' => 'Tərəf nisbəti',
-			'videoControls.ambientLighting' => 'Ətraf işıqlandırması',
+			'videoControls.ambientLighting' => 'Görüntünün ətrafında işıq',
 			'videoControls.fullscreenButton' => 'Tam ekrana keç',
 			'videoControls.exitFullscreenButton' => 'Tam ekrandan çıx',
 			'videoControls.alwaysOnTopButton' => 'Həmişə üstə',

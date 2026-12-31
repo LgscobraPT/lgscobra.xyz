@@ -132,6 +132,7 @@ import 'video_player/visual_effects_controller.dart';
 import 'video_player/waiting_for_picture.dart';
 import 'video_player/widgets/player_prompt_overlays.dart';
 import 'what_next/what_next_screen.dart';
+import '../widgets/film_glow.dart';
 import '../widgets/overlay_sheet.dart';
 import '../widgets/video_controls/pause_screen/pause_extras.dart';
 import '../widgets/video_controls/pause_screen/pause_screen_controller.dart';

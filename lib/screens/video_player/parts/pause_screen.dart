@@ -132,11 +132,7 @@ extension _VideoPlayerPauseScreen on VideoPlayerScreenState {
       item: _currentMetadata,
       client: _getOnlineMediaServerClient(context),
       following: _followingEpisodes(),
-      // The light around the picture is part of it as well.
-      fills:
-          (filter?.boxFitMode ?? 0) != 0 ||
-          (filter?.zoomScale ?? 1.0) != 1.0 ||
-          (_ambientLightingService?.isEnabled ?? false),
+      fills: (filter?.boxFitMode ?? 0) != 0 || (filter?.zoomScale ?? 1.0) != 1.0,
       touch: PlatformDetector.isMobile(context) && !PlatformDetector.isTV(),
       child: child,
     );

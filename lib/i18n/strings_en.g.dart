@@ -2601,8 +2601,8 @@ class Translations$videoControls$en {
 	/// en: 'Aspect ratio'
 	String get aspectRatioButton => 'Aspect ratio';
 
-	/// en: 'Ambient lighting'
-	String get ambientLighting => 'Ambient lighting';
+	/// en: 'Glow around the picture'
+	String get ambientLighting => 'Glow around the picture';
 
 	/// en: 'Enter fullscreen'
 	String get fullscreenButton => 'Enter fullscreen';
@@ -11406,7 +11406,7 @@ extension on Translations {
 			'videoControls.subtitleUnavailableFallback' => 'Selected subtitles could not be loaded — continuing without subtitles',
 			'videoControls.pipButton' => 'Picture-in-Picture mode',
 			'videoControls.aspectRatioButton' => 'Aspect ratio',
-			'videoControls.ambientLighting' => 'Ambient lighting',
+			'videoControls.ambientLighting' => 'Glow around the picture',
 			'videoControls.fullscreenButton' => 'Enter fullscreen',
 			'videoControls.exitFullscreenButton' => 'Exit fullscreen',
 			'videoControls.alwaysOnTopButton' => 'Always on top',

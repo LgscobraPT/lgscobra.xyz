@@ -938,7 +938,7 @@
     "subtitleUnavailableFallback": "De geselecteerde ondertitels konden niet worden geladen — afspelen gaat door zonder ondertitels",
     "pipButton": "Beeld-in-beeldmodus",
     "aspectRatioButton": "Beeldverhouding",
-    "ambientLighting": "Omgevingsverlichting",
+    "ambientLighting": "Gloed rond het beeld",
     "fullscreenButton": "Volledig scherm activeren",
     "exitFullscreenButton": "Volledig scherm verlaten",
     "alwaysOnTopButton": "Altijd bovenop",

@@ -20,9 +20,28 @@ class LightField {
           for (var part = 0; part < 3; part++) bytes[i * step + part] / 255,
       ]);
 
+  /// All of it dark.
+  LightField.dark({required this.columns, required this.rows}) : _rgb = List.filled(columns * rows * 3, 0);
+
   final int columns;
   final int rows;
   final List<double> _rgb;
+
+  /// This light on its way to another one of the same size, [share] of the way.
+  LightField towards(LightField other, double share) =>
+      LightField._(columns, rows, [for (var i = 0; i < _rgb.length; i++) _rgb[i] + (other._rgb[i] - _rgb[i]) * share]);
+
+  /// How far it is from [other], where they differ most.
+  double distanceTo(LightField other) {
+    var furthest = 0.0;
+    for (var i = 0; i < _rgb.length; i++) {
+      furthest = math.max(furthest, (other._rgb[i] - _rgb[i]).abs());
+    }
+    return furthest;
+  }
+
+  /// The colour at [x] across and [y] down the picture, both from 0 to 1.
+  (double, double, double) at(double x, double y) => (_at(x, y, 0), _at(x, y, 1), _at(x, y, 2));
 
   /// What it throws on each point of the [_Mesh], worked out once.
   late final Float32List _thrown = () {
@@ -30,7 +49,7 @@ class LightField {
     for (var row = 0, i = 0; row < _Mesh.down; row++) {
       final y = _Mesh.mirrored(row);
       for (var column = 0; column < _Mesh.across; column++, i += 3) {
-        final (red, green, blue) = (_at(column, y, 0), _at(column, y, 1), _at(column, y, 2));
+        final (red, green, blue) = at(column / (_Mesh.across - 1), y);
         final grey = 0.3 * red + 0.59 * green + 0.11 * blue;
         // A white wall would fog the whole page, so what is bright is held
         // back; what has colour may show it.
@@ -43,10 +62,10 @@ class LightField {
     return thrown;
   }();
 
-  /// The [part] of the colour at the [column] of the mesh, [y] of the way
-  /// down. Blended without corners, which would show as stripes.
-  double _at(int column, double y, int part) {
-    final across = _blend(column / (_Mesh.across - 1), columns);
+  /// The [part] of the colour at [x] and [y]. Blended without corners, which
+  /// would show as stripes.
+  double _at(double x, double y, int part) {
+    final across = _blend(x, columns);
     final down = _blend(y, rows);
     var sum = 0.0;
     for (final (row, share) in down) {

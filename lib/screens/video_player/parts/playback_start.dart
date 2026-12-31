@@ -345,18 +345,15 @@ extension _VideoPlayerPlaybackStartMethods on VideoPlayerScreenState {
           if (player == currentPlayer) {
             _armAutoPip(currentPlayer);
 
+            // Applied at the first frame, once the player reports the picture
+            // geometry — see [VisualEffectsController.onFirstFrame].
+            _ambientLightingService = AmbientLightingService(currentPlayer);
+
             // Shader Service (MPV only)
             _shaderService = ShaderService(currentPlayer);
             if (_shaderService!.isSupported) {
-              // Ambient Lighting Service
-              _ambientLightingService = AmbientLightingService(currentPlayer);
               _shaderService!.ambientLightingService = _ambientLightingService;
-              _videoFilterManager?.ambientLightingService = _ambientLightingService;
-
               await _visualEffects.applySavedPreset();
-              // Applied at the first frame, once mpv reports the picture
-              // geometry — see [VisualEffectsController.armAmbientRestore].
-              _visualEffects.armAmbientRestore();
             }
           }
           return attempt.isCurrent;

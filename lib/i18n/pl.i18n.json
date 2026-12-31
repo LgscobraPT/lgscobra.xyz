@@ -944,7 +944,7 @@
     "subtitleUnavailableFallback": "Nie udało się wczytać wybranych napisów — odtwarzanie jest kontynuowane bez napisów",
     "pipButton": "Tryb obraz w obrazie",
     "aspectRatioButton": "Proporcje",
-    "ambientLighting": "Oświetlenie otoczenia",
+    "ambientLighting": "Poświata wokół obrazu",
     "fullscreenButton": "Wejdź w pełny ekran",
     "exitFullscreenButton": "Wyjdź z pełnego ekranu",
     "alwaysOnTopButton": "Zawsze na wierzchu",

@@ -938,7 +938,7 @@
     "subtitleUnavailableFallback": "De valgte undertekster kunne ikke indlæses — afspilningen fortsætter uden undertekster",
     "pipButton": "Billede-i-billede-tilstand",
     "aspectRatioButton": "Billedformat",
-    "ambientLighting": "Omgivelsesbelysning",
+    "ambientLighting": "Skær omkring billedet",
     "fullscreenButton": "Fuldskærm",
     "exitFullscreenButton": "Forlad fuldskærm",
     "alwaysOnTopButton": "Altid øverst",

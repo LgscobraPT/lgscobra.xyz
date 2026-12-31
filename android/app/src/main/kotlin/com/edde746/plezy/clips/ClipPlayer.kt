@@ -1,15 +1,11 @@
 package com.edde746.plezy.clips
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.Color
 import android.media.MediaFormat
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import android.util.Log
-import android.view.PixelCopy
 import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -28,6 +24,7 @@ import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.media3.exoplayer.video.MediaCodecVideoRenderer
 import androidx.media3.exoplayer.video.VideoRendererEventListener
+import com.edde746.plezy.shared.PictureColors
 import io.flutter.view.TextureRegistry
 import java.util.ArrayList
 
@@ -41,15 +38,10 @@ internal class ClipPlayer(
   private val tell: (Map<String, Any?>) -> Unit
 ) : Player.Listener {
   companion object {
-    private const val TAG = "ClipPlayer"
-
     /** How often the colours of the picture are read, and into how many fields. */
     private const val LIGHT_EVERY_MS = 330L
     private const val LIGHT_COLUMNS = 8
     private const val LIGHT_ROWS = 5
-
-    /** Pixels per field in each direction. */
-    private const val LIGHT_GRAIN = 4
   }
 
   private val main = Handler(Looper.getMainLooper())
@@ -177,38 +169,16 @@ internal class ClipPlayer(
   /** The colours of the picture as it is now, a few fields of them, to light the page with. */
   private fun readLight() {
     val now = SystemClock.uptimeMillis()
-    val surface = texture.surface
-    if (readingLight || now < nextLight || !surface.isValid) return
+    if (readingLight || now < nextLight || !texture.surface.isValid) return
     nextLight = now + LIGHT_EVERY_MS
     readingLight = true
     val turn = turn
-    val copy = Bitmap.createBitmap(LIGHT_COLUMNS * LIGHT_GRAIN, LIGHT_ROWS * LIGHT_GRAIN, Bitmap.Config.ARGB_8888)
-    try {
-      PixelCopy.request(surface, copy, { status ->
-        readingLight = false
-        if (status == PixelCopy.SUCCESS && turn == this.turn) {
-          tell("light", "columns" to LIGHT_COLUMNS, "rows" to LIGHT_ROWS, "rgb" to fieldsOf(copy))
-        }
-        copy.recycle()
-      }, main)
-    } catch (e: IllegalArgumentException) {
-      // The surface went away between the check and the request.
-      Log.w(TAG, "No picture to read", e)
+    PictureColors.read(texture.surface, null, LIGHT_COLUMNS, LIGHT_ROWS) { rgb ->
       readingLight = false
+      if (rgb != null && turn == this.turn) {
+        tell("light", "columns" to LIGHT_COLUMNS, "rows" to LIGHT_ROWS, "rgb" to rgb)
+      }
     }
-  }
-
-  private fun fieldsOf(copy: Bitmap): ByteArray {
-    val pixels = IntArray(copy.width * copy.height)
-    copy.getPixels(pixels, 0, copy.width, 0, 0, copy.width, copy.height)
-    val sums = IntArray(LIGHT_COLUMNS * LIGHT_ROWS * 3)
-    for ((i, pixel) in pixels.withIndex()) {
-      val field = (i / copy.width / LIGHT_GRAIN * LIGHT_COLUMNS + i % copy.width / LIGHT_GRAIN) * 3
-      sums[field] += Color.red(pixel)
-      sums[field + 1] += Color.green(pixel)
-      sums[field + 2] += Color.blue(pixel)
-    }
-    return ByteArray(sums.size) { (sums[it] / (LIGHT_GRAIN * LIGHT_GRAIN)).toByte() }
   }
 }
 

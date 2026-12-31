@@ -1043,7 +1043,7 @@ class _Translations$videoControls$tr extends Translations$videoControls$en {
 	@override String get subtitleUnavailableFallback => 'Seçilen altyazı yüklenemedi — altyazısız devam ediliyor';
 	@override String get pipButton => 'Pencere İçinde Pencere modu';
 	@override String get aspectRatioButton => 'En boy oranı';
-	@override String get ambientLighting => 'Ortam aydınlatması';
+	@override String get ambientLighting => 'Görüntünün çevresinde ışık';
 	@override String get fullscreenButton => 'Tam ekrana geç';
 	@override String get exitFullscreenButton => 'Tam ekrandan çık';
 	@override String get alwaysOnTopButton => 'Her zaman üstte';
@@ -4534,7 +4534,7 @@ extension on TranslationsTr {
 			'videoControls.subtitleUnavailableFallback' => 'Seçilen altyazı yüklenemedi — altyazısız devam ediliyor',
 			'videoControls.pipButton' => 'Pencere İçinde Pencere modu',
 			'videoControls.aspectRatioButton' => 'En boy oranı',
-			'videoControls.ambientLighting' => 'Ortam aydınlatması',
+			'videoControls.ambientLighting' => 'Görüntünün çevresinde ışık',
 			'videoControls.fullscreenButton' => 'Tam ekrana geç',
 			'videoControls.exitFullscreenButton' => 'Tam ekrandan çık',
 			'videoControls.alwaysOnTopButton' => 'Her zaman üstte',

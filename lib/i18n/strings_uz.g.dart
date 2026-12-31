@@ -1043,7 +1043,7 @@ class _Translations$videoControls$uz extends Translations$videoControls$en {
 	@override String get subtitleUnavailableFallback => 'Tanlangan subtitr yuklanmadi';
 	@override String get pipButton => 'Rasm ichida rasm rejimi';
 	@override String get aspectRatioButton => 'Tomonlar nisbati';
-	@override String get ambientLighting => 'Atrof-muhit yoritilishi';
+	@override String get ambientLighting => 'Tasvir atrofidagi yorugʻlik';
 	@override String get fullscreenButton => 'Toʻliq ekranga oʻtish';
 	@override String get exitFullscreenButton => 'Toʻliq ekrandan chiqish';
 	@override String get alwaysOnTopButton => 'Har doim ustida';
@@ -4534,7 +4534,7 @@ extension on TranslationsUz {
 			'videoControls.subtitleUnavailableFallback' => 'Tanlangan subtitr yuklanmadi',
 			'videoControls.pipButton' => 'Rasm ichida rasm rejimi',
 			'videoControls.aspectRatioButton' => 'Tomonlar nisbati',
-			'videoControls.ambientLighting' => 'Atrof-muhit yoritilishi',
+			'videoControls.ambientLighting' => 'Tasvir atrofidagi yorugʻlik',
 			'videoControls.fullscreenButton' => 'Toʻliq ekranga oʻtish',
 			'videoControls.exitFullscreenButton' => 'Toʻliq ekrandan chiqish',
 			'videoControls.alwaysOnTopButton' => 'Har doim ustida',
