@@ -273,8 +273,10 @@ class SeerrClient {
   // ---------- Requests ----------
 
   Future<SeerrRequest> createRequest(SeerrRequestPayload payload) async {
-    final data = await _request('POST', '/request', body: payload.toJson());
-    return SeerrRequest.fromJson(data as Map<String, dynamic>);
+    final data = await _request('POST', '/request', body: payload.toJson()) as Map<String, dynamic>;
+    // Where there is nothing left to ask for, Seerr says so with a 202.
+    if (data['id'] == null) throw SeerrApiException('${data['message'] ?? 'Nothing requested'}', statusCode: 202);
+    return SeerrRequest.fromJson(data);
   }
 
   /// What the signed-in user asked for, newest first. Named explicitly: an

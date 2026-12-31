@@ -980,6 +980,9 @@ class SettingsService extends BaseSharedPreferencesService {
   /// How far the pile has followed each of its lists, as `movies/popular=12`.
   static const pilePlaces = StringListPref('requests_pile_places');
 
+  /// Series whose missing seasons nobody wants, by their number at TMDB.
+  static const seriesLeftOut = StringListPref('missing_seasons_left_out');
+
   static NullableStringPref recentRoomsForProfile(String profileId) {
     if (profileId.trim().isEmpty) {
       throw ArgumentError.value(profileId, 'profileId', 'Must not be empty');

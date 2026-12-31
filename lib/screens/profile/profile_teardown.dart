@@ -36,6 +36,7 @@ import '../../utils/app_logger.dart';
 import '../../alerts/background_check.dart';
 import '../../alerts/episode_alerts.dart';
 import '../../badges/badge_case.dart';
+import '../../watchlist/missing_seasons.dart';
 import '../../watchlist/watchlist.dart';
 import '../../utils/dialogs.dart';
 import '../../utils/global_key_utils.dart';
@@ -429,6 +430,7 @@ Future<void> logoutAllProfiles(BuildContext context) async {
   await scope.storage.clearAllUserScopedPreferences();
   await ViewerHistory.forgetAll();
   await Watchlist.forgetAll(scope.storage.prefs);
+  await MissingSeasons.forgetAll();
   await SeriesPaces.forgetAll(scope.storage.prefs);
   await HandoffDesk.forgetAll(scope.storage.prefs);
   await BadgeCase.forgetAll(scope.storage.prefs);

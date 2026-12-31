@@ -1875,6 +1875,83 @@
     "pileAgain": "Pokaż pominięte jeszcze raz",
     "pileSurprise": "Coś innego"
   },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
+  },
   "alerts": {
     "title": "",
     "episode": "",

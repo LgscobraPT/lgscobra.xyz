@@ -15,6 +15,12 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 - Still playing on the TV or the PC? Open the app on your phone, press "Carry on", and it stops there and goes on in your hand. "Bring it back" does the reverse.
 - Works between phones, tablets, TVs and computers with the same account, for each profile on its own. On a slow connection it may start a few seconds earlier instead of making you wait.
 - It can be turned off in Settings, Playback. Both devices need this version.
+- New on the Requests page: "Missing seasons". It compares the series on the server with every season there is of them and shows each as a row of covers, what you have in colour and what is missing as a shadow.
+- "Request everything" asks for every missing season at once, and the covers light up as it goes. You can undo it for 8 seconds, or stop it halfway. Each series has a button of its own too.
+- Point at a cover, or tap it on a phone, and it says how that season stands.
+- Specials and seasons that are not out yet do not count as missing. A season with only some of its episodes has a small bar, but cannot be requested: Jellyseerr does not take a request for those.
+- A series you do not want to complete can be left out, and brought back.
+- "Request everything" is for accounts whose requests go through without approval. Everyone else asks for one series at a time.
 
 ## 2.50.0
 

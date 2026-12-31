@@ -54,6 +54,7 @@ import '../media/media_version.dart';
 import '../alerts/episode_alerts.dart';
 import '../alerts/episode_numbers.dart';
 import '../watchlist/library_titles.dart';
+import '../watchlist/season_gaps.dart';
 import '../media/finish_line.dart';
 import '../media/time_pick.dart';
 import '../media/year_review.dart';

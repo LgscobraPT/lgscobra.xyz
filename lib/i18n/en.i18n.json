@@ -1849,6 +1849,67 @@
     "pileAgain": "Show the skipped ones again",
     "pileSurprise": "Something different"
   },
+  "missingSeasons": {
+    "title": "Missing seasons",
+    "seasons": {
+      "one": "${n} season",
+      "other": "${n} seasons"
+    },
+    "series": {
+      "one": "${n} series",
+      "other": "${n} series"
+    },
+    "episodes": {
+      "one": "${n} episode",
+      "other": "${n} episodes"
+    },
+    "summary": "${seasons} missing from ${series}",
+    "complete": {
+      "one": "${n} series is complete.",
+      "other": "${n} series are complete."
+    },
+    "allComplete": "Every series is complete",
+    "allCompleteMessage": "No season is missing from the series on the server.",
+    "allAsked": "Everything missing has been asked for",
+    "looking": "Looking through your series",
+    "progress": "${done} of ${total}",
+    "requestAll": "Request everything",
+    "request": {
+      "one": "Request ${n} season",
+      "other": "Request ${n} seasons"
+    },
+    "asking": "Asking for ${seasons}",
+    "askingHint": "Changed your mind? Undo takes it all back.",
+    "stop": "Stop",
+    "have": "${have} of ${total} seasons on the server",
+    "missing": {
+      "one": "Season ${list} is missing",
+      "other": "Seasons ${list} are missing"
+    },
+    "asked": {
+      "one": "Season ${list} was asked for",
+      "other": "Seasons ${list} were asked for"
+    },
+    "failed": {
+      "one": "The request for season ${list} did not work",
+      "other": "The requests for seasons ${list} did not work"
+    },
+    "and": "${a} and ${b}",
+    "range": "${a} to ${b}",
+    "stateMissing": "missing",
+    "stateAsked": "asked for",
+    "stateFailed": "the request did not work",
+    "stateComing": "not out yet",
+    "stateHere": "on the server",
+    "statePartly": "${have} of ${total} episodes",
+    "leaveOut": "Leave this series out",
+    "leftOut": "Left out",
+    "bringBack": "Bring back",
+    "again": "Look again",
+    "unknown": "Not recognised: ${names}",
+    "done": "${seasons} asked for",
+    "limited": "You may not request more for now. ${seasons} asked for."
+  },
   "alerts": {
     "title": "New episodes",
     "episode": "New episode: ${code}",

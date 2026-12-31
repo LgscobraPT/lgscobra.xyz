@@ -21,6 +21,7 @@ import '../services/trackers/future_coalescer.dart';
 import '../utils/app_logger.dart';
 import '../utils/title_match_candidates.dart';
 import 'pile_choice.dart';
+import 'season_gaps.dart';
 import 'watchlist.dart';
 import 'watchlist_entry.dart';
 
@@ -317,16 +318,24 @@ class RequestDesk extends ChangeNotifier with DisposableChangeNotifierMixin {
     safeNotifyListeners();
   }
 
-  /// Asks for a title without any questions: a film, or a whole series.
-  /// Jellyseerr's `all` is every season that has episodes, without the
-  /// specials and without what was asked for before. Throws what Jellyseerr
-  /// answers when it turns it down.
-  Future<void> ask(WatchlistEntry entry) async {
+  /// Every season there is of a series, and which of them someone asked for.
+  /// Throws when there is no answer.
+  Future<SeriesListing> seasonsOf(int tmdb) async {
+    final source = this.source;
+    if (source == null) throw StateError('Requests: not connected');
+    return source.fetchSeasons(tmdb);
+  }
+
+  /// Asks for a title without any questions: a film, or a whole series unless
+  /// its [seasons] are named. Jellyseerr's `all` is every season that has
+  /// episodes, without the specials and without what was asked for before.
+  /// Throws what Jellyseerr answers when it turns it down.
+  Future<void> ask(WatchlistEntry entry, {List<int>? seasons}) async {
     final client = source?.client;
     final tmdb = entry.ids.tmdb;
     if (client == null || tmdb == null) throw StateError('Requests: not connected, or a title without an id');
     final type = entry.kind == MediaKind.movie ? 'movie' : 'tv';
-    await client.createRequest(SeerrRequestPayload(mediaType: type, mediaId: tmdb));
+    await client.createRequest(SeerrRequestPayload(mediaType: type, mediaId: tmdb, seasons: seasons));
     if (isDisposed) return;
     noteAsked();
     await lookUp(entry, again: true);

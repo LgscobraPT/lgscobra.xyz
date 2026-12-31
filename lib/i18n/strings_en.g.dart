@@ -81,6 +81,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$explore$en explore = Translations$explore$en.internal(_root);
 	late final Translations$watchlist$en watchlist = Translations$watchlist$en.internal(_root);
 	late final Translations$requests$en requests = Translations$requests$en.internal(_root);
+	late final Translations$missingSeasons$en missingSeasons = Translations$missingSeasons$en.internal(_root);
 	late final Translations$alerts$en alerts = Translations$alerts$en.internal(_root);
 	late final Translations$liveTv$en liveTv = Translations$liveTv$en.internal(_root);
 	late final Translations$collections$en collections = Translations$collections$en.internal(_root);
@@ -4509,6 +4510,144 @@ class Translations$requests$en {
 
 	/// en: 'Something different'
 	String get pileSurprise => 'Something different';
+}
+
+// Path: missingSeasons
+class Translations$missingSeasons$en {
+	Translations$missingSeasons$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Missing seasons'
+	String get title => 'Missing seasons';
+
+	/// en: '(one) {${n} season} (other) {${n} seasons}'
+	String seasons({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} season',
+		other: '${n} seasons',
+	);
+
+	/// en: '(one) {${n} series} (other) {${n} series}'
+	String series({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} series',
+		other: '${n} series',
+	);
+
+	/// en: '(one) {${n} episode} (other) {${n} episodes}'
+	String episodes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} episode',
+		other: '${n} episodes',
+	);
+
+	/// en: '${seasons} missing from ${series}'
+	String summary({required Object seasons, required Object series}) => '${seasons} missing from ${series}';
+
+	/// en: '(one) {${n} series is complete.} (other) {${n} series are complete.}'
+	String complete({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} series is complete.',
+		other: '${n} series are complete.',
+	);
+
+	/// en: 'Every series is complete'
+	String get allComplete => 'Every series is complete';
+
+	/// en: 'No season is missing from the series on the server.'
+	String get allCompleteMessage => 'No season is missing from the series on the server.';
+
+	/// en: 'Everything missing has been asked for'
+	String get allAsked => 'Everything missing has been asked for';
+
+	/// en: 'Looking through your series'
+	String get looking => 'Looking through your series';
+
+	/// en: '${done} of ${total}'
+	String progress({required Object done, required Object total}) => '${done} of ${total}';
+
+	/// en: 'Request everything'
+	String get requestAll => 'Request everything';
+
+	/// en: '(one) {Request ${n} season} (other) {Request ${n} seasons}'
+	String request({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Request ${n} season',
+		other: 'Request ${n} seasons',
+	);
+
+	/// en: 'Asking for ${seasons}'
+	String asking({required Object seasons}) => 'Asking for ${seasons}';
+
+	/// en: 'Changed your mind? Undo takes it all back.'
+	String get askingHint => 'Changed your mind? Undo takes it all back.';
+
+	/// en: 'Stop'
+	String get stop => 'Stop';
+
+	/// en: '${have} of ${total} seasons on the server'
+	String have({required Object have, required Object total}) => '${have} of ${total} seasons on the server';
+
+	/// en: '(one) {Season ${list} is missing} (other) {Seasons ${list} are missing}'
+	String missing({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Season ${list} is missing',
+		other: 'Seasons ${list} are missing',
+	);
+
+	/// en: '(one) {Season ${list} was asked for} (other) {Seasons ${list} were asked for}'
+	String asked({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Season ${list} was asked for',
+		other: 'Seasons ${list} were asked for',
+	);
+
+	/// en: '(one) {The request for season ${list} did not work} (other) {The requests for seasons ${list} did not work}'
+	String failed({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'The request for season ${list} did not work',
+		other: 'The requests for seasons ${list} did not work',
+	);
+
+	/// en: '${a} and ${b}'
+	String and({required Object a, required Object b}) => '${a} and ${b}';
+
+	/// en: '${a} to ${b}'
+	String range({required Object a, required Object b}) => '${a} to ${b}';
+
+	/// en: 'missing'
+	String get stateMissing => 'missing';
+
+	/// en: 'asked for'
+	String get stateAsked => 'asked for';
+
+	/// en: 'the request did not work'
+	String get stateFailed => 'the request did not work';
+
+	/// en: 'not out yet'
+	String get stateComing => 'not out yet';
+
+	/// en: 'on the server'
+	String get stateHere => 'on the server';
+
+	/// en: '${have} of ${total} episodes'
+	String statePartly({required Object have, required Object total}) => '${have} of ${total} episodes';
+
+	/// en: 'Leave this series out'
+	String get leaveOut => 'Leave this series out';
+
+	/// en: 'Left out'
+	String get leftOut => 'Left out';
+
+	/// en: 'Bring back'
+	String get bringBack => 'Bring back';
+
+	/// en: 'Look again'
+	String get again => 'Look again';
+
+	/// en: 'Not recognised: ${names}'
+	String unknown({required Object names}) => 'Not recognised: ${names}';
+
+	/// en: '${seasons} asked for'
+	String done({required Object seasons}) => '${seasons} asked for';
+
+	/// en: 'You may not request more for now. ${seasons} asked for.'
+	String limited({required Object seasons}) => 'You may not request more for now. ${seasons} asked for.';
 }
 
 // Path: alerts
@@ -12000,6 +12139,41 @@ extension on Translations {
 			'requests.pileEmpty' => 'You have seen them all for now',
 			'requests.pileAgain' => 'Show the skipped ones again',
 			'requests.pileSurprise' => 'Something different',
+			'missingSeasons.title' => 'Missing seasons',
+			'missingSeasons.seasons' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} season', other: '${n} seasons', ), 
+			'missingSeasons.series' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} series', other: '${n} series', ), 
+			'missingSeasons.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} episode', other: '${n} episodes', ), 
+			'missingSeasons.summary' => ({required Object seasons, required Object series}) => '${seasons} missing from ${series}',
+			'missingSeasons.complete' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} series is complete.', other: '${n} series are complete.', ), 
+			'missingSeasons.allComplete' => 'Every series is complete',
+			'missingSeasons.allCompleteMessage' => 'No season is missing from the series on the server.',
+			'missingSeasons.allAsked' => 'Everything missing has been asked for',
+			'missingSeasons.looking' => 'Looking through your series',
+			'missingSeasons.progress' => ({required Object done, required Object total}) => '${done} of ${total}',
+			'missingSeasons.requestAll' => 'Request everything',
+			'missingSeasons.request' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Request ${n} season', other: 'Request ${n} seasons', ), 
+			'missingSeasons.asking' => ({required Object seasons}) => 'Asking for ${seasons}',
+			'missingSeasons.askingHint' => 'Changed your mind? Undo takes it all back.',
+			'missingSeasons.stop' => 'Stop',
+			'missingSeasons.have' => ({required Object have, required Object total}) => '${have} of ${total} seasons on the server',
+			'missingSeasons.missing' => ({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Season ${list} is missing', other: 'Seasons ${list} are missing', ), 
+			'missingSeasons.asked' => ({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Season ${list} was asked for', other: 'Seasons ${list} were asked for', ), 
+			'missingSeasons.failed' => ({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'The request for season ${list} did not work', other: 'The requests for seasons ${list} did not work', ), 
+			'missingSeasons.and' => ({required Object a, required Object b}) => '${a} and ${b}',
+			'missingSeasons.range' => ({required Object a, required Object b}) => '${a} to ${b}',
+			'missingSeasons.stateMissing' => 'missing',
+			'missingSeasons.stateAsked' => 'asked for',
+			'missingSeasons.stateFailed' => 'the request did not work',
+			'missingSeasons.stateComing' => 'not out yet',
+			'missingSeasons.stateHere' => 'on the server',
+			'missingSeasons.statePartly' => ({required Object have, required Object total}) => '${have} of ${total} episodes',
+			'missingSeasons.leaveOut' => 'Leave this series out',
+			'missingSeasons.leftOut' => 'Left out',
+			'missingSeasons.bringBack' => 'Bring back',
+			'missingSeasons.again' => 'Look again',
+			'missingSeasons.unknown' => ({required Object names}) => 'Not recognised: ${names}',
+			'missingSeasons.done' => ({required Object seasons}) => '${seasons} asked for',
+			'missingSeasons.limited' => ({required Object seasons}) => 'You may not request more for now. ${seasons} asked for.',
 			'alerts.title' => 'New episodes',
 			'alerts.episode' => ({required Object code}) => 'New episode: ${code}',
 			'alerts.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} new episode', other: '${n} new episodes', ), 
@@ -12347,6 +12521,8 @@ extension on Translations {
 			'watchTogether.errors.forbidden' => 'Only the host can do that.',
 			'watchTogether.errors.notInRoom' => 'You\'re not in a room.',
 			'watchTogether.errors.alreadyInRoom' => 'You\'re already in a room.',
+			_ => null,
+		} ?? switch (path) {
 			'watchTogether.errors.resumeFailed' => 'Couldn\'t rejoin the room.',
 			'watchTogether.errors.unsupported' => 'The relay doesn\'t support this.',
 			'watchTogether.errors.generic' => 'Something went wrong. Try again.',
@@ -12382,8 +12558,6 @@ extension on Translations {
 			'downloads.noDownloads' => 'No downloads yet',
 			'downloads.noDownloadsDescription' => 'Downloaded content will appear here for offline viewing',
 			'downloads.downloadNow' => 'Download',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deleteDownload' => 'Delete download',
 			'downloads.retryDownload' => 'Retry download',
 			'downloads.downloadQueued' => 'Download queued',
@@ -12861,6 +13035,8 @@ extension on Translations {
 			'services.deviceCode.codeCopied' => 'Code copied',
 			'services.oauthProxy.title' => ({required Object service}) => 'Sign in to ${service}',
 			'services.oauthProxy.body' => 'Scan this QR code or open the URL on any device.',
+			_ => null,
+		} ?? switch (path) {
 			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Open ${service} to sign in',
 			'services.pendingAuth.copyUrl' => 'Copy sign-in URL',
 			'services.pendingAuth.urlCopied' => 'URL copied',
@@ -12896,8 +13072,6 @@ extension on Translations {
 			'addServer.enterMediaBrowserUrlError' => ({required Object product}) => 'Enter your ${product} server URL',
 			'addServer.addConnectionTitle' => 'Add connection',
 			'addServer.addConnectionTitleScoped' => ({required Object name}) => 'Add to ${name}',
-			_ => null,
-		} ?? switch (path) {
 			'addServer.signInWithPlexCard' => 'Sign in with Plex',
 			'addServer.signInWithPlexCardSubtitle' => 'Authorize this device. Shared servers are added.',
 			'addServer.signInWithPlexCardSubtitleScoped' => 'Authorize a Plex account. Home users become profiles.',

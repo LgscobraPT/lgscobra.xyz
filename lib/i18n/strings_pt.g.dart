@@ -79,6 +79,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$navigation$pt navigation = Translations$navigation$pt.internal(_root);
 	@override late final Translations$explore$pt explore = Translations$explore$pt.internal(_root);
 	@override late final Translations$requests$pt requests = Translations$requests$pt.internal(_root);
+	@override late final Translations$missingSeasons$pt missingSeasons = Translations$missingSeasons$pt.internal(_root);
 	@override late final Translations$liveTv$pt liveTv = Translations$liveTv$pt.internal(_root);
 	@override late final Translations$collections$pt collections = Translations$collections$pt.internal(_root);
 	@override late final Translations$playlists$pt playlists = Translations$playlists$pt.internal(_root);
@@ -1769,6 +1770,74 @@ class Translations$requests$pt extends Translations$requests$en {
 	@override String get pileEmpty => 'Por enquanto você já viu todos';
 	@override String get pileAgain => 'Mostrar de novo os que você pulou';
 	@override String get pileSurprise => 'Algo diferente';
+}
+
+// Path: missingSeasons
+class Translations$missingSeasons$pt extends Translations$missingSeasons$en {
+	Translations$missingSeasons$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Temporadas em falta';
+	@override String seasons({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} temporada',
+		other: '${n} temporadas',
+	);
+	@override String series({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} série',
+		other: '${n} séries',
+	);
+	@override String episodes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} episódio',
+		other: '${n} episódios',
+	);
+	@override String summary({required Object seasons, required Object series}) => '${seasons} em falta em ${series}';
+	@override String complete({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} série está completa.',
+		other: '${n} séries estão completas.',
+	);
+	@override String get allComplete => 'Todas as séries estão completas';
+	@override String get allCompleteMessage => 'Não falta nenhuma temporada às séries do servidor.';
+	@override String get allAsked => 'Tudo o que falta já foi pedido';
+	@override String get looking => 'Vendo as suas séries';
+	@override String progress({required Object done, required Object total}) => '${done} de ${total}';
+	@override String get requestAll => 'Pedir tudo';
+	@override String request({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'Pedir ${n} temporada',
+		other: 'Pedir ${n} temporadas',
+	);
+	@override String asking({required Object seasons}) => 'Pedindo ${seasons}';
+	@override String get askingHint => 'Mudou de ideia? Desfazer cancela tudo.';
+	@override String get stop => 'Parar';
+	@override String have({required Object have, required Object total}) => '${have} de ${total} temporadas no servidor';
+	@override String missing({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'Falta a temporada ${list}',
+		other: 'Faltam as temporadas ${list}',
+	);
+	@override String asked({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'A temporada ${list} foi pedida',
+		other: 'As temporadas ${list} foram pedidas',
+	);
+	@override String failed({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'O pedido da temporada ${list} não deu certo',
+		other: 'Os pedidos das temporadas ${list} não deram certo',
+	);
+	@override String and({required Object a, required Object b}) => '${a} e ${b}';
+	@override String range({required Object a, required Object b}) => '${a} a ${b}';
+	@override String get stateMissing => 'em falta';
+	@override String get stateAsked => 'pedida';
+	@override String get stateFailed => 'o pedido não deu certo';
+	@override String get stateComing => 'ainda não saiu';
+	@override String get stateHere => 'no servidor';
+	@override String statePartly({required Object have, required Object total}) => '${have} de ${total} episódios';
+	@override String get leaveOut => 'Deixar esta série de fora';
+	@override String get leftOut => 'De fora';
+	@override String get bringBack => 'Incluir de novo';
+	@override String get again => 'Ver de novo';
+	@override String unknown({required Object names}) => 'Não reconhecidas: ${names}';
+	@override String done({required Object seasons}) => 'Pedido feito: ${seasons}';
+	@override String limited({required Object seasons}) => 'Por enquanto você não pode pedir mais. Pedido: ${seasons}.';
 }
 
 // Path: liveTv
@@ -5948,6 +6017,41 @@ extension on TranslationsPt {
 			'requests.pileEmpty' => 'Por enquanto você já viu todos',
 			'requests.pileAgain' => 'Mostrar de novo os que você pulou',
 			'requests.pileSurprise' => 'Algo diferente',
+			'missingSeasons.title' => 'Temporadas em falta',
+			'missingSeasons.seasons' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} temporada', other: '${n} temporadas', ), 
+			'missingSeasons.series' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} série', other: '${n} séries', ), 
+			'missingSeasons.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio', other: '${n} episódios', ), 
+			'missingSeasons.summary' => ({required Object seasons, required Object series}) => '${seasons} em falta em ${series}',
+			'missingSeasons.complete' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} série está completa.', other: '${n} séries estão completas.', ), 
+			'missingSeasons.allComplete' => 'Todas as séries estão completas',
+			'missingSeasons.allCompleteMessage' => 'Não falta nenhuma temporada às séries do servidor.',
+			'missingSeasons.allAsked' => 'Tudo o que falta já foi pedido',
+			'missingSeasons.looking' => 'Vendo as suas séries',
+			'missingSeasons.progress' => ({required Object done, required Object total}) => '${done} de ${total}',
+			'missingSeasons.requestAll' => 'Pedir tudo',
+			'missingSeasons.request' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Pedir ${n} temporada', other: 'Pedir ${n} temporadas', ), 
+			'missingSeasons.asking' => ({required Object seasons}) => 'Pedindo ${seasons}',
+			'missingSeasons.askingHint' => 'Mudou de ideia? Desfazer cancela tudo.',
+			'missingSeasons.stop' => 'Parar',
+			'missingSeasons.have' => ({required Object have, required Object total}) => '${have} de ${total} temporadas no servidor',
+			'missingSeasons.missing' => ({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Falta a temporada ${list}', other: 'Faltam as temporadas ${list}', ), 
+			'missingSeasons.asked' => ({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'A temporada ${list} foi pedida', other: 'As temporadas ${list} foram pedidas', ), 
+			'missingSeasons.failed' => ({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'O pedido da temporada ${list} não deu certo', other: 'Os pedidos das temporadas ${list} não deram certo', ), 
+			'missingSeasons.and' => ({required Object a, required Object b}) => '${a} e ${b}',
+			'missingSeasons.range' => ({required Object a, required Object b}) => '${a} a ${b}',
+			'missingSeasons.stateMissing' => 'em falta',
+			'missingSeasons.stateAsked' => 'pedida',
+			'missingSeasons.stateFailed' => 'o pedido não deu certo',
+			'missingSeasons.stateComing' => 'ainda não saiu',
+			'missingSeasons.stateHere' => 'no servidor',
+			'missingSeasons.statePartly' => ({required Object have, required Object total}) => '${have} de ${total} episódios',
+			'missingSeasons.leaveOut' => 'Deixar esta série de fora',
+			'missingSeasons.leftOut' => 'De fora',
+			'missingSeasons.bringBack' => 'Incluir de novo',
+			'missingSeasons.again' => 'Ver de novo',
+			'missingSeasons.unknown' => ({required Object names}) => 'Não reconhecidas: ${names}',
+			'missingSeasons.done' => ({required Object seasons}) => 'Pedido feito: ${seasons}',
+			'missingSeasons.limited' => ({required Object seasons}) => 'Por enquanto você não pode pedir mais. Pedido: ${seasons}.',
 			'liveTv.title' => 'TV ao Vivo',
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
@@ -6364,6 +6468,8 @@ extension on TranslationsPt {
 			'downloads.invalidEpisodeCount' => 'Insira uma quantidade válida de episódios.',
 			'downloads.keepSynced' => 'Manter sincronizado',
 			'downloads.downloadOnce' => 'Baixar uma vez',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Manter ${count} episódios não assistidos',
 			'downloads.editSyncRule' => 'Editar regra de sincronização',
 			'downloads.removeSyncRule' => 'Remover regra de sincronização',
@@ -6399,8 +6505,6 @@ extension on TranslationsPt {
 			'downloads.backgroundWarning.sheetTitle' => 'Os downloads em segundo plano estão bloqueados',
 			'downloads.backgroundWarning.sheetTitleDegraded' => 'Os downloads em segundo plano podem ser limitados',
 			'downloads.backgroundWarning.sheetIntro' => 'O Android está impedindo que o lgscobra.xyz faça downloads de forma confiável em segundo plano.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.backgroundWarning.sheetIntroDegraded' => 'Seu dispositivo está limitando quando o lgscobra.xyz pode fazer downloads em segundo plano.',
 			'downloads.backgroundWarning.reasonBackgroundRestricted' => 'O uso em segundo plano do lgscobra.xyz está restrito. Defina o uso da bateria ou o uso em segundo plano como "Sem restrições".',
 			'downloads.backgroundWarning.reasonStandbyRestricted' => 'O Android colocou o lgscobra.xyz em um modo de espera restrito. Defina o uso da bateria como "Sem restrições".',
@@ -6878,6 +6982,8 @@ extension on TranslationsPt {
 			'yearReview.minutesWatched' => 'minutos assistidos',
 			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} hora', other: '${n} horas', ), 
 			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} filme', other: '${n} filmes', ), 
+			_ => null,
+		} ?? switch (path) {
 			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio', other: '${n} episódios', ), 
 			'yearReview.fullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'É ${n} dia e noite inteiro.', other: 'São ${n} dias e noites inteiros.', ), 
 			'yearReview.busiestMonth' => ({required Object month}) => 'Seu maior mês foi ${month}',
@@ -6913,8 +7019,6 @@ extension on TranslationsPt {
 			'timePick.feelLike' => ({required Object mood}) => 'e estou a fim de ${mood}',
 			'timePick.until' => ({required Object time}) => 'até as ${time}',
 			'timePick.now' => 'Agora',
-			_ => null,
-		} ?? switch (path) {
 			'timePick.moods.anything' => 'qualquer coisa',
 			'timePick.moods.laugh' => 'rir',
 			'timePick.moods.cry' => 'chorar',
