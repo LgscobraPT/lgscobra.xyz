@@ -61,8 +61,9 @@ class _GlowState extends State<_Glow> {
   /// after a second.
   static const _left = 0.006;
 
-  /// So many looks without a picture and it stops asking: some films are
-  /// protected, some devices cannot read their video surface.
+  /// So many looks without a picture and it stops asking, until the next jump
+  /// or pause: some films are protected, some devices cannot read their video
+  /// surface.
   static const _patience = 12;
 
   final ValueNotifier<LightField> _shown = ValueNotifier(LightField.dark(columns: _columns, rows: _rows));
@@ -92,7 +93,6 @@ class _GlowState extends State<_Glow> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.aspect != widget.aspect) {
       _aspect = widget.aspect;
-      _inVain = 0;
       _wake();
     }
   }
@@ -109,7 +109,7 @@ class _GlowState extends State<_Glow> {
   }
 
   void _wake() {
-    if (_inVain >= _patience) return;
+    _inVain = 0;
     _steps = 0;
     _timer ??= Timer.periodic(_step, (_) => _onStep());
   }
@@ -170,8 +170,8 @@ class FilmGlowPainter extends CustomPainter {
   final ValueListenable<LightField> light;
   final double aspect;
 
-  /// The size of a pixel of the screen. The light starts one inside the
-  /// picture, so that no dark line is left between the two.
+  /// The size of a pixel of the screen. The picture ends on one, and the light
+  /// starts on the next: a dark or a bright line would stand between the two.
   final double pixel;
 
   static const _along = 33;
@@ -183,7 +183,9 @@ class FilmGlowPainter extends CustomPainter {
     if (size.isEmpty) return;
     final above = size.width / aspect < size.height;
     final (length, whole) = above ? (size.width, size.height) : (size.height, size.width);
-    final film = above ? size.width / aspect : size.height * aspect;
+    // Rounded the way the players do it.
+    final film = ((above ? size.width / aspect : size.height * aspect) / pixel + 0.001).floor() * pixel;
+    final start = ((whole - film) / pixel / 2 + 0.001).floor() * pixel;
     final bar = (whole - film) / 2;
     if (bar <= pixel) return;
     final reach = math.min(bar * 1.12, 0.6 * math.min(film, length));
@@ -198,7 +200,7 @@ class FilmGlowPainter extends CustomPainter {
         // Closer together at the edge of the picture, where it changes most.
         final out = math.pow(row / (_out - 1), 1.5).toDouble();
         final away = reach * out;
-        final across = end ? whole - bar - pixel + away : bar + pixel - away;
+        final across = end ? start + film + away : start - away;
         final inward = 0.02 + 0.22 * out;
         final deep = end ? 1 - inward : inward;
         final wide = _smooth(out / 0.8);

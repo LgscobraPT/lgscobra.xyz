@@ -58,9 +58,12 @@ void main() {
       expect(seaBlue, greaterThan(100));
       expect(seaRed, lessThan(30));
 
-      expect(at(240, 38), [0, 0, 0, 0]);
+      // To the pixel: the picture stands from 35 to 234.
+      expect(at(240, 34).last, greaterThan(100));
+      expect(at(240, 35), [0, 0, 0, 0]);
       expect(at(240, 135), [0, 0, 0, 0]);
-      expect(at(240, 231), [0, 0, 0, 0]);
+      expect(at(240, 234), [0, 0, 0, 0]);
+      expect(at(240, 235).last, greaterThan(100));
     });
 
     test('fades out towards the end of the screen', () async {
