@@ -591,7 +591,14 @@ class _SceneChoiceState extends State<_SceneChoice> {
     );
     return isPhone
         ? Column(spacing: 10, children: [use, surprise])
-        : Row(mainAxisAlignment: MainAxisAlignment.end, spacing: 12, children: [surprise, use]);
+        : Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            spacing: 12,
+            children: [
+              Flexible(child: surprise),
+              Flexible(child: use),
+            ],
+          );
   }
 
   /// The top of their page with the scene. On the one for phones it can be
@@ -650,8 +657,13 @@ class _SceneChoiceState extends State<_SceneChoice> {
         ),
         Positioned(
           left: 12,
+          // Beside the sign that it is on its way.
+          right: 44,
           top: 12,
-          child: _Tag(icon: isPhone ? Symbols.smartphone_rounded : Symbols.computer_rounded, text: caption),
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: _Tag(icon: isPhone ? Symbols.smartphone_rounded : Symbols.computer_rounded, text: caption),
+          ),
         ),
         if (film != null)
           ListenableBuilder(
@@ -750,9 +762,13 @@ class _Tag extends StatelessWidget {
         children: [
           AppIcon(icon, size: 15, color: Colors.white),
           const SizedBox(width: 6),
-          Text(
-            text,
-            style: const TextStyle(color: Colors.white, fontSize: 12.5, height: 1.3, fontWeight: FontWeight.w600),
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: Colors.white, fontSize: 12.5, height: 1.3, fontWeight: FontWeight.w600),
+            ),
           ),
         ],
       ),

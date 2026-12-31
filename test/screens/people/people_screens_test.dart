@@ -7,11 +7,13 @@ import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/people/people.dart';
 import 'package:plezy/people/people_board.dart';
 import 'package:plezy/people/person_look.dart';
+import 'package:plezy/people/scenes.dart';
 import 'package:plezy/profiles/active_profile_provider.dart';
 import 'package:plezy/profiles/profile.dart';
 import 'package:plezy/screens/people/page/person_pair.dart';
 import 'package:plezy/screens/people/page/person_picks.dart';
 import 'package:plezy/screens/people/page/person_ring.dart';
+import 'package:plezy/screens/people/page/person_stage.dart';
 import 'package:plezy/screens/people/page/rolling_number.dart';
 import 'package:plezy/screens/people/owner_tag.dart';
 import 'package:plezy/screens/people/people_screen.dart';
@@ -483,6 +485,147 @@ void main() {
             await tester.pump(const Duration(seconds: 2));
             expect(tester.takeException(), isNull);
           }
+        });
+      }
+    }
+  });
+
+  group('A moving banner', () {
+    const scene = Scene(itemId: 'f1', at: Duration(minutes: 3));
+
+    // Pictures are not to be had here, so what stands in for them is seen.
+    setUp(() {
+      for (final piece in ['still', 'draft', 'loop']) {
+        source.states[piece] = SceneState.failed;
+      }
+    });
+
+    Person withBanner(Person person, {Scene banner = scene}) => Person(
+      id: person.id,
+      name: person.name,
+      isMe: person.isMe,
+      isPrivate: person.isPrivate,
+      isOnline: person.isOnline,
+      now: person.now,
+      latest: person.latest,
+      banner: banner,
+    );
+
+    void tell(Person person) => source
+      ..people = [person, if (!person.isMe) _alex]
+      ..profile = _profile(person);
+
+    pageTest('stands at the top, and leads to what it is from', (tester) async {
+      final rita = withBanner(_rita);
+      tell(rita);
+      await show(tester, PersonScreen(person: rita));
+      await tester.pump(const Duration(seconds: 1));
+      final stage = tester.widget<PersonStage>(find.byType(PersonStage));
+      expect(stage.film!.scene, scene);
+      expect(stage.title!.title, 'Film');
+      expect(stage.onOpen, isNotNull);
+      expect(find.bySemanticsLabel(t.people.banner.from(title: 'Film')), findsOneWidget);
+      expect(find.byType(PersonRing), findsOneWidget, reason: 'what they watched last is further down');
+      expect(
+        tester.getTopLeft(find.byType(PersonRing)).dy,
+        greaterThan(tester.getBottomLeft(find.byType(PersonStage)).dy),
+      );
+      expect(source.piecesAsked, contains('f1/loop-180000'));
+    });
+
+    pageTest('a page without one is as before', (tester) async {
+      tell(_rita);
+      await show(tester, PersonScreen(person: _rita));
+      expect(find.byType(PersonStage), findsNothing);
+      expect(find.text(t.people.banner.add), findsNothing, reason: 'it is not my page');
+      expect(source.piecesAsked, isEmpty);
+    });
+
+    pageTest('an episode I have not seen stays a secret where I hide those', (tester) async {
+      await SettingsService.instance.write(SettingsService.hideSpoilers, true);
+      final rita = withBanner(
+        _rita,
+        banner: const Scene(itemId: 'e1', at: Duration(minutes: 3)),
+      );
+      tell(rita);
+      await show(tester, PersonScreen(person: rita));
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.widget<PersonStage>(find.byType(PersonStage)).film, isNull);
+      expect(source.piecesAsked, isEmpty);
+    });
+
+    pageTest('I am asked for one on my page, unless the add-on is too old', (tester) async {
+      tell(_alex);
+      await show(tester, const PersonScreen(person: _alex));
+      expect(find.text(t.people.banner.add), findsOneWidget);
+      await close(tester);
+      source.peopleVersion = '1.2.0.0';
+      await show(tester, const PersonScreen(person: _alex));
+      expect(find.text(t.people.banner.add), findsNothing);
+      expect(find.text(t.people.look.open), findsOneWidget);
+    });
+
+    pageTest('I can take it down again', (tester) async {
+      store.rows['look-main'] = {'line': 'Hello', 'banner': '$scene'};
+      final alex = withBanner(_alex);
+      tell(alex);
+      await show(tester, PersonScreen(person: alex));
+      expect(find.text(t.people.banner.add), findsNothing);
+      await tester.tap(find.text(t.people.look.open));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.ensureVisible(find.text(t.people.banner.remove));
+      await tester.tap(find.text(t.people.banner.remove));
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.byType(PersonStage), findsNothing, reason: 'the page shows it at once');
+      expect(store.writes, 0);
+      tell(_alex);
+      await tester.tap(find.text(t.common.save));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(store.rows['look-main'], {'line': 'Hello'});
+    });
+
+    pageTest('nothing moves for those who want it still', (tester) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
+        disableAnimations: true,
+      );
+      addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      final rita = withBanner(_rita);
+      tell(rita);
+      await show(tester, PersonScreen(person: rita));
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.binding.transientCallbackCount, 0);
+      expect(source.piecesAsked, isNot(contains('f1/loop-180000')));
+    });
+
+    for (final (size, text) in const [
+      (Size(320, 640), 1.0),
+      (Size(390, 844), 1.6),
+      (Size(844, 390), 1.0),
+      (Size(960, 540), 1.0),
+      (Size(1280, 720), 1.0),
+      (Size(1920, 1080), 1.3),
+    ]) {
+      for (final person in [_alex, _rita]) {
+        pageTest('of ${person.name} fits ${size.width.round()}x${size.height.round()} with text at $text', (
+          tester,
+        ) async {
+          final shown = withBanner(person);
+          tell(shown);
+          source.profile = _profile(shown, rows: text == 1);
+          await show(
+            tester,
+            PersonScreen(person: shown),
+            size: size,
+            text: text,
+          );
+          await tester.pump(const Duration(seconds: 2));
+          expect(tester.takeException(), isNull);
+          expect(find.byType(PersonStage), findsOneWidget);
+          await tester.drag(find.byType(PersonScreen), Offset(0, -size.height), warnIfMissed: false);
+          await tester.pump(const Duration(seconds: 2));
+          expect(tester.takeException(), isNull);
         });
       }
     }

@@ -49,6 +49,7 @@ class SceneFilm extends ChangeNotifier {
   static const _patience = Duration(milliseconds: 1200);
 
   final Stopwatch _clock = Stopwatch()..start();
+  Timer? _waiting;
   ui.Image? _image;
   bool _isMoving = false;
   bool _failed = false;
@@ -75,12 +76,9 @@ class SceneFilm extends ChangeNotifier {
         await _fetchReel(ScenePiece.draft(scene.at));
       } else {
         // Not there at once, so the server is only now cutting it.
-        final waiting = Timer(_patience, () => unawaited(_fetchReel(ScenePiece.draft(scene.at), standsIn: true)));
-        try {
-          await _fetchReel(ScenePiece.loop(scene.at));
-        } finally {
-          waiting.cancel();
-        }
+        _waiting = Timer(_patience, () => unawaited(_fetchReel(ScenePiece.draft(scene.at), standsIn: true)));
+        await _fetchReel(ScenePiece.loop(scene.at));
+        _waiting?.cancel();
       }
     }
     await still;
@@ -175,6 +173,7 @@ class SceneFilm extends ChangeNotifier {
   @override
   void dispose() {
     _gone = true;
+    _waiting?.cancel();
     _image?.dispose();
     _image = null;
     _next?.image.dispose();

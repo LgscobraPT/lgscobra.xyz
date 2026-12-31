@@ -25,8 +25,6 @@ class Scene {
   /// Scenes begin on these, so that the same one is not cut twice.
   static const step = Duration(milliseconds: 250);
 
-  Scene copyWith({Duration? at, double? focus}) => Scene(itemId: itemId, at: at ?? this.at, focus: focus ?? this.focus);
-
   /// As it is kept on the server, where the add-on reads it.
   static Scene? parse(String? text) => switch (text?.split('@')) {
     [final item, final at, final focus] when item.isNotEmpty => _of(item, int.tryParse(at), int.tryParse(focus)),
