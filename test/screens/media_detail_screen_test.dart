@@ -23,6 +23,7 @@ import 'package:plezy/media/media_version.dart';
 import 'package:plezy/media/media_source_info.dart';
 import 'package:plezy/media/media_server_client.dart';
 import 'package:plezy/media/server_capabilities.dart';
+import 'package:plezy/media/viewing_pace.dart';
 import 'package:plezy/mixins/deletion_aware.dart';
 import 'package:plezy/providers/download_provider.dart';
 import 'package:plezy/providers/multi_server_provider.dart';
@@ -3668,7 +3669,8 @@ class _SeriesProgressClient extends _FakeMediaServerClient implements SeriesProg
   @override
   Future<SeriesProgress> fetchSeriesProgress(String seriesId) async {
     progressReads++;
-    final now = DateTime.now();
+    // The app's own day: after midnight it is still the evening before.
+    final today = viewingDay(DateTime.now());
     return SeriesProgress([
       for (var number = 1; number <= 4; number++)
         SeriesEpisode(
@@ -3677,7 +3679,7 @@ class _SeriesProgressClient extends _FakeMediaServerClient implements SeriesProg
           number: number,
           length: const Duration(minutes: 50),
           played: number <= 2,
-          at: number <= 2 ? DateTime(now.year, now.month, now.day - 3 + number, 12) : null,
+          at: number <= 2 ? DateTime(today.year, today.month, today.day - 3 + number, 12) : null,
         ),
     ]);
   }
