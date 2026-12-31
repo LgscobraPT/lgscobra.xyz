@@ -152,6 +152,7 @@ void main() {
   });
 
   pickerTest('from a series to one of its episodes', (tester) async {
+    await SettingsService.instance.write(SettingsService.hideSpoilers, false);
     await show(tester);
     await tester.tap(card('s1'));
     await settle(tester);
