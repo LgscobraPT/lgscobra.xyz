@@ -3280,5 +3280,12 @@
       "name": "",
       "how": ""
     }
+  },
+  "opening": {
+    "title": "Nyitóanimáció",
+    "withSound": "Hanggal",
+    "silent": "Hang nélkül",
+    "off": "Ki",
+    "watch": "Nyitóanimáció megtekintése"
   }
 }

@@ -49,6 +49,7 @@ import '../widgets/fitting_title_text.dart';
 import '../widgets/tv_browse_rail.dart';
 import '../widgets/tv_spotlight_scaffold.dart';
 import '../mixins/refreshable.dart';
+import '../opening/app_opening.dart';
 import '../mixins/tab_visibility_aware.dart';
 import '../i18n/strings.g.dart';
 import '../utils/app_logger.dart';
@@ -441,6 +442,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     _seenLoadGeneration = _discover.loadGeneration;
     _discover.addListener(_onDiscoverChanged);
     _updateHubKeys();
+    AppOpening.pageLoading();
     unawaited(_discover.load());
     _startAutoScroll();
   }
@@ -468,6 +470,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     final signature = _renderSignature;
     final renderChanged = isNewLoad || heroOutOfBounds || signature != _seenRenderSignature;
     _seenRenderSignature = signature;
+    if (!_isLoading && (_hubs.isNotEmpty || !_areHubsLoading)) AppOpening.pageShown();
 
     if (renderChanged) {
       setState(() {

@@ -3280,5 +3280,12 @@
       "name": "A fugir da família",
       "how": "Ver alguma coisa no dia de Natal."
     }
+  },
+  "opening": {
+    "title": "Abertura",
+    "withSound": "Com som",
+    "silent": "Sem som",
+    "off": "Desligada",
+    "watch": "Ver a abertura"
   }
 }

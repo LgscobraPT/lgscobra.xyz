@@ -2,6 +2,13 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.50.0
+
+- The app has its own opening, with a sound made for it. A snake of light rattles across the dark and climbs into the logo, lightning strikes, and you go through the bolt into the app.
+- It takes about three and a half seconds, and the app loads underneath meanwhile. In a hurry? A click, a tap or any of the main keys skips it.
+- Settings, General, Startup: choose with sound, without sound or off, or watch it again.
+- On a phone the opening stays quiet when the phone is on silent or vibrate, and when music is playing. The sound is for Windows and Android.
+
 ## 2.49.1
 
 - The owner of the server has a gold tag beside their name: on their profile, on Friends, in "Watching now" and in the card behind their picture. Nobody else can give it to themselves.

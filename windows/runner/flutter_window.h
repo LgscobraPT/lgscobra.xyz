@@ -9,6 +9,7 @@
 #include <memory>
 #include <string>
 
+#include "opening_sound.h"
 #include "win32_window.h"
 
 class FlutterWindow : public Win32Window {
@@ -38,6 +39,9 @@ class FlutterWindow : public Win32Window {
   std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>> link_channel_;
   std::string initial_link_;
 
+  std::unique_ptr<flutter::MethodChannel<flutter::EncodableValue>> opening_channel_;
+  OpeningSound opening_sound_;
+
   // Fullscreen state tracking for monitor-aware native fullscreen.
   // Maximize state lives inside `placement_before_fullscreen_.showCmd`.
   bool is_fullscreen_ = false;
@@ -47,6 +51,7 @@ class FlutterWindow : public Win32Window {
 
   void RegisterWindowChannel();
   void RegisterLinkChannel();
+  void RegisterOpeningChannel();
   void SetNativeFullScreen(bool fullscreen);
   void NotifyFullScreenChanged();
 };

@@ -105,6 +105,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$finishLine$pt finishLine = Translations$finishLine$pt.internal(_root);
 	@override late final Translations$people$pt people = Translations$people$pt.internal(_root);
 	@override late final Translations$badges$pt badges = Translations$badges$pt.internal(_root);
+	@override late final Translations$opening$pt opening = Translations$opening$pt.internal(_root);
 }
 
 // Path: cinema
@@ -3058,6 +3059,20 @@ class Translations$badges$pt extends Translations$badges$en {
 	@override late final Translations$badges$finishItTomorrow$pt finishItTomorrow = Translations$badges$finishItTomorrow$pt.internal(_root);
 	@override late final Translations$badges$theUsual$pt theUsual = Translations$badges$theUsual$pt.internal(_root);
 	@override late final Translations$badges$hidingFromTheFamily$pt hidingFromTheFamily = Translations$badges$hidingFromTheFamily$pt.internal(_root);
+}
+
+// Path: opening
+class Translations$opening$pt extends Translations$opening$en {
+	Translations$opening$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Abertura';
+	@override String get withSound => 'Com som';
+	@override String get silent => 'Sem som';
+	@override String get off => 'Desativada';
+	@override String get watch => 'Ver a abertura';
 }
 
 // Path: appIcon.names
@@ -7083,6 +7098,11 @@ extension on TranslationsPt {
 			'badges.theUsual.how' => 'Dar play no mesmo título dez vezes.',
 			'badges.hidingFromTheFamily.name' => 'Fugindo da família',
 			'badges.hidingFromTheFamily.how' => 'Assistir a algo no dia de Natal.',
+			'opening.title' => 'Abertura',
+			'opening.withSound' => 'Com som',
+			'opening.silent' => 'Sem som',
+			'opening.off' => 'Desativada',
+			'opening.watch' => 'Ver a abertura',
 			_ => null,
 		};
 	}

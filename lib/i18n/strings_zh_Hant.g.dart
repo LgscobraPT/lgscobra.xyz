@@ -101,6 +101,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$timePick$zh_Hant timePick = _Translations$timePick$zh_Hant._(_root);
 	@override late final _Translations$swipe$zh_Hant swipe = _Translations$swipe$zh_Hant._(_root);
 	@override late final _Translations$finishLine$zh_Hant finishLine = _Translations$finishLine$zh_Hant._(_root);
+	@override late final _Translations$opening$zh_Hant opening = _Translations$opening$zh_Hant._(_root);
 }
 
 // Path: cinema
@@ -2635,6 +2636,20 @@ class _Translations$finishLine$zh_Hant extends Translations$finishLine$zh {
 	@override String get usualPace => '恢復我自己的節奏';
 	@override String get setting => '何時看完一部影集';
 	@override String get settingDescription => '在影集頁面顯示何時看完以及還需多久';
+}
+
+// Path: opening
+class _Translations$opening$zh_Hant extends Translations$opening$zh {
+	_Translations$opening$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '開場動畫';
+	@override String get withSound => '有聲';
+	@override String get silent => '靜音';
+	@override String get off => '關閉';
+	@override String get watch => '觀看開場動畫';
 }
 
 // Path: appIcon.names
@@ -6034,6 +6049,11 @@ extension on TranslationsZhHant {
 			'finishLine.usualPace' => '恢復我自己的節奏',
 			'finishLine.setting' => '何時看完一部影集',
 			'finishLine.settingDescription' => '在影集頁面顯示何時看完以及還需多久',
+			'opening.title' => '開場動畫',
+			'opening.withSound' => '有聲',
+			'opening.silent' => '靜音',
+			'opening.off' => '關閉',
+			'opening.watch' => '觀看開場動畫',
 			_ => null,
 		};
 	}

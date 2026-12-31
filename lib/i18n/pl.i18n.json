@@ -3368,5 +3368,12 @@
       "name": "",
       "how": ""
     }
+  },
+  "opening": {
+    "title": "Czołówka",
+    "withSound": "Z dźwiękiem",
+    "silent": "Bez dźwięku",
+    "off": "Wyłączona",
+    "watch": "Obejrzyj czołówkę"
   }
 }

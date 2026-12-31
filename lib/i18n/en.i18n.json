@@ -3280,5 +3280,12 @@
       "name": "Hiding from the family",
       "how": "Watch something on Christmas Day."
     }
+  },
+  "opening": {
+    "title": "Opening",
+    "withSound": "With sound",
+    "silent": "Without sound",
+    "off": "Off",
+    "watch": "Watch the opening"
   }
 }

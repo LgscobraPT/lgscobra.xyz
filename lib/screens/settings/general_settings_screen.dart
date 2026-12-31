@@ -7,6 +7,8 @@ import 'package:provider/provider.dart';
 import '../../i18n/app_locale_utils.dart';
 import '../../i18n/strings.g.dart';
 import '../../navigation/navigation_tabs.dart';
+import '../../opening/app_opening.dart';
+import '../../opening/opening_mode.dart';
 import '../../people/people_board.dart';
 import '../../profiles/active_profile_provider.dart';
 import '../../services/settings_service.dart';
@@ -40,6 +42,20 @@ class GeneralSettingsScreen extends StatelessWidget {
           title: t.settings.startup,
           children: [
             _startupSectionSelector(),
+            SettingSelectionTile<OpeningMode>(
+              pref: SettingsService.openingMode,
+              icon: Symbols.bolt_rounded,
+              title: t.opening.title,
+              subtitleBuilder: _openingLabel,
+              options: [for (final mode in OpeningMode.values) DialogOption(value: mode, title: _openingLabel(mode))],
+            ),
+            FocusableListTile(
+              leading: const AppIcon(Symbols.play_circle_rounded, fill: 1),
+              title: Text(t.opening.watch),
+              onTap: () => AppOpening.replay(
+                withSound: SettingsService.instance.read(SettingsService.openingMode) != OpeningMode.silent,
+              ),
+            ),
             if (hasMultipleProfiles)
               SettingSwitchTile(
                 pref: SettingsService.requireProfileSelectionOnOpen,
@@ -116,6 +132,12 @@ class GeneralSettingsScreen extends StatelessWidget {
       },
     );
   }
+
+  String _openingLabel(OpeningMode mode) => switch (mode) {
+    OpeningMode.withSound => t.opening.withSound,
+    OpeningMode.silent => t.opening.silent,
+    OpeningMode.off => t.opening.off,
+  };
 
   String _startupSectionLabel(NavigationTabId id) => allNavigationTabs.firstWhere((t) => t.id == id).getLabel();
 
