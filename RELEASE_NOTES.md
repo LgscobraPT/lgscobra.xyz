@@ -23,6 +23,8 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 - "Request everything" is for accounts whose requests go through without approval. Everyone else asks for one series at a time.
 - Moving banner: put a looping scene from a film, series or anime at the top of your profile. Open My profile, press "Add a moving banner", and pick the title and the moment.
 - For whoever runs the server: press "Update" on Friends to get version 1.3.0 of the small Jellyfin add-on, which cuts the scenes. Jellyfin restarts. Until then nobody sees the button for the banner.
+- Glow around the film: the black bars softly take the colours of the scene, also on old square films and on a phone held upright. It is on, except on TVs. The switch is in the player menu, Picture, "Glow around the picture".
+- Zoom in the player's menu goes past 110% again.
 
 ## 2.50.0
 
