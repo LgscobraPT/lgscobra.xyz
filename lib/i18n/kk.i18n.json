@@ -890,7 +890,7 @@
     "subtitleUnavailableFallback": "Таңдалған субтитрлерді жүктеу мүмкін болмады — субтитрсіз жалғасады",
     "pipButton": "Суреттегі сурет режимі",
     "aspectRatioButton": "Тараптар қатынасы",
-    "ambientLighting": "Фондық жарықтандыру",
+    "ambientLighting": "Сурет айналасындағы жарық",
     "fullscreenButton": "Толық экранға өту",
     "exitFullscreenButton": "Толық экраннан шығу",
     "alwaysOnTopButton": "Әрдайым үстінде",

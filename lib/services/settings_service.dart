@@ -924,7 +924,10 @@ class SettingsService extends BaseSharedPreferencesService {
     values: VisualEffectsSetting.values,
     defaultValue: VisualEffectsSetting.auto,
   );
-  static const ambientLighting = BoolPref('ambient_lighting');
+  /// Light around the film. Not on by itself on a TV: whether its chip can
+  /// spare the drawing differs from one to the next.
+  static const ambientLighting = BoolPref('ambient_lighting', defaultValueProvider: _ambientLightingByDefault);
+  static bool _ambientLightingByDefault() => !PlatformDetector.isTV() && !DevicePerformance.isReduced;
   static const audioPassthrough = _AudioPassthroughPref();
   static const audioNormalization = BoolPref('audio_normalization');
 

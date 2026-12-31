@@ -890,7 +890,7 @@
     "subtitleUnavailableFallback": "Não foi possível carregar as legendas selecionadas — a reprodução continuará sem legendas",
     "pipButton": "Modo Picture-in-Picture",
     "aspectRatioButton": "Proporção",
-    "ambientLighting": "Iluminação ambiente",
+    "ambientLighting": "Luz em volta da imagem",
     "fullscreenButton": "Entrar em tela cheia",
     "exitFullscreenButton": "Sair da tela cheia",
     "alwaysOnTopButton": "Sempre no topo",

@@ -62,24 +62,91 @@ void main() {
     expect(player.commands, isEmpty);
   });
 
-  test('a swapped picture re-points subtitle placement without touching the frame fill', () async {
+  test('a picture of another shape gets its own light, over a plain letterbox in between', () async {
     final player = _AmbientPlayer();
     final service = AmbientLightingService(player);
 
     await service.enable(16 / 9);
     player.propertyWrites.clear();
-    await service.updateVideoAspect(2.39);
+    await service.enable(2.39);
 
-    expect(player.propertyWrites, [('sub-video-rect-aspect', '2.39')]);
+    expect(player.propertyWrites, [
+      ('keepaspect', 'yes'),
+      ('sub-video-rect-aspect', 'no'),
+      ('sub-video-rect-aspect', '2.39'),
+      ('keepaspect', 'no'),
+    ]);
+    final [first, removed, second] = player.commands;
+    expect(removed, ['change-list', 'glsl-shaders', 'remove', first.last]);
+    expect(File(second.last).readAsStringSync(), contains('#define ASPECT 2.39000000\n'));
+    expect(File(second.last).readAsStringSync(), isNot(contains('#define ASPECT @')));
   });
 
-  test('the subtitle placement refresh is inert while ambient lighting is off', () async {
+  test('the same picture again changes nothing', () async {
     final player = _AmbientPlayer();
     final service = AmbientLightingService(player);
 
-    await service.updateVideoAspect(2.39);
+    await service.enable(2.39);
+    player.propertyWrites.clear();
+    player.commands.clear();
+    await service.enable(2.39);
 
     expect(player.propertyWrites, isEmpty);
+    expect(player.commands, isEmpty);
+  });
+
+  test('off and on again right away ends up on', () async {
+    final player = _AmbientPlayer();
+    final service = AmbientLightingService(player);
+
+    await service.enable(2.39);
+    await Future.wait([service.disable(), service.enable(2.39)]);
+
+    expect(service.isEnabled, isTrue);
+    expect(player.propertyWrites.last, ('keepaspect', 'no'));
+  });
+
+  test('a driver that cannot run the light gets black bars for good', () async {
+    final player = _AmbientPlayer();
+    final service = AmbientLightingService(player);
+
+    await service.enable(2.39);
+    await service.giveUp();
+
+    expect(service.isEnabled, isFalse);
+    expect(service.isSupported, isFalse);
+    expect(player.propertyWrites, contains(('keepaspect', 'yes')));
+
+    player.propertyWrites.clear();
+    await service.enable(2.39);
+    expect(player.propertyWrites, isEmpty);
+  });
+
+  test('knows a broken shader from what the player says about other things', () {
+    const broken = AmbientLightingService.tellsOfBrokenShader;
+    // As mpv 0.41 says it with each of its two renderers.
+    expect(broken('vo/gpu-next/libplacebo', 'shader compile log (status=0):'), isTrue);
+    expect(broken('vo/gpu-next/libplacebo', 'Failed creating render pass for dispatch'), isTrue);
+    expect(broken('libmpv_render', 'fragment shader compile log (status=0):'), isTrue);
+
+    expect(broken('libmpv_render', 'fragment shader compile log (status=1):'), isFalse);
+    expect(broken('ffmpeg/video', 'h264: failed creating pass'), isFalse);
+    expect(broken('vo/gpu-next', 'Failed presenting frame'), isFalse);
+  });
+
+  test('where the film has a surface of its own the app paints, and the player is left alone', () async {
+    final player = _AmbientPlayer();
+    final service = AmbientLightingService(player, paints: true);
+
+    expect(service.isSupported, isTrue);
+    await service.enable(2.39);
+    expect(service.isEnabled, isTrue);
+    expect(service.paintedAspect.value, 2.39);
+
+    await service.disable();
+    expect(service.paintedAspect.value, isNull);
+    expect(player.propertyWrites, isEmpty);
+    expect(player.commands, isEmpty);
   });
 }
 

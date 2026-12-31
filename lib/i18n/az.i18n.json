@@ -890,7 +890,7 @@
     "subtitleUnavailableFallback": "Seçilmiş altyazı yüklənə bilmədi — altyazısız davam edilir",
     "pipButton": "Pəncərə daxilində pəncərə rejimi",
     "aspectRatioButton": "Tərəf nisbəti",
-    "ambientLighting": "Ətraf işıqlandırması",
+    "ambientLighting": "Görüntünün ətrafında işıq",
     "fullscreenButton": "Tam ekrana keç",
     "exitFullscreenButton": "Tam ekrandan çıx",
     "alwaysOnTopButton": "Həmişə üstə",

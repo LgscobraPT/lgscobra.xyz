@@ -890,7 +890,7 @@
     "subtitleUnavailableFallback": "A kiválasztott feliratot nem sikerült betölteni — folytatás felirat nélkül",
     "pipButton": "Kép a képben mód",
     "aspectRatioButton": "Méretarány",
-    "ambientLighting": "Környezeti megvilágítás",
+    "ambientLighting": "Fény a kép körül",
     "fullscreenButton": "Teljes képernyős mód bekapcsolása",
     "exitFullscreenButton": "Teljes képernyős mód kikapcsolása",
     "alwaysOnTopButton": "Mindig legfelül",

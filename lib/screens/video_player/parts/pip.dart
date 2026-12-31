@@ -163,6 +163,7 @@ extension _VideoPlayerPipMethods on VideoPlayerScreenState {
     if (_pipFiltersPrepared) return;
     _pipFiltersPrepared = true;
     _videoFilterManager?.enterPipMode();
+    unawaited(_visualEffects.syncAmbientLighting());
   }
 
   void _restorePipFiltersAfterExit() {
@@ -177,12 +178,8 @@ extension _VideoPlayerPipMethods on VideoPlayerScreenState {
       return;
     }
 
-    final restoreAmbient = filterManager.hadAmbientLightingBeforePip;
     filterManager.exitPipMode();
-    if (restoreAmbient) {
-      filterManager.clearPipAmbientLightingFlag();
-      unawaited(_visualEffects.restoreAmbientLighting());
-    }
+    unawaited(_visualEffects.syncAmbientLighting());
     _pipFiltersPrepared = false;
   }
 

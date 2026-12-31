@@ -378,7 +378,6 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
     }
     if (!mounted || _shuttingDown) return;
 
-    _visualEffects.disarmAmbientRestore();
     final ambientLightingService = _ambientLightingService;
     _ambientLightingService = null;
     if (ambientLightingService != null) {
@@ -391,7 +390,6 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
     if (!mounted || _shuttingDown) return;
     _shaderService?.ambientLightingService = null;
     _shaderService = null;
-    _videoFilterManager?.ambientLightingService = null;
     _videoFilterManager?.dispose();
     _videoFilterManager = null;
     _pipFiltersPrepared = false;

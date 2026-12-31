@@ -235,6 +235,7 @@ open class MpvPlayerPlugin(
       "command" -> handleCommand(call, result)
       "setVisible" -> handleSetVisible(call, result)
       "updateFrame" -> handleUpdateFrame(result)
+      "readPicture" -> handleReadPicture(call, result)
       "setVideoFrameRate" -> handleSetVideoFrameRate(call, result)
       "clearVideoFrameRate" -> handleClearVideoFrameRate(result)
       "holdVideoDecoder" -> handleHoldVideoDecoder(call, result)
@@ -611,6 +612,15 @@ open class MpvPlayerPlugin(
 
     playerCore?.setVisible(visible)
     result.success(null)
+  }
+
+  private fun handleReadPicture(call: MethodCall, result: MethodChannel.Result) {
+    val aspect = call.argument<Double>("aspect")
+    val columns = call.argument<Int>("columns")
+    val rows = call.argument<Int>("rows")
+    val core = playerCore
+    if (core == null || aspect == null || columns == null || rows == null) return result.success(null)
+    core.readPicture(aspect, columns, rows, result::success)
   }
 
   private fun handleUpdateFrame(result: MethodChannel.Result) {

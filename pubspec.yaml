@@ -167,6 +167,7 @@ flutter:
     - assets/shaders/nvscaler/
     - assets/shaders/artcnn/
     - assets/shaders/anime4k/
+    - assets/shaders/glow/
     - assets/trailer/
     - assets/player_icons/
     - assets/rating_icons/

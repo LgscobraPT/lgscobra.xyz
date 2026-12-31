@@ -890,7 +890,7 @@
     "subtitleUnavailableFallback": "Impossible de charger les sous-titres sélectionnés — poursuite de la lecture sans sous-titres",
     "pipButton": "Mode image dans l’image",
     "aspectRatioButton": "Format d'image",
-    "ambientLighting": "Éclairage ambiant",
+    "ambientLighting": "Lueur autour de l’image",
     "fullscreenButton": "Passer en mode plein écran",
     "exitFullscreenButton": "Quitter le mode plein écran",
     "alwaysOnTopButton": "Toujours au premier plan",

@@ -187,6 +187,31 @@ void main() {
     expect(SettingsService.instance.read(SettingsService.audioOutputDevice), 'pipewire');
   }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
+  testWidgets('zoom goes on from the last step while the player rebuilds the sheet', (tester) async {
+    final zooms = <double>[];
+    // The sheet is handed the state it was opened with, again and again.
+    final state = TrackControlsState(canControl: true, onVideoZoomChanged: zooms.add);
+    Future<void> rebuild() => tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(extensions: const [testMonoTokensAnimated]),
+        home: Scaffold(
+          body: VideoSettingsSheet(player: _FakeSettingsPlayer(), supportsHdrControl: false, trackControlsState: state),
+        ),
+      ),
+    );
+    await rebuild();
+    await _openTab(tester, t.videoSettings.picture);
+
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.byIcon(Symbols.add_rounded));
+      await rebuild();
+      await tester.pumpAndSettle();
+    }
+
+    expect(zooms, [1.1, 1.2]);
+    expect(find.text('120%'), findsOneWidget);
+  });
+
   testWidgets('localizes every ASS subtitle override enum label', (tester) async {
     LocaleSettings.setLocaleSync(AppLocale.ru);
     await tester.pumpWidget(

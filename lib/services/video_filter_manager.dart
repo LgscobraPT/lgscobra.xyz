@@ -7,7 +7,6 @@ import '../media/video_zoom.dart';
 import '../mpv/mpv.dart';
 
 import '../utils/app_logger.dart';
-import 'ambient_lighting_service.dart';
 
 /// Manages video filtering, aspect ratio modes, and subtitle positioning for video playback.
 ///
@@ -16,7 +15,7 @@ import 'ambient_lighting_service.dart';
 /// - Video cropping calculations for fill screen mode
 /// - Subtitle positioning adjustments based on crop parameters
 /// - Debounced video filter updates on resize events
-/// - Ambient-lighting-friendly reset to contain mode
+/// - Reset to contain mode, which the light around the film needs
 class VideoFilterManager {
   static const double zoomStep = 0.01;
 
@@ -60,11 +59,8 @@ class VideoFilterManager {
   /// Store the zoom level before entering PiP so it can be restored
   double? _prePipZoomScale;
 
-  /// Store whether ambient lighting was active before entering PiP
-  bool? _prePipAmbientLighting;
-
-  /// Ambient lighting service reference, disabled for PiP and restored after it.
-  AmbientLightingService? ambientLightingService;
+  /// Whether the film is in (or on its way to) the small window.
+  bool _inPip = false;
 
   /// Custom video zoom layered on top of the selected fit mode.
   double _zoomScale;
@@ -113,6 +109,10 @@ class VideoFilterManager {
 
   Size? get playerSize => _playerSize;
 
+  /// Whether the whole picture is shown at its natural size, with black bars
+  /// where its shape is not the window's.
+  bool get leavesBars => !_inPip && _boxFitMode == 0 && _zoomScale == 1.0;
+
   static double normalizeZoomScale(double scale) {
     final clamped = scale.clamp(minimumVideoZoom, maximumVideoZoom).toDouble();
     final percent = (clamped * 100).round();
@@ -151,7 +151,7 @@ class VideoFilterManager {
     updateVideoFilter();
   }
 
-  /// Reset to contain mode (mode 0). Used when enabling ambient lighting.
+  /// Reset to contain mode (mode 0). Used when the viewer turns the light around the film on.
   void resetToContain() {
     if (_boxFitMode != 0 || (_zoomScale - 1.0).abs() > 0.0001) {
       _boxFitMode = 0;
@@ -162,11 +162,7 @@ class VideoFilterManager {
 
   /// Force contain mode for PiP (no cropping/stretching)
   void enterPipMode() {
-    // Disable ambient lighting for PiP — it wastes space on blurred borders
-    if (ambientLightingService?.isEnabled == true) {
-      _prePipAmbientLighting = true;
-      ambientLightingService!.disable();
-    }
+    _inPip = true;
     if (_boxFitMode != 0) {
       _prePipBoxFitMode = _boxFitMode;
       _boxFitMode = 0; // Contain mode
@@ -182,6 +178,7 @@ class VideoFilterManager {
 
   /// Restore previous mode when exiting PiP
   void exitPipMode() {
+    _inPip = false;
     var shouldUpdate = false;
     if (_prePipBoxFitMode != null) {
       _boxFitMode = _prePipBoxFitMode!;
@@ -194,13 +191,6 @@ class VideoFilterManager {
       shouldUpdate = true;
     }
     if (shouldUpdate) updateVideoFilter();
-  }
-
-  /// Whether ambient lighting was active before entering PiP
-  bool get hadAmbientLightingBeforePip => _prePipAmbientLighting == true;
-
-  void clearPipAmbientLightingFlag() {
-    _prePipAmbientLighting = null;
   }
 
   void updatePlayerSize(Size size) {

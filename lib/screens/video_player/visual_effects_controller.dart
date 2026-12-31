@@ -15,7 +15,7 @@ import '../../services/video_filter_manager.dart';
 import '../../utils/app_logger.dart';
 import '../../widgets/video_controls/widgets/player_toast_indicator.dart';
 
-/// Shader presets, ambient lighting, and video zoom/boxfit for the player
+/// Shader presets, the light around the film, and video zoom/boxfit for the player
 /// screen.
 ///
 /// Plain State-owned helper. The shader, ambient-lighting, and video-filter
@@ -81,69 +81,78 @@ class VisualEffectsController {
     return w / h;
   }
 
-  /// Enable ambient lighting for the current picture.
-  /// Returns false when the picture aspect cannot be determined yet.
-  Future<bool> _enableAmbientLighting(AmbientLightingService ambientLighting, ShaderProvider shaderProvider) async {
-    final videoAspect = await _readVideoAspect();
-    if (videoAspect == null) return false;
+  /// Whether the viewer wants light around the film. It shows where there are
+  /// black bars to light, see [syncAmbientLighting].
+  bool get wantsAmbientLighting => SettingsService.instance.read(SettingsService.ambientLighting);
 
-    // Clear shaders — ambient lighting and shaders are mutually exclusive
-    if (shaderProvider.isShaderEnabled) {
-      await _shaderService()!.applyPreset(ShaderPreset.none);
-      shaderProvider.setCurrentPreset(ShaderPreset.none);
+  /// The picture's own shape. Null until it is read, and again once it may be
+  /// another one.
+  double? _pictureAspect;
+
+  /// Bars thinner than this share of the window are not worth a light.
+  static const double _thinnestBars = 0.015;
+
+  /// In-progress [syncAmbientLighting]; concurrent callers mark it dirty and
+  /// share it.
+  Future<void>? _ambientSync;
+  bool _ambientDirty = false;
+
+  /// Brings the light around the film in line with what is on screen: on while
+  /// it is wanted and the picture leaves black bars, off when it is zoomed,
+  /// cropped, stretched or in the small window. Call it after any of that
+  /// changed.
+  Future<void> syncAmbientLighting() {
+    _ambientDirty = true;
+    return _ambientSync ??= _runAmbientSync().whenComplete(() => _ambientSync = null);
+  }
+
+  Future<void> _runAmbientSync() async {
+    while (_ambientDirty) {
+      _ambientDirty = false;
+      final service = _ambientLighting();
+      if (service == null || !_isMounted()) return;
+      final aspect = service.isSupported ? await _aspectToLight() : null;
+      // Something changed while the player was asked.
+      if (_ambientDirty) continue;
+      aspect == null ? await service.disable() : await service.enable(aspect);
     }
-
-    // Force contain mode when enabling ambient lighting
-    _filterManager()?.resetToContain();
-
-    await ambientLighting.enable(videoAspect);
-    return true;
   }
 
-  /// Restore ambient lighting from persisted setting
-  Future<void> restoreAmbientLighting() async {
-    if (!_isMounted()) return;
-
-    final shaderProvider = _shaderProvider();
-    final settings = await SettingsService.getInstance();
-    if (!_isMounted()) return;
-    if (!settings.read(SettingsService.ambientLighting)) return;
-
-    final ambientLighting = _ambientLighting();
-    if (ambientLighting == null || !ambientLighting.isSupported) return;
-
-    if (!await _enableAmbientLighting(ambientLighting, shaderProvider)) return;
-    if (_isMounted()) _requestRebuild();
+  /// The picture's shape, or null where there is nothing to light.
+  Future<double?> _aspectToLight() async {
+    if (!_hadFirstFrame || !wantsAmbientLighting) return null;
+    final filters = _filterManager();
+    if (filters == null || !filters.leavesBars) return null;
+    if (_pictureAspect == null) {
+      // Stretching rewrites the shape mpv reports; wait until that is undone.
+      await filters.updateVideoFilter();
+      _pictureAspect = await _readVideoAspect();
+    }
+    final aspect = _pictureAspect;
+    final window = filters.playerSize;
+    if (aspect == null || window == null || window.isEmpty) return null;
+    final shape = aspect / (window.width / window.height);
+    return 1 - (shape < 1 ? shape : 1 / shape) >= _thinnestBars ? aspect : null;
   }
 
-  /// Whether the start flow armed the restore [onFirstFrame] runs.
-  bool _ambientRestoreArmed = false;
+  /// The driver could not run what lights the bars.
+  void onPlayerLog(String prefix, String text) {
+    final service = _ambientLighting();
+    if (service == null || !service.isEnabled || !AmbientLightingService.tellsOfBrokenShader(prefix, text)) return;
+    unawaited(service.giveUp());
+  }
+
+  bool _hadFirstFrame = false;
 
   /// The pass in flight for the current first frame; concurrent first-frame
   /// callers await the same one.
   Future<void>? _firstFramePass;
 
-  /// Arm the persisted-setting restore for this playback attempt's first
-  /// frame.
-  ///
-  /// `dwidth`/`dheight` only exist once mpv has pushed a decoded frame to
-  /// the VO, which is after the start flow's hooks run: restoring there read
-  /// null and silently never applied the setting. The first-frame latch
-  /// consumes the arm exactly once — a later in-place reload must not
-  /// re-enable an effect the viewer switched off through a zoom or box-fit
-  /// change, which never persist.
-  void armAmbientRestore() => _ambientRestoreArmed = true;
-
-  /// A failed attempt's arm must not fire on its successor's first frame.
-  void disarmAmbientRestore() => _ambientRestoreArmed = false;
-
   /// Everything that needs the picture mpv presents, run at each item's first
   /// frame — the initial start and every in-place swap — and awaited by the
   /// first-frame latch before that frame is revealed:
   ///
-  /// - the armed ambient-lighting restore (start only);
-  /// - otherwise, with ambient lighting on, the picture aspect that places
-  ///   subtitles, which a swapped item may have changed;
+  /// - the light around the film, whose shape a swapped item may have changed;
   /// - the NVScaler HDR skip, decided against this item's colour params
   ///   instead of the previous file's or none at all.
   ///
@@ -155,25 +164,14 @@ class VisualEffectsController {
 
   Future<void> _runFirstFramePass() async {
     try {
-      if (_ambientRestoreArmed) {
-        _ambientRestoreArmed = false;
-        await restoreAmbientLighting();
-      } else {
-        await _refreshAmbientVideoAspect();
-      }
+      _hadFirstFrame = true;
+      _pictureAspect = null;
+      await syncAmbientLighting();
       await _reapplyShaderForContent();
     } catch (e, st) {
       // Never hold the reveal over an effect.
       appLogger.w('Visual effects: first-frame pass failed', error: e, stackTrace: st);
     }
-  }
-
-  Future<void> _refreshAmbientVideoAspect() async {
-    final ambientLighting = _ambientLighting();
-    if (ambientLighting == null || !ambientLighting.isEnabled) return;
-    final videoAspect = await _readVideoAspect();
-    if (videoAspect == null) return;
-    await ambientLighting.updateVideoAspect(videoAspect);
   }
 
   Future<void> _reapplyShaderForContent() async {
@@ -184,10 +182,10 @@ class VisualEffectsController {
 
   /// Applies the BoxFit mode the viewer picked: 0 contain, 1 cover, 2 fill.
   void chooseBoxFitMode(int mode) {
-    // Disable ambient lighting when switching boxfit modes
-    // (cover/fill change the video rect, making the baked-in shader incorrect)
-    _ambientLighting()?.disable();
+    // Off first: it would light a picture that has just taken another shape.
+    if (mode != 0) unawaited(_ambientLighting()?.disable());
     _filterManager()?.chooseBoxFitMode(mode);
+    unawaited(syncAmbientLighting());
     _requestRebuild();
   }
 
@@ -205,8 +203,9 @@ class VisualEffectsController {
     final filterManager = _filterManager();
     if (filterManager == null) return 1.0;
 
-    _ambientLighting()?.disable();
+    if (VideoFilterManager.normalizeZoomScale(zoomScale) != 1.0) unawaited(_ambientLighting()?.disable());
     final next = filterManager.setZoomScale(zoomScale);
+    unawaited(syncAmbientLighting());
     _persistZoom(next);
     if (showToast) _showZoomToast(next);
     if (_isMounted()) _requestRebuild();
@@ -218,6 +217,7 @@ class VisualEffectsController {
   void commitPinchZoom() {
     final zoomScale = _filterManager()?.zoomScale;
     if (zoomScale == null) return;
+    unawaited(syncAmbientLighting());
     _showZoomToast(zoomScale);
     _persistZoom(zoomScale);
   }
@@ -236,22 +236,14 @@ class VisualEffectsController {
     setZoom(1.0);
   }
 
-  /// Toggle ambient lighting effect on/off
+  /// Turns the light around the film on or off, from now on.
   Future<void> toggleAmbientLighting() async {
-    final ambientLighting = _ambientLighting();
-    if (ambientLighting == null || !ambientLighting.isSupported) return;
-    final shaderProvider = _shaderProvider();
-
-    if (ambientLighting.isEnabled) {
-      await ambientLighting.disable();
-    } else {
-      if (!await _enableAmbientLighting(ambientLighting, shaderProvider)) return;
-    }
-
-    // Persist ambient lighting state
+    final wanted = !wantsAmbientLighting;
     final settings = await SettingsService.getInstance();
-    unawaited(settings.write(SettingsService.ambientLighting, ambientLighting.isEnabled));
-
+    await settings.write(SettingsService.ambientLighting, wanted);
+    // Turning it on should show it.
+    if (wanted) _filterManager()?.resetToContain();
+    await syncAmbientLighting();
     if (_isMounted()) _requestRebuild();
   }
 }

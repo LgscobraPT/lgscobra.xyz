@@ -890,7 +890,7 @@
     "subtitleUnavailableFallback": "選択した字幕を読み込めませんでした — 字幕なしで再生を続けます",
     "pipButton": "ピクチャーインピクチャーモード",
     "aspectRatioButton": "アスペクト比",
-    "ambientLighting": "アンビエントライティング",
+    "ambientLighting": "映像のまわりの光",
     "fullscreenButton": "フルスクリーンに入る",
     "exitFullscreenButton": "フルスクリーンを終了",
     "alwaysOnTopButton": "常に前面に表示",

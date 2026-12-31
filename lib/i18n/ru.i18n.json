@@ -896,7 +896,7 @@
     "subtitleUnavailableFallback": "Не удалось загрузить выбранные субтитры — воспроизведение продолжится без субтитров",
     "pipButton": "Режим «картинка в картинке»",
     "aspectRatioButton": "Соотношение сторон",
-    "ambientLighting": "Фоновая подсветка",
+    "ambientLighting": "Свечение вокруг картинки",
     "fullscreenButton": "Полноэкранный режим",
     "exitFullscreenButton": "Выйти из полноэкранного режима",
     "alwaysOnTopButton": "Всегда поверх",

@@ -890,7 +890,7 @@
     "subtitleUnavailableFallback": "No se pudieron cargar los subtítulos seleccionados — continuando sin subtítulos",
     "pipButton": "Modo de imagen en imagen",
     "aspectRatioButton": "Relación de aspecto",
-    "ambientLighting": "Iluminación ambiental",
+    "ambientLighting": "Luz alrededor de la imagen",
     "fullscreenButton": "Entrar en pantalla completa",
     "exitFullscreenButton": "Salir de pantalla completa",
     "alwaysOnTopButton": "Siempre visible",
