@@ -3226,5 +3226,12 @@
       "name": "",
       "how": ""
     }
+  },
+  "opening": {
+    "title": "Kirish animatsiyasi",
+    "withSound": "Ovoz bilan",
+    "silent": "Ovozsiz",
+    "off": "Oʻchirilgan",
+    "watch": "Kirish animatsiyasini koʻrish"
   }
 }

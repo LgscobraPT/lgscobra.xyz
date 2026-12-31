@@ -3226,5 +3226,12 @@
       "name": "",
       "how": ""
     }
+  },
+  "opening": {
+    "title": "Öppning",
+    "withSound": "Med ljud",
+    "silent": "Utan ljud",
+    "off": "Av",
+    "watch": "Visa öppningen"
   }
 }

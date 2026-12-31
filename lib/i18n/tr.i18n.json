@@ -3226,5 +3226,12 @@
       "name": "",
       "how": ""
     }
+  },
+  "opening": {
+    "title": "Açılış",
+    "withSound": "Sesli",
+    "silent": "Sessiz",
+    "off": "Kapalı",
+    "watch": "Açılışı izle"
   }
 }

@@ -37,6 +37,7 @@ import '../models/audio_channel_limit.dart';
 import '../models/audio_quality_preset.dart';
 import '../models/transcode_quality_preset.dart';
 import '../navigation/navigation_tabs.dart';
+import '../opening/opening_mode.dart';
 import '../utils/platform_detector.dart';
 import 'trackers/tracker_constants.dart';
 import '../profiles/profile.dart';
@@ -901,6 +902,13 @@ class SettingsService extends BaseSharedPreferencesService {
     defaultValue: NavigationTabId.discover,
   );
 
+  /// The app's own opening when it starts, see lib/opening/.
+  static const openingMode = EnumPref<OpeningMode>(
+    'opening',
+    values: OpeningMode.values,
+    defaultValue: OpeningMode.withSound,
+  );
+
   /// Whether the Explore tab (Plex Discover / tracker catalog rows) is shown
   /// at all. UI-only: catalog sources stay connected so watchlist surfaces
   /// keep working while the tab is hidden.
@@ -1583,6 +1591,7 @@ class SettingsService extends BaseSharedPreferencesService {
     specialsOrdering,
     useExoPlayer,
     startupSection,
+    openingMode,
     showExploreTab,
     alwaysKeepSidebarOpen,
     librariesSectionExpanded,

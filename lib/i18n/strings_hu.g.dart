@@ -101,6 +101,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$hu timePick = _Translations$timePick$hu._(_root);
 	@override late final _Translations$swipe$hu swipe = _Translations$swipe$hu._(_root);
 	@override late final _Translations$finishLine$hu finishLine = _Translations$finishLine$hu._(_root);
+	@override late final _Translations$opening$hu opening = _Translations$opening$hu._(_root);
 }
 
 // Path: cinema
@@ -2664,6 +2665,20 @@ class _Translations$finishLine$hu extends Translations$finishLine$en {
 	@override String get usualPace => 'Vissza a saját tempómhoz';
 	@override String get setting => 'Mikor fejezel be egy sorozatot';
 	@override String get settingDescription => 'Mutassa a sorozat oldalán, mikor fejezed be és mennyi idő van hátra';
+}
+
+// Path: opening
+class _Translations$opening$hu extends Translations$opening$en {
+	_Translations$opening$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Nyitóanimáció';
+	@override String get withSound => 'Hanggal';
+	@override String get silent => 'Hang nélkül';
+	@override String get off => 'Ki';
+	@override String get watch => 'Nyitóanimáció megtekintése';
 }
 
 // Path: appIcon.names
@@ -6070,6 +6085,11 @@ extension on TranslationsHu {
 			'finishLine.usualPace' => 'Vissza a saját tempómhoz',
 			'finishLine.setting' => 'Mikor fejezel be egy sorozatot',
 			'finishLine.settingDescription' => 'Mutassa a sorozat oldalán, mikor fejezed be és mennyi idő van hátra',
+			'opening.title' => 'Nyitóanimáció',
+			'opening.withSound' => 'Hanggal',
+			'opening.silent' => 'Hang nélkül',
+			'opening.off' => 'Ki',
+			'opening.watch' => 'Nyitóanimáció megtekintése',
 			_ => null,
 		};
 	}

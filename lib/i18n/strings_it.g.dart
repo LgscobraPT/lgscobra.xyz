@@ -101,6 +101,7 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$it timePick = _Translations$timePick$it._(_root);
 	@override late final _Translations$swipe$it swipe = _Translations$swipe$it._(_root);
 	@override late final _Translations$finishLine$it finishLine = _Translations$finishLine$it._(_root);
+	@override late final _Translations$opening$it opening = _Translations$opening$it._(_root);
 }
 
 // Path: cinema
@@ -2664,6 +2665,20 @@ class _Translations$finishLine$it extends Translations$finishLine$en {
 	@override String get usualPace => 'Torna al mio ritmo';
 	@override String get setting => 'Quando finisci una serie';
 	@override String get settingDescription => 'Mostra nella pagina della serie quando la finisci e quanto manca';
+}
+
+// Path: opening
+class _Translations$opening$it extends Translations$opening$en {
+	_Translations$opening$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Apertura';
+	@override String get withSound => 'Con audio';
+	@override String get silent => 'Senza audio';
+	@override String get off => 'Disattivata';
+	@override String get watch => 'Guarda l\'apertura';
 }
 
 // Path: appIcon.names
@@ -6070,6 +6085,11 @@ extension on TranslationsIt {
 			'finishLine.usualPace' => 'Torna al mio ritmo',
 			'finishLine.setting' => 'Quando finisci una serie',
 			'finishLine.settingDescription' => 'Mostra nella pagina della serie quando la finisci e quanto manca',
+			'opening.title' => 'Apertura',
+			'opening.withSound' => 'Con audio',
+			'opening.silent' => 'Senza audio',
+			'opening.off' => 'Disattivata',
+			'opening.watch' => 'Guarda l\'apertura',
 			_ => null,
 		};
 	}

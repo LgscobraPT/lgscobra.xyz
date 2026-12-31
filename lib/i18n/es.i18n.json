@@ -3226,5 +3226,12 @@
       "name": "",
       "how": ""
     }
+  },
+  "opening": {
+    "title": "Intro",
+    "withSound": "Con sonido",
+    "silent": "Sin sonido",
+    "off": "Desactivada",
+    "watch": "Ver la intro"
   }
 }

@@ -101,6 +101,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$tr timePick = _Translations$timePick$tr._(_root);
 	@override late final _Translations$swipe$tr swipe = _Translations$swipe$tr._(_root);
 	@override late final _Translations$finishLine$tr finishLine = _Translations$finishLine$tr._(_root);
+	@override late final _Translations$opening$tr opening = _Translations$opening$tr._(_root);
 }
 
 // Path: cinema
@@ -2664,6 +2665,20 @@ class _Translations$finishLine$tr extends Translations$finishLine$en {
 	@override String get usualPace => 'Kendi tempoma dön';
 	@override String get setting => 'Bir diziyi ne zaman bitirirsin';
 	@override String get settingDescription => 'Dizi sayfasında ne zaman bitireceğini ve ne kadar kaldığını göster';
+}
+
+// Path: opening
+class _Translations$opening$tr extends Translations$opening$en {
+	_Translations$opening$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Açılış';
+	@override String get withSound => 'Sesli';
+	@override String get silent => 'Sessiz';
+	@override String get off => 'Kapalı';
+	@override String get watch => 'Açılışı izle';
 }
 
 // Path: appIcon.names
@@ -6070,6 +6085,11 @@ extension on TranslationsTr {
 			'finishLine.usualPace' => 'Kendi tempoma dön',
 			'finishLine.setting' => 'Bir diziyi ne zaman bitirirsin',
 			'finishLine.settingDescription' => 'Dizi sayfasında ne zaman bitireceğini ve ne kadar kaldığını göster',
+			'opening.title' => 'Açılış',
+			'opening.withSound' => 'Sesli',
+			'opening.silent' => 'Sessiz',
+			'opening.off' => 'Kapalı',
+			'opening.watch' => 'Açılışı izle',
 			_ => null,
 		};
 	}

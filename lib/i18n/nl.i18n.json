@@ -3226,5 +3226,12 @@
       "name": "",
       "how": ""
     }
+  },
+  "opening": {
+    "title": "Opening",
+    "withSound": "Met geluid",
+    "silent": "Zonder geluid",
+    "off": "Uit",
+    "watch": "Opening bekijken"
   }
 }

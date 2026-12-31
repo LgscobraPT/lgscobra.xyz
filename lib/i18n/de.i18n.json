@@ -3226,5 +3226,12 @@
       "name": "",
       "how": ""
     }
+  },
+  "opening": {
+    "title": "Vorspann",
+    "withSound": "Mit Ton",
+    "silent": "Ohne Ton",
+    "off": "Aus",
+    "watch": "Vorspann ansehen"
   }
 }

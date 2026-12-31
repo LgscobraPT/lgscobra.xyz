@@ -22,6 +22,7 @@ import 'connection/connection_bootstrap.dart';
 import 'connection/connection_registry.dart';
 import 'navigation/profile_navigation_scope.dart';
 import 'navigation/profile_session_screen.dart';
+import 'opening/app_opening.dart';
 import 'profiles/active_profile_binder.dart';
 import 'profiles/active_profile_provider.dart';
 import 'profiles/profile.dart';
@@ -203,24 +204,26 @@ void _bootstrapApp() {
 
   AndroidExitDiagnostics.markStartupPhase(AndroidStartupPhase.runApp);
   runApp(
-    StartupBootstrap<_StartupDependencies>(
-      initialize: _initializeApplication,
-      buildApp: (context, dependencies) => MainApp(
-        settings: dependencies.settings,
-        storage: dependencies.storage,
-        appDatabase: dependencies.appDatabase,
-        databaseRecoveryOutcome: dependencies.databaseRecoveryOutcome,
+    AppOpening(
+      child: StartupBootstrap<_StartupDependencies>(
+        initialize: _initializeApplication,
+        buildApp: (context, dependencies) => MainApp(
+          settings: dependencies.settings,
+          storage: dependencies.storage,
+          appDatabase: dependencies.appDatabase,
+          databaseRecoveryOutcome: dependencies.databaseRecoveryOutcome,
+        ),
+        discard: (dependencies) => dependencies.appDatabase.close(),
+        onCommitted: (dependencies) => _startNonessentialInitialization(dependencies.settings),
+        lightTheme: monoTheme(MonoPalette.light),
+        darkTheme: monoTheme(MonoPalette.dark),
+        resolveTheme: _resolveStartupTheme,
+        // Android runs the Flutter surface in transparent mode over a window
+        // whose background PlezyActivity already restored, so the loading frame
+        // can leave the launch screen on display. Every other platform composites
+        // opaquely and has nothing behind Flutter worth showing.
+        transparentWhileLoading: Platform.isAndroid,
       ),
-      discard: (dependencies) => dependencies.appDatabase.close(),
-      onCommitted: (dependencies) => _startNonessentialInitialization(dependencies.settings),
-      lightTheme: monoTheme(MonoPalette.light),
-      darkTheme: monoTheme(MonoPalette.dark),
-      resolveTheme: _resolveStartupTheme,
-      // Android runs the Flutter surface in transparent mode over a window
-      // whose background PlezyActivity already restored, so the loading frame
-      // can leave the launch screen on display. Every other platform composites
-      // opaquely and has nothing behind Flutter worth showing.
-      transparentWhileLoading: Platform.isAndroid,
     ),
   );
 }
@@ -810,6 +813,7 @@ class _StartupBootstrapState<T> extends State<StartupBootstrap<T>> {
       // `flushPendingStartupFailure` once it is up — on the retry below, or on
       // the next launch.
       if (!mounted || generation != _generation) return;
+      AppOpening.dismiss();
       setState(() {
         _failure = failure;
         _failureError = error;
@@ -2028,7 +2032,7 @@ class _AppShell extends StatelessWidget {
                     darkTheme: themeProvider.darkTheme,
                     themeMode: themeProvider.materialThemeMode,
                     navigatorKey: rootNavigatorKey,
-                    navigatorObservers: [BackKeySuppressorObserver()],
+                    navigatorObservers: [BackKeySuppressorObserver(), OpeningObserver()],
                     home: SetupScreen(databaseRecoveryOutcome: databaseRecoveryOutcome),
                     // Siri Remote select + gamepad A report as
                     // LogicalKeyboardKey.{select,gameButtonA} which aren't
@@ -2216,6 +2220,7 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
     _enteringOffline = true;
     _setStatus(t.common.startingOfflineMode);
     await context.read<DownloadProvider>().ensureInitialized();
+    await AppOpening.calm();
     if (!mounted) return;
     AndroidExitDiagnostics.markStartupPhase(AndroidStartupPhase.mainScreen);
     unawaited(
@@ -2427,6 +2432,8 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
 
       var bindingSucceeded = activeProfile.lastBindingSucceeded;
       if (shouldPrompt) {
+        await AppOpening.calm();
+        if (!mounted) return;
         await Navigator.of(
           context,
         ).push(MaterialPageRoute(builder: (_) => const ProfileSwitchScreen(requireSelection: true)));
@@ -2458,6 +2465,7 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
       // place). Without this the downloads list and sync-rule titles render
       // empty until something forces a later refresh.
       await downloadProvider.refreshMetadataFromCache();
+      await AppOpening.calm();
       if (!mounted) return;
 
       AndroidExitDiagnostics.markStartupPhase(AndroidStartupPhase.mainScreen);

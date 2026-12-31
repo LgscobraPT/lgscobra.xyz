@@ -3227,6 +3227,13 @@
       "how": "Watch something on Christmas Day."
     }
   },
+  "opening": {
+    "title": "Opening",
+    "withSound": "With sound",
+    "silent": "Without sound",
+    "off": "Off",
+    "watch": "Watch the opening"
+  },
   "handoff": {
     "playing": "Playing ${where}",
     "paused": "Paused ${where}",

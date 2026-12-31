@@ -101,6 +101,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$ko timePick = _Translations$timePick$ko._(_root);
 	@override late final _Translations$swipe$ko swipe = _Translations$swipe$ko._(_root);
 	@override late final _Translations$finishLine$ko finishLine = _Translations$finishLine$ko._(_root);
+	@override late final _Translations$opening$ko opening = _Translations$opening$ko._(_root);
 }
 
 // Path: cinema
@@ -2649,6 +2650,20 @@ class _Translations$finishLine$ko extends Translations$finishLine$en {
 	@override String get usualPace => '내 속도로 돌아가기';
 	@override String get setting => '시리즈를 다 보는 날';
 	@override String get settingDescription => '시리즈 페이지에 다 보는 날과 남은 시간을 표시합니다';
+}
+
+// Path: opening
+class _Translations$opening$ko extends Translations$opening$en {
+	_Translations$opening$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '오프닝';
+	@override String get withSound => '소리 켬';
+	@override String get silent => '소리 끔';
+	@override String get off => '끄기';
+	@override String get watch => '오프닝 보기';
 }
 
 // Path: appIcon.names
@@ -6053,6 +6068,11 @@ extension on TranslationsKo {
 			'finishLine.usualPace' => '내 속도로 돌아가기',
 			'finishLine.setting' => '시리즈를 다 보는 날',
 			'finishLine.settingDescription' => '시리즈 페이지에 다 보는 날과 남은 시간을 표시합니다',
+			'opening.title' => '오프닝',
+			'opening.withSound' => '소리 켬',
+			'opening.silent' => '소리 끔',
+			'opening.off' => '끄기',
+			'opening.watch' => '오프닝 보기',
 			_ => null,
 		};
 	}

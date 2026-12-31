@@ -3226,5 +3226,12 @@
       "name": "",
       "how": ""
     }
+  },
+  "opening": {
+    "title": "開場動畫",
+    "withSound": "有聲",
+    "silent": "靜音",
+    "off": "關閉",
+    "watch": "觀看開場動畫"
   }
 }

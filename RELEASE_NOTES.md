@@ -2,12 +2,21 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
-## 2.55.0
+## 2.51.0
 
+- No more spoilers: pictures and descriptions of episodes you have not watched are blurred. Point at one and it comes into focus.
+- On a phone, tap the description or hold the episode to see it. On a TV, hold OK. You can turn it off in Settings, Appearance.
 - Stop a movie or an episode on one device, and the others offer to carry on from that same second. If the app is open there, a small card slides in within a moment. If not, it is waiting when you open the app.
 - Still playing on the TV or the PC? Open the app on your phone, press "Carry on", and it stops there and goes on in your hand. "Bring it back" does the reverse.
 - Works between phones, tablets, TVs and computers with the same account, for each profile on its own. On a slow connection it may start a few seconds earlier instead of making you wait.
 - It can be turned off in Settings, Playback. Both devices need this version.
+
+## 2.50.0
+
+- The app has its own opening, with a sound made for it. A snake of light rattles across the dark and climbs into the logo, lightning strikes, and you go through the bolt into the app.
+- It takes about three and a half seconds, and the app loads underneath meanwhile. In a hurry? A click, a tap or any of the main keys skips it.
+- Settings, General, Startup: choose with sound, without sound or off, or watch it again.
+- On a phone the opening stays quiet when the phone is on silent or vibrate, and when music is playing. The sound is for Windows and Android.
 
 ## 2.49.1
 

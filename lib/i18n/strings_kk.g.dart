@@ -101,6 +101,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$kk timePick = _Translations$timePick$kk._(_root);
 	@override late final _Translations$swipe$kk swipe = _Translations$swipe$kk._(_root);
 	@override late final _Translations$finishLine$kk finishLine = _Translations$finishLine$kk._(_root);
+	@override late final _Translations$opening$kk opening = _Translations$opening$kk._(_root);
 }
 
 // Path: cinema
@@ -2664,6 +2665,20 @@ class _Translations$finishLine$kk extends Translations$finishLine$en {
 	@override String get usualPace => 'Өз қарқыныма оралу';
 	@override String get setting => 'Сериалды қашан аяқтайсың';
 	@override String get settingDescription => 'Сериал бетінде оны қашан аяқтайтыныңды және қанша қалғанын көрсету';
+}
+
+// Path: opening
+class _Translations$opening$kk extends Translations$opening$en {
+	_Translations$opening$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Кіріспе';
+	@override String get withSound => 'Дыбыспен';
+	@override String get silent => 'Дыбыссыз';
+	@override String get off => 'Өшірулі';
+	@override String get watch => 'Кіріспені көру';
 }
 
 // Path: appIcon.names
@@ -6070,6 +6085,11 @@ extension on TranslationsKk {
 			'finishLine.usualPace' => 'Өз қарқыныма оралу',
 			'finishLine.setting' => 'Сериалды қашан аяқтайсың',
 			'finishLine.settingDescription' => 'Сериал бетінде оны қашан аяқтайтыныңды және қанша қалғанын көрсету',
+			'opening.title' => 'Кіріспе',
+			'opening.withSound' => 'Дыбыспен',
+			'opening.silent' => 'Дыбыссыз',
+			'opening.off' => 'Өшірулі',
+			'opening.watch' => 'Кіріспені көру',
 			_ => null,
 		};
 	}

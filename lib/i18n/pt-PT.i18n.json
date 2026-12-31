@@ -3227,6 +3227,13 @@
       "how": "Ver alguma coisa no dia de Natal."
     }
   },
+  "opening": {
+    "title": "Abertura",
+    "withSound": "Com som",
+    "silent": "Sem som",
+    "off": "Desligada",
+    "watch": "Ver a abertura"
+  },
   "handoff": {
     "playing": "A dar ${where}",
     "paused": "Em pausa ${where}",

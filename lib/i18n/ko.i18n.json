@@ -3226,5 +3226,12 @@
       "name": "",
       "how": ""
     }
+  },
+  "opening": {
+    "title": "오프닝",
+    "withSound": "소리 켬",
+    "silent": "소리 끔",
+    "off": "끄기",
+    "watch": "오프닝 보기"
   }
 }

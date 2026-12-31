@@ -101,6 +101,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$ja timePick = _Translations$timePick$ja._(_root);
 	@override late final _Translations$swipe$ja swipe = _Translations$swipe$ja._(_root);
 	@override late final _Translations$finishLine$ja finishLine = _Translations$finishLine$ja._(_root);
+	@override late final _Translations$opening$ja opening = _Translations$opening$ja._(_root);
 }
 
 // Path: cinema
@@ -2649,6 +2650,20 @@ class _Translations$finishLine$ja extends Translations$finishLine$en {
 	@override String get usualPace => '自分のペースに戻す';
 	@override String get setting => 'シリーズを見終わる日';
 	@override String get settingDescription => 'シリーズのページに、見終わる日と残り時間を表示します';
+}
+
+// Path: opening
+class _Translations$opening$ja extends Translations$opening$en {
+	_Translations$opening$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'オープニング';
+	@override String get withSound => '音声あり';
+	@override String get silent => '音声なし';
+	@override String get off => 'オフ';
+	@override String get watch => 'オープニングを見る';
 }
 
 // Path: appIcon.names
@@ -6053,6 +6068,11 @@ extension on TranslationsJa {
 			'finishLine.usualPace' => '自分のペースに戻す',
 			'finishLine.setting' => 'シリーズを見終わる日',
 			'finishLine.settingDescription' => 'シリーズのページに、見終わる日と残り時間を表示します',
+			'opening.title' => 'オープニング',
+			'opening.withSound' => '音声あり',
+			'opening.silent' => '音声なし',
+			'opening.off' => 'オフ',
+			'opening.watch' => 'オープニングを見る',
 			_ => null,
 		};
 	}

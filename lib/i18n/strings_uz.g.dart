@@ -101,6 +101,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$uz timePick = _Translations$timePick$uz._(_root);
 	@override late final _Translations$swipe$uz swipe = _Translations$swipe$uz._(_root);
 	@override late final _Translations$finishLine$uz finishLine = _Translations$finishLine$uz._(_root);
+	@override late final _Translations$opening$uz opening = _Translations$opening$uz._(_root);
 }
 
 // Path: cinema
@@ -2664,6 +2665,20 @@ class _Translations$finishLine$uz extends Translations$finishLine$en {
 	@override String get usualPace => 'O‘z sur’atimga qaytish';
 	@override String get setting => 'Serialni qachon tugatasiz';
 	@override String get settingDescription => 'Serial sahifasida uni qachon tugatishingiz va qancha qolganini ko‘rsatish';
+}
+
+// Path: opening
+class _Translations$opening$uz extends Translations$opening$en {
+	_Translations$opening$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kirish animatsiyasi';
+	@override String get withSound => 'Ovoz bilan';
+	@override String get silent => 'Ovozsiz';
+	@override String get off => 'Oʻchirilgan';
+	@override String get watch => 'Kirish animatsiyasini koʻrish';
 }
 
 // Path: appIcon.names
@@ -6070,6 +6085,11 @@ extension on TranslationsUz {
 			'finishLine.usualPace' => 'O‘z sur’atimga qaytish',
 			'finishLine.setting' => 'Serialni qachon tugatasiz',
 			'finishLine.settingDescription' => 'Serial sahifasida uni qachon tugatishingiz va qancha qolganini ko‘rsatish',
+			'opening.title' => 'Kirish animatsiyasi',
+			'opening.withSound' => 'Ovoz bilan',
+			'opening.silent' => 'Ovozsiz',
+			'opening.off' => 'Oʻchirilgan',
+			'opening.watch' => 'Kirish animatsiyasini koʻrish',
 			_ => null,
 		};
 	}

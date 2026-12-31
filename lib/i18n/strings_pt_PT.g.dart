@@ -109,6 +109,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$finishLine$pt_PT finishLine = _Translations$finishLine$pt_PT._(_root);
 	@override late final _Translations$people$pt_PT people = _Translations$people$pt_PT._(_root);
 	@override late final _Translations$badges$pt_PT badges = _Translations$badges$pt_PT._(_root);
+	@override late final _Translations$opening$pt_PT opening = _Translations$opening$pt_PT._(_root);
 	@override late final _Translations$handoff$pt_PT handoff = _Translations$handoff$pt_PT._(_root);
 }
 
@@ -3143,6 +3144,20 @@ class _Translations$badges$pt_PT extends Translations$badges$pt {
 	@override late final _Translations$badges$finishItTomorrow$pt_PT finishItTomorrow = _Translations$badges$finishItTomorrow$pt_PT._(_root);
 	@override late final _Translations$badges$theUsual$pt_PT theUsual = _Translations$badges$theUsual$pt_PT._(_root);
 	@override late final _Translations$badges$hidingFromTheFamily$pt_PT hidingFromTheFamily = _Translations$badges$hidingFromTheFamily$pt_PT._(_root);
+}
+
+// Path: opening
+class _Translations$opening$pt_PT extends Translations$opening$pt {
+	_Translations$opening$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Abertura';
+	@override String get withSound => 'Com som';
+	@override String get silent => 'Sem som';
+	@override String get off => 'Desligada';
+	@override String get watch => 'Ver a abertura';
 }
 
 // Path: handoff
@@ -7273,6 +7288,11 @@ extension on TranslationsPtPt {
 			'badges.theUsual.how' => 'Carregar no play do mesmo título dez vezes.',
 			'badges.hidingFromTheFamily.name' => 'A fugir da família',
 			'badges.hidingFromTheFamily.how' => 'Ver alguma coisa no dia de Natal.',
+			'opening.title' => 'Abertura',
+			'opening.withSound' => 'Com som',
+			'opening.silent' => 'Sem som',
+			'opening.off' => 'Desligada',
+			'opening.watch' => 'Ver a abertura',
 			'handoff.playing' => ({required Object where}) => 'A dar ${where}',
 			'handoff.paused' => ({required Object where}) => 'Em pausa ${where}',
 			'handoff.stopped' => ({required Object where}) => 'Paraste ${where}',
