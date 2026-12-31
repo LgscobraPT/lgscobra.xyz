@@ -100,6 +100,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$nb timePick = _Translations$timePick$nb._(_root);
 	@override late final _Translations$swipe$nb swipe = _Translations$swipe$nb._(_root);
 	@override late final _Translations$finishLine$nb finishLine = _Translations$finishLine$nb._(_root);
+	@override late final _Translations$opening$nb opening = _Translations$opening$nb._(_root);
 }
 
 // Path: cinema
@@ -2649,6 +2650,20 @@ class _Translations$finishLine$nb extends Translations$finishLine$en {
 	@override String get usualPace => 'Tilbake til mitt eget tempo';
 	@override String get setting => 'Når du er ferdig med en serie';
 	@override String get settingDescription => 'Vis på siden til en serie når du er ferdig og hvor lang tid det tar';
+}
+
+// Path: opening
+class _Translations$opening$nb extends Translations$opening$en {
+	_Translations$opening$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Åpning';
+	@override String get withSound => 'Med lyd';
+	@override String get silent => 'Uten lyd';
+	@override String get off => 'Av';
+	@override String get watch => 'Se åpningen';
 }
 
 // Path: appIcon.names
@@ -6050,6 +6065,11 @@ extension on TranslationsNb {
 			'finishLine.usualPace' => 'Tilbake til mitt eget tempo',
 			'finishLine.setting' => 'Når du er ferdig med en serie',
 			'finishLine.settingDescription' => 'Vis på siden til en serie når du er ferdig og hvor lang tid det tar',
+			'opening.title' => 'Åpning',
+			'opening.withSound' => 'Med lyd',
+			'opening.silent' => 'Uten lyd',
+			'opening.off' => 'Av',
+			'opening.watch' => 'Se åpningen',
 			_ => null,
 		};
 	}

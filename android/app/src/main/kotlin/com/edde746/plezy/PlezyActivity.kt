@@ -132,6 +132,7 @@ class PlezyActivity : FlutterActivity() {
   private val appIconChannel = AppIconChannel(this)
   private val updateChannel = UpdateChannel(this)
   private val episodeAlertsChannel = EpisodeAlertsChannel(this)
+  private val openingChannel = OpeningChannel(this)
   private val exitDiagnosticsRequested = AtomicBoolean(false)
 
   private inline fun logTextInputDiag(message: () -> String) {
@@ -497,6 +498,7 @@ class PlezyActivity : FlutterActivity() {
     val savedTheme = prefs.getString("splash_theme", null)
     ThemeHelper.themeColor(savedTheme)?.let { window.decorView.setBackgroundColor(it) }
 
+    openingChannel.onCreate(savedInstanceState)
     super.onCreate(savedInstanceState)
     lastConfig = Configuration(resources.configuration)
 
@@ -707,6 +709,7 @@ class PlezyActivity : FlutterActivity() {
     EpisodeAlertsWorker.appVisible = false
     if (isAndroidTvDevice()) flutterSurfaceReconnectPending = true
     appIconChannel.onStop()
+    openingChannel.stop()
     super.onStop()
   }
 
@@ -942,6 +945,7 @@ class PlezyActivity : FlutterActivity() {
     appIconChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
     updateChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
     episodeAlertsChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
+    openingChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
 
     // Splash screen theme: persist user's chosen theme for next launch (API 31+)
     MethodChannel(flutterEngine.dartExecutor.binaryMessenger, THEME_CHANNEL).setMethodCallHandler { call, result ->

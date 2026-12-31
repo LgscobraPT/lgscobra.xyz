@@ -100,6 +100,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$timePick$zh timePick = Translations$timePick$zh.internal(_root);
 	@override late final Translations$swipe$zh swipe = Translations$swipe$zh.internal(_root);
 	@override late final Translations$finishLine$zh finishLine = Translations$finishLine$zh.internal(_root);
+	@override late final Translations$opening$zh opening = Translations$opening$zh.internal(_root);
 }
 
 // Path: cinema
@@ -2634,6 +2635,20 @@ class Translations$finishLine$zh extends Translations$finishLine$en {
 	@override String get usualPace => '恢复我自己的节奏';
 	@override String get setting => '何时看完一部剧';
 	@override String get settingDescription => '在剧集页面显示何时看完以及还需多久';
+}
+
+// Path: opening
+class Translations$opening$zh extends Translations$opening$en {
+	Translations$opening$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '开场动画';
+	@override String get withSound => '有声';
+	@override String get silent => '静音';
+	@override String get off => '关闭';
+	@override String get watch => '观看开场动画';
 }
 
 // Path: appIcon.names
@@ -6033,6 +6048,11 @@ extension on TranslationsZh {
 			'finishLine.usualPace' => '恢复我自己的节奏',
 			'finishLine.setting' => '何时看完一部剧',
 			'finishLine.settingDescription' => '在剧集页面显示何时看完以及还需多久',
+			'opening.title' => '开场动画',
+			'opening.withSound' => '有声',
+			'opening.silent' => '静音',
+			'opening.off' => '关闭',
+			'opening.watch' => '观看开场动画',
 			_ => null,
 		};
 	}
