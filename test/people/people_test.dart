@@ -38,6 +38,11 @@ void main() {
     expect(rita.latest!.finished, isTrue);
   });
 
+  test('the owner is who the server says it is', () {
+    expect(person({'Name': 'Lgscobra'}).isOwner, isFalse);
+    expect(person({'Owner': true}).isOwner, isTrue);
+  });
+
   test('nothing moves on while it is paused', () {
     final now = NowWatching.fromJson({'ItemId': 'f', 'PositionTicks': 600000000, 'Paused': true})!;
     expect(now.positionAfter(const Duration(hours: 1)), const Duration(minutes: 1));

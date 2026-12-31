@@ -2,6 +2,12 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.49.1
+
+- The owner of the server has a gold tag beside their name: on their profile, on Friends, in "Watching now" and in the card behind their picture. Nobody else can give it to themselves.
+- A yes in the "Yes or no?" pile now requests the whole series, every season, not only the first.
+- For whoever runs the server: press "Update" on Friends once more. It updates the small Jellyfin add-on, and Jellyfin restarts.
+
 ## 2.49.0
 
 - Profiles are new. What someone watched last stands in a ring of posters you can spin, in the light of the pictures, with figures that roll into place below.

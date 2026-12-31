@@ -363,8 +363,8 @@ void main() {
     expect(asked(), hasLength(1));
     final body = asked().single;
     expect(body['is4k'], false);
-    // Of a series only the beginning.
-    if (body['mediaType'] == 'tv') expect(body['seasons'], [1]);
+    // Of a series, all of it.
+    if (body['mediaType'] == 'tv') expect(body['seasons'], 'all');
     // Turned down or not, it is not dealt again.
     expect(answered(), hasLength(1));
   });

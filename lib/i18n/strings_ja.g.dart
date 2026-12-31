@@ -1648,7 +1648,7 @@ class _Translations$requests$ja extends Translations$requests$en {
 	@override String get picks => '選んだ作品';
 	@override String get picksEmpty => 'リクエストした作品がここに入ります';
 	@override String get picksHint => '数秒後に送信されます。押すと取り消せます。';
-	@override String get firstSeason => 'シーズン1をリクエスト';
+	@override String get everySeason => '全シーズンをリクエスト';
 	@override String askFailed({required Object title}) => '${title}をリクエストできませんでした';
 	@override String get pileEmpty => '今はこれで全部です';
 	@override String get pileAgain => 'スキップした作品をもう一度表示';
@@ -5086,7 +5086,7 @@ extension on TranslationsJa {
 			'requests.picks' => '選んだ作品',
 			'requests.picksEmpty' => 'リクエストした作品がここに入ります',
 			'requests.picksHint' => '数秒後に送信されます。押すと取り消せます。',
-			'requests.firstSeason' => 'シーズン1をリクエスト',
+			'requests.everySeason' => '全シーズンをリクエスト',
 			'requests.askFailed' => ({required Object title}) => '${title}をリクエストできませんでした',
 			'requests.pileEmpty' => '今はこれで全部です',
 			'requests.pileAgain' => 'スキップした作品をもう一度表示',

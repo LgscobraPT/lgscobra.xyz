@@ -20,6 +20,7 @@ class Person {
     this.picture,
     this.isPrivate = false,
     this.isMe = false,
+    this.isOwner = false,
     this.isOnline = false,
     this.lastSeen,
     this.now,
@@ -39,6 +40,9 @@ class Person {
   final String? picture;
   final bool isPrivate;
   final bool isMe;
+
+  /// Whether the server is theirs. The server says so, nobody can of themselves.
+  final bool isOwner;
   final bool isOnline;
   final DateTime? lastSeen;
   final NowWatching? now;
@@ -65,6 +69,7 @@ class Person {
         picture: _pictureOf(json, id, baseUrl),
         isPrivate: json['Private'] == true,
         isMe: json['Me'] == true,
+        isOwner: json['Owner'] == true,
         isOnline: json['Online'] == true,
         lastSeen: _date(json['LastSeen']),
         now: NowWatching.fromJson(json['Now']),

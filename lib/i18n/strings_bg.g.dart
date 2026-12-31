@@ -1656,7 +1656,7 @@ class _Translations$requests$bg extends Translations$requests$en {
 	@override String get picks => 'Вашите избори';
 	@override String get picksEmpty => 'Заявеното се появява тук';
 	@override String get picksHint => 'Изпраща се след няколко секунди. Натиснете заглавие, за да го върнете.';
-	@override String get firstSeason => 'заявява първия сезон';
+	@override String get everySeason => 'заявява всички сезони';
 	@override String askFailed({required Object title}) => '${title} не можа да бъде заявено';
 	@override String get pileEmpty => 'Засега видяхте всички';
 	@override String get pileAgain => 'Покажи пропуснатите отново';
@@ -5103,7 +5103,7 @@ extension on TranslationsBg {
 			'requests.picks' => 'Вашите избори',
 			'requests.picksEmpty' => 'Заявеното се появява тук',
 			'requests.picksHint' => 'Изпраща се след няколко секунди. Натиснете заглавие, за да го върнете.',
-			'requests.firstSeason' => 'заявява първия сезон',
+			'requests.everySeason' => 'заявява всички сезони',
 			'requests.askFailed' => ({required Object title}) => '${title} не можа да бъде заявено',
 			'requests.pileEmpty' => 'Засега видяхте всички',
 			'requests.pileAgain' => 'Покажи пропуснатите отново',

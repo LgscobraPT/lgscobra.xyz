@@ -169,15 +169,16 @@ void main() {
     for (final (version, outdated) in [
       (null, false),
       ('1.0.0.0', true),
-      ('1.0.9', true),
-      ('1.1.0.0', false),
-      ('1.1', false),
+      ('1.1.9', true),
+      ('1.2.0.0', false),
+      ('1.2', false),
       ('1.10.0.0', false),
       ('2.0.0.0', false),
     ]) {
       source.peopleVersion = version;
       await board.refresh();
       expect(board.isOutdated, outdated, reason: '$version');
+      expect(board.keepsLooks, version != '1.0.0.0', reason: '$version');
     }
   });
 

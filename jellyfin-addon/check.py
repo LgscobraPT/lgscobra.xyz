@@ -175,6 +175,39 @@ a.row("privacy-main", {"public": "true"})
 check("and can turn it on again", "Now" in b.people()["addon-a"])
 a.call("POST", "/Sessions/Playing/Stopped", {"ItemId": first["Id"], "PositionTicks": 0})
 
+# Whose server it is. The one who set it up, until someone goes by the name.
+def owners():
+    return [p["Id"] for p in b.people().values() if p["Owner"]]
+
+
+def named(account, name, **extra):
+    profiles = {"main": {"name": name, "at": 1}, **{key: {"name": value, "at": 1} for key, value in extra.items()}}
+    account.row("viewer-profiles", {"profiles": json.dumps(profiles)})
+
+
+def administrator(account, yes):
+    policy = admin.call("GET", f"/Users/{account.id}")[1]["Policy"]
+    admin.call("POST", f"/Users/{account.id}/Policy", {**policy, "IsAdministrator": yes})
+
+
+admin.row("viewer-profiles", {})
+administrator(b, False)
+check("the first administrator is the owner", owners() == [admin.id])
+named(a, "Lgscobra")
+check("taking the name does not make one it", owners() == [admin.id])
+administrator(b, True)
+check("nor does being another administrator", owners() == [admin.id])
+named(b, "Someone", **{"viewer-00000000-0000-4000-8000-000000000002": " LGSCOBRA"})
+check("an administrator who goes by the name is, with that profile", owners() == [f"{b.id}.viewer-00000000-0000-4000-8000-000000000002"])
+administrator(b, False)
+check("and no longer when they are none", owners() == [admin.id])
+b.row("viewer-profiles", {})
+renamed = {**b.call("GET", f"/Users/{b.id}")[1], "Name": "Lgscobra"}
+admin.call("POST", f"/Users?userId={b.id}", renamed)
+check("so is the one account of that name", owners() == [b.id])
+admin.call("POST", f"/Users?userId={b.id}", {**renamed, "Name": "addon-b"})
+a.row("viewer-profiles", {})
+
 # An extra profile, which the server itself knows nothing of.
 extra = "viewer-00000000-0000-4000-8000-000000000001"
 a.row(

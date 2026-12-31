@@ -27,7 +27,11 @@ public sealed record Person(
     NowWatching? Now,
     LastWatched? Latest,
     string? Line,
-    string? Light);
+    string? Light)
+{
+    /// <summary>Whether this server is theirs.</summary>
+    public bool Owner { get; init; }
+}
 
 public sealed record NowWatching(string ItemId, string Type, long PositionTicks, long RunTimeTicks, bool Paused);
 

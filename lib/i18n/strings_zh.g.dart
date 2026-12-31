@@ -1648,7 +1648,7 @@ class Translations$requests$zh extends Translations$requests$en {
 	@override String get picks => '你的选择';
 	@override String get picksEmpty => '你请求的内容会出现在这里';
 	@override String get picksHint => '几秒后发送。点按即可撤回。';
-	@override String get firstSeason => '请求第一季';
+	@override String get everySeason => '请求所有季';
 	@override String askFailed({required Object title}) => '无法请求${title}';
 	@override String get pileEmpty => '暂时都看完了';
 	@override String get pileAgain => '再次显示跳过的';
@@ -5086,7 +5086,7 @@ extension on TranslationsZh {
 			'requests.picks' => '你的选择',
 			'requests.picksEmpty' => '你请求的内容会出现在这里',
 			'requests.picksHint' => '几秒后发送。点按即可撤回。',
-			'requests.firstSeason' => '请求第一季',
+			'requests.everySeason' => '请求所有季',
 			'requests.askFailed' => ({required Object title}) => '无法请求${title}',
 			'requests.pileEmpty' => '暂时都看完了',
 			'requests.pileAgain' => '再次显示跳过的',

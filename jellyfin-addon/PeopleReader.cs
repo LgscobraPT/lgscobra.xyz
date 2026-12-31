@@ -30,6 +30,9 @@ public sealed class PeopleReader(
 {
     /// <summary>The app's own rows among an account's preferences.</summary>
     private const string Client = "lgscobra.xyz";
+
+    /// <summary>What the person whose server this is goes by. The app carries the name too.</summary>
+    private const string OwnerName = "lgscobra";
     private const string PhotoPrefix = "data:image/png;base64,";
 
     private const int MostSeries = 12;
@@ -51,10 +54,13 @@ public sealed class PeopleReader(
     private static readonly TimeSpan OnlineFor = TimeSpan.FromMinutes(3);
     private static readonly BaseItemKind[] Watchable = [BaseItemKind.Movie, BaseItemKind.Episode];
 
+    private PersonKey? _owner;
+
     public IReadOnlyList<Person> List(PersonKey viewer) =>
-        [.. users.GetUsers()
-            .Where(user => !user.HasPermission(PermissionKind.IsDisabled))
-            .SelectMany(user => On(user).Select(entry => Describe(user, entry, viewer)))];
+        [.. Accounts().SelectMany(user => On(user).Select(entry => Describe(user, entry, viewer)))];
+
+    private IEnumerable<User> Accounts() =>
+        users.GetUsers().Where(user => !user.HasPermission(PermissionKind.IsDisabled));
 
     /// <summary>Null when there is no such person.</summary>
     public ProfileAnswer? Read(PersonKey key, PersonKey viewer)
@@ -202,6 +208,41 @@ public sealed class PeopleReader(
         return entry is null ? null : (user, entry);
     }
 
+    /// <summary>
+    /// Whose server this is: one person. What people call themselves is not
+    /// enough, or anyone could be it. It takes an administrator, or an account
+    /// with that very name, of which there can be only one.
+    /// </summary>
+    private PersonKey? FindOwner()
+    {
+        var accounts = Accounts().OrderBy(user => !IsAdministrator(user)).ThenBy(user => user.InternalId).ToList();
+        foreach (var user in accounts)
+        {
+            var isNamed = IsOwnerName(user.Username);
+            if (!isNamed && !IsAdministrator(user))
+            {
+                continue;
+            }
+
+            if (On(user).FirstOrDefault(e => IsOwnerName(e.Name)) is { } entry)
+            {
+                return new PersonKey(user.Id, entry.Profile);
+            }
+
+            if (isNamed)
+            {
+                return new PersonKey(user.Id, PersonKey.Main);
+            }
+        }
+
+        // Nobody goes by the name: then whoever set the server up.
+        return accounts.FirstOrDefault(IsAdministrator) is { } first ? new PersonKey(first.Id, PersonKey.Main) : null;
+    }
+
+    private static bool IsAdministrator(User user) => user.HasPermission(PermissionKind.IsAdministrator);
+
+    private static bool IsOwnerName(string name) => string.Equals(name.Trim(), OwnerName, StringComparison.OrdinalIgnoreCase);
+
     /// <summary>The people on an account: itself, then the extra profiles.</summary>
     private List<Entry> On(User user)
     {
@@ -288,6 +329,7 @@ public sealed class PeopleReader(
             Latest = latest,
             LastSeen = Later(seen, latest?.At),
             Line = Line(look.GetValueOrDefault("line")),
+            Owner = key == (_owner ??= FindOwner()),
             Light = look.GetValueOrDefault("light") is { Length: > 0 and < 16 } light && light.All(char.IsAsciiLetter) ? light : null,
         };
     }

@@ -1820,7 +1820,7 @@ class _Translations$requests$pt_PT extends Translations$requests$pt {
 	@override String get picks => 'As tuas escolhas';
 	@override String get picksEmpty => 'O que pedires aparece aqui';
 	@override String get picksHint => 'Enviado passados uns segundos. Carrega num para voltar atrás.';
-	@override String get firstSeason => 'pede a primeira temporada';
+	@override String get everySeason => 'pede todas as temporadas';
 	@override String askFailed({required Object title}) => 'Não foi possível pedir ${title}';
 	@override String get pileEmpty => 'Por agora já viste todos';
 	@override String get pileAgain => 'Mostrar de novo os que passaste';
@@ -2967,6 +2967,7 @@ class _Translations$people$pt_PT extends Translations$people$pt {
 	@override String get title => 'Amigos';
 	@override String get profile => 'O meu perfil';
 	@override String get you => 'Tu';
+	@override String get owner => 'Owner';
 	@override String get watchingNow => 'A ver agora';
 	@override String get everyone => 'Toda a gente';
 	@override String get nobodyWatching => 'Mais ninguém está a ver nada agora.';
@@ -5988,7 +5989,7 @@ extension on TranslationsPtPt {
 			'requests.picks' => 'As tuas escolhas',
 			'requests.picksEmpty' => 'O que pedires aparece aqui',
 			'requests.picksHint' => 'Enviado passados uns segundos. Carrega num para voltar atrás.',
-			'requests.firstSeason' => 'pede a primeira temporada',
+			'requests.everySeason' => 'pede todas as temporadas',
 			'requests.askFailed' => ({required Object title}) => 'Não foi possível pedir ${title}',
 			'requests.pileEmpty' => 'Por agora já viste todos',
 			'requests.pileAgain' => 'Mostrar de novo os que passaste',
@@ -7050,6 +7051,7 @@ extension on TranslationsPtPt {
 			'people.title' => 'Amigos',
 			'people.profile' => 'O meu perfil',
 			'people.you' => 'Tu',
+			'people.owner' => 'Owner',
 			'people.watchingNow' => 'A ver agora',
 			'people.everyone' => 'Toda a gente',
 			'people.nobodyWatching' => 'Mais ninguém está a ver nada agora.',

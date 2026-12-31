@@ -25,6 +25,7 @@ import '../profiles/profile_activation.dart';
 import '../profiles/profile_avatar.dart';
 import '../screens/badges/badges_screen.dart';
 import '../screens/companion_remote/mobile_remote_screen.dart';
+import '../screens/people/owner_tag.dart';
 import '../screens/people/people_screen.dart';
 import '../screens/people/person_face.dart';
 import '../screens/people/person_screen.dart';
@@ -582,6 +583,7 @@ class _ProfileCardState extends State<_ProfileCard> with SingleTickerProviderSta
 
   Widget _buildName(BuildContext context, Profile? profile) {
     final tk = tokens(context);
+    final people = widget.people;
     final hour = DateTime.now().hour;
     final greeting = hour >= 5 && hour < 12
         ? t.profiles.goodMorning
@@ -609,17 +611,29 @@ class _ProfileCardState extends State<_ProfileCard> with SingleTickerProviderSta
               switchOutCurve: const Interval(0.5, 1),
               layoutBuilder: (current, previous) =>
                   Stack(alignment: Alignment.centerLeft, children: [...previous, ?current]),
-              child: Text(
-                profile?.displayName ?? t.profiles.sectionTitle,
+              child: ListenableBuilder(
                 key: ValueKey(profile?.id),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 30,
-                  height: 1.12,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: -0.7,
-                  color: tk.text,
+                listenable: Listenable.merge([people]),
+                builder: (context, _) => Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(text: profile?.displayName ?? t.profiles.sectionTitle),
+                      if (people != null && people.profileId == profile?.id && (people.me?.isOwner ?? false))
+                        const WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: Padding(padding: EdgeInsets.only(left: 10), child: OwnerTag()),
+                        ),
+                    ],
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 30,
+                    height: 1.12,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.7,
+                    color: tk.text,
+                  ),
                 ),
               ),
             ),

@@ -22,10 +22,7 @@ OUT = HERE.parent / "docs" / "addon"
 SITE = os.environ.get("ADDON_SITE", "https://lgscobrapt.github.io/lgscobra.xyz/addon")
 
 # The server version it is built against is the oldest one it runs on.
-CHANGES = (
-    "Richer profile pages. A title that was only opened no longer counts: it takes 5 minutes of watching, "
-    "or a tenth of something shorter."
-)
+CHANGES = "Shows whose server it is, with a tag on their profile."
 
 
 def main():

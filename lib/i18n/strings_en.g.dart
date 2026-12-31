@@ -4418,8 +4418,8 @@ class Translations$requests$en {
 	/// en: 'Sent after a few seconds. Press one to take it back.'
 	String get picksHint => 'Sent after a few seconds. Press one to take it back.';
 
-	/// en: 'asks for the first season'
-	String get firstSeason => 'asks for the first season';
+	/// en: 'asks for every season'
+	String get everySeason => 'asks for every season';
 
 	/// en: '${title} could not be requested'
 	String askFailed({required Object title}) => '${title} could not be requested';
@@ -7269,6 +7269,9 @@ class Translations$people$en {
 
 	/// en: 'You'
 	String get you => 'You';
+
+	/// en: 'Owner'
+	String get owner => 'Owner';
 
 	/// en: 'Watching now'
 	String get watchingNow => 'Watching now';
@@ -11692,7 +11695,7 @@ extension on Translations {
 			'requests.picks' => 'Your picks',
 			'requests.picksEmpty' => 'What you request lands here',
 			'requests.picksHint' => 'Sent after a few seconds. Press one to take it back.',
-			'requests.firstSeason' => 'asks for the first season',
+			'requests.everySeason' => 'asks for every season',
 			'requests.askFailed' => ({required Object title}) => '${title} could not be requested',
 			'requests.pileEmpty' => 'You have seen them all for now',
 			'requests.pileAgain' => 'Show the skipped ones again',
@@ -12754,6 +12757,7 @@ extension on Translations {
 			'people.title' => 'Friends',
 			'people.profile' => 'My profile',
 			'people.you' => 'You',
+			'people.owner' => 'Owner',
 			'people.watchingNow' => 'Watching now',
 			'people.everyone' => 'Everyone',
 			'people.nobodyWatching' => 'Nobody else is watching right now.',

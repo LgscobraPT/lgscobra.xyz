@@ -8,6 +8,14 @@
     "category": "General",
     "versions": [
       {
+        "version": "1.2.0.0",
+        "changelog": "Shows whose server it is, with a tag on their profile.",
+        "targetAbi": "10.11.11.0",
+        "sourceUrl": "https://lgscobrapt.github.io/lgscobra.xyz/addon/lgscobra-people-1.2.0.0.zip",
+        "checksum": "57463c978653c52f4dfbbfdb4a844e77",
+        "timestamp": "2026-12-30T23:54:00Z"
+      },
+      {
         "version": "1.1.0.0",
         "changelog": "Richer profile pages. A title that was only opened no longer counts: it takes 5 minutes of watching, or a tenth of something shorter.",
         "targetAbi": "10.11.11.0",

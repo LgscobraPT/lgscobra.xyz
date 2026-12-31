@@ -1656,7 +1656,7 @@ class _Translations$requests$uz extends Translations$requests$en {
 	@override String get picks => 'Tanlaganlaringiz';
 	@override String get picksEmpty => 'So‘raganlaringiz shu yerga tushadi';
 	@override String get picksHint => 'Bir necha soniyadan keyin yuboriladi. Qaytarish uchun birini bosing.';
-	@override String get firstSeason => 'birinchi faslni so‘raydi';
+	@override String get everySeason => 'barcha fasllarni so‘raydi';
 	@override String askFailed({required Object title}) => '${title} so‘ralmadi';
 	@override String get pileEmpty => 'Hozircha hammasini ko‘rdingiz';
 	@override String get pileAgain => 'O‘tkazilganlarni yana ko‘rsatish';
@@ -5103,7 +5103,7 @@ extension on TranslationsUz {
 			'requests.picks' => 'Tanlaganlaringiz',
 			'requests.picksEmpty' => 'So‘raganlaringiz shu yerga tushadi',
 			'requests.picksHint' => 'Bir necha soniyadan keyin yuboriladi. Qaytarish uchun birini bosing.',
-			'requests.firstSeason' => 'birinchi faslni so‘raydi',
+			'requests.everySeason' => 'barcha fasllarni so‘raydi',
 			'requests.askFailed' => ({required Object title}) => '${title} so‘ralmadi',
 			'requests.pileEmpty' => 'Hozircha hammasini ko‘rdingiz',
 			'requests.pileAgain' => 'O‘tkazilganlarni yana ko‘rsatish',
