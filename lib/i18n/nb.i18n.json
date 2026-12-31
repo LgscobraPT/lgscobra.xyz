@@ -1795,7 +1795,7 @@
     "picks": "Dine valg",
     "picksEmpty": "Det du ber om, havner her",
     "picksHint": "Sendes etter noen sekunder. Trykk på en tittel for å ta den tilbake.",
-    "firstSeason": "ber om første sesong",
+    "everySeason": "ber om alle sesonger",
     "askFailed": "Kunne ikke be om ${title}",
     "pileEmpty": "Du har sett alle for nå",
     "pileAgain": "Vis de du hoppet over igjen",

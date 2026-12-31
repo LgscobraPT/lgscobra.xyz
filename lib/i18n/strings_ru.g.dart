@@ -1672,7 +1672,7 @@ class _Translations$requests$ru extends Translations$requests$en {
 	@override String get picks => 'Ваш выбор';
 	@override String get picksEmpty => 'Здесь появится то, что вы запросите';
 	@override String get picksHint => 'Отправляется через несколько секунд. Нажмите на название, чтобы вернуть его.';
-	@override String get firstSeason => 'запрашивает первый сезон';
+	@override String get everySeason => 'запрашивает все сезоны';
 	@override String askFailed({required Object title}) => 'Не удалось запросить: ${title}';
 	@override String get pileEmpty => 'Пока вы посмотрели все';
 	@override String get pileAgain => 'Показать пропущенные снова';
@@ -5137,7 +5137,7 @@ extension on TranslationsRu {
 			'requests.picks' => 'Ваш выбор',
 			'requests.picksEmpty' => 'Здесь появится то, что вы запросите',
 			'requests.picksHint' => 'Отправляется через несколько секунд. Нажмите на название, чтобы вернуть его.',
-			'requests.firstSeason' => 'запрашивает первый сезон',
+			'requests.everySeason' => 'запрашивает все сезоны',
 			'requests.askFailed' => ({required Object title}) => 'Не удалось запросить: ${title}',
 			'requests.pileEmpty' => 'Пока вы посмотрели все',
 			'requests.pileAgain' => 'Показать пропущенные снова',

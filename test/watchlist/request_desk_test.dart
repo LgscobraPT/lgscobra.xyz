@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -118,6 +120,11 @@ void main() {
           {'id': 1, 'title': 'Akira', 'releaseDate': '1988-07-16'},
         ],
       }),
+      '/api/v1/request' when request.method == 'POST' => jsonResponse({
+        'id': 10,
+        'status': 1,
+        'type': 'tv',
+      }, status: 201),
       '/api/v1/request' => jsonResponse({
         'pageInfo': {'page': 1, 'pages': 2, 'results': 21},
         'results': [
@@ -234,6 +241,22 @@ void main() {
     expect(found.items[2].seasons, [1, 2]);
     expect(found.items[2].entry.kind, MediaKind.show);
     expect(found.items[0].entry.ids.tmdb, 101);
+  });
+
+  test('asks for every season of a series, and names none for a film', () async {
+    final (desk, _) = await open();
+    await desk.connect();
+    await desk.ask(const WatchlistEntry(kind: MediaKind.show, title: 'Bleach', ids: CatalogItemIds(tmdb: 30984)));
+    await desk.ask(const WatchlistEntry(kind: MediaKind.movie, title: 'Akira', ids: CatalogItemIds(tmdb: 149)));
+    final sent = [
+      for (final request in requests)
+        if (request.method == 'POST' && request.url.path == '/api/v1/request')
+          jsonDecode(request.body) as Map<String, Object?>,
+    ];
+    expect(sent, hasLength(2));
+    expect(sent.first, allOf(containsPair('mediaType', 'tv'), containsPair('seasons', 'all')));
+    expect(sent.last, containsPair('mediaType', 'movie'));
+    expect(sent.last, isNot(contains('seasons')));
   });
 
   test('takes a request back', () async {

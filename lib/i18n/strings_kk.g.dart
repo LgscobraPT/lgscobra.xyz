@@ -1656,7 +1656,7 @@ class _Translations$requests$kk extends Translations$requests$en {
 	@override String get picks => 'Таңдауларыңыз';
 	@override String get picksEmpty => 'Сұрағандарыңыз осында түседі';
 	@override String get picksHint => 'Бірнеше секундтан кейін жіберіледі. Қайтару үшін біреуін басыңыз.';
-	@override String get firstSeason => 'бірінші маусымды сұрайды';
+	@override String get everySeason => 'барлық маусымды сұрайды';
 	@override String askFailed({required Object title}) => '${title} сұралмады';
 	@override String get pileEmpty => 'Әзірге бәрін көрдіңіз';
 	@override String get pileAgain => 'Өткізілгендерді қайта көрсету';
@@ -5103,7 +5103,7 @@ extension on TranslationsKk {
 			'requests.picks' => 'Таңдауларыңыз',
 			'requests.picksEmpty' => 'Сұрағандарыңыз осында түседі',
 			'requests.picksHint' => 'Бірнеше секундтан кейін жіберіледі. Қайтару үшін біреуін басыңыз.',
-			'requests.firstSeason' => 'бірінші маусымды сұрайды',
+			'requests.everySeason' => 'барлық маусымды сұрайды',
 			'requests.askFailed' => ({required Object title}) => '${title} сұралмады',
 			'requests.pileEmpty' => 'Әзірге бәрін көрдіңіз',
 			'requests.pileAgain' => 'Өткізілгендерді қайта көрсету',

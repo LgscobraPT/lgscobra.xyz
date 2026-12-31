@@ -1656,7 +1656,7 @@ class _Translations$requests$hu extends Translations$requests$en {
 	@override String get picks => 'Választásaid';
 	@override String get picksEmpty => 'Amit kérsz, ide kerül';
 	@override String get picksHint => 'Néhány másodperc múlva elküldjük. Nyomj egy címre a visszavonáshoz.';
-	@override String get firstSeason => 'az első évadot kéri';
+	@override String get everySeason => 'az összes évadot kéri';
 	@override String askFailed({required Object title}) => 'Nem sikerült kérni: ${title}';
 	@override String get pileEmpty => 'Egyelőre mindet láttad';
 	@override String get pileAgain => 'A kihagyottak újra';
@@ -5103,7 +5103,7 @@ extension on TranslationsHu {
 			'requests.picks' => 'Választásaid',
 			'requests.picksEmpty' => 'Amit kérsz, ide kerül',
 			'requests.picksHint' => 'Néhány másodperc múlva elküldjük. Nyomj egy címre a visszavonáshoz.',
-			'requests.firstSeason' => 'az első évadot kéri',
+			'requests.everySeason' => 'az összes évadot kéri',
 			'requests.askFailed' => ({required Object title}) => 'Nem sikerült kérni: ${title}',
 			'requests.pileEmpty' => 'Egyelőre mindet láttad',
 			'requests.pileAgain' => 'A kihagyottak újra',

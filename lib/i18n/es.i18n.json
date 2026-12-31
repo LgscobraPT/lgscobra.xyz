@@ -1795,7 +1795,7 @@
     "picks": "Tus elecciones",
     "picksEmpty": "Lo que pidas aparece aquí",
     "picksHint": "Se envía tras unos segundos. Pulsa uno para retirarlo.",
-    "firstSeason": "pide la primera temporada",
+    "everySeason": "pide todas las temporadas",
     "askFailed": "No se pudo pedir ${title}",
     "pileEmpty": "Por ahora ya los has visto todos",
     "pileAgain": "Mostrar otra vez los saltados",

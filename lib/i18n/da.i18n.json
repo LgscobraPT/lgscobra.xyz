@@ -1795,7 +1795,7 @@
     "picks": "Dine valg",
     "picksEmpty": "Det du anmoder om, lander her",
     "picksHint": "Sendes efter et par sekunder. Tryk på en titel for at tage den tilbage.",
-    "firstSeason": "anmoder om første sæson",
+    "everySeason": "anmoder om alle sæsoner",
     "askFailed": "Der kunne ikke anmodes om ${title}",
     "pileEmpty": "Du har set dem alle for nu",
     "pileAgain": "Vis de oversprungne igen",

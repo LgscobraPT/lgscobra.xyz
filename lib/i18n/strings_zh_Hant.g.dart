@@ -1649,7 +1649,7 @@ class _Translations$requests$zh_Hant extends Translations$requests$zh {
 	@override String get picks => '你的選擇';
 	@override String get picksEmpty => '你請求的內容會出現在這裡';
 	@override String get picksHint => '幾秒後送出。點按即可收回。';
-	@override String get firstSeason => '請求第一季';
+	@override String get everySeason => '請求所有季';
 	@override String askFailed({required Object title}) => '無法請求${title}';
 	@override String get pileEmpty => '暫時都看完了';
 	@override String get pileAgain => '再次顯示略過的';
@@ -5087,7 +5087,7 @@ extension on TranslationsZhHant {
 			'requests.picks' => '你的選擇',
 			'requests.picksEmpty' => '你請求的內容會出現在這裡',
 			'requests.picksHint' => '幾秒後送出。點按即可收回。',
-			'requests.firstSeason' => '請求第一季',
+			'requests.everySeason' => '請求所有季',
 			'requests.askFailed' => ({required Object title}) => '無法請求${title}',
 			'requests.pileEmpty' => '暫時都看完了',
 			'requests.pileAgain' => '再次顯示略過的',

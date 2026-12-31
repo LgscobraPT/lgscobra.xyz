@@ -1656,7 +1656,7 @@ class _Translations$requests$da extends Translations$requests$en {
 	@override String get picks => 'Dine valg';
 	@override String get picksEmpty => 'Det du anmoder om, lander her';
 	@override String get picksHint => 'Sendes efter et par sekunder. Tryk på en titel for at tage den tilbage.';
-	@override String get firstSeason => 'anmoder om første sæson';
+	@override String get everySeason => 'anmoder om alle sæsoner';
 	@override String askFailed({required Object title}) => 'Der kunne ikke anmodes om ${title}';
 	@override String get pileEmpty => 'Du har set dem alle for nu';
 	@override String get pileAgain => 'Vis de oversprungne igen';
@@ -5103,7 +5103,7 @@ extension on TranslationsDa {
 			'requests.picks' => 'Dine valg',
 			'requests.picksEmpty' => 'Det du anmoder om, lander her',
 			'requests.picksHint' => 'Sendes efter et par sekunder. Tryk på en titel for at tage den tilbage.',
-			'requests.firstSeason' => 'anmoder om første sæson',
+			'requests.everySeason' => 'anmoder om alle sæsoner',
 			'requests.askFailed' => ({required Object title}) => 'Der kunne ikke anmodes om ${title}',
 			'requests.pileEmpty' => 'Du har set dem alle for nu',
 			'requests.pileAgain' => 'Vis de oversprungne igen',
