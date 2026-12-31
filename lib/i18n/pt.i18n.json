@@ -3219,5 +3219,12 @@
       "name": "Fugindo da família",
       "how": "Assistir a algo no dia de Natal."
     }
+  },
+  "opening": {
+    "title": "Abertura",
+    "withSound": "Com som",
+    "silent": "Sem som",
+    "off": "Desativada",
+    "watch": "Ver a abertura"
   }
 }

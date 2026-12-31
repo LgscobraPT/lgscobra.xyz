@@ -3098,18 +3098,26 @@
     "addPicks": "",
     "filmCount": {
       "one": "",
+      "few": "",
+      "many": "",
       "other": ""
     },
     "seriesCount": {
       "one": "",
+      "few": "",
+      "many": "",
       "other": ""
     },
     "behind": {
       "one": "",
+      "few": "",
+      "many": "",
       "other": ""
     },
     "ahead": {
       "one": "",
+      "few": "",
+      "many": "",
       "other": ""
     },
     "even": "",
@@ -3130,6 +3138,8 @@
     "longestDay": "",
     "inARow": {
       "one": "",
+      "few": "",
+      "many": "",
       "other": ""
     },
     "onDay": "",
@@ -3142,19 +3152,27 @@
     "unfinished": "",
     "hoursWatched": {
       "one": "",
+      "few": "",
+      "many": "",
       "other": ""
     },
     "minutesWatched": {
       "one": "",
+      "few": "",
+      "many": "",
       "other": ""
     },
     "hoursThisWeek": {
       "one": "",
+      "few": "",
+      "many": "",
       "other": ""
     },
     "showAll": "",
     "minutesThisWeek": {
       "one": "",
+      "few": "",
+      "many": "",
       "other": ""
     },
     "look": {
@@ -3179,6 +3197,8 @@
       "takeDown": "",
       "removed": {
         "one": "",
+        "few": "",
+        "many": "",
         "other": ""
       },
       "putBack": "",
@@ -3271,5 +3291,12 @@
       "name": "",
       "how": ""
     }
+  },
+  "opening": {
+    "title": "Заставка",
+    "withSound": "Со звуком",
+    "silent": "Без звука",
+    "off": "Выключена",
+    "watch": "Посмотреть заставку"
   }
 }

@@ -100,6 +100,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$bg timePick = _Translations$timePick$bg._(_root);
 	@override late final _Translations$swipe$bg swipe = _Translations$swipe$bg._(_root);
 	@override late final _Translations$finishLine$bg finishLine = _Translations$finishLine$bg._(_root);
+	@override late final _Translations$opening$bg opening = _Translations$opening$bg._(_root);
 }
 
 // Path: cinema
@@ -2649,6 +2650,20 @@ class _Translations$finishLine$bg extends Translations$finishLine$en {
 	@override String get usualPace => 'Обратно към моето темпо';
 	@override String get setting => 'Кога свършваш сериал';
 	@override String get settingDescription => 'Показвай на страницата на сериала кога го свършваш и колко време остава';
+}
+
+// Path: opening
+class _Translations$opening$bg extends Translations$opening$en {
+	_Translations$opening$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Начална анимация';
+	@override String get withSound => 'Със звук';
+	@override String get silent => 'Без звук';
+	@override String get off => 'Изключена';
+	@override String get watch => 'Гледай началната анимация';
 }
 
 // Path: appIcon.names
@@ -6050,6 +6065,11 @@ extension on TranslationsBg {
 			'finishLine.usualPace' => 'Обратно към моето темпо',
 			'finishLine.setting' => 'Кога свършваш сериал',
 			'finishLine.settingDescription' => 'Показвай на страницата на сериала кога го свършваш и колко време остава',
+			'opening.title' => 'Начална анимация',
+			'opening.withSound' => 'Със звук',
+			'opening.silent' => 'Без звук',
+			'opening.off' => 'Изключена',
+			'opening.watch' => 'Гледай началната анимация',
 			_ => null,
 		};
 	}

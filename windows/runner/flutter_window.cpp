@@ -2,6 +2,7 @@
 
 #include <flutter_windows.h>
 
+#include <iterator>
 #include <optional>
 #include <utility>
 
@@ -175,6 +176,7 @@ bool FlutterWindow::OnCreate() {
 
   RegisterWindowChannel();
   RegisterLinkChannel();
+  RegisterOpeningChannel();
 
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
@@ -209,6 +211,8 @@ void FlutterWindow::OnDestroy() {
 
   window_channel_ = nullptr;
   link_channel_ = nullptr;
+  opening_channel_ = nullptr;
+  opening_sound_.Stop();
 
   if (flutter_controller_) {
     flutter_controller_ = nullptr;
@@ -329,6 +333,29 @@ void FlutterWindow::RegisterWindowChannel() {
         return;
       }
       SetDarkMode(*dark);
+      result->Success();
+    } else {
+      result->NotImplemented();
+    }
+  });
+}
+
+// Sound of the app's opening (lib/opening/opening_sound.dart).
+void FlutterWindow::RegisterOpeningChannel() {
+  opening_channel_ = std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+      flutter_controller_->engine()->messenger(), "com.plezy/opening", &flutter::StandardMethodCodec::GetInstance());
+  opening_channel_->SetMethodCallHandler([this](
+                                             const flutter::MethodCall<flutter::EncodableValue>& call,
+                                             std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result) {
+    if (call.method_name() == "play") {
+      wchar_t path[32768];
+      const DWORD length = ::GetModuleFileNameW(nullptr, path, static_cast<DWORD>(std::size(path)));
+      const std::wstring app(path, length);
+      opening_sound_.Play(
+          app.substr(0, app.find_last_of(L'\\')) + L"\\data\\flutter_assets\\assets\\opening\\opening.wav");
+      result->Success();
+    } else if (call.method_name() == "stop") {
+      opening_sound_.Stop();
       result->Success();
     } else {
       result->NotImplemented();

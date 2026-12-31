@@ -168,6 +168,9 @@ flutter:
     - assets/shaders/artcnn/
     - assets/shaders/anime4k/
     - assets/trailer/
+    # The opening: its sound is composed by scripts/codegen/compose_opening.py,
+    # its light drawn by scripts/codegen/draw_opening.py.
+    - assets/opening/
     - assets/player_icons/
     - assets/rating_icons/
     # Drawn by scripts/codegen/draw_badges.py.

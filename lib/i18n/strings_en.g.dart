@@ -108,6 +108,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$finishLine$en finishLine = Translations$finishLine$en.internal(_root);
 	late final Translations$people$en people = Translations$people$en.internal(_root);
 	late final Translations$badges$en badges = Translations$badges$en.internal(_root);
+	late final Translations$opening$en opening = Translations$opening$en.internal(_root);
 }
 
 // Path: cinema
@@ -7643,6 +7644,30 @@ class Translations$badges$en {
 	late final Translations$badges$hidingFromTheFamily$en hidingFromTheFamily = Translations$badges$hidingFromTheFamily$en.internal(_root);
 }
 
+// Path: opening
+class Translations$opening$en {
+	Translations$opening$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Opening'
+	String get title => 'Opening';
+
+	/// en: 'With sound'
+	String get withSound => 'With sound';
+
+	/// en: 'Without sound'
+	String get silent => 'Without sound';
+
+	/// en: 'Off'
+	String get off => 'Off';
+
+	/// en: 'Watch the opening'
+	String get watch => 'Watch the opening';
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$en {
 	Translations$appIcon$names$en.internal(this._root);
@@ -12920,6 +12945,11 @@ extension on Translations {
 			'badges.theUsual.how' => 'Press play on the same title ten times.',
 			'badges.hidingFromTheFamily.name' => 'Hiding from the family',
 			'badges.hidingFromTheFamily.how' => 'Watch something on Christmas Day.',
+			'opening.title' => 'Opening',
+			'opening.withSound' => 'With sound',
+			'opening.silent' => 'Without sound',
+			'opening.off' => 'Off',
+			'opening.watch' => 'Watch the opening',
 			_ => null,
 		};
 	}
