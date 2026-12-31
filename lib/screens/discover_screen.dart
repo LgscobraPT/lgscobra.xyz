@@ -45,6 +45,7 @@ import 'year_review/year_review_invite.dart';
 import '../profiles/active_profile_provider.dart';
 import '../services/settings_service.dart';
 import '../widgets/settings_builder.dart';
+import '../widgets/spoiler_veil.dart';
 import '../widgets/fitting_title_text.dart';
 import '../widgets/tv_browse_rail.dart';
 import '../widgets/tv_spotlight_scaffold.dart';
@@ -1208,7 +1209,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   /// Desktop hero: the artwork fills the window behind the navigation bar,
   /// with the title at the lower left and the other picks at the lower right.
   Widget _buildStage() {
-    final hideSpoilers = SettingsService.instance.read(SettingsService.hideSpoilers);
     return SliverToBoxAdapter(
       child: Focus(
         focusNode: _heroFocusNode,
@@ -1238,7 +1238,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
               active: _isTabVisible,
               clientFor: _getMediaClientForItem,
               blurArtwork: blurArtwork,
-              hidesSummaryOf: (item) => hideSpoilers && item.shouldHideSpoiler,
               onSelected: (index) => _heroController.jumpToPage(index),
             ),
           ],
@@ -1505,8 +1504,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
 
     final contentTypeLabel = heroItem.isMovie ? t.discover.movie : t.discover.tvShow;
 
-    final hideSpoilers = SettingsService.instance.read(SettingsService.hideSpoilers);
-    final shouldHideSpoiler = hideSpoilers && heroItem.shouldHideSpoiler;
+    final shouldHideSpoiler = hidesSpoilersOf(heroItem);
 
     final heroLabel = isEpisode ? "${heroItem.grandparentTitle}, ${heroItem.title}" : heroItem.title;
 

@@ -595,11 +595,52 @@
     "previewMutedText": "İkincil metin böyle görünür"
   },
   "search": {
-    "hint": "Film, dizi, müzik ara...",
+    "hint": "Bir başlık, bir kişi veya bir fikir",
+    "tryIt": "“${idea}” deneyin",
+    "recent": "Son aramalar",
+    "clearRecent": "Temizle",
+    "removeRecent": "${name} kaldır",
+    "ideasTitle": "Ya da canınızın ne istediğini söyleyin",
+    "wanted": "Popüler ama henüz sunucuda değil",
+    "moreTitles": "Diğer başlıklar",
+    "closest": "En yakın sonuçlar",
+    "withPerson": "${name} ile",
+    "alike": "${title} gibi",
+    "decade": "${decade}’lar",
+    "since": "${year} sonrası",
+    "until": "${year} öncesi",
+    "atMost": "En fazla ${time}",
+    "atLeast": "${time} üzeri",
+    "unseen": "Henüz izlenmedi",
+    "best": "Yüksek puanlı",
+    "takeOut": "${part} çıkar",
     "tryDifferentTerm": "Farklı bir arama terimi deneyin",
-    "searchYourMedia": "Medyanızda arayın",
-    "enterTitleActorOrKeyword": "Başlık, oyuncu veya anahtar kelime girin",
-    "people": "Kişiler"
+    "people": "Kişiler",
+    "ideas": {
+      "comedies90s": "",
+      "thrillersShort": "",
+      "horrorUnseen": "",
+      "bestUnseen": "",
+      "funnyShort": "",
+      "scifiSeries": "",
+      "cry": "",
+      "trueStories": "",
+      "eighties": "",
+      "newMovies": "",
+      "kids": "",
+      "animeUnseen": "",
+      "short": "",
+      "crimeSeries": "",
+      "romcoms": "",
+      "war": "",
+      "documentaries": "",
+      "fantasy": "",
+      "recentAction": "",
+      "old": "",
+      "mysteries": "",
+      "bestAnime": "",
+      "like": ""
+    }
   },
   "hotkeys": {
     "setShortcutFor": "${actionName} için Kısayol Ayarla",
@@ -798,6 +839,13 @@
     "playFromBeginning": "Baştan Oynat",
     "playVersion": "Sürümü Oynat..."
   },
+  "spoilers": {
+    "show": "Resmi ve açıklamayı göster",
+    "hide": "Yeniden bulanıklaştır",
+    "tapToSee": "Görmek için dokun",
+    "holdToSee": "Sürprizi bozmamak için gizlendi. Görmek için OK tuşunu basılı tut.",
+    "hidden": "Açıklama spoiler vermemek için gizlendi"
+  },
   "rateSheet": {
     "title": "Oyla",
     "server": "Sunucu",
@@ -890,7 +938,7 @@
     "subtitleUnavailableFallback": "Seçilen altyazı yüklenemedi — altyazısız devam ediliyor",
     "pipButton": "Pencere İçinde Pencere modu",
     "aspectRatioButton": "En boy oranı",
-    "ambientLighting": "Ortam aydınlatması",
+    "ambientLighting": "Görüntünün çevresinde ışık",
     "fullscreenButton": "Tam ekrana geç",
     "exitFullscreenButton": "Tam ekrandan çık",
     "alwaysOnTopButton": "Her zaman üstte",
@@ -1800,6 +1848,67 @@
     "pileEmpty": "Şimdilik hepsini gördün",
     "pileAgain": "Geçilenleri yeniden göster",
     "pileSurprise": "Farklı bir şey"
+  },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
   },
   "alerts": {
     "title": "",
@@ -3104,6 +3213,26 @@
     "minutesThisWeek": {
       "one": "",
       "other": ""
+    },
+    "banner": {
+      "title": "Hareketli afiş",
+      "add": "Hareketli afiş ekle",
+      "hint": "Sayfanın en üstünde durmadan tekrarlanan bir film ya da dizi sahnesi.",
+      "change": "Değiştir",
+      "remove": "Kaldır",
+      "which": "Hangi yapımdan?",
+      "episode": "Hangi bölümden?",
+      "scene": "Sahneyi seç",
+      "whole": "Yapımın tamamı",
+      "minute": "Yakından",
+      "surprise": "Beni şaşırt",
+      "use": "Bu sahneyi kullan",
+      "onComputer": "Bilgisayarda",
+      "onPhone": "Telefonda",
+      "moveHint": "Telefonda neyin görüneceğini seçmek için resmi sürükle",
+      "noScenes": "Bu yapımdan sahne oluşturulamıyor.",
+      "other": "Başka bir yapım seç",
+      "from": "Sahne: ${title}"
     },
     "look": {
       "title": "",

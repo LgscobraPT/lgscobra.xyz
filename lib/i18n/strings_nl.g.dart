@@ -54,6 +54,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$nl hotkeys = _Translations$hotkeys$nl._(_root);
 	@override late final _Translations$fileInfo$nl fileInfo = _Translations$fileInfo$nl._(_root);
 	@override late final _Translations$mediaMenu$nl mediaMenu = _Translations$mediaMenu$nl._(_root);
+	@override late final _Translations$spoilers$nl spoilers = _Translations$spoilers$nl._(_root);
 	@override late final _Translations$rateSheet$nl rateSheet = _Translations$rateSheet$nl._(_root);
 	@override late final _Translations$accessibility$nl accessibility = _Translations$accessibility$nl._(_root);
 	@override late final _Translations$tooltips$nl tooltips = _Translations$tooltips$nl._(_root);
@@ -100,6 +101,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$nl timePick = _Translations$timePick$nl._(_root);
 	@override late final _Translations$swipe$nl swipe = _Translations$swipe$nl._(_root);
 	@override late final _Translations$finishLine$nl finishLine = _Translations$finishLine$nl._(_root);
+	@override late final _Translations$people$nl people = _Translations$people$nl._(_root);
 	@override late final _Translations$opening$nl opening = _Translations$opening$nl._(_root);
 }
 
@@ -687,10 +689,26 @@ class _Translations$search$nl extends Translations$search$en {
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Zoek films, series, muziek...';
+	@override String get hint => 'Een titel, een persoon of een idee';
+	@override String tryIt({required Object idea}) => 'Probeer “${idea}”';
+	@override String get recent => 'Recente zoekopdrachten';
+	@override String get clearRecent => 'Wissen';
+	@override String removeRecent({required Object name}) => '${name} verwijderen';
+	@override String get ideasTitle => 'Of zeg gewoon waar je zin in hebt';
+	@override String get wanted => 'Populair, maar nog niet op de server';
+	@override String get moreTitles => 'Meer titels';
+	@override String get closest => 'Komt het dichtst in de buurt';
+	@override String withPerson({required Object name}) => 'Met ${name}';
+	@override String alike({required Object title}) => 'Zoals ${title}';
+	@override String decade({required Object decade}) => 'Jaren ${decade}';
+	@override String since({required Object year}) => 'Vanaf ${year}';
+	@override String until({required Object year}) => 'Tot ${year}';
+	@override String atMost({required Object time}) => 'Tot ${time}';
+	@override String atLeast({required Object time}) => 'Langer dan ${time}';
+	@override String get unseen => 'Nog niet gezien';
+	@override String get best => 'Hoog gewaardeerd';
+	@override String takeOut({required Object part}) => '${part} weghalen';
 	@override String get tryDifferentTerm => 'Probeer een andere zoekterm';
-	@override String get searchYourMedia => 'Zoek in je media';
-	@override String get enterTitleActorOrKeyword => 'Voer een titel, acteur of trefwoord in';
 	@override String get people => 'Personen';
 }
 
@@ -885,6 +903,20 @@ class _Translations$mediaMenu$nl extends Translations$mediaMenu$en {
 	@override String get playVersion => 'Versie afspelen...';
 }
 
+// Path: spoilers
+class _Translations$spoilers$nl extends Translations$spoilers$en {
+	_Translations$spoilers$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Afbeelding en beschrijving tonen';
+	@override String get hide => 'Weer vervagen';
+	@override String get tapToSee => 'Tik om te bekijken';
+	@override String get holdToSee => 'Verborgen zodat er niets wordt verklapt. Houd OK ingedrukt om het te zien.';
+	@override String get hidden => 'Beschrijving verborgen om spoilers te voorkomen';
+}
+
 // Path: rateSheet
 class _Translations$rateSheet$nl extends Translations$rateSheet$en {
 	_Translations$rateSheet$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -1011,7 +1043,7 @@ class _Translations$videoControls$nl extends Translations$videoControls$en {
 	@override String get subtitleUnavailableFallback => 'De geselecteerde ondertitels konden niet worden geladen — afspelen gaat door zonder ondertitels';
 	@override String get pipButton => 'Beeld-in-beeldmodus';
 	@override String get aspectRatioButton => 'Beeldverhouding';
-	@override String get ambientLighting => 'Omgevingsverlichting';
+	@override String get ambientLighting => 'Gloed rond het beeld';
 	@override String get fullscreenButton => 'Volledig scherm activeren';
 	@override String get exitFullscreenButton => 'Volledig scherm verlaten';
 	@override String get alwaysOnTopButton => 'Altijd bovenop';
@@ -2652,6 +2684,16 @@ class _Translations$finishLine$nl extends Translations$finishLine$en {
 	@override String get settingDescription => 'Toon op de pagina van een serie wanneer je klaar bent en hoelang dat duurt';
 }
 
+// Path: people
+class _Translations$people$nl extends Translations$people$en {
+	_Translations$people$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$nl banner = _Translations$people$banner$nl._(_root);
+}
+
 // Path: opening
 class _Translations$opening$nl extends Translations$opening$en {
 	_Translations$opening$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -3628,6 +3670,33 @@ class _Translations$finishLine$when$nl extends Translations$finishLine$when$en {
 	@override String get tomorrow => 'morgen';
 }
 
+// Path: people.banner
+class _Translations$people$banner$nl extends Translations$people$banner$en {
+	_Translations$people$banner$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bewegende banner';
+	@override String get add => 'Bewegende banner toevoegen';
+	@override String get hint => 'Een scène uit een film of serie die steeds opnieuw speelt, boven aan je pagina.';
+	@override String get change => 'Wijzigen';
+	@override String get remove => 'Verwijderen';
+	@override String get which => 'Uit welke titel?';
+	@override String get episode => 'Uit welke aflevering?';
+	@override String get scene => 'Kies de scène';
+	@override String get whole => 'De hele titel';
+	@override String get minute => 'Van dichtbij';
+	@override String get surprise => 'Verras me';
+	@override String get use => 'Deze scène gebruiken';
+	@override String get onComputer => 'Op een computer';
+	@override String get onPhone => 'Op een telefoon';
+	@override String get moveHint => 'Sleep het beeld om te kiezen wat je op een telefoon ziet';
+	@override String get noScenes => 'Van deze titel kunnen geen scènes worden gemaakt.';
+	@override String get other => 'Andere titel kiezen';
+	@override String from({required Object title}) => 'Scène uit ${title}';
+}
+
 /// The flat map containing all translations for locale <nl>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -4177,10 +4246,26 @@ extension on TranslationsNl {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => 'Nog ${minutes} min',
 			'themeEditor.previewSwitch' => 'Automatisch afspelen',
 			'themeEditor.previewMutedText' => 'Secundaire tekst ziet er zo uit',
-			'search.hint' => 'Zoek films, series, muziek...',
+			'search.hint' => 'Een titel, een persoon of een idee',
+			'search.tryIt' => ({required Object idea}) => 'Probeer “${idea}”',
+			'search.recent' => 'Recente zoekopdrachten',
+			'search.clearRecent' => 'Wissen',
+			'search.removeRecent' => ({required Object name}) => '${name} verwijderen',
+			'search.ideasTitle' => 'Of zeg gewoon waar je zin in hebt',
+			'search.wanted' => 'Populair, maar nog niet op de server',
+			'search.moreTitles' => 'Meer titels',
+			'search.closest' => 'Komt het dichtst in de buurt',
+			'search.withPerson' => ({required Object name}) => 'Met ${name}',
+			'search.alike' => ({required Object title}) => 'Zoals ${title}',
+			'search.decade' => ({required Object decade}) => 'Jaren ${decade}',
+			'search.since' => ({required Object year}) => 'Vanaf ${year}',
+			'search.until' => ({required Object year}) => 'Tot ${year}',
+			'search.atMost' => ({required Object time}) => 'Tot ${time}',
+			'search.atLeast' => ({required Object time}) => 'Langer dan ${time}',
+			'search.unseen' => 'Nog niet gezien',
+			'search.best' => 'Hoog gewaardeerd',
+			'search.takeOut' => ({required Object part}) => '${part} weghalen',
 			'search.tryDifferentTerm' => 'Probeer een andere zoekterm',
-			'search.searchYourMedia' => 'Zoek in je media',
-			'search.enterTitleActorOrKeyword' => 'Voer een titel, acteur of trefwoord in',
 			'search.people' => 'Personen',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Stel sneltoets in voor ${actionName}',
 			'hotkeys.clearShortcut' => 'Wis sneltoets',
@@ -4361,6 +4446,11 @@ extension on TranslationsNl {
 			'mediaMenu.rate' => 'Beoordelen',
 			'mediaMenu.playFromBeginning' => 'Afspelen vanaf het begin',
 			'mediaMenu.playVersion' => 'Versie afspelen...',
+			'spoilers.show' => 'Afbeelding en beschrijving tonen',
+			'spoilers.hide' => 'Weer vervagen',
+			'spoilers.tapToSee' => 'Tik om te bekijken',
+			'spoilers.holdToSee' => 'Verborgen zodat er niets wordt verklapt. Houd OK ingedrukt om het te zien.',
+			'spoilers.hidden' => 'Beschrijving verborgen om spoilers te voorkomen',
 			'rateSheet.title' => 'Beoordelen',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Favoriet',
@@ -4444,7 +4534,7 @@ extension on TranslationsNl {
 			'videoControls.subtitleUnavailableFallback' => 'De geselecteerde ondertitels konden niet worden geladen — afspelen gaat door zonder ondertitels',
 			'videoControls.pipButton' => 'Beeld-in-beeldmodus',
 			'videoControls.aspectRatioButton' => 'Beeldverhouding',
-			'videoControls.ambientLighting' => 'Omgevingsverlichting',
+			'videoControls.ambientLighting' => 'Gloed rond het beeld',
 			'videoControls.fullscreenButton' => 'Volledig scherm activeren',
 			'videoControls.exitFullscreenButton' => 'Volledig scherm verlaten',
 			'videoControls.alwaysOnTopButton' => 'Altijd bovenop',
@@ -4641,6 +4731,8 @@ extension on TranslationsNl {
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
 			'profiles.connectionDefault' => 'Standaard',
 			'profiles.connectionAs' => ({required Object displayName}) => 'als ${displayName}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'Als standaard instellen',
 			'profiles.removeConnection' => 'Verwijderen',
 			'profiles.profileRenamed' => 'Profiel hernoemd.',
@@ -4662,8 +4754,6 @@ extension on TranslationsNl {
 			'profiles.continueButton' => 'Doorgaan',
 			'profiles.pinsDontMatch' => 'De pincodes komen niet overeen',
 			'profiles.tokenIdentityMismatch' => 'Het token van het Plex-profiel bleek bij een onverwachte server te horen',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Verbindingen',
 			'connections.addConnection' => 'Verbinding toevoegen',
 			'connections.addConnectionSubtitleNoProfile' => 'Meld je aan met Plex of verbind een Jellyfin- of Emby-server',
@@ -5155,6 +5245,8 @@ extension on TranslationsNl {
 			'liveTv.whatsOn' => 'Nu op tv',
 			'liveTv.watchChannel' => 'Kanaal bekijken',
 			'liveTv.favorites' => 'Favorieten',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'Favorieten herordenen',
 			'liveTv.noFavoriteChannels' => 'Geen favoriete zenders',
 			'liveTv.noFavoriteChannelsHint' => 'Toon alle zenders en houd daarna een zender ingedrukt om deze aan je favorieten toe te voegen.',
@@ -5176,8 +5268,6 @@ extension on TranslationsNl {
 			'liveTv.noScheduledRecordings' => 'Geen geplande opnames',
 			'liveTv.manageRecording' => 'Opname beheren',
 			'liveTv.cancelRecording' => 'Opname annuleren',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Deze opname annuleren?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} wordt niet meer opgenomen.',
 			'liveTv.deleteRule' => 'Regel verwijderen',
@@ -5669,6 +5759,8 @@ extension on TranslationsNl {
 			'videoSettings.audioOutputSurround' => 'Surround',
 			'videoSettings.audioOutputSpatial' => 'Ruimtelijke audio',
 			'videoSettings.audioOutputStereo' => 'Stereo',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'Volume normaliseren',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Decodeert audio naar PCM; doorvoer is uit zolang dit aan staat',
 			'videoSettings.on' => 'Aan',
@@ -5690,8 +5782,6 @@ extension on TranslationsNl {
 			'performanceOverlay.tunneling' => 'Tunneling',
 			'performanceOverlay.passthrough' => 'Doorvoer',
 			'performanceOverlay.aspect' => 'Verhouding',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Rotatie',
 			'performanceOverlay.dvSource' => 'DV-bron',
 			'performanceOverlay.dvPath' => 'DV-pad',
@@ -6065,6 +6155,24 @@ extension on TranslationsNl {
 			'finishLine.usualPace' => 'Terug naar mijn eigen tempo',
 			'finishLine.setting' => 'Wanneer je een serie uit hebt',
 			'finishLine.settingDescription' => 'Toon op de pagina van een serie wanneer je klaar bent en hoelang dat duurt',
+			'people.banner.title' => 'Bewegende banner',
+			'people.banner.add' => 'Bewegende banner toevoegen',
+			'people.banner.hint' => 'Een scène uit een film of serie die steeds opnieuw speelt, boven aan je pagina.',
+			'people.banner.change' => 'Wijzigen',
+			'people.banner.remove' => 'Verwijderen',
+			'people.banner.which' => 'Uit welke titel?',
+			'people.banner.episode' => 'Uit welke aflevering?',
+			'people.banner.scene' => 'Kies de scène',
+			'people.banner.whole' => 'De hele titel',
+			'people.banner.minute' => 'Van dichtbij',
+			'people.banner.surprise' => 'Verras me',
+			'people.banner.use' => 'Deze scène gebruiken',
+			'people.banner.onComputer' => 'Op een computer',
+			'people.banner.onPhone' => 'Op een telefoon',
+			'people.banner.moveHint' => 'Sleep het beeld om te kiezen wat je op een telefoon ziet',
+			'people.banner.noScenes' => 'Van deze titel kunnen geen scènes worden gemaakt.',
+			'people.banner.other' => 'Andere titel kiezen',
+			'people.banner.from' => ({required Object title}) => 'Scène uit ${title}',
 			'opening.title' => 'Opening',
 			'opening.withSound' => 'Met geluid',
 			'opening.silent' => 'Zonder geluid',

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
 import 'package:flutter/material.dart';
@@ -11,19 +10,17 @@ import '../../../focus/input_mode_tracker.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../media/ids.dart';
 import '../../../media/media_item.dart';
-import '../../../media/media_item_types.dart';
 import '../../../providers/playback_state_provider.dart';
 import '../../../services/download_artwork_service.dart';
 import '../../../services/download_storage_service.dart';
 import '../../../services/pip_service.dart';
-import '../../../services/settings_service.dart';
 import '../../../utils/platform_detector.dart';
 import '../../../utils/provider_extensions.dart';
 import '../../../watch_together/providers/watch_together_provider.dart';
 import '../../../watch_together/widgets/watch_together_overlay.dart';
 import '../../../widgets/app_icon.dart';
 import '../../../widgets/optimized_media_image.dart';
-import '../../../widgets/settings_builder.dart';
+import '../../../widgets/spoiler_veil.dart';
 import '../../../widgets/video_controls/player_chrome_controller.dart';
 
 class VideoPlayerMacPipPlaceholder extends StatelessWidget {
@@ -335,6 +332,7 @@ class VideoPlayerPlayNextOverlay extends StatelessWidget {
       chromeController: chromeController,
       focusNodes: [cancelFocusNode, confirmFocusNode],
       backdrop: backdrop,
+      episode: episode,
       children: [
         // Clear region that keeps the still visible above the scrimmed text.
         if (backdrop != null) const SizedBox(height: 110),
@@ -383,24 +381,17 @@ class VideoPlayerPlayNextOverlay extends StatelessWidget {
         ? null
         : DownloadArtworkService.localPathSync(DownloadStorageService.instance, serverId, thumbPath);
     if (client == null && localFilePath == null) return null;
-    final image = OptimizedMediaImage.thumb(
-      client: client,
-      imagePath: thumbPath,
-      localFilePath: localFilePath,
-      fit: BoxFit.cover,
-      placeholder: (_, _) => const SizedBox.shrink(),
-      errorWidget: (_, _, _) => const SizedBox.shrink(),
-    );
-    // The next episode is unwatched by definition, so hide-spoilers users get
-    // the same blurred still as the queue strip and episode cards.
-    return SettingValueBuilder<bool>(
-      pref: SettingsService.hideSpoilers,
-      builder: (context, hideSpoilers, _) {
-        if (!hideSpoilers || !episode.shouldHideSpoiler) return image;
-        return ClipRect(
-          child: ImageFiltered(imageFilter: ImageFilter.blur(sigmaX: 12, sigmaY: 12), child: image),
-        );
-      },
+    // The next episode is unwatched by definition, so its still is veiled here
+    // as it is in the queue strip and on episode cards.
+    return SpoilerVeil(
+      child: OptimizedMediaImage.thumb(
+        client: client,
+        imagePath: thumbPath,
+        localFilePath: localFilePath,
+        fit: BoxFit.cover,
+        placeholder: (_, _) => const SizedBox.shrink(),
+        errorWidget: (_, _, _) => const SizedBox.shrink(),
+      ),
     );
   }
 }
@@ -525,6 +516,9 @@ class _VideoPlayerPromptShell extends StatelessWidget {
 
   /// Full-bleed artwork painted behind [children] under a darkening scrim.
   final Widget? backdrop;
+
+  /// The episode [backdrop] is from, for as long as that is a spoiler.
+  final MediaItem? episode;
   final List<Widget> children;
 
   const _VideoPlayerPromptShell({
@@ -532,6 +526,7 @@ class _VideoPlayerPromptShell extends StatelessWidget {
     required this.chromeController,
     required this.focusNodes,
     this.backdrop,
+    this.episode,
     required this.children,
   });
 
@@ -548,9 +543,12 @@ class _VideoPlayerPromptShell extends StatelessWidget {
           child: _VideoPlayerPromptInteractionHold(
             chromeController: chromeController,
             focusNodes: focusNodes,
-            child: _VideoPlayerPromptCard(
-              backdrop: backdrop,
-              child: Column(mainAxisSize: .min, crossAxisAlignment: .start, children: children),
+            child: SpoilerArea(
+              item: episode,
+              child: _VideoPlayerPromptCard(
+                backdrop: backdrop,
+                child: Column(mainAxisSize: .min, crossAxisAlignment: .start, children: children),
+              ),
             ),
           ),
         );

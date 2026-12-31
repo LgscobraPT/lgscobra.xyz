@@ -54,6 +54,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$uz hotkeys = _Translations$hotkeys$uz._(_root);
 	@override late final _Translations$fileInfo$uz fileInfo = _Translations$fileInfo$uz._(_root);
 	@override late final _Translations$mediaMenu$uz mediaMenu = _Translations$mediaMenu$uz._(_root);
+	@override late final _Translations$spoilers$uz spoilers = _Translations$spoilers$uz._(_root);
 	@override late final _Translations$rateSheet$uz rateSheet = _Translations$rateSheet$uz._(_root);
 	@override late final _Translations$accessibility$uz accessibility = _Translations$accessibility$uz._(_root);
 	@override late final _Translations$tooltips$uz tooltips = _Translations$tooltips$uz._(_root);
@@ -100,6 +101,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$uz timePick = _Translations$timePick$uz._(_root);
 	@override late final _Translations$swipe$uz swipe = _Translations$swipe$uz._(_root);
 	@override late final _Translations$finishLine$uz finishLine = _Translations$finishLine$uz._(_root);
+	@override late final _Translations$people$uz people = _Translations$people$uz._(_root);
 	@override late final _Translations$opening$uz opening = _Translations$opening$uz._(_root);
 }
 
@@ -687,10 +689,26 @@ class _Translations$search$uz extends Translations$search$en {
 	final TranslationsUz _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Filmlar, seriallar, musiqa qidirish...';
+	@override String get hint => 'Nom, shaxs yoki g‘oya';
+	@override String tryIt({required Object idea}) => '“${idea}” deb ko‘ring';
+	@override String get recent => 'So‘nggi qidiruvlar';
+	@override String get clearRecent => 'Tozalash';
+	@override String removeRecent({required Object name}) => '${name} olib tashlash';
+	@override String get ideasTitle => 'Yoki nima ko‘rgingiz kelayotganini ayting';
+	@override String get wanted => 'Mashhur, lekin hali serverda yo‘q';
+	@override String get moreTitles => 'Boshqa nomlar';
+	@override String get closest => 'Eng yaqinlari';
+	@override String withPerson({required Object name}) => '${name} bilan';
+	@override String alike({required Object title}) => '${title} kabi';
+	@override String decade({required Object decade}) => '${decade}-yillar';
+	@override String since({required Object year}) => '${year} yildan';
+	@override String until({required Object year}) => '${year} yilgacha';
+	@override String atMost({required Object time}) => '${time} gacha';
+	@override String atLeast({required Object time}) => '${time} dan ortiq';
+	@override String get unseen => 'Hali ko‘rilmagan';
+	@override String get best => 'Yuqori baholangan';
+	@override String takeOut({required Object part}) => '${part} olib tashlash';
 	@override String get tryDifferentTerm => 'Boshqa qidiruv soʻzini kiriting';
-	@override String get searchYourMedia => 'Medialaringizdan qidiring';
-	@override String get enterTitleActorOrKeyword => 'Nomini, aktyorni yoki kalit soʻzni kiriting';
 	@override String get people => 'Odamlar';
 }
 
@@ -885,6 +903,20 @@ class _Translations$mediaMenu$uz extends Translations$mediaMenu$en {
 	@override String get playVersion => 'Versiyani ijro etish...';
 }
 
+// Path: spoilers
+class _Translations$spoilers$uz extends Translations$spoilers$en {
+	_Translations$spoilers$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Rasm va tavsifni koʻrsatish';
+	@override String get hide => 'Yana xiralashtirish';
+	@override String get tapToSee => 'Koʻrish uchun bosing';
+	@override String get holdToSee => 'Hech narsa oshkor boʻlmasligi uchun yashirilgan. Koʻrish uchun OK tugmasini bosib turing.';
+	@override String get hidden => 'Spoylerlardan saqlanish uchun tavsif yashirilgan';
+}
+
 // Path: rateSheet
 class _Translations$rateSheet$uz extends Translations$rateSheet$en {
 	_Translations$rateSheet$uz._(TranslationsUz root) : this._root = root, super.internal(root);
@@ -1011,7 +1043,7 @@ class _Translations$videoControls$uz extends Translations$videoControls$en {
 	@override String get subtitleUnavailableFallback => 'Tanlangan subtitr yuklanmadi';
 	@override String get pipButton => 'Rasm ichida rasm rejimi';
 	@override String get aspectRatioButton => 'Tomonlar nisbati';
-	@override String get ambientLighting => 'Atrof-muhit yoritilishi';
+	@override String get ambientLighting => 'Tasvir atrofidagi yorugʻlik';
 	@override String get fullscreenButton => 'Toʻliq ekranga oʻtish';
 	@override String get exitFullscreenButton => 'Toʻliq ekrandan chiqish';
 	@override String get alwaysOnTopButton => 'Har doim ustida';
@@ -2652,6 +2684,16 @@ class _Translations$finishLine$uz extends Translations$finishLine$en {
 	@override String get settingDescription => 'Serial sahifasida uni qachon tugatishingiz va qancha qolganini ko‘rsatish';
 }
 
+// Path: people
+class _Translations$people$uz extends Translations$people$en {
+	_Translations$people$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$uz banner = _Translations$people$banner$uz._(_root);
+}
+
 // Path: opening
 class _Translations$opening$uz extends Translations$opening$en {
 	_Translations$opening$uz._(TranslationsUz root) : this._root = root, super.internal(root);
@@ -3628,6 +3670,33 @@ class _Translations$finishLine$when$uz extends Translations$finishLine$when$en {
 	@override String get tomorrow => 'ertaga';
 }
 
+// Path: people.banner
+class _Translations$people$banner$uz extends Translations$people$banner$en {
+	_Translations$people$banner$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Harakatli banner';
+	@override String get add => 'Harakatli banner qo‘shish';
+	@override String get hint => 'Sahifangiz tepasida qayta-qayta aylanadigan film yoki serial sahnasi.';
+	@override String get change => 'O‘zgartirish';
+	@override String get remove => 'Olib tashlash';
+	@override String get which => 'Qaysi film yoki serialdan?';
+	@override String get episode => 'Qaysi qismdan?';
+	@override String get scene => 'Sahnani tanlang';
+	@override String get whole => 'Boshidan oxirigacha';
+	@override String get minute => 'Yaqindan';
+	@override String get surprise => 'Meni hayratda qoldir';
+	@override String get use => 'Shu sahnani ishlatish';
+	@override String get onComputer => 'Kompyuterda';
+	@override String get onPhone => 'Telefonda';
+	@override String get moveHint => 'Telefonda nima ko‘rinishini tanlash uchun rasmni suring';
+	@override String get noScenes => 'Bundan sahna tayyorlab bo‘lmaydi.';
+	@override String get other => 'Boshqasini tanlash';
+	@override String from({required Object title}) => 'Sahna: ${title}';
+}
+
 /// The flat map containing all translations for locale <uz>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -4177,10 +4246,26 @@ extension on TranslationsUz {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} daq qoldi',
 			'themeEditor.previewSwitch' => 'Avtomatik ijro',
 			'themeEditor.previewMutedText' => 'Ikkilamchi matn shunday koʻrinadi',
-			'search.hint' => 'Filmlar, seriallar, musiqa qidirish...',
+			'search.hint' => 'Nom, shaxs yoki g‘oya',
+			'search.tryIt' => ({required Object idea}) => '“${idea}” deb ko‘ring',
+			'search.recent' => 'So‘nggi qidiruvlar',
+			'search.clearRecent' => 'Tozalash',
+			'search.removeRecent' => ({required Object name}) => '${name} olib tashlash',
+			'search.ideasTitle' => 'Yoki nima ko‘rgingiz kelayotganini ayting',
+			'search.wanted' => 'Mashhur, lekin hali serverda yo‘q',
+			'search.moreTitles' => 'Boshqa nomlar',
+			'search.closest' => 'Eng yaqinlari',
+			'search.withPerson' => ({required Object name}) => '${name} bilan',
+			'search.alike' => ({required Object title}) => '${title} kabi',
+			'search.decade' => ({required Object decade}) => '${decade}-yillar',
+			'search.since' => ({required Object year}) => '${year} yildan',
+			'search.until' => ({required Object year}) => '${year} yilgacha',
+			'search.atMost' => ({required Object time}) => '${time} gacha',
+			'search.atLeast' => ({required Object time}) => '${time} dan ortiq',
+			'search.unseen' => 'Hali ko‘rilmagan',
+			'search.best' => 'Yuqori baholangan',
+			'search.takeOut' => ({required Object part}) => '${part} olib tashlash',
 			'search.tryDifferentTerm' => 'Boshqa qidiruv soʻzini kiriting',
-			'search.searchYourMedia' => 'Medialaringizdan qidiring',
-			'search.enterTitleActorOrKeyword' => 'Nomini, aktyorni yoki kalit soʻzni kiriting',
 			'search.people' => 'Odamlar',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName} uchun tugmalar birlashmasini oʻrnatish',
 			'hotkeys.clearShortcut' => 'Birlashmani tozalash',
@@ -4361,6 +4446,11 @@ extension on TranslationsUz {
 			'mediaMenu.rate' => 'Baho berish',
 			'mediaMenu.playFromBeginning' => 'Boshidan ijro etish',
 			'mediaMenu.playVersion' => 'Versiyani ijro etish...',
+			'spoilers.show' => 'Rasm va tavsifni koʻrsatish',
+			'spoilers.hide' => 'Yana xiralashtirish',
+			'spoilers.tapToSee' => 'Koʻrish uchun bosing',
+			'spoilers.holdToSee' => 'Hech narsa oshkor boʻlmasligi uchun yashirilgan. Koʻrish uchun OK tugmasini bosib turing.',
+			'spoilers.hidden' => 'Spoylerlardan saqlanish uchun tavsif yashirilgan',
 			'rateSheet.title' => 'Baho berish',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Tanlangan',
@@ -4444,7 +4534,7 @@ extension on TranslationsUz {
 			'videoControls.subtitleUnavailableFallback' => 'Tanlangan subtitr yuklanmadi',
 			'videoControls.pipButton' => 'Rasm ichida rasm rejimi',
 			'videoControls.aspectRatioButton' => 'Tomonlar nisbati',
-			'videoControls.ambientLighting' => 'Atrof-muhit yoritilishi',
+			'videoControls.ambientLighting' => 'Tasvir atrofidagi yorugʻlik',
 			'videoControls.fullscreenButton' => 'Toʻliq ekranga oʻtish',
 			'videoControls.exitFullscreenButton' => 'Toʻliq ekrandan chiqish',
 			'videoControls.alwaysOnTopButton' => 'Har doim ustida',
@@ -4641,6 +4731,8 @@ extension on TranslationsUz {
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} hisobi orqali ${user}',
 			'profiles.connectionDefault' => 'Standart',
 			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} sifatida',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'Standart qilish',
 			'profiles.removeConnection' => 'Oʻchirish',
 			'profiles.profileRenamed' => 'Profil nomi oʻzgartirildi.',
@@ -4662,8 +4754,6 @@ extension on TranslationsUz {
 			'profiles.continueButton' => 'Davom ettirish',
 			'profiles.pinsDontMatch' => 'PIN kodlar mos kelmadi',
 			'profiles.tokenIdentityMismatch' => 'Plex profil tokeni kutilmagan serverga tegishli boʻlib chiqdi',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Ulanishlar',
 			'connections.addConnection' => 'Ulanish qoʻshish',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex orqali kiring yoki Jellyfin yoki Emby serveriga ulaning',
@@ -5155,6 +5245,8 @@ extension on TranslationsUz {
 			'liveTv.whatsOn' => 'Hozir nima efirda?',
 			'liveTv.watchChannel' => 'Kanalni tomosha qilish',
 			'liveTv.favorites' => 'Tanlanganlar',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'Tanlanganlarni tartiblash',
 			'liveTv.noFavoriteChannels' => 'Sevimli kanallar yoʻq',
 			'liveTv.noFavoriteChannelsHint' => 'Barcha kanallarni koʻrsating, soʻng kanalni sevimlilarga qoʻshish uchun uni bosib turing.',
@@ -5176,8 +5268,6 @@ extension on TranslationsUz {
 			'liveTv.noScheduledRecordings' => 'Rejalashtirilgan yozuvlar yoʻq',
 			'liveTv.manageRecording' => 'Yozuvni boshqarish',
 			'liveTv.cancelRecording' => 'Yozishni bekor qilish',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Yozish toʻxtatilsinmi?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} endi yozib olinmaydi.',
 			'liveTv.deleteRule' => 'Qoidani oʻchirish',
@@ -5669,6 +5759,8 @@ extension on TranslationsUz {
 			'videoSettings.audioOutputSurround' => 'Hajmli ovoz',
 			'videoSettings.audioOutputSpatial' => 'Fazoviy audio',
 			'videoSettings.audioOutputStereo' => 'Stereo',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'Ovoz balandligini meʼyorlashtirish',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Ovozni PCM-ga dekodlaydi; bu yoqilganda toʻgʻridan-toʻgʻri oʻtkazish oʻchiriladi',
 			'videoSettings.on' => 'Yoqilgan',
@@ -5690,8 +5782,6 @@ extension on TranslationsUz {
 			'performanceOverlay.tunneling' => 'Tunnellash',
 			'performanceOverlay.passthrough' => 'Toʻgʻridan-toʻgʻri oʻtkazish',
 			'performanceOverlay.aspect' => 'Nisbat',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Aylanish',
 			'performanceOverlay.dvSource' => 'DV manbasi',
 			'performanceOverlay.dvPath' => 'DV yoʻli',
@@ -6065,6 +6155,24 @@ extension on TranslationsUz {
 			'finishLine.usualPace' => 'O‘z sur’atimga qaytish',
 			'finishLine.setting' => 'Serialni qachon tugatasiz',
 			'finishLine.settingDescription' => 'Serial sahifasida uni qachon tugatishingiz va qancha qolganini ko‘rsatish',
+			'people.banner.title' => 'Harakatli banner',
+			'people.banner.add' => 'Harakatli banner qo‘shish',
+			'people.banner.hint' => 'Sahifangiz tepasida qayta-qayta aylanadigan film yoki serial sahnasi.',
+			'people.banner.change' => 'O‘zgartirish',
+			'people.banner.remove' => 'Olib tashlash',
+			'people.banner.which' => 'Qaysi film yoki serialdan?',
+			'people.banner.episode' => 'Qaysi qismdan?',
+			'people.banner.scene' => 'Sahnani tanlang',
+			'people.banner.whole' => 'Boshidan oxirigacha',
+			'people.banner.minute' => 'Yaqindan',
+			'people.banner.surprise' => 'Meni hayratda qoldir',
+			'people.banner.use' => 'Shu sahnani ishlatish',
+			'people.banner.onComputer' => 'Kompyuterda',
+			'people.banner.onPhone' => 'Telefonda',
+			'people.banner.moveHint' => 'Telefonda nima ko‘rinishini tanlash uchun rasmni suring',
+			'people.banner.noScenes' => 'Bundan sahna tayyorlab bo‘lmaydi.',
+			'people.banner.other' => 'Boshqasini tanlash',
+			'people.banner.from' => ({required Object title}) => 'Sahna: ${title}',
 			'opening.title' => 'Kirish animatsiyasi',
 			'opening.withSound' => 'Ovoz bilan',
 			'opening.silent' => 'Ovozsiz',

@@ -595,11 +595,52 @@
     "previewMutedText": "Sekundär text ser ut så här"
   },
   "search": {
-    "hint": "Sök filmer, serier, musik...",
+    "hint": "En titel, en person eller en idé",
+    "tryIt": "Prova ”${idea}”",
+    "recent": "Senaste sökningar",
+    "clearRecent": "Rensa",
+    "removeRecent": "Ta bort ${name}",
+    "ideasTitle": "Eller säg bara vad du är sugen på",
+    "wanted": "Populära, men inte på servern än",
+    "moreTitles": "Fler titlar",
+    "closest": "Det närmaste som finns",
+    "withPerson": "Med ${name}",
+    "alike": "Som ${title}",
+    "decade": "${decade}-talet",
+    "since": "Från ${year}",
+    "until": "Till ${year}",
+    "atMost": "Upp till ${time}",
+    "atLeast": "Över ${time}",
+    "unseen": "Inte sedda än",
+    "best": "Högt betyg",
+    "takeOut": "Ta bort ${part}",
     "tryDifferentTerm": "Prova en annan sökterm",
-    "searchYourMedia": "Sök i dina media",
-    "enterTitleActorOrKeyword": "Ange en titel, skådespelare eller nyckelord",
-    "people": "Personer"
+    "people": "Personer",
+    "ideas": {
+      "comedies90s": "",
+      "thrillersShort": "",
+      "horrorUnseen": "",
+      "bestUnseen": "",
+      "funnyShort": "",
+      "scifiSeries": "",
+      "cry": "",
+      "trueStories": "",
+      "eighties": "",
+      "newMovies": "",
+      "kids": "",
+      "animeUnseen": "",
+      "short": "",
+      "crimeSeries": "",
+      "romcoms": "",
+      "war": "",
+      "documentaries": "",
+      "fantasy": "",
+      "recentAction": "",
+      "old": "",
+      "mysteries": "",
+      "bestAnime": "",
+      "like": ""
+    }
   },
   "hotkeys": {
     "setShortcutFor": "Sätt genväg för ${actionName}",
@@ -798,6 +839,13 @@
     "playFromBeginning": "Spela från början",
     "playVersion": "Spela version..."
   },
+  "spoilers": {
+    "show": "Visa bild och beskrivning",
+    "hide": "Gör suddigt igen",
+    "tapToSee": "Tryck för att se",
+    "holdToSee": "Dolt så att inget avslöjas. Håll ned OK för att se.",
+    "hidden": "Beskrivningen är dold för att undvika spoilers"
+  },
   "rateSheet": {
     "title": "Betygsätt",
     "server": "Server",
@@ -890,7 +938,7 @@
     "subtitleUnavailableFallback": "De valda undertexterna kunde inte läsas in — uppspelningen fortsätter utan undertexter",
     "pipButton": "Bild-i-bild-läge",
     "aspectRatioButton": "Bildförhållande",
-    "ambientLighting": "Ambientbelysning",
+    "ambientLighting": "Sken runt bilden",
     "fullscreenButton": "Aktivera helskärm",
     "exitFullscreenButton": "Avsluta helskärm",
     "alwaysOnTopButton": "Alltid överst",
@@ -1800,6 +1848,67 @@
     "pileEmpty": "Du har sett alla för tillfället",
     "pileAgain": "Visa de överhoppade igen",
     "pileSurprise": "Något annat"
+  },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
   },
   "alerts": {
     "title": "",
@@ -3104,6 +3213,26 @@
     "minutesThisWeek": {
       "one": "",
       "other": ""
+    },
+    "banner": {
+      "title": "Rörlig banner",
+      "add": "Lägg till en rörlig banner",
+      "hint": "En scen ur en film eller serie som spelas om och om igen högst upp på din sida.",
+      "change": "Ändra",
+      "remove": "Ta bort",
+      "which": "Från vilken titel?",
+      "episode": "Från vilket avsnitt?",
+      "scene": "Välj scenen",
+      "whole": "Hela titeln",
+      "minute": "På nära håll",
+      "surprise": "Överraska mig",
+      "use": "Använd den här scenen",
+      "onComputer": "På en dator",
+      "onPhone": "På en telefon",
+      "moveHint": "Dra bilden för att välja vad som syns på en telefon",
+      "noScenes": "Det går inte att göra scener av den här titeln.",
+      "other": "Välj en annan titel",
+      "from": "Scen ur ${title}"
     },
     "look": {
       "title": "",

@@ -97,6 +97,7 @@ import 'utils/media_server_http_client.dart';
 import 'utils/media_server_timeouts.dart';
 import 'utils/orientation_helper.dart';
 import 'utils/watch_state_notifier.dart';
+import 'handoff/handoff_desk.dart';
 import 'i18n/app_locale_utils.dart';
 import 'i18n/strings.g.dart';
 import 'widgets/app_icon.dart';
@@ -1508,6 +1509,12 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
       await PlaybackCoordinator.instance.shutdownVideo().timeout(const Duration(seconds: 3));
     } catch (e, st) {
       appLogger.w('Video shutdown did not complete before exit', error: e, stackTrace: st);
+    }
+    // Where the film was left, for the device it goes on on.
+    try {
+      await HandoffDesk.settle().timeout(const Duration(seconds: 2));
+    } catch (e, st) {
+      appLogger.w('Other devices not told where playback ended', error: e, stackTrace: st);
     }
 
     _syncDebounce?.cancel();

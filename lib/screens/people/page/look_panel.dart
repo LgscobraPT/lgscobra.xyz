@@ -9,19 +9,19 @@ import '../../../focus/focusable_text_field.dart';
 import '../../../focus/key_event_utils.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../media/media_item.dart';
-import '../../../media/media_kind.dart';
 import '../../../media/media_server_client.dart';
 import '../../../people/person_look.dart';
+import '../../../people/scene_film.dart';
+import '../../../people/scenes.dart';
 import '../../../theme/aurora.dart';
 import '../../../theme/mono_tokens.dart';
-import '../../../utils/app_logger.dart';
-import '../../../utils/media_image_helper.dart';
 import '../../../widgets/app_icon.dart';
 import '../../../widgets/growing_card.dart';
-import '../../../widgets/optimized_media_image.dart';
 import '../../../widgets/pill_input_decoration.dart';
 import 'person_light.dart';
 import 'reveal.dart';
+import 'scene_view.dart';
+import 'title_chooser.dart';
 
 /// Lets someone make their page theirs: a line about them, a colour, and the
 /// titles they put up. The page behind follows with [onPreview].
@@ -34,7 +34,9 @@ Future<PersonLook?> showLookPanel(
   required List<MediaItem> suggestions,
   required MediaItem? Function(String id) titleOf,
   required ValueChanged<PersonLook> onPreview,
-  @visibleForTesting Future<List<MediaItem>> Function(String words)? search,
+  SceneSource? scenes,
+  Future<Scene?> Function(Scene? now)? onChooseScene,
+  @visibleForTesting TitleSearch? search,
 }) {
   final move = canMove(context) ? const Duration(milliseconds: 360) : Duration.zero;
   return Navigator.of(context, rootNavigator: true).push(
@@ -51,7 +53,9 @@ Future<PersonLook?> showLookPanel(
         suggestions: suggestions,
         titleOf: titleOf,
         onPreview: onPreview,
-        search: search ?? (words) async => client == null ? const [] : client.searchItems(words, limit: 24),
+        scenes: scenes,
+        onChooseScene: onChooseScene,
+        search: search,
       ),
       transitionsBuilder: (_, animation, _, child) => SlideTransition(
         position: Tween(
@@ -71,6 +75,8 @@ class _LookPanel extends StatefulWidget {
     required this.suggestions,
     required this.titleOf,
     required this.onPreview,
+    required this.scenes,
+    required this.onChooseScene,
     required this.search,
   });
 
@@ -79,7 +85,11 @@ class _LookPanel extends StatefulWidget {
   final List<MediaItem> suggestions;
   final MediaItem? Function(String id) titleOf;
   final ValueChanged<PersonLook> onPreview;
-  final Future<List<MediaItem>> Function(String words) search;
+
+  /// Null while the server cuts none.
+  final SceneSource? scenes;
+  final Future<Scene?> Function(Scene? now)? onChooseScene;
+  final TitleSearch? search;
 
   @override
   State<_LookPanel> createState() => _LookPanelState();
@@ -90,21 +100,41 @@ class _LookPanelState extends State<_LookPanel> {
 
   late PersonLook _look = widget.look;
   late final TextEditingController _line = TextEditingController(text: widget.look.line)..addListener(_wrote);
-  final TextEditingController _words = TextEditingController();
   final Map<String, MediaItem> _found = {};
-  Timer? _soon;
-  List<MediaItem>? _results;
-  int _asked = 0;
+  SceneFilm? _film;
 
   /// Choosing a title rather than looking at the whole.
   bool _choosing = false;
 
   @override
+  void initState() {
+    super.initState();
+    _film = _filmOf(widget.look.banner);
+  }
+
+  @override
   void dispose() {
-    _soon?.cancel();
     _line.dispose();
-    _words.dispose();
+    _film?.dispose();
     super.dispose();
+  }
+
+  /// It is small here, so the small version does.
+  SceneFilm? _filmOf(Scene? scene) => switch ((scene, widget.scenes)) {
+    (final scene?, final scenes?) => SceneFilm(scene: scene, source: scenes, isDraft: true),
+    _ => null,
+  };
+
+  void _changeBanner(Scene? scene) {
+    final old = _film;
+    _film = _filmOf(scene);
+    _change(_look.copyWith(banner: () => scene));
+    old?.dispose();
+  }
+
+  Future<void> _chooseScene() async {
+    final scene = await widget.onChooseScene?.call(_look.banner);
+    if (mounted && scene != null) _changeBanner(scene);
   }
 
   void _change(PersonLook look) {
@@ -116,34 +146,8 @@ class _LookPanelState extends State<_LookPanel> {
     if (_line.text != _look.line) _change(_look.copyWith(line: _line.text));
   }
 
-  void _search(String words) {
-    _soon?.cancel();
-    final asked = ++_asked;
-    if (words.trim().length < 2) {
-      setState(() => _results = null);
-      return;
-    }
-    _soon = Timer(const Duration(milliseconds: 280), () async {
-      try {
-        final found = await widget.search(words.trim());
-        if (!mounted || asked != _asked) return;
-        setState(
-          () => _results = [
-            for (final title in found)
-              if (title.kind == MediaKind.movie || title.kind == MediaKind.show) title,
-          ],
-        );
-      } catch (error, stackTrace) {
-        appLogger.w('Titles could not be searched', error: error, stackTrace: stackTrace);
-        if (mounted && asked == _asked) setState(() => _results = const []);
-      }
-    });
-  }
-
   void _pick(MediaItem title) {
     _found[title.id] = title;
-    _words.clear();
-    _results = null;
     _choosing = false;
     _change(_look.copyWith(picks: [..._look.picks, title.id]));
   }
@@ -218,6 +222,11 @@ class _LookPanelState extends State<_LookPanel> {
                   for (final light in PersonLight.values) _swatch(context, light, light.label),
                 ],
               ),
+              if (widget.scenes != null && widget.onChooseScene != null) ...[
+                const SizedBox(height: 28),
+                _label(context, t.people.banner.title),
+                _buildBanner(context),
+              ],
               const SizedBox(height: 28),
               _label(context, t.people.look.picks),
               LayoutBuilder(
@@ -271,64 +280,114 @@ class _LookPanelState extends State<_LookPanel> {
     ],
   );
 
-  Widget _buildChoice(BuildContext context) {
+  /// The scene at the top of the page, with what can be done to it.
+  Widget _buildBanner(BuildContext context) {
     final tk = tokens(context);
-    final titles = [
-      for (final title in _results ?? widget.suggestions)
-        if (!_look.picks.contains(title.id)) title,
-    ];
-    return Column(
-      key: const ValueKey('choice'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _head(
-          context,
-          t.people.look.choose,
-          Symbols.arrow_back_rounded,
-          t.common.back,
-          () => setState(() => _choosing = false),
+    final film = _film;
+    if (film == null) {
+      return CardPressable(
+        label: t.people.banner.add,
+        radius: 14,
+        onTap: () => unawaited(_chooseScene()),
+        builder: (context, lit) => AnimatedContainer(
+          duration: tk.fast,
+          padding: const EdgeInsets.fromLTRB(16, 16, 18, 16),
+          decoration: BoxDecoration(
+            color: tk.text.withValues(alpha: lit ? 0.12 : 0.05),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: tk.text.withValues(alpha: 0.22)),
+          ),
+          child: Row(
+            children: [
+              AppIcon(Symbols.animated_images_rounded, color: tk.text, size: 28),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      t.people.banner.add,
+                      style: TextStyle(color: tk.text, fontSize: 15, height: 1.3, fontWeight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(t.people.banner.hint, style: TextStyle(color: tk.textMuted, fontSize: 13.5, height: 1.4)),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(24, 6, 24, 16),
-          child: FocusableTextField(
-            controller: _words,
-            autofocus: true,
-            onChanged: _search,
-            textInputAction: TextInputAction.search,
-            decoration: pillInputDecoration(
-              context,
-              hintText: t.people.look.search,
-              prefixIcon: const AppIcon(Symbols.search_rounded),
+      );
+    }
+    Widget button(String label, IconData icon, VoidCallback onPressed) => FocusableButton(
+      useBackgroundFocus: true,
+      onPressed: onPressed,
+      child: GlassButton(
+        size: 42,
+        expand: true,
+        onPressed: onPressed,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppIcon(icon),
+            const SizedBox(width: 8),
+            Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis)),
+          ],
+        ),
+      ),
+    );
+    return Column(
+      children: [
+        AspectRatio(
+          aspectRatio: 1.95,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(14),
+            child: ColoredBox(
+              color: tk.text.withValues(alpha: 0.05),
+              child: SceneView(key: ValueKey(film), film: film),
             ),
           ),
         ),
-        Expanded(
-          child: titles.isEmpty
-              ? Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text(t.people.look.nothingFound, style: TextStyle(color: tk.textMuted, fontSize: 15)),
-                )
-              : GridView.builder(
-                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
-                    crossAxisSpacing: 14,
-                    mainAxisSpacing: 14,
-                    childAspectRatio: 2 / 3,
-                  ),
-                  itemCount: titles.length,
-                  itemBuilder: (context, i) => CardPressable(
-                    key: ValueKey(titles[i].id),
-                    label: titles[i].displayTitle,
-                    radius: 12,
-                    onTap: () => _pick(titles[i]),
-                    builder: (context, lit) => _poster(context, titles[i], 122, lit: lit),
-                  ),
-                ),
+        const SizedBox(height: 10),
+        Row(
+          spacing: 10,
+          children: [
+            Expanded(child: button(t.people.banner.change, Symbols.edit_rounded, () => unawaited(_chooseScene()))),
+            Expanded(child: button(t.people.banner.remove, Symbols.delete_rounded, () => _changeBanner(null))),
+          ],
         ),
       ],
     );
   }
+
+  Widget _buildChoice(BuildContext context) => Column(
+    key: const ValueKey('choice'),
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _head(
+        context,
+        t.people.look.choose,
+        Symbols.arrow_back_rounded,
+        t.common.back,
+        () => setState(() => _choosing = false),
+      ),
+      Expanded(
+        child: TitleChooser(
+          client: widget.client,
+          search: widget.search,
+          suggestions: widget.suggestions,
+          hidden: _look.picks,
+          onPick: _pick,
+          grid: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 3,
+            crossAxisSpacing: 14,
+            mainAxisSpacing: 14,
+            childAspectRatio: 2 / 3,
+          ),
+        ),
+      ),
+    ],
+  );
 
   Widget _head(BuildContext context, String title, IconData icon, String tooltip, VoidCallback onPressed) => Padding(
     padding: const EdgeInsets.fromLTRB(24, 0, 24, 18),
@@ -420,7 +479,7 @@ class _LookPanelState extends State<_LookPanel> {
         onTap: () => _change(_look.copyWith(picks: [..._look.picks]..remove(id))),
         builder: (context, lit) => Stack(
           children: [
-            _poster(context, title, width, lit: lit),
+            TitlePoster(client: widget.client, title: title, width: width, lit: lit),
             Positioned.fill(
               child: AnimatedOpacity(
                 opacity: lit ? 1 : 0,
@@ -455,28 +514,6 @@ class _LookPanelState extends State<_LookPanel> {
           border: Border.all(color: tk.text.withValues(alpha: next ? 0.22 : 0.08)),
         ),
         child: next ? Center(child: AppIcon(Symbols.add_rounded, color: tk.text, size: 28)) : null,
-      ),
-    );
-  }
-
-  Widget _poster(BuildContext context, MediaItem? title, double width, {required bool lit}) {
-    final tk = tokens(context);
-    return Container(
-      width: width,
-      height: width * 1.5,
-      foregroundDecoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: tk.text.withValues(alpha: lit ? 0.6 : 0.12), width: 1.5),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(12),
-        child: OptimizedMediaImage(
-          client: widget.client,
-          imagePath: title?.thumbPath,
-          width: width,
-          height: width * 1.5,
-          imageType: ImageType.poster,
-        ),
       ),
     );
   }

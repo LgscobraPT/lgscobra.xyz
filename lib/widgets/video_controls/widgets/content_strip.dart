@@ -12,12 +12,10 @@ import '../../../focus/focusable_wrapper.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../media/media_item.dart';
 import '../../../media/media_item_labels.dart';
-import '../../../media/media_item_types.dart';
 import '../../../media/media_server_client.dart';
 import '../../../mpv/mpv.dart';
 import '../../../media/media_source_info.dart';
 import '../../../providers/playback_state_provider.dart';
-import '../../../services/settings_service.dart';
 import '../../../services/download_storage_service.dart';
 import '../../../utils/formatters.dart';
 import '../../../utils/player_utils.dart';
@@ -26,7 +24,7 @@ import '../../../utils/scroll_utils.dart';
 import '../../app_icon.dart';
 import '../../clickable_cursor.dart';
 import '../../optimized_media_image.dart';
-import '../../settings_builder.dart';
+import '../../spoiler_veil.dart';
 import 'media_selector_thumbnail.dart';
 
 /// Horizontal scrollable strip of chapter/queue items shown on swipe-up.
@@ -504,54 +502,55 @@ class ContentStripState extends State<ContentStrip> {
   }
 
   Widget _buildQueueStrip(bool isTablet) {
-    return SettingValueBuilder<bool>(
-      pref: SettingsService.hideSpoilers,
-      builder: (context, hideSpoilers, _) => Consumer<PlaybackStateProvider>(
-        builder: (context, playbackState, _) {
-          final items = playbackState.loadedItems;
-          final currentItemID = playbackState.currentPlayQueueItemID;
-          final currentIndex = currentItemID == null
-              ? -1
-              : items.indexWhere((item) => playbackState.playQueueItemIdFor(item) == currentItemID);
+    return Consumer<PlaybackStateProvider>(
+      builder: (context, playbackState, _) {
+        final items = playbackState.loadedItems;
+        final currentItemID = playbackState.currentPlayQueueItemID;
+        final currentIndex = currentItemID == null
+            ? -1
+            : items.indexWhere((item) => playbackState.playQueueItemIdFor(item) == currentItemID);
 
-          return _buildStrip(
-            tab: _StripTab.queue,
-            controller: _queueScrollController,
-            keys: _queueItemKeys,
-            nodes: _queueFocusNodes,
-            focusPrefix: 'QueueFocus',
-            itemCount: items.length,
-            isTablet: isTablet,
-            autoScrollIndex: currentIndex >= 0 ? currentIndex : null,
-            autoScrollToken: (currentItemID, currentIndex),
-            itemBuilder: (context, index, itemKey) {
-              final item = items[index];
+        return _buildStrip(
+          tab: _StripTab.queue,
+          controller: _queueScrollController,
+          keys: _queueItemKeys,
+          nodes: _queueFocusNodes,
+          focusPrefix: 'QueueFocus',
+          itemCount: items.length,
+          isTablet: isTablet,
+          autoScrollIndex: currentIndex >= 0 ? currentIndex : null,
+          autoScrollToken: (currentItemID, currentIndex),
+          itemBuilder: (context, index, itemKey) {
+            final item = items[index];
 
-              final client = item.serverId != null
-                  ? context.tryGetMediaClientForServer(serverIdOrNull(item.serverId))
-                  : null;
+            final client = item.serverId != null
+                ? context.tryGetMediaClientForServer(serverIdOrNull(item.serverId))
+                : null;
 
-              void onTap() => widget.onQueueItemSelected?.call(item);
+            void onTap() => widget.onQueueItemSelected?.call(item);
 
-              return (
-                _buildStripItem(
+            return (
+              SpoilerArea(
+                item: item,
+                child: _buildStripItem(
                   key: itemKey,
                   isCurrent: playbackState.playQueueItemIdFor(item) == currentItemID,
                   isTablet: isTablet,
                   thumbnail: item.thumbPath != null
-                      ? _buildStripThumbnail(client: client, imagePath: item.thumbPath, isTablet: isTablet)
+                      ? SpoilerVeil(
+                          child: _buildStripThumbnail(client: client, imagePath: item.thumbPath, isTablet: isTablet),
+                        )
                       : null,
-                  blurThumbnail: hideSpoilers && item.shouldHideSpoiler,
                   title: item.title ?? '',
                   subtitle: formatQueueItemSubtitle(item),
                   onTap: onTap,
                 ),
-                onTap,
-              );
-            },
-          );
-        },
-      ),
+              ),
+              onTap,
+            );
+          },
+        );
+      },
     );
   }
 
@@ -579,7 +578,6 @@ class ContentStripState extends State<ContentStrip> {
     required String title,
     required String subtitle,
     required VoidCallback? onTap,
-    bool blurThumbnail = false,
     bool isTablet = false,
   }) {
     final itemWidth = isTablet ? 200.0 : 120.0;
@@ -606,7 +604,6 @@ class ContentStripState extends State<ContentStrip> {
                 isCurrent: isCurrent,
                 borderColor: Colors.white,
                 radius: 6,
-                blurThumbnail: blurThumbnail,
               ),
               const SizedBox(height: 4),
               Text(

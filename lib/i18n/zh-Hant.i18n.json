@@ -595,11 +595,52 @@
     "previewMutedText": "次要文字看起來像這樣"
   },
   "search": {
-    "hint": "搜尋電影、影集、音樂…",
+    "hint": "片名、人物或想法",
+    "tryIt": "試試「${idea}」",
+    "recent": "最近搜尋",
+    "clearRecent": "清除",
+    "removeRecent": "移除${name}",
+    "ideasTitle": "或者直接說說想看什麼",
+    "wanted": "熱門但伺服器上還沒有",
+    "moreTitles": "更多作品",
+    "closest": "最接近的結果",
+    "withPerson": "${name} 的作品",
+    "alike": "類似《${title}》",
+    "decade": "${decade}年代",
+    "since": "${year}年以後",
+    "until": "${year}年以前",
+    "atMost": "${time}以內",
+    "atLeast": "超過${time}",
+    "unseen": "還沒看過",
+    "best": "高分",
+    "takeOut": "去掉${part}",
     "tryDifferentTerm": "嘗試不同的關鍵字",
-    "searchYourMedia": "搜尋媒體庫",
-    "enterTitleActorOrKeyword": "輸入標題、演員或關鍵字",
-    "people": "人物"
+    "people": "人物",
+    "ideas": {
+      "comedies90s": "",
+      "thrillersShort": "",
+      "horrorUnseen": "",
+      "bestUnseen": "",
+      "funnyShort": "",
+      "scifiSeries": "",
+      "cry": "",
+      "trueStories": "",
+      "eighties": "",
+      "newMovies": "",
+      "kids": "",
+      "animeUnseen": "",
+      "short": "",
+      "crimeSeries": "",
+      "romcoms": "",
+      "war": "",
+      "documentaries": "",
+      "fantasy": "",
+      "recentAction": "",
+      "old": "",
+      "mysteries": "",
+      "bestAnime": "",
+      "like": ""
+    }
   },
   "hotkeys": {
     "setShortcutFor": "為 ${actionName} 設定快速鍵",
@@ -798,6 +839,13 @@
     "playFromBeginning": "從頭播放",
     "playVersion": "播放版本…"
   },
+  "spoilers": {
+    "show": "顯示圖片和簡介",
+    "hide": "重新模糊",
+    "tapToSee": "點一下查看",
+    "holdToSee": "已隱藏以免劇透。長按 OK 鍵查看。",
+    "hidden": "為避免劇透，簡介已隱藏"
+  },
   "rateSheet": {
     "title": "評分",
     "server": "伺服器",
@@ -890,7 +938,7 @@
     "subtitleUnavailableFallback": "無法載入所選字幕 — 將繼續無字幕播放",
     "pipButton": "子母畫面模式",
     "aspectRatioButton": "寬高比",
-    "ambientLighting": "氛圍燈光",
+    "ambientLighting": "畫面周圍的光暈",
     "fullscreenButton": "進入全螢幕",
     "exitFullscreenButton": "退出全螢幕",
     "alwaysOnTopButton": "視窗置頂",
@@ -1800,6 +1848,67 @@
     "pileEmpty": "暫時都看完了",
     "pileAgain": "再次顯示略過的",
     "pileSurprise": "換個口味"
+  },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
   },
   "alerts": {
     "title": "",
@@ -3104,6 +3213,26 @@
     "minutesThisWeek": {
       "one": "",
       "other": ""
+    },
+    "banner": {
+      "title": "動態橫幅",
+      "add": "新增動態橫幅",
+      "hint": "在你的個人頁面頂端循環播放一段電影或影集片段。",
+      "change": "更換",
+      "remove": "移除",
+      "which": "選自哪部作品？",
+      "episode": "選自哪一集？",
+      "scene": "選擇片段",
+      "whole": "整部作品",
+      "minute": "細看",
+      "surprise": "隨機選一段",
+      "use": "使用此片段",
+      "onComputer": "在電腦上",
+      "onPhone": "在手機上",
+      "moveHint": "拖曳畫面，選擇手機上顯示的部分",
+      "noScenes": "無法用這部作品製作片段。",
+      "other": "選擇其他作品",
+      "from": "片段來自《${title}》"
     },
     "look": {
       "title": "",

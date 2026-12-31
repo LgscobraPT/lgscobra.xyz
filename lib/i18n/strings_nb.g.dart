@@ -54,6 +54,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$nb hotkeys = _Translations$hotkeys$nb._(_root);
 	@override late final _Translations$fileInfo$nb fileInfo = _Translations$fileInfo$nb._(_root);
 	@override late final _Translations$mediaMenu$nb mediaMenu = _Translations$mediaMenu$nb._(_root);
+	@override late final _Translations$spoilers$nb spoilers = _Translations$spoilers$nb._(_root);
 	@override late final _Translations$rateSheet$nb rateSheet = _Translations$rateSheet$nb._(_root);
 	@override late final _Translations$accessibility$nb accessibility = _Translations$accessibility$nb._(_root);
 	@override late final _Translations$tooltips$nb tooltips = _Translations$tooltips$nb._(_root);
@@ -100,6 +101,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$nb timePick = _Translations$timePick$nb._(_root);
 	@override late final _Translations$swipe$nb swipe = _Translations$swipe$nb._(_root);
 	@override late final _Translations$finishLine$nb finishLine = _Translations$finishLine$nb._(_root);
+	@override late final _Translations$people$nb people = _Translations$people$nb._(_root);
 	@override late final _Translations$opening$nb opening = _Translations$opening$nb._(_root);
 }
 
@@ -687,10 +689,26 @@ class _Translations$search$nb extends Translations$search$en {
 	final TranslationsNb _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Søk i filmer, serier, musikk...';
+	@override String get hint => 'En tittel, en person eller en idé';
+	@override String tryIt({required Object idea}) => 'Prøv «${idea}»';
+	@override String get recent => 'Siste søk';
+	@override String get clearRecent => 'Tøm';
+	@override String removeRecent({required Object name}) => 'Fjern ${name}';
+	@override String get ideasTitle => 'Eller bare si hva du har lyst på';
+	@override String get wanted => 'Populære, men ikke på serveren ennå';
+	@override String get moreTitles => 'Flere titler';
+	@override String get closest => 'Det nærmeste som finnes';
+	@override String withPerson({required Object name}) => 'Med ${name}';
+	@override String alike({required Object title}) => 'Som ${title}';
+	@override String decade({required Object decade}) => '${decade}-tallet';
+	@override String since({required Object year}) => 'Fra ${year}';
+	@override String until({required Object year}) => 'Til ${year}';
+	@override String atMost({required Object time}) => 'Opptil ${time}';
+	@override String atLeast({required Object time}) => 'Over ${time}';
+	@override String get unseen => 'Ikke sett ennå';
+	@override String get best => 'Høyt vurdert';
+	@override String takeOut({required Object part}) => 'Fjern ${part}';
 	@override String get tryDifferentTerm => 'Prøv et annet søkeord';
-	@override String get searchYourMedia => 'Søk i mediene dine';
-	@override String get enterTitleActorOrKeyword => 'Skriv inn tittel, skuespiller eller nøkkelord';
 	@override String get people => 'Personer';
 }
 
@@ -885,6 +903,20 @@ class _Translations$mediaMenu$nb extends Translations$mediaMenu$en {
 	@override String get playVersion => 'Spill av versjon...';
 }
 
+// Path: spoilers
+class _Translations$spoilers$nb extends Translations$spoilers$en {
+	_Translations$spoilers$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Vis bilde og beskrivelse';
+	@override String get hide => 'Gjør uskarpt igjen';
+	@override String get tapToSee => 'Trykk for å se';
+	@override String get holdToSee => 'Skjult så ingenting blir avslørt. Hold inne OK for å se.';
+	@override String get hidden => 'Beskrivelse skjult for å unngå spoilere';
+}
+
 // Path: rateSheet
 class _Translations$rateSheet$nb extends Translations$rateSheet$en {
 	_Translations$rateSheet$nb._(TranslationsNb root) : this._root = root, super.internal(root);
@@ -1011,7 +1043,7 @@ class _Translations$videoControls$nb extends Translations$videoControls$en {
 	@override String get subtitleUnavailableFallback => 'De valgte undertekstene kunne ikke lastes inn — avspillingen fortsetter uten undertekster';
 	@override String get pipButton => 'Bilde-i-bilde-modus';
 	@override String get aspectRatioButton => 'Sideforhold';
-	@override String get ambientLighting => 'Omgivelseslys';
+	@override String get ambientLighting => 'Lys rundt bildet';
 	@override String get fullscreenButton => 'Gå til fullskjerm';
 	@override String get exitFullscreenButton => 'Avslutt fullskjerm';
 	@override String get alwaysOnTopButton => 'Alltid øverst';
@@ -2652,6 +2684,16 @@ class _Translations$finishLine$nb extends Translations$finishLine$en {
 	@override String get settingDescription => 'Vis på siden til en serie når du er ferdig og hvor lang tid det tar';
 }
 
+// Path: people
+class _Translations$people$nb extends Translations$people$en {
+	_Translations$people$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$nb banner = _Translations$people$banner$nb._(_root);
+}
+
 // Path: opening
 class _Translations$opening$nb extends Translations$opening$en {
 	_Translations$opening$nb._(TranslationsNb root) : this._root = root, super.internal(root);
@@ -3628,6 +3670,33 @@ class _Translations$finishLine$when$nb extends Translations$finishLine$when$en {
 	@override String get tomorrow => 'i morgen';
 }
 
+// Path: people.banner
+class _Translations$people$banner$nb extends Translations$people$banner$en {
+	_Translations$people$banner$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Levende banner';
+	@override String get add => 'Legg til et levende banner';
+	@override String get hint => 'En scene fra en film eller serie som går i sløyfe øverst på siden din.';
+	@override String get change => 'Endre';
+	@override String get remove => 'Fjern';
+	@override String get which => 'Fra hvilken tittel?';
+	@override String get episode => 'Fra hvilken episode?';
+	@override String get scene => 'Velg scenen';
+	@override String get whole => 'Hele tittelen';
+	@override String get minute => 'På nært hold';
+	@override String get surprise => 'Overrask meg';
+	@override String get use => 'Bruk denne scenen';
+	@override String get onComputer => 'På en datamaskin';
+	@override String get onPhone => 'På en telefon';
+	@override String get moveHint => 'Dra bildet for å velge hva som vises på en telefon';
+	@override String get noScenes => 'Det kan ikke lages scener av denne tittelen.';
+	@override String get other => 'Velg en annen tittel';
+	@override String from({required Object title}) => 'Scene fra ${title}';
+}
+
 /// The flat map containing all translations for locale <nb>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -4177,10 +4246,26 @@ extension on TranslationsNb {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min igjen',
 			'themeEditor.previewSwitch' => 'Autospill',
 			'themeEditor.previewMutedText' => 'Sekundærtekst ser slik ut',
-			'search.hint' => 'Søk i filmer, serier, musikk...',
+			'search.hint' => 'En tittel, en person eller en idé',
+			'search.tryIt' => ({required Object idea}) => 'Prøv «${idea}»',
+			'search.recent' => 'Siste søk',
+			'search.clearRecent' => 'Tøm',
+			'search.removeRecent' => ({required Object name}) => 'Fjern ${name}',
+			'search.ideasTitle' => 'Eller bare si hva du har lyst på',
+			'search.wanted' => 'Populære, men ikke på serveren ennå',
+			'search.moreTitles' => 'Flere titler',
+			'search.closest' => 'Det nærmeste som finnes',
+			'search.withPerson' => ({required Object name}) => 'Med ${name}',
+			'search.alike' => ({required Object title}) => 'Som ${title}',
+			'search.decade' => ({required Object decade}) => '${decade}-tallet',
+			'search.since' => ({required Object year}) => 'Fra ${year}',
+			'search.until' => ({required Object year}) => 'Til ${year}',
+			'search.atMost' => ({required Object time}) => 'Opptil ${time}',
+			'search.atLeast' => ({required Object time}) => 'Over ${time}',
+			'search.unseen' => 'Ikke sett ennå',
+			'search.best' => 'Høyt vurdert',
+			'search.takeOut' => ({required Object part}) => 'Fjern ${part}',
 			'search.tryDifferentTerm' => 'Prøv et annet søkeord',
-			'search.searchYourMedia' => 'Søk i mediene dine',
-			'search.enterTitleActorOrKeyword' => 'Skriv inn tittel, skuespiller eller nøkkelord',
 			'search.people' => 'Personer',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Angi snarvei for ${actionName}',
 			'hotkeys.clearShortcut' => 'Fjern snarvei',
@@ -4361,6 +4446,11 @@ extension on TranslationsNb {
 			'mediaMenu.rate' => 'Vurder',
 			'mediaMenu.playFromBeginning' => 'Spill fra begynnelsen',
 			'mediaMenu.playVersion' => 'Spill av versjon...',
+			'spoilers.show' => 'Vis bilde og beskrivelse',
+			'spoilers.hide' => 'Gjør uskarpt igjen',
+			'spoilers.tapToSee' => 'Trykk for å se',
+			'spoilers.holdToSee' => 'Skjult så ingenting blir avslørt. Hold inne OK for å se.',
+			'spoilers.hidden' => 'Beskrivelse skjult for å unngå spoilere',
 			'rateSheet.title' => 'Vurder',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Favoritt',
@@ -4444,7 +4534,7 @@ extension on TranslationsNb {
 			'videoControls.subtitleUnavailableFallback' => 'De valgte undertekstene kunne ikke lastes inn — avspillingen fortsetter uten undertekster',
 			'videoControls.pipButton' => 'Bilde-i-bilde-modus',
 			'videoControls.aspectRatioButton' => 'Sideforhold',
-			'videoControls.ambientLighting' => 'Omgivelseslys',
+			'videoControls.ambientLighting' => 'Lys rundt bildet',
 			'videoControls.fullscreenButton' => 'Gå til fullskjerm',
 			'videoControls.exitFullscreenButton' => 'Avslutt fullskjerm',
 			'videoControls.alwaysOnTopButton' => 'Alltid øverst',
@@ -4641,6 +4731,8 @@ extension on TranslationsNb {
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
 			'profiles.connectionDefault' => 'Standard',
 			'profiles.connectionAs' => ({required Object displayName}) => 'som ${displayName}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'Gjør til standard',
 			'profiles.removeConnection' => 'Fjern',
 			'profiles.profileRenamed' => 'Profilen er omdøpt.',
@@ -4662,8 +4754,6 @@ extension on TranslationsNb {
 			'profiles.continueButton' => 'Fortsett',
 			'profiles.pinsDontMatch' => 'PIN-ene samsvarer ikke',
 			'profiles.tokenIdentityMismatch' => 'Plex-profiltokenet ble knyttet til en uventet server',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Tilkoblinger',
 			'connections.addConnection' => 'Legg til tilkobling',
 			'connections.addConnectionSubtitleNoProfile' => 'Logg inn med Plex eller koble til en Jellyfin- eller Emby-server',
@@ -5155,6 +5245,8 @@ extension on TranslationsNb {
 			'liveTv.whatsOn' => 'På TV nå',
 			'liveTv.watchChannel' => 'Se kanal',
 			'liveTv.favorites' => 'Favoritter',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'Endre rekkefølge på favoritter',
 			'liveTv.noFavoriteChannels' => 'Ingen favorittkanaler',
 			'liveTv.noFavoriteChannelsHint' => 'Vis alle kanaler, og trykk deretter lenge på en kanal for å legge den til i favorittene dine.',
@@ -5176,8 +5268,6 @@ extension on TranslationsNb {
 			'liveTv.noScheduledRecordings' => 'Ingen planlagte opptak',
 			'liveTv.manageRecording' => 'Administrer opptak',
 			'liveTv.cancelRecording' => 'Avbryt opptak',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Avbryte dette opptaket?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} blir ikke lenger tatt opp.',
 			'liveTv.deleteRule' => 'Slett regel',
@@ -5669,6 +5759,8 @@ extension on TranslationsNb {
 			'videoSettings.audioOutputSurround' => 'Surround',
 			'videoSettings.audioOutputSpatial' => 'Romlig lyd',
 			'videoSettings.audioOutputStereo' => 'Stereo',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'Normaliser lydstyrke',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Dekoder lyd til PCM; direkte lydutgang er av mens dette er på',
 			'videoSettings.on' => 'På',
@@ -5690,8 +5782,6 @@ extension on TranslationsNb {
 			'performanceOverlay.tunneling' => 'Tunneling',
 			'performanceOverlay.passthrough' => 'Direkte utgang',
 			'performanceOverlay.aspect' => 'Format',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Rotasjon',
 			'performanceOverlay.dvSource' => 'DV-kilde',
 			'performanceOverlay.dvPath' => 'DV-sti',
@@ -6065,6 +6155,24 @@ extension on TranslationsNb {
 			'finishLine.usualPace' => 'Tilbake til mitt eget tempo',
 			'finishLine.setting' => 'Når du er ferdig med en serie',
 			'finishLine.settingDescription' => 'Vis på siden til en serie når du er ferdig og hvor lang tid det tar',
+			'people.banner.title' => 'Levende banner',
+			'people.banner.add' => 'Legg til et levende banner',
+			'people.banner.hint' => 'En scene fra en film eller serie som går i sløyfe øverst på siden din.',
+			'people.banner.change' => 'Endre',
+			'people.banner.remove' => 'Fjern',
+			'people.banner.which' => 'Fra hvilken tittel?',
+			'people.banner.episode' => 'Fra hvilken episode?',
+			'people.banner.scene' => 'Velg scenen',
+			'people.banner.whole' => 'Hele tittelen',
+			'people.banner.minute' => 'På nært hold',
+			'people.banner.surprise' => 'Overrask meg',
+			'people.banner.use' => 'Bruk denne scenen',
+			'people.banner.onComputer' => 'På en datamaskin',
+			'people.banner.onPhone' => 'På en telefon',
+			'people.banner.moveHint' => 'Dra bildet for å velge hva som vises på en telefon',
+			'people.banner.noScenes' => 'Det kan ikke lages scener av denne tittelen.',
+			'people.banner.other' => 'Velg en annen tittel',
+			'people.banner.from' => ({required Object title}) => 'Scene fra ${title}',
 			'opening.title' => 'Åpning',
 			'opening.withSound' => 'Med lyd',
 			'opening.silent' => 'Uten lyd',

@@ -6,6 +6,7 @@ import '../profiles/famous_faces.dart';
 import '../profiles/profile.dart';
 import '../services/jellyfin_mappers.dart';
 import '../utils/json_utils.dart';
+import 'scenes.dart';
 
 /// Someone on the server, as its add-on (jellyfin-addon/) tells of them.
 ///
@@ -27,6 +28,7 @@ class Person {
     this.latest,
     this.line,
     this.light,
+    this.banner,
   });
 
   /// The account, and for an extra profile a dot and its own id.
@@ -54,6 +56,10 @@ class Person {
   /// Name of the colour of their page; see `PersonLight`.
   final String? light;
 
+  /// The scene at the top of their page. None either when whoever is looking
+  /// may not see what it is from.
+  final Scene? banner;
+
   /// For the widgets that draw a profile's picture.
   Profile get asProfile =>
       Profile.local(id: 'person-$id', displayName: name, avatarThumbUrl: picture, createdAt: _never);
@@ -76,6 +82,7 @@ class Person {
         latest: LastWatched.fromJson(json['Latest']),
         line: json['Line'] as String?,
         light: json['Light'] as String?,
+        banner: Scene.fromJson(json['Banner']),
       );
     }
     return null;

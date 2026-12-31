@@ -29,6 +29,7 @@ import '../../utils/media_navigation_helper.dart';
 import '../../utils/platform_detector.dart';
 import '../../utils/snackbar_helper.dart';
 import '../../watchlist/library_titles.dart';
+import '../../watchlist/missing_seasons.dart';
 import '../../watchlist/pile_choice.dart';
 import '../../watchlist/request_dealer.dart';
 import '../../watchlist/request_desk.dart';
@@ -39,6 +40,7 @@ import '../../widgets/loading_indicator_box.dart';
 import '../../widgets/search_input_field.dart';
 import '../libraries/state_messages.dart';
 import 'add_titles_screen.dart';
+import 'missing_seasons_view.dart';
 import 'request_flow.dart';
 import 'request_pile.dart';
 import 'request_progress.dart';
@@ -55,11 +57,12 @@ enum _View {
   movies(BrowseKind.movies),
   shows(BrowseKind.shows),
   anime(BrowseKind.anime),
+  missing(null),
   mine(null);
 
   const _View(this.browse);
 
-  /// Null for what the person asked for.
+  /// Null for what the person asked for and for seasons that are missing.
   final BrowseKind? browse;
 }
 
@@ -150,12 +153,17 @@ class _RequestsScreenState extends State<RequestsScreen>
         TabVisibilityAware,
         DebouncedMediaSearch<RequestsScreen, CatalogItem> {
   late final RequestDesk _desk = context.read<RequestDesk>();
+  late final MissingSeasons _missing = context.read<MissingSeasons>();
+  late final AppLifecycleListener _lifecycle;
   final _chipFocus = {for (final view in _View.values) view: FocusNode(debugLabel: 'Requests:${view.name}')};
   final _scroll = ScrollController();
 
   static const _placesShown = 10;
   static const _stagedAtMost = 7;
   static const _renewEvery = Duration(seconds: 30);
+
+  /// The page comes first, then what may be missing on the server.
+  static const _lookAfter = Duration(seconds: 4);
 
   final _stage = GlobalKey<RequestStageState>();
   final Map<_Browse, _Pages<CatalogItem>> _browse = {};
@@ -169,6 +177,7 @@ class _RequestsScreenState extends State<RequestsScreen>
   final Set<String> _drawn = {};
   int _asked = 0;
   Timer? _renewal;
+  Timer? _look;
 
   _View _view = _View.all;
   bool _connecting = true;
@@ -211,6 +220,7 @@ class _RequestsScreenState extends State<RequestsScreen>
     _asked = _desk.asked;
     _badges = context.read<BadgeCase?>();
     _renewal = Timer.periodic(_renewEvery, (_) => _renew());
+    _lifecycle = AppLifecycleListener(onHide: _missing.sendWaiting, onDetach: _missing.sendWaiting);
     unawaited(_open());
   }
 
@@ -218,6 +228,8 @@ class _RequestsScreenState extends State<RequestsScreen>
   void dispose() {
     _desk.removeListener(_deskChanged);
     _renewal?.cancel();
+    _look?.cancel();
+    _lifecycle.dispose();
     _scroll.dispose();
     for (final node in _chipFocus.values) {
       node.dispose();
@@ -249,7 +261,18 @@ class _RequestsScreenState extends State<RequestsScreen>
       _genre = null;
       _mine = _newMine();
     });
-    if (connected) _loadView();
+    if (connected) {
+      _loadView();
+      unawaited(_missing.restore());
+      _lookSoon();
+    }
+  }
+
+  void _lookSoon() {
+    _look?.cancel();
+    _look = Timer(_lookAfter, () {
+      if (_visible && _connected) unawaited(_missing.lookNowAndThen());
+    });
   }
 
   Future<void> _loadLibrary({bool again = false}) async {
@@ -267,6 +290,11 @@ class _RequestsScreenState extends State<RequestsScreen>
   /// What the open view needs: titles once, the person's requests every time.
   void _loadView({bool again = false}) {
     if (!_connected) return;
+    if (_view == _View.missing) {
+      if (!again) _missing.settle();
+      unawaited(_missing.check(again: again));
+      return;
+    }
     final shown = _shown;
     if (shown == null) {
       unawaited(_load(_mine, again: true));
@@ -490,7 +518,7 @@ class _RequestsScreenState extends State<RequestsScreen>
   void refresh() {
     unawaited(_loadLibrary(again: true));
     final query = searchController.text.trim();
-    if (_connected && _view != _View.mine && query.isNotEmpty) {
+    if (_connected && _view.browse != null && query.isNotEmpty) {
       unawaited(runSearch(query));
     } else {
       _loadView(again: true);
@@ -507,11 +535,12 @@ class _RequestsScreenState extends State<RequestsScreen>
   void onTabShown() {
     setState(() => _visible = true);
     unawaited(_loadLibrary());
-    if (_view == _View.mine) {
+    if (_view.browse == null) {
       _loadView();
     } else {
       unawaited(_renewMine());
     }
+    _lookSoon();
   }
 
   @override
@@ -523,7 +552,7 @@ class _RequestsScreenState extends State<RequestsScreen>
   void _toSidebar() => MainScreenFocusScope.focusSidebarOf(context);
 
   static bool _isOf(_View view, WatchlistEntry entry) => switch (view) {
-    _View.all || _View.mine => true,
+    _View.all || _View.missing || _View.mine => true,
     _View.movies => entry.kind == MediaKind.movie,
     _View.shows => entry.kind == MediaKind.show,
     _View.anime => entry.anime,
@@ -534,6 +563,7 @@ class _RequestsScreenState extends State<RequestsScreen>
     _View.movies => t.libraries.groupings.movies,
     _View.shows => t.libraries.groupings.shows,
     _View.anime => t.watchlist.anime,
+    _View.missing => t.missingSeasons.title,
     _View.mine => t.requests.mine,
   };
 
@@ -579,7 +609,7 @@ class _RequestsScreenState extends State<RequestsScreen>
               ),
               sliver: SliverToBoxAdapter(child: _header(context)),
             ),
-            if (_connected && _view != _View.mine)
+            if (_connected && _view.browse != null)
               SliverPadding(
                 padding: const EdgeInsets.only(top: 16),
                 sliver: SliverToBoxAdapter(
@@ -658,9 +688,12 @@ class _RequestsScreenState extends State<RequestsScreen>
                 onSelect: () => _show(view),
                 onNavigateLeft: index == 0 ? _toSidebar : _chipFocus[views[index - 1]]!.requestFocus,
                 onNavigateRight: index + 1 < views.length ? _chipFocus[views[index + 1]]!.requestFocus : null,
-                onNavigateDown: _connected && _view != _View.mine
-                    ? searchFocusNode.requestFocus
-                    : () => _chipFocus[view]!.focusInDirection(TraversalDirection.down),
+                onNavigateDown: switch (_view) {
+                  _ when !_connected => () => _chipFocus[view]!.focusInDirection(TraversalDirection.down),
+                  _View.missing => firstResultFocusNode.requestFocus,
+                  _View.mine => () => _chipFocus[view]!.focusInDirection(TraversalDirection.down),
+                  _ => searchFocusNode.requestFocus,
+                },
                 onBack: _toSidebar,
               ),
             ],
@@ -683,6 +716,15 @@ class _RequestsScreenState extends State<RequestsScreen>
                 actionIcon: Symbols.lock_open_rounded,
                 onAction: () => unawaited(connectRequests(context)),
               ),
+      ];
+    }
+    if (_view == _View.missing) {
+      return [
+        MissingSeasonsView(
+          firstFocusNode: firstResultFocusNode,
+          onNavigateLeft: _toSidebar,
+          onNavigateUp: _chipFocus[_View.missing]!.requestFocus,
+        ),
       ];
     }
     final kind = _view.browse;
@@ -773,6 +815,7 @@ class _RequestsScreenState extends State<RequestsScreen>
                 onForget: _forgetAnswers,
               ),
             ),
+          MissingSeasonsRow(onSeeAll: () => _show(_View.missing), onNavigateLeft: _toSidebar),
           if (_genres[MediaKind.movie] case final genres?)
             GenreShelf(genres: genres, onSelected: _openGenre, onNavigateLeft: _toSidebar),
           if (movies.isNotEmpty) shelf(t.explore.rows.popularMovies, movies, view: _View.movies),

@@ -20,6 +20,8 @@ import '../../media/media_server_client.dart';
 import '../../people/people.dart';
 import '../../people/people_board.dart';
 import '../../people/person_look.dart';
+import '../../people/scene_film.dart';
+import '../../people/scenes.dart';
 import '../../profiles/active_profile_provider.dart';
 import '../../services/settings_service.dart';
 import '../../swipe/film_light.dart';
@@ -41,10 +43,12 @@ import 'page/person_now.dart';
 import 'page/person_pair.dart';
 import 'page/person_picks.dart';
 import 'page/person_ring.dart';
+import 'page/person_stage.dart';
 import 'page/person_tastes.dart';
 import 'page/person_year.dart';
 import 'page/reveal.dart';
 import 'page/rolling_number.dart';
+import 'page/scene_picker.dart';
 import 'page/series_track.dart';
 import 'people_screen.dart';
 import 'owner_tag.dart';
@@ -101,6 +105,12 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
   // What the posters on the ring shine with.
   final ValueNotifier<double> _ringAt = ValueNotifier(0);
   final ValueNotifier<int> _lit = ValueNotifier(0);
+  SceneFilm? _film;
+  final List<SceneFilm> _leaving = [];
+  Timer? _leave;
+
+  /// Whether the top is a scene, and the ring further down.
+  bool _hasStage = false;
   final Map<String, LightField?> _lights = {};
   List<RingTitle> _ring = const [];
 
@@ -136,7 +146,17 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
     _arrival.dispose();
     _ringAt.dispose();
     _lit.dispose();
+    _film?.dispose();
+    _leave?.cancel();
+    _dropLeaving();
     super.dispose();
+  }
+
+  void _dropLeaving() {
+    for (final film in _leaving) {
+      film.dispose();
+    }
+    _leaving.clear();
   }
 
   Future<void> _load() async {
@@ -179,20 +199,14 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
       return;
     }
     if (!mounted) return;
-    final profile = _profile;
-    final seen = <String>{};
     final wanted = await showLookPanel(
       context,
       look: look,
       client: peopleClientOf(context),
       titleOf: board.titleOf,
-      suggestions: [
-        for (final title in [
-          for (final id in profile?.favorites ?? const <String>[]) board.titleOf(id),
-          for (final title in profile?.recent ?? const <LastWatched>[]) board.wholeTitleOf(title.itemId),
-        ])
-          if (title != null && seen.add(title.id)) title,
-      ],
+      suggestions: _suggestions(board),
+      scenes: board.scenes,
+      onChooseScene: _chooseScene,
       onPreview: (look) => setState(() => _preview = look),
     );
     if (!mounted) return;
@@ -205,6 +219,7 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
         (now) => now.copyWith(
           line: wanted.line,
           light: () => wanted.light,
+          banner: () => wanted.banner,
           picks: wanted.picks,
           removed: wanted.removed.isEmpty && look.removed.isNotEmpty ? const {} : now.removed,
         ),
@@ -212,6 +227,53 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
       await _load();
     } catch (error, stackTrace) {
       appLogger.w('The page could not be saved', error: error, stackTrace: stackTrace);
+      if (mounted) showErrorSnackBar(context, t.people.look.failed);
+    } finally {
+      if (mounted) setState(() => _preview = null);
+    }
+  }
+
+  /// What they may want to put up: what they like, then what they watched.
+  List<MediaItem> _suggestions(PeopleBoard board) {
+    final profile = _profile;
+    final seen = <String>{};
+    return [
+      for (final title in [
+        for (final id in profile?.picks ?? const <String>[]) board.titleOf(id),
+        for (final id in profile?.favorites ?? const <String>[]) board.titleOf(id),
+        for (final title in profile?.recent ?? const <LastWatched>[]) board.wholeTitleOf(title.itemId),
+      ])
+        if (title != null && seen.add(title.id)) title,
+    ];
+  }
+
+  Future<Scene?> _chooseScene(Scene? now) async {
+    final board = context.read<PeopleBoard>();
+    final (scenes, me) = (board.scenes, board.me);
+    if (scenes == null || me == null) return null;
+    return pickScene(
+      context,
+      source: scenes,
+      client: peopleClientOf(context),
+      person: me,
+      suggestions: _suggestions(board),
+      onMeet: board.meet,
+      now: now,
+      title: board.titleOf(now?.itemId),
+    );
+  }
+
+  /// Straight to the scene, without the panel.
+  Future<void> _addBanner() async {
+    final board = context.read<PeopleBoard>();
+    final scene = await _chooseScene(null);
+    if (scene == null || !mounted) return;
+    try {
+      // There at once, while the server is told.
+      setState(() => _preview = PersonLook(line: board.me?.line ?? '', light: board.me?.light, banner: scene));
+      await board.changeLook((look) => look.copyWith(banner: () => scene));
+    } catch (error, stackTrace) {
+      appLogger.w('The banner could not be saved', error: error, stackTrace: stackTrace);
       if (mounted) showErrorSnackBar(context, t.people.look.failed);
     } finally {
       if (mounted) setState(() => _preview = null);
@@ -352,6 +414,29 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
     );
   }
 
+  // The scene at the top.
+
+  /// The scene as it runs, for as long as the page has the same one.
+  SceneFilm? _filmFor(BuildContext context, PeopleBoard board, Scene? scene) {
+    final source = board.scenes;
+    if (_film?.scene != scene || source == null) {
+      final old = _film;
+      _film = scene == null || source == null ? null : SceneFilm(scene: scene, source: source, moves: canMove(context));
+      if (old != null) {
+        // It is still seen while the new one comes in.
+        _leaving.add(old);
+        _leave?.cancel();
+        _leave = Timer(const Duration(seconds: 1), _dropLeaving);
+      }
+    }
+    return _film;
+  }
+
+  /// Whether the scene would give an episode away to someone who hides those.
+  static bool _isSpoiler(MediaItem? title) =>
+      (title?.shouldHideSpoiler ?? false) &&
+      (SettingsService.instanceOrNull?.read(SettingsService.hideSpoilers) ?? false);
+
   // The top: who it is, what they are at, and what they watched last.
 
   Widget _buildTop(BuildContext context, PeopleBoard board, Person person, MediaServerClient? client, LightTone tone) {
@@ -363,22 +448,35 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
     final hidden = person.isPrivate && !person.isMe;
     _ring = hidden || profile == null ? const [] : _ringOf(board, person, profile);
     final who = _buildWho(context, board, person, tone, compact: compact);
+    final top = MediaQuery.paddingOf(context).top;
+    final scene = hidden
+        ? null
+        : _preview == null
+        ? person.banner
+        : _preview!.banner;
+    final title = board.titleOf(scene?.itemId);
+    final secret = !person.isMe && _isSpoiler(title);
+    final film = _filmFor(context, board, secret ? null : scene);
+    _hasStage = film != null || (secret && scene != null);
+    final back = Positioned(left: edge, top: top + 20, child: _buildBack(context));
+    if (_hasStage) {
+      return PersonStage(
+        film: film,
+        title: title,
+        client: client,
+        isCompact: compact,
+        edge: edge,
+        back: back,
+        who: who,
+        whoWidth: compact ? null : size.width * 0.46 - edge,
+        shown: _arrival,
+        onOpen: title == null ? null : () => _openTitle(title),
+      );
+    }
     final hasRing = _ring.isNotEmpty;
     // Its place is kept while it is on its way.
     final awaits = profile == null && !hidden && !_gone && !_failed;
-    final ring = !hasRing
-        ? null
-        : PersonRing(
-            titles: _ring,
-            client: client,
-            tone: tone,
-            posterHeight: compact ? 230 : (size.height * 0.44).clamp(240.0, 560.0),
-            onOpen: (title) => _openTitle(title.item),
-            onTurn: (at) => _ringAt.value = at,
-            onTakeOff: person.isMe ? (title) => unawaited(_takeOff(title)) : null,
-          );
-    final top = MediaQuery.paddingOf(context).top;
-    final back = Positioned(left: edge, top: top + 20, child: _buildBack(context));
+    final ring = !hasRing ? null : _buildRing(context, person, client, tone);
     // Into the page below, so that the light has no edge.
     final fade = Positioned(
       left: 0,
@@ -415,15 +513,7 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
         ),
       ),
     );
-    Widget light(Rect picture) => Positioned.fill(
-      child: IgnorePointer(
-        child: AnimatedOpacity(
-          opacity: hasRing ? 0.8 : 0,
-          duration: const Duration(milliseconds: 900),
-          child: FilmLight(picture: picture, page: _ringAt, lightAt: _lightAt, changes: _lit),
-        ),
-      ),
-    );
+    Widget light(Rect picture) => _buildRingLight(picture, isOn: hasRing);
 
     if (compact) {
       final ringHeight = hasRing ? 400.0 : 0.0;
@@ -495,6 +585,54 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
     );
   }
 
+  Widget _buildRing(BuildContext context, Person person, MediaServerClient? client, LightTone tone) {
+    final size = MediaQuery.sizeOf(context);
+    return PersonRing(
+      titles: _ring,
+      client: client,
+      tone: tone,
+      posterHeight: size.width < _narrow ? 230 : (size.height * 0.44).clamp(240.0, 560.0),
+      onOpen: (title) => _openTitle(title.item),
+      onTurn: (at) => _ringAt.value = at,
+      onTakeOff: person.isMe ? (title) => unawaited(_takeOff(title)) : null,
+    );
+  }
+
+  Widget _buildRingLight(Rect picture, {bool isOn = true}) => Positioned.fill(
+    child: IgnorePointer(
+      child: AnimatedOpacity(
+        opacity: isOn ? 0.8 : 0,
+        duration: const Duration(milliseconds: 900),
+        child: FilmLight(picture: picture, page: _ringAt, lightAt: _lightAt, changes: _lit),
+      ),
+    ),
+  );
+
+  /// What they watched last, further down: the scene has its place at the top.
+  Widget _buildRingBelow(BuildContext context, Person person, MediaServerClient? client, LightTone tone) {
+    final size = MediaQuery.sizeOf(context);
+    final height = size.width < _narrow ? 400.0 : (size.height * 0.64).clamp(400.0, 760.0);
+    // Room around it for its light to go out.
+    const above = 90.0, below = 60.0;
+    return SizedBox(
+      height: above + height + below,
+      child: Stack(
+        children: [
+          // The light covers whatever it is let to, so no more than this.
+          Positioned.fill(
+            child: ClipRect(
+              child: Stack(
+                children: [_buildRingLight(Rect.fromLTWH(0, above + height * 0.4, size.width, height * 0.25))],
+              ),
+            ),
+          ),
+          Positioned(left: peopleEdge(context), top: 56, child: PeopleHeading(t.people.recent)),
+          Positioned(left: 0, right: 0, top: above, height: height, child: _buildRing(context, person, client, tone)),
+        ],
+      ),
+    );
+  }
+
   /// Such as a television, whose pages are drawn large.
   static bool _isLow(Size size) => size.height < 640;
 
@@ -504,12 +642,19 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
       useBackgroundFocus: true,
       autofocus: true,
       onPressed: leave,
-      child: GlassButton(
-        onPressed: leave,
-        size: 44,
-        round: true,
-        tooltip: t.common.back,
-        child: const AppIcon(Symbols.arrow_back_rounded, fill: 1),
+      child: DecoratedBox(
+        // Glass alone would be lost in a bright sky.
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: tokens(context).bg.withValues(alpha: _hasStage ? 0.5 : 0),
+        ),
+        child: GlassButton(
+          onPressed: leave,
+          size: 44,
+          round: true,
+          tooltip: t.common.back,
+          child: const AppIcon(Symbols.arrow_back_rounded, fill: 1),
+        ),
       ),
     );
   }
@@ -631,6 +776,8 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
                     if (board.keepsLooks && _profile != null)
                       _button(t.people.look.open, Symbols.palette_rounded, () => unawaited(_makeOver())),
                     _button(t.profiles.editProfile, Symbols.edit_rounded, () => unawaited(_edit())),
+                    if (board.scenes != null && _profile != null && person.banner == null && _preview?.banner == null)
+                      _button(t.people.banner.add, Symbols.animated_images_rounded, () => unawaited(_addBanner())),
                   ],
                 ),
               ] else if (person.now != null && !person.now!.isMusic && title != null) ...[
@@ -727,6 +874,7 @@ class _PersonScreenState extends State<PersonScreen> with SingleTickerProviderSt
     return [
       inset(_Numbers(profile: profile), top: 36),
       ?update,
+      if (_hasStage && _ring.isNotEmpty) _buildRingBelow(context, person, client, tone),
       ?_buildShown(context, board, person, profile, client, tone, inset),
       ..._buildSeries(context, board, person, me, profile, client, tone, inset),
       if (me != null && (profile.alike != null || profile.shared.isNotEmpty))

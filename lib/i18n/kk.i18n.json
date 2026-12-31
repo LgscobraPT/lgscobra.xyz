@@ -595,11 +595,52 @@
     "previewMutedText": "Қосалқы мәтін осылай көрінеді"
   },
   "search": {
-    "hint": "Фильмдер, сериалдар, музыка іздеу...",
+    "hint": "Атауы, адам немесе ой",
+    "tryIt": "«${idea}» деп көріңіз",
+    "recent": "Соңғы іздеулер",
+    "clearRecent": "Тазалау",
+    "removeRecent": "${name} жою",
+    "ideasTitle": "Немесе не көргіңіз келетінін айтыңыз",
+    "wanted": "Танымал, бірақ серверде әлі жоқ",
+    "moreTitles": "Басқа атаулар",
+    "closest": "Ең жақыны",
+    "withPerson": "${name} қатысуымен",
+    "alike": "${title} сияқты",
+    "decade": "${decade}-жылдар",
+    "since": "${year} жылдан",
+    "until": "${year} жылға дейін",
+    "atMost": "${time} дейін",
+    "atLeast": "${time} артық",
+    "unseen": "Әлі көрілмеген",
+    "best": "Жоғары бағаланған",
+    "takeOut": "${part} алып тастау",
     "tryDifferentTerm": "Басқа іздеу сөзін байқап көріңіз",
-    "searchYourMedia": "Медиафайлдардан іздеу",
-    "enterTitleActorOrKeyword": "Атауын, актерді немесе кілт сөзді енгізіңіз",
-    "people": "Адамдар"
+    "people": "Адамдар",
+    "ideas": {
+      "comedies90s": "",
+      "thrillersShort": "",
+      "horrorUnseen": "",
+      "bestUnseen": "",
+      "funnyShort": "",
+      "scifiSeries": "",
+      "cry": "",
+      "trueStories": "",
+      "eighties": "",
+      "newMovies": "",
+      "kids": "",
+      "animeUnseen": "",
+      "short": "",
+      "crimeSeries": "",
+      "romcoms": "",
+      "war": "",
+      "documentaries": "",
+      "fantasy": "",
+      "recentAction": "",
+      "old": "",
+      "mysteries": "",
+      "bestAnime": "",
+      "like": ""
+    }
   },
   "hotkeys": {
     "setShortcutFor": "${actionName} үшін пернелер тіркесін орнату",
@@ -798,6 +839,13 @@
     "playFromBeginning": "Басынан бастап ойнату",
     "playVersion": "Нұсқаны ойнату..."
   },
+  "spoilers": {
+    "show": "Сурет пен сипаттаманы көрсету",
+    "hide": "Қайта бұлдырату",
+    "tapToSee": "Көру үшін түртіңіз",
+    "holdToSee": "Ештеңе ашылып қалмас үшін жасырылған. Көру үшін OK түймесін басып тұрыңыз.",
+    "hidden": "Спойлер болмас үшін сипаттама жасырылған"
+  },
   "rateSheet": {
     "title": "Бағалау",
     "server": "Сервер",
@@ -890,7 +938,7 @@
     "subtitleUnavailableFallback": "Таңдалған субтитрлерді жүктеу мүмкін болмады — субтитрсіз жалғасады",
     "pipButton": "Суреттегі сурет режимі",
     "aspectRatioButton": "Тараптар қатынасы",
-    "ambientLighting": "Фондық жарықтандыру",
+    "ambientLighting": "Сурет айналасындағы жарық",
     "fullscreenButton": "Толық экранға өту",
     "exitFullscreenButton": "Толық экраннан шығу",
     "alwaysOnTopButton": "Әрдайым үстінде",
@@ -1800,6 +1848,67 @@
     "pileEmpty": "Әзірге бәрін көрдіңіз",
     "pileAgain": "Өткізілгендерді қайта көрсету",
     "pileSurprise": "Басқаша бірдеңе"
+  },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
   },
   "alerts": {
     "title": "",
@@ -3104,6 +3213,26 @@
     "minutesThisWeek": {
       "one": "",
       "other": ""
+    },
+    "banner": {
+      "title": "Қозғалмалы баннер",
+      "add": "Қозғалмалы баннер қосу",
+      "hint": "Бетіңіздің жоғарғы жағында қайталана беретін фильм не сериал көрінісі.",
+      "change": "Өзгерту",
+      "remove": "Алып тастау",
+      "which": "Қай фильмнен не сериалдан?",
+      "episode": "Қай эпизодтан?",
+      "scene": "Көріністі таңдаңыз",
+      "whole": "Басынан аяғына дейін",
+      "minute": "Жақыннан",
+      "surprise": "Мені таңғалдыр",
+      "use": "Осы көріністі пайдалану",
+      "onComputer": "Компьютерде",
+      "onPhone": "Телефонда",
+      "moveHint": "Телефонда не көрінетінін таңдау үшін суретті сүйреңіз",
+      "noScenes": "Бұдан көріністер жасау мүмкін емес.",
+      "other": "Басқасын таңдау",
+      "from": "Көрініс: ${title}"
     },
     "look": {
       "title": "",

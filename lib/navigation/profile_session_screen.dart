@@ -12,6 +12,9 @@ import '../badges/badge_watcher.dart';
 import '../connection/connection_registry.dart';
 import '../focus/covered_route_focus_boundary.dart';
 import '../focus/key_event_utils.dart';
+import '../handoff/handoff_desk.dart';
+import '../handoff/handoff_notice.dart';
+import '../handoff/playing_here.dart';
 import '../media/ids.dart';
 import '../media/media_server_client.dart';
 import '../people/people_board.dart';
@@ -35,6 +38,7 @@ import '../providers/watch_state_store.dart';
 import '../database/app_database.dart';
 import '../screens/main_screen.dart';
 import '../screens/video_player_screen.dart';
+import '../search/recent_searches.dart';
 import '../services/jellyfin_client.dart';
 import '../services/api_cache.dart';
 import '../services/agent_control_service.dart';
@@ -50,6 +54,7 @@ import '../utils/app_logger.dart';
 import '../watch_together/providers/watch_together_provider.dart';
 import '../watch_together/watch_together.dart' show WatchNoticeListener;
 import '../watchlist/library_titles.dart';
+import '../watchlist/missing_seasons.dart';
 import '../watchlist/own_list_source.dart';
 import '../watchlist/request_desk.dart';
 import '../watchlist/watchlist.dart';
@@ -279,8 +284,25 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                 },
               ),
               ChangeNotifierProvider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  return HandoffDesk(
+                    profileId: activeId ?? '',
+                    prefs: context.read<StorageService>().prefs,
+                    link: () => _jellyfinOf(servers),
+                    playing: const VideoPlayingHere(),
+                    isOn: () => SettingsService.instance.read(SettingsService.handoff),
+                    deviceKind: deviceKindHere,
+                  );
+                },
+              ),
+              ChangeNotifierProvider(
                 create: (context) =>
                     EpisodeAlerts(profileId: activeId ?? '', prefs: context.read<StorageService>().prefs),
+              ),
+              ChangeNotifierProvider(
+                create: (context) =>
+                    RecentSearches(profileId: activeId ?? '', prefs: context.read<StorageService>().prefs),
               ),
               ChangeNotifierProvider(
                 create: (context) {
@@ -296,6 +318,17 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                 create: (context) {
                   final servers = context.read<MultiServerProvider>();
                   return ServerTitles(() => _jellyfinOf(servers));
+                },
+              ),
+              ChangeNotifierProvider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  return MissingSeasons(
+                    desk: context.read<RequestDesk>(),
+                    titles: context.read<ServerTitles>(),
+                    server: () => _jellyfinOf(servers),
+                    account: () => _jellyfinOf(servers)?.connection.id,
+                  );
                 },
               ),
               ChangeNotifierProxyProvider3<
@@ -527,6 +560,7 @@ class _ProfileSessionNavigatorState extends State<_ProfileSessionNavigator> {
                     onGenerateRoute: _onGenerateRoute,
                   ),
                   const Positioned.fill(child: MusicMiniPlayerOverlay()),
+                  Positioned.fill(child: HandoffNotice(navigator: _navigatorKey)),
                   Positioned.fill(child: BadgeNotice(navigator: _navigatorKey)),
                 ],
               ),

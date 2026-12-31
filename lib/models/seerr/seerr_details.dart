@@ -50,6 +50,9 @@ class SeerrDetails {
   final SeerrExternalIds? externalIds;
   final List<SeerrRelatedVideo>? relatedVideos;
   final List<SeerrSeason>? seasons;
+
+  /// TV only: the latest episode that is out.
+  final SeerrEpisode? lastEpisodeToAir;
   final SeerrCredits? credits;
   final SeerrMediaInfo? mediaInfo;
 
@@ -92,6 +95,7 @@ class SeerrDetails {
     this.externalIds,
     this.relatedVideos,
     this.seasons,
+    this.lastEpisodeToAir,
     this.credits,
     this.mediaInfo,
   });
@@ -223,10 +227,24 @@ class SeerrSeason {
   final String? name;
   final int? episodeCount;
   final String? airDate;
+  final String? posterPath;
 
-  const SeerrSeason({required this.seasonNumber, this.name, this.episodeCount, this.airDate});
+  const SeerrSeason({required this.seasonNumber, this.name, this.episodeCount, this.airDate, this.posterPath});
 
   factory SeerrSeason.fromJson(Map<String, dynamic> json) => _$SeerrSeasonFromJson(json);
+}
+
+/// Which episode one is; the rest of what Seerr says about it is not needed.
+class SeerrEpisode {
+  final int? seasonNumber;
+  final int? episodeNumber;
+
+  const SeerrEpisode({this.seasonNumber, this.episodeNumber});
+
+  factory SeerrEpisode.fromJson(Map<String, dynamic> json) => SeerrEpisode(
+    seasonNumber: (json['seasonNumber'] as num?)?.toInt(),
+    episodeNumber: (json['episodeNumber'] as num?)?.toInt(),
+  );
 }
 
 @JsonSerializable(createToJson: false)

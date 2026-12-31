@@ -595,11 +595,52 @@
     "previewMutedText": "Так выглядит второстепенный текст"
   },
   "search": {
-    "hint": "Поиск фильмов, сериалов, музыки...",
+    "hint": "Название, имя или идея",
+    "tryIt": "Попробуйте «${idea}»",
+    "recent": "Недавние запросы",
+    "clearRecent": "Очистить",
+    "removeRecent": "Убрать ${name}",
+    "ideasTitle": "Или просто скажите, чего хочется",
+    "wanted": "Популярное, чего ещё нет на сервере",
+    "moreTitles": "Ещё названия",
+    "closest": "Самое похожее",
+    "withPerson": "С участием: ${name}",
+    "alike": "Похоже на «${title}»",
+    "decade": "${decade}-е",
+    "since": "С ${year}",
+    "until": "До ${year}",
+    "atMost": "До ${time}",
+    "atLeast": "Больше ${time}",
+    "unseen": "Ещё не просмотрено",
+    "best": "С высокой оценкой",
+    "takeOut": "Убрать: ${part}",
     "tryDifferentTerm": "Попробуйте другой запрос",
-    "searchYourMedia": "Поиск в вашей медиатеке",
-    "enterTitleActorOrKeyword": "Введите название, актёра или ключевое слово",
-    "people": "Люди"
+    "people": "Люди",
+    "ideas": {
+      "comedies90s": "",
+      "thrillersShort": "",
+      "horrorUnseen": "",
+      "bestUnseen": "",
+      "funnyShort": "",
+      "scifiSeries": "",
+      "cry": "",
+      "trueStories": "",
+      "eighties": "",
+      "newMovies": "",
+      "kids": "",
+      "animeUnseen": "",
+      "short": "",
+      "crimeSeries": "",
+      "romcoms": "",
+      "war": "",
+      "documentaries": "",
+      "fantasy": "",
+      "recentAction": "",
+      "old": "",
+      "mysteries": "",
+      "bestAnime": "",
+      "like": ""
+    }
   },
   "hotkeys": {
     "setShortcutFor": "Назначить клавишу для ${actionName}",
@@ -804,6 +845,13 @@
     "playFromBeginning": "Воспроизвести сначала",
     "playVersion": "Воспроизвести версию..."
   },
+  "spoilers": {
+    "show": "Показать кадр и описание",
+    "hide": "Снова размыть",
+    "tapToSee": "Нажмите, чтобы посмотреть",
+    "holdToSee": "Скрыто, чтобы ничего не раскрыть. Удерживайте OK, чтобы посмотреть.",
+    "hidden": "Описание скрыто, чтобы избежать спойлеров"
+  },
   "rateSheet": {
     "title": "Оценить",
     "server": "Сервер",
@@ -896,7 +944,7 @@
     "subtitleUnavailableFallback": "Не удалось загрузить выбранные субтитры — воспроизведение продолжится без субтитров",
     "pipButton": "Режим «картинка в картинке»",
     "aspectRatioButton": "Соотношение сторон",
-    "ambientLighting": "Фоновая подсветка",
+    "ambientLighting": "Свечение вокруг картинки",
     "fullscreenButton": "Полноэкранный режим",
     "exitFullscreenButton": "Выйти из полноэкранного режима",
     "alwaysOnTopButton": "Всегда поверх",
@@ -1826,6 +1874,83 @@
     "pileEmpty": "Пока вы посмотрели все",
     "pileAgain": "Показать пропущенные снова",
     "pileSurprise": "Что-то другое"
+  },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
   },
   "alerts": {
     "title": "",
@@ -3174,6 +3299,26 @@
       "few": "",
       "many": "",
       "other": ""
+    },
+    "banner": {
+      "title": "Живой баннер",
+      "add": "Добавить живой баннер",
+      "hint": "Сцена из фильма или сериала, которая повторяется вверху вашей страницы.",
+      "change": "Изменить",
+      "remove": "Убрать",
+      "which": "Из какого фильма или сериала?",
+      "episode": "Из какой серии?",
+      "scene": "Выберите сцену",
+      "whole": "Целиком",
+      "minute": "Вблизи",
+      "surprise": "Удиви меня",
+      "use": "Использовать эту сцену",
+      "onComputer": "На компьютере",
+      "onPhone": "На телефоне",
+      "moveHint": "Перетащите картинку, чтобы выбрать, что видно на телефоне",
+      "noScenes": "Из этого видео нельзя сделать сцену.",
+      "other": "Выбрать другое",
+      "from": "Сцена из «${title}»"
     },
     "look": {
       "title": "",

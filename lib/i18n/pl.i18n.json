@@ -595,11 +595,52 @@
     "previewMutedText": "Tak wygląda tekst drugorzędny"
   },
   "search": {
-    "hint": "Szukaj filmów, seriali, muzyki...",
+    "hint": "Tytuł, osoba lub pomysł",
+    "tryIt": "Spróbuj „${idea}”",
+    "recent": "Ostatnie wyszukiwania",
+    "clearRecent": "Wyczyść",
+    "removeRecent": "Usuń ${name}",
+    "ideasTitle": "Albo po prostu powiedz, na co masz ochotę",
+    "wanted": "Popularne, ale jeszcze nie na serwerze",
+    "moreTitles": "Więcej tytułów",
+    "closest": "Najbliższe temu, co wpisano",
+    "withPerson": "Z: ${name}",
+    "alike": "Podobne do: ${title}",
+    "decade": "Lata ${decade}.",
+    "since": "Od ${year}",
+    "until": "Do ${year}",
+    "atMost": "Do ${time}",
+    "atLeast": "Ponad ${time}",
+    "unseen": "Jeszcze nieobejrzane",
+    "best": "Wysoko oceniane",
+    "takeOut": "Usuń ${part}",
     "tryDifferentTerm": "Spróbuj innego wyszukiwania",
-    "searchYourMedia": "Przeszukaj swoje media",
-    "enterTitleActorOrKeyword": "Wprowadź tytuł, aktora lub słowo kluczowe",
-    "people": "Osoby"
+    "people": "Osoby",
+    "ideas": {
+      "comedies90s": "",
+      "thrillersShort": "",
+      "horrorUnseen": "",
+      "bestUnseen": "",
+      "funnyShort": "",
+      "scifiSeries": "",
+      "cry": "",
+      "trueStories": "",
+      "eighties": "",
+      "newMovies": "",
+      "kids": "",
+      "animeUnseen": "",
+      "short": "",
+      "crimeSeries": "",
+      "romcoms": "",
+      "war": "",
+      "documentaries": "",
+      "fantasy": "",
+      "recentAction": "",
+      "old": "",
+      "mysteries": "",
+      "bestAnime": "",
+      "like": ""
+    }
   },
   "hotkeys": {
     "setShortcutFor": "Ustaw skrót dla ${actionName}",
@@ -804,6 +845,13 @@
     "playFromBeginning": "Odtwórz od początku",
     "playVersion": "Odtwórz wersję..."
   },
+  "spoilers": {
+    "show": "Pokaż obraz i opis",
+    "hide": "Rozmyj ponownie",
+    "tapToSee": "Dotknij, aby zobaczyć",
+    "holdToSee": "Ukryte, żeby niczego nie zdradzić. Przytrzymaj OK, aby zobaczyć.",
+    "hidden": "Opis ukryty, aby uniknąć spoilerów"
+  },
   "rateSheet": {
     "title": "Oceń",
     "server": "Serwer",
@@ -896,7 +944,7 @@
     "subtitleUnavailableFallback": "Nie udało się wczytać wybranych napisów — odtwarzanie jest kontynuowane bez napisów",
     "pipButton": "Tryb obraz w obrazie",
     "aspectRatioButton": "Proporcje",
-    "ambientLighting": "Oświetlenie otoczenia",
+    "ambientLighting": "Poświata wokół obrazu",
     "fullscreenButton": "Wejdź w pełny ekran",
     "exitFullscreenButton": "Wyjdź z pełnego ekranu",
     "alwaysOnTopButton": "Zawsze na wierzchu",
@@ -1826,6 +1874,83 @@
     "pileEmpty": "Na razie to wszystko",
     "pileAgain": "Pokaż pominięte jeszcze raz",
     "pileSurprise": "Coś innego"
+  },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "few": "",
+      "many": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
   },
   "alerts": {
     "title": "",
@@ -3174,6 +3299,26 @@
       "few": "",
       "many": "",
       "other": ""
+    },
+    "banner": {
+      "title": "Ruchomy baner",
+      "add": "Dodaj ruchomy baner",
+      "hint": "Scena z filmu lub serialu, odtwarzana w kółko na górze twojej strony.",
+      "change": "Zmień",
+      "remove": "Usuń",
+      "which": "Z jakiego tytułu?",
+      "episode": "Z którego odcinka?",
+      "scene": "Wybierz scenę",
+      "whole": "Cały tytuł",
+      "minute": "Z bliska",
+      "surprise": "Zaskocz mnie",
+      "use": "Użyj tej sceny",
+      "onComputer": "Na komputerze",
+      "onPhone": "Na telefonie",
+      "moveHint": "Przeciągnij obraz, aby wybrać, co widać na telefonie",
+      "noScenes": "Z tego tytułu nie da się zrobić scen.",
+      "other": "Wybierz inny tytuł",
+      "from": "Scena z: ${title}"
     },
     "look": {
       "title": "",

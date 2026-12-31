@@ -12,6 +12,9 @@ package com.edde746.plezy.shared
 interface SurfacePlayerCore {
   fun setVisible(visible: Boolean)
   fun updateFrame()
+
+  /** A look at the picture's colours, see [PictureColors]. [aspect] is the picture's own shape. */
+  fun readPicture(aspect: Double, columns: Int, rows: Int, onRead: (Map<String, Any>?) -> Unit)
   fun onPipModeChanged(isInPipMode: Boolean)
   fun requestAudioFocus(): Boolean
   fun abandonAudioFocus()

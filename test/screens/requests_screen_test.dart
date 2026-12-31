@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+import 'package:plezy/alerts/episode_numbers.dart';
 import 'package:plezy/badges/badge_case.dart';
 import 'package:plezy/badges/badge_kind.dart';
 import 'package:plezy/i18n/strings.g.dart';
@@ -15,6 +16,7 @@ import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/models/catalog/catalog_item.dart';
 import 'package:plezy/providers/seerr_account_provider.dart';
+import 'package:plezy/screens/watchlist/missing_seasons_view.dart';
 import 'package:plezy/screens/watchlist/request_pile.dart';
 import 'package:plezy/screens/watchlist/request_stage.dart';
 import 'package:plezy/screens/watchlist/request_top_ten.dart';
@@ -25,7 +27,9 @@ import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/services/storage_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/watchlist/library_titles.dart';
+import 'package:plezy/watchlist/missing_seasons.dart';
 import 'package:plezy/watchlist/request_desk.dart';
+import 'package:plezy/watchlist/season_gaps.dart';
 import 'package:plezy/watchlist/watchlist.dart';
 import 'package:plezy/widgets/focusable_tab_chip.dart';
 import 'package:provider/provider.dart';
@@ -34,12 +38,30 @@ import '../test_helpers/http_fixtures.dart';
 import '../test_helpers/io_fakes.dart';
 import '../test_helpers/prefs.dart';
 
-/// A server that already has one of the popular films.
-class _Server implements LibraryTitlesSource {
+/// A server that already has one of the popular films, and the first season of
+/// each series named.
+class _Server implements LibraryTitlesSource, OwnedEpisodesSource {
+  _Server(this.shows);
+
+  final Map<int, String> shows;
+
   @override
-  Future<List<LibraryTitle>> fetchLibraryTitles() async => const [
-    LibraryTitle(id: 'a', kind: MediaKind.movie, names: ['Film 1'], ids: CatalogItemIds(tmdb: 1)),
+  Future<List<LibraryTitle>> fetchLibraryTitles() async => [
+    const LibraryTitle(id: 'a', kind: MediaKind.movie, names: ['Film 1'], ids: CatalogItemIds(tmdb: 1)),
+    for (final MapEntry(key: tmdb, value: name) in shows.entries)
+      LibraryTitle(
+        id: 's$tmdb',
+        kind: MediaKind.show,
+        names: [name],
+        ids: CatalogItemIds(tmdb: tmdb),
+      ),
   ];
+
+  @override
+  Future<Map<String, OwnedEpisodes>> fetchOwnedEpisodes() async => {
+    for (final tmdb in shows.keys)
+      's$tmdb': OwnedEpisodes()..add(ServerEpisode(id: '$tmdb', season: 1, number: 1, lastNumber: 8)),
+  };
 
   @override
   Future<List<MediaItem>> fetchTitlesById(List<String> ids) async => const [];
@@ -50,6 +72,7 @@ void main() {
   late bool pending;
   late int pages;
   late bool offline;
+  late int permissions;
   late Watchlist list;
   late SeerrAccountProvider account;
 
@@ -83,11 +106,11 @@ void main() {
     return switch (path) {
       '/settings/public' => jsonResponse({'initialized': true, 'mediaServerType': 2, 'mediaServerLogin': true}),
       '/auth/jellyfin' => http.Response(
-        '{"id": 3, "displayName": "friend", "permissions": 32}',
+        '{"id": 3, "displayName": "friend", "permissions": $permissions}',
         200,
         headers: const {'content-type': 'application/json', 'set-cookie': 'connect.sid=abc; Path=/; HttpOnly'},
       ),
-      '/auth/me' => jsonResponse({'id': 3, 'displayName': 'friend', 'permissions': 32}),
+      '/auth/me' => jsonResponse({'id': 3, 'displayName': 'friend', 'permissions': permissions}),
       '/discover/trending' => jsonResponse({
         'page': page,
         'totalPages': 2,
@@ -144,11 +167,12 @@ void main() {
         ],
       }),
       '/request' when request.method == 'POST' => jsonResponse({'id': 10, 'status': 1, 'type': 'movie'}, status: 201),
-      '/tv/80' => jsonResponse({
-        'id': 80,
-        'name': 'Series 80',
+      '/tv/80' || '/tv/81' => jsonResponse({
+        'id': int.parse(path.split('/').last),
+        'name': 'Series ${path.split('/').last}',
         'seasons': [
-          for (final season in [0, 1, 2]) {'id': season, 'seasonNumber': season, 'episodeCount': 8},
+          for (final season in [0, 1, 2])
+            {'id': season, 'seasonNumber': season, 'episodeCount': 8, 'airDate': '202$season-01-01'},
         ],
       }),
       '/request' => jsonResponse({
@@ -205,6 +229,7 @@ void main() {
     pending = true;
     pages = 1;
     offline = false;
+    permissions = 32;
     await SettingsService.getInstance();
     final prefs = (await StorageService.getInstance()).prefs;
     list = Watchlist(profileId: 'viewer-1', prefs: prefs, store: () => null);
@@ -225,12 +250,16 @@ void main() {
     bool connected = true,
     Size size = const Size(420, 900),
     BadgeCase? badges,
+    Map<int, String> shows = const {},
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final desk = RequestDesk(account: account, list: list, jellyfin: () => null, url: 'https://requests.example.com');
+    final titles = ServerTitles(() => _Server(shows));
+    final missing = MissingSeasons(desk: desk, titles: titles, server: () => _Server(shows), account: () => 'viewer-1');
     addTearDown(() {
+      missing.dispose();
       desk.dispose();
       account.dispose();
       list.dispose();
@@ -243,7 +272,8 @@ void main() {
             ChangeNotifierProvider.value(value: list),
             ChangeNotifierProvider.value(value: desk),
             if (badges != null) ChangeNotifierProvider.value(value: badges),
-            Provider(create: (_) => ServerTitles(_Server.new)),
+            Provider.value(value: titles),
+            ChangeNotifierProvider.value(value: missing),
           ],
           child: MaterialApp(theme: monoTheme(MonoPalette.dark), home: const RequestsScreen()),
         ),
@@ -620,5 +650,83 @@ void main() {
     await tester.runAsync(() => desk.connectWithPassword('right'));
     await settle(tester);
     expect(find.text('Film 2'), findsWidgets);
+  });
+
+  List<Object?> askedFor() => [
+    for (final request in requests)
+      if (request.method == 'POST' && request.url.path.endsWith('/request')) jsonDecode(request.body),
+  ];
+
+  testWidgets('one press asks for every season that is missing', (tester) async {
+    permissions = 2;
+    await open(tester, size: const Size(1400, 1000), shows: const {80: 'Series 80', 81: 'Series 81'});
+    await choose(tester, t.missingSeasons.title);
+    expect(find.byType(GapCard), findsNWidgets(2));
+    expect(find.text(t.missingSeasons.missing(n: 1, list: '2')), findsNWidgets(2));
+    // There is nothing to look for on this view.
+    expect(find.byType(TextField), findsNothing);
+
+    await tester.tap(find.text(t.missingSeasons.requestAll));
+    await settle(tester);
+    expect(askedFor(), isEmpty);
+    expect(find.text(t.requests.takeBack), findsWidgets);
+    await tester.pump(MissingSeasons.patienceForAll);
+    await settle(tester);
+    expect(askedFor(), [
+      for (final tmdb in [80, 81])
+        {
+          'mediaType': 'tv',
+          'mediaId': tmdb,
+          'seasons': [2],
+          'is4k': false,
+        },
+    ]);
+    // They stay where they are, now asked for.
+    expect(find.byType(GapCard), findsNWidgets(2));
+    expect(find.text(t.missingSeasons.allAsked), findsOneWidget);
+    expect(find.text(t.missingSeasons.requestAll), findsNothing);
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('an account that waits for approval asks for one series at a time', (tester) async {
+    await open(tester, shows: const {80: 'Series 80', 81: 'Series 81'});
+    await choose(tester, t.missingSeasons.title);
+    expect(find.text(t.missingSeasons.requestAll), findsNothing);
+    final request = find.text(t.missingSeasons.request(n: 1)).first;
+    await tester.tap(request);
+    await settle(tester);
+    // Changed their mind, then again.
+    await tester.tap(find.text(t.requests.takeBack));
+    await settle(tester);
+    await tester.pump(MissingSeasons.patience);
+    expect(askedFor(), isEmpty);
+    await tester.tap(request);
+    await tester.pump();
+    await tester.pump(MissingSeasons.patience);
+    await settle(tester);
+    expect(askedFor(), hasLength(1));
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('a series can be left out and brought back', (tester) async {
+    permissions = 2;
+    await open(tester, size: const Size(1400, 1000), shows: const {80: 'Series 80', 81: 'Series 81'});
+    await choose(tester, t.missingSeasons.title);
+    await tester.tap(find.byTooltip(t.missingSeasons.leaveOut).first);
+    await settle(tester);
+    expect(find.byType(GapCard), findsOneWidget);
+    expect(find.textContaining(t.missingSeasons.leftOut, findRichText: true), findsOneWidget);
+    await tester.tap(find.text('Series 80'));
+    await settle(tester);
+    expect(find.byType(GapCard), findsNWidgets(2));
+  });
+
+  testWidgets('the front page tells of missing seasons by itself', (tester) async {
+    await open(tester, shows: const {80: 'Series 80'});
+    expect(requests.where((request) => request.url.path.endsWith('/tv/80')), isEmpty);
+    await tester.pump(const Duration(seconds: 4));
+    await settle(tester);
+    await scrollTo(tester, find.byType(GapCard));
+    expect(find.descendant(of: find.byType(GapCard), matching: find.text('Series 80')), findsOneWidget);
   });
 }

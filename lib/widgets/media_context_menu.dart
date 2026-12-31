@@ -61,6 +61,7 @@ import '../widgets/file_info_bottom_sheet.dart';
 import '../widgets/overlay_sheet.dart';
 import '../watchlist/watchlist_entry.dart';
 import 'watchlist_source_chooser.dart';
+import 'spoiler_veil.dart';
 import '../widgets/rating_bottom_sheet.dart';
 import '../i18n/strings.g.dart';
 import '../utils/error_message_utils.dart';
@@ -645,6 +646,11 @@ class MediaContextMenuState extends State<MediaContextMenu> {
       // screens, so surface it here whenever the screen wires up onPlayTrailer.
       if (widget.onPlayTrailer != null)
         _MenuAction(value: 'play_trailer', icon: Symbols.theaters_rounded, label: t.tooltips.playTrailer),
+      // The mouse shows an episode by pointing at it. This is for the rest.
+      if (canPeekAt(mediaItem))
+        SpoilerPeeks.instance.contains(mediaItem)
+            ? _MenuAction(value: 'end_peek', icon: Symbols.visibility_off_rounded, label: t.spoilers.hide)
+            : _MenuAction(value: 'peek', icon: Symbols.visibility_rounded, label: t.spoilers.show),
       if (!mediaItem.isWatched || isPartiallyWatched || hasActiveProgress)
         _MenuAction(value: 'watch', icon: Symbols.check_circle_outline_rounded, label: t.mediaMenu.markAsWatched),
       if (mediaItem.isWatched || isPartiallyWatched || hasActiveProgress)
@@ -901,6 +907,12 @@ class MediaContextMenuState extends State<MediaContextMenu> {
       case 'play_trailer':
         outcome.didNavigate = true;
         widget.onPlayTrailer?.call();
+        break;
+      case 'peek':
+        SpoilerPeeks.instance.show(mediaItem);
+        break;
+      case 'end_peek':
+        SpoilerPeeks.instance.hide(mediaItem);
         break;
       case 'watch' || 'unwatch':
         await _handleSetWatched(context, mediaItem, watched: selected == 'watch');

@@ -53,6 +53,8 @@ void main() {
       index: 3,
       summary: summary,
       durationMs: 42 * 60 * 1000,
+      // Watched, or its summary would be hidden as a spoiler.
+      viewCount: 1,
     );
 
     await _pumpEpisodeCard(tester, episode);

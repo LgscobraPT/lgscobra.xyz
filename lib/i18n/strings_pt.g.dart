@@ -54,6 +54,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$hotkeys$pt hotkeys = Translations$hotkeys$pt.internal(_root);
 	@override late final Translations$fileInfo$pt fileInfo = Translations$fileInfo$pt.internal(_root);
 	@override late final Translations$mediaMenu$pt mediaMenu = Translations$mediaMenu$pt.internal(_root);
+	@override late final Translations$spoilers$pt spoilers = Translations$spoilers$pt.internal(_root);
 	@override late final Translations$rateSheet$pt rateSheet = Translations$rateSheet$pt.internal(_root);
 	@override late final Translations$accessibility$pt accessibility = Translations$accessibility$pt.internal(_root);
 	@override late final Translations$tooltips$pt tooltips = Translations$tooltips$pt.internal(_root);
@@ -78,6 +79,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$navigation$pt navigation = Translations$navigation$pt.internal(_root);
 	@override late final Translations$explore$pt explore = Translations$explore$pt.internal(_root);
 	@override late final Translations$requests$pt requests = Translations$requests$pt.internal(_root);
+	@override late final Translations$missingSeasons$pt missingSeasons = Translations$missingSeasons$pt.internal(_root);
 	@override late final Translations$liveTv$pt liveTv = Translations$liveTv$pt.internal(_root);
 	@override late final Translations$collections$pt collections = Translations$collections$pt.internal(_root);
 	@override late final Translations$playlists$pt playlists = Translations$playlists$pt.internal(_root);
@@ -105,6 +107,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$people$pt people = Translations$people$pt.internal(_root);
 	@override late final Translations$badges$pt badges = Translations$badges$pt.internal(_root);
 	@override late final Translations$opening$pt opening = Translations$opening$pt.internal(_root);
+	@override late final Translations$handoff$pt handoff = Translations$handoff$pt.internal(_root);
 }
 
 // Path: cinema
@@ -713,11 +716,28 @@ class Translations$search$pt extends Translations$search$en {
 	final TranslationsPt _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Buscar filmes, séries, músicas...';
+	@override String get hint => 'Um título, uma pessoa ou uma ideia';
+	@override String tryIt({required Object idea}) => 'Tente “${idea}”';
+	@override String get recent => 'Buscas recentes';
+	@override String get clearRecent => 'Limpar';
+	@override String removeRecent({required Object name}) => 'Remover ${name}';
+	@override String get ideasTitle => 'Ou diga só o que você quer ver';
+	@override String get wanted => 'Populares, mas ainda não estão no servidor';
+	@override String get moreTitles => 'Mais títulos';
+	@override String get closest => 'O mais parecido que há';
+	@override String withPerson({required Object name}) => 'Com ${name}';
+	@override String alike({required Object title}) => 'Parecido com ${title}';
+	@override String decade({required Object decade}) => 'Anos ${decade}';
+	@override String since({required Object year}) => 'Desde ${year}';
+	@override String until({required Object year}) => 'Até ${year}';
+	@override String atMost({required Object time}) => 'Até ${time}';
+	@override String atLeast({required Object time}) => 'Mais de ${time}';
+	@override String get unseen => 'Não assistidos';
+	@override String get best => 'Bem avaliados';
+	@override String takeOut({required Object part}) => 'Tirar ${part}';
 	@override String get tryDifferentTerm => 'Tente um termo de busca diferente';
-	@override String get searchYourMedia => 'Buscar suas mídias';
-	@override String get enterTitleActorOrKeyword => 'Insira um título, ator ou palavra-chave';
 	@override String get people => 'Pessoas';
+	@override late final Translations$search$ideas$pt ideas = Translations$search$ideas$pt.internal(_root);
 }
 
 // Path: hotkeys
@@ -912,6 +932,20 @@ class Translations$mediaMenu$pt extends Translations$mediaMenu$en {
 	@override String get playVersion => 'Reproduzir versão...';
 }
 
+// Path: spoilers
+class Translations$spoilers$pt extends Translations$spoilers$en {
+	Translations$spoilers$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Mostrar imagem e descrição';
+	@override String get hide => 'Desfocar de novo';
+	@override String get tapToSee => 'Toque para ver';
+	@override String get holdToSee => 'Oculto para não estragar a surpresa. Segure OK para ver.';
+	@override String get hidden => 'Descrição oculta para evitar spoilers';
+}
+
 // Path: rateSheet
 class Translations$rateSheet$pt extends Translations$rateSheet$en {
 	Translations$rateSheet$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
@@ -1038,7 +1072,7 @@ class Translations$videoControls$pt extends Translations$videoControls$en {
 	@override String get subtitleUnavailableFallback => 'Não foi possível carregar as legendas selecionadas — a reprodução continuará sem legendas';
 	@override String get pipButton => 'Modo Picture-in-Picture';
 	@override String get aspectRatioButton => 'Proporção';
-	@override String get ambientLighting => 'Iluminação ambiente';
+	@override String get ambientLighting => 'Luz em volta da imagem';
 	@override String get fullscreenButton => 'Entrar em tela cheia';
 	@override String get exitFullscreenButton => 'Sair da tela cheia';
 	@override String get alwaysOnTopButton => 'Sempre no topo';
@@ -1736,6 +1770,74 @@ class Translations$requests$pt extends Translations$requests$en {
 	@override String get pileEmpty => 'Por enquanto você já viu todos';
 	@override String get pileAgain => 'Mostrar de novo os que você pulou';
 	@override String get pileSurprise => 'Algo diferente';
+}
+
+// Path: missingSeasons
+class Translations$missingSeasons$pt extends Translations$missingSeasons$en {
+	Translations$missingSeasons$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Temporadas em falta';
+	@override String seasons({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} temporada',
+		other: '${n} temporadas',
+	);
+	@override String series({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} série',
+		other: '${n} séries',
+	);
+	@override String episodes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} episódio',
+		other: '${n} episódios',
+	);
+	@override String summary({required Object seasons, required Object series}) => '${seasons} em falta em ${series}';
+	@override String complete({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} série está completa.',
+		other: '${n} séries estão completas.',
+	);
+	@override String get allComplete => 'Todas as séries estão completas';
+	@override String get allCompleteMessage => 'Não falta nenhuma temporada às séries do servidor.';
+	@override String get allAsked => 'Tudo o que falta já foi pedido';
+	@override String get looking => 'Vendo as suas séries';
+	@override String progress({required Object done, required Object total}) => '${done} de ${total}';
+	@override String get requestAll => 'Pedir tudo';
+	@override String request({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'Pedir ${n} temporada',
+		other: 'Pedir ${n} temporadas',
+	);
+	@override String asking({required Object seasons}) => 'Pedindo ${seasons}';
+	@override String get askingHint => 'Mudou de ideia? Desfazer cancela tudo.';
+	@override String get stop => 'Parar';
+	@override String have({required Object have, required Object total}) => '${have} de ${total} temporadas no servidor';
+	@override String missing({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'Falta a temporada ${list}',
+		other: 'Faltam as temporadas ${list}',
+	);
+	@override String asked({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'A temporada ${list} foi pedida',
+		other: 'As temporadas ${list} foram pedidas',
+	);
+	@override String failed({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'O pedido da temporada ${list} não deu certo',
+		other: 'Os pedidos das temporadas ${list} não deram certo',
+	);
+	@override String and({required Object a, required Object b}) => '${a} e ${b}';
+	@override String range({required Object a, required Object b}) => '${a} a ${b}';
+	@override String get stateMissing => 'em falta';
+	@override String get stateAsked => 'pedida';
+	@override String get stateFailed => 'o pedido não deu certo';
+	@override String get stateComing => 'ainda não saiu';
+	@override String get stateHere => 'no servidor';
+	@override String statePartly({required Object have, required Object total}) => '${have} de ${total} episódios';
+	@override String get leaveOut => 'Deixar esta série de fora';
+	@override String get leftOut => 'De fora';
+	@override String get bringBack => 'Incluir de novo';
+	@override String get again => 'Ver de novo';
+	@override String unknown({required Object names}) => 'Não reconhecidas: ${names}';
+	@override String done({required Object seasons}) => 'Pedido feito: ${seasons}';
+	@override String limited({required Object seasons}) => 'Por enquanto você não pode pedir mais. Pedido: ${seasons}.';
 }
 
 // Path: liveTv
@@ -2949,6 +3051,7 @@ class Translations$people$pt extends Translations$people$en {
 		one: 'minuto nos últimos 7 dias',
 		other: 'minutos nos últimos 7 dias',
 	);
+	@override late final Translations$people$banner$pt banner = Translations$people$banner$pt.internal(_root);
 	@override late final Translations$people$look$pt look = Translations$people$look$pt.internal(_root);
 }
 
@@ -3004,6 +3107,25 @@ class Translations$opening$pt extends Translations$opening$en {
 	@override String get silent => 'Sem som';
 	@override String get off => 'Desativada';
 	@override String get watch => 'Ver a abertura';
+}
+
+// Path: handoff
+class Translations$handoff$pt extends Translations$handoff$en {
+	Translations$handoff$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String playing({required Object where}) => 'Passando ${where}';
+	@override String paused({required Object where}) => 'Em pausa ${where}';
+	@override String stopped({required Object where}) => 'Você parou ${where}';
+	@override String moved({required Object where}) => 'Agora ${where}';
+	@override String go({required Object time}) => 'Continuar em ${time}';
+	@override String get back => 'Trazer de volta';
+	@override String get failed => 'Não foi possível abrir este título aqui.';
+	@override String get setting => 'Continuar de outro aparelho';
+	@override String get settingDescription => 'Pare em um aparelho, e o próximo que você abrir oferece continuar no mesmo segundo.';
+	@override late final Translations$handoff$where$pt where = Translations$handoff$where$pt.internal(_root);
 }
 
 // Path: appIcon.names
@@ -3125,6 +3247,38 @@ class Translations$themeEditor$contrast$pt extends Translations$themeEditor$cont
 	@override String get accentOnBg => 'Destaque sobre o fundo';
 	@override String get accentOnSurface => 'Destaque sobre a superfície';
 	@override String get labelOnAccent => 'Rótulo do botão sobre o destaque';
+}
+
+// Path: search.ideas
+class Translations$search$ideas$pt extends Translations$search$ideas$en {
+	Translations$search$ideas$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get comedies90s => 'Comédias dos anos 90';
+	@override String get thrillersShort => 'Thrillers com menos de 2 horas';
+	@override String get horrorUnseen => 'Terror que ainda não vi';
+	@override String get bestUnseen => 'Os melhores filmes por ver';
+	@override String get funnyShort => 'Algo para rir até 100 minutos';
+	@override String get scifiSeries => 'Séries de ficção científica';
+	@override String get cry => 'Filmes que fazem chorar';
+	@override String get trueStories => 'Histórias reais';
+	@override String get eighties => 'Filmes dos anos 80';
+	@override String get newMovies => 'Filmes recentes';
+	@override String get kids => 'Filmes para crianças';
+	@override String get animeUnseen => 'Anime por ver';
+	@override String get short => 'Filmes até 90 minutos';
+	@override String get crimeSeries => 'Séries policiais';
+	@override String get romcoms => 'Comédias românticas';
+	@override String get war => 'Filmes de guerra';
+	@override String get documentaries => 'Documentários';
+	@override String get fantasy => 'Filmes de fantasia';
+	@override String get recentAction => 'Filmes de ação depois de 2015';
+	@override String get old => 'Filmes antes de 1985';
+	@override String get mysteries => 'Mistérios até 2 horas';
+	@override String get bestAnime => 'O melhor anime';
+	@override String like({required Object title}) => 'Algo parecido com ${title}';
 }
 
 // Path: hotkeys.actions
@@ -4002,6 +4156,33 @@ class Translations$finishLine$when$pt extends Translations$finishLine$when$en {
 	@override String get tomorrow => 'amanhã';
 }
 
+// Path: people.banner
+class Translations$people$banner$pt extends Translations$people$banner$en {
+	Translations$people$banner$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Banner em movimento';
+	@override String get add => 'Adicionar banner em movimento';
+	@override String get hint => 'Uma cena de um filme ou série, repetindo no topo da sua página.';
+	@override String get change => 'Mudar';
+	@override String get remove => 'Remover';
+	@override String get which => 'De qual título?';
+	@override String get episode => 'De qual episódio?';
+	@override String get scene => 'Escolha a cena';
+	@override String get whole => 'O título inteiro';
+	@override String get minute => 'Em detalhe';
+	@override String get surprise => 'Me surpreenda';
+	@override String get use => 'Usar esta cena';
+	@override String get onComputer => 'No computador';
+	@override String get onPhone => 'No celular';
+	@override String get moveHint => 'Arraste a imagem para escolher o que aparece no celular';
+	@override String get noScenes => 'Não dá para criar cenas deste título.';
+	@override String get other => 'Escolher outro título';
+	@override String from({required Object title}) => 'Cena de ${title}';
+}
+
 // Path: people.look
 class Translations$people$look$pt extends Translations$people$look$en {
 	Translations$people$look$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
@@ -4232,6 +4413,25 @@ class Translations$badges$hidingFromTheFamily$pt extends Translations$badges$hid
 	// Translations
 	@override String get name => 'Fugindo da família';
 	@override String get how => 'Assistir a algo no dia de Natal.';
+}
+
+// Path: handoff.where
+class Translations$handoff$where$pt extends Translations$handoff$where$en {
+	Translations$handoff$where$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get phone => 'no celular';
+	@override String get tablet => 'no tablet';
+	@override String get tv => 'na TV';
+	@override String get pc => 'no PC';
+	@override String get mac => 'no Mac';
+	@override String get otherPhone => 'no outro celular';
+	@override String get otherTablet => 'no outro tablet';
+	@override String get otherTv => 'na outra TV';
+	@override String get otherPc => 'no outro PC';
+	@override String get otherMac => 'no outro Mac';
 }
 
 /// The flat map containing all translations for locale <pt>.
@@ -4805,11 +5005,50 @@ extension on TranslationsPt {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min restantes',
 			'themeEditor.previewSwitch' => 'Reprodução automática',
 			'themeEditor.previewMutedText' => 'O texto secundário fica assim',
-			'search.hint' => 'Buscar filmes, séries, músicas...',
+			'search.hint' => 'Um título, uma pessoa ou uma ideia',
+			'search.tryIt' => ({required Object idea}) => 'Tente “${idea}”',
+			'search.recent' => 'Buscas recentes',
+			'search.clearRecent' => 'Limpar',
+			'search.removeRecent' => ({required Object name}) => 'Remover ${name}',
+			'search.ideasTitle' => 'Ou diga só o que você quer ver',
+			'search.wanted' => 'Populares, mas ainda não estão no servidor',
+			'search.moreTitles' => 'Mais títulos',
+			'search.closest' => 'O mais parecido que há',
+			'search.withPerson' => ({required Object name}) => 'Com ${name}',
+			'search.alike' => ({required Object title}) => 'Parecido com ${title}',
+			'search.decade' => ({required Object decade}) => 'Anos ${decade}',
+			'search.since' => ({required Object year}) => 'Desde ${year}',
+			'search.until' => ({required Object year}) => 'Até ${year}',
+			'search.atMost' => ({required Object time}) => 'Até ${time}',
+			'search.atLeast' => ({required Object time}) => 'Mais de ${time}',
+			'search.unseen' => 'Não assistidos',
+			'search.best' => 'Bem avaliados',
+			'search.takeOut' => ({required Object part}) => 'Tirar ${part}',
 			'search.tryDifferentTerm' => 'Tente um termo de busca diferente',
-			'search.searchYourMedia' => 'Buscar suas mídias',
-			'search.enterTitleActorOrKeyword' => 'Insira um título, ator ou palavra-chave',
 			'search.people' => 'Pessoas',
+			'search.ideas.comedies90s' => 'Comédias dos anos 90',
+			'search.ideas.thrillersShort' => 'Thrillers com menos de 2 horas',
+			'search.ideas.horrorUnseen' => 'Terror que ainda não vi',
+			'search.ideas.bestUnseen' => 'Os melhores filmes por ver',
+			'search.ideas.funnyShort' => 'Algo para rir até 100 minutos',
+			'search.ideas.scifiSeries' => 'Séries de ficção científica',
+			'search.ideas.cry' => 'Filmes que fazem chorar',
+			'search.ideas.trueStories' => 'Histórias reais',
+			'search.ideas.eighties' => 'Filmes dos anos 80',
+			'search.ideas.newMovies' => 'Filmes recentes',
+			'search.ideas.kids' => 'Filmes para crianças',
+			'search.ideas.animeUnseen' => 'Anime por ver',
+			'search.ideas.short' => 'Filmes até 90 minutos',
+			'search.ideas.crimeSeries' => 'Séries policiais',
+			'search.ideas.romcoms' => 'Comédias românticas',
+			'search.ideas.war' => 'Filmes de guerra',
+			'search.ideas.documentaries' => 'Documentários',
+			'search.ideas.fantasy' => 'Filmes de fantasia',
+			'search.ideas.recentAction' => 'Filmes de ação depois de 2015',
+			'search.ideas.old' => 'Filmes antes de 1985',
+			'search.ideas.mysteries' => 'Mistérios até 2 horas',
+			'search.ideas.bestAnime' => 'O melhor anime',
+			'search.ideas.like' => ({required Object title}) => 'Algo parecido com ${title}',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Definir Atalho para ${actionName}',
 			'hotkeys.clearShortcut' => 'Limpar atalho',
 			'hotkeys.noShortcutSet' => 'Nenhum atalho definido',
@@ -4990,6 +5229,11 @@ extension on TranslationsPt {
 			'mediaMenu.rate' => 'Avaliar',
 			'mediaMenu.playFromBeginning' => 'Reproduzir do início',
 			'mediaMenu.playVersion' => 'Reproduzir versão...',
+			'spoilers.show' => 'Mostrar imagem e descrição',
+			'spoilers.hide' => 'Desfocar de novo',
+			'spoilers.tapToSee' => 'Toque para ver',
+			'spoilers.holdToSee' => 'Oculto para não estragar a surpresa. Segure OK para ver.',
+			'spoilers.hidden' => 'Descrição oculta para evitar spoilers',
 			'rateSheet.title' => 'Avaliar',
 			'rateSheet.server' => 'Servidor',
 			'rateSheet.favorite' => 'Favorito',
@@ -5073,7 +5317,7 @@ extension on TranslationsPt {
 			'videoControls.subtitleUnavailableFallback' => 'Não foi possível carregar as legendas selecionadas — a reprodução continuará sem legendas',
 			'videoControls.pipButton' => 'Modo Picture-in-Picture',
 			'videoControls.aspectRatioButton' => 'Proporção',
-			'videoControls.ambientLighting' => 'Iluminação ambiente',
+			'videoControls.ambientLighting' => 'Luz em volta da imagem',
 			'videoControls.fullscreenButton' => 'Entrar em tela cheia',
 			'videoControls.exitFullscreenButton' => 'Sair da tela cheia',
 			'videoControls.alwaysOnTopButton' => 'Sempre no topo',
@@ -5224,6 +5468,8 @@ extension on TranslationsPt {
 			'mpvConfig.presetLoaded' => 'Predefinição carregada',
 			'mpvConfig.presetDeleted' => 'Predefinição excluída',
 			'mpvConfig.confirmDeletePreset' => 'Tem certeza de que deseja excluir esta predefinição?',
+			_ => null,
+		} ?? switch (path) {
 			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
 			'mpvConfig.lineHint' => 'option=value',
 			'mpvConfig.addLine' => 'Adicionar linha',
@@ -5268,8 +5514,6 @@ extension on TranslationsPt {
 			'profiles.plexHomeAccount' => 'Conta Plex Home',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Conta Plex: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.connectionDefault' => 'Padrão',
 			'profiles.connectionAs' => ({required Object displayName}) => 'como ${displayName}',
 			'profiles.makeDefault' => 'Definir como padrão',
@@ -5738,6 +5982,8 @@ extension on TranslationsPt {
 			'explore.broadcast' => ({required Object day, required Object time}) => 'Vai ao ar ${day} às ${time}',
 			'explore.broadcastWithZone' => ({required Object day, required Object time, required Object timezone}) => 'Vai ao ar ${day} às ${time} ${timezone}',
 			'explore.detail.originalTitle' => 'Título original',
+			_ => null,
+		} ?? switch (path) {
 			'explore.detail.alsoKnownAs' => 'Também conhecido como',
 			'explore.detail.studios' => 'Estúdios',
 			'explore.detail.country' => 'País',
@@ -5782,8 +6028,6 @@ extension on TranslationsPt {
 			'requests.popular' => 'Populares',
 			'requests.bestRated' => 'Mais bem avaliados',
 			'requests.newest' => 'Mais recentes',
-			_ => null,
-		} ?? switch (path) {
 			'requests.stepAsked' => 'Pedido',
 			'requests.stepApproved' => 'Aprovado',
 			'requests.downloading' => ({required Object percent}) => 'Baixando, ${percent}%',
@@ -5801,6 +6045,41 @@ extension on TranslationsPt {
 			'requests.pileEmpty' => 'Por enquanto você já viu todos',
 			'requests.pileAgain' => 'Mostrar de novo os que você pulou',
 			'requests.pileSurprise' => 'Algo diferente',
+			'missingSeasons.title' => 'Temporadas em falta',
+			'missingSeasons.seasons' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} temporada', other: '${n} temporadas', ), 
+			'missingSeasons.series' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} série', other: '${n} séries', ), 
+			'missingSeasons.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio', other: '${n} episódios', ), 
+			'missingSeasons.summary' => ({required Object seasons, required Object series}) => '${seasons} em falta em ${series}',
+			'missingSeasons.complete' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} série está completa.', other: '${n} séries estão completas.', ), 
+			'missingSeasons.allComplete' => 'Todas as séries estão completas',
+			'missingSeasons.allCompleteMessage' => 'Não falta nenhuma temporada às séries do servidor.',
+			'missingSeasons.allAsked' => 'Tudo o que falta já foi pedido',
+			'missingSeasons.looking' => 'Vendo as suas séries',
+			'missingSeasons.progress' => ({required Object done, required Object total}) => '${done} de ${total}',
+			'missingSeasons.requestAll' => 'Pedir tudo',
+			'missingSeasons.request' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Pedir ${n} temporada', other: 'Pedir ${n} temporadas', ), 
+			'missingSeasons.asking' => ({required Object seasons}) => 'Pedindo ${seasons}',
+			'missingSeasons.askingHint' => 'Mudou de ideia? Desfazer cancela tudo.',
+			'missingSeasons.stop' => 'Parar',
+			'missingSeasons.have' => ({required Object have, required Object total}) => '${have} de ${total} temporadas no servidor',
+			'missingSeasons.missing' => ({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Falta a temporada ${list}', other: 'Faltam as temporadas ${list}', ), 
+			'missingSeasons.asked' => ({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'A temporada ${list} foi pedida', other: 'As temporadas ${list} foram pedidas', ), 
+			'missingSeasons.failed' => ({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'O pedido da temporada ${list} não deu certo', other: 'Os pedidos das temporadas ${list} não deram certo', ), 
+			'missingSeasons.and' => ({required Object a, required Object b}) => '${a} e ${b}',
+			'missingSeasons.range' => ({required Object a, required Object b}) => '${a} a ${b}',
+			'missingSeasons.stateMissing' => 'em falta',
+			'missingSeasons.stateAsked' => 'pedida',
+			'missingSeasons.stateFailed' => 'o pedido não deu certo',
+			'missingSeasons.stateComing' => 'ainda não saiu',
+			'missingSeasons.stateHere' => 'no servidor',
+			'missingSeasons.statePartly' => ({required Object have, required Object total}) => '${have} de ${total} episódios',
+			'missingSeasons.leaveOut' => 'Deixar esta série de fora',
+			'missingSeasons.leftOut' => 'De fora',
+			'missingSeasons.bringBack' => 'Incluir de novo',
+			'missingSeasons.again' => 'Ver de novo',
+			'missingSeasons.unknown' => ({required Object names}) => 'Não reconhecidas: ${names}',
+			'missingSeasons.done' => ({required Object seasons}) => 'Pedido feito: ${seasons}',
+			'missingSeasons.limited' => ({required Object seasons}) => 'Por enquanto você não pode pedir mais. Pedido: ${seasons}.',
 			'liveTv.title' => 'TV ao Vivo',
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
@@ -6217,6 +6496,8 @@ extension on TranslationsPt {
 			'downloads.invalidEpisodeCount' => 'Insira uma quantidade válida de episódios.',
 			'downloads.keepSynced' => 'Manter sincronizado',
 			'downloads.downloadOnce' => 'Baixar uma vez',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Manter ${count} episódios não assistidos',
 			'downloads.editSyncRule' => 'Editar regra de sincronização',
 			'downloads.removeSyncRule' => 'Remover regra de sincronização',
@@ -6296,8 +6577,6 @@ extension on TranslationsPt {
 			'shaders.noShaderDescription' => 'Sem aprimoramento de vídeo',
 			'shaders.nvscalerDescription' => 'Dimensionamento de imagem da NVIDIA para vídeos mais nítidos',
 			'shaders.artcnnVariantNeutral' => 'Neutro',
-			_ => null,
-		} ?? switch (path) {
 			'shaders.artcnnVariantDenoise' => 'Redução de ruído',
 			'shaders.artcnnVariantDenoiseSharpen' => 'Redução de ruído + nitidez',
 			'shaders.qualityFast' => 'Rápido',
@@ -6731,6 +7010,8 @@ extension on TranslationsPt {
 			'yearReview.minutesWatched' => 'minutos assistidos',
 			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} hora', other: '${n} horas', ), 
 			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} filme', other: '${n} filmes', ), 
+			_ => null,
+		} ?? switch (path) {
 			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio', other: '${n} episódios', ), 
 			'yearReview.fullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'É ${n} dia e noite inteiro.', other: 'São ${n} dias e noites inteiros.', ), 
 			'yearReview.busiestMonth' => ({required Object month}) => 'Seu maior mês foi ${month}',
@@ -6810,8 +7091,6 @@ extension on TranslationsPt {
 			'finishLine.about' => ({required Object episodes, required Object time}) => '${episodes}, cerca de ${time}',
 			'finishLine.habit' => ({required Object pace}) => 'Você assiste a cerca de ${pace}',
 			'finishLine.habitBefore' => ({required Object pace}) => 'Você assistia a cerca de ${pace}',
-			_ => null,
-		} ?? switch (path) {
 			'finishLine.habitOthers' => ({required Object pace}) => 'De outras séries, você assiste a cerca de ${pace}',
 			'finishLine.perDay' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} por dia', other: '${n} por dia', ), 
 			'finishLine.perWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} por semana', other: '${n} por semana', ), 
@@ -6923,6 +7202,24 @@ extension on TranslationsPt {
 			'people.hoursThisWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'hora nos últimos 7 dias', other: 'horas nos últimos 7 dias', ), 
 			'people.showAll' => 'Mostrar todas',
 			'people.minutesThisWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'minuto nos últimos 7 dias', other: 'minutos nos últimos 7 dias', ), 
+			'people.banner.title' => 'Banner em movimento',
+			'people.banner.add' => 'Adicionar banner em movimento',
+			'people.banner.hint' => 'Uma cena de um filme ou série, repetindo no topo da sua página.',
+			'people.banner.change' => 'Mudar',
+			'people.banner.remove' => 'Remover',
+			'people.banner.which' => 'De qual título?',
+			'people.banner.episode' => 'De qual episódio?',
+			'people.banner.scene' => 'Escolha a cena',
+			'people.banner.whole' => 'O título inteiro',
+			'people.banner.minute' => 'Em detalhe',
+			'people.banner.surprise' => 'Me surpreenda',
+			'people.banner.use' => 'Usar esta cena',
+			'people.banner.onComputer' => 'No computador',
+			'people.banner.onPhone' => 'No celular',
+			'people.banner.moveHint' => 'Arraste a imagem para escolher o que aparece no celular',
+			'people.banner.noScenes' => 'Não dá para criar cenas deste título.',
+			'people.banner.other' => 'Escolher outro título',
+			'people.banner.from' => ({required Object title}) => 'Cena de ${title}',
 			'people.look.title' => 'Deixe com a sua cara',
 			'people.look.open' => 'Personalizar',
 			'people.look.line' => 'Uma frase sobre você',
@@ -6999,6 +7296,25 @@ extension on TranslationsPt {
 			'opening.silent' => 'Sem som',
 			'opening.off' => 'Desativada',
 			'opening.watch' => 'Ver a abertura',
+			'handoff.playing' => ({required Object where}) => 'Passando ${where}',
+			'handoff.paused' => ({required Object where}) => 'Em pausa ${where}',
+			'handoff.stopped' => ({required Object where}) => 'Você parou ${where}',
+			'handoff.moved' => ({required Object where}) => 'Agora ${where}',
+			'handoff.go' => ({required Object time}) => 'Continuar em ${time}',
+			'handoff.back' => 'Trazer de volta',
+			'handoff.failed' => 'Não foi possível abrir este título aqui.',
+			'handoff.setting' => 'Continuar de outro aparelho',
+			'handoff.settingDescription' => 'Pare em um aparelho, e o próximo que você abrir oferece continuar no mesmo segundo.',
+			'handoff.where.phone' => 'no celular',
+			'handoff.where.tablet' => 'no tablet',
+			'handoff.where.tv' => 'na TV',
+			'handoff.where.pc' => 'no PC',
+			'handoff.where.mac' => 'no Mac',
+			'handoff.where.otherPhone' => 'no outro celular',
+			'handoff.where.otherTablet' => 'no outro tablet',
+			'handoff.where.otherTv' => 'na outra TV',
+			'handoff.where.otherPc' => 'no outro PC',
+			'handoff.where.otherMac' => 'no outro Mac',
 			_ => null,
 		};
 	}

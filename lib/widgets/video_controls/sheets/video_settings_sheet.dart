@@ -373,9 +373,10 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
   @override
   void didUpdateWidget(covariant VideoSettingsSheet oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final nextZoomScale = VideoFilterManager.normalizeZoomScale(_state.videoZoomScale);
-    if (_zoomScale != nextZoomScale) {
-      _zoomScale = nextZoomScale;
+    // The state is the one the sheet was opened with, so it only counts when it
+    // is another one: what was chosen here since then is newer.
+    if (_state.videoZoomScale != oldWidget.trackControlsState.videoZoomScale) {
+      _zoomScale = VideoFilterManager.normalizeZoomScale(_state.videoZoomScale);
     }
   }
 
@@ -614,7 +615,6 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
     final next = VideoFilterManager.normalizeZoomScale(scale);
     setState(() {
       _zoomScale = next;
-      _ambientLighting = false;
     });
     _state.onVideoZoomChanged?.call(next);
   }
@@ -622,7 +622,6 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
   void _resetZoomScale() {
     setState(() {
       _zoomScale = 1.0;
-      _ambientLighting = false;
     });
     final reset = _state.onResetVideoZoom;
     if (reset != null) {
@@ -854,10 +853,7 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
               meaning: boxFitModeLabel,
               onChanged: (mode) {
                 choose(mode);
-                setState(() {
-                  _boxFitMode = mode;
-                  _ambientLighting = false;
-                });
+                setState(() => _boxFitMode = mode);
               },
             ),
           ),
@@ -886,7 +882,6 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
           onTap: () => _navigateTo(_SettingsView.hdrToneMapping),
         ),
 
-      // Both are drawn by mpv, and only one of them can be on.
       if (shaders != null && shaders.isSupported)
         PlayerCardTile(
           icon: Symbols.auto_fix_high_rounded,
@@ -898,7 +893,7 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
         ),
       if (_state.onToggleAmbientLighting case final toggle?)
         PlayerCardTile(
-          icon: Symbols.blur_on_rounded,
+          icon: Symbols.backlight_high_rounded,
           label: t.videoControls.ambientLighting,
           value: _ambientLighting ? t.videoSettings.on : t.common.off,
           on: _ambientLighting,
@@ -1273,8 +1268,6 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
                       onPressed: () => _deleteCustomShader(shaderProvider, preset),
                     ),
               onTap: () async {
-                // Only one of the two can be on.
-                if (preset.type != ShaderPresetType.none && _ambientLighting) _state.onToggleAmbientLighting?.call();
                 await _state.shaderService!.applyPreset(preset);
                 await ScopedPlayerPrefs.write(ScopedPlayerPrefs.shaderPreset, _state.metadata, preset.id);
                 shaderProvider.setCurrentPreset(preset);
@@ -1306,10 +1299,6 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
       final preset = await shaderProvider.importCustomShader(filePath, displayName);
 
       if (_state.shaderService != null && mounted) {
-        if (preset.type != ShaderPresetType.none && _ambientLighting) {
-          _state.onToggleAmbientLighting?.call();
-          setState(() => _ambientLighting = false);
-        }
         await _state.shaderService!.applyPreset(preset);
         await ScopedPlayerPrefs.write(ScopedPlayerPrefs.shaderPreset, _state.metadata, preset.id);
         shaderProvider.setCurrentPreset(preset);

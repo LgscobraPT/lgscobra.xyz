@@ -77,6 +77,9 @@ SeerrDetails _$SeerrDetailsFromJson(Map<String, dynamic> json) => SeerrDetails(
   seasons: (json['seasons'] as List<dynamic>?)
       ?.map((e) => SeerrSeason.fromJson(e as Map<String, dynamic>))
       .toList(),
+  lastEpisodeToAir: json['lastEpisodeToAir'] == null
+      ? null
+      : SeerrEpisode.fromJson(json['lastEpisodeToAir'] as Map<String, dynamic>),
   credits: json['credits'] == null
       ? null
       : SeerrCredits.fromJson(json['credits'] as Map<String, dynamic>),
@@ -90,6 +93,7 @@ SeerrSeason _$SeerrSeasonFromJson(Map<String, dynamic> json) => SeerrSeason(
   name: json['name'] as String?,
   episodeCount: (json['episodeCount'] as num?)?.toInt(),
   airDate: json['airDate'] as String?,
+  posterPath: json['posterPath'] as String?,
 );
 
 SeerrCredits _$SeerrCreditsFromJson(Map<String, dynamic> json) => SeerrCredits(

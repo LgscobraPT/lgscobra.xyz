@@ -1,10 +1,12 @@
 part of '../../jellyfin_client.dart';
 
 /// Rows picked from everything a library holds (see [ShelfSource]).
-mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource, LibraryTitlesSource, EpisodeSource {
+mixin _JellyfinShelfMethods on _JellyfinClientInternals
+    implements ShelfSource, LibraryTitlesSource, EpisodeSource, OwnedEpisodesSource {
   static const _knownFor = Duration(hours: 2);
   static const _mostTitles = 6000;
   static const _idsPerRequest = 80;
+  static const _episodesPerRequest = 5000;
 
   final Map<String, ({DateTime at, Future<List<ShelfTitle>> titles})> _shelfTitles = {};
 
@@ -131,18 +133,51 @@ mixin _JellyfinShelfMethods on _JellyfinClientInternals implements ShelfSource, 
     });
     return [
       for (final row in rows)
-        if (row case {'Id': final String id} when row['LocationType'] != 'Virtual')
-          ServerEpisode(
-            id: id,
-            season: (row['ParentIndexNumber'] as num?)?.toInt(),
-            number: (row['IndexNumber'] as num?)?.toInt(),
-            lastNumber: (row['IndexNumberEnd'] as num?)?.toInt(),
-          ),
+        if (row['LocationType'] != 'Virtual') ?_serverEpisode(row),
     ];
   }
 
-  Future<List<Map<String, dynamic>>> _fetchRows(String path, Map<String, String> query) async {
-    final response = await _http.get(path, queryParameters: query, timeout: const Duration(seconds: 20));
+  @override
+  Future<Map<String, OwnedEpisodes>> fetchOwnedEpisodes() async {
+    final owned = <String, OwnedEpisodes>{};
+    for (var start = 0; ; start += _episodesPerRequest) {
+      final rows = await _fetchRows('/Items', {
+        'userId': connection.userId,
+        'Recursive': 'true',
+        'IncludeItemTypes': 'Episode',
+        'IsMissing': 'false',
+        'SortBy': 'DateCreated,SortName',
+        'StartIndex': '$start',
+        'Limit': '$_episodesPerRequest',
+        'EnableImages': 'false',
+        'EnableUserData': 'false',
+        'EnableTotalRecordCount': 'false',
+      }, patience: const Duration(seconds: 45));
+      for (final row in rows) {
+        if (row case {'SeriesId': final String series} when row['LocationType'] != 'Virtual') {
+          if (_serverEpisode(row) case final episode?) (owned[series] ??= OwnedEpisodes()).add(episode);
+        }
+      }
+      if (rows.length < _episodesPerRequest) return owned;
+    }
+  }
+
+  static ServerEpisode? _serverEpisode(Map<String, dynamic> row) => switch (row['Id']) {
+    final String id => ServerEpisode(
+      id: id,
+      season: (row['ParentIndexNumber'] as num?)?.toInt(),
+      number: (row['IndexNumber'] as num?)?.toInt(),
+      lastNumber: (row['IndexNumberEnd'] as num?)?.toInt(),
+    ),
+    _ => null,
+  };
+
+  Future<List<Map<String, dynamic>>> _fetchRows(
+    String path,
+    Map<String, String> query, {
+    Duration patience = const Duration(seconds: 20),
+  }) async {
+    final response = await _http.get(path, queryParameters: query, timeout: patience);
     throwIfHttpError(response);
     final data = response.data;
     final rows = data is Map<String, dynamic> ? data['Items'] : null;

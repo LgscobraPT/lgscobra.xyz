@@ -595,11 +595,52 @@
     "previewMutedText": "補助テキストはこのように表示されます"
   },
   "search": {
-    "hint": "映画、番組、音楽を検索…",
+    "hint": "タイトル、人物、または気分",
+    "tryIt": "「${idea}」と入力してみる",
+    "recent": "最近の検索",
+    "clearRecent": "消去",
+    "removeRecent": "${name}を削除",
+    "ideasTitle": "見たい気分をそのまま入力してもOK",
+    "wanted": "人気だがサーバーにまだない作品",
+    "moreTitles": "ほかの作品",
+    "closest": "最も近いもの",
+    "withPerson": "${name}の出演作",
+    "alike": "${title}に似た作品",
+    "decade": "${decade}年代",
+    "since": "${year}年以降",
+    "until": "${year}年まで",
+    "atMost": "${time}以内",
+    "atLeast": "${time}以上",
+    "unseen": "未視聴",
+    "best": "高評価",
+    "takeOut": "${part}を外す",
     "tryDifferentTerm": "別の検索語をお試しください",
-    "searchYourMedia": "メディアを検索",
-    "enterTitleActorOrKeyword": "タイトル、俳優、またはキーワードを入力",
-    "people": "人物"
+    "people": "人物",
+    "ideas": {
+      "comedies90s": "",
+      "thrillersShort": "",
+      "horrorUnseen": "",
+      "bestUnseen": "",
+      "funnyShort": "",
+      "scifiSeries": "",
+      "cry": "",
+      "trueStories": "",
+      "eighties": "",
+      "newMovies": "",
+      "kids": "",
+      "animeUnseen": "",
+      "short": "",
+      "crimeSeries": "",
+      "romcoms": "",
+      "war": "",
+      "documentaries": "",
+      "fantasy": "",
+      "recentAction": "",
+      "old": "",
+      "mysteries": "",
+      "bestAnime": "",
+      "like": ""
+    }
   },
   "hotkeys": {
     "setShortcutFor": "${actionName}のショートカットを設定",
@@ -798,6 +839,13 @@
     "playFromBeginning": "最初から再生",
     "playVersion": "バージョンを選んで再生…"
   },
+  "spoilers": {
+    "show": "画像とあらすじを表示",
+    "hide": "もう一度ぼかす",
+    "tapToSee": "タップして表示",
+    "holdToSee": "ネタバレ防止のため非表示です。OKを長押しすると表示されます。",
+    "hidden": "ネタバレ防止のためあらすじを非表示にしています"
+  },
   "rateSheet": {
     "title": "評価",
     "server": "サーバー",
@@ -890,7 +938,7 @@
     "subtitleUnavailableFallback": "選択した字幕を読み込めませんでした — 字幕なしで再生を続けます",
     "pipButton": "ピクチャーインピクチャーモード",
     "aspectRatioButton": "アスペクト比",
-    "ambientLighting": "アンビエントライティング",
+    "ambientLighting": "映像のまわりの光",
     "fullscreenButton": "フルスクリーンに入る",
     "exitFullscreenButton": "フルスクリーンを終了",
     "alwaysOnTopButton": "常に前面に表示",
@@ -1800,6 +1848,67 @@
     "pileEmpty": "今はこれで全部です",
     "pileAgain": "スキップした作品をもう一度表示",
     "pileSurprise": "いつもと違う一本"
+  },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
   },
   "alerts": {
     "title": "",
@@ -3104,6 +3213,26 @@
     "minutesThisWeek": {
       "one": "",
       "other": ""
+    },
+    "banner": {
+      "title": "動くバナー",
+      "add": "動くバナーを追加",
+      "hint": "映画やシリーズのワンシーンを、あなたのページの一番上で繰り返し流します。",
+      "change": "変更",
+      "remove": "削除",
+      "which": "どの作品のシーン？",
+      "episode": "どのエピソード？",
+      "scene": "シーンを選ぶ",
+      "whole": "作品全体",
+      "minute": "拡大",
+      "surprise": "おまかせ",
+      "use": "このシーンを使う",
+      "onComputer": "パソコンの場合",
+      "onPhone": "スマホの場合",
+      "moveHint": "画像をドラッグして、スマホに表示する部分を選びます",
+      "noScenes": "この作品からはシーンを作れません。",
+      "other": "別の作品を選ぶ",
+      "from": "「${title}」のシーン"
     },
     "look": {
       "title": "",

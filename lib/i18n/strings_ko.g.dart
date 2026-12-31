@@ -54,6 +54,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$ko hotkeys = _Translations$hotkeys$ko._(_root);
 	@override late final _Translations$fileInfo$ko fileInfo = _Translations$fileInfo$ko._(_root);
 	@override late final _Translations$mediaMenu$ko mediaMenu = _Translations$mediaMenu$ko._(_root);
+	@override late final _Translations$spoilers$ko spoilers = _Translations$spoilers$ko._(_root);
 	@override late final _Translations$rateSheet$ko rateSheet = _Translations$rateSheet$ko._(_root);
 	@override late final _Translations$accessibility$ko accessibility = _Translations$accessibility$ko._(_root);
 	@override late final _Translations$tooltips$ko tooltips = _Translations$tooltips$ko._(_root);
@@ -100,6 +101,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$ko timePick = _Translations$timePick$ko._(_root);
 	@override late final _Translations$swipe$ko swipe = _Translations$swipe$ko._(_root);
 	@override late final _Translations$finishLine$ko finishLine = _Translations$finishLine$ko._(_root);
+	@override late final _Translations$people$ko people = _Translations$people$ko._(_root);
 	@override late final _Translations$opening$ko opening = _Translations$opening$ko._(_root);
 }
 
@@ -687,10 +689,26 @@ class _Translations$search$ko extends Translations$search$en {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => '영화, 시리즈, 음악 등을 검색하세요...';
+	@override String get hint => '제목, 인물 또는 아이디어';
+	@override String tryIt({required Object idea}) => '“${idea}” 검색해 보기';
+	@override String get recent => '최근 검색';
+	@override String get clearRecent => '지우기';
+	@override String removeRecent({required Object name}) => '${name} 삭제';
+	@override String get ideasTitle => '보고 싶은 것을 그대로 말해 보세요';
+	@override String get wanted => '인기 있지만 아직 서버에 없는 작품';
+	@override String get moreTitles => '다른 작품';
+	@override String get closest => '가장 비슷한 결과';
+	@override String withPerson({required Object name}) => '${name} 출연';
+	@override String alike({required Object title}) => '${title}와(과) 비슷한 작품';
+	@override String decade({required Object decade}) => '${decade}년대';
+	@override String since({required Object year}) => '${year}년부터';
+	@override String until({required Object year}) => '${year}년까지';
+	@override String atMost({required Object time}) => '${time} 이하';
+	@override String atLeast({required Object time}) => '${time} 이상';
+	@override String get unseen => '아직 안 본 작품';
+	@override String get best => '높은 평점';
+	@override String takeOut({required Object part}) => '${part} 빼기';
 	@override String get tryDifferentTerm => '다른 검색어를 시도해 보세요';
-	@override String get searchYourMedia => '미디어 검색';
-	@override String get enterTitleActorOrKeyword => '제목, 배우 또는 키워드를 입력하세요';
 	@override String get people => '인물';
 }
 
@@ -882,6 +900,20 @@ class _Translations$mediaMenu$ko extends Translations$mediaMenu$en {
 	@override String get playVersion => '버전 재생...';
 }
 
+// Path: spoilers
+class _Translations$spoilers$ko extends Translations$spoilers$en {
+	_Translations$spoilers$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => '이미지와 설명 보기';
+	@override String get hide => '다시 흐리게';
+	@override String get tapToSee => '탭하여 보기';
+	@override String get holdToSee => '스포일러 방지를 위해 숨겼습니다. 보려면 OK를 길게 누르세요.';
+	@override String get hidden => '스포일러 방지를 위해 설명을 숨겼습니다';
+}
+
 // Path: rateSheet
 class _Translations$rateSheet$ko extends Translations$rateSheet$en {
 	_Translations$rateSheet$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -1008,7 +1040,7 @@ class _Translations$videoControls$ko extends Translations$videoControls$en {
 	@override String get subtitleUnavailableFallback => '선택한 자막을 불러올 수 없어 자막 없이 재생을 계속합니다';
 	@override String get pipButton => '픽처 인 픽처 모드';
 	@override String get aspectRatioButton => '화면비율';
-	@override String get ambientLighting => '주변 조명';
+	@override String get ambientLighting => '화면 주변의 빛';
 	@override String get fullscreenButton => '전체 화면';
 	@override String get exitFullscreenButton => '전체 화면 종료';
 	@override String get alwaysOnTopButton => '창 최상위 고정';
@@ -2637,6 +2669,16 @@ class _Translations$finishLine$ko extends Translations$finishLine$en {
 	@override String get settingDescription => '시리즈 페이지에 다 보는 날과 남은 시간을 표시합니다';
 }
 
+// Path: people
+class _Translations$people$ko extends Translations$people$en {
+	_Translations$people$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$ko banner = _Translations$people$banner$ko._(_root);
+}
+
 // Path: opening
 class _Translations$opening$ko extends Translations$opening$en {
 	_Translations$opening$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -3611,6 +3653,33 @@ class _Translations$finishLine$when$ko extends Translations$finishLine$when$en {
 	@override String get tomorrow => '내일';
 }
 
+// Path: people.banner
+class _Translations$people$banner$ko extends Translations$people$banner$en {
+	_Translations$people$banner$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '움직이는 배너';
+	@override String get add => '움직이는 배너 추가';
+	@override String get hint => '영화나 시리즈의 한 장면이 내 페이지 맨 위에서 계속 반복돼요.';
+	@override String get change => '변경';
+	@override String get remove => '제거';
+	@override String get which => '어떤 작품의 장면인가요?';
+	@override String get episode => '어떤 에피소드인가요?';
+	@override String get scene => '장면 선택';
+	@override String get whole => '작품 전체';
+	@override String get minute => '가까이 보기';
+	@override String get surprise => '아무거나 골라 줘';
+	@override String get use => '이 장면 사용';
+	@override String get onComputer => '컴퓨터에서';
+	@override String get onPhone => '휴대폰에서';
+	@override String get moveHint => '이미지를 드래그해 휴대폰에 보일 부분을 고르세요';
+	@override String get noScenes => '이 작품으로는 장면을 만들 수 없어요.';
+	@override String get other => '다른 작품 선택';
+	@override String from({required Object title}) => '${title}의 한 장면';
+}
+
 /// The flat map containing all translations for locale <ko>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -4160,10 +4229,26 @@ extension on TranslationsKo {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes}분 남음',
 			'themeEditor.previewSwitch' => '자동 재생',
 			'themeEditor.previewMutedText' => '보조 텍스트는 이렇게 표시됩니다',
-			'search.hint' => '영화, 시리즈, 음악 등을 검색하세요...',
+			'search.hint' => '제목, 인물 또는 아이디어',
+			'search.tryIt' => ({required Object idea}) => '“${idea}” 검색해 보기',
+			'search.recent' => '최근 검색',
+			'search.clearRecent' => '지우기',
+			'search.removeRecent' => ({required Object name}) => '${name} 삭제',
+			'search.ideasTitle' => '보고 싶은 것을 그대로 말해 보세요',
+			'search.wanted' => '인기 있지만 아직 서버에 없는 작품',
+			'search.moreTitles' => '다른 작품',
+			'search.closest' => '가장 비슷한 결과',
+			'search.withPerson' => ({required Object name}) => '${name} 출연',
+			'search.alike' => ({required Object title}) => '${title}와(과) 비슷한 작품',
+			'search.decade' => ({required Object decade}) => '${decade}년대',
+			'search.since' => ({required Object year}) => '${year}년부터',
+			'search.until' => ({required Object year}) => '${year}년까지',
+			'search.atMost' => ({required Object time}) => '${time} 이하',
+			'search.atLeast' => ({required Object time}) => '${time} 이상',
+			'search.unseen' => '아직 안 본 작품',
+			'search.best' => '높은 평점',
+			'search.takeOut' => ({required Object part}) => '${part} 빼기',
 			'search.tryDifferentTerm' => '다른 검색어를 시도해 보세요',
-			'search.searchYourMedia' => '미디어 검색',
-			'search.enterTitleActorOrKeyword' => '제목, 배우 또는 키워드를 입력하세요',
 			'search.people' => '인물',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName}에 대한 단축키 설정',
 			'hotkeys.clearShortcut' => '단축키 삭제',
@@ -4344,6 +4429,11 @@ extension on TranslationsKo {
 			'mediaMenu.rate' => '평가',
 			'mediaMenu.playFromBeginning' => '처음부터 재생',
 			'mediaMenu.playVersion' => '버전 재생...',
+			'spoilers.show' => '이미지와 설명 보기',
+			'spoilers.hide' => '다시 흐리게',
+			'spoilers.tapToSee' => '탭하여 보기',
+			'spoilers.holdToSee' => '스포일러 방지를 위해 숨겼습니다. 보려면 OK를 길게 누르세요.',
+			'spoilers.hidden' => '스포일러 방지를 위해 설명을 숨겼습니다',
 			'rateSheet.title' => '평가',
 			'rateSheet.server' => '서버',
 			'rateSheet.favorite' => '즐겨찾기',
@@ -4427,7 +4517,7 @@ extension on TranslationsKo {
 			'videoControls.subtitleUnavailableFallback' => '선택한 자막을 불러올 수 없어 자막 없이 재생을 계속합니다',
 			'videoControls.pipButton' => '픽처 인 픽처 모드',
 			'videoControls.aspectRatioButton' => '화면비율',
-			'videoControls.ambientLighting' => '주변 조명',
+			'videoControls.ambientLighting' => '화면 주변의 빛',
 			'videoControls.fullscreenButton' => '전체 화면',
 			'videoControls.exitFullscreenButton' => '전체 화면 종료',
 			'videoControls.alwaysOnTopButton' => '창 최상위 고정',
@@ -4624,6 +4714,8 @@ extension on TranslationsKo {
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 계정의 ${user}',
 			'profiles.connectionDefault' => '기본값',
 			'profiles.connectionAs' => ({required Object displayName}) => '${displayName}(으)로',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => '기본값으로 설정',
 			'profiles.removeConnection' => '제거',
 			'profiles.profileRenamed' => '프로필 이름이 변경되었습니다.',
@@ -4645,8 +4737,6 @@ extension on TranslationsKo {
 			'profiles.continueButton' => '계속',
 			'profiles.pinsDontMatch' => 'PIN이 일치하지 않습니다',
 			'profiles.tokenIdentityMismatch' => 'Plex 프로필 토큰이 예상과 다른 서버로 확인되었습니다',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => '연결',
 			'connections.addConnection' => '연결 추가',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex로 로그인하거나 Jellyfin 또는 Emby 서버에 연결',
@@ -5138,6 +5228,8 @@ extension on TranslationsKo {
 			'liveTv.whatsOn' => '지금 방송 중',
 			'liveTv.watchChannel' => '채널 시청',
 			'liveTv.favorites' => '즐겨찾기',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => '즐겨찾기 순서 변경',
 			'liveTv.noFavoriteChannels' => '즐겨찾기 채널 없음',
 			'liveTv.noFavoriteChannelsHint' => '모든 채널을 표시한 다음 채널을 길게 눌러 즐겨찾기에 추가하세요.',
@@ -5159,8 +5251,6 @@ extension on TranslationsKo {
 			'liveTv.noScheduledRecordings' => '예약된 녹화 없음',
 			'liveTv.manageRecording' => '녹화 관리',
 			'liveTv.cancelRecording' => '녹화 취소',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => '이 녹화를 취소할까요?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title}이(가) 더 이상 녹화되지 않습니다.',
 			'liveTv.deleteRule' => '규칙 삭제',
@@ -5652,6 +5742,8 @@ extension on TranslationsKo {
 			'videoSettings.audioOutputSurround' => '서라운드',
 			'videoSettings.audioOutputSpatial' => '공간 음향',
 			'videoSettings.audioOutputStereo' => '스테레오',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => '음량 정규화',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '오디오를 PCM으로 디코딩합니다. 켜져 있는 동안 패스스루가 꺼집니다',
 			'videoSettings.on' => '켜짐',
@@ -5673,8 +5765,6 @@ extension on TranslationsKo {
 			'performanceOverlay.tunneling' => '터널링',
 			'performanceOverlay.passthrough' => '패스스루',
 			'performanceOverlay.aspect' => '화면비',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => '회전',
 			'performanceOverlay.dvSource' => 'DV 소스',
 			'performanceOverlay.dvPath' => 'DV 경로',
@@ -6048,6 +6138,24 @@ extension on TranslationsKo {
 			'finishLine.usualPace' => '내 속도로 돌아가기',
 			'finishLine.setting' => '시리즈를 다 보는 날',
 			'finishLine.settingDescription' => '시리즈 페이지에 다 보는 날과 남은 시간을 표시합니다',
+			'people.banner.title' => '움직이는 배너',
+			'people.banner.add' => '움직이는 배너 추가',
+			'people.banner.hint' => '영화나 시리즈의 한 장면이 내 페이지 맨 위에서 계속 반복돼요.',
+			'people.banner.change' => '변경',
+			'people.banner.remove' => '제거',
+			'people.banner.which' => '어떤 작품의 장면인가요?',
+			'people.banner.episode' => '어떤 에피소드인가요?',
+			'people.banner.scene' => '장면 선택',
+			'people.banner.whole' => '작품 전체',
+			'people.banner.minute' => '가까이 보기',
+			'people.banner.surprise' => '아무거나 골라 줘',
+			'people.banner.use' => '이 장면 사용',
+			'people.banner.onComputer' => '컴퓨터에서',
+			'people.banner.onPhone' => '휴대폰에서',
+			'people.banner.moveHint' => '이미지를 드래그해 휴대폰에 보일 부분을 고르세요',
+			'people.banner.noScenes' => '이 작품으로는 장면을 만들 수 없어요.',
+			'people.banner.other' => '다른 작품 선택',
+			'people.banner.from' => ({required Object title}) => '${title}의 한 장면',
 			'opening.title' => '오프닝',
 			'opening.withSound' => '소리 켬',
 			'opening.silent' => '소리 끔',

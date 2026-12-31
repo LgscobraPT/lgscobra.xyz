@@ -113,6 +113,7 @@ import '../widgets/focusable_tab_chip.dart';
 import '../widgets/hub_section.dart';
 import '../widgets/loading_indicator_box.dart';
 import '../widgets/rasterized_gradient.dart';
+import '../widgets/spoiler_veil.dart';
 import '../widgets/tv_browse_rail.dart';
 import '../widgets/tv_spotlight_background.dart';
 import '../providers/account_preferences_controller.dart';
@@ -438,6 +439,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   late final Listenable _tvDetailForegroundListenable = Listenable.merge([
     _tvDetailFocusedEpisode,
     _focusedEpisodeRatingsRevision,
+    SpoilerPeeks.instance,
   ]);
 
   // Watchlist action (external catalog sources: Trakt, MAL). External ids
@@ -4438,6 +4440,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
 
     final episodeDescription = _tvDetailItemDescription(focusedEpisode, hideSpoilers: hideSpoilers);
     if (episodeDescription != null) return episodeDescription;
+    if (hideSpoilers && hidesSpoilersOf(focusedEpisode)) return t.spoilers.holdToSee;
 
     final season = _tvDetailSeasonForEpisode(focusedEpisode, metadata);
     final seasonDescription = season == null ? null : _tvDetailItemDescription(season, hideSpoilers: hideSpoilers);
@@ -4446,10 +4449,9 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     return _tvDetailItemDescription(metadata, hideSpoilers: hideSpoilers);
   }
 
-  /// Spoiler-hidden episodes get no summary; the episode title line in the
-  /// hero already names them, so nothing else stands in for the text.
+  /// Spoiler-hidden episodes get no summary.
   String? _tvDetailItemDescription(MediaItem item, {required bool hideSpoilers}) {
-    final summary = hideSpoilers && item.shouldHideSpoiler ? null : item.summary;
+    final summary = hideSpoilers && hidesSpoilersOf(item) ? null : item.summary;
     return summary != null && summary.isNotEmpty ? summary : null;
   }
 

@@ -13,6 +13,7 @@ import '../../utils/app_logger.dart';
 import '../../utils/country_codes.dart';
 import '../../utils/external_ids.dart';
 import '../../utils/trailer_urls.dart';
+import '../../watchlist/season_gaps.dart';
 import '../seerr/seerr_client.dart';
 import '../seerr/seerr_constants.dart';
 import 'catalog_source.dart';
@@ -62,6 +63,14 @@ class SeerrCatalogSource implements CatalogSource {
   bool canRequest(MediaKind kind) => seerrHasPermission(client.session.permissions, [
     SeerrPermission.request,
     kind == MediaKind.movie ? SeerrPermission.requestMovie : SeerrPermission.requestTv,
+  ]);
+
+  /// Whether what the signed-in user asks for is fetched without anyone
+  /// having to approve it.
+  bool get approvesOwnShows => seerrHasPermission(client.session.permissions, const [
+    SeerrPermission.manageRequests,
+    SeerrPermission.autoApprove,
+    SeerrPermission.autoApproveTv,
   ]);
 
   @override
@@ -190,6 +199,61 @@ class SeerrCatalogSource implements CatalogSource {
     final origin = _tmdbImageOrigin();
     final details = await _fetchDetails(kind, tmdbId);
     return details == null ? null : _toDetailCatalogItem(details, kind, await origin);
+  }
+
+  /// The seasons of a series and where each stands with Seerr. Throws when
+  /// Seerr does not answer, or knows no such series.
+  Future<SeriesListing> fetchSeasons(int tmdbId) async {
+    final origin = _tmdbImageOrigin();
+    final details = await client.getTv(tmdbId);
+    final imageOrigin = await origin;
+    final info = details.mediaInfo;
+    final status = _airStatus(details.status, MediaKind.show);
+    final last = details.lastEpisodeToAir;
+    return SeriesListing(
+      isOver: status == CatalogAirStatus.ended || status == CatalogAirStatus.canceled,
+      isBlocked: info?.status(client.session.product) == SeerrMediaStatus.blocklisted,
+      latest: switch ((last?.seasonNumber, last?.episodeNumber)) {
+        (final int season, final int episode) => (season: season, episode: episode),
+        _ => null,
+      },
+      posterUrl: _tmdbImageUrl(imageOrigin, details.posterPath, 'w342'),
+      backdropUrl: _tmdbImageUrl(imageOrigin, details.backdropPath, 'w780'),
+      seasons: [
+        for (final season in details.seasons ?? const <SeerrSeason>[])
+          SeasonListing(
+            number: season.seasonNumber,
+            episodes: season.episodeCount ?? 0,
+            airDate: _date(season.airDate),
+            posterUrl: _tmdbImageUrl(imageOrigin, season.posterPath, 'w185'),
+            claim: _claimOn(info, season.seasonNumber),
+          ),
+      ],
+    );
+  }
+
+  /// What Seerr says about a season. One it already counts as asked for or
+  /// there is one it does not take a request for.
+  SeasonClaim _claimOn(SeerrMediaInfo? info, int number) {
+    if (info == null) return SeasonClaim.none;
+    final status = (info.seasons ?? const <SeerrSeasonInfo>[])
+        .where((season) => season.seasonNumber == number)
+        .firstOrNull
+        ?.status(client.session.product);
+    if (status == SeerrMediaStatus.available) return SeasonClaim.onServer;
+    if (status == SeerrMediaStatus.partiallyAvailable) return SeasonClaim.partly;
+    final covering = {
+      for (final request in info.requests ?? const <SeerrRequest>[])
+        if (!(request.is4k ?? false) && (request.seasons?.any((season) => season.seasonNumber == number) ?? false))
+          request.status,
+    };
+    if (covering.contains(SeerrRequestStatus.pending) || covering.contains(SeerrRequestStatus.approved)) {
+      return SeasonClaim.asked;
+    }
+    if (covering.contains(SeerrRequestStatus.failed)) return SeasonClaim.failed;
+    return status == SeerrMediaStatus.pending || status == SeerrMediaStatus.processing
+        ? SeasonClaim.asked
+        : SeasonClaim.none;
   }
 
   /// Every trailer of one title, then what else gives an impression of it.

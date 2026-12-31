@@ -101,6 +101,10 @@ class PlaybackProgressTracker {
   /// as `-1` would make Jellyfin remember "off" for the item.
   final int? Function()? burnedSubtitleStreamIndex;
 
+  /// Hears of every moment of playback that is worth a report, whether or not
+  /// the server takes it.
+  final void Function(String state, Duration position, Duration duration)? onMoment;
+
   /// Timer for periodic progress updates
   Timer? _progressTimer;
 
@@ -228,6 +232,7 @@ class PlaybackProgressTracker {
     this.hasRenderedPlayback,
     this.subtitleOffIsDeliberate,
     this.burnedSubtitleStreamIndex,
+    this.onMoment,
     this.updateInterval = const Duration(seconds: 10),
   }) : assert(!isOffline || offlineWatchService != null, 'offlineWatchService is required when isOffline is true'),
        assert(isOffline || client != null, 'client is required when isOffline is false') {
@@ -444,6 +449,8 @@ class PlaybackProgressTracker {
       if (duration.inMilliseconds == 0) {
         return;
       }
+
+      if (state != 'stopped' || canCommitStoppedProgress) onMoment?.call(state, position, duration);
 
       if (isOffline) {
         // There is no backend session to terminate offline. Do not turn a

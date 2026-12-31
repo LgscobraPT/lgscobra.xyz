@@ -55,6 +55,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$hotkeys$zh_Hant hotkeys = _Translations$hotkeys$zh_Hant._(_root);
 	@override late final _Translations$fileInfo$zh_Hant fileInfo = _Translations$fileInfo$zh_Hant._(_root);
 	@override late final _Translations$mediaMenu$zh_Hant mediaMenu = _Translations$mediaMenu$zh_Hant._(_root);
+	@override late final _Translations$spoilers$zh_Hant spoilers = _Translations$spoilers$zh_Hant._(_root);
 	@override late final _Translations$rateSheet$zh_Hant rateSheet = _Translations$rateSheet$zh_Hant._(_root);
 	@override late final _Translations$accessibility$zh_Hant accessibility = _Translations$accessibility$zh_Hant._(_root);
 	@override late final _Translations$tooltips$zh_Hant tooltips = _Translations$tooltips$zh_Hant._(_root);
@@ -101,6 +102,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$timePick$zh_Hant timePick = _Translations$timePick$zh_Hant._(_root);
 	@override late final _Translations$swipe$zh_Hant swipe = _Translations$swipe$zh_Hant._(_root);
 	@override late final _Translations$finishLine$zh_Hant finishLine = _Translations$finishLine$zh_Hant._(_root);
+	@override late final _Translations$people$zh_Hant people = _Translations$people$zh_Hant._(_root);
 	@override late final _Translations$opening$zh_Hant opening = _Translations$opening$zh_Hant._(_root);
 }
 
@@ -688,10 +690,26 @@ class _Translations$search$zh_Hant extends Translations$search$zh {
 	final TranslationsZhHant _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => '搜尋電影、影集、音樂…';
+	@override String get hint => '片名、人物或想法';
+	@override String tryIt({required Object idea}) => '試試「${idea}」';
+	@override String get recent => '最近搜尋';
+	@override String get clearRecent => '清除';
+	@override String removeRecent({required Object name}) => '移除${name}';
+	@override String get ideasTitle => '或者直接說說想看什麼';
+	@override String get wanted => '熱門但伺服器上還沒有';
+	@override String get moreTitles => '更多作品';
+	@override String get closest => '最接近的結果';
+	@override String withPerson({required Object name}) => '${name} 的作品';
+	@override String alike({required Object title}) => '類似《${title}》';
+	@override String decade({required Object decade}) => '${decade}年代';
+	@override String since({required Object year}) => '${year}年以後';
+	@override String until({required Object year}) => '${year}年以前';
+	@override String atMost({required Object time}) => '${time}以內';
+	@override String atLeast({required Object time}) => '超過${time}';
+	@override String get unseen => '還沒看過';
+	@override String get best => '高分';
+	@override String takeOut({required Object part}) => '去掉${part}';
 	@override String get tryDifferentTerm => '嘗試不同的關鍵字';
-	@override String get searchYourMedia => '搜尋媒體庫';
-	@override String get enterTitleActorOrKeyword => '輸入標題、演員或關鍵字';
 	@override String get people => '人物';
 }
 
@@ -883,6 +901,20 @@ class _Translations$mediaMenu$zh_Hant extends Translations$mediaMenu$zh {
 	@override String get playVersion => '播放版本…';
 }
 
+// Path: spoilers
+class _Translations$spoilers$zh_Hant extends Translations$spoilers$zh {
+	_Translations$spoilers$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => '顯示圖片和簡介';
+	@override String get hide => '重新模糊';
+	@override String get tapToSee => '點一下查看';
+	@override String get holdToSee => '已隱藏以免劇透。長按 OK 鍵查看。';
+	@override String get hidden => '為避免劇透，簡介已隱藏';
+}
+
 // Path: rateSheet
 class _Translations$rateSheet$zh_Hant extends Translations$rateSheet$zh {
 	_Translations$rateSheet$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -1009,7 +1041,7 @@ class _Translations$videoControls$zh_Hant extends Translations$videoControls$zh 
 	@override String get subtitleUnavailableFallback => '無法載入所選字幕 — 將繼續無字幕播放';
 	@override String get pipButton => '子母畫面模式';
 	@override String get aspectRatioButton => '寬高比';
-	@override String get ambientLighting => '氛圍燈光';
+	@override String get ambientLighting => '畫面周圍的光暈';
 	@override String get fullscreenButton => '進入全螢幕';
 	@override String get exitFullscreenButton => '退出全螢幕';
 	@override String get alwaysOnTopButton => '視窗置頂';
@@ -2638,6 +2670,16 @@ class _Translations$finishLine$zh_Hant extends Translations$finishLine$zh {
 	@override String get settingDescription => '在影集頁面顯示何時看完以及還需多久';
 }
 
+// Path: people
+class _Translations$people$zh_Hant extends Translations$people$zh {
+	_Translations$people$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$zh_Hant banner = _Translations$people$banner$zh_Hant._(_root);
+}
+
 // Path: opening
 class _Translations$opening$zh_Hant extends Translations$opening$zh {
 	_Translations$opening$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -3612,6 +3654,33 @@ class _Translations$finishLine$when$zh_Hant extends Translations$finishLine$when
 	@override String get tomorrow => '明天';
 }
 
+// Path: people.banner
+class _Translations$people$banner$zh_Hant extends Translations$people$banner$zh {
+	_Translations$people$banner$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '動態橫幅';
+	@override String get add => '新增動態橫幅';
+	@override String get hint => '在你的個人頁面頂端循環播放一段電影或影集片段。';
+	@override String get change => '更換';
+	@override String get remove => '移除';
+	@override String get which => '選自哪部作品？';
+	@override String get episode => '選自哪一集？';
+	@override String get scene => '選擇片段';
+	@override String get whole => '整部作品';
+	@override String get minute => '細看';
+	@override String get surprise => '隨機選一段';
+	@override String get use => '使用此片段';
+	@override String get onComputer => '在電腦上';
+	@override String get onPhone => '在手機上';
+	@override String get moveHint => '拖曳畫面，選擇手機上顯示的部分';
+	@override String get noScenes => '無法用這部作品製作片段。';
+	@override String get other => '選擇其他作品';
+	@override String from({required Object title}) => '片段來自《${title}》';
+}
+
 /// The flat map containing all translations for locale <zh-Hant>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -4161,10 +4230,26 @@ extension on TranslationsZhHant {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '剩餘 ${minutes} 分鐘',
 			'themeEditor.previewSwitch' => '自動播放',
 			'themeEditor.previewMutedText' => '次要文字看起來像這樣',
-			'search.hint' => '搜尋電影、影集、音樂…',
+			'search.hint' => '片名、人物或想法',
+			'search.tryIt' => ({required Object idea}) => '試試「${idea}」',
+			'search.recent' => '最近搜尋',
+			'search.clearRecent' => '清除',
+			'search.removeRecent' => ({required Object name}) => '移除${name}',
+			'search.ideasTitle' => '或者直接說說想看什麼',
+			'search.wanted' => '熱門但伺服器上還沒有',
+			'search.moreTitles' => '更多作品',
+			'search.closest' => '最接近的結果',
+			'search.withPerson' => ({required Object name}) => '${name} 的作品',
+			'search.alike' => ({required Object title}) => '類似《${title}》',
+			'search.decade' => ({required Object decade}) => '${decade}年代',
+			'search.since' => ({required Object year}) => '${year}年以後',
+			'search.until' => ({required Object year}) => '${year}年以前',
+			'search.atMost' => ({required Object time}) => '${time}以內',
+			'search.atLeast' => ({required Object time}) => '超過${time}',
+			'search.unseen' => '還沒看過',
+			'search.best' => '高分',
+			'search.takeOut' => ({required Object part}) => '去掉${part}',
 			'search.tryDifferentTerm' => '嘗試不同的關鍵字',
-			'search.searchYourMedia' => '搜尋媒體庫',
-			'search.enterTitleActorOrKeyword' => '輸入標題、演員或關鍵字',
 			'search.people' => '人物',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '為 ${actionName} 設定快速鍵',
 			'hotkeys.clearShortcut' => '清除快速鍵',
@@ -4345,6 +4430,11 @@ extension on TranslationsZhHant {
 			'mediaMenu.rate' => '評分',
 			'mediaMenu.playFromBeginning' => '從頭播放',
 			'mediaMenu.playVersion' => '播放版本…',
+			'spoilers.show' => '顯示圖片和簡介',
+			'spoilers.hide' => '重新模糊',
+			'spoilers.tapToSee' => '點一下查看',
+			'spoilers.holdToSee' => '已隱藏以免劇透。長按 OK 鍵查看。',
+			'spoilers.hidden' => '為避免劇透，簡介已隱藏',
 			'rateSheet.title' => '評分',
 			'rateSheet.server' => '伺服器',
 			'rateSheet.favorite' => '最愛',
@@ -4428,7 +4518,7 @@ extension on TranslationsZhHant {
 			'videoControls.subtitleUnavailableFallback' => '無法載入所選字幕 — 將繼續無字幕播放',
 			'videoControls.pipButton' => '子母畫面模式',
 			'videoControls.aspectRatioButton' => '寬高比',
-			'videoControls.ambientLighting' => '氛圍燈光',
+			'videoControls.ambientLighting' => '畫面周圍的光暈',
 			'videoControls.fullscreenButton' => '進入全螢幕',
 			'videoControls.exitFullscreenButton' => '退出全螢幕',
 			'videoControls.alwaysOnTopButton' => '視窗置頂',
@@ -4625,6 +4715,8 @@ extension on TranslationsZhHant {
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 帳戶下的 ${user}',
 			'profiles.connectionDefault' => '預設',
 			'profiles.connectionAs' => ({required Object displayName}) => '以 ${displayName} 身分',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => '設為預設值',
 			'profiles.removeConnection' => '移除',
 			'profiles.profileRenamed' => '使用者設定檔已重新命名。',
@@ -4646,8 +4738,6 @@ extension on TranslationsZhHant {
 			'profiles.continueButton' => '繼續',
 			'profiles.pinsDontMatch' => 'PIN 碼不符合',
 			'profiles.tokenIdentityMismatch' => 'Plex 使用者設定檔權杖解析到非預期的伺服器',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => '連線',
 			'connections.addConnection' => '新增連線',
 			'connections.addConnectionSubtitleNoProfile' => '使用 Plex 登入或連線至 Jellyfin 或 Emby 伺服器',
@@ -5139,6 +5229,8 @@ extension on TranslationsZhHant {
 			'liveTv.whatsOn' => '正在播出',
 			'liveTv.watchChannel' => '觀看頻道',
 			'liveTv.favorites' => '最愛',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => '重新排序最愛頻道',
 			'liveTv.noFavoriteChannels' => '沒有最愛頻道',
 			'liveTv.noFavoriteChannelsHint' => '顯示所有頻道，然後長按頻道即可將其加入最愛。',
@@ -5160,8 +5252,6 @@ extension on TranslationsZhHant {
 			'liveTv.noScheduledRecordings' => '沒有排程的錄製任務',
 			'liveTv.manageRecording' => '管理錄製',
 			'liveTv.cancelRecording' => '取消錄製',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => '取消此次錄製？',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '將不再錄製 ${title}。',
 			'liveTv.deleteRule' => '刪除規則',
@@ -5653,6 +5743,8 @@ extension on TranslationsZhHant {
 			'videoSettings.audioOutputSurround' => '環繞聲',
 			'videoSettings.audioOutputSpatial' => '空間音訊',
 			'videoSettings.audioOutputStereo' => '立體聲',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => '音量標準化',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '將音訊解碼為 PCM；開啟時直通關閉',
 			'videoSettings.on' => '開',
@@ -5674,8 +5766,6 @@ extension on TranslationsZhHant {
 			'performanceOverlay.tunneling' => '通道模式',
 			'performanceOverlay.passthrough' => '直通',
 			'performanceOverlay.aspect' => '寬高比',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => '旋轉角度',
 			'performanceOverlay.dvSource' => 'DV 來源',
 			'performanceOverlay.dvPath' => 'DV 路徑',
@@ -6049,6 +6139,24 @@ extension on TranslationsZhHant {
 			'finishLine.usualPace' => '恢復我自己的節奏',
 			'finishLine.setting' => '何時看完一部影集',
 			'finishLine.settingDescription' => '在影集頁面顯示何時看完以及還需多久',
+			'people.banner.title' => '動態橫幅',
+			'people.banner.add' => '新增動態橫幅',
+			'people.banner.hint' => '在你的個人頁面頂端循環播放一段電影或影集片段。',
+			'people.banner.change' => '更換',
+			'people.banner.remove' => '移除',
+			'people.banner.which' => '選自哪部作品？',
+			'people.banner.episode' => '選自哪一集？',
+			'people.banner.scene' => '選擇片段',
+			'people.banner.whole' => '整部作品',
+			'people.banner.minute' => '細看',
+			'people.banner.surprise' => '隨機選一段',
+			'people.banner.use' => '使用此片段',
+			'people.banner.onComputer' => '在電腦上',
+			'people.banner.onPhone' => '在手機上',
+			'people.banner.moveHint' => '拖曳畫面，選擇手機上顯示的部分',
+			'people.banner.noScenes' => '無法用這部作品製作片段。',
+			'people.banner.other' => '選擇其他作品',
+			'people.banner.from' => ({required Object title}) => '片段來自《${title}》',
 			'opening.title' => '開場動畫',
 			'opening.withSound' => '有聲',
 			'opening.silent' => '靜音',

@@ -153,7 +153,7 @@ void main() {
               player.handlePlayerEvent('file-loaded', {'sourceId': loadfiles});
             } else if (args.length >= 2 && args[0] == 'change-list' && args[1] == 'glsl-shaders') {
               shaderCommands.add(args);
-              if (args[2] == 'append' && args[3].endsWith('ambient_lighting.glsl')) {
+              if (args[2] == 'append' && args[3].contains('film_glow_')) {
                 revealedWhenAmbientShaderLanded = revealed()?.value;
               }
             }
@@ -223,7 +223,7 @@ void main() {
 
         final appends = shaderCommands.where((args) => args[2] == 'append').toList();
         expect(appends, hasLength(1), reason: 'the persisted setting applies exactly once at start');
-        expect(appends.single[3], endsWith('ambient_lighting.glsl'));
+        expect(appends.single[3], contains('film_glow_240000'));
         expect(
           revealedWhenAmbientShaderLanded,
           isFalse,

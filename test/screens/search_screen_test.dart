@@ -23,14 +23,17 @@ import 'package:plezy/providers/hidden_libraries_provider.dart';
 import 'package:plezy/providers/libraries_provider.dart';
 import 'package:plezy/providers/multi_server_provider.dart';
 import 'package:plezy/screens/actor_media_screen.dart';
+import 'package:plezy/screens/search/search_results.dart';
 import 'package:plezy/screens/search_screen.dart';
+import 'package:plezy/search/recent_searches.dart';
+import 'package:plezy/search/search_catalog.dart';
+import 'package:plezy/search/title_index.dart';
 import 'package:plezy/services/multi_server_manager.dart';
 import 'package:plezy/services/storage_service.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/utils/media_server_http_client.dart';
-import 'package:plezy/widgets/backend_badge.dart';
 import 'package:plezy/widgets/focusable_media_card.dart';
 import 'package:plezy/widgets/focusable_tab_chip.dart';
 import 'package:plezy/widgets/loading_indicator_box.dart';
@@ -355,7 +358,7 @@ void main() {
       id: 'shared-id',
       backend: MediaBackend.plex,
       kind: MediaKind.movie,
-      title: 'Shared',
+      title: 'One Shared',
       serverId: 'server_1',
       serverName: 'Server One',
     );
@@ -363,7 +366,7 @@ void main() {
       id: 'shared-id',
       backend: MediaBackend.plex,
       kind: MediaKind.movie,
-      title: 'Shared Alternate',
+      title: 'Two Shared',
       serverId: 'server_2',
       serverName: 'Server Two',
     );
@@ -386,7 +389,7 @@ void main() {
     expect(serverTwoClient.queries, ['shared']);
     expect(find.byType(FocusableMediaCard), findsNWidgets(2));
 
-    // The exact-title match is the first, focused card. Keep the fetch open
+    // Neither is the one that is meant, so both are posters. Keep the fetch open
     // to observe the screen while the item-only refresh is in flight.
     final sourceFinder = find.byKey(Key(serverOneItem.globalKey));
     final untouchedFinder = find.byKey(Key(serverTwoItem.globalKey));
@@ -435,132 +438,60 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('search rows show the library name when the server has several libraries', (tester) async {
-    final (client, key) = await _pumpTvSearchScreen(
-      tester,
-      items: [
-        testMediaItem(
-          id: 'movie_1',
-          backend: MediaBackend.plex,
-          kind: MediaKind.movie,
-          title: 'Movie 1',
-          serverId: 'server_1',
-          serverName: 'Server',
-          libraryId: '1',
-          libraryTitle: 'Movies',
-        ),
-        testMediaItem(
-          id: 'movie_2',
-          backend: MediaBackend.plex,
-          kind: MediaKind.movie,
-          title: 'Movie 2',
-          serverId: 'server_1',
-          serverName: 'Server',
-          libraryId: '2',
-          libraryTitle: 'Anime',
-        ),
-      ],
-      libraries: [_library('1', 'Movies'), _library('2', 'Anime')],
-    );
-    await tester.pumpAndSettle();
-
-    (key.currentState! as SearchInputFocusable).submitSearchQuery('movie');
-    await tester.pumpAndSettle();
-
-    expect(client.queries, ['movie']);
-    // The source line always carries the full provenance: backend icon,
-    // server name, then library name.
-    expect(find.text('Server • Movies'), findsOneWidget);
-    expect(find.text('Server • Anime'), findsOneWidget);
-    expect(find.byType(BackendBadge), findsNWidgets(2));
-  });
-
-  testWidgets('library name back-fills from loaded libraries when the row only carries an id', (tester) async {
-    // Plex search rows name their section only by librarySectionKey; the
-    // title must resolve against the loaded libraries without a request.
-    final (_, key) = await _pumpTvSearchScreen(
-      tester,
-      items: _twoLibraryMovies(),
-      libraries: [_library('1', 'Movies'), _library('2', 'Anime')],
-    );
-    await tester.pumpAndSettle();
-
-    (key.currentState! as SearchInputFocusable).submitSearchQuery('movie');
-    await tester.pumpAndSettle();
-
-    expect(find.text('Server • Movies'), findsOneWidget);
-    expect(find.text('Server • Anime'), findsOneWidget);
-  });
-
-  testWidgets('no library label on a single-library server', (tester) async {
-    final (_, key) = await _pumpTvSearchScreen(
-      tester,
-      items: [
-        testMediaItem(
-          id: 'movie_1',
-          backend: MediaBackend.plex,
-          kind: MediaKind.movie,
-          title: 'Movie 1',
-          serverId: 'server_1',
-          serverName: 'Server',
-          libraryId: '1',
-          libraryTitle: 'Movies',
-        ),
-      ],
-      libraries: [_library('1', 'Movies')],
-    );
-    await tester.pumpAndSettle();
-
-    (key.currentState! as SearchInputFocusable).submitSearchQuery('movie');
-    await tester.pumpAndSettle();
-
-    expect(find.text('Movie 1'), findsOneWidget);
-    expect(find.text('Server • Movies'), findsNothing);
-    expect(find.byType(BackendBadge), findsNothing);
-  });
-
-  testWidgets('card refresh keeps the library stamp', (tester) async {
-    final stamped = testMediaItem(
-      id: 'movie_1',
+  testWidgets('rows name their server only when there are several', (tester) async {
+    MediaItem episode(String server) => testMediaItem(
+      id: 'episode_$server',
       backend: MediaBackend.plex,
-      kind: MediaKind.movie,
-      title: 'Movie 1',
-      serverId: 'server_1',
-      serverName: 'Server',
-      libraryId: '1',
-      libraryTitle: 'Movies',
+      kind: MediaKind.episode,
+      title: 'Movie night',
+      serverId: server,
+      serverName: 'Name of $server',
     );
-    final (client, key) = await _pumpTvSearchScreen(
+    final (_, key) = await _pumpTvSearchScreen(tester, items: [episode('server_1')]);
+    await tester.pumpAndSettle();
+    (key.currentState! as SearchInputFocusable).submitSearchQuery('movie night');
+    await tester.pumpAndSettle();
+    expect(find.byType(FocusableMediaCard), findsOneWidget);
+    expect(find.textContaining('Name of server_1'), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+
+    final (_, other) = await _pumpTvSearchScreen(
       tester,
-      items: [stamped],
-      libraries: [_library('1', 'Movies'), _library('2', 'Anime')],
+      items: [episode('server_1')],
+      additionalClients: [
+        _FakeMediaServerClient(
+          serverIdValue: 'server_2',
+          serverNameValue: 'Name of server_2',
+          items: [episode('server_2')],
+        ),
+      ],
     );
     await tester.pumpAndSettle();
-
-    (key.currentState! as SearchInputFocusable).submitSearchQuery('movie');
+    (other.currentState! as SearchInputFocusable).submitSearchQuery('movie night');
     await tester.pumpAndSettle();
-    expect(find.text('Server • Movies'), findsOneWidget);
+    expect(find.textContaining('Name of server_1'), findsOneWidget);
+    expect(find.textContaining('Name of server_2'), findsOneWidget);
+  });
 
-    // A fresh fetchItem carries no library context (a Jellyfin /Items/{id}
-    // response has none); the merge must keep the stamp search applied.
+  testWidgets('the best match is read again for its story', (tester) async {
+    final (client, key) = await _pumpTvSearchScreen(tester);
+    await tester.pumpAndSettle();
     client.itemResult = testMediaItem(
       id: 'movie_1',
       backend: MediaBackend.plex,
       kind: MediaKind.movie,
-      title: 'Movie 1 (Refreshed)',
+      title: 'Movie 1',
+      summary: 'Someone goes somewhere.',
       serverId: 'server_1',
       serverName: 'Server',
     );
-    final cardFinder = find.byKey(Key(stamped.globalKey));
-    tester.widget<FocusableMediaCard>(cardFinder).onRefresh!(stamped);
-    await tester.pumpAndSettle();
+
+    (key.currentState! as SearchInputFocusable).submitSearchQuery('movie');
+    await tester.pumpAndSettle(const Duration(milliseconds: 300));
 
     expect(client.fetchedItemIds, ['movie_1']);
-    expect(find.text('Movie 1 (Refreshed)'), findsOneWidget);
-    expect(find.text('Server • Movies'), findsOneWidget);
-    final refreshed = tester.widget<FocusableMediaCard>(cardFinder).item as MediaItem;
-    expect(refreshed.libraryId, '1');
-    expect(refreshed.libraryTitle, 'Movies');
+    expect(find.descendant(of: find.byType(BestMatch), matching: find.text('Someone goes somewhere.')), findsOneWidget);
+    expect(client.queries, ['movie']);
   });
 
   testWidgets('kind chips appear only when results span multiple kinds', (tester) async {
@@ -599,11 +530,13 @@ void main() {
     expect(find.text('Paw Patrol: The Movie'), findsOneWidget);
     expect(find.text('Paw Patrol Rescue'), findsNothing);
     expect(find.text('Paw Patrol Theme'), findsNothing);
+    expect(find.byType(BestMatch), findsNothing);
     expect(find.byType(FocusableMediaCard), findsOneWidget);
 
     await tester.tap(find.widgetWithText(FocusableTabChip, t.libraries.groupings.all));
     await tester.pumpAndSettle();
-    expect(find.byType(FocusableMediaCard), findsNWidgets(3));
+    expect(find.byType(BestMatch), findsOneWidget);
+    expect(find.byType(FocusableMediaCard), findsNWidgets(2));
   });
 
   testWidgets('a kind ranked out of the trimmed All view keeps its chip and full results', (tester) async {
@@ -659,9 +592,10 @@ void main() {
     (key.currentState! as SearchInputFocusable).submitSearchQuery('paw patrol');
     await tester.pumpAndSettle();
 
-    // Episodes are gone: the chip disappears and every remaining row shows.
+    // Episodes are gone: the chip disappears and all that is left shows.
     expect(find.widgetWithText(FocusableTabChip, t.libraries.groupings.episodes), findsNothing);
-    expect(find.byType(FocusableMediaCard), findsNWidgets(2));
+    expect(find.byType(BestMatch), findsOneWidget);
+    expect(find.byType(FocusableMediaCard), findsOneWidget);
   });
 
   testWidgets('D-pad walks first result to chips and back, and Select applies the filter', (tester) async {
@@ -704,7 +638,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(client.queries, ['waltz']);
-    expect(find.widgetWithText(PersonSearchRow, 'Christoph Waltz'), findsOneWidget);
+    expect(find.widgetWithText(PersonHeader, 'Christoph Waltz'), findsOneWidget);
     expect(find.text(t.messages.noResultsFound), findsNothing);
   });
 
@@ -716,14 +650,15 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byType(PersonSearchRow));
+    await tester.tap(find.byType(PersonHeader));
     await tester.pumpAndSettle();
 
     final screen = tester.widget<ActorMediaScreen>(find.byType(ActorMediaScreen));
     expect(screen.personId, '38797');
     expect(screen.serverId, 'server_1');
     expect(screen.actorName, 'Christoph Waltz');
-    expect(client.fetchedPersonIds, ['38797']);
+    // Once for what they are in, once by their own page.
+    expect(client.fetchedPersonIds, ['38797', '38797']);
   });
 
   testWidgets('TV submit focuses a person listed first and Select opens their filmography', (tester) async {
@@ -739,7 +674,7 @@ void main() {
     expect(client.queries, ['waltz']);
     final focused = FocusManager.instance.primaryFocus;
     expect(focused?.debugLabel, 'SearchFirstResult');
-    expect(focused!.context!.findAncestorWidgetOfExactType<PersonSearchRow>()?.person.id, '38797');
+    expect(focused!.context!.findAncestorWidgetOfExactType<PersonHeader>()?.person.id, '38797');
 
     await tester.sendKeyEvent(LogicalKeyboardKey.select);
     await tester.pumpAndSettle();
@@ -757,7 +692,7 @@ void main() {
     // People alone have nothing to filter.
     searchInput.submitSearchQuery('waltz');
     await tester.pumpAndSettle();
-    expect(find.byType(PersonSearchRow), findsOneWidget);
+    expect(find.byType(PersonHeader), findsOneWidget);
     expect(find.byType(FocusableTabChip), findsNothing);
 
     client.items.add(
@@ -775,8 +710,8 @@ void main() {
     expect(find.widgetWithText(FocusableTabChip, t.libraries.groupings.all), findsOneWidget);
     expect(find.widgetWithText(FocusableTabChip, t.libraries.groupings.movies), findsOneWidget);
     expect(find.widgetWithText(FocusableTabChip, t.search.people), findsOneWidget);
-    expect(find.byType(FocusableMediaCard), findsOneWidget);
-    expect(find.byType(PersonSearchRow), findsOneWidget);
+    expect(find.widgetWithText(BestMatch, 'Waltz with Bashir'), findsOneWidget);
+    expect(find.byType(PersonPicture), findsOneWidget);
 
     // D-pad: up from the first result to All, then right past Movies to People.
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'SearchFirstResult');
@@ -791,7 +726,7 @@ void main() {
 
     await tester.sendKeyEvent(LogicalKeyboardKey.select);
     await tester.pumpAndSettle();
-    expect(find.byType(FocusableMediaCard), findsNothing);
+    expect(find.byType(BestMatch), findsNothing);
     expect(find.widgetWithText(PersonSearchRow, 'Christoph Waltz'), findsOneWidget);
 
     // Down lands on the person, now the first row.
@@ -805,7 +740,7 @@ void main() {
     searchInput.submitSearchQuery('waltz with b');
     await tester.pumpAndSettle();
     expect(tester.widget<FocusableTabChip>(find.widgetWithText(FocusableTabChip, t.search.people)).isSelected, isTrue);
-    expect(find.byType(FocusableMediaCard), findsNothing);
+    expect(find.byType(BestMatch), findsNothing);
     expect(find.byType(PersonSearchRow), findsOneWidget);
 
     // ...and falls back to All once they are gone.
@@ -814,8 +749,118 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(FocusableTabChip), findsNothing);
     expect(find.byType(PersonSearchRow), findsNothing);
-    expect(find.widgetWithText(FocusableMediaCard, 'Waltz with Bashir'), findsOneWidget);
+    expect(find.widgetWithText(BestMatch, 'Waltz with Bashir'), findsOneWidget);
   });
+
+  group('with the list of titles on the device', () {
+    Future<(_ListingClient, RecentSearches)> open(WidgetTester tester) async {
+      final client = _ListingClient();
+      final recent = RecentSearches(profileId: 'ana', prefs: (await StorageService.getInstance()).prefs);
+      addTearDown(recent.dispose);
+      await _pumpTvSearchScreen(
+        tester,
+        tv: false,
+        client: client,
+        recent: recent,
+        libraries: [_library('1', 'Movies')],
+      );
+      // Not until everything rests: the examples in the field take turns.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      return (client, recent);
+    }
+
+    testWidgets('suggests something before anything is typed', (tester) async {
+      final (client, _) = await open(tester);
+
+      expect(find.text(t.cinema.highlights), findsOneWidget);
+      expect(find.text('Interstellar'), findsWidgets);
+      expect(find.text(t.search.ideasTitle), findsOneWidget);
+      expect(find.text(t.search.recent), findsNothing);
+      expect(client.queries, isEmpty);
+    });
+
+    testWidgets('answers with the last letter, before the server is asked', (tester) async {
+      final (client, _) = await open(tester);
+
+      _searchController(tester).text = 'interstelar';
+      await tester.pump();
+      expect(find.widgetWithText(BestMatch, 'Interstellar'), findsOneWidget);
+      expect(client.queries, isEmpty);
+
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+      expect(client.queries, ['interstelar']);
+      expect(find.widgetWithText(BestMatch, 'Interstellar'), findsOneWidget);
+    });
+
+    testWidgets('an idea fills the field and shows what fits', (tester) async {
+      final (client, _) = await open(tester);
+
+      final idea = find.text(t.search.ideas.comedies90s);
+      await tester.ensureVisible(idea.first);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(idea.first);
+      await tester.pumpAndSettle();
+
+      expect(_searchController(tester).text, t.search.ideas.comedies90s);
+      expect(find.widgetWithText(FocusableMediaCard, 'Old Comedy 0'), findsOneWidget);
+      expect(find.textContaining('New Comedy', skipOffstage: false), findsNothing);
+      // Nothing goes by that name, so there is nothing to ask the server.
+      expect(client.queries, isEmpty);
+
+      // Taking the years out leaves the comedies.
+      await tester.tap(find.text(t.search.decade(decade: '90')));
+      await tester.pumpAndSettle();
+      expect(_searchController(tester).text, 'Comedies');
+      expect(find.textContaining('New Comedy', skipOffstage: false), findsWidgets);
+    });
+
+    testWidgets('remembers who a search led to', (tester) async {
+      final (client, recent) = await open(tester);
+      client.people = [_christophWaltz()];
+
+      _searchController(tester).text = 'waltz';
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(PersonHeader));
+      await tester.pumpAndSettle();
+      expect(find.byType(ActorMediaScreen), findsOneWidget);
+      expect(recent.entries.single.text, 'Christoph Waltz');
+    });
+  });
+}
+
+/// A server that lists all it holds.
+class _ListingClient extends _FakeMediaServerClient implements SearchTitlesSource {
+  _ListingClient() : super(items: []);
+
+  static final films = [
+    _film('Interstellar', const ['science fiction'], 2014),
+    for (var i = 0; i < 6; i++) _film('New Comedy $i', const ['comedy'], 2015),
+    // More than there can be ideas, as each one takes a picture for itself.
+    for (var i = 0; i < 24; i++) _film('Old Comedy $i', const ['comedy'], 1995),
+  ];
+
+  static SearchTitle _film(String title, List<String> genres, int year) => SearchTitle(
+    testMediaItem(
+      id: title,
+      backend: MediaBackend.plex,
+      kind: MediaKind.movie,
+      title: title,
+      year: year,
+      artPath: '/art/$title',
+      serverId: 'server_1',
+      serverName: 'Server',
+    ),
+    genres: genres,
+  );
+
+  @override
+  Future<List<SearchTitle>> fetchSearchTitles(List<MediaLibrary> libraries) async => films;
+
+  @override
+  String thumbnailUrl(String? path, {int? width, int? height, bool cover = true}) => '';
 }
 
 Future<(_FakeMediaServerClient, GlobalKey<State<SearchScreen>>)> _pumpTvSearchScreen(
@@ -831,6 +876,8 @@ Future<(_FakeMediaServerClient, GlobalKey<State<SearchScreen>>)> _pumpTvSearchSc
   List<_FakeMediaServerClient> additionalClients = const [],
   HiddenLibrariesProvider? hiddenLibraries,
   List<MediaLibrary> libraries = const [],
+  _FakeMediaServerClient? client,
+  RecentSearches? recent,
 }) async {
   TvDetectionService.debugSetAppleTVOverride(tv);
   tester.view.devicePixelRatio = 1.0;
@@ -840,7 +887,7 @@ Future<(_FakeMediaServerClient, GlobalKey<State<SearchScreen>>)> _pumpTvSearchSc
     tester.view.resetPhysicalSize();
   });
 
-  final client = _FakeMediaServerClient(
+  client ??= _FakeMediaServerClient(
     items:
         items ??
         [
@@ -879,6 +926,7 @@ Future<(_FakeMediaServerClient, GlobalKey<State<SearchScreen>>)> _pumpTvSearchSc
           ChangeNotifierProvider<MultiServerProvider>.value(value: provider),
           ChangeNotifierProvider<HiddenLibrariesProvider>.value(value: hidden),
           ChangeNotifierProvider<LibrariesProvider>.value(value: librariesProvider),
+          if (recent != null) ChangeNotifierProvider<RecentSearches>.value(value: recent),
         ],
         child: MaterialApp(
           theme: monoTheme(MonoPalette.dark),
@@ -948,8 +996,7 @@ List<MediaItem> _mixedKindItems() => [
   ),
 ];
 
-/// A library on `server_1`, keyed so `MediaItem.libraryGlobalKey` for items
-/// with the same `libraryId` resolves to it.
+/// A library on `server_1`.
 MediaLibrary _library(String id, String title) =>
     MediaLibrary(id: id, backend: MediaBackend.plex, title: title, kind: MediaKind.movie, serverId: 'server_1');
 

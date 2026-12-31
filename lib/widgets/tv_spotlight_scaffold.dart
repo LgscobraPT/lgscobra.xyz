@@ -12,6 +12,7 @@ import '../services/settings_service.dart';
 import '../utils/debouncer.dart';
 import '../utils/layout_constants.dart';
 import '../utils/formatters.dart';
+import 'spoiler_veil.dart';
 import 'tv_browse_rail.dart';
 import 'tv_spotlight_background.dart';
 
@@ -120,9 +121,9 @@ class TvSpotlightScaffold extends StatelessWidget {
                 final foregroundLeft = MainScreenFocusScope.foregroundLeftOf(context);
                 return SideNavigationBleedBuilder(
                   targetBleed: foregroundLeft,
-                  child: ValueListenableBuilder<MediaItem?>(
-                    valueListenable: spotlightListenable,
-                    builder: (context, _, _) {
+                  child: ListenableBuilder(
+                    listenable: Listenable.merge([spotlightListenable, SpoilerPeeks.instance]),
+                    builder: (context, _) {
                       final spotlight = resolveSpotlight();
                       return _CatalogSpotlightBackground(
                         item: spotlight,

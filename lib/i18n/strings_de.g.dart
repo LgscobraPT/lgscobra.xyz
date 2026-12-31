@@ -54,6 +54,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$de hotkeys = _Translations$hotkeys$de._(_root);
 	@override late final _Translations$fileInfo$de fileInfo = _Translations$fileInfo$de._(_root);
 	@override late final _Translations$mediaMenu$de mediaMenu = _Translations$mediaMenu$de._(_root);
+	@override late final _Translations$spoilers$de spoilers = _Translations$spoilers$de._(_root);
 	@override late final _Translations$rateSheet$de rateSheet = _Translations$rateSheet$de._(_root);
 	@override late final _Translations$accessibility$de accessibility = _Translations$accessibility$de._(_root);
 	@override late final _Translations$tooltips$de tooltips = _Translations$tooltips$de._(_root);
@@ -100,6 +101,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$de timePick = _Translations$timePick$de._(_root);
 	@override late final _Translations$swipe$de swipe = _Translations$swipe$de._(_root);
 	@override late final _Translations$finishLine$de finishLine = _Translations$finishLine$de._(_root);
+	@override late final _Translations$people$de people = _Translations$people$de._(_root);
 	@override late final _Translations$opening$de opening = _Translations$opening$de._(_root);
 }
 
@@ -687,10 +689,26 @@ class _Translations$search$de extends Translations$search$en {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Filme, Serien und Musik suchen …';
+	@override String get hint => 'Ein Titel, eine Person oder eine Idee';
+	@override String tryIt({required Object idea}) => 'Versuch „${idea}“';
+	@override String get recent => 'Letzte Suchen';
+	@override String get clearRecent => 'Leeren';
+	@override String removeRecent({required Object name}) => '${name} entfernen';
+	@override String get ideasTitle => 'Oder sag einfach, worauf du Lust hast';
+	@override String get wanted => 'Beliebt, aber noch nicht auf dem Server';
+	@override String get moreTitles => 'Weitere Titel';
+	@override String get closest => 'Am nächsten dran';
+	@override String withPerson({required Object name}) => 'Mit ${name}';
+	@override String alike({required Object title}) => 'Wie ${title}';
+	@override String decade({required Object decade}) => '${decade}er';
+	@override String since({required Object year}) => 'Ab ${year}';
+	@override String until({required Object year}) => 'Bis ${year}';
+	@override String atMost({required Object time}) => 'Bis ${time}';
+	@override String atLeast({required Object time}) => 'Über ${time}';
+	@override String get unseen => 'Noch nicht gesehen';
+	@override String get best => 'Gut bewertet';
+	@override String takeOut({required Object part}) => '${part} weglassen';
 	@override String get tryDifferentTerm => 'Anderen Suchbegriff versuchen';
-	@override String get searchYourMedia => 'In den eigenen Medien suchen';
-	@override String get enterTitleActorOrKeyword => 'Titel, Schauspieler oder Stichwort eingeben';
 	@override String get people => 'Personen';
 }
 
@@ -885,6 +903,20 @@ class _Translations$mediaMenu$de extends Translations$mediaMenu$en {
 	@override String get playVersion => 'Version abspielen …';
 }
 
+// Path: spoilers
+class _Translations$spoilers$de extends Translations$spoilers$en {
+	_Translations$spoilers$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Bild und Beschreibung anzeigen';
+	@override String get hide => 'Wieder unscharf machen';
+	@override String get tapToSee => 'Zum Ansehen tippen';
+	@override String get holdToSee => 'Ausgeblendet, damit nichts verraten wird. OK gedrückt halten, um es zu sehen.';
+	@override String get hidden => 'Beschreibung ausgeblendet, um Spoiler zu vermeiden';
+}
+
 // Path: rateSheet
 class _Translations$rateSheet$de extends Translations$rateSheet$en {
 	_Translations$rateSheet$de._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -1011,7 +1043,7 @@ class _Translations$videoControls$de extends Translations$videoControls$en {
 	@override String get subtitleUnavailableFallback => 'Die ausgewählten Untertitel konnten nicht geladen werden – die Wiedergabe wird ohne Untertitel fortgesetzt';
 	@override String get pipButton => 'Bild-in-Bild-Modus';
 	@override String get aspectRatioButton => 'Seitenverhältnis';
-	@override String get ambientLighting => 'Umgebungsbeleuchtung';
+	@override String get ambientLighting => 'Leuchten um das Bild';
 	@override String get fullscreenButton => 'Vollbild aktivieren';
 	@override String get exitFullscreenButton => 'Vollbild verlassen';
 	@override String get alwaysOnTopButton => 'Immer im Vordergrund';
@@ -2652,6 +2684,16 @@ class _Translations$finishLine$de extends Translations$finishLine$en {
 	@override String get settingDescription => 'Auf der Seite einer Serie zeigen, wann du fertig bist und wie lange es noch dauert';
 }
 
+// Path: people
+class _Translations$people$de extends Translations$people$en {
+	_Translations$people$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$de banner = _Translations$people$banner$de._(_root);
+}
+
 // Path: opening
 class _Translations$opening$de extends Translations$opening$en {
 	_Translations$opening$de._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -3628,6 +3670,33 @@ class _Translations$finishLine$when$de extends Translations$finishLine$when$en {
 	@override String get tomorrow => 'morgen';
 }
 
+// Path: people.banner
+class _Translations$people$banner$de extends Translations$people$banner$en {
+	_Translations$people$banner$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bewegtes Banner';
+	@override String get add => 'Bewegtes Banner hinzufügen';
+	@override String get hint => 'Eine Szene aus einem Film oder einer Serie, in Endlosschleife ganz oben auf deiner Seite.';
+	@override String get change => 'Ändern';
+	@override String get remove => 'Entfernen';
+	@override String get which => 'Aus welchem Titel?';
+	@override String get episode => 'Aus welcher Folge?';
+	@override String get scene => 'Szene auswählen';
+	@override String get whole => 'Der ganze Titel';
+	@override String get minute => 'Aus der Nähe';
+	@override String get surprise => 'Überrasche mich';
+	@override String get use => 'Diese Szene verwenden';
+	@override String get onComputer => 'Am Computer';
+	@override String get onPhone => 'Am Handy';
+	@override String get moveHint => 'Zieh das Bild, um zu wählen, was am Handy zu sehen ist';
+	@override String get noScenes => 'Aus diesem Titel lassen sich keine Szenen erstellen.';
+	@override String get other => 'Anderen Titel wählen';
+	@override String from({required Object title}) => 'Szene aus ${title}';
+}
+
 /// The flat map containing all translations for locale <de>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -4177,10 +4246,26 @@ extension on TranslationsDe {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => 'Noch ${minutes} Min.',
 			'themeEditor.previewSwitch' => 'Autoplay',
 			'themeEditor.previewMutedText' => 'So sieht Sekundärtext aus',
-			'search.hint' => 'Filme, Serien und Musik suchen …',
+			'search.hint' => 'Ein Titel, eine Person oder eine Idee',
+			'search.tryIt' => ({required Object idea}) => 'Versuch „${idea}“',
+			'search.recent' => 'Letzte Suchen',
+			'search.clearRecent' => 'Leeren',
+			'search.removeRecent' => ({required Object name}) => '${name} entfernen',
+			'search.ideasTitle' => 'Oder sag einfach, worauf du Lust hast',
+			'search.wanted' => 'Beliebt, aber noch nicht auf dem Server',
+			'search.moreTitles' => 'Weitere Titel',
+			'search.closest' => 'Am nächsten dran',
+			'search.withPerson' => ({required Object name}) => 'Mit ${name}',
+			'search.alike' => ({required Object title}) => 'Wie ${title}',
+			'search.decade' => ({required Object decade}) => '${decade}er',
+			'search.since' => ({required Object year}) => 'Ab ${year}',
+			'search.until' => ({required Object year}) => 'Bis ${year}',
+			'search.atMost' => ({required Object time}) => 'Bis ${time}',
+			'search.atLeast' => ({required Object time}) => 'Über ${time}',
+			'search.unseen' => 'Noch nicht gesehen',
+			'search.best' => 'Gut bewertet',
+			'search.takeOut' => ({required Object part}) => '${part} weglassen',
 			'search.tryDifferentTerm' => 'Anderen Suchbegriff versuchen',
-			'search.searchYourMedia' => 'In den eigenen Medien suchen',
-			'search.enterTitleActorOrKeyword' => 'Titel, Schauspieler oder Stichwort eingeben',
 			'search.people' => 'Personen',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Tastenkürzel festlegen für ${actionName}',
 			'hotkeys.clearShortcut' => 'Kürzel löschen',
@@ -4361,6 +4446,11 @@ extension on TranslationsDe {
 			'mediaMenu.rate' => 'Bewerten',
 			'mediaMenu.playFromBeginning' => 'Von Anfang an abspielen',
 			'mediaMenu.playVersion' => 'Version abspielen …',
+			'spoilers.show' => 'Bild und Beschreibung anzeigen',
+			'spoilers.hide' => 'Wieder unscharf machen',
+			'spoilers.tapToSee' => 'Zum Ansehen tippen',
+			'spoilers.holdToSee' => 'Ausgeblendet, damit nichts verraten wird. OK gedrückt halten, um es zu sehen.',
+			'spoilers.hidden' => 'Beschreibung ausgeblendet, um Spoiler zu vermeiden',
 			'rateSheet.title' => 'Bewerten',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Favorit',
@@ -4444,7 +4534,7 @@ extension on TranslationsDe {
 			'videoControls.subtitleUnavailableFallback' => 'Die ausgewählten Untertitel konnten nicht geladen werden – die Wiedergabe wird ohne Untertitel fortgesetzt',
 			'videoControls.pipButton' => 'Bild-in-Bild-Modus',
 			'videoControls.aspectRatioButton' => 'Seitenverhältnis',
-			'videoControls.ambientLighting' => 'Umgebungsbeleuchtung',
+			'videoControls.ambientLighting' => 'Leuchten um das Bild',
 			'videoControls.fullscreenButton' => 'Vollbild aktivieren',
 			'videoControls.exitFullscreenButton' => 'Vollbild verlassen',
 			'videoControls.alwaysOnTopButton' => 'Immer im Vordergrund',
@@ -4641,6 +4731,8 @@ extension on TranslationsDe {
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} über ${account}',
 			'profiles.connectionDefault' => 'Standard',
 			'profiles.connectionAs' => ({required Object displayName}) => 'als ${displayName}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'Als Standard festlegen',
 			'profiles.removeConnection' => 'Entfernen',
 			'profiles.profileRenamed' => 'Profil umbenannt.',
@@ -4662,8 +4754,6 @@ extension on TranslationsDe {
 			'profiles.continueButton' => 'Weiter',
 			'profiles.pinsDontMatch' => 'PINs stimmen nicht überein',
 			'profiles.tokenIdentityMismatch' => 'Das Plex-Profil-Token wurde einem unerwarteten Server zugeordnet',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Verbindungen',
 			'connections.addConnection' => 'Verbindung hinzufügen',
 			'connections.addConnectionSubtitleNoProfile' => 'Mit Plex anmelden oder mit einem Jellyfin- oder Emby-Server verbinden',
@@ -5155,6 +5245,8 @@ extension on TranslationsDe {
 			'liveTv.whatsOn' => 'Jetzt im TV',
 			'liveTv.watchChannel' => 'Kanal ansehen',
 			'liveTv.favorites' => 'Favoriten',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'Favoriten sortieren',
 			'liveTv.noFavoriteChannels' => 'Keine Lieblingssender',
 			'liveTv.noFavoriteChannelsHint' => 'Zeige alle Sender an und halte dann einen Sender gedrückt, um ihn zu deinen Favoriten hinzuzufügen.',
@@ -5176,8 +5268,6 @@ extension on TranslationsDe {
 			'liveTv.noScheduledRecordings' => 'Keine geplanten Aufnahmen',
 			'liveTv.manageRecording' => 'Aufnahme verwalten',
 			'liveTv.cancelRecording' => 'Aufnahme abbrechen',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Diese Aufnahme abbrechen?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} wird nicht mehr aufgenommen.',
 			'liveTv.deleteRule' => 'Regel löschen',
@@ -5669,6 +5759,8 @@ extension on TranslationsDe {
 			'videoSettings.audioOutputSurround' => 'Surround',
 			'videoSettings.audioOutputSpatial' => 'Räumliches Audio',
 			'videoSettings.audioOutputStereo' => 'Stereo',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'Lautstärke normalisieren',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Dekodiert Audio zu PCM; Durchleitung ist aus, solange dies aktiv ist',
 			'videoSettings.on' => 'Ein',
@@ -5690,8 +5782,6 @@ extension on TranslationsDe {
 			'performanceOverlay.tunneling' => 'Tunneling',
 			'performanceOverlay.passthrough' => 'Durchleitung',
 			'performanceOverlay.aspect' => 'Seitenverhältnis',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Drehung',
 			'performanceOverlay.dvSource' => 'DV-Quelle',
 			'performanceOverlay.dvPath' => 'DV-Pfad',
@@ -6065,6 +6155,24 @@ extension on TranslationsDe {
 			'finishLine.usualPace' => 'Zurück zu meinem Tempo',
 			'finishLine.setting' => 'Wann du eine Serie beendest',
 			'finishLine.settingDescription' => 'Auf der Seite einer Serie zeigen, wann du fertig bist und wie lange es noch dauert',
+			'people.banner.title' => 'Bewegtes Banner',
+			'people.banner.add' => 'Bewegtes Banner hinzufügen',
+			'people.banner.hint' => 'Eine Szene aus einem Film oder einer Serie, in Endlosschleife ganz oben auf deiner Seite.',
+			'people.banner.change' => 'Ändern',
+			'people.banner.remove' => 'Entfernen',
+			'people.banner.which' => 'Aus welchem Titel?',
+			'people.banner.episode' => 'Aus welcher Folge?',
+			'people.banner.scene' => 'Szene auswählen',
+			'people.banner.whole' => 'Der ganze Titel',
+			'people.banner.minute' => 'Aus der Nähe',
+			'people.banner.surprise' => 'Überrasche mich',
+			'people.banner.use' => 'Diese Szene verwenden',
+			'people.banner.onComputer' => 'Am Computer',
+			'people.banner.onPhone' => 'Am Handy',
+			'people.banner.moveHint' => 'Zieh das Bild, um zu wählen, was am Handy zu sehen ist',
+			'people.banner.noScenes' => 'Aus diesem Titel lassen sich keine Szenen erstellen.',
+			'people.banner.other' => 'Anderen Titel wählen',
+			'people.banner.from' => ({required Object title}) => 'Szene aus ${title}',
 			'opening.title' => 'Vorspann',
 			'opening.withSound' => 'Mit Ton',
 			'opening.silent' => 'Ohne Ton',

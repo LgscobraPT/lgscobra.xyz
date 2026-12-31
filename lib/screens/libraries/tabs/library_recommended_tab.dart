@@ -324,8 +324,6 @@ class _LibraryRecommendedTabState extends BaseLibraryTabState<MediaHub, LibraryR
               height: height,
               active: widget.isActive,
               clientFor: (item) => context.tryGetMediaClientForServer(serverIdOrNull(widget.library.serverId)),
-              hidesSummaryOf: (item) =>
-                  SettingsService.instance.read(SettingsService.hideSpoilers) && item.shouldHideSpoiler,
               onSelected: _stage.show,
             ),
           ),

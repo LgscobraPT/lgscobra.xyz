@@ -595,11 +595,52 @@
     "previewMutedText": "Secondary text reads like this"
   },
   "search": {
-    "hint": "Search movies, shows, music...",
+    "hint": "A title, a person or an idea",
+    "tryIt": "Try “${idea}”",
+    "recent": "Recent searches",
+    "clearRecent": "Clear",
+    "removeRecent": "Remove ${name}",
+    "ideasTitle": "Or just say what you feel like",
+    "wanted": "Popular, but not on the server yet",
+    "moreTitles": "More titles",
+    "closest": "The closest there is",
+    "withPerson": "With ${name}",
+    "alike": "Like ${title}",
+    "decade": "${decade}s",
+    "since": "From ${year}",
+    "until": "Until ${year}",
+    "atMost": "Up to ${time}",
+    "atLeast": "Over ${time}",
+    "unseen": "Not watched yet",
+    "best": "Highly rated",
+    "takeOut": "Take out ${part}",
     "tryDifferentTerm": "Try a different search term",
-    "searchYourMedia": "Search your media",
-    "enterTitleActorOrKeyword": "Enter a title, actor, or keyword",
-    "people": "People"
+    "people": "People",
+    "ideas": {
+      "comedies90s": "Comedies from the 90s",
+      "thrillersShort": "Thrillers under 2 hours",
+      "horrorUnseen": "Horror I haven’t seen",
+      "bestUnseen": "Best movies I haven’t seen",
+      "funnyShort": "Something funny under 100 minutes",
+      "scifiSeries": "Sci-fi series",
+      "cry": "Movies that make me cry",
+      "trueStories": "True stories",
+      "eighties": "Movies from the 80s",
+      "newMovies": "New movies",
+      "kids": "Movies for kids",
+      "animeUnseen": "Anime I haven’t seen",
+      "short": "Movies under 90 minutes",
+      "crimeSeries": "Crime series",
+      "romcoms": "Romantic comedies",
+      "war": "War movies",
+      "documentaries": "Documentaries",
+      "fantasy": "Fantasy movies",
+      "recentAction": "Action movies after 2015",
+      "old": "Movies before 1985",
+      "mysteries": "Mysteries under 2 hours",
+      "bestAnime": "The best anime",
+      "like": "Something like ${title}"
+    }
   },
   "hotkeys": {
     "setShortcutFor": "Set Shortcut for ${actionName}",
@@ -798,6 +839,13 @@
     "playFromBeginning": "Play from Beginning",
     "playVersion": "Play Version..."
   },
+  "spoilers": {
+    "show": "Show picture and description",
+    "hide": "Blur again",
+    "tapToSee": "Tap to see",
+    "holdToSee": "Hidden so nothing gets spoiled. Hold OK to see it.",
+    "hidden": "Description hidden to avoid spoilers"
+  },
   "rateSheet": {
     "title": "Rate",
     "server": "Server",
@@ -890,7 +938,7 @@
     "subtitleUnavailableFallback": "Selected subtitles could not be loaded — continuing without subtitles",
     "pipButton": "Picture-in-Picture mode",
     "aspectRatioButton": "Aspect ratio",
-    "ambientLighting": "Ambient lighting",
+    "ambientLighting": "Glow around the picture",
     "fullscreenButton": "Enter fullscreen",
     "exitFullscreenButton": "Exit fullscreen",
     "alwaysOnTopButton": "Always on top",
@@ -1800,6 +1848,67 @@
     "pileEmpty": "You have seen them all for now",
     "pileAgain": "Show the skipped ones again",
     "pileSurprise": "Something different"
+  },
+  "missingSeasons": {
+    "title": "Missing seasons",
+    "seasons": {
+      "one": "${n} season",
+      "other": "${n} seasons"
+    },
+    "series": {
+      "one": "${n} series",
+      "other": "${n} series"
+    },
+    "episodes": {
+      "one": "${n} episode",
+      "other": "${n} episodes"
+    },
+    "summary": "${seasons} missing from ${series}",
+    "complete": {
+      "one": "${n} series is complete.",
+      "other": "${n} series are complete."
+    },
+    "allComplete": "Every series is complete",
+    "allCompleteMessage": "No season is missing from the series on the server.",
+    "allAsked": "Everything missing has been asked for",
+    "looking": "Looking through your series",
+    "progress": "${done} of ${total}",
+    "requestAll": "Request everything",
+    "request": {
+      "one": "Request ${n} season",
+      "other": "Request ${n} seasons"
+    },
+    "asking": "Asking for ${seasons}",
+    "askingHint": "Changed your mind? Undo takes it all back.",
+    "stop": "Stop",
+    "have": "${have} of ${total} seasons on the server",
+    "missing": {
+      "one": "Season ${list} is missing",
+      "other": "Seasons ${list} are missing"
+    },
+    "asked": {
+      "one": "Season ${list} was asked for",
+      "other": "Seasons ${list} were asked for"
+    },
+    "failed": {
+      "one": "The request for season ${list} did not work",
+      "other": "The requests for seasons ${list} did not work"
+    },
+    "and": "${a} and ${b}",
+    "range": "${a} to ${b}",
+    "stateMissing": "missing",
+    "stateAsked": "asked for",
+    "stateFailed": "the request did not work",
+    "stateComing": "not out yet",
+    "stateHere": "on the server",
+    "statePartly": "${have} of ${total} episodes",
+    "leaveOut": "Leave this series out",
+    "leftOut": "Left out",
+    "bringBack": "Bring back",
+    "again": "Look again",
+    "unknown": "Not recognised: ${names}",
+    "done": "${seasons} asked for",
+    "limited": "You may not request more for now. ${seasons} asked for."
   },
   "alerts": {
     "title": "New episodes",
@@ -3105,6 +3214,26 @@
       "one": "minute in the last 7 days",
       "other": "minutes in the last 7 days"
     },
+    "banner": {
+      "title": "Moving banner",
+      "add": "Add a moving banner",
+      "hint": "A scene from a film or series, playing over and over at the top of your page.",
+      "change": "Change",
+      "remove": "Remove",
+      "which": "Which title is it from?",
+      "episode": "Which episode?",
+      "scene": "Choose the scene",
+      "whole": "The whole title",
+      "minute": "Close up",
+      "surprise": "Surprise me",
+      "use": "Use this scene",
+      "onComputer": "On a computer",
+      "onPhone": "On a phone",
+      "moveHint": "Drag the picture to choose what shows on a phone",
+      "noScenes": "No scenes can be made from this title.",
+      "other": "Choose another title",
+      "from": "Scene from ${title}"
+    },
     "look": {
       "title": "Make it yours",
       "open": "Make it yours",
@@ -3226,5 +3355,28 @@
     "silent": "Without sound",
     "off": "Off",
     "watch": "Watch the opening"
+  },
+  "handoff": {
+    "playing": "Playing ${where}",
+    "paused": "Paused ${where}",
+    "stopped": "You stopped ${where}",
+    "moved": "Now ${where}",
+    "go": "Carry on from ${time}",
+    "back": "Bring it back",
+    "failed": "This title could not be opened here.",
+    "setting": "Carry on from another device",
+    "settingDescription": "Stop on one device, and the next one you open offers to go on from the same second.",
+    "where": {
+      "phone": "on your phone",
+      "tablet": "on your tablet",
+      "tv": "on the TV",
+      "pc": "on your PC",
+      "mac": "on your Mac",
+      "otherPhone": "on your other phone",
+      "otherTablet": "on your other tablet",
+      "otherTv": "on the other TV",
+      "otherPc": "on your other PC",
+      "otherMac": "on your other Mac"
+    }
   }
 }

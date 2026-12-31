@@ -98,10 +98,6 @@ extension _PlexVideoControlsTrackMethods on _PlexVideoControlsState {
       allPresets: shaderProvider.allPresets,
     );
 
-    if (targetPreset.isEnabled && widget.isAmbientLightingEnabled) {
-      widget.onToggleAmbientLighting?.call();
-    }
-
     unawaited(
       shaderService
           .applyPreset(targetPreset)
@@ -202,7 +198,7 @@ extension _PlexVideoControlsTrackMethods on _PlexVideoControlsState {
       shaderService: widget.shaderService,
       onShaderChanged: widget.onShaderChanged,
       isAmbientLightingEnabled: widget.isAmbientLightingEnabled,
-      onToggleAmbientLighting: widget.player.playerType != 'exoplayer' ? widget.onToggleAmbientLighting : null,
+      onToggleAmbientLighting: widget.onToggleAmbientLighting,
       canControl: widget.canControl,
       isLive: widget.isLive,
       subtitlesVisible: _subtitlesVisible,

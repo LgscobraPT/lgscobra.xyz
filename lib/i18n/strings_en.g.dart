@@ -55,6 +55,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$hotkeys$en hotkeys = Translations$hotkeys$en.internal(_root);
 	late final Translations$fileInfo$en fileInfo = Translations$fileInfo$en.internal(_root);
 	late final Translations$mediaMenu$en mediaMenu = Translations$mediaMenu$en.internal(_root);
+	late final Translations$spoilers$en spoilers = Translations$spoilers$en.internal(_root);
 	late final Translations$rateSheet$en rateSheet = Translations$rateSheet$en.internal(_root);
 	late final Translations$accessibility$en accessibility = Translations$accessibility$en.internal(_root);
 	late final Translations$tooltips$en tooltips = Translations$tooltips$en.internal(_root);
@@ -80,6 +81,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$explore$en explore = Translations$explore$en.internal(_root);
 	late final Translations$watchlist$en watchlist = Translations$watchlist$en.internal(_root);
 	late final Translations$requests$en requests = Translations$requests$en.internal(_root);
+	late final Translations$missingSeasons$en missingSeasons = Translations$missingSeasons$en.internal(_root);
 	late final Translations$alerts$en alerts = Translations$alerts$en.internal(_root);
 	late final Translations$liveTv$en liveTv = Translations$liveTv$en.internal(_root);
 	late final Translations$collections$en collections = Translations$collections$en.internal(_root);
@@ -109,6 +111,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$people$en people = Translations$people$en.internal(_root);
 	late final Translations$badges$en badges = Translations$badges$en.internal(_root);
 	late final Translations$opening$en opening = Translations$opening$en.internal(_root);
+	late final Translations$handoff$en handoff = Translations$handoff$en.internal(_root);
 }
 
 // Path: cinema
@@ -1712,20 +1715,70 @@ class Translations$search$en {
 
 	// Translations
 
-	/// en: 'Search movies, shows, music...'
-	String get hint => 'Search movies, shows, music...';
+	/// en: 'A title, a person or an idea'
+	String get hint => 'A title, a person or an idea';
+
+	/// en: 'Try “${idea}”'
+	String tryIt({required Object idea}) => 'Try “${idea}”';
+
+	/// en: 'Recent searches'
+	String get recent => 'Recent searches';
+
+	/// en: 'Clear'
+	String get clearRecent => 'Clear';
+
+	/// en: 'Remove ${name}'
+	String removeRecent({required Object name}) => 'Remove ${name}';
+
+	/// en: 'Or just say what you feel like'
+	String get ideasTitle => 'Or just say what you feel like';
+
+	/// en: 'Popular, but not on the server yet'
+	String get wanted => 'Popular, but not on the server yet';
+
+	/// en: 'More titles'
+	String get moreTitles => 'More titles';
+
+	/// en: 'The closest there is'
+	String get closest => 'The closest there is';
+
+	/// en: 'With ${name}'
+	String withPerson({required Object name}) => 'With ${name}';
+
+	/// en: 'Like ${title}'
+	String alike({required Object title}) => 'Like ${title}';
+
+	/// en: '${decade}s'
+	String decade({required Object decade}) => '${decade}s';
+
+	/// en: 'From ${year}'
+	String since({required Object year}) => 'From ${year}';
+
+	/// en: 'Until ${year}'
+	String until({required Object year}) => 'Until ${year}';
+
+	/// en: 'Up to ${time}'
+	String atMost({required Object time}) => 'Up to ${time}';
+
+	/// en: 'Over ${time}'
+	String atLeast({required Object time}) => 'Over ${time}';
+
+	/// en: 'Not watched yet'
+	String get unseen => 'Not watched yet';
+
+	/// en: 'Highly rated'
+	String get best => 'Highly rated';
+
+	/// en: 'Take out ${part}'
+	String takeOut({required Object part}) => 'Take out ${part}';
 
 	/// en: 'Try a different search term'
 	String get tryDifferentTerm => 'Try a different search term';
 
-	/// en: 'Search your media'
-	String get searchYourMedia => 'Search your media';
-
-	/// en: 'Enter a title, actor, or keyword'
-	String get enterTitleActorOrKeyword => 'Enter a title, actor, or keyword';
-
 	/// en: 'People'
 	String get people => 'People';
+
+	late final Translations$search$ideas$en ideas = Translations$search$ideas$en.internal(_root);
 }
 
 // Path: hotkeys
@@ -2231,6 +2284,30 @@ class Translations$mediaMenu$en {
 	String get playVersion => 'Play Version...';
 }
 
+// Path: spoilers
+class Translations$spoilers$en {
+	Translations$spoilers$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Show picture and description'
+	String get show => 'Show picture and description';
+
+	/// en: 'Blur again'
+	String get hide => 'Blur again';
+
+	/// en: 'Tap to see'
+	String get tapToSee => 'Tap to see';
+
+	/// en: 'Hidden so nothing gets spoiled. Hold OK to see it.'
+	String get holdToSee => 'Hidden so nothing gets spoiled. Hold OK to see it.';
+
+	/// en: 'Description hidden to avoid spoilers'
+	String get hidden => 'Description hidden to avoid spoilers';
+}
+
 // Path: rateSheet
 class Translations$rateSheet$en {
 	Translations$rateSheet$en.internal(this._root);
@@ -2524,8 +2601,8 @@ class Translations$videoControls$en {
 	/// en: 'Aspect ratio'
 	String get aspectRatioButton => 'Aspect ratio';
 
-	/// en: 'Ambient lighting'
-	String get ambientLighting => 'Ambient lighting';
+	/// en: 'Glow around the picture'
+	String get ambientLighting => 'Glow around the picture';
 
 	/// en: 'Enter fullscreen'
 	String get fullscreenButton => 'Enter fullscreen';
@@ -4433,6 +4510,144 @@ class Translations$requests$en {
 
 	/// en: 'Something different'
 	String get pileSurprise => 'Something different';
+}
+
+// Path: missingSeasons
+class Translations$missingSeasons$en {
+	Translations$missingSeasons$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Missing seasons'
+	String get title => 'Missing seasons';
+
+	/// en: '(one) {${n} season} (other) {${n} seasons}'
+	String seasons({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} season',
+		other: '${n} seasons',
+	);
+
+	/// en: '(one) {${n} series} (other) {${n} series}'
+	String series({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} series',
+		other: '${n} series',
+	);
+
+	/// en: '(one) {${n} episode} (other) {${n} episodes}'
+	String episodes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} episode',
+		other: '${n} episodes',
+	);
+
+	/// en: '${seasons} missing from ${series}'
+	String summary({required Object seasons, required Object series}) => '${seasons} missing from ${series}';
+
+	/// en: '(one) {${n} series is complete.} (other) {${n} series are complete.}'
+	String complete({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} series is complete.',
+		other: '${n} series are complete.',
+	);
+
+	/// en: 'Every series is complete'
+	String get allComplete => 'Every series is complete';
+
+	/// en: 'No season is missing from the series on the server.'
+	String get allCompleteMessage => 'No season is missing from the series on the server.';
+
+	/// en: 'Everything missing has been asked for'
+	String get allAsked => 'Everything missing has been asked for';
+
+	/// en: 'Looking through your series'
+	String get looking => 'Looking through your series';
+
+	/// en: '${done} of ${total}'
+	String progress({required Object done, required Object total}) => '${done} of ${total}';
+
+	/// en: 'Request everything'
+	String get requestAll => 'Request everything';
+
+	/// en: '(one) {Request ${n} season} (other) {Request ${n} seasons}'
+	String request({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Request ${n} season',
+		other: 'Request ${n} seasons',
+	);
+
+	/// en: 'Asking for ${seasons}'
+	String asking({required Object seasons}) => 'Asking for ${seasons}';
+
+	/// en: 'Changed your mind? Undo takes it all back.'
+	String get askingHint => 'Changed your mind? Undo takes it all back.';
+
+	/// en: 'Stop'
+	String get stop => 'Stop';
+
+	/// en: '${have} of ${total} seasons on the server'
+	String have({required Object have, required Object total}) => '${have} of ${total} seasons on the server';
+
+	/// en: '(one) {Season ${list} is missing} (other) {Seasons ${list} are missing}'
+	String missing({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Season ${list} is missing',
+		other: 'Seasons ${list} are missing',
+	);
+
+	/// en: '(one) {Season ${list} was asked for} (other) {Seasons ${list} were asked for}'
+	String asked({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Season ${list} was asked for',
+		other: 'Seasons ${list} were asked for',
+	);
+
+	/// en: '(one) {The request for season ${list} did not work} (other) {The requests for seasons ${list} did not work}'
+	String failed({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'The request for season ${list} did not work',
+		other: 'The requests for seasons ${list} did not work',
+	);
+
+	/// en: '${a} and ${b}'
+	String and({required Object a, required Object b}) => '${a} and ${b}';
+
+	/// en: '${a} to ${b}'
+	String range({required Object a, required Object b}) => '${a} to ${b}';
+
+	/// en: 'missing'
+	String get stateMissing => 'missing';
+
+	/// en: 'asked for'
+	String get stateAsked => 'asked for';
+
+	/// en: 'the request did not work'
+	String get stateFailed => 'the request did not work';
+
+	/// en: 'not out yet'
+	String get stateComing => 'not out yet';
+
+	/// en: 'on the server'
+	String get stateHere => 'on the server';
+
+	/// en: '${have} of ${total} episodes'
+	String statePartly({required Object have, required Object total}) => '${have} of ${total} episodes';
+
+	/// en: 'Leave this series out'
+	String get leaveOut => 'Leave this series out';
+
+	/// en: 'Left out'
+	String get leftOut => 'Left out';
+
+	/// en: 'Bring back'
+	String get bringBack => 'Bring back';
+
+	/// en: 'Look again'
+	String get again => 'Look again';
+
+	/// en: 'Not recognised: ${names}'
+	String unknown({required Object names}) => 'Not recognised: ${names}';
+
+	/// en: '${seasons} asked for'
+	String done({required Object seasons}) => '${seasons} asked for';
+
+	/// en: 'You may not request more for now. ${seasons} asked for.'
+	String limited({required Object seasons}) => 'You may not request more for now. ${seasons} asked for.';
 }
 
 // Path: alerts
@@ -7574,6 +7789,7 @@ class Translations$people$en {
 		other: 'minutes in the last 7 days',
 	);
 
+	late final Translations$people$banner$en banner = Translations$people$banner$en.internal(_root);
 	late final Translations$people$look$en look = Translations$people$look$en.internal(_root);
 }
 
@@ -7666,6 +7882,44 @@ class Translations$opening$en {
 
 	/// en: 'Watch the opening'
 	String get watch => 'Watch the opening';
+}
+
+// Path: handoff
+class Translations$handoff$en {
+	Translations$handoff$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Playing ${where}'
+	String playing({required Object where}) => 'Playing ${where}';
+
+	/// en: 'Paused ${where}'
+	String paused({required Object where}) => 'Paused ${where}';
+
+	/// en: 'You stopped ${where}'
+	String stopped({required Object where}) => 'You stopped ${where}';
+
+	/// en: 'Now ${where}'
+	String moved({required Object where}) => 'Now ${where}';
+
+	/// en: 'Carry on from ${time}'
+	String go({required Object time}) => 'Carry on from ${time}';
+
+	/// en: 'Bring it back'
+	String get back => 'Bring it back';
+
+	/// en: 'This title could not be opened here.'
+	String get failed => 'This title could not be opened here.';
+
+	/// en: 'Carry on from another device'
+	String get setting => 'Carry on from another device';
+
+	/// en: 'Stop on one device, and the next one you open offers to go on from the same second.'
+	String get settingDescription => 'Stop on one device, and the next one you open offers to go on from the same second.';
+
+	late final Translations$handoff$where$en where = Translations$handoff$where$en.internal(_root);
 }
 
 // Path: appIcon.names
@@ -7921,6 +8175,84 @@ class Translations$themeEditor$contrast$en {
 
 	/// en: 'Button label on accent'
 	String get labelOnAccent => 'Button label on accent';
+}
+
+// Path: search.ideas
+class Translations$search$ideas$en {
+	Translations$search$ideas$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Comedies from the 90s'
+	String get comedies90s => 'Comedies from the 90s';
+
+	/// en: 'Thrillers under 2 hours'
+	String get thrillersShort => 'Thrillers under 2 hours';
+
+	/// en: 'Horror I haven’t seen'
+	String get horrorUnseen => 'Horror I haven’t seen';
+
+	/// en: 'Best movies I haven’t seen'
+	String get bestUnseen => 'Best movies I haven’t seen';
+
+	/// en: 'Something funny under 100 minutes'
+	String get funnyShort => 'Something funny under 100 minutes';
+
+	/// en: 'Sci-fi series'
+	String get scifiSeries => 'Sci-fi series';
+
+	/// en: 'Movies that make me cry'
+	String get cry => 'Movies that make me cry';
+
+	/// en: 'True stories'
+	String get trueStories => 'True stories';
+
+	/// en: 'Movies from the 80s'
+	String get eighties => 'Movies from the 80s';
+
+	/// en: 'New movies'
+	String get newMovies => 'New movies';
+
+	/// en: 'Movies for kids'
+	String get kids => 'Movies for kids';
+
+	/// en: 'Anime I haven’t seen'
+	String get animeUnseen => 'Anime I haven’t seen';
+
+	/// en: 'Movies under 90 minutes'
+	String get short => 'Movies under 90 minutes';
+
+	/// en: 'Crime series'
+	String get crimeSeries => 'Crime series';
+
+	/// en: 'Romantic comedies'
+	String get romcoms => 'Romantic comedies';
+
+	/// en: 'War movies'
+	String get war => 'War movies';
+
+	/// en: 'Documentaries'
+	String get documentaries => 'Documentaries';
+
+	/// en: 'Fantasy movies'
+	String get fantasy => 'Fantasy movies';
+
+	/// en: 'Action movies after 2015'
+	String get recentAction => 'Action movies after 2015';
+
+	/// en: 'Movies before 1985'
+	String get old => 'Movies before 1985';
+
+	/// en: 'Mysteries under 2 hours'
+	String get mysteries => 'Mysteries under 2 hours';
+
+	/// en: 'The best anime'
+	String get bestAnime => 'The best anime';
+
+	/// en: 'Something like ${title}'
+	String like({required Object title}) => 'Something like ${title}';
 }
 
 // Path: hotkeys.actions
@@ -9741,6 +10073,69 @@ class Translations$finishLine$when$en {
 	String get tomorrow => 'tomorrow';
 }
 
+// Path: people.banner
+class Translations$people$banner$en {
+	Translations$people$banner$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Moving banner'
+	String get title => 'Moving banner';
+
+	/// en: 'Add a moving banner'
+	String get add => 'Add a moving banner';
+
+	/// en: 'A scene from a film or series, playing over and over at the top of your page.'
+	String get hint => 'A scene from a film or series, playing over and over at the top of your page.';
+
+	/// en: 'Change'
+	String get change => 'Change';
+
+	/// en: 'Remove'
+	String get remove => 'Remove';
+
+	/// en: 'Which title is it from?'
+	String get which => 'Which title is it from?';
+
+	/// en: 'Which episode?'
+	String get episode => 'Which episode?';
+
+	/// en: 'Choose the scene'
+	String get scene => 'Choose the scene';
+
+	/// en: 'The whole title'
+	String get whole => 'The whole title';
+
+	/// en: 'Close up'
+	String get minute => 'Close up';
+
+	/// en: 'Surprise me'
+	String get surprise => 'Surprise me';
+
+	/// en: 'Use this scene'
+	String get use => 'Use this scene';
+
+	/// en: 'On a computer'
+	String get onComputer => 'On a computer';
+
+	/// en: 'On a phone'
+	String get onPhone => 'On a phone';
+
+	/// en: 'Drag the picture to choose what shows on a phone'
+	String get moveHint => 'Drag the picture to choose what shows on a phone';
+
+	/// en: 'No scenes can be made from this title.'
+	String get noScenes => 'No scenes can be made from this title.';
+
+	/// en: 'Choose another title'
+	String get other => 'Choose another title';
+
+	/// en: 'Scene from ${title}'
+	String from({required Object title}) => 'Scene from ${title}';
+}
+
 // Path: people.look
 class Translations$people$look$en {
 	Translations$people$look$en.internal(this._root);
@@ -10087,6 +10482,45 @@ class Translations$badges$hidingFromTheFamily$en {
 
 	/// en: 'Watch something on Christmas Day.'
 	String get how => 'Watch something on Christmas Day.';
+}
+
+// Path: handoff.where
+class Translations$handoff$where$en {
+	Translations$handoff$where$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'on your phone'
+	String get phone => 'on your phone';
+
+	/// en: 'on your tablet'
+	String get tablet => 'on your tablet';
+
+	/// en: 'on the TV'
+	String get tv => 'on the TV';
+
+	/// en: 'on your PC'
+	String get pc => 'on your PC';
+
+	/// en: 'on your Mac'
+	String get mac => 'on your Mac';
+
+	/// en: 'on your other phone'
+	String get otherPhone => 'on your other phone';
+
+	/// en: 'on your other tablet'
+	String get otherTablet => 'on your other tablet';
+
+	/// en: 'on the other TV'
+	String get otherTv => 'on the other TV';
+
+	/// en: 'on your other PC'
+	String get otherPc => 'on your other PC';
+
+	/// en: 'on your other Mac'
+	String get otherMac => 'on your other Mac';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -10660,11 +11094,50 @@ extension on Translations {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min left',
 			'themeEditor.previewSwitch' => 'Autoplay',
 			'themeEditor.previewMutedText' => 'Secondary text reads like this',
-			'search.hint' => 'Search movies, shows, music...',
+			'search.hint' => 'A title, a person or an idea',
+			'search.tryIt' => ({required Object idea}) => 'Try “${idea}”',
+			'search.recent' => 'Recent searches',
+			'search.clearRecent' => 'Clear',
+			'search.removeRecent' => ({required Object name}) => 'Remove ${name}',
+			'search.ideasTitle' => 'Or just say what you feel like',
+			'search.wanted' => 'Popular, but not on the server yet',
+			'search.moreTitles' => 'More titles',
+			'search.closest' => 'The closest there is',
+			'search.withPerson' => ({required Object name}) => 'With ${name}',
+			'search.alike' => ({required Object title}) => 'Like ${title}',
+			'search.decade' => ({required Object decade}) => '${decade}s',
+			'search.since' => ({required Object year}) => 'From ${year}',
+			'search.until' => ({required Object year}) => 'Until ${year}',
+			'search.atMost' => ({required Object time}) => 'Up to ${time}',
+			'search.atLeast' => ({required Object time}) => 'Over ${time}',
+			'search.unseen' => 'Not watched yet',
+			'search.best' => 'Highly rated',
+			'search.takeOut' => ({required Object part}) => 'Take out ${part}',
 			'search.tryDifferentTerm' => 'Try a different search term',
-			'search.searchYourMedia' => 'Search your media',
-			'search.enterTitleActorOrKeyword' => 'Enter a title, actor, or keyword',
 			'search.people' => 'People',
+			'search.ideas.comedies90s' => 'Comedies from the 90s',
+			'search.ideas.thrillersShort' => 'Thrillers under 2 hours',
+			'search.ideas.horrorUnseen' => 'Horror I haven’t seen',
+			'search.ideas.bestUnseen' => 'Best movies I haven’t seen',
+			'search.ideas.funnyShort' => 'Something funny under 100 minutes',
+			'search.ideas.scifiSeries' => 'Sci-fi series',
+			'search.ideas.cry' => 'Movies that make me cry',
+			'search.ideas.trueStories' => 'True stories',
+			'search.ideas.eighties' => 'Movies from the 80s',
+			'search.ideas.newMovies' => 'New movies',
+			'search.ideas.kids' => 'Movies for kids',
+			'search.ideas.animeUnseen' => 'Anime I haven’t seen',
+			'search.ideas.short' => 'Movies under 90 minutes',
+			'search.ideas.crimeSeries' => 'Crime series',
+			'search.ideas.romcoms' => 'Romantic comedies',
+			'search.ideas.war' => 'War movies',
+			'search.ideas.documentaries' => 'Documentaries',
+			'search.ideas.fantasy' => 'Fantasy movies',
+			'search.ideas.recentAction' => 'Action movies after 2015',
+			'search.ideas.old' => 'Movies before 1985',
+			'search.ideas.mysteries' => 'Mysteries under 2 hours',
+			'search.ideas.bestAnime' => 'The best anime',
+			'search.ideas.like' => ({required Object title}) => 'Something like ${title}',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Set Shortcut for ${actionName}',
 			'hotkeys.clearShortcut' => 'Clear shortcut',
 			'hotkeys.noShortcutSet' => 'No shortcut set',
@@ -10845,6 +11318,11 @@ extension on Translations {
 			'mediaMenu.rate' => 'Rate',
 			'mediaMenu.playFromBeginning' => 'Play from Beginning',
 			'mediaMenu.playVersion' => 'Play Version...',
+			'spoilers.show' => 'Show picture and description',
+			'spoilers.hide' => 'Blur again',
+			'spoilers.tapToSee' => 'Tap to see',
+			'spoilers.holdToSee' => 'Hidden so nothing gets spoiled. Hold OK to see it.',
+			'spoilers.hidden' => 'Description hidden to avoid spoilers',
 			'rateSheet.title' => 'Rate',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Favorite',
@@ -10928,7 +11406,7 @@ extension on Translations {
 			'videoControls.subtitleUnavailableFallback' => 'Selected subtitles could not be loaded — continuing without subtitles',
 			'videoControls.pipButton' => 'Picture-in-Picture mode',
 			'videoControls.aspectRatioButton' => 'Aspect ratio',
-			'videoControls.ambientLighting' => 'Ambient lighting',
+			'videoControls.ambientLighting' => 'Glow around the picture',
 			'videoControls.fullscreenButton' => 'Enter fullscreen',
 			'videoControls.exitFullscreenButton' => 'Exit fullscreen',
 			'videoControls.alwaysOnTopButton' => 'Always on top',
@@ -11079,6 +11557,8 @@ extension on Translations {
 			'mpvConfig.loadPreset' => 'Load',
 			'mpvConfig.deletePreset' => 'Delete',
 			'mpvConfig.presetSaved' => 'Preset saved',
+			_ => null,
+		} ?? switch (path) {
 			'mpvConfig.presetLoaded' => 'Preset loaded',
 			'mpvConfig.presetDeleted' => 'Preset deleted',
 			'mpvConfig.confirmDeletePreset' => 'Are you sure you want to delete this preset?',
@@ -11123,8 +11603,6 @@ extension on Translations {
 			'profiles.deleteProfileButton' => 'Delete profile',
 			'profiles.noConnectionsHint' => 'No connections — add one to use this profile.',
 			'profiles.noConnections' => 'No connections',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.plexHomeAccount' => 'Plex Home account',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex account: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
@@ -11593,6 +12071,8 @@ extension on Translations {
 			'explore.relation.sideStory' => 'Side story',
 			'explore.relation.spinOff' => 'Spin-off',
 			'explore.relation.alternativeVersion' => 'Alternative version',
+			_ => null,
+		} ?? switch (path) {
 			'explore.relation.summary' => 'Summary',
 			'explore.relation.parentStory' => 'Parent story',
 			'explore.relation.adaptation' => 'Adaptation',
@@ -11637,8 +12117,6 @@ extension on Translations {
 			'watchlist.import' => 'Import a list',
 			'watchlist.anime' => 'Anime',
 			'watchlist.onServer' => 'Ready to watch',
-			_ => null,
-		} ?? switch (path) {
 			'watchlist.notOnServer' => 'Not on the server yet',
 			'watchlist.availableNow' => 'On the server',
 			'watchlist.empty' => 'Your list is empty',
@@ -11725,6 +12203,41 @@ extension on Translations {
 			'requests.pileEmpty' => 'You have seen them all for now',
 			'requests.pileAgain' => 'Show the skipped ones again',
 			'requests.pileSurprise' => 'Something different',
+			'missingSeasons.title' => 'Missing seasons',
+			'missingSeasons.seasons' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} season', other: '${n} seasons', ), 
+			'missingSeasons.series' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} series', other: '${n} series', ), 
+			'missingSeasons.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} episode', other: '${n} episodes', ), 
+			'missingSeasons.summary' => ({required Object seasons, required Object series}) => '${seasons} missing from ${series}',
+			'missingSeasons.complete' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} series is complete.', other: '${n} series are complete.', ), 
+			'missingSeasons.allComplete' => 'Every series is complete',
+			'missingSeasons.allCompleteMessage' => 'No season is missing from the series on the server.',
+			'missingSeasons.allAsked' => 'Everything missing has been asked for',
+			'missingSeasons.looking' => 'Looking through your series',
+			'missingSeasons.progress' => ({required Object done, required Object total}) => '${done} of ${total}',
+			'missingSeasons.requestAll' => 'Request everything',
+			'missingSeasons.request' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Request ${n} season', other: 'Request ${n} seasons', ), 
+			'missingSeasons.asking' => ({required Object seasons}) => 'Asking for ${seasons}',
+			'missingSeasons.askingHint' => 'Changed your mind? Undo takes it all back.',
+			'missingSeasons.stop' => 'Stop',
+			'missingSeasons.have' => ({required Object have, required Object total}) => '${have} of ${total} seasons on the server',
+			'missingSeasons.missing' => ({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Season ${list} is missing', other: 'Seasons ${list} are missing', ), 
+			'missingSeasons.asked' => ({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Season ${list} was asked for', other: 'Seasons ${list} were asked for', ), 
+			'missingSeasons.failed' => ({required num n, required Object list}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'The request for season ${list} did not work', other: 'The requests for seasons ${list} did not work', ), 
+			'missingSeasons.and' => ({required Object a, required Object b}) => '${a} and ${b}',
+			'missingSeasons.range' => ({required Object a, required Object b}) => '${a} to ${b}',
+			'missingSeasons.stateMissing' => 'missing',
+			'missingSeasons.stateAsked' => 'asked for',
+			'missingSeasons.stateFailed' => 'the request did not work',
+			'missingSeasons.stateComing' => 'not out yet',
+			'missingSeasons.stateHere' => 'on the server',
+			'missingSeasons.statePartly' => ({required Object have, required Object total}) => '${have} of ${total} episodes',
+			'missingSeasons.leaveOut' => 'Leave this series out',
+			'missingSeasons.leftOut' => 'Left out',
+			'missingSeasons.bringBack' => 'Bring back',
+			'missingSeasons.again' => 'Look again',
+			'missingSeasons.unknown' => ({required Object names}) => 'Not recognised: ${names}',
+			'missingSeasons.done' => ({required Object seasons}) => '${seasons} asked for',
+			'missingSeasons.limited' => ({required Object seasons}) => 'You may not request more for now. ${seasons} asked for.',
 			'alerts.title' => 'New episodes',
 			'alerts.episode' => ({required Object code}) => 'New episode: ${code}',
 			'alerts.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} new episode', other: '${n} new episodes', ), 
@@ -12072,6 +12585,8 @@ extension on Translations {
 			'watchTogether.errors.forbidden' => 'Only the host can do that.',
 			'watchTogether.errors.notInRoom' => 'You\'re not in a room.',
 			'watchTogether.errors.alreadyInRoom' => 'You\'re already in a room.',
+			_ => null,
+		} ?? switch (path) {
 			'watchTogether.errors.resumeFailed' => 'Couldn\'t rejoin the room.',
 			'watchTogether.errors.unsupported' => 'The relay doesn\'t support this.',
 			'watchTogether.errors.generic' => 'Something went wrong. Try again.',
@@ -12151,8 +12666,6 @@ extension on Translations {
 			'downloads.keepSynced' => 'Keep synced',
 			'downloads.downloadOnce' => 'Download once',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Keep ${count} unwatched',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Edit sync rule',
 			'downloads.removeSyncRule' => 'Remove sync rule',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => 'Stop syncing "${title}"? Downloaded episodes will be kept.',
@@ -12586,6 +13099,8 @@ extension on Translations {
 			'services.deviceCode.codeCopied' => 'Code copied',
 			'services.oauthProxy.title' => ({required Object service}) => 'Sign in to ${service}',
 			'services.oauthProxy.body' => 'Scan this QR code or open the URL on any device.',
+			_ => null,
+		} ?? switch (path) {
 			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Open ${service} to sign in',
 			'services.pendingAuth.copyUrl' => 'Copy sign-in URL',
 			'services.pendingAuth.urlCopied' => 'URL copied',
@@ -12665,8 +13180,6 @@ extension on Translations {
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Open as ${name}',
 			'deepLinks.copy' => 'Copy',
 			'deepLinks.copied' => 'Link copied',
-			_ => null,
-		} ?? switch (path) {
 			'discord.browsing' => 'Choosing what to watch',
 			'discord.inRoom' => 'Watch Together',
 			'discord.waitingForFriends' => 'Waiting for friends to join',
@@ -12874,6 +13387,24 @@ extension on Translations {
 			'people.hoursThisWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'hour in the last 7 days', other: 'hours in the last 7 days', ), 
 			'people.showAll' => 'Show all',
 			'people.minutesThisWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'minute in the last 7 days', other: 'minutes in the last 7 days', ), 
+			'people.banner.title' => 'Moving banner',
+			'people.banner.add' => 'Add a moving banner',
+			'people.banner.hint' => 'A scene from a film or series, playing over and over at the top of your page.',
+			'people.banner.change' => 'Change',
+			'people.banner.remove' => 'Remove',
+			'people.banner.which' => 'Which title is it from?',
+			'people.banner.episode' => 'Which episode?',
+			'people.banner.scene' => 'Choose the scene',
+			'people.banner.whole' => 'The whole title',
+			'people.banner.minute' => 'Close up',
+			'people.banner.surprise' => 'Surprise me',
+			'people.banner.use' => 'Use this scene',
+			'people.banner.onComputer' => 'On a computer',
+			'people.banner.onPhone' => 'On a phone',
+			'people.banner.moveHint' => 'Drag the picture to choose what shows on a phone',
+			'people.banner.noScenes' => 'No scenes can be made from this title.',
+			'people.banner.other' => 'Choose another title',
+			'people.banner.from' => ({required Object title}) => 'Scene from ${title}',
 			'people.look.title' => 'Make it yours',
 			'people.look.open' => 'Make it yours',
 			'people.look.line' => 'A line about you',
@@ -12950,6 +13481,25 @@ extension on Translations {
 			'opening.silent' => 'Without sound',
 			'opening.off' => 'Off',
 			'opening.watch' => 'Watch the opening',
+			'handoff.playing' => ({required Object where}) => 'Playing ${where}',
+			'handoff.paused' => ({required Object where}) => 'Paused ${where}',
+			'handoff.stopped' => ({required Object where}) => 'You stopped ${where}',
+			'handoff.moved' => ({required Object where}) => 'Now ${where}',
+			'handoff.go' => ({required Object time}) => 'Carry on from ${time}',
+			'handoff.back' => 'Bring it back',
+			'handoff.failed' => 'This title could not be opened here.',
+			'handoff.setting' => 'Carry on from another device',
+			'handoff.settingDescription' => 'Stop on one device, and the next one you open offers to go on from the same second.',
+			'handoff.where.phone' => 'on your phone',
+			'handoff.where.tablet' => 'on your tablet',
+			'handoff.where.tv' => 'on the TV',
+			'handoff.where.pc' => 'on your PC',
+			'handoff.where.mac' => 'on your Mac',
+			'handoff.where.otherPhone' => 'on your other phone',
+			'handoff.where.otherTablet' => 'on your other tablet',
+			'handoff.where.otherTv' => 'on the other TV',
+			'handoff.where.otherPc' => 'on your other PC',
+			'handoff.where.otherMac' => 'on your other Mac',
 			_ => null,
 		};
 	}

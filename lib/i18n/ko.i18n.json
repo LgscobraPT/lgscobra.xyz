@@ -595,11 +595,52 @@
     "previewMutedText": "보조 텍스트는 이렇게 표시됩니다"
   },
   "search": {
-    "hint": "영화, 시리즈, 음악 등을 검색하세요...",
+    "hint": "제목, 인물 또는 아이디어",
+    "tryIt": "“${idea}” 검색해 보기",
+    "recent": "최근 검색",
+    "clearRecent": "지우기",
+    "removeRecent": "${name} 삭제",
+    "ideasTitle": "보고 싶은 것을 그대로 말해 보세요",
+    "wanted": "인기 있지만 아직 서버에 없는 작품",
+    "moreTitles": "다른 작품",
+    "closest": "가장 비슷한 결과",
+    "withPerson": "${name} 출연",
+    "alike": "${title}와(과) 비슷한 작품",
+    "decade": "${decade}년대",
+    "since": "${year}년부터",
+    "until": "${year}년까지",
+    "atMost": "${time} 이하",
+    "atLeast": "${time} 이상",
+    "unseen": "아직 안 본 작품",
+    "best": "높은 평점",
+    "takeOut": "${part} 빼기",
     "tryDifferentTerm": "다른 검색어를 시도해 보세요",
-    "searchYourMedia": "미디어 검색",
-    "enterTitleActorOrKeyword": "제목, 배우 또는 키워드를 입력하세요",
-    "people": "인물"
+    "people": "인물",
+    "ideas": {
+      "comedies90s": "",
+      "thrillersShort": "",
+      "horrorUnseen": "",
+      "bestUnseen": "",
+      "funnyShort": "",
+      "scifiSeries": "",
+      "cry": "",
+      "trueStories": "",
+      "eighties": "",
+      "newMovies": "",
+      "kids": "",
+      "animeUnseen": "",
+      "short": "",
+      "crimeSeries": "",
+      "romcoms": "",
+      "war": "",
+      "documentaries": "",
+      "fantasy": "",
+      "recentAction": "",
+      "old": "",
+      "mysteries": "",
+      "bestAnime": "",
+      "like": ""
+    }
   },
   "hotkeys": {
     "setShortcutFor": "${actionName}에 대한 단축키 설정",
@@ -798,6 +839,13 @@
     "playFromBeginning": "처음부터 재생",
     "playVersion": "버전 재생..."
   },
+  "spoilers": {
+    "show": "이미지와 설명 보기",
+    "hide": "다시 흐리게",
+    "tapToSee": "탭하여 보기",
+    "holdToSee": "스포일러 방지를 위해 숨겼습니다. 보려면 OK를 길게 누르세요.",
+    "hidden": "스포일러 방지를 위해 설명을 숨겼습니다"
+  },
   "rateSheet": {
     "title": "평가",
     "server": "서버",
@@ -890,7 +938,7 @@
     "subtitleUnavailableFallback": "선택한 자막을 불러올 수 없어 자막 없이 재생을 계속합니다",
     "pipButton": "픽처 인 픽처 모드",
     "aspectRatioButton": "화면비율",
-    "ambientLighting": "주변 조명",
+    "ambientLighting": "화면 주변의 빛",
     "fullscreenButton": "전체 화면",
     "exitFullscreenButton": "전체 화면 종료",
     "alwaysOnTopButton": "창 최상위 고정",
@@ -1800,6 +1848,67 @@
     "pileEmpty": "지금은 모두 확인했습니다",
     "pileAgain": "건너뛴 작품 다시 보기",
     "pileSurprise": "색다른 추천"
+  },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
   },
   "alerts": {
     "title": "",
@@ -3104,6 +3213,26 @@
     "minutesThisWeek": {
       "one": "",
       "other": ""
+    },
+    "banner": {
+      "title": "움직이는 배너",
+      "add": "움직이는 배너 추가",
+      "hint": "영화나 시리즈의 한 장면이 내 페이지 맨 위에서 계속 반복돼요.",
+      "change": "변경",
+      "remove": "제거",
+      "which": "어떤 작품의 장면인가요?",
+      "episode": "어떤 에피소드인가요?",
+      "scene": "장면 선택",
+      "whole": "작품 전체",
+      "minute": "가까이 보기",
+      "surprise": "아무거나 골라 줘",
+      "use": "이 장면 사용",
+      "onComputer": "컴퓨터에서",
+      "onPhone": "휴대폰에서",
+      "moveHint": "이미지를 드래그해 휴대폰에 보일 부분을 고르세요",
+      "noScenes": "이 작품으로는 장면을 만들 수 없어요.",
+      "other": "다른 작품 선택",
+      "from": "${title}의 한 장면"
     },
     "look": {
       "title": "",

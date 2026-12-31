@@ -13,6 +13,7 @@ import 'package:plezy/screens/video_player/widgets/player_prompt_overlays.dart';
 import 'package:plezy/services/pip_service.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/widgets/optimized_media_image.dart';
+import 'package:plezy/widgets/spoiler_veil.dart';
 import 'package:plezy/widgets/video_controls/player_chrome_controller.dart';
 import 'package:provider/provider.dart';
 import '../../test_helpers/media_items.dart';
@@ -318,13 +319,14 @@ void main() {
     }
 
     testWidgets('renders the still behind the prompt when a client can serve the thumb', (tester) async {
+      await SettingsService.instance.write(SettingsService.hideSpoilers, false);
       final servers = testMultiServer(clients: [_StubThumbClient()]);
 
       await tester.pumpWidget(pumpablePrompt(_thumbEpisode(), servers: servers.provider));
 
       expect(find.byType(OptimizedMediaImage), findsOneWidget);
       // Hide-spoilers is off, so the still is not blurred.
-      expect(find.byType(ImageFiltered), findsNothing);
+      expect(_blurOf(tester), 0);
       // The text card content is unchanged on top of the backdrop.
       expect(find.text('S1 E2 · Episode 2'), findsOneWidget);
       expect(find.text('Cancel'), findsOneWidget);
@@ -348,14 +350,13 @@ void main() {
       expect(find.text('S1 E2 · Episode 2'), findsOneWidget);
     });
 
-    testWidgets('blurs the unwatched still when hide-spoilers is on', (tester) async {
-      await SettingsService.instance.write(SettingsService.hideSpoilers, true);
+    testWidgets('blurs the unwatched still unless told otherwise', (tester) async {
       final servers = testMultiServer(clients: [_StubThumbClient()]);
 
       await tester.pumpWidget(pumpablePrompt(_thumbEpisode(), servers: servers.provider));
 
       expect(find.byType(OptimizedMediaImage), findsOneWidget);
-      expect(find.byType(ImageFiltered), findsOneWidget);
+      expect(_blurOf(tester), greaterThan(0));
     });
   });
 }
@@ -372,6 +373,8 @@ Widget _wrapPrompt(Widget child, {MultiServerProvider? servers}) {
   }
   return app;
 }
+
+double _blurOf(WidgetTester tester) => tester.renderObject<RenderSpoilerBlur>(find.byType(SpoilerBlur)).sigma.dx;
 
 AnimatedPositioned _promptPosition(WidgetTester tester) {
   return tester.widget<AnimatedPositioned>(find.byType(AnimatedPositioned));

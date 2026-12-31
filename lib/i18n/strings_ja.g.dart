@@ -54,6 +54,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$ja hotkeys = _Translations$hotkeys$ja._(_root);
 	@override late final _Translations$fileInfo$ja fileInfo = _Translations$fileInfo$ja._(_root);
 	@override late final _Translations$mediaMenu$ja mediaMenu = _Translations$mediaMenu$ja._(_root);
+	@override late final _Translations$spoilers$ja spoilers = _Translations$spoilers$ja._(_root);
 	@override late final _Translations$rateSheet$ja rateSheet = _Translations$rateSheet$ja._(_root);
 	@override late final _Translations$accessibility$ja accessibility = _Translations$accessibility$ja._(_root);
 	@override late final _Translations$tooltips$ja tooltips = _Translations$tooltips$ja._(_root);
@@ -100,6 +101,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$ja timePick = _Translations$timePick$ja._(_root);
 	@override late final _Translations$swipe$ja swipe = _Translations$swipe$ja._(_root);
 	@override late final _Translations$finishLine$ja finishLine = _Translations$finishLine$ja._(_root);
+	@override late final _Translations$people$ja people = _Translations$people$ja._(_root);
 	@override late final _Translations$opening$ja opening = _Translations$opening$ja._(_root);
 }
 
@@ -687,10 +689,26 @@ class _Translations$search$ja extends Translations$search$en {
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => '映画、番組、音楽を検索…';
+	@override String get hint => 'タイトル、人物、または気分';
+	@override String tryIt({required Object idea}) => '「${idea}」と入力してみる';
+	@override String get recent => '最近の検索';
+	@override String get clearRecent => '消去';
+	@override String removeRecent({required Object name}) => '${name}を削除';
+	@override String get ideasTitle => '見たい気分をそのまま入力してもOK';
+	@override String get wanted => '人気だがサーバーにまだない作品';
+	@override String get moreTitles => 'ほかの作品';
+	@override String get closest => '最も近いもの';
+	@override String withPerson({required Object name}) => '${name}の出演作';
+	@override String alike({required Object title}) => '${title}に似た作品';
+	@override String decade({required Object decade}) => '${decade}年代';
+	@override String since({required Object year}) => '${year}年以降';
+	@override String until({required Object year}) => '${year}年まで';
+	@override String atMost({required Object time}) => '${time}以内';
+	@override String atLeast({required Object time}) => '${time}以上';
+	@override String get unseen => '未視聴';
+	@override String get best => '高評価';
+	@override String takeOut({required Object part}) => '${part}を外す';
 	@override String get tryDifferentTerm => '別の検索語をお試しください';
-	@override String get searchYourMedia => 'メディアを検索';
-	@override String get enterTitleActorOrKeyword => 'タイトル、俳優、またはキーワードを入力';
 	@override String get people => '人物';
 }
 
@@ -882,6 +900,20 @@ class _Translations$mediaMenu$ja extends Translations$mediaMenu$en {
 	@override String get playVersion => 'バージョンを選んで再生…';
 }
 
+// Path: spoilers
+class _Translations$spoilers$ja extends Translations$spoilers$en {
+	_Translations$spoilers$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => '画像とあらすじを表示';
+	@override String get hide => 'もう一度ぼかす';
+	@override String get tapToSee => 'タップして表示';
+	@override String get holdToSee => 'ネタバレ防止のため非表示です。OKを長押しすると表示されます。';
+	@override String get hidden => 'ネタバレ防止のためあらすじを非表示にしています';
+}
+
 // Path: rateSheet
 class _Translations$rateSheet$ja extends Translations$rateSheet$en {
 	_Translations$rateSheet$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -1008,7 +1040,7 @@ class _Translations$videoControls$ja extends Translations$videoControls$en {
 	@override String get subtitleUnavailableFallback => '選択した字幕を読み込めませんでした — 字幕なしで再生を続けます';
 	@override String get pipButton => 'ピクチャーインピクチャーモード';
 	@override String get aspectRatioButton => 'アスペクト比';
-	@override String get ambientLighting => 'アンビエントライティング';
+	@override String get ambientLighting => '映像のまわりの光';
 	@override String get fullscreenButton => 'フルスクリーンに入る';
 	@override String get exitFullscreenButton => 'フルスクリーンを終了';
 	@override String get alwaysOnTopButton => '常に前面に表示';
@@ -2637,6 +2669,16 @@ class _Translations$finishLine$ja extends Translations$finishLine$en {
 	@override String get settingDescription => 'シリーズのページに、見終わる日と残り時間を表示します';
 }
 
+// Path: people
+class _Translations$people$ja extends Translations$people$en {
+	_Translations$people$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$ja banner = _Translations$people$banner$ja._(_root);
+}
+
 // Path: opening
 class _Translations$opening$ja extends Translations$opening$en {
 	_Translations$opening$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -3611,6 +3653,33 @@ class _Translations$finishLine$when$ja extends Translations$finishLine$when$en {
 	@override String get tomorrow => '明日';
 }
 
+// Path: people.banner
+class _Translations$people$banner$ja extends Translations$people$banner$en {
+	_Translations$people$banner$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '動くバナー';
+	@override String get add => '動くバナーを追加';
+	@override String get hint => '映画やシリーズのワンシーンを、あなたのページの一番上で繰り返し流します。';
+	@override String get change => '変更';
+	@override String get remove => '削除';
+	@override String get which => 'どの作品のシーン？';
+	@override String get episode => 'どのエピソード？';
+	@override String get scene => 'シーンを選ぶ';
+	@override String get whole => '作品全体';
+	@override String get minute => '拡大';
+	@override String get surprise => 'おまかせ';
+	@override String get use => 'このシーンを使う';
+	@override String get onComputer => 'パソコンの場合';
+	@override String get onPhone => 'スマホの場合';
+	@override String get moveHint => '画像をドラッグして、スマホに表示する部分を選びます';
+	@override String get noScenes => 'この作品からはシーンを作れません。';
+	@override String get other => '別の作品を選ぶ';
+	@override String from({required Object title}) => '「${title}」のシーン';
+}
+
 /// The flat map containing all translations for locale <ja>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -4160,10 +4229,26 @@ extension on TranslationsJa {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '残り${minutes}分',
 			'themeEditor.previewSwitch' => '自動再生',
 			'themeEditor.previewMutedText' => '補助テキストはこのように表示されます',
-			'search.hint' => '映画、番組、音楽を検索…',
+			'search.hint' => 'タイトル、人物、または気分',
+			'search.tryIt' => ({required Object idea}) => '「${idea}」と入力してみる',
+			'search.recent' => '最近の検索',
+			'search.clearRecent' => '消去',
+			'search.removeRecent' => ({required Object name}) => '${name}を削除',
+			'search.ideasTitle' => '見たい気分をそのまま入力してもOK',
+			'search.wanted' => '人気だがサーバーにまだない作品',
+			'search.moreTitles' => 'ほかの作品',
+			'search.closest' => '最も近いもの',
+			'search.withPerson' => ({required Object name}) => '${name}の出演作',
+			'search.alike' => ({required Object title}) => '${title}に似た作品',
+			'search.decade' => ({required Object decade}) => '${decade}年代',
+			'search.since' => ({required Object year}) => '${year}年以降',
+			'search.until' => ({required Object year}) => '${year}年まで',
+			'search.atMost' => ({required Object time}) => '${time}以内',
+			'search.atLeast' => ({required Object time}) => '${time}以上',
+			'search.unseen' => '未視聴',
+			'search.best' => '高評価',
+			'search.takeOut' => ({required Object part}) => '${part}を外す',
 			'search.tryDifferentTerm' => '別の検索語をお試しください',
-			'search.searchYourMedia' => 'メディアを検索',
-			'search.enterTitleActorOrKeyword' => 'タイトル、俳優、またはキーワードを入力',
 			'search.people' => '人物',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName}のショートカットを設定',
 			'hotkeys.clearShortcut' => 'ショートカットをクリア',
@@ -4344,6 +4429,11 @@ extension on TranslationsJa {
 			'mediaMenu.rate' => '評価',
 			'mediaMenu.playFromBeginning' => '最初から再生',
 			'mediaMenu.playVersion' => 'バージョンを選んで再生…',
+			'spoilers.show' => '画像とあらすじを表示',
+			'spoilers.hide' => 'もう一度ぼかす',
+			'spoilers.tapToSee' => 'タップして表示',
+			'spoilers.holdToSee' => 'ネタバレ防止のため非表示です。OKを長押しすると表示されます。',
+			'spoilers.hidden' => 'ネタバレ防止のためあらすじを非表示にしています',
 			'rateSheet.title' => '評価',
 			'rateSheet.server' => 'サーバー',
 			'rateSheet.favorite' => 'お気に入り',
@@ -4427,7 +4517,7 @@ extension on TranslationsJa {
 			'videoControls.subtitleUnavailableFallback' => '選択した字幕を読み込めませんでした — 字幕なしで再生を続けます',
 			'videoControls.pipButton' => 'ピクチャーインピクチャーモード',
 			'videoControls.aspectRatioButton' => 'アスペクト比',
-			'videoControls.ambientLighting' => 'アンビエントライティング',
+			'videoControls.ambientLighting' => '映像のまわりの光',
 			'videoControls.fullscreenButton' => 'フルスクリーンに入る',
 			'videoControls.exitFullscreenButton' => 'フルスクリーンを終了',
 			'videoControls.alwaysOnTopButton' => '常に前面に表示',
@@ -4624,6 +4714,8 @@ extension on TranslationsJa {
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account}経由の${user}',
 			'profiles.connectionDefault' => 'デフォルト',
 			'profiles.connectionAs' => ({required Object displayName}) => '${displayName}として',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'デフォルトに設定',
 			'profiles.removeConnection' => '削除',
 			'profiles.profileRenamed' => 'プロフィール名を変更しました。',
@@ -4645,8 +4737,6 @@ extension on TranslationsJa {
 			'profiles.continueButton' => '続ける',
 			'profiles.pinsDontMatch' => 'PINが一致しません',
 			'profiles.tokenIdentityMismatch' => 'Plexプロフィールのトークンから予期しないサーバーが特定されました',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => '接続',
 			'connections.addConnection' => '接続を追加',
 			'connections.addConnectionSubtitleNoProfile' => 'Plexでサインインするか、JellyfinまたはEmbyサーバーに接続',
@@ -5138,6 +5228,8 @@ extension on TranslationsJa {
 			'liveTv.whatsOn' => '放送中',
 			'liveTv.watchChannel' => 'チャンネルを視聴',
 			'liveTv.favorites' => 'お気に入り',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'お気に入りを並べ替え',
 			'liveTv.noFavoriteChannels' => 'お気に入りのチャンネルがありません',
 			'liveTv.noFavoriteChannelsHint' => 'すべてのチャンネルを表示し、チャンネルを長押ししてお気に入りに追加してください。',
@@ -5159,8 +5251,6 @@ extension on TranslationsJa {
 			'liveTv.noScheduledRecordings' => '予約された録画はありません',
 			'liveTv.manageRecording' => '録画を管理',
 			'liveTv.cancelRecording' => '録画をキャンセル',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'この録画をキャンセルしますか？',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title}は録画されなくなります。',
 			'liveTv.deleteRule' => 'ルールを削除',
@@ -5652,6 +5742,8 @@ extension on TranslationsJa {
 			'videoSettings.audioOutputSurround' => 'サラウンド',
 			'videoSettings.audioOutputSpatial' => '空間オーディオ',
 			'videoSettings.audioOutputStereo' => 'ステレオ',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'ラウドネス正規化',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '音声をPCMにデコードします。オンの間はパススルーがオフになります',
 			'videoSettings.on' => 'オン',
@@ -5673,8 +5765,6 @@ extension on TranslationsJa {
 			'performanceOverlay.tunneling' => 'トンネリング',
 			'performanceOverlay.passthrough' => 'パススルー',
 			'performanceOverlay.aspect' => 'アスペクト',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => '回転',
 			'performanceOverlay.dvSource' => 'DV ソース',
 			'performanceOverlay.dvPath' => 'DV パス',
@@ -6048,6 +6138,24 @@ extension on TranslationsJa {
 			'finishLine.usualPace' => '自分のペースに戻す',
 			'finishLine.setting' => 'シリーズを見終わる日',
 			'finishLine.settingDescription' => 'シリーズのページに、見終わる日と残り時間を表示します',
+			'people.banner.title' => '動くバナー',
+			'people.banner.add' => '動くバナーを追加',
+			'people.banner.hint' => '映画やシリーズのワンシーンを、あなたのページの一番上で繰り返し流します。',
+			'people.banner.change' => '変更',
+			'people.banner.remove' => '削除',
+			'people.banner.which' => 'どの作品のシーン？',
+			'people.banner.episode' => 'どのエピソード？',
+			'people.banner.scene' => 'シーンを選ぶ',
+			'people.banner.whole' => '作品全体',
+			'people.banner.minute' => '拡大',
+			'people.banner.surprise' => 'おまかせ',
+			'people.banner.use' => 'このシーンを使う',
+			'people.banner.onComputer' => 'パソコンの場合',
+			'people.banner.onPhone' => 'スマホの場合',
+			'people.banner.moveHint' => '画像をドラッグして、スマホに表示する部分を選びます',
+			'people.banner.noScenes' => 'この作品からはシーンを作れません。',
+			'people.banner.other' => '別の作品を選ぶ',
+			'people.banner.from' => ({required Object title}) => '「${title}」のシーン',
 			'opening.title' => 'オープニング',
 			'opening.withSound' => '音声あり',
 			'opening.silent' => '音声なし',

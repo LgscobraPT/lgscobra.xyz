@@ -42,6 +42,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
       _lastVideoLayoutSize = pendingSize;
       _lastVideoLayoutPlayer = currentPlayer;
       _videoFilterManager?.updatePlayerSize(pendingSize);
+      unawaited(_visualEffects.syncAmbientLighting());
       unawaited(currentPlayer.updateFrame());
     });
   }
@@ -211,7 +212,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
             if (nextZoomScale == filterManager.zoomScale) return;
 
             _pinchZoomChanged = true;
-            _ambientLightingService?.disable();
+            unawaited(_ambientLightingService?.disable());
           }
 
           filterManager.setZoomScale(nextZoomScale);
@@ -288,73 +289,81 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                     return Video(
                       player: player!,
                       hasFirstFrame: _firstFrame.uiReady,
-                      controls: (context) => PlexVideoControls(
-                        player: player!,
-                        volumeController: _volumeController!,
-                        metadata: _currentMetadata,
-                        onNext: onNext,
-                        onPrevious: onPrevious,
-                        availableVersions: _availableVersions,
-                        selectedMediaIndex: _effectiveSelectedMediaIndex,
-                        selectedQualityPreset: _selectedQualityPreset,
-                        serverSupportsTranscoding: _serverSupportsTranscoding,
-                        isTranscoding: _isTranscoding,
-                        isOfflinePlayback: _isOfflinePlayback,
-                        sourceAudioTracks: sourceAudioTracks,
-                        selectedAudioStreamId: _selectedAudioStreamId,
-                        sourceSubtitleTracks: sourceSubtitleTracks,
-                        selectedSubtitleChoice: _selectedSourceSubtitleChoiceForControls(sourceSubtitleTracks),
-                        selectedSecondarySubtitleStreamId: _playbackSession?.subtitleSelection.secondarySourceStreamId,
-                        sourceSubtitleSidecars: sourceSubtitleSidecars,
-                        sourcePartId: _currentMediaInfo?.partId,
-                        onPlaybackSourceChanged: _switchPlaybackSource,
-                        onTogglePIPMode: _togglePIPMode,
-                        boxFitMode: _videoFilterManager?.boxFitMode ?? 0,
-                        videoZoomScale: _videoFilterManager?.zoomScale ?? 1.0,
-                        onBoxFitModeChanged: _visualEffects.chooseBoxFitMode,
-                        onVideoZoomChanged: _visualEffects.setZoom,
-                        onZoomIn: _visualEffects.zoomIn,
-                        onZoomOut: _visualEffects.zoomOut,
-                        onResetVideoZoom: _visualEffects.resetZoom,
-                        onCycleAudioTrack: _cycleAudioTrack,
-                        onCycleSubtitleTrack: _cycleSubtitleTrack,
-                        onAudioTrackChanged: _onAudioTrackChanged,
-                        onSubtitleTrackChanged: _onSubtitleTrackChanged,
-                        onSecondarySubtitleTrackChanged: _onSecondarySubtitleTrackChanged,
-                        onSeekRequested: _seekPlayback,
-                        aimSeek: _aimSeek,
-                        onTimelineHover: _warmSeek,
-                        onRateRequested: _setPlaybackRate,
-                        onPlayPauseRequested: _handleControlsTransport,
-                        onBack: () => unawaited(_leaveByChoice()),
-                        onReachedEnd: canEndItem
-                            ? ({required skipAutoPlayCountdown}) =>
-                                  unawaited(_finishItem(skipAutoPlayCountdown: skipAutoPlayCountdown))
-                            : null,
-                        canControl: authority.canControlPlayback,
-                        canNavigateMediaItems: authority.canNavigateMediaItems,
-                        hasFirstFrame: _firstFrame.uiReady,
-                        playNextFocusNode: _episode.showPlayNextDialog ? _playNextConfirmFocusNode : null,
-                        playbackPromptOpen: _showStillWatchingPrompt,
-                        chromeController: _chromeController,
-                        shaderService: _shaderService,
-                        // ignore: no-empty-block - state update triggers rebuild to reflect shader change
-                        onShaderChanged: () => _setPlayerState(() {}),
-                        thumbnailDataBuilder: _scrubPreviewSource?.isAvailable == true ? _pictureAt : null,
-                        isLive: widget.isLive,
-                        liveChannelName: _live.channelName,
-                        captureBuffer: _live.captureBuffer,
-                        isAtLiveEdge: _live.atLiveEdge,
-                        liveEpochForPosition: widget.isLive ? _liveEpochForPosition : null,
-                        onLiveSeek: _live.captureBuffer != null ? _seekLiveToEpoch : null,
-                        onLiveSeekBy: _live.captureBuffer != null ? _liveSeek.seekBy : null,
-                        onJumpToLive: _live.captureBuffer != null && !_live.atLiveEdge ? _jumpToLiveEdge : null,
-                        isAmbientLightingEnabled: _ambientLightingService?.isEnabled ?? false,
-                        onToggleAmbientLighting: _ambientLightingService?.isSupported == true
-                            ? _visualEffects.toggleAmbientLighting
-                            : null,
-                        toastController: _toastController,
-                        pauseScreen: _pauseScreen,
+                      controls: (context) => Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          if (_ambientLightingService?.paintedAspect case final aspect?)
+                            FilmGlow(player: player!, aspect: aspect),
+                          PlexVideoControls(
+                            player: player!,
+                            volumeController: _volumeController!,
+                            metadata: _currentMetadata,
+                            onNext: onNext,
+                            onPrevious: onPrevious,
+                            availableVersions: _availableVersions,
+                            selectedMediaIndex: _effectiveSelectedMediaIndex,
+                            selectedQualityPreset: _selectedQualityPreset,
+                            serverSupportsTranscoding: _serverSupportsTranscoding,
+                            isTranscoding: _isTranscoding,
+                            isOfflinePlayback: _isOfflinePlayback,
+                            sourceAudioTracks: sourceAudioTracks,
+                            selectedAudioStreamId: _selectedAudioStreamId,
+                            sourceSubtitleTracks: sourceSubtitleTracks,
+                            selectedSubtitleChoice: _selectedSourceSubtitleChoiceForControls(sourceSubtitleTracks),
+                            selectedSecondarySubtitleStreamId:
+                                _playbackSession?.subtitleSelection.secondarySourceStreamId,
+                            sourceSubtitleSidecars: sourceSubtitleSidecars,
+                            sourcePartId: _currentMediaInfo?.partId,
+                            onPlaybackSourceChanged: _switchPlaybackSource,
+                            onTogglePIPMode: _togglePIPMode,
+                            boxFitMode: _videoFilterManager?.boxFitMode ?? 0,
+                            videoZoomScale: _videoFilterManager?.zoomScale ?? 1.0,
+                            onBoxFitModeChanged: _visualEffects.chooseBoxFitMode,
+                            onVideoZoomChanged: _visualEffects.setZoom,
+                            onZoomIn: _visualEffects.zoomIn,
+                            onZoomOut: _visualEffects.zoomOut,
+                            onResetVideoZoom: _visualEffects.resetZoom,
+                            onCycleAudioTrack: _cycleAudioTrack,
+                            onCycleSubtitleTrack: _cycleSubtitleTrack,
+                            onAudioTrackChanged: _onAudioTrackChanged,
+                            onSubtitleTrackChanged: _onSubtitleTrackChanged,
+                            onSecondarySubtitleTrackChanged: _onSecondarySubtitleTrackChanged,
+                            onSeekRequested: _seekPlayback,
+                            aimSeek: _aimSeek,
+                            onTimelineHover: _warmSeek,
+                            onRateRequested: _setPlaybackRate,
+                            onPlayPauseRequested: _handleControlsTransport,
+                            onBack: () => unawaited(_leaveByChoice()),
+                            onReachedEnd: canEndItem
+                                ? ({required skipAutoPlayCountdown}) =>
+                                      unawaited(_finishItem(skipAutoPlayCountdown: skipAutoPlayCountdown))
+                                : null,
+                            canControl: authority.canControlPlayback,
+                            canNavigateMediaItems: authority.canNavigateMediaItems,
+                            hasFirstFrame: _firstFrame.uiReady,
+                            playNextFocusNode: _episode.showPlayNextDialog ? _playNextConfirmFocusNode : null,
+                            playbackPromptOpen: _showStillWatchingPrompt,
+                            chromeController: _chromeController,
+                            shaderService: _shaderService,
+                            // ignore: no-empty-block - state update triggers rebuild to reflect shader change
+                            onShaderChanged: () => _setPlayerState(() {}),
+                            thumbnailDataBuilder: _scrubPreviewSource?.isAvailable == true ? _pictureAt : null,
+                            isLive: widget.isLive,
+                            liveChannelName: _live.channelName,
+                            captureBuffer: _live.captureBuffer,
+                            isAtLiveEdge: _live.atLiveEdge,
+                            liveEpochForPosition: widget.isLive ? _liveEpochForPosition : null,
+                            onLiveSeek: _live.captureBuffer != null ? _seekLiveToEpoch : null,
+                            onLiveSeekBy: _live.captureBuffer != null ? _liveSeek.seekBy : null,
+                            onJumpToLive: _live.captureBuffer != null && !_live.atLiveEdge ? _jumpToLiveEdge : null,
+                            isAmbientLightingEnabled: _visualEffects.wantsAmbientLighting,
+                            onToggleAmbientLighting: _ambientLightingService?.isSupported == true
+                                ? _visualEffects.toggleAmbientLighting
+                                : null,
+                            toastController: _toastController,
+                            pauseScreen: _pauseScreen,
+                          ),
+                        ],
                       ),
                     );
                   },

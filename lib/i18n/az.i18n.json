@@ -595,11 +595,52 @@
     "previewMutedText": "Köməkçi mətn belə görünür"
   },
   "search": {
-    "hint": "Kino, serial, musiqi axtar...",
+    "hint": "Ad, şəxs və ya ideya",
+    "tryIt": "“${idea}” yoxlayın",
+    "recent": "Son axtarışlar",
+    "clearRecent": "Təmizlə",
+    "removeRecent": "${name} sil",
+    "ideasTitle": "Və ya sadəcə nə istədiyinizi deyin",
+    "wanted": "Populyardır, amma hələ serverdə yoxdur",
+    "moreTitles": "Digər adlar",
+    "closest": "Ən yaxın olanlar",
+    "withPerson": "${name} ilə",
+    "alike": "${title} kimi",
+    "decade": "${decade}-cı illər",
+    "since": "${year} ilindən",
+    "until": "${year} ilinədək",
+    "atMost": "Ən çox ${time}",
+    "atLeast": "${time} üzərində",
+    "unseen": "Hələ baxılmayıb",
+    "best": "Yüksək qiymətli",
+    "takeOut": "${part} çıxar",
     "tryDifferentTerm": "Fərqli axtarış sözü cəhd edin",
-    "searchYourMedia": "Mediyanızda axtarın",
-    "enterTitleActorOrKeyword": "Ad, aktyor və ya açar söz daxil edin",
-    "people": "Şəxslər"
+    "people": "Şəxslər",
+    "ideas": {
+      "comedies90s": "",
+      "thrillersShort": "",
+      "horrorUnseen": "",
+      "bestUnseen": "",
+      "funnyShort": "",
+      "scifiSeries": "",
+      "cry": "",
+      "trueStories": "",
+      "eighties": "",
+      "newMovies": "",
+      "kids": "",
+      "animeUnseen": "",
+      "short": "",
+      "crimeSeries": "",
+      "romcoms": "",
+      "war": "",
+      "documentaries": "",
+      "fantasy": "",
+      "recentAction": "",
+      "old": "",
+      "mysteries": "",
+      "bestAnime": "",
+      "like": ""
+    }
   },
   "hotkeys": {
     "setShortcutFor": "${actionName} üçün qısayol təyin et",
@@ -798,6 +839,13 @@
     "playFromBeginning": "Əvvəldən oynat",
     "playVersion": "Versiyanı oynat..."
   },
+  "spoilers": {
+    "show": "Şəkli və təsviri göstər",
+    "hide": "Yenidən bulanıqlaşdır",
+    "tapToSee": "Görmək üçün toxunun",
+    "holdToSee": "Sürprizi pozmamaq üçün gizlədilib. Görmək üçün OK düyməsini basılı saxlayın.",
+    "hidden": "Təsvir spoylerlərə görə gizlədilib"
+  },
   "rateSheet": {
     "title": "Qiymətləndir",
     "server": "Server",
@@ -890,7 +938,7 @@
     "subtitleUnavailableFallback": "Seçilmiş altyazı yüklənə bilmədi — altyazısız davam edilir",
     "pipButton": "Pəncərə daxilində pəncərə rejimi",
     "aspectRatioButton": "Tərəf nisbəti",
-    "ambientLighting": "Ətraf işıqlandırması",
+    "ambientLighting": "Görüntünün ətrafında işıq",
     "fullscreenButton": "Tam ekrana keç",
     "exitFullscreenButton": "Tam ekrandan çıx",
     "alwaysOnTopButton": "Həmişə üstə",
@@ -1800,6 +1848,67 @@
     "pileEmpty": "Hələlik hamısını gördün",
     "pileAgain": "Keçilənləri yenidən göstər",
     "pileSurprise": "Fərqli bir şey"
+  },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
   },
   "alerts": {
     "title": "",
@@ -3104,6 +3213,26 @@
     "minutesThisWeek": {
       "one": "",
       "other": ""
+    },
+    "banner": {
+      "title": "Hərəkətli banner",
+      "add": "Hərəkətli banner əlavə et",
+      "hint": "Səhifənin yuxarısında təkrar-təkrar oynayan film və ya serial səhnəsi.",
+      "change": "Dəyiş",
+      "remove": "Sil",
+      "which": "Hansı filmdən və ya serialdan?",
+      "episode": "Hansı epizoddan?",
+      "scene": "Səhnəni seç",
+      "whole": "Bütövlükdə",
+      "minute": "Yaxından",
+      "surprise": "Məni təəccübləndir",
+      "use": "Bu səhnəni istifadə et",
+      "onComputer": "Kompüterdə",
+      "onPhone": "Telefonda",
+      "moveHint": "Telefonda nəyin görünəcəyini seçmək üçün şəkli sürüşdür",
+      "noScenes": "Buradan səhnə hazırlamaq mümkün deyil.",
+      "other": "Başqasını seç",
+      "from": "Səhnə: ${title}"
     },
     "look": {
       "title": "",

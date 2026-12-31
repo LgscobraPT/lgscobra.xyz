@@ -54,6 +54,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$kk hotkeys = _Translations$hotkeys$kk._(_root);
 	@override late final _Translations$fileInfo$kk fileInfo = _Translations$fileInfo$kk._(_root);
 	@override late final _Translations$mediaMenu$kk mediaMenu = _Translations$mediaMenu$kk._(_root);
+	@override late final _Translations$spoilers$kk spoilers = _Translations$spoilers$kk._(_root);
 	@override late final _Translations$rateSheet$kk rateSheet = _Translations$rateSheet$kk._(_root);
 	@override late final _Translations$accessibility$kk accessibility = _Translations$accessibility$kk._(_root);
 	@override late final _Translations$tooltips$kk tooltips = _Translations$tooltips$kk._(_root);
@@ -100,6 +101,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$kk timePick = _Translations$timePick$kk._(_root);
 	@override late final _Translations$swipe$kk swipe = _Translations$swipe$kk._(_root);
 	@override late final _Translations$finishLine$kk finishLine = _Translations$finishLine$kk._(_root);
+	@override late final _Translations$people$kk people = _Translations$people$kk._(_root);
 	@override late final _Translations$opening$kk opening = _Translations$opening$kk._(_root);
 }
 
@@ -687,10 +689,26 @@ class _Translations$search$kk extends Translations$search$en {
 	final TranslationsKk _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Фильмдер, сериалдар, музыка іздеу...';
+	@override String get hint => 'Атауы, адам немесе ой';
+	@override String tryIt({required Object idea}) => '«${idea}» деп көріңіз';
+	@override String get recent => 'Соңғы іздеулер';
+	@override String get clearRecent => 'Тазалау';
+	@override String removeRecent({required Object name}) => '${name} жою';
+	@override String get ideasTitle => 'Немесе не көргіңіз келетінін айтыңыз';
+	@override String get wanted => 'Танымал, бірақ серверде әлі жоқ';
+	@override String get moreTitles => 'Басқа атаулар';
+	@override String get closest => 'Ең жақыны';
+	@override String withPerson({required Object name}) => '${name} қатысуымен';
+	@override String alike({required Object title}) => '${title} сияқты';
+	@override String decade({required Object decade}) => '${decade}-жылдар';
+	@override String since({required Object year}) => '${year} жылдан';
+	@override String until({required Object year}) => '${year} жылға дейін';
+	@override String atMost({required Object time}) => '${time} дейін';
+	@override String atLeast({required Object time}) => '${time} артық';
+	@override String get unseen => 'Әлі көрілмеген';
+	@override String get best => 'Жоғары бағаланған';
+	@override String takeOut({required Object part}) => '${part} алып тастау';
 	@override String get tryDifferentTerm => 'Басқа іздеу сөзін байқап көріңіз';
-	@override String get searchYourMedia => 'Медиафайлдардан іздеу';
-	@override String get enterTitleActorOrKeyword => 'Атауын, актерді немесе кілт сөзді енгізіңіз';
 	@override String get people => 'Адамдар';
 }
 
@@ -885,6 +903,20 @@ class _Translations$mediaMenu$kk extends Translations$mediaMenu$en {
 	@override String get playVersion => 'Нұсқаны ойнату...';
 }
 
+// Path: spoilers
+class _Translations$spoilers$kk extends Translations$spoilers$en {
+	_Translations$spoilers$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Сурет пен сипаттаманы көрсету';
+	@override String get hide => 'Қайта бұлдырату';
+	@override String get tapToSee => 'Көру үшін түртіңіз';
+	@override String get holdToSee => 'Ештеңе ашылып қалмас үшін жасырылған. Көру үшін OK түймесін басып тұрыңыз.';
+	@override String get hidden => 'Спойлер болмас үшін сипаттама жасырылған';
+}
+
 // Path: rateSheet
 class _Translations$rateSheet$kk extends Translations$rateSheet$en {
 	_Translations$rateSheet$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -1011,7 +1043,7 @@ class _Translations$videoControls$kk extends Translations$videoControls$en {
 	@override String get subtitleUnavailableFallback => 'Таңдалған субтитрлерді жүктеу мүмкін болмады — субтитрсіз жалғасады';
 	@override String get pipButton => 'Суреттегі сурет режимі';
 	@override String get aspectRatioButton => 'Тараптар қатынасы';
-	@override String get ambientLighting => 'Фондық жарықтандыру';
+	@override String get ambientLighting => 'Сурет айналасындағы жарық';
 	@override String get fullscreenButton => 'Толық экранға өту';
 	@override String get exitFullscreenButton => 'Толық экраннан шығу';
 	@override String get alwaysOnTopButton => 'Әрдайым үстінде';
@@ -2652,6 +2684,16 @@ class _Translations$finishLine$kk extends Translations$finishLine$en {
 	@override String get settingDescription => 'Сериал бетінде оны қашан аяқтайтыныңды және қанша қалғанын көрсету';
 }
 
+// Path: people
+class _Translations$people$kk extends Translations$people$en {
+	_Translations$people$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$kk banner = _Translations$people$banner$kk._(_root);
+}
+
 // Path: opening
 class _Translations$opening$kk extends Translations$opening$en {
 	_Translations$opening$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -3628,6 +3670,33 @@ class _Translations$finishLine$when$kk extends Translations$finishLine$when$en {
 	@override String get tomorrow => 'ертең';
 }
 
+// Path: people.banner
+class _Translations$people$banner$kk extends Translations$people$banner$en {
+	_Translations$people$banner$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Қозғалмалы баннер';
+	@override String get add => 'Қозғалмалы баннер қосу';
+	@override String get hint => 'Бетіңіздің жоғарғы жағында қайталана беретін фильм не сериал көрінісі.';
+	@override String get change => 'Өзгерту';
+	@override String get remove => 'Алып тастау';
+	@override String get which => 'Қай фильмнен не сериалдан?';
+	@override String get episode => 'Қай эпизодтан?';
+	@override String get scene => 'Көріністі таңдаңыз';
+	@override String get whole => 'Басынан аяғына дейін';
+	@override String get minute => 'Жақыннан';
+	@override String get surprise => 'Мені таңғалдыр';
+	@override String get use => 'Осы көріністі пайдалану';
+	@override String get onComputer => 'Компьютерде';
+	@override String get onPhone => 'Телефонда';
+	@override String get moveHint => 'Телефонда не көрінетінін таңдау үшін суретті сүйреңіз';
+	@override String get noScenes => 'Бұдан көріністер жасау мүмкін емес.';
+	@override String get other => 'Басқасын таңдау';
+	@override String from({required Object title}) => 'Көрініс: ${title}';
+}
+
 /// The flat map containing all translations for locale <kk>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -4177,10 +4246,26 @@ extension on TranslationsKk {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} мин қалды',
 			'themeEditor.previewSwitch' => 'Автоойнату',
 			'themeEditor.previewMutedText' => 'Қосалқы мәтін осылай көрінеді',
-			'search.hint' => 'Фильмдер, сериалдар, музыка іздеу...',
+			'search.hint' => 'Атауы, адам немесе ой',
+			'search.tryIt' => ({required Object idea}) => '«${idea}» деп көріңіз',
+			'search.recent' => 'Соңғы іздеулер',
+			'search.clearRecent' => 'Тазалау',
+			'search.removeRecent' => ({required Object name}) => '${name} жою',
+			'search.ideasTitle' => 'Немесе не көргіңіз келетінін айтыңыз',
+			'search.wanted' => 'Танымал, бірақ серверде әлі жоқ',
+			'search.moreTitles' => 'Басқа атаулар',
+			'search.closest' => 'Ең жақыны',
+			'search.withPerson' => ({required Object name}) => '${name} қатысуымен',
+			'search.alike' => ({required Object title}) => '${title} сияқты',
+			'search.decade' => ({required Object decade}) => '${decade}-жылдар',
+			'search.since' => ({required Object year}) => '${year} жылдан',
+			'search.until' => ({required Object year}) => '${year} жылға дейін',
+			'search.atMost' => ({required Object time}) => '${time} дейін',
+			'search.atLeast' => ({required Object time}) => '${time} артық',
+			'search.unseen' => 'Әлі көрілмеген',
+			'search.best' => 'Жоғары бағаланған',
+			'search.takeOut' => ({required Object part}) => '${part} алып тастау',
 			'search.tryDifferentTerm' => 'Басқа іздеу сөзін байқап көріңіз',
-			'search.searchYourMedia' => 'Медиафайлдардан іздеу',
-			'search.enterTitleActorOrKeyword' => 'Атауын, актерді немесе кілт сөзді енгізіңіз',
 			'search.people' => 'Адамдар',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => '${actionName} үшін пернелер тіркесін орнату',
 			'hotkeys.clearShortcut' => 'Тіркесті тазалау',
@@ -4361,6 +4446,11 @@ extension on TranslationsKk {
 			'mediaMenu.rate' => 'Бағалау',
 			'mediaMenu.playFromBeginning' => 'Басынан бастап ойнату',
 			'mediaMenu.playVersion' => 'Нұсқаны ойнату...',
+			'spoilers.show' => 'Сурет пен сипаттаманы көрсету',
+			'spoilers.hide' => 'Қайта бұлдырату',
+			'spoilers.tapToSee' => 'Көру үшін түртіңіз',
+			'spoilers.holdToSee' => 'Ештеңе ашылып қалмас үшін жасырылған. Көру үшін OK түймесін басып тұрыңыз.',
+			'spoilers.hidden' => 'Спойлер болмас үшін сипаттама жасырылған',
 			'rateSheet.title' => 'Бағалау',
 			'rateSheet.server' => 'Сервер',
 			'rateSheet.favorite' => 'Таңдаулы',
@@ -4444,7 +4534,7 @@ extension on TranslationsKk {
 			'videoControls.subtitleUnavailableFallback' => 'Таңдалған субтитрлерді жүктеу мүмкін болмады — субтитрсіз жалғасады',
 			'videoControls.pipButton' => 'Суреттегі сурет режимі',
 			'videoControls.aspectRatioButton' => 'Тараптар қатынасы',
-			'videoControls.ambientLighting' => 'Фондық жарықтандыру',
+			'videoControls.ambientLighting' => 'Сурет айналасындағы жарық',
 			'videoControls.fullscreenButton' => 'Толық экранға өту',
 			'videoControls.exitFullscreenButton' => 'Толық экраннан шығу',
 			'videoControls.alwaysOnTopButton' => 'Әрдайым үстінде',
@@ -4641,6 +4731,8 @@ extension on TranslationsKk {
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} арқылы ${user}',
 			'profiles.connectionDefault' => 'Әдепкі',
 			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} ретінде',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'Әдепкі ету',
 			'profiles.removeConnection' => 'Өшіру',
 			'profiles.profileRenamed' => 'Профиль атауы өзгертілді.',
@@ -4662,8 +4754,6 @@ extension on TranslationsKk {
 			'profiles.continueButton' => 'Жалғастыру',
 			'profiles.pinsDontMatch' => 'PIN кодтар сәйкес келмейді',
 			'profiles.tokenIdentityMismatch' => 'Plex профилінің токені күтілмеген серверді анықтады',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Қосылымдар',
 			'connections.addConnection' => 'Қосылым қосу',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex арқылы кіріңіз немесе Jellyfin не Emby серверіне қосылыңыз',
@@ -5155,6 +5245,8 @@ extension on TranslationsKk {
 			'liveTv.whatsOn' => 'Қазір не болып жатыр?',
 			'liveTv.watchChannel' => 'Арнаны көру',
 			'liveTv.favorites' => 'Таңдаулылар',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'Таңдаулыларды қайта реттеу',
 			'liveTv.noFavoriteChannels' => 'Таңдаулы арналар жоқ',
 			'liveTv.noFavoriteChannelsHint' => 'Барлық арнаны көрсетіп, таңдаулыларға қосу үшін арнаны ұзақ басып тұрыңыз.',
@@ -5176,8 +5268,6 @@ extension on TranslationsKk {
 			'liveTv.noScheduledRecordings' => 'Жоспарланған жазбалар жоқ',
 			'liveTv.manageRecording' => 'Жазбаны басқару',
 			'liveTv.cancelRecording' => 'Жазудан бас тарту',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Жазу тоқтатылсын ба?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} енді жазылмайды.',
 			'liveTv.deleteRule' => 'Ережені өшіру',
@@ -5669,6 +5759,8 @@ extension on TranslationsKk {
 			'videoSettings.audioOutputSurround' => 'Көлемді дыбыс',
 			'videoSettings.audioOutputSpatial' => 'Кеңістіктік дыбыс',
 			'videoSettings.audioOutputStereo' => 'Стерео',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'Дыбыс деңгейін нормалау',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Дыбысты PCM-ге декодтайды; бұл қосулы кезде тікелей өткізу өшірулі',
 			'videoSettings.on' => 'Қосулы',
@@ -5690,8 +5782,6 @@ extension on TranslationsKk {
 			'performanceOverlay.tunneling' => 'Туннельдеу',
 			'performanceOverlay.passthrough' => 'Тікелей өткізу',
 			'performanceOverlay.aspect' => 'Қатынас',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Бұрылыс',
 			'performanceOverlay.dvSource' => 'DV дереккөзі',
 			'performanceOverlay.dvPath' => 'DV жолы',
@@ -6065,6 +6155,24 @@ extension on TranslationsKk {
 			'finishLine.usualPace' => 'Өз қарқыныма оралу',
 			'finishLine.setting' => 'Сериалды қашан аяқтайсың',
 			'finishLine.settingDescription' => 'Сериал бетінде оны қашан аяқтайтыныңды және қанша қалғанын көрсету',
+			'people.banner.title' => 'Қозғалмалы баннер',
+			'people.banner.add' => 'Қозғалмалы баннер қосу',
+			'people.banner.hint' => 'Бетіңіздің жоғарғы жағында қайталана беретін фильм не сериал көрінісі.',
+			'people.banner.change' => 'Өзгерту',
+			'people.banner.remove' => 'Алып тастау',
+			'people.banner.which' => 'Қай фильмнен не сериалдан?',
+			'people.banner.episode' => 'Қай эпизодтан?',
+			'people.banner.scene' => 'Көріністі таңдаңыз',
+			'people.banner.whole' => 'Басынан аяғына дейін',
+			'people.banner.minute' => 'Жақыннан',
+			'people.banner.surprise' => 'Мені таңғалдыр',
+			'people.banner.use' => 'Осы көріністі пайдалану',
+			'people.banner.onComputer' => 'Компьютерде',
+			'people.banner.onPhone' => 'Телефонда',
+			'people.banner.moveHint' => 'Телефонда не көрінетінін таңдау үшін суретті сүйреңіз',
+			'people.banner.noScenes' => 'Бұдан көріністер жасау мүмкін емес.',
+			'people.banner.other' => 'Басқасын таңдау',
+			'people.banner.from' => ({required Object title}) => 'Көрініс: ${title}',
 			'opening.title' => 'Кіріспе',
 			'opening.withSound' => 'Дыбыспен',
 			'opening.silent' => 'Дыбыссыз',

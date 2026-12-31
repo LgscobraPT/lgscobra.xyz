@@ -11,8 +11,9 @@ namespace Lgscobra.People;
 /// <summary>
 /// Lets the accounts of a server see each other's public profile in the
 /// lgscobra.xyz app. It only reads: nothing of the library, the accounts or
-/// their history is ever changed. The one file it writes is its own: titles
-/// that were opened and not watched (<see cref="Glances"/>).
+/// their history is ever changed. What it writes is its own: a file of titles
+/// that were opened and not watched (<see cref="Glances"/>), and a folder with
+/// the scenes on people's pages (<see cref="SceneCutter"/>).
 /// </summary>
 public sealed class Plugin(IApplicationPaths paths, IXmlSerializer xml) : BasePlugin<BasePluginConfiguration>(paths, xml)
 {
@@ -31,6 +32,7 @@ public sealed class Services : IPluginServiceRegistrator
         serviceCollection.AddSingleton<Glances>();
         serviceCollection.AddHostedService(services => services.GetRequiredService<Glances>());
         serviceCollection.AddSingleton<DiaryCache>();
+        serviceCollection.AddSingleton<SceneCutter>();
         serviceCollection.AddScoped<PeopleReader>();
     }
 }

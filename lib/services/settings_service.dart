@@ -731,6 +731,10 @@ class SettingsService extends BaseSharedPreferencesService {
   /// The time and the cast while a film or an episode is paused.
   static const pauseScreen = BoolPref('pause_screen', defaultValue: true);
 
+  /// Tells the profile's other devices where this one is, and offers to go on
+  /// with what they stopped at.
+  static const handoff = BoolPref('carry_on_elsewhere', defaultValue: true);
+
   /// When the viewer wants to stop for the day, in minutes after midnight.
   /// Below zero there is no such hour.
   static const pauseStopAt = IntPref('pause_stop_at', defaultValue: -1);
@@ -921,7 +925,10 @@ class SettingsService extends BaseSharedPreferencesService {
   static const showWatchedIndicators = BoolPref('show_watched_indicators', defaultValue: true);
   static const showEpisodeNumberOnCards = BoolPref('show_episode_number_on_cards', defaultValue: true);
   static const showSeasonPostersOnTabs = BoolPref('show_season_posters_on_tabs');
-  static const hideSpoilers = BoolPref('hide_spoilers');
+
+  /// Blurs the pictures and the stories of episodes not watched yet, until
+  /// someone points at them. See SpoilerVeil.
+  static const hideSpoilers = BoolPref('hide_spoilers', defaultValue: true);
   static const showNavBarLabels = BoolPref('show_nav_bar_labels', defaultValue: true);
   static const globalShaderPreset = StringPref('global_shader_preset', defaultValue: 'none');
   static const requireProfileSelectionOnOpen = BoolPref('require_profile_selection_on_open', defaultValue: true);
@@ -932,7 +939,11 @@ class SettingsService extends BaseSharedPreferencesService {
     values: VisualEffectsSetting.values,
     defaultValue: VisualEffectsSetting.auto,
   );
-  static const ambientLighting = BoolPref('ambient_lighting');
+
+  /// Light around the film. Not on by itself on a TV: whether its chip can
+  /// spare the drawing differs from one to the next.
+  static const ambientLighting = BoolPref('ambient_lighting', defaultValueProvider: _ambientLightingByDefault);
+  static bool _ambientLightingByDefault() => !PlatformDetector.isTV() && !DevicePerformance.isReduced;
   static const audioPassthrough = _AudioPassthroughPref();
   static const audioNormalization = BoolPref('audio_normalization');
 
@@ -972,6 +983,9 @@ class SettingsService extends BaseSharedPreferencesService {
 
   /// How far the pile has followed each of its lists, as `movies/popular=12`.
   static const pilePlaces = StringListPref('requests_pile_places');
+
+  /// Series whose missing seasons nobody wants, by their number at TMDB.
+  static const seriesLeftOut = StringListPref('missing_seasons_left_out');
 
   static NullableStringPref recentRoomsForProfile(String profileId) {
     if (profileId.trim().isEmpty) {
@@ -1654,6 +1668,7 @@ class SettingsService extends BaseSharedPreferencesService {
     showChapterMarkersOnTimeline,
     clickVideoTogglesPlayback,
     pauseScreen,
+    handoff,
     pauseStopAt,
     skipIntroMode,
     skipCreditsMode,

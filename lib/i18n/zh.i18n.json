@@ -595,11 +595,52 @@
     "previewMutedText": "次要文字看起来是这样的"
   },
   "search": {
-    "hint": "搜索电影、剧集、音乐…",
+    "hint": "片名、人物或想法",
+    "tryIt": "试试“${idea}”",
+    "recent": "最近搜索",
+    "clearRecent": "清除",
+    "removeRecent": "移除${name}",
+    "ideasTitle": "或者直接说说想看什么",
+    "wanted": "热门但服务器上还没有",
+    "moreTitles": "更多作品",
+    "closest": "最接近的结果",
+    "withPerson": "${name} 的作品",
+    "alike": "类似《${title}》",
+    "decade": "${decade}年代",
+    "since": "${year}年以后",
+    "until": "${year}年以前",
+    "atMost": "${time}以内",
+    "atLeast": "超过${time}",
+    "unseen": "还没看过",
+    "best": "高分",
+    "takeOut": "去掉${part}",
     "tryDifferentTerm": "尝试不同的搜索词",
-    "searchYourMedia": "搜索媒体",
-    "enterTitleActorOrKeyword": "输入标题、演员或关键词",
-    "people": "人物"
+    "people": "人物",
+    "ideas": {
+      "comedies90s": "",
+      "thrillersShort": "",
+      "horrorUnseen": "",
+      "bestUnseen": "",
+      "funnyShort": "",
+      "scifiSeries": "",
+      "cry": "",
+      "trueStories": "",
+      "eighties": "",
+      "newMovies": "",
+      "kids": "",
+      "animeUnseen": "",
+      "short": "",
+      "crimeSeries": "",
+      "romcoms": "",
+      "war": "",
+      "documentaries": "",
+      "fantasy": "",
+      "recentAction": "",
+      "old": "",
+      "mysteries": "",
+      "bestAnime": "",
+      "like": ""
+    }
   },
   "hotkeys": {
     "setShortcutFor": "为 ${actionName} 设置快捷键",
@@ -798,6 +839,13 @@
     "playFromBeginning": "从头播放",
     "playVersion": "播放版本…"
   },
+  "spoilers": {
+    "show": "显示图片和简介",
+    "hide": "重新模糊",
+    "tapToSee": "点按查看",
+    "holdToSee": "已隐藏以免剧透。长按 OK 键查看。",
+    "hidden": "为避免剧透，简介已隐藏"
+  },
   "rateSheet": {
     "title": "评分",
     "server": "服务器",
@@ -890,7 +938,7 @@
     "subtitleUnavailableFallback": "无法加载所选字幕 — 将继续无字幕播放",
     "pipButton": "画中画",
     "aspectRatioButton": "宽高比",
-    "ambientLighting": "氛围灯光",
+    "ambientLighting": "画面周围的光晕",
     "fullscreenButton": "进入全屏",
     "exitFullscreenButton": "退出全屏",
     "alwaysOnTopButton": "窗口置顶",
@@ -1800,6 +1848,67 @@
     "pileEmpty": "暂时都看完了",
     "pileAgain": "再次显示跳过的",
     "pileSurprise": "换个口味"
+  },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
   },
   "alerts": {
     "title": "",
@@ -3104,6 +3213,26 @@
     "minutesThisWeek": {
       "one": "",
       "other": ""
+    },
+    "banner": {
+      "title": "动态横幅",
+      "add": "添加动态横幅",
+      "hint": "在你的主页顶部循环播放一段电影或剧集片段。",
+      "change": "更换",
+      "remove": "移除",
+      "which": "选自哪部作品？",
+      "episode": "选自哪一集？",
+      "scene": "选择片段",
+      "whole": "整部作品",
+      "minute": "细看",
+      "surprise": "随机选一段",
+      "use": "使用此片段",
+      "onComputer": "在电脑上",
+      "onPhone": "在手机上",
+      "moveHint": "拖动画面，选择手机上显示的部分",
+      "noScenes": "无法用这部作品制作片段。",
+      "other": "选择其他作品",
+      "from": "片段来自《${title}》"
     },
     "look": {
       "title": "",

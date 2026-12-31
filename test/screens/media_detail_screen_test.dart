@@ -60,6 +60,7 @@ import 'package:plezy/widgets/episode_card.dart';
 import 'package:plezy/widgets/fitted_metadata_line.dart';
 import 'package:plezy/widgets/fitting_title_text.dart';
 import 'package:plezy/widgets/focusable_tab_chip.dart';
+import 'package:plezy/widgets/spoiler_veil.dart';
 import 'package:plezy/widgets/tv_browse_rail.dart';
 import 'package:plezy/widgets/media_card.dart';
 import 'package:plezy/widgets/media_details_sheet.dart';
@@ -1135,7 +1136,14 @@ void main() {
     // The hero line is the readable copy of the title (#2217).
     expect(heroTitle, findsOneWidget);
     expect(tester.widget<Text>(heroTitle).data, 'The One Where the Title Matters');
+    // Nobody watched it yet, so its story waits until someone asks for it.
+    expect(find.text('The episode summary.'), findsNothing);
+    expect(find.text(t.spoilers.holdToSee), findsOneWidget);
+    SpoilerPeeks.instance.show(episode);
+    addTearDown(SpoilerPeeks.instance.clear);
+    await tester.pump();
     expect(find.text('The episode summary.'), findsOneWidget);
+    expect(find.text(t.spoilers.holdToSee), findsNothing);
     // The title sits above the episode's metadata line, inside the block that
     // opens the details sheet.
     final metadataLine = find.byType(FittedMetadataLine);

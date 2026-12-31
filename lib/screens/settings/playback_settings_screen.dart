@@ -283,6 +283,12 @@ class PlaybackSettingsScreen extends StatelessWidget {
         title: t.pauseScreen.setting,
         subtitle: t.pauseScreen.settingDescription,
       ),
+      SettingSwitchTile(
+        pref: SettingsService.handoff,
+        icon: Symbols.devices_rounded,
+        title: t.handoff.setting,
+        subtitle: t.handoff.settingDescription,
+      ),
       if (!isMobile)
         SettingSwitchTile(
           pref: SettingsService.clickVideoTogglesPlayback,

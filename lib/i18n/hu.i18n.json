@@ -595,11 +595,52 @@
     "previewMutedText": "Így néz ki a másodlagos szöveg"
   },
   "search": {
-    "hint": "Keresés filmek, sorozatok és zenék között...",
+    "hint": "Egy cím, egy név vagy egy ötlet",
+    "tryIt": "Próbáld ki: „${idea}”",
+    "recent": "Legutóbbi keresések",
+    "clearRecent": "Törlés",
+    "removeRecent": "${name} eltávolítása",
+    "ideasTitle": "Vagy csak mondd el, mihez van kedved",
+    "wanted": "Népszerűek, de még nincsenek a szerveren",
+    "moreTitles": "További címek",
+    "closest": "Ami a legközelebb áll hozzá",
+    "withPerson": "Vele: ${name}",
+    "alike": "Hasonló ehhez: ${title}",
+    "decade": "${decade}-es évek",
+    "since": "${year} óta",
+    "until": "${year}-ig",
+    "atMost": "Legfeljebb ${time}",
+    "atLeast": "Több mint ${time}",
+    "unseen": "Még nem látott",
+    "best": "Magasra értékelt",
+    "takeOut": "${part} elhagyása",
     "tryDifferentTerm": "Próbálj másik keresési kifejezést",
-    "searchYourMedia": "Keresés a saját médiatartalmak között",
-    "enterTitleActorOrKeyword": "Adj meg egy címet, színészt vagy kulcsszót",
-    "people": "Személyek"
+    "people": "Személyek",
+    "ideas": {
+      "comedies90s": "",
+      "thrillersShort": "",
+      "horrorUnseen": "",
+      "bestUnseen": "",
+      "funnyShort": "",
+      "scifiSeries": "",
+      "cry": "",
+      "trueStories": "",
+      "eighties": "",
+      "newMovies": "",
+      "kids": "",
+      "animeUnseen": "",
+      "short": "",
+      "crimeSeries": "",
+      "romcoms": "",
+      "war": "",
+      "documentaries": "",
+      "fantasy": "",
+      "recentAction": "",
+      "old": "",
+      "mysteries": "",
+      "bestAnime": "",
+      "like": ""
+    }
   },
   "hotkeys": {
     "setShortcutFor": "Billentyűparancs beállítása ehhez: ${actionName}",
@@ -798,6 +839,13 @@
     "playFromBeginning": "Lejátszás az elejétől",
     "playVersion": "Verzió lejátszása..."
   },
+  "spoilers": {
+    "show": "Kép és leírás megjelenítése",
+    "hide": "Elhomályosítás újra",
+    "tapToSee": "Koppints a megtekintéshez",
+    "holdToSee": "Elrejtve, hogy semmi ne derüljön ki előre. Tartsd nyomva az OK gombot a megtekintéshez.",
+    "hidden": "A leírás a spoilerek elkerülése miatt rejtve van"
+  },
   "rateSheet": {
     "title": "Értékelés",
     "server": "Szerver",
@@ -890,7 +938,7 @@
     "subtitleUnavailableFallback": "A kiválasztott feliratot nem sikerült betölteni — folytatás felirat nélkül",
     "pipButton": "Kép a képben mód",
     "aspectRatioButton": "Méretarány",
-    "ambientLighting": "Környezeti megvilágítás",
+    "ambientLighting": "Fény a kép körül",
     "fullscreenButton": "Teljes képernyős mód bekapcsolása",
     "exitFullscreenButton": "Teljes képernyős mód kikapcsolása",
     "alwaysOnTopButton": "Mindig legfelül",
@@ -1800,6 +1848,67 @@
     "pileEmpty": "Egyelőre mindet láttad",
     "pileAgain": "A kihagyottak újra",
     "pileSurprise": "Valami más"
+  },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
   },
   "alerts": {
     "title": "",
@@ -3104,6 +3213,26 @@
     "minutesThisWeek": {
       "one": "",
       "other": ""
+    },
+    "banner": {
+      "title": "Mozgó banner",
+      "add": "Mozgó banner hozzáadása",
+      "hint": "Egy jelenet egy filmből vagy sorozatból, újra és újra az oldalad tetején.",
+      "change": "Csere",
+      "remove": "Eltávolítás",
+      "which": "Melyik címből?",
+      "episode": "Melyik epizódból?",
+      "scene": "Válaszd ki a jelenetet",
+      "whole": "A teljes cím",
+      "minute": "Közelről",
+      "surprise": "Lepj meg",
+      "use": "Ezt a jelenetet kérem",
+      "onComputer": "Számítógépen",
+      "onPhone": "Telefonon",
+      "moveHint": "Húzd a képet, hogy kiválaszd, mi látszik telefonon",
+      "noScenes": "Ebből a címből nem készíthető jelenet.",
+      "other": "Másik cím választása",
+      "from": "Jelenet innen: ${title}"
     },
     "look": {
       "title": "",

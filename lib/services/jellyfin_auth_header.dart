@@ -1,5 +1,8 @@
 import '../utils/device_identity.dart';
 
+/// What every install of this app calls itself, before its platform.
+const String appClientName = 'lgscobra.xyz';
+
 /// Builds the `MediaBrowser` Authorization header value understood by both
 /// Jellyfin and Emby. Every field value is percent-encoded, and the server
 /// reverses that encoding while parsing the header. The same value is used at

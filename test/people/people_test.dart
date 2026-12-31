@@ -38,6 +38,21 @@ void main() {
     expect(rita.latest!.finished, isTrue);
   });
 
+  test('the scene at the top of a page', () {
+    final scene = person({
+      'Banner': {'ItemId': 'f1', 'AtMs': 61000, 'Focus': 25},
+    }).banner!;
+    expect((scene.itemId, scene.at, scene.focus), ('f1', const Duration(seconds: 61), 0.25));
+    expect(person(const {}).banner, isNull);
+    expect(person({'Banner': 'f1'}).banner, isNull);
+    expect(
+      person({
+        'Banner': {'ItemId': 'f1', 'AtMs': -1},
+      }).banner,
+      isNull,
+    );
+  });
+
   test('the owner is who the server says it is', () {
     expect(person({'Name': 'Lgscobra'}).isOwner, isFalse);
     expect(person({'Owner': true}).isOwner, isTrue);

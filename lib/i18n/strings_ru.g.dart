@@ -54,6 +54,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$ru hotkeys = _Translations$hotkeys$ru._(_root);
 	@override late final _Translations$fileInfo$ru fileInfo = _Translations$fileInfo$ru._(_root);
 	@override late final _Translations$mediaMenu$ru mediaMenu = _Translations$mediaMenu$ru._(_root);
+	@override late final _Translations$spoilers$ru spoilers = _Translations$spoilers$ru._(_root);
 	@override late final _Translations$rateSheet$ru rateSheet = _Translations$rateSheet$ru._(_root);
 	@override late final _Translations$accessibility$ru accessibility = _Translations$accessibility$ru._(_root);
 	@override late final _Translations$tooltips$ru tooltips = _Translations$tooltips$ru._(_root);
@@ -100,6 +101,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$ru timePick = _Translations$timePick$ru._(_root);
 	@override late final _Translations$swipe$ru swipe = _Translations$swipe$ru._(_root);
 	@override late final _Translations$finishLine$ru finishLine = _Translations$finishLine$ru._(_root);
+	@override late final _Translations$people$ru people = _Translations$people$ru._(_root);
 	@override late final _Translations$opening$ru opening = _Translations$opening$ru._(_root);
 }
 
@@ -687,10 +689,26 @@ class _Translations$search$ru extends Translations$search$en {
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Поиск фильмов, сериалов, музыки...';
+	@override String get hint => 'Название, имя или идея';
+	@override String tryIt({required Object idea}) => 'Попробуйте «${idea}»';
+	@override String get recent => 'Недавние запросы';
+	@override String get clearRecent => 'Очистить';
+	@override String removeRecent({required Object name}) => 'Убрать ${name}';
+	@override String get ideasTitle => 'Или просто скажите, чего хочется';
+	@override String get wanted => 'Популярное, чего ещё нет на сервере';
+	@override String get moreTitles => 'Ещё названия';
+	@override String get closest => 'Самое похожее';
+	@override String withPerson({required Object name}) => 'С участием: ${name}';
+	@override String alike({required Object title}) => 'Похоже на «${title}»';
+	@override String decade({required Object decade}) => '${decade}-е';
+	@override String since({required Object year}) => 'С ${year}';
+	@override String until({required Object year}) => 'До ${year}';
+	@override String atMost({required Object time}) => 'До ${time}';
+	@override String atLeast({required Object time}) => 'Больше ${time}';
+	@override String get unseen => 'Ещё не просмотрено';
+	@override String get best => 'С высокой оценкой';
+	@override String takeOut({required Object part}) => 'Убрать: ${part}';
 	@override String get tryDifferentTerm => 'Попробуйте другой запрос';
-	@override String get searchYourMedia => 'Поиск в вашей медиатеке';
-	@override String get enterTitleActorOrKeyword => 'Введите название, актёра или ключевое слово';
 	@override String get people => 'Люди';
 }
 
@@ -891,6 +909,20 @@ class _Translations$mediaMenu$ru extends Translations$mediaMenu$en {
 	@override String get playVersion => 'Воспроизвести версию...';
 }
 
+// Path: spoilers
+class _Translations$spoilers$ru extends Translations$spoilers$en {
+	_Translations$spoilers$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Показать кадр и описание';
+	@override String get hide => 'Снова размыть';
+	@override String get tapToSee => 'Нажмите, чтобы посмотреть';
+	@override String get holdToSee => 'Скрыто, чтобы ничего не раскрыть. Удерживайте OK, чтобы посмотреть.';
+	@override String get hidden => 'Описание скрыто, чтобы избежать спойлеров';
+}
+
 // Path: rateSheet
 class _Translations$rateSheet$ru extends Translations$rateSheet$en {
 	_Translations$rateSheet$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -1017,7 +1049,7 @@ class _Translations$videoControls$ru extends Translations$videoControls$en {
 	@override String get subtitleUnavailableFallback => 'Не удалось загрузить выбранные субтитры — воспроизведение продолжится без субтитров';
 	@override String get pipButton => 'Режим «картинка в картинке»';
 	@override String get aspectRatioButton => 'Соотношение сторон';
-	@override String get ambientLighting => 'Фоновая подсветка';
+	@override String get ambientLighting => 'Свечение вокруг картинки';
 	@override String get fullscreenButton => 'Полноэкранный режим';
 	@override String get exitFullscreenButton => 'Выйти из полноэкранного режима';
 	@override String get alwaysOnTopButton => 'Всегда поверх';
@@ -2682,6 +2714,16 @@ class _Translations$finishLine$ru extends Translations$finishLine$en {
 	@override String get settingDescription => 'Показывать на странице сериала, когда вы его закончите и сколько это займёт';
 }
 
+// Path: people
+class _Translations$people$ru extends Translations$people$en {
+	_Translations$people$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$ru banner = _Translations$people$banner$ru._(_root);
+}
+
 // Path: opening
 class _Translations$opening$ru extends Translations$opening$en {
 	_Translations$opening$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -3662,6 +3704,33 @@ class _Translations$finishLine$when$ru extends Translations$finishLine$when$en {
 	@override String get tomorrow => 'завтра';
 }
 
+// Path: people.banner
+class _Translations$people$banner$ru extends Translations$people$banner$en {
+	_Translations$people$banner$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Живой баннер';
+	@override String get add => 'Добавить живой баннер';
+	@override String get hint => 'Сцена из фильма или сериала, которая повторяется вверху вашей страницы.';
+	@override String get change => 'Изменить';
+	@override String get remove => 'Убрать';
+	@override String get which => 'Из какого фильма или сериала?';
+	@override String get episode => 'Из какой серии?';
+	@override String get scene => 'Выберите сцену';
+	@override String get whole => 'Целиком';
+	@override String get minute => 'Вблизи';
+	@override String get surprise => 'Удиви меня';
+	@override String get use => 'Использовать эту сцену';
+	@override String get onComputer => 'На компьютере';
+	@override String get onPhone => 'На телефоне';
+	@override String get moveHint => 'Перетащите картинку, чтобы выбрать, что видно на телефоне';
+	@override String get noScenes => 'Из этого видео нельзя сделать сцену.';
+	@override String get other => 'Выбрать другое';
+	@override String from({required Object title}) => 'Сцена из «${title}»';
+}
+
 /// The flat map containing all translations for locale <ru>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -4211,10 +4280,26 @@ extension on TranslationsRu {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => 'Осталось ${minutes} мин',
 			'themeEditor.previewSwitch' => 'Автовоспроизведение',
 			'themeEditor.previewMutedText' => 'Так выглядит второстепенный текст',
-			'search.hint' => 'Поиск фильмов, сериалов, музыки...',
+			'search.hint' => 'Название, имя или идея',
+			'search.tryIt' => ({required Object idea}) => 'Попробуйте «${idea}»',
+			'search.recent' => 'Недавние запросы',
+			'search.clearRecent' => 'Очистить',
+			'search.removeRecent' => ({required Object name}) => 'Убрать ${name}',
+			'search.ideasTitle' => 'Или просто скажите, чего хочется',
+			'search.wanted' => 'Популярное, чего ещё нет на сервере',
+			'search.moreTitles' => 'Ещё названия',
+			'search.closest' => 'Самое похожее',
+			'search.withPerson' => ({required Object name}) => 'С участием: ${name}',
+			'search.alike' => ({required Object title}) => 'Похоже на «${title}»',
+			'search.decade' => ({required Object decade}) => '${decade}-е',
+			'search.since' => ({required Object year}) => 'С ${year}',
+			'search.until' => ({required Object year}) => 'До ${year}',
+			'search.atMost' => ({required Object time}) => 'До ${time}',
+			'search.atLeast' => ({required Object time}) => 'Больше ${time}',
+			'search.unseen' => 'Ещё не просмотрено',
+			'search.best' => 'С высокой оценкой',
+			'search.takeOut' => ({required Object part}) => 'Убрать: ${part}',
 			'search.tryDifferentTerm' => 'Попробуйте другой запрос',
-			'search.searchYourMedia' => 'Поиск в вашей медиатеке',
-			'search.enterTitleActorOrKeyword' => 'Введите название, актёра или ключевое слово',
 			'search.people' => 'Люди',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Назначить клавишу для ${actionName}',
 			'hotkeys.clearShortcut' => 'Очистить клавишу',
@@ -4395,6 +4480,11 @@ extension on TranslationsRu {
 			'mediaMenu.rate' => 'Оценить',
 			'mediaMenu.playFromBeginning' => 'Воспроизвести сначала',
 			'mediaMenu.playVersion' => 'Воспроизвести версию...',
+			'spoilers.show' => 'Показать кадр и описание',
+			'spoilers.hide' => 'Снова размыть',
+			'spoilers.tapToSee' => 'Нажмите, чтобы посмотреть',
+			'spoilers.holdToSee' => 'Скрыто, чтобы ничего не раскрыть. Удерживайте OK, чтобы посмотреть.',
+			'spoilers.hidden' => 'Описание скрыто, чтобы избежать спойлеров',
 			'rateSheet.title' => 'Оценить',
 			'rateSheet.server' => 'Сервер',
 			'rateSheet.favorite' => 'Добавить в избранное',
@@ -4478,7 +4568,7 @@ extension on TranslationsRu {
 			'videoControls.subtitleUnavailableFallback' => 'Не удалось загрузить выбранные субтитры — воспроизведение продолжится без субтитров',
 			'videoControls.pipButton' => 'Режим «картинка в картинке»',
 			'videoControls.aspectRatioButton' => 'Соотношение сторон',
-			'videoControls.ambientLighting' => 'Фоновая подсветка',
+			'videoControls.ambientLighting' => 'Свечение вокруг картинки',
 			'videoControls.fullscreenButton' => 'Полноэкранный режим',
 			'videoControls.exitFullscreenButton' => 'Выйти из полноэкранного режима',
 			'videoControls.alwaysOnTopButton' => 'Всегда поверх',
@@ -4675,6 +4765,8 @@ extension on TranslationsRu {
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} через ${account}',
 			'profiles.connectionDefault' => 'По умолчанию',
 			'profiles.connectionAs' => ({required Object displayName}) => 'как ${displayName}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'Сделать по умолчанию',
 			'profiles.removeConnection' => 'Удалить',
 			'profiles.profileRenamed' => 'Профиль переименован.',
@@ -4696,8 +4788,6 @@ extension on TranslationsRu {
 			'profiles.continueButton' => 'Продолжить',
 			'profiles.pinsDontMatch' => 'PIN-коды не совпадают',
 			'profiles.tokenIdentityMismatch' => 'Токен профиля Plex указал на неожиданный сервер',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Подключения',
 			'connections.addConnection' => 'Добавить подключение',
 			'connections.addConnectionSubtitleNoProfile' => 'Войдите через Plex или подключите сервер Jellyfin или Emby',
@@ -5189,6 +5279,8 @@ extension on TranslationsRu {
 			'liveTv.whatsOn' => 'Что идёт',
 			'liveTv.watchChannel' => 'Смотреть канал',
 			'liveTv.favorites' => 'Избранное',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'Изменить порядок избранного',
 			'liveTv.noFavoriteChannels' => 'Нет избранных каналов',
 			'liveTv.noFavoriteChannelsHint' => 'Покажите все каналы, затем нажмите и удерживайте канал, чтобы добавить его в избранное.',
@@ -5210,8 +5302,6 @@ extension on TranslationsRu {
 			'liveTv.noScheduledRecordings' => 'Нет запланированных записей',
 			'liveTv.manageRecording' => 'Управление записью',
 			'liveTv.cancelRecording' => 'Отменить запись',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Отменить эту запись?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} больше не будет записываться.',
 			'liveTv.deleteRule' => 'Удалить правило',
@@ -5703,6 +5793,8 @@ extension on TranslationsRu {
 			'videoSettings.audioOutputSurround' => 'Объёмный звук',
 			'videoSettings.audioOutputSpatial' => 'Пространственное аудио',
 			'videoSettings.audioOutputStereo' => 'Стерео',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'Нормализация громкости',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Декодирует аудио в PCM; сквозной вывод отключён, пока эта опция включена',
 			'videoSettings.on' => 'Вкл.',
@@ -5724,8 +5816,6 @@ extension on TranslationsRu {
 			'performanceOverlay.tunneling' => 'Туннелирование',
 			'performanceOverlay.passthrough' => 'Сквозной вывод',
 			'performanceOverlay.aspect' => 'Соотношение',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Поворот',
 			'performanceOverlay.dvSource' => 'Источник DV',
 			'performanceOverlay.dvPath' => 'Путь DV',
@@ -6099,6 +6189,24 @@ extension on TranslationsRu {
 			'finishLine.usualPace' => 'Вернуться к моему темпу',
 			'finishLine.setting' => 'Когда вы закончите сериал',
 			'finishLine.settingDescription' => 'Показывать на странице сериала, когда вы его закончите и сколько это займёт',
+			'people.banner.title' => 'Живой баннер',
+			'people.banner.add' => 'Добавить живой баннер',
+			'people.banner.hint' => 'Сцена из фильма или сериала, которая повторяется вверху вашей страницы.',
+			'people.banner.change' => 'Изменить',
+			'people.banner.remove' => 'Убрать',
+			'people.banner.which' => 'Из какого фильма или сериала?',
+			'people.banner.episode' => 'Из какой серии?',
+			'people.banner.scene' => 'Выберите сцену',
+			'people.banner.whole' => 'Целиком',
+			'people.banner.minute' => 'Вблизи',
+			'people.banner.surprise' => 'Удиви меня',
+			'people.banner.use' => 'Использовать эту сцену',
+			'people.banner.onComputer' => 'На компьютере',
+			'people.banner.onPhone' => 'На телефоне',
+			'people.banner.moveHint' => 'Перетащите картинку, чтобы выбрать, что видно на телефоне',
+			'people.banner.noScenes' => 'Из этого видео нельзя сделать сцену.',
+			'people.banner.other' => 'Выбрать другое',
+			'people.banner.from' => ({required Object title}) => 'Сцена из «${title}»',
 			'opening.title' => 'Заставка',
 			'opening.withSound' => 'Со звуком',
 			'opening.silent' => 'Без звука',

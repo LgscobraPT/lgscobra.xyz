@@ -22,6 +22,7 @@ import 'app_icon.dart';
 import 'home_stage.dart';
 import 'media_card.dart';
 import 'optimized_media_image.dart';
+import 'spoiler_veil.dart';
 
 /// A title that widens where it stands when the mouse rests on it, pushing its
 /// neighbours aside, and plays a piece of the film. One at a time, desktop only.
@@ -67,7 +68,23 @@ abstract final class HoverPreview {
   static Offset? _scrolledAt;
   static const _nudge = 6.0;
 
+  /// The page changed under the mouse, which has not told where it is since.
+  static bool _changedUnderIt = false;
+
+  /// For a page that changes while someone types: nobody pointed at what comes
+  /// to lie under the mouse, so nothing opens there until it moves.
+  static void waitForMouse() {
+    _changedUnderIt = true;
+    _hovered?._cancel();
+    dismiss();
+  }
+
   static bool _restsAfterScroll(Offset position) {
+    if (_changedUnderIt) {
+      _changedUnderIt = false;
+      _scrolledAt = position;
+      return true;
+    }
     final scrolledAt = _scrolledAt;
     if (scrolledAt == null) return false;
     if ((position - scrolledAt).distance <= _nudge) return true;
@@ -467,7 +484,8 @@ class _HoverPreviewRegionState extends State<HoverPreviewRegion> with SingleTick
         },
         onHover: (event) {
           _mouse = event.position;
-          if (HoverPreview._scrolledAt == null || HoverPreview._restsAfterScroll(event.position)) return;
+          if (HoverPreview._scrolledAt == null && !HoverPreview._changedUnderIt) return;
+          if (HoverPreview._restsAfterScroll(event.position)) return;
           _await(HoverPreview._dwell);
         },
         onExit: (_) {
@@ -539,8 +557,12 @@ class _RenderPushed extends RenderProxyBox {
   }
 }
 
+/// An episode that came into focus under the mouse goes on as the picture it
+/// turned out to be.
 String? _previewArt(MediaItem item) =>
-    item.heroArtCandidates(containerAspectRatio: 16 / 9).firstOrNull ?? item.thumbPath;
+    (canPeekAt(item) ? item.thumbPath : null) ??
+    item.heroArtCandidates(containerAspectRatio: 16 / 9).firstOrNull ??
+    item.thumbPath;
 
 /// How far a title at [card] widens, and to which side.
 class _PreviewLayout {

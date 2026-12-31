@@ -2,6 +2,19 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.51.0
+
+- **No more spoilers.** Pictures and descriptions of episodes you have not watched are blurred. Point at one and it comes into focus. On a phone, tap the description or hold the episode; on a TV, hold OK. The switch is in Settings, Appearance.
+- **Carry on from another device.** Stop a movie or an episode on one device, and the others offer to go on from that same second. Still playing on the TV or the PC? Open the app on your phone, press "Carry on", and it goes on in your hand. "Bring it back" does the reverse. Both devices need this version. The switch is in Settings, Playback.
+- **New search.** Before you type it shows what is popular right now, what you searched for last, and ideas such as "Comedies from the 90s". Results are there from the first letter, and typos are forgiven.
+- Search for what you feel like watching: "funny movies under 100 minutes", "movies like Inception", "comedies with Tom Hanks". It works in English and in Portuguese. Actors, directors and names in another language are found too, and what the server does not have can be requested right there.
+- **Missing seasons**, on the Requests page. It shows which seasons the series on the server lack, and "Request everything" asks for all of them at once. You can undo it for 8 seconds, or stop it halfway.
+- "Request everything" is for accounts whose requests go through without approval. Everyone else asks for one series at a time. Specials and seasons that are not out yet do not count, and a season with only some of its episodes cannot be requested.
+- **Moving banner.** Put a looping scene from a film, series or anime at the top of your profile: open My profile, press "Add a moving banner", and pick the title and the moment.
+- **Glow around the film.** The black bars softly take the colours of the scene, also on old square films and on a phone held upright. It is on, except on TVs. The switch is in the player menu, Picture, "Glow around the picture".
+- Zoom in the player's menu goes past 110% again.
+- For whoever runs the server: press "Update" on Friends once. It updates the small Jellyfin add-on, which cuts the scenes for the banners, and Jellyfin restarts. Until then nobody sees the button for a banner.
+
 ## 2.50.0
 
 - The app has its own opening, with a sound made for it. A snake of light rattles across the dark and climbs into the logo, lightning strikes, and you go through the bolt into the app.

@@ -34,6 +34,7 @@ class MediaBrowserLibraryEventSocket extends LibraryEventSocket {
     required this.accessToken,
     required this.deviceId,
     this.registerCapabilities,
+    this.onCommand,
     super.channelFactory,
     super.debounce = const Duration(seconds: 2),
     super.retryBaseDelay,
@@ -50,6 +51,9 @@ class MediaBrowserLibraryEventSocket extends LibraryEventSocket {
   /// Runs before each connect on dialects that need it (Emby's
   /// `POST /Sessions/Capabilities/Full`).
   final Future<void> Function()? registerCapabilities;
+
+  /// Hears of each `GeneralCommand` sent to this session.
+  final void Function(Map<String, dynamic> command)? onCommand;
 
   Timer? _keepAliveTimer;
 
@@ -79,6 +83,8 @@ class MediaBrowserLibraryEventSocket extends LibraryEventSocket {
         _startKeepAlive(message['Data']);
       case 'LibraryChanged':
         _handleLibraryChanged(message['Data']);
+      case 'GeneralCommand':
+        if (message['Data'] case final Map<String, dynamic> command) onCommand?.call(command);
       default:
         // KeepAlive acks, RefreshProgress, UserDataChanged (future watch-state
         // sync seam), session traffic — not library content.

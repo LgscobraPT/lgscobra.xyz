@@ -105,6 +105,29 @@ void main() {
     expect(card(), findsNothing);
   });
 
+  testWidgets('no card opens under a resting mouse while a page changes with what is typed', (tester) async {
+    await pump(tester);
+    await openCard(tester);
+    HoverPreview.waitForMouse();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(card(), findsNothing);
+
+    // Another title comes to lie under the mouse.
+    page.jumpTo(600);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(card(), findsNothing);
+
+    await tester.sendEventToBinding(mouse.hover(const Offset(642, 351)));
+    await tester.pump(const Duration(seconds: 1));
+    expect(card(), findsNothing);
+    await tester.sendEventToBinding(mouse.hover(const Offset(655, 360)));
+    await tester.pump(const Duration(milliseconds: 330));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(card(), findsOneWidget);
+  });
+
   testWidgets('two fingers on a touchpad scroll the page with a card open', (tester) async {
     await pump(tester);
     await openCard(tester);

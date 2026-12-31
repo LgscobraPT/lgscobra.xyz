@@ -1,249 +1,167 @@
 import 'dart:io';
 
-import 'package:path_provider/path_provider.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:path/path.dart' as path;
+import 'package:path_provider/path_provider.dart';
 
 import '../mpv/player/player.dart';
 import '../utils/app_logger.dart';
 
-/// Generates and manages an ambient lighting GLSL shader that fills letterbox/pillarbox
-/// bars with a blurred, dimmed version of the video edges.
+/// Light around the film: the black bars take on the colours at the edge of
+/// the picture and fade out from there.
 ///
-/// `keepaspect=no` makes mpv scale the frame to the whole window; the shader
-/// then composites the sharp picture, centered at its own aspect, over a
-/// blurred background. It reads mpv's `input_size` (the picture) and
-/// `target_size` (the rect mpv scales into — here the window) every frame, so
-/// neither a resize nor an in-place item swap needs a write for the fill.
+/// On computers mpv draws it, with assets/shaders/glow/film_glow.glsl.
+/// `keepaspect=no` makes mpv scale the picture over the whole window; the
+/// shader puts it back into its own shape and lights what is left. That
+/// deliberately avoids `video-aspect-override`, which stretches the same way
+/// but rewrites the picture's aspect in mpv's video params: every
+/// `dwidth`/`dheight` read then answers the window's aspect instead of the
+/// picture's (#2447).
 ///
-/// The fill deliberately avoids `video-aspect-override`, which stretches the
-/// same way but rewrites the picture's aspect in mpv's video params: every
-/// `dwidth`/`dheight` read — the next item's subtitle placement, PiP — then
-/// answered the window's aspect instead of the picture's (#2447).
-///
-/// mpv places subtitles against the displayed video rect, which the fill turns
+/// mpv places subtitles against the displayed video rect, which that turns
 /// into the whole window; `sub-video-rect-aspect` (a Plezy mpv patch) hands it
 /// the picture's real aspect so corner-anchored ASS events and PGS bitmaps stay
-/// on the picture the shader composites (#2120).
+/// on the picture (#2120).
 ///
-/// On Apple (vo=avfoundation) `keepaspect=no` stretches only the shaded output
-/// over the display layer: a frame the VO presents without shaders (Dolby
-/// Vision, for one) stays letterboxed rather than stretched.
+/// On Android the film goes from the decoder straight to the screen, and a
+/// shader would take that away from it, with the HDR and the battery. There
+/// the app paints the light itself, see FilmGlow, from a look at the picture
+/// now and then; this only says when and for which shape ([paintedAspect]).
 class AmbientLightingService {
+  AmbientLightingService(this._player, {@visibleForTesting bool? paints}) : _paints = paints ?? Platform.isAndroid;
+
+  static const _shader = 'assets/shaders/glow/film_glow.glsl';
+
   final Player _player;
+  final bool _paints;
+  final ValueNotifier<double?> _paintedAspect = ValueNotifier(null);
+  double? _aspect;
   String? _shaderPath;
-  bool _enabled = false;
+  bool _failed = false;
 
-  /// Brightness multiplier for the blurred background (0.0-1.0).
-  static const double _brightness = 0.5;
+  /// Turning it on and off takes several steps in the player; one at a time.
+  Future<void> _turn = Future.value();
+  Future<void> _inTurn(Future<void> Function() work) => _turn = _turn.then((_) => work());
 
-  AmbientLightingService(this._player);
+  bool get isEnabled => _aspect != null;
 
-  bool get isEnabled => _enabled;
+  /// Not on Apple devices: nobody has tried it on their video output.
+  bool get isSupported =>
+      !_failed && (_paints || (_player.playerType == 'mpv' && !Platform.isIOS && !Platform.isMacOS));
 
-  bool get isSupported => _player.playerType == 'mpv';
+  /// The shape of the picture the app has to paint the light around; null
+  /// while it is off or mpv does it.
+  ValueListenable<double?> get paintedAspect => _paintedAspect;
 
-  /// Enable ambient lighting effect.
-  ///
-  /// [videoAspect] - the source video's display aspect ratio (width/height).
-  Future<void> enable(double videoAspect) async {
-    if (!isSupported) return;
+  /// Lights a picture of [aspect] (width / height), also when another one was
+  /// lit before.
+  Future<void> enable(double aspect) => _inTurn(() => _enable(aspect));
+
+  Future<void> _enable(double aspect) async {
+    if (!isSupported || _aspect == aspect) return;
+    if (_paints) {
+      _aspect = aspect;
+      _paintedAspect.value = aspect;
+      return;
+    }
 
     try {
-      _shaderPath ??= await _writeShaderToTemp(_generateShader());
-
-      appLogger.d('AmbientLightingService: Shader path: $_shaderPath');
+      // Then mpv leaves every shader out and says nothing.
+      if (await _player.getProperty('gpu-dumb-mode') == 'yes') {
+        _failed = true;
+        return;
+      }
+      final shader = await _writeShader(aspect);
+      if (isEnabled) await _disable();
 
       // First, so a libmpv without the patch refuses before anything on
       // screen changes.
-      await _player.setProperty('sub-video-rect-aspect', videoAspect.toString());
+      await _player.setProperty('sub-video-rect-aspect', aspect.toString());
 
       // Shader before fill: while mpv still letterboxes, the rect it scales
-      // into already has the picture's aspect, so the composite reproduces
-      // the plain letterboxed frame and no frame shows the stretched picture
-      // without its composite.
-      await _player.command(['change-list', 'glsl-shaders', 'append', _shaderPath!]);
-
+      // into already has the picture's aspect, so the shader reproduces the
+      // plain letterboxed frame and no frame shows the stretched picture.
+      await _player.command(['change-list', 'glsl-shaders', 'append', shader]);
+      _shaderPath = shader;
       await _player.setProperty('keepaspect', 'no');
-
-      _enabled = true;
-
-      appLogger.d('AmbientLightingService: Enabled (video=$videoAspect)');
+      _aspect = aspect;
+      appLogger.d('AmbientLightingService: Enabled (video=$aspect)');
     } catch (e, st) {
       appLogger.w('AmbientLightingService: Failed to enable', error: e, stackTrace: st);
     }
   }
 
-  /// Disable ambient lighting effect and restore normal letterboxing.
-  Future<void> disable() async {
-    if (!_enabled) return;
+  /// Back to black bars.
+  Future<void> disable() => _inTurn(_disable);
+
+  Future<void> _disable() async {
+    if (!isEnabled) return;
+    if (_paints) {
+      _aspect = null;
+      _paintedAspect.value = null;
+      return;
+    }
 
     try {
-      // Letterbox first, mirroring [enable]: the composite then reproduces
-      // the plain letterboxed frame, so removing the shader is invisible.
+      // Letterbox first, mirroring [enable]: the shader then reproduces the
+      // plain letterboxed frame, so removing it is invisible.
       await _player.setProperty('keepaspect', 'yes');
-
-      if (_shaderPath != null) {
-        await _player.command(['change-list', 'glsl-shaders', 'remove', _shaderPath!]);
+      if (_shaderPath case final shader?) {
+        await _player.command(['change-list', 'glsl-shaders', 'remove', shader]);
       }
-
       await _player.setProperty('sub-video-rect-aspect', 'no');
-
-      _enabled = false;
-
+      _aspect = null;
+      _shaderPath = null;
       appLogger.d('AmbientLightingService: Disabled');
     } catch (e, st) {
       appLogger.w('AmbientLightingService: Failed to disable', error: e, stackTrace: st);
     }
   }
 
-  /// Re-append the ambient lighting shader to the chain.
+  /// A graphics driver that cannot run the shader would show the picture
+  /// stretched, or none: then the bars stay black until the next film.
+  Future<void> giveUp() async {
+    if (_failed || _paints) return;
+    _failed = true;
+    await disable();
+  }
+
+  static bool _isFromVideoOutput(String prefix) => prefix.startsWith('vo') || prefix.startsWith('libmpv_render');
+
+  /// Whether mpv says with [prefix] and [text] that this graphics card is too
+  /// old for shaders. It leaves them all out from then on.
+  static bool tellsOfNoShaders(String prefix, String text) =>
+      _isFromVideoOutput(prefix) && text.toLowerCase().contains('fbos unsupported');
+
+  /// Whether mpv says with [prefix] and [text] that it could not run a shader.
+  static bool tellsOfBrokenShader(String prefix, String text) {
+    if (!_isFromVideoOutput(prefix)) return false;
+    final said = text.toLowerCase();
+    return said.contains('compile log (status=0)') ||
+        said.contains('failed creating pass') ||
+        said.contains('failed creating render pass') ||
+        said.contains('failed executing hook');
+  }
+
+  /// Re-append the shader to the chain.
   /// Called by ShaderService after it rebuilds the shader chain (clr + append).
   Future<void> reappendShader() async {
-    if (!_enabled || _shaderPath == null) return;
-    await _player.command(['change-list', 'glsl-shaders', 'append', _shaderPath!]);
-  }
-
-  /// Re-point subtitle placement at a new picture: the shader adapts to the
-  /// swapped item through `input_size`, but `sub-video-rect-aspect` was
-  /// written from the item [enable] saw.
-  Future<void> updateVideoAspect(double videoAspect) async {
-    if (!_enabled) return;
-    try {
-      await _player.setProperty('sub-video-rect-aspect', videoAspect.toString());
-    } catch (error, stackTrace) {
-      appLogger.w('AmbientLightingService: Failed to update video aspect', error: error, stackTrace: stackTrace);
+    if (_shaderPath case final shader?) {
+      await _player.command(['change-list', 'glsl-shaders', 'append', shader]);
     }
   }
 
-  /// Generate a static multi-pass GLSL shader.
-  ///
-  /// Uses MPV's built-in `input_size` (video dimensions) and `target_size`
-  /// (output dimensions) uniforms which update automatically on resize.
-  /// No baked-in aspect constants — fully adaptive.
-  ///
-  /// Pipeline (all MAIN hooks):
-  /// 1. Save original video as ORIGINAL
-  /// 2. Downscale to 1/8 as SMALL (center 60% zoom)
-  /// 3-5. Three Kawase blur passes at 1/8 -> BLUR8C
-  /// 6. Downscale BLUR8C to 1/64 as TINY
-  /// 7-8. Two more Kawase blur passes at 1/64 -> GLOW
-  /// 9. Composite: video rect -> ORIGINAL, bars -> GLOW
-  String _generateShader() {
-    final br = _brightness.toStringAsFixed(2);
-    final buf = StringBuffer();
-
-    // Pass 1: Save original video
-    buf.writeln('//!HOOK MAIN');
-    buf.writeln('//!BIND HOOKED');
-    buf.writeln('//!SAVE ORIGINAL');
-    buf.writeln('//!DESC Ambient Lighting Save');
-    buf.writeln('vec4 hook() {');
-    buf.writeln('    return HOOKED_tex(HOOKED_pos);');
-    buf.writeln('}');
-    buf.writeln();
-
-    // Pass 2: Downscale to 1/8 with center zoom.
-    buf.writeln('//!HOOK MAIN');
-    buf.writeln('//!BIND ORIGINAL');
-    buf.writeln('//!SAVE SMALL');
-    buf.writeln('//!WIDTH ORIGINAL.w 8 /');
-    buf.writeln('//!HEIGHT ORIGINAL.h 8 /');
-    buf.writeln('//!DESC Ambient Lighting Downscale');
-    buf.writeln('vec4 hook() {');
-    buf.writeln('    vec2 uv = ORIGINAL_pos * 0.6 + 0.2;');
-    buf.writeln('    return ORIGINAL_tex(uv);');
-    buf.writeln('}');
-    buf.writeln();
-
-    // Pass 3-5: Three Kawase blur passes at 1/8 resolution.
-    const blur8Steps = [
-      ('SMALL', 'BLUR8A', '2.0', 'Blur1'),
-      ('BLUR8A', 'BLUR8B', '6.0', 'Blur2'),
-      ('BLUR8B', 'BLUR8C', '12.0', 'Blur3'),
-    ];
-    for (final step in blur8Steps) {
-      _writeKawasePass(buf, step.$1, step.$2, step.$3, step.$4);
-    }
-
-    // Pass 6: Downscale the already-blurred 1/8 texture to 1/64.
-    buf.writeln('//!HOOK MAIN');
-    buf.writeln('//!BIND BLUR8C');
-    buf.writeln('//!SAVE TINY');
-    buf.writeln('//!WIDTH BLUR8C.w 8 /');
-    buf.writeln('//!HEIGHT BLUR8C.h 8 /');
-    buf.writeln('//!DESC Ambient Lighting Downscale2');
-    buf.writeln('vec4 hook() {');
-    buf.writeln('    return BLUR8C_tex(BLUR8C_pos);');
-    buf.writeln('}');
-    buf.writeln();
-
-    // Pass 7-8: Two more Kawase blur passes at 1/64 for maximum diffusion.
-    const blur64Steps = [('TINY', 'GLOW1', '3.0', 'Blur4'), ('GLOW1', 'GLOW', '6.0', 'Blur5')];
-    for (final step in blur64Steps) {
-      _writeKawasePass(buf, step.$1, step.$2, step.$3, step.$4);
-    }
-
-    // Pass 9: Composite — no //!SAVE so this replaces MAIN.
-    // Uses built-in input_size (video coded dims) and target_size (output dims)
-    // to dynamically compute where the video rect sits. These auto-update on resize.
-    buf.writeln('//!HOOK MAIN');
-    buf.writeln('//!BIND ORIGINAL');
-    buf.writeln('//!BIND GLOW');
-    buf.writeln('//!DESC Ambient Lighting Composite');
-    buf.writeln('vec4 hook() {');
-    buf.writeln('    float vid_aspect = input_size.x / input_size.y;');
-    buf.writeln('    float out_aspect = target_size.x / target_size.y;');
-    buf.writeln();
-    buf.writeln('    vec2 scale, off;');
-    buf.writeln('    if (vid_aspect > out_aspect) {');
-    buf.writeln('        float s = out_aspect / vid_aspect;');
-    buf.writeln('        scale = vec2(1.0, s);');
-    buf.writeln('        off = vec2(0.0, (1.0 - s) * 0.5);');
-    buf.writeln('    } else {');
-    buf.writeln('        float s = vid_aspect / out_aspect;');
-    buf.writeln('        scale = vec2(s, 1.0);');
-    buf.writeln('        off = vec2((1.0 - s) * 0.5, 0.0);');
-    buf.writeln('    }');
-    buf.writeln();
-    buf.writeln('    vec2 vid_pos = (ORIGINAL_pos - off) / scale;');
-    buf.writeln();
-    buf.writeln('    if (all(greaterThanEqual(vid_pos, vec2(0.0))) &&');
-    buf.writeln('        all(lessThanEqual(vid_pos, vec2(1.0)))) {');
-    buf.writeln('        return ORIGINAL_tex(vid_pos);');
-    buf.writeln('    }');
-    buf.writeln();
-    buf.writeln('    return GLOW_tex(ORIGINAL_pos) * $br;');
-    buf.writeln('}');
-
-    return buf.toString();
-  }
-
-  void _writeKawasePass(StringBuffer buf, String input, String output, String offset, String desc) {
-    buf.writeln('//!HOOK MAIN');
-    buf.writeln('//!BIND $input');
-    buf.writeln('//!SAVE $output');
-    buf.writeln('//!WIDTH $input.w');
-    buf.writeln('//!HEIGHT $input.h');
-    buf.writeln('//!DESC Ambient Lighting $desc');
-    buf.writeln('vec4 hook() {');
-    buf.writeln('    vec2 ps = ${input}_pt;');
-    buf.writeln('    vec4 s = ${input}_tex(${input}_pos + vec2( $offset,  $offset) * ps)');
-    buf.writeln('           + ${input}_tex(${input}_pos + vec2( $offset, -$offset) * ps)');
-    buf.writeln('           + ${input}_tex(${input}_pos + vec2(-$offset,  $offset) * ps)');
-    buf.writeln('           + ${input}_tex(${input}_pos + vec2(-$offset, -$offset) * ps);');
-    buf.writeln('    return s * 0.25;');
-    buf.writeln('}');
-    buf.writeln();
-  }
-
-  /// Write the shader to a temp file and return the path.
-  Future<String> _writeShaderToTemp(String shader) async {
-    final cacheDir = await getTemporaryDirectory();
-    final shaderDir = Directory(path.join(cacheDir.path, 'shaders'));
-    if (!shaderDir.existsSync()) {
-      shaderDir.createSync(recursive: true);
-    }
-    final file = File(path.join(shaderDir.path, 'ambient_lighting.glsl'));
+  /// mpv reads shaders from files. The picture's shape is written into it,
+  /// because a shader only learns how many pixels it has, and those of a DVD
+  /// are not square.
+  Future<String> _writeShader(double aspect) async {
+    final shader = (await rootBundle.loadString(
+      _shader,
+    )).replaceFirst('#define ASPECT @ASPECT@', '#define ASPECT ${aspect.toStringAsFixed(8)}');
+    final folder = Directory(path.join((await getTemporaryDirectory()).path, 'shaders'));
+    await folder.create(recursive: true);
+    final file = File(path.join(folder.path, 'film_glow_${(aspect * 100000).round()}.glsl'));
     await file.writeAsString(shader);
     return file.path;
   }

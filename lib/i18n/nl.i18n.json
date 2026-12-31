@@ -595,11 +595,52 @@
     "previewMutedText": "Secundaire tekst ziet er zo uit"
   },
   "search": {
-    "hint": "Zoek films, series, muziek...",
+    "hint": "Een titel, een persoon of een idee",
+    "tryIt": "Probeer “${idea}”",
+    "recent": "Recente zoekopdrachten",
+    "clearRecent": "Wissen",
+    "removeRecent": "${name} verwijderen",
+    "ideasTitle": "Of zeg gewoon waar je zin in hebt",
+    "wanted": "Populair, maar nog niet op de server",
+    "moreTitles": "Meer titels",
+    "closest": "Komt het dichtst in de buurt",
+    "withPerson": "Met ${name}",
+    "alike": "Zoals ${title}",
+    "decade": "Jaren ${decade}",
+    "since": "Vanaf ${year}",
+    "until": "Tot ${year}",
+    "atMost": "Tot ${time}",
+    "atLeast": "Langer dan ${time}",
+    "unseen": "Nog niet gezien",
+    "best": "Hoog gewaardeerd",
+    "takeOut": "${part} weghalen",
     "tryDifferentTerm": "Probeer een andere zoekterm",
-    "searchYourMedia": "Zoek in je media",
-    "enterTitleActorOrKeyword": "Voer een titel, acteur of trefwoord in",
-    "people": "Personen"
+    "people": "Personen",
+    "ideas": {
+      "comedies90s": "",
+      "thrillersShort": "",
+      "horrorUnseen": "",
+      "bestUnseen": "",
+      "funnyShort": "",
+      "scifiSeries": "",
+      "cry": "",
+      "trueStories": "",
+      "eighties": "",
+      "newMovies": "",
+      "kids": "",
+      "animeUnseen": "",
+      "short": "",
+      "crimeSeries": "",
+      "romcoms": "",
+      "war": "",
+      "documentaries": "",
+      "fantasy": "",
+      "recentAction": "",
+      "old": "",
+      "mysteries": "",
+      "bestAnime": "",
+      "like": ""
+    }
   },
   "hotkeys": {
     "setShortcutFor": "Stel sneltoets in voor ${actionName}",
@@ -798,6 +839,13 @@
     "playFromBeginning": "Afspelen vanaf het begin",
     "playVersion": "Versie afspelen..."
   },
+  "spoilers": {
+    "show": "Afbeelding en beschrijving tonen",
+    "hide": "Weer vervagen",
+    "tapToSee": "Tik om te bekijken",
+    "holdToSee": "Verborgen zodat er niets wordt verklapt. Houd OK ingedrukt om het te zien.",
+    "hidden": "Beschrijving verborgen om spoilers te voorkomen"
+  },
   "rateSheet": {
     "title": "Beoordelen",
     "server": "Server",
@@ -890,7 +938,7 @@
     "subtitleUnavailableFallback": "De geselecteerde ondertitels konden niet worden geladen — afspelen gaat door zonder ondertitels",
     "pipButton": "Beeld-in-beeldmodus",
     "aspectRatioButton": "Beeldverhouding",
-    "ambientLighting": "Omgevingsverlichting",
+    "ambientLighting": "Gloed rond het beeld",
     "fullscreenButton": "Volledig scherm activeren",
     "exitFullscreenButton": "Volledig scherm verlaten",
     "alwaysOnTopButton": "Altijd bovenop",
@@ -1800,6 +1848,67 @@
     "pileEmpty": "Je hebt ze voorlopig allemaal gezien",
     "pileAgain": "Overgeslagen titels weer tonen",
     "pileSurprise": "Eens iets anders"
+  },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
   },
   "alerts": {
     "title": "",
@@ -3104,6 +3213,26 @@
     "minutesThisWeek": {
       "one": "",
       "other": ""
+    },
+    "banner": {
+      "title": "Bewegende banner",
+      "add": "Bewegende banner toevoegen",
+      "hint": "Een scène uit een film of serie die steeds opnieuw speelt, boven aan je pagina.",
+      "change": "Wijzigen",
+      "remove": "Verwijderen",
+      "which": "Uit welke titel?",
+      "episode": "Uit welke aflevering?",
+      "scene": "Kies de scène",
+      "whole": "De hele titel",
+      "minute": "Van dichtbij",
+      "surprise": "Verras me",
+      "use": "Deze scène gebruiken",
+      "onComputer": "Op een computer",
+      "onPhone": "Op een telefoon",
+      "moveHint": "Sleep het beeld om te kiezen wat je op een telefoon ziet",
+      "noScenes": "Van deze titel kunnen geen scènes worden gemaakt.",
+      "other": "Andere titel kiezen",
+      "from": "Scène uit ${title}"
     },
     "look": {
       "title": "",

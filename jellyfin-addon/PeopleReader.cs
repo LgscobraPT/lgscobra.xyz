@@ -330,6 +330,7 @@ public sealed class PeopleReader(
             LastSeen = Later(seen, latest?.At),
             Line = Line(look.GetValueOrDefault("line")),
             Owner = key == (_owner ??= FindOwner()),
+            Banner = Banner(look.GetValueOrDefault("banner"), viewer),
             Light = look.GetValueOrDefault("light") is { Length: > 0 and < 16 } light && light.All(char.IsAsciiLetter) ? light : null,
         };
     }
@@ -720,6 +721,17 @@ public sealed class PeopleReader(
     }
 
     // How they made their page (`look-…`).
+
+    /// <summary>The app keeps it as the title, the moment in ms and what stays in sight: <c>id@61250@50</c>.</summary>
+    private Banner? Banner(string? text, PersonKey viewer) =>
+        text?.Split('@') is [var item, var at, var focus]
+        && Guid.TryParse(item, out var id)
+        && long.TryParse(at, NumberStyles.None, CultureInfo.InvariantCulture, out var atMs)
+        && int.TryParse(focus, NumberStyles.None, CultureInfo.InvariantCulture, out var place)
+        && users.GetUserById(viewer.User) is { } asker
+        && library.GetItemById<Video>(id, asker) is not null
+            ? new Banner(Id(id), atMs, Math.Min(place, 100))
+            : null;
 
     private static string? Line(string? text)
     {

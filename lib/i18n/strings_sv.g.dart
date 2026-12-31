@@ -54,6 +54,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$sv hotkeys = _Translations$hotkeys$sv._(_root);
 	@override late final _Translations$fileInfo$sv fileInfo = _Translations$fileInfo$sv._(_root);
 	@override late final _Translations$mediaMenu$sv mediaMenu = _Translations$mediaMenu$sv._(_root);
+	@override late final _Translations$spoilers$sv spoilers = _Translations$spoilers$sv._(_root);
 	@override late final _Translations$rateSheet$sv rateSheet = _Translations$rateSheet$sv._(_root);
 	@override late final _Translations$accessibility$sv accessibility = _Translations$accessibility$sv._(_root);
 	@override late final _Translations$tooltips$sv tooltips = _Translations$tooltips$sv._(_root);
@@ -100,6 +101,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$sv timePick = _Translations$timePick$sv._(_root);
 	@override late final _Translations$swipe$sv swipe = _Translations$swipe$sv._(_root);
 	@override late final _Translations$finishLine$sv finishLine = _Translations$finishLine$sv._(_root);
+	@override late final _Translations$people$sv people = _Translations$people$sv._(_root);
 	@override late final _Translations$opening$sv opening = _Translations$opening$sv._(_root);
 }
 
@@ -687,10 +689,26 @@ class _Translations$search$sv extends Translations$search$en {
 	final TranslationsSv _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Sök filmer, serier, musik...';
+	@override String get hint => 'En titel, en person eller en idé';
+	@override String tryIt({required Object idea}) => 'Prova ”${idea}”';
+	@override String get recent => 'Senaste sökningar';
+	@override String get clearRecent => 'Rensa';
+	@override String removeRecent({required Object name}) => 'Ta bort ${name}';
+	@override String get ideasTitle => 'Eller säg bara vad du är sugen på';
+	@override String get wanted => 'Populära, men inte på servern än';
+	@override String get moreTitles => 'Fler titlar';
+	@override String get closest => 'Det närmaste som finns';
+	@override String withPerson({required Object name}) => 'Med ${name}';
+	@override String alike({required Object title}) => 'Som ${title}';
+	@override String decade({required Object decade}) => '${decade}-talet';
+	@override String since({required Object year}) => 'Från ${year}';
+	@override String until({required Object year}) => 'Till ${year}';
+	@override String atMost({required Object time}) => 'Upp till ${time}';
+	@override String atLeast({required Object time}) => 'Över ${time}';
+	@override String get unseen => 'Inte sedda än';
+	@override String get best => 'Högt betyg';
+	@override String takeOut({required Object part}) => 'Ta bort ${part}';
 	@override String get tryDifferentTerm => 'Prova en annan sökterm';
-	@override String get searchYourMedia => 'Sök i dina media';
-	@override String get enterTitleActorOrKeyword => 'Ange en titel, skådespelare eller nyckelord';
 	@override String get people => 'Personer';
 }
 
@@ -885,6 +903,20 @@ class _Translations$mediaMenu$sv extends Translations$mediaMenu$en {
 	@override String get playVersion => 'Spela version...';
 }
 
+// Path: spoilers
+class _Translations$spoilers$sv extends Translations$spoilers$en {
+	_Translations$spoilers$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Visa bild och beskrivning';
+	@override String get hide => 'Gör suddigt igen';
+	@override String get tapToSee => 'Tryck för att se';
+	@override String get holdToSee => 'Dolt så att inget avslöjas. Håll ned OK för att se.';
+	@override String get hidden => 'Beskrivningen är dold för att undvika spoilers';
+}
+
 // Path: rateSheet
 class _Translations$rateSheet$sv extends Translations$rateSheet$en {
 	_Translations$rateSheet$sv._(TranslationsSv root) : this._root = root, super.internal(root);
@@ -1011,7 +1043,7 @@ class _Translations$videoControls$sv extends Translations$videoControls$en {
 	@override String get subtitleUnavailableFallback => 'De valda undertexterna kunde inte läsas in — uppspelningen fortsätter utan undertexter';
 	@override String get pipButton => 'Bild-i-bild-läge';
 	@override String get aspectRatioButton => 'Bildförhållande';
-	@override String get ambientLighting => 'Ambientbelysning';
+	@override String get ambientLighting => 'Sken runt bilden';
 	@override String get fullscreenButton => 'Aktivera helskärm';
 	@override String get exitFullscreenButton => 'Avsluta helskärm';
 	@override String get alwaysOnTopButton => 'Alltid överst';
@@ -2652,6 +2684,16 @@ class _Translations$finishLine$sv extends Translations$finishLine$en {
 	@override String get settingDescription => 'Visa på en series sida när du är klar och hur lång tid det tar';
 }
 
+// Path: people
+class _Translations$people$sv extends Translations$people$en {
+	_Translations$people$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$sv banner = _Translations$people$banner$sv._(_root);
+}
+
 // Path: opening
 class _Translations$opening$sv extends Translations$opening$en {
 	_Translations$opening$sv._(TranslationsSv root) : this._root = root, super.internal(root);
@@ -3628,6 +3670,33 @@ class _Translations$finishLine$when$sv extends Translations$finishLine$when$en {
 	@override String get tomorrow => 'i morgon';
 }
 
+// Path: people.banner
+class _Translations$people$banner$sv extends Translations$people$banner$en {
+	_Translations$people$banner$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Rörlig banner';
+	@override String get add => 'Lägg till en rörlig banner';
+	@override String get hint => 'En scen ur en film eller serie som spelas om och om igen högst upp på din sida.';
+	@override String get change => 'Ändra';
+	@override String get remove => 'Ta bort';
+	@override String get which => 'Från vilken titel?';
+	@override String get episode => 'Från vilket avsnitt?';
+	@override String get scene => 'Välj scenen';
+	@override String get whole => 'Hela titeln';
+	@override String get minute => 'På nära håll';
+	@override String get surprise => 'Överraska mig';
+	@override String get use => 'Använd den här scenen';
+	@override String get onComputer => 'På en dator';
+	@override String get onPhone => 'På en telefon';
+	@override String get moveHint => 'Dra bilden för att välja vad som syns på en telefon';
+	@override String get noScenes => 'Det går inte att göra scener av den här titeln.';
+	@override String get other => 'Välj en annan titel';
+	@override String from({required Object title}) => 'Scen ur ${title}';
+}
+
 /// The flat map containing all translations for locale <sv>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -4177,10 +4246,26 @@ extension on TranslationsSv {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min kvar',
 			'themeEditor.previewSwitch' => 'Autouppspelning',
 			'themeEditor.previewMutedText' => 'Sekundär text ser ut så här',
-			'search.hint' => 'Sök filmer, serier, musik...',
+			'search.hint' => 'En titel, en person eller en idé',
+			'search.tryIt' => ({required Object idea}) => 'Prova ”${idea}”',
+			'search.recent' => 'Senaste sökningar',
+			'search.clearRecent' => 'Rensa',
+			'search.removeRecent' => ({required Object name}) => 'Ta bort ${name}',
+			'search.ideasTitle' => 'Eller säg bara vad du är sugen på',
+			'search.wanted' => 'Populära, men inte på servern än',
+			'search.moreTitles' => 'Fler titlar',
+			'search.closest' => 'Det närmaste som finns',
+			'search.withPerson' => ({required Object name}) => 'Med ${name}',
+			'search.alike' => ({required Object title}) => 'Som ${title}',
+			'search.decade' => ({required Object decade}) => '${decade}-talet',
+			'search.since' => ({required Object year}) => 'Från ${year}',
+			'search.until' => ({required Object year}) => 'Till ${year}',
+			'search.atMost' => ({required Object time}) => 'Upp till ${time}',
+			'search.atLeast' => ({required Object time}) => 'Över ${time}',
+			'search.unseen' => 'Inte sedda än',
+			'search.best' => 'Högt betyg',
+			'search.takeOut' => ({required Object part}) => 'Ta bort ${part}',
 			'search.tryDifferentTerm' => 'Prova en annan sökterm',
-			'search.searchYourMedia' => 'Sök i dina media',
-			'search.enterTitleActorOrKeyword' => 'Ange en titel, skådespelare eller nyckelord',
 			'search.people' => 'Personer',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Sätt genväg för ${actionName}',
 			'hotkeys.clearShortcut' => 'Rensa genväg',
@@ -4361,6 +4446,11 @@ extension on TranslationsSv {
 			'mediaMenu.rate' => 'Betygsätt',
 			'mediaMenu.playFromBeginning' => 'Spela från början',
 			'mediaMenu.playVersion' => 'Spela version...',
+			'spoilers.show' => 'Visa bild och beskrivning',
+			'spoilers.hide' => 'Gör suddigt igen',
+			'spoilers.tapToSee' => 'Tryck för att se',
+			'spoilers.holdToSee' => 'Dolt så att inget avslöjas. Håll ned OK för att se.',
+			'spoilers.hidden' => 'Beskrivningen är dold för att undvika spoilers',
 			'rateSheet.title' => 'Betygsätt',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Favorit',
@@ -4444,7 +4534,7 @@ extension on TranslationsSv {
 			'videoControls.subtitleUnavailableFallback' => 'De valda undertexterna kunde inte läsas in — uppspelningen fortsätter utan undertexter',
 			'videoControls.pipButton' => 'Bild-i-bild-läge',
 			'videoControls.aspectRatioButton' => 'Bildförhållande',
-			'videoControls.ambientLighting' => 'Ambientbelysning',
+			'videoControls.ambientLighting' => 'Sken runt bilden',
 			'videoControls.fullscreenButton' => 'Aktivera helskärm',
 			'videoControls.exitFullscreenButton' => 'Avsluta helskärm',
 			'videoControls.alwaysOnTopButton' => 'Alltid överst',
@@ -4641,6 +4731,8 @@ extension on TranslationsSv {
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
 			'profiles.connectionDefault' => 'Standard',
 			'profiles.connectionAs' => ({required Object displayName}) => 'som ${displayName}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'Gör till standard',
 			'profiles.removeConnection' => 'Ta bort',
 			'profiles.profileRenamed' => 'Profilen har bytt namn.',
@@ -4662,8 +4754,6 @@ extension on TranslationsSv {
 			'profiles.continueButton' => 'Fortsätt',
 			'profiles.pinsDontMatch' => 'PIN-koderna stämmer inte överens',
 			'profiles.tokenIdentityMismatch' => 'Plex-profiltoken kopplades till en oväntad server',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Anslutningar',
 			'connections.addConnection' => 'Lägg till anslutning',
 			'connections.addConnectionSubtitleNoProfile' => 'Logga in med Plex eller anslut en Jellyfin- eller Emby-server',
@@ -5155,6 +5245,8 @@ extension on TranslationsSv {
 			'liveTv.whatsOn' => 'På TV nu',
 			'liveTv.watchChannel' => 'Titta på kanal',
 			'liveTv.favorites' => 'Favoriter',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'Ordna om favoriter',
 			'liveTv.noFavoriteChannels' => 'Inga favoritkanaler',
 			'liveTv.noFavoriteChannelsHint' => 'Visa alla kanaler och tryck sedan länge på en kanal för att lägga till den som favorit.',
@@ -5176,8 +5268,6 @@ extension on TranslationsSv {
 			'liveTv.noScheduledRecordings' => 'Inga schemalagda inspelningar',
 			'liveTv.manageRecording' => 'Hantera inspelning',
 			'liveTv.cancelRecording' => 'Avbryt inspelning',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Avbryt denna inspelning?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => '${title} kommer inte längre att spelas in.',
 			'liveTv.deleteRule' => 'Ta bort regel',
@@ -5669,6 +5759,8 @@ extension on TranslationsSv {
 			'videoSettings.audioOutputSurround' => 'Surround',
 			'videoSettings.audioOutputSpatial' => 'Rumsligt ljud',
 			'videoSettings.audioOutputStereo' => 'Stereo',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'Normalisera ljudstyrka',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Avkodar ljudet till PCM; genomströmning är av medan detta är på',
 			'videoSettings.on' => 'På',
@@ -5690,8 +5782,6 @@ extension on TranslationsSv {
 			'performanceOverlay.tunneling' => 'Tunnling',
 			'performanceOverlay.passthrough' => 'Genomströmning',
 			'performanceOverlay.aspect' => 'Bildformat',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Rotation',
 			'performanceOverlay.dvSource' => 'DV-källa',
 			'performanceOverlay.dvPath' => 'DV-sökväg',
@@ -6065,6 +6155,24 @@ extension on TranslationsSv {
 			'finishLine.usualPace' => 'Tillbaka till mitt eget tempo',
 			'finishLine.setting' => 'När du är klar med en serie',
 			'finishLine.settingDescription' => 'Visa på en series sida när du är klar och hur lång tid det tar',
+			'people.banner.title' => 'Rörlig banner',
+			'people.banner.add' => 'Lägg till en rörlig banner',
+			'people.banner.hint' => 'En scen ur en film eller serie som spelas om och om igen högst upp på din sida.',
+			'people.banner.change' => 'Ändra',
+			'people.banner.remove' => 'Ta bort',
+			'people.banner.which' => 'Från vilken titel?',
+			'people.banner.episode' => 'Från vilket avsnitt?',
+			'people.banner.scene' => 'Välj scenen',
+			'people.banner.whole' => 'Hela titeln',
+			'people.banner.minute' => 'På nära håll',
+			'people.banner.surprise' => 'Överraska mig',
+			'people.banner.use' => 'Använd den här scenen',
+			'people.banner.onComputer' => 'På en dator',
+			'people.banner.onPhone' => 'På en telefon',
+			'people.banner.moveHint' => 'Dra bilden för att välja vad som syns på en telefon',
+			'people.banner.noScenes' => 'Det går inte att göra scener av den här titeln.',
+			'people.banner.other' => 'Välj en annan titel',
+			'people.banner.from' => ({required Object title}) => 'Scen ur ${title}',
 			'opening.title' => 'Öppning',
 			'opening.withSound' => 'Med ljud',
 			'opening.silent' => 'Utan ljud',

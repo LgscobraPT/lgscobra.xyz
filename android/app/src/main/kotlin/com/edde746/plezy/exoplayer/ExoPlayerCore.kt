@@ -77,6 +77,7 @@ import com.edde746.plezy.shared.AudioFocusManager
 import com.edde746.plezy.shared.DeviceQuirks
 import com.edde746.plezy.shared.FlutterOverlayHelper
 import com.edde746.plezy.shared.FrameRateManager
+import com.edde746.plezy.shared.PictureColors
 import com.edde746.plezy.shared.PlayerSurfaceHost
 import com.edde746.plezy.shared.SurfacePlayerCore
 import java.util.concurrent.Executors
@@ -4094,6 +4095,11 @@ class ExoPlayerCore(private val activity: Activity) :
         }
       }, 100)
     }
+  }
+
+  override fun readPicture(aspect: Double, columns: Int, rows: Int, onRead: (Map<String, Any>?) -> Unit) {
+    // The frame around it gives the surface the picture's shape.
+    PictureColors.read(surfaceView, null, columns, rows, onRead)
   }
 
   override fun updateFrame() {

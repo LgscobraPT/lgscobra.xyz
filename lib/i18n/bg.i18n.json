@@ -595,11 +595,52 @@
     "previewMutedText": "Вторичният текст изглежда така"
   },
   "search": {
-    "hint": "Търсене на филми, сериали, музика...",
+    "hint": "Заглавие, човек или идея",
+    "tryIt": "Опитайте „${idea}“",
+    "recent": "Последни търсения",
+    "clearRecent": "Изчистване",
+    "removeRecent": "Премахване на ${name}",
+    "ideasTitle": "Или просто кажете какво ви се гледа",
+    "wanted": "Популярни, но още не са на сървъра",
+    "moreTitles": "Още заглавия",
+    "closest": "Най-близкото, което има",
+    "withPerson": "С ${name}",
+    "alike": "Като ${title}",
+    "decade": "${decade}-те",
+    "since": "От ${year}",
+    "until": "До ${year}",
+    "atMost": "До ${time}",
+    "atLeast": "Над ${time}",
+    "unseen": "Още негледани",
+    "best": "С висока оценка",
+    "takeOut": "Махане на ${part}",
     "tryDifferentTerm": "Опитайте с различна дума за търсене",
-    "searchYourMedia": "Търсете в медийното си съдържание",
-    "enterTitleActorOrKeyword": "Въведете заглавие, актьор или ключова дума",
-    "people": "Хора"
+    "people": "Хора",
+    "ideas": {
+      "comedies90s": "",
+      "thrillersShort": "",
+      "horrorUnseen": "",
+      "bestUnseen": "",
+      "funnyShort": "",
+      "scifiSeries": "",
+      "cry": "",
+      "trueStories": "",
+      "eighties": "",
+      "newMovies": "",
+      "kids": "",
+      "animeUnseen": "",
+      "short": "",
+      "crimeSeries": "",
+      "romcoms": "",
+      "war": "",
+      "documentaries": "",
+      "fantasy": "",
+      "recentAction": "",
+      "old": "",
+      "mysteries": "",
+      "bestAnime": "",
+      "like": ""
+    }
   },
   "hotkeys": {
     "setShortcutFor": "Задай клавишна комбинация за ${actionName}",
@@ -798,6 +839,13 @@
     "playFromBeginning": "Пусни от началото",
     "playVersion": "Пусни версия..."
   },
+  "spoilers": {
+    "show": "Показване на кадъра и описанието",
+    "hide": "Замъгляване отново",
+    "tapToSee": "Докоснете, за да видите",
+    "holdToSee": "Скрито, за да не се издаде нищо. Задръжте OK, за да видите.",
+    "hidden": "Описанието е скрито, за да се избегнат спойлери"
+  },
   "rateSheet": {
     "title": "Оцени",
     "server": "Сървър",
@@ -890,7 +938,7 @@
     "subtitleUnavailableFallback": "Избраните субтитри не можаха да се заредят — възпроизвеждането продължава без субтитри",
     "pipButton": "Режим картина в картината",
     "aspectRatioButton": "Съотношение на страните",
-    "ambientLighting": "Амбиентно осветление",
+    "ambientLighting": "Сияние около картината",
     "fullscreenButton": "Влез на цял екран",
     "exitFullscreenButton": "Излез от цял екран",
     "alwaysOnTopButton": "Винаги отгоре",
@@ -1800,6 +1848,67 @@
     "pileEmpty": "Засега видяхте всички",
     "pileAgain": "Покажи пропуснатите отново",
     "pileSurprise": "Нещо различно"
+  },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
   },
   "alerts": {
     "title": "",
@@ -3104,6 +3213,26 @@
     "minutesThisWeek": {
       "one": "",
       "other": ""
+    },
+    "banner": {
+      "title": "Движещ се банер",
+      "add": "Добавяне на движещ се банер",
+      "hint": "Сцена от филм или сериал, която се повтаря най-горе на страницата ти.",
+      "change": "Промяна",
+      "remove": "Премахване",
+      "which": "От кое заглавие?",
+      "episode": "От кой епизод?",
+      "scene": "Избери сцената",
+      "whole": "Цялото заглавие",
+      "minute": "Отблизо",
+      "surprise": "Изненадай ме",
+      "use": "Използвай тази сцена",
+      "onComputer": "На компютър",
+      "onPhone": "На телефон",
+      "moveHint": "Плъзни картината, за да избереш какво се вижда на телефон",
+      "noScenes": "От това заглавие не могат да се направят сцени.",
+      "other": "Избери друго заглавие",
+      "from": "Сцена от ${title}"
     },
     "look": {
       "title": "",

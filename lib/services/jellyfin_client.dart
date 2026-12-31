@@ -54,6 +54,7 @@ import '../media/media_version.dart';
 import '../alerts/episode_alerts.dart';
 import '../alerts/episode_numbers.dart';
 import '../watchlist/library_titles.dart';
+import '../watchlist/season_gaps.dart';
 import '../media/finish_line.dart';
 import '../media/time_pick.dart';
 import '../media/year_review.dart';
@@ -96,8 +97,12 @@ import 'track_selection_service.dart';
 import 'video_decode_capabilities.dart';
 import '../mpv/mpv.dart';
 import '../app_config.dart';
+import '../handoff/device_link.dart';
 import '../people/people.dart';
 import '../people/people_source.dart';
+import '../people/scenes.dart';
+import '../search/search_catalog.dart';
+import '../search/title_index.dart';
 import '../profiles/avatar_gallery.dart';
 import '../profiles/viewer_history.dart';
 import '../watch_together/services/vote_board.dart';
@@ -106,11 +111,14 @@ import 'world_trends.dart';
 import '../utils/codec_utils.dart';
 
 part 'jellyfin_client/parts/viewer_profiles.dart';
+part 'jellyfin_client/parts/device_link.dart';
 part 'jellyfin_client/parts/vote_board.dart';
 part 'jellyfin_client/parts/people.dart';
+part 'jellyfin_client/parts/scenes.dart';
 part 'jellyfin_client/parts/shelves.dart';
 part 'jellyfin_client/parts/series_progress.dart';
 part 'jellyfin_client/parts/time_pick.dart';
+part 'jellyfin_client/parts/search_titles.dart';
 part 'jellyfin_client/parts/year_review.dart';
 part 'jellyfin_client/parts/account_preferences.dart';
 part 'jellyfin_client/parts/browse.dart';
@@ -298,11 +306,14 @@ class JellyfinClient
         MediaServerCacheMixin,
         _JellyfinClientInternals,
         _JellyfinViewerMethods,
+        _JellyfinDeviceLinkMethods,
         _JellyfinVoteBoardMethods,
         _JellyfinPeopleMethods,
+        _JellyfinSceneMethods,
         _JellyfinShelfMethods,
         _JellyfinYearReviewMethods,
         _JellyfinTimePickMethods,
+        _JellyfinSearchMethods,
         _JellyfinSeriesProgressMethods,
         _JellyfinAccountPreferencesMethods,
         _JellyfinBrowseMethods,
@@ -321,6 +332,7 @@ class JellyfinClient
         MediaDeletionPermissionClient,
         ScopedMediaServerClient,
         PeopleSource,
+        SceneSource,
         GracefullyCloseable {
   JellyfinClient._({required this._connection, required this._http, FavoriteChannelsRepository? favoritesRepository})
     : _favoritesRepository = favoritesRepository ?? const SharedPreferencesFavoriteChannelsRepository(),
@@ -542,6 +554,7 @@ class JellyfinClient
       registerCapabilities: dialect.requiresSessionCapabilitiesForLibraryEvents
           ? _registerSessionCapabilitiesForEvents
           : null,
+      onCommand: _handleDeviceCommand,
     );
   }
 

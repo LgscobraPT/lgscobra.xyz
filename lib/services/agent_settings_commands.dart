@@ -243,7 +243,6 @@ class AgentSettingsCommands {
           'mpv_config_presets' ||
           'deinterlace_mode' ||
           'subtitle_use_margins' ||
-          'ambient_lighting' ||
           'custom_shaders' ||
           'global_shader_preset':
         if (exo) return 'This setting requires the mpv backend.';

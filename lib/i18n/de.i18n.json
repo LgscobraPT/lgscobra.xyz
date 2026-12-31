@@ -595,11 +595,52 @@
     "previewMutedText": "So sieht Sekundärtext aus"
   },
   "search": {
-    "hint": "Filme, Serien und Musik suchen …",
+    "hint": "Ein Titel, eine Person oder eine Idee",
+    "tryIt": "Versuch „${idea}“",
+    "recent": "Letzte Suchen",
+    "clearRecent": "Leeren",
+    "removeRecent": "${name} entfernen",
+    "ideasTitle": "Oder sag einfach, worauf du Lust hast",
+    "wanted": "Beliebt, aber noch nicht auf dem Server",
+    "moreTitles": "Weitere Titel",
+    "closest": "Am nächsten dran",
+    "withPerson": "Mit ${name}",
+    "alike": "Wie ${title}",
+    "decade": "${decade}er",
+    "since": "Ab ${year}",
+    "until": "Bis ${year}",
+    "atMost": "Bis ${time}",
+    "atLeast": "Über ${time}",
+    "unseen": "Noch nicht gesehen",
+    "best": "Gut bewertet",
+    "takeOut": "${part} weglassen",
     "tryDifferentTerm": "Anderen Suchbegriff versuchen",
-    "searchYourMedia": "In den eigenen Medien suchen",
-    "enterTitleActorOrKeyword": "Titel, Schauspieler oder Stichwort eingeben",
-    "people": "Personen"
+    "people": "Personen",
+    "ideas": {
+      "comedies90s": "",
+      "thrillersShort": "",
+      "horrorUnseen": "",
+      "bestUnseen": "",
+      "funnyShort": "",
+      "scifiSeries": "",
+      "cry": "",
+      "trueStories": "",
+      "eighties": "",
+      "newMovies": "",
+      "kids": "",
+      "animeUnseen": "",
+      "short": "",
+      "crimeSeries": "",
+      "romcoms": "",
+      "war": "",
+      "documentaries": "",
+      "fantasy": "",
+      "recentAction": "",
+      "old": "",
+      "mysteries": "",
+      "bestAnime": "",
+      "like": ""
+    }
   },
   "hotkeys": {
     "setShortcutFor": "Tastenkürzel festlegen für ${actionName}",
@@ -798,6 +839,13 @@
     "playFromBeginning": "Von Anfang an abspielen",
     "playVersion": "Version abspielen …"
   },
+  "spoilers": {
+    "show": "Bild und Beschreibung anzeigen",
+    "hide": "Wieder unscharf machen",
+    "tapToSee": "Zum Ansehen tippen",
+    "holdToSee": "Ausgeblendet, damit nichts verraten wird. OK gedrückt halten, um es zu sehen.",
+    "hidden": "Beschreibung ausgeblendet, um Spoiler zu vermeiden"
+  },
   "rateSheet": {
     "title": "Bewerten",
     "server": "Server",
@@ -890,7 +938,7 @@
     "subtitleUnavailableFallback": "Die ausgewählten Untertitel konnten nicht geladen werden – die Wiedergabe wird ohne Untertitel fortgesetzt",
     "pipButton": "Bild-in-Bild-Modus",
     "aspectRatioButton": "Seitenverhältnis",
-    "ambientLighting": "Umgebungsbeleuchtung",
+    "ambientLighting": "Leuchten um das Bild",
     "fullscreenButton": "Vollbild aktivieren",
     "exitFullscreenButton": "Vollbild verlassen",
     "alwaysOnTopButton": "Immer im Vordergrund",
@@ -1800,6 +1848,67 @@
     "pileEmpty": "Du hast vorerst alle gesehen",
     "pileAgain": "Übersprungene wieder zeigen",
     "pileSurprise": "Mal was anderes"
+  },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
   },
   "alerts": {
     "title": "",
@@ -3104,6 +3213,26 @@
     "minutesThisWeek": {
       "one": "",
       "other": ""
+    },
+    "banner": {
+      "title": "Bewegtes Banner",
+      "add": "Bewegtes Banner hinzufügen",
+      "hint": "Eine Szene aus einem Film oder einer Serie, in Endlosschleife ganz oben auf deiner Seite.",
+      "change": "Ändern",
+      "remove": "Entfernen",
+      "which": "Aus welchem Titel?",
+      "episode": "Aus welcher Folge?",
+      "scene": "Szene auswählen",
+      "whole": "Der ganze Titel",
+      "minute": "Aus der Nähe",
+      "surprise": "Überrasche mich",
+      "use": "Diese Szene verwenden",
+      "onComputer": "Am Computer",
+      "onPhone": "Am Handy",
+      "moveHint": "Zieh das Bild, um zu wählen, was am Handy zu sehen ist",
+      "noScenes": "Aus diesem Titel lassen sich keine Szenen erstellen.",
+      "other": "Anderen Titel wählen",
+      "from": "Szene aus ${title}"
     },
     "look": {
       "title": "",

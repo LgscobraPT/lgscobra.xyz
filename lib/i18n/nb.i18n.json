@@ -595,11 +595,52 @@
     "previewMutedText": "Sekundærtekst ser slik ut"
   },
   "search": {
-    "hint": "Søk i filmer, serier, musikk...",
+    "hint": "En tittel, en person eller en idé",
+    "tryIt": "Prøv «${idea}»",
+    "recent": "Siste søk",
+    "clearRecent": "Tøm",
+    "removeRecent": "Fjern ${name}",
+    "ideasTitle": "Eller bare si hva du har lyst på",
+    "wanted": "Populære, men ikke på serveren ennå",
+    "moreTitles": "Flere titler",
+    "closest": "Det nærmeste som finnes",
+    "withPerson": "Med ${name}",
+    "alike": "Som ${title}",
+    "decade": "${decade}-tallet",
+    "since": "Fra ${year}",
+    "until": "Til ${year}",
+    "atMost": "Opptil ${time}",
+    "atLeast": "Over ${time}",
+    "unseen": "Ikke sett ennå",
+    "best": "Høyt vurdert",
+    "takeOut": "Fjern ${part}",
     "tryDifferentTerm": "Prøv et annet søkeord",
-    "searchYourMedia": "Søk i mediene dine",
-    "enterTitleActorOrKeyword": "Skriv inn tittel, skuespiller eller nøkkelord",
-    "people": "Personer"
+    "people": "Personer",
+    "ideas": {
+      "comedies90s": "",
+      "thrillersShort": "",
+      "horrorUnseen": "",
+      "bestUnseen": "",
+      "funnyShort": "",
+      "scifiSeries": "",
+      "cry": "",
+      "trueStories": "",
+      "eighties": "",
+      "newMovies": "",
+      "kids": "",
+      "animeUnseen": "",
+      "short": "",
+      "crimeSeries": "",
+      "romcoms": "",
+      "war": "",
+      "documentaries": "",
+      "fantasy": "",
+      "recentAction": "",
+      "old": "",
+      "mysteries": "",
+      "bestAnime": "",
+      "like": ""
+    }
   },
   "hotkeys": {
     "setShortcutFor": "Angi snarvei for ${actionName}",
@@ -798,6 +839,13 @@
     "playFromBeginning": "Spill fra begynnelsen",
     "playVersion": "Spill av versjon..."
   },
+  "spoilers": {
+    "show": "Vis bilde og beskrivelse",
+    "hide": "Gjør uskarpt igjen",
+    "tapToSee": "Trykk for å se",
+    "holdToSee": "Skjult så ingenting blir avslørt. Hold inne OK for å se.",
+    "hidden": "Beskrivelse skjult for å unngå spoilere"
+  },
   "rateSheet": {
     "title": "Vurder",
     "server": "Server",
@@ -890,7 +938,7 @@
     "subtitleUnavailableFallback": "De valgte undertekstene kunne ikke lastes inn — avspillingen fortsetter uten undertekster",
     "pipButton": "Bilde-i-bilde-modus",
     "aspectRatioButton": "Sideforhold",
-    "ambientLighting": "Omgivelseslys",
+    "ambientLighting": "Lys rundt bildet",
     "fullscreenButton": "Gå til fullskjerm",
     "exitFullscreenButton": "Avslutt fullskjerm",
     "alwaysOnTopButton": "Alltid øverst",
@@ -1800,6 +1848,67 @@
     "pileEmpty": "Du har sett alle for nå",
     "pileAgain": "Vis de du hoppet over igjen",
     "pileSurprise": "Noe annet"
+  },
+  "missingSeasons": {
+    "title": "",
+    "seasons": {
+      "one": "",
+      "other": ""
+    },
+    "series": {
+      "one": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
+    "summary": "",
+    "complete": {
+      "one": "",
+      "other": ""
+    },
+    "allComplete": "",
+    "allCompleteMessage": "",
+    "allAsked": "",
+    "looking": "",
+    "progress": "",
+    "requestAll": "",
+    "request": {
+      "one": "",
+      "other": ""
+    },
+    "asking": "",
+    "askingHint": "",
+    "stop": "",
+    "have": "",
+    "missing": {
+      "one": "",
+      "other": ""
+    },
+    "asked": {
+      "one": "",
+      "other": ""
+    },
+    "failed": {
+      "one": "",
+      "other": ""
+    },
+    "and": "",
+    "range": "",
+    "stateMissing": "",
+    "stateAsked": "",
+    "stateFailed": "",
+    "stateComing": "",
+    "stateHere": "",
+    "statePartly": "",
+    "leaveOut": "",
+    "leftOut": "",
+    "bringBack": "",
+    "again": "",
+    "unknown": "",
+    "done": "",
+    "limited": ""
   },
   "alerts": {
     "title": "",
@@ -3104,6 +3213,26 @@
     "minutesThisWeek": {
       "one": "",
       "other": ""
+    },
+    "banner": {
+      "title": "Levende banner",
+      "add": "Legg til et levende banner",
+      "hint": "En scene fra en film eller serie som går i sløyfe øverst på siden din.",
+      "change": "Endre",
+      "remove": "Fjern",
+      "which": "Fra hvilken tittel?",
+      "episode": "Fra hvilken episode?",
+      "scene": "Velg scenen",
+      "whole": "Hele tittelen",
+      "minute": "På nært hold",
+      "surprise": "Overrask meg",
+      "use": "Bruk denne scenen",
+      "onComputer": "På en datamaskin",
+      "onPhone": "På en telefon",
+      "moveHint": "Dra bildet for å velge hva som vises på en telefon",
+      "noScenes": "Det kan ikke lages scener av denne tittelen.",
+      "other": "Velg en annen tittel",
+      "from": "Scene fra ${title}"
     },
     "look": {
       "title": "",

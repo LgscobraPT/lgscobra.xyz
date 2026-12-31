@@ -54,6 +54,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$hotkeys$hu hotkeys = _Translations$hotkeys$hu._(_root);
 	@override late final _Translations$fileInfo$hu fileInfo = _Translations$fileInfo$hu._(_root);
 	@override late final _Translations$mediaMenu$hu mediaMenu = _Translations$mediaMenu$hu._(_root);
+	@override late final _Translations$spoilers$hu spoilers = _Translations$spoilers$hu._(_root);
 	@override late final _Translations$rateSheet$hu rateSheet = _Translations$rateSheet$hu._(_root);
 	@override late final _Translations$accessibility$hu accessibility = _Translations$accessibility$hu._(_root);
 	@override late final _Translations$tooltips$hu tooltips = _Translations$tooltips$hu._(_root);
@@ -100,6 +101,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$hu timePick = _Translations$timePick$hu._(_root);
 	@override late final _Translations$swipe$hu swipe = _Translations$swipe$hu._(_root);
 	@override late final _Translations$finishLine$hu finishLine = _Translations$finishLine$hu._(_root);
+	@override late final _Translations$people$hu people = _Translations$people$hu._(_root);
 	@override late final _Translations$opening$hu opening = _Translations$opening$hu._(_root);
 }
 
@@ -687,10 +689,26 @@ class _Translations$search$hu extends Translations$search$en {
 	final TranslationsHu _root; // ignore: unused_field
 
 	// Translations
-	@override String get hint => 'Keresés filmek, sorozatok és zenék között...';
+	@override String get hint => 'Egy cím, egy név vagy egy ötlet';
+	@override String tryIt({required Object idea}) => 'Próbáld ki: „${idea}”';
+	@override String get recent => 'Legutóbbi keresések';
+	@override String get clearRecent => 'Törlés';
+	@override String removeRecent({required Object name}) => '${name} eltávolítása';
+	@override String get ideasTitle => 'Vagy csak mondd el, mihez van kedved';
+	@override String get wanted => 'Népszerűek, de még nincsenek a szerveren';
+	@override String get moreTitles => 'További címek';
+	@override String get closest => 'Ami a legközelebb áll hozzá';
+	@override String withPerson({required Object name}) => 'Vele: ${name}';
+	@override String alike({required Object title}) => 'Hasonló ehhez: ${title}';
+	@override String decade({required Object decade}) => '${decade}-es évek';
+	@override String since({required Object year}) => '${year} óta';
+	@override String until({required Object year}) => '${year}-ig';
+	@override String atMost({required Object time}) => 'Legfeljebb ${time}';
+	@override String atLeast({required Object time}) => 'Több mint ${time}';
+	@override String get unseen => 'Még nem látott';
+	@override String get best => 'Magasra értékelt';
+	@override String takeOut({required Object part}) => '${part} elhagyása';
 	@override String get tryDifferentTerm => 'Próbálj másik keresési kifejezést';
-	@override String get searchYourMedia => 'Keresés a saját médiatartalmak között';
-	@override String get enterTitleActorOrKeyword => 'Adj meg egy címet, színészt vagy kulcsszót';
 	@override String get people => 'Személyek';
 }
 
@@ -885,6 +903,20 @@ class _Translations$mediaMenu$hu extends Translations$mediaMenu$en {
 	@override String get playVersion => 'Verzió lejátszása...';
 }
 
+// Path: spoilers
+class _Translations$spoilers$hu extends Translations$spoilers$en {
+	_Translations$spoilers$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get show => 'Kép és leírás megjelenítése';
+	@override String get hide => 'Elhomályosítás újra';
+	@override String get tapToSee => 'Koppints a megtekintéshez';
+	@override String get holdToSee => 'Elrejtve, hogy semmi ne derüljön ki előre. Tartsd nyomva az OK gombot a megtekintéshez.';
+	@override String get hidden => 'A leírás a spoilerek elkerülése miatt rejtve van';
+}
+
 // Path: rateSheet
 class _Translations$rateSheet$hu extends Translations$rateSheet$en {
 	_Translations$rateSheet$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -1011,7 +1043,7 @@ class _Translations$videoControls$hu extends Translations$videoControls$en {
 	@override String get subtitleUnavailableFallback => 'A kiválasztott feliratot nem sikerült betölteni — folytatás felirat nélkül';
 	@override String get pipButton => 'Kép a képben mód';
 	@override String get aspectRatioButton => 'Méretarány';
-	@override String get ambientLighting => 'Környezeti megvilágítás';
+	@override String get ambientLighting => 'Fény a kép körül';
 	@override String get fullscreenButton => 'Teljes képernyős mód bekapcsolása';
 	@override String get exitFullscreenButton => 'Teljes képernyős mód kikapcsolása';
 	@override String get alwaysOnTopButton => 'Mindig legfelül';
@@ -2652,6 +2684,16 @@ class _Translations$finishLine$hu extends Translations$finishLine$en {
 	@override String get settingDescription => 'Mutassa a sorozat oldalán, mikor fejezed be és mennyi idő van hátra';
 }
 
+// Path: people
+class _Translations$people$hu extends Translations$people$en {
+	_Translations$people$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$hu banner = _Translations$people$banner$hu._(_root);
+}
+
 // Path: opening
 class _Translations$opening$hu extends Translations$opening$en {
 	_Translations$opening$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -3628,6 +3670,33 @@ class _Translations$finishLine$when$hu extends Translations$finishLine$when$en {
 	@override String get tomorrow => 'holnap';
 }
 
+// Path: people.banner
+class _Translations$people$banner$hu extends Translations$people$banner$en {
+	_Translations$people$banner$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mozgó banner';
+	@override String get add => 'Mozgó banner hozzáadása';
+	@override String get hint => 'Egy jelenet egy filmből vagy sorozatból, újra és újra az oldalad tetején.';
+	@override String get change => 'Csere';
+	@override String get remove => 'Eltávolítás';
+	@override String get which => 'Melyik címből?';
+	@override String get episode => 'Melyik epizódból?';
+	@override String get scene => 'Válaszd ki a jelenetet';
+	@override String get whole => 'A teljes cím';
+	@override String get minute => 'Közelről';
+	@override String get surprise => 'Lepj meg';
+	@override String get use => 'Ezt a jelenetet kérem';
+	@override String get onComputer => 'Számítógépen';
+	@override String get onPhone => 'Telefonon';
+	@override String get moveHint => 'Húzd a képet, hogy kiválaszd, mi látszik telefonon';
+	@override String get noScenes => 'Ebből a címből nem készíthető jelenet.';
+	@override String get other => 'Másik cím választása';
+	@override String from({required Object title}) => 'Jelenet innen: ${title}';
+}
+
 /// The flat map containing all translations for locale <hu>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -4177,10 +4246,26 @@ extension on TranslationsHu {
 			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} perc van hátra',
 			'themeEditor.previewSwitch' => 'Automatikus lejátszás',
 			'themeEditor.previewMutedText' => 'Így néz ki a másodlagos szöveg',
-			'search.hint' => 'Keresés filmek, sorozatok és zenék között...',
+			'search.hint' => 'Egy cím, egy név vagy egy ötlet',
+			'search.tryIt' => ({required Object idea}) => 'Próbáld ki: „${idea}”',
+			'search.recent' => 'Legutóbbi keresések',
+			'search.clearRecent' => 'Törlés',
+			'search.removeRecent' => ({required Object name}) => '${name} eltávolítása',
+			'search.ideasTitle' => 'Vagy csak mondd el, mihez van kedved',
+			'search.wanted' => 'Népszerűek, de még nincsenek a szerveren',
+			'search.moreTitles' => 'További címek',
+			'search.closest' => 'Ami a legközelebb áll hozzá',
+			'search.withPerson' => ({required Object name}) => 'Vele: ${name}',
+			'search.alike' => ({required Object title}) => 'Hasonló ehhez: ${title}',
+			'search.decade' => ({required Object decade}) => '${decade}-es évek',
+			'search.since' => ({required Object year}) => '${year} óta',
+			'search.until' => ({required Object year}) => '${year}-ig',
+			'search.atMost' => ({required Object time}) => 'Legfeljebb ${time}',
+			'search.atLeast' => ({required Object time}) => 'Több mint ${time}',
+			'search.unseen' => 'Még nem látott',
+			'search.best' => 'Magasra értékelt',
+			'search.takeOut' => ({required Object part}) => '${part} elhagyása',
 			'search.tryDifferentTerm' => 'Próbálj másik keresési kifejezést',
-			'search.searchYourMedia' => 'Keresés a saját médiatartalmak között',
-			'search.enterTitleActorOrKeyword' => 'Adj meg egy címet, színészt vagy kulcsszót',
 			'search.people' => 'Személyek',
 			'hotkeys.setShortcutFor' => ({required Object actionName}) => 'Billentyűparancs beállítása ehhez: ${actionName}',
 			'hotkeys.clearShortcut' => 'Billentyűparancs törlése',
@@ -4361,6 +4446,11 @@ extension on TranslationsHu {
 			'mediaMenu.rate' => 'Értékelés',
 			'mediaMenu.playFromBeginning' => 'Lejátszás az elejétől',
 			'mediaMenu.playVersion' => 'Verzió lejátszása...',
+			'spoilers.show' => 'Kép és leírás megjelenítése',
+			'spoilers.hide' => 'Elhomályosítás újra',
+			'spoilers.tapToSee' => 'Koppints a megtekintéshez',
+			'spoilers.holdToSee' => 'Elrejtve, hogy semmi ne derüljön ki előre. Tartsd nyomva az OK gombot a megtekintéshez.',
+			'spoilers.hidden' => 'A leírás a spoilerek elkerülése miatt rejtve van',
 			'rateSheet.title' => 'Értékelés',
 			'rateSheet.server' => 'Szerver',
 			'rateSheet.favorite' => 'Kedvenc',
@@ -4444,7 +4534,7 @@ extension on TranslationsHu {
 			'videoControls.subtitleUnavailableFallback' => 'A kiválasztott feliratot nem sikerült betölteni — folytatás felirat nélkül',
 			'videoControls.pipButton' => 'Kép a képben mód',
 			'videoControls.aspectRatioButton' => 'Méretarány',
-			'videoControls.ambientLighting' => 'Környezeti megvilágítás',
+			'videoControls.ambientLighting' => 'Fény a kép körül',
 			'videoControls.fullscreenButton' => 'Teljes képernyős mód bekapcsolása',
 			'videoControls.exitFullscreenButton' => 'Teljes képernyős mód kikapcsolása',
 			'videoControls.alwaysOnTopButton' => 'Mindig legfelül',
@@ -4641,6 +4731,8 @@ extension on TranslationsHu {
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} fiókján keresztül: ${user}',
 			'profiles.connectionDefault' => 'Alapértelmezett',
 			'profiles.connectionAs' => ({required Object displayName}) => 'mint ${displayName}',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.makeDefault' => 'Beállítás alapértelmezettként',
 			'profiles.removeConnection' => 'Eltávolítás',
 			'profiles.profileRenamed' => 'Profil átnevezve.',
@@ -4662,8 +4754,6 @@ extension on TranslationsHu {
 			'profiles.continueButton' => 'Folytatás',
 			'profiles.pinsDontMatch' => 'A PIN-kódok nem egyeznek',
 			'profiles.tokenIdentityMismatch' => 'A Plex-profil tokenje nem a várt szerverhez tartozik',
-			_ => null,
-		} ?? switch (path) {
 			'connections.sectionTitle' => 'Kapcsolatok',
 			'connections.addConnection' => 'Kapcsolat hozzáadása',
 			'connections.addConnectionSubtitleNoProfile' => 'Jelentkezz be Plexszel, vagy csatlakoztass egy Jellyfin- vagy Emby-szervert',
@@ -5155,6 +5245,8 @@ extension on TranslationsHu {
 			'liveTv.whatsOn' => 'Mi megy most?',
 			'liveTv.watchChannel' => 'Csatorna nézése',
 			'liveTv.favorites' => 'Kedvencek',
+			_ => null,
+		} ?? switch (path) {
 			'liveTv.reorderFavorites' => 'Kedvencek rendezése',
 			'liveTv.noFavoriteChannels' => 'Nincsenek kedvenc csatornák',
 			'liveTv.noFavoriteChannelsHint' => 'Jelenítsd meg az összes csatornát, majd hosszan nyomj meg egy csatornát, hogy hozzáadd a kedvenceidhez.',
@@ -5176,8 +5268,6 @@ extension on TranslationsHu {
 			'liveTv.noScheduledRecordings' => 'Nincs semmi felvételre ütemezve',
 			'liveTv.manageRecording' => 'Felvétel kezelése',
 			'liveTv.cancelRecording' => 'Felvétel megszakítása',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.cancelRecordingTitle' => 'Megszakítod ezt a felvételt?',
 			'liveTv.cancelRecordingMessage' => ({required Object title}) => 'A(z) ${title} nem kerül rögzítésre.',
 			'liveTv.deleteRule' => 'Szabály törlése',
@@ -5669,6 +5759,8 @@ extension on TranslationsHu {
 			'videoSettings.audioOutputSurround' => 'Térhatású',
 			'videoSettings.audioOutputSpatial' => 'Térbeli hang',
 			'videoSettings.audioOutputStereo' => 'Sztereó',
+			_ => null,
+		} ?? switch (path) {
 			'videoSettings.audioNormalization' => 'Hangerő normalizálása',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'PCM-mé dekódolja a hangot; a passthrough ki van kapcsolva, amíg ez be van kapcsolva',
 			'videoSettings.on' => 'Be',
@@ -5690,8 +5782,6 @@ extension on TranslationsHu {
 			'performanceOverlay.tunneling' => 'Alagutazás',
 			'performanceOverlay.passthrough' => 'Passthrough',
 			'performanceOverlay.aspect' => 'Méretarány',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.rotation' => 'Forgatás',
 			'performanceOverlay.dvSource' => 'DV-forrás',
 			'performanceOverlay.dvPath' => 'DV-útvonal',
@@ -6065,6 +6155,24 @@ extension on TranslationsHu {
 			'finishLine.usualPace' => 'Vissza a saját tempómhoz',
 			'finishLine.setting' => 'Mikor fejezel be egy sorozatot',
 			'finishLine.settingDescription' => 'Mutassa a sorozat oldalán, mikor fejezed be és mennyi idő van hátra',
+			'people.banner.title' => 'Mozgó banner',
+			'people.banner.add' => 'Mozgó banner hozzáadása',
+			'people.banner.hint' => 'Egy jelenet egy filmből vagy sorozatból, újra és újra az oldalad tetején.',
+			'people.banner.change' => 'Csere',
+			'people.banner.remove' => 'Eltávolítás',
+			'people.banner.which' => 'Melyik címből?',
+			'people.banner.episode' => 'Melyik epizódból?',
+			'people.banner.scene' => 'Válaszd ki a jelenetet',
+			'people.banner.whole' => 'A teljes cím',
+			'people.banner.minute' => 'Közelről',
+			'people.banner.surprise' => 'Lepj meg',
+			'people.banner.use' => 'Ezt a jelenetet kérem',
+			'people.banner.onComputer' => 'Számítógépen',
+			'people.banner.onPhone' => 'Telefonon',
+			'people.banner.moveHint' => 'Húzd a képet, hogy kiválaszd, mi látszik telefonon',
+			'people.banner.noScenes' => 'Ebből a címből nem készíthető jelenet.',
+			'people.banner.other' => 'Másik cím választása',
+			'people.banner.from' => ({required Object title}) => 'Jelenet innen: ${title}',
 			'opening.title' => 'Nyitóanimáció',
 			'opening.withSound' => 'Hanggal',
 			'opening.silent' => 'Hang nélkül',

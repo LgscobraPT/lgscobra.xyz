@@ -595,11 +595,52 @@
     "previewMutedText": "O texto secundário fica assim"
   },
   "search": {
-    "hint": "Pesquisar filmes, séries, músicas...",
+    "hint": "Um título, uma pessoa ou uma ideia",
+    "tryIt": "Experimenta “${idea}”",
+    "recent": "Pesquisas recentes",
+    "clearRecent": "Limpar",
+    "removeRecent": "Remover ${name}",
+    "ideasTitle": "Ou diz só o que te apetece",
+    "wanted": "Populares, mas ainda não estão no servidor",
+    "moreTitles": "Mais títulos",
+    "closest": "O mais parecido que há",
+    "withPerson": "Com ${name}",
+    "alike": "Parecido com ${title}",
+    "decade": "Anos ${decade}",
+    "since": "Desde ${year}",
+    "until": "Até ${year}",
+    "atMost": "Até ${time}",
+    "atLeast": "Mais de ${time}",
+    "unseen": "Por ver",
+    "best": "Bem avaliados",
+    "takeOut": "Tirar ${part}",
     "tryDifferentTerm": "Tente um termo de pesquisa diferente",
-    "searchYourMedia": "Pesquisar o seu conteúdo multimédia",
-    "enterTitleActorOrKeyword": "Introduza um título, ator ou palavra-chave",
-    "people": "Pessoas"
+    "people": "Pessoas",
+    "ideas": {
+      "comedies90s": "Comédias dos anos 90",
+      "thrillersShort": "Thrillers com menos de 2 horas",
+      "horrorUnseen": "Terror que ainda não vi",
+      "bestUnseen": "Os melhores filmes por ver",
+      "funnyShort": "Algo para rir até 100 minutos",
+      "scifiSeries": "Séries de ficção científica",
+      "cry": "Filmes que fazem chorar",
+      "trueStories": "Histórias reais",
+      "eighties": "Filmes dos anos 80",
+      "newMovies": "Filmes recentes",
+      "kids": "Filmes para crianças",
+      "animeUnseen": "Anime por ver",
+      "short": "Filmes até 90 minutos",
+      "crimeSeries": "Séries policiais",
+      "romcoms": "Comédias românticas",
+      "war": "Filmes de guerra",
+      "documentaries": "Documentários",
+      "fantasy": "Filmes de fantasia",
+      "recentAction": "Filmes de ação depois de 2015",
+      "old": "Filmes antes de 1985",
+      "mysteries": "Mistérios até 2 horas",
+      "bestAnime": "O melhor anime",
+      "like": "Algo parecido com ${title}"
+    }
   },
   "hotkeys": {
     "setShortcutFor": "Definir atalho para ${actionName}",
@@ -798,6 +839,13 @@
     "playFromBeginning": "Reproduzir do início",
     "playVersion": "Reproduzir versão..."
   },
+  "spoilers": {
+    "show": "Mostrar imagem e descrição",
+    "hide": "Voltar a desfocar",
+    "tapToSee": "Toca para ver",
+    "holdToSee": "Escondido para não te estragar a surpresa. Mantém OK premido para ver.",
+    "hidden": "Descrição escondida para evitar spoilers"
+  },
   "rateSheet": {
     "title": "Avaliar",
     "server": "Servidor",
@@ -890,7 +938,7 @@
     "subtitleUnavailableFallback": "Não foi possível carregar as legendas selecionadas — a reprodução continuará sem legendas",
     "pipButton": "Modo Picture-in-Picture",
     "aspectRatioButton": "Proporção",
-    "ambientLighting": "Iluminação ambiente",
+    "ambientLighting": "Luz à volta da imagem",
     "fullscreenButton": "Entrar em ecrã inteiro",
     "exitFullscreenButton": "Sair do ecrã inteiro",
     "alwaysOnTopButton": "Sempre no topo",
@@ -1800,6 +1848,67 @@
     "pileEmpty": "Por agora já viste todos",
     "pileAgain": "Mostrar de novo os que passaste",
     "pileSurprise": "Algo diferente"
+  },
+  "missingSeasons": {
+    "title": "Temporadas em falta",
+    "seasons": {
+      "one": "${n} temporada",
+      "other": "${n} temporadas"
+    },
+    "series": {
+      "one": "${n} série",
+      "other": "${n} séries"
+    },
+    "episodes": {
+      "one": "${n} episódio",
+      "other": "${n} episódios"
+    },
+    "summary": "${seasons} em falta em ${series}",
+    "complete": {
+      "one": "${n} série está completa.",
+      "other": "${n} séries estão completas."
+    },
+    "allComplete": "Todas as séries estão completas",
+    "allCompleteMessage": "Não falta nenhuma temporada às séries do servidor.",
+    "allAsked": "Tudo o que falta já foi pedido",
+    "looking": "A ver as tuas séries",
+    "progress": "${done} de ${total}",
+    "requestAll": "Pedir tudo",
+    "request": {
+      "one": "Pedir ${n} temporada",
+      "other": "Pedir ${n} temporadas"
+    },
+    "asking": "A pedir ${seasons}",
+    "askingHint": "Mudaste de ideias? Desfazer cancela tudo.",
+    "stop": "Parar",
+    "have": "${have} de ${total} temporadas no servidor",
+    "missing": {
+      "one": "Falta a temporada ${list}",
+      "other": "Faltam as temporadas ${list}"
+    },
+    "asked": {
+      "one": "A temporada ${list} foi pedida",
+      "other": "As temporadas ${list} foram pedidas"
+    },
+    "failed": {
+      "one": "O pedido da temporada ${list} não resultou",
+      "other": "Os pedidos das temporadas ${list} não resultaram"
+    },
+    "and": "${a} e ${b}",
+    "range": "${a} a ${b}",
+    "stateMissing": "em falta",
+    "stateAsked": "pedida",
+    "stateFailed": "o pedido não resultou",
+    "stateComing": "ainda não saiu",
+    "stateHere": "no servidor",
+    "statePartly": "${have} de ${total} episódios",
+    "leaveOut": "Deixar esta série de fora",
+    "leftOut": "De fora",
+    "bringBack": "Voltar a incluir",
+    "again": "Ver outra vez",
+    "unknown": "Não reconhecidas: ${names}",
+    "done": "Pedido feito: ${seasons}",
+    "limited": "Por agora não podes pedir mais. Pedido: ${seasons}."
   },
   "alerts": {
     "title": "Episódios novos",
@@ -3105,6 +3214,26 @@
       "one": "minuto nos últimos 7 dias",
       "other": "minutos nos últimos 7 dias"
     },
+    "banner": {
+      "title": "Banner em movimento",
+      "add": "Adicionar banner em movimento",
+      "hint": "Uma cena de um filme ou série, sempre a repetir no topo da tua página.",
+      "change": "Mudar",
+      "remove": "Remover",
+      "which": "De que título?",
+      "episode": "De que episódio?",
+      "scene": "Escolhe a cena",
+      "whole": "O título inteiro",
+      "minute": "Ao pormenor",
+      "surprise": "Surpreende-me",
+      "use": "Usar esta cena",
+      "onComputer": "No computador",
+      "onPhone": "No telemóvel",
+      "moveHint": "Arrasta a imagem para escolher o que aparece no telemóvel",
+      "noScenes": "Não dá para fazer cenas deste título.",
+      "other": "Escolher outro título",
+      "from": "Cena de ${title}"
+    },
     "look": {
       "title": "Torna-o teu",
       "open": "Personalizar",
@@ -3226,5 +3355,28 @@
     "silent": "Sem som",
     "off": "Desligada",
     "watch": "Ver a abertura"
+  },
+  "handoff": {
+    "playing": "A dar ${where}",
+    "paused": "Em pausa ${where}",
+    "stopped": "Paraste ${where}",
+    "moved": "Agora ${where}",
+    "go": "Continuar em ${time}",
+    "back": "Trazer de volta",
+    "failed": "Não foi possível abrir este título aqui.",
+    "setting": "Continuar de outro aparelho",
+    "settingDescription": "Paras num aparelho, e o próximo que abrires oferece-se para continuar no mesmo segundo.",
+    "where": {
+      "phone": "no telemóvel",
+      "tablet": "no tablet",
+      "tv": "na TV",
+      "pc": "no PC",
+      "mac": "no Mac",
+      "otherPhone": "no outro telemóvel",
+      "otherTablet": "no outro tablet",
+      "otherTv": "na outra TV",
+      "otherPc": "no outro PC",
+      "otherMac": "no outro Mac"
+    }
   }
 }
