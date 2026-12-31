@@ -67,6 +67,11 @@ class AmbientLightingService {
     }
 
     try {
+      // Then mpv leaves every shader out and says nothing.
+      if (await _player.getProperty('gpu-dumb-mode') == 'yes') {
+        _failed = true;
+        return;
+      }
       final shader = await _writeShader(aspect);
       if (isEnabled) await _disable();
 
@@ -117,14 +122,21 @@ class AmbientLightingService {
   /// A graphics driver that cannot run the shader would show the picture
   /// stretched, or none: then the bars stay black until the next film.
   Future<void> giveUp() async {
-    if (_failed) return;
+    if (_failed || _paints) return;
     _failed = true;
     await disable();
   }
 
+  static bool _isFromVideoOutput(String prefix) => prefix.startsWith('vo') || prefix.startsWith('libmpv_render');
+
+  /// Whether mpv says with [prefix] and [text] that this graphics card is too
+  /// old for shaders. It leaves them all out from then on.
+  static bool tellsOfNoShaders(String prefix, String text) =>
+      _isFromVideoOutput(prefix) && text.toLowerCase().contains('fbos unsupported');
+
   /// Whether mpv says with [prefix] and [text] that it could not run a shader.
   static bool tellsOfBrokenShader(String prefix, String text) {
-    if (!prefix.startsWith('vo') && !prefix.startsWith('libmpv_render')) return false;
+    if (!_isFromVideoOutput(prefix)) return false;
     final said = text.toLowerCase();
     return said.contains('compile log (status=0)') ||
         said.contains('failed creating pass') ||

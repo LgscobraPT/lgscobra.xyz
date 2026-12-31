@@ -165,6 +165,18 @@ void main() {
     await controller.syncAmbientLighting();
     expect(light.isEnabled, isFalse);
   });
+
+  test('a graphics card without shaders is known before the film shows, and it keeps its shape', () async {
+    final player = _MpvGeometryPlayer(width: 1920, height: 800);
+    final (:controller, :light, filters: _) = harness(player);
+    controller.onPlayerLog('libmpv_render', 'High bit depth FBOs unsupported. Enabling dumb mode.');
+
+    await controller.onFirstFrame();
+
+    expect(light.isEnabled, isFalse);
+    expect(light.isSupported, isFalse);
+    expect(player.keepsAspect, isTrue);
+  });
 }
 
 /// Answers picture geometry the way mpv does: `video-aspect-override` rewrites
