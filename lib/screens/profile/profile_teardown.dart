@@ -17,6 +17,7 @@ import '../../profiles/profile.dart';
 import '../../profiles/profile_connection_cleanup.dart';
 import '../../profiles/profile_connection_registry.dart';
 import '../../profiles/profile_registry.dart';
+import '../../handoff/handoff_desk.dart';
 import '../../profiles/series_paces.dart';
 import '../../profiles/viewer_history.dart';
 import '../../profiles/viewer_profiles.dart';
@@ -222,6 +223,7 @@ Future<void> deleteProfile(BuildContext context, Profile profile) async {
     await ViewerHistory.forget(profile.id);
     await Watchlist.forget(scope.storage.prefs, profile.id);
     await SeriesPaces.forget(scope.storage.prefs, profile.id);
+    await HandoffDesk.forget(scope.storage.prefs, profile.id);
     await BadgeCase.forget(scope.storage.prefs, profile.id);
     await EpisodeAlerts.forget(scope.storage.prefs, profile.id);
     await BackgroundCheck.forget(scope.storage.prefs, profile.id);
@@ -428,6 +430,7 @@ Future<void> logoutAllProfiles(BuildContext context) async {
   await ViewerHistory.forgetAll();
   await Watchlist.forgetAll(scope.storage.prefs);
   await SeriesPaces.forgetAll(scope.storage.prefs);
+  await HandoffDesk.forgetAll(scope.storage.prefs);
   await BadgeCase.forgetAll(scope.storage.prefs);
   await EpisodeAlerts.forgetAll(scope.storage.prefs);
   await BackgroundCheck.stop(scope.storage.prefs);

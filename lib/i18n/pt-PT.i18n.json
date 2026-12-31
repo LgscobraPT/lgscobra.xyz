@@ -3226,5 +3226,28 @@
       "name": "A fugir da família",
       "how": "Ver alguma coisa no dia de Natal."
     }
+  },
+  "handoff": {
+    "playing": "A dar ${where}",
+    "paused": "Em pausa ${where}",
+    "stopped": "Paraste ${where}",
+    "moved": "Agora ${where}",
+    "go": "Continuar em ${time}",
+    "back": "Trazer de volta",
+    "failed": "Não foi possível abrir este título aqui.",
+    "setting": "Continuar de outro aparelho",
+    "settingDescription": "Paras num aparelho, e o próximo que abrires oferece-se para continuar no mesmo segundo.",
+    "where": {
+      "phone": "no telemóvel",
+      "tablet": "no tablet",
+      "tv": "na TV",
+      "pc": "no PC",
+      "mac": "no Mac",
+      "otherPhone": "no outro telemóvel",
+      "otherTablet": "no outro tablet",
+      "otherTv": "na outra TV",
+      "otherPc": "no outro PC",
+      "otherMac": "no outro Mac"
+    }
   }
 }

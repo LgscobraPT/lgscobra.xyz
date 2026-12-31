@@ -145,6 +145,8 @@ import '../focus/dpad_navigator.dart';
 import '../focus/focus_navigation_intent.dart';
 import '../focus/key_event_utils.dart';
 import '../focus/transport_keys.dart';
+import '../handoff/handoff_desk.dart';
+import '../handoff/spot.dart';
 import '../i18n/strings.g.dart';
 import '../watch_together/providers/watch_together_provider.dart';
 import '../watch_together/models/watch_copy.dart';
@@ -520,6 +522,10 @@ class VideoPlayerScreen extends StatefulWidget {
   /// for it.
   final WatchCopy? watchTogetherCopy;
   final Duration? initialPosition;
+
+  /// Start at [initialPosition] itself, unless that takes too long, and not at
+  /// the picture shortly before it that shows sooner.
+  final bool startsExactly;
   final bool strictMediaSelection;
   final bool Function()? isLaunchCurrent;
   final PlaybackLaunchObserver? launchObserver;
@@ -554,6 +560,7 @@ class VideoPlayerScreen extends StatefulWidget {
     this.live,
     this.watchTogetherCopy,
     this.initialPosition,
+    this.startsExactly = false,
     this.strictMediaSelection = false,
     this.isLaunchCurrent,
     this.launchObserver,
@@ -1089,6 +1096,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   bool _isPinchZooming = false;
   bool _pinchZoomChanged = false;
   WatchTogetherProvider? _watchTogetherProvider;
+  HandoffDesk? _handoffDesk;
 
   /// The room's view of the file the player has open; see
   /// [_VideoPlayerWatchTogetherMethods._bindWatchTogether].
@@ -1455,6 +1463,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     if (!widget.isLive) {
       try {
         _watchTogetherProvider = context.read<WatchTogetherProvider?>();
+        _handoffDesk = context.read<HandoffDesk?>();
       } catch (_) {
         // Watch Together lives in the profile session; a player outside it
         // plays on its own.

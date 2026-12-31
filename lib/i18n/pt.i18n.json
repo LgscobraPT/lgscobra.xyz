@@ -3226,5 +3226,28 @@
       "name": "Fugindo da família",
       "how": "Assistir a algo no dia de Natal."
     }
+  },
+  "handoff": {
+    "playing": "Passando ${where}",
+    "paused": "Em pausa ${where}",
+    "stopped": "Você parou ${where}",
+    "moved": "Agora ${where}",
+    "go": "Continuar em ${time}",
+    "back": "Trazer de volta",
+    "failed": "Não foi possível abrir este título aqui.",
+    "setting": "Continuar de outro aparelho",
+    "settingDescription": "Pare em um aparelho, e o próximo que você abrir oferece continuar no mesmo segundo.",
+    "where": {
+      "phone": "no celular",
+      "tablet": "no tablet",
+      "tv": "na TV",
+      "pc": "no PC",
+      "mac": "no Mac",
+      "otherPhone": "no outro celular",
+      "otherTablet": "no outro tablet",
+      "otherTv": "na outra TV",
+      "otherPc": "no outro PC",
+      "otherMac": "no outro Mac"
+    }
   }
 }

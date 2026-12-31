@@ -871,6 +871,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     Map<String, String>? headers,
     required bool play,
     required bool startAtKeyframe,
+    bool startsExactly = false,
     List<SubtitleTrack>? externalSubtitlesAtOpen,
     required bool Function() shouldContinue,
     void Function()? onOpening,
@@ -931,6 +932,9 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
       _useRelay(relay);
       onOpened?.call();
       onMediaAvailabilityChanged?.call(true);
+      if (startsExactly && !isTranscoding && !isLocalMedia) {
+        unawaited(_settleForKeyframe(player, timing.mediaStart, outcome, shouldContinue));
+      }
       // A transcode is made while it plays: it has no index to read.
       if (!widget.isLive && !isTranscoding) {
         _loadKeyframes(
@@ -975,6 +979,31 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     }
     await _applyNativeSubtitleStyle(player, settingsService);
     return _MediaOpenResult(didOpen: true, sidecarFallbackUsed: sidecarFallbackUsed);
+  }
+
+  /// How long the exact picture may take, once the file is open.
+  static const _exactStartWithin = Duration(milliseconds: 1500);
+
+  /// To start at an exact moment, everything from the keyframe before it has to
+  /// be there, up to ten seconds of film. When that takes too long, as on a
+  /// slow line, it starts at that keyframe instead, which is there by then.
+  Future<void> _settleForKeyframe(
+    Player player,
+    Duration? start,
+    PlaybackOpenOutcome outcome,
+    bool Function() isCurrent,
+  ) async {
+    if (start == null || start.inSeconds < 1 || !await outcome.fileLoaded) return;
+    await outcome.firstFrame.timeout(_exactStartWithin, onTimeout: () => false);
+    if (outcome.isSettled || !mounted || !isCurrent()) return;
+    // Someone has already gone elsewhere in it.
+    if ((player.state.position - start).abs() > const Duration(seconds: 1)) return;
+    appLogger.d('The exact start takes too long, starting at the keyframe before it');
+    try {
+      await player.command(['seek', '${start.inMilliseconds / 1000}', 'absolute+keyframes']);
+    } catch (error) {
+      appLogger.d('Could not start at the keyframe', error: error);
+    }
   }
 
   /// Shared orchestration for opening a resolved source on the live player:
@@ -1033,6 +1062,8 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     // start resolves it in [beforeColorHint] (after audio focus, its original
     // position) and exposes the value here.
     required Duration? Function() resumePosition,
+    // Whether the start is that very moment, unless it takes too long.
+    bool startsExactly = false,
     // Media client for TrackManager's server-side track persistence. reload
     // passes the resolver's reporting client; start reads the screen's media
     // client inside [beforeTrackSetup].
@@ -1157,7 +1188,8 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
         headers: headers,
         play: deferAutomotiveStart ? shouldAutoPlay && !PlatformDetector.isAutomotive() : shouldAutoPlay,
         // A room needs everyone at the same moment.
-        startAtKeyframe: !wtOwnsStart,
+        startAtKeyframe: !wtOwnsStart && !startsExactly,
+        startsExactly: startsExactly && !wtOwnsStart,
         externalSubtitlesAtOpen: openSubtitleSelection.sidecarsAtOpen,
         shouldContinue: isCurrent,
         onOpening: onOpening,

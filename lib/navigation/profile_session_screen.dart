@@ -12,6 +12,9 @@ import '../badges/badge_watcher.dart';
 import '../connection/connection_registry.dart';
 import '../focus/covered_route_focus_boundary.dart';
 import '../focus/key_event_utils.dart';
+import '../handoff/handoff_desk.dart';
+import '../handoff/handoff_notice.dart';
+import '../handoff/playing_here.dart';
 import '../media/ids.dart';
 import '../media/media_server_client.dart';
 import '../people/people_board.dart';
@@ -279,6 +282,19 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                 },
               ),
               ChangeNotifierProvider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  return HandoffDesk(
+                    profileId: activeId ?? '',
+                    prefs: context.read<StorageService>().prefs,
+                    link: () => _jellyfinOf(servers),
+                    playing: const VideoPlayingHere(),
+                    isOn: () => SettingsService.instance.read(SettingsService.handoff),
+                    deviceKind: deviceKindHere,
+                  );
+                },
+              ),
+              ChangeNotifierProvider(
                 create: (context) =>
                     EpisodeAlerts(profileId: activeId ?? '', prefs: context.read<StorageService>().prefs),
               ),
@@ -527,6 +543,7 @@ class _ProfileSessionNavigatorState extends State<_ProfileSessionNavigator> {
                     onGenerateRoute: _onGenerateRoute,
                   ),
                   const Positioned.fill(child: MusicMiniPlayerOverlay()),
+                  Positioned.fill(child: HandoffNotice(navigator: _navigatorKey)),
                   Positioned.fill(child: BadgeNotice(navigator: _navigatorKey)),
                 ],
               ),

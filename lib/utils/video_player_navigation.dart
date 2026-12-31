@@ -297,6 +297,8 @@ Future<ResolvedMediaVersionPreference?> resolveSavedMediaVersionFor(MediaItem me
 /// - [usePushReplacement]: If true, replaces current route instead of pushing;
 ///   useful for episode-to-episode navigation. Defaults to false.
 /// - [isOffline]: If true, plays from downloaded content without requiring server connection.
+/// - [initialPosition]: Where to start, over the resume offset of [metadata].
+///   With [startsExactly] at that very picture, else maybe a moment sooner.
 /// - [resolveWatchState]: Resolve [metadata] through [WatchStateStore] so the
 ///   resume offset/watched flag are session-fresh even when the caller holds a
 ///   stale list snapshot. Pass false for explicit intents like play-from-start.
@@ -318,6 +320,7 @@ Future<bool?> navigateToVideoPlayer(
   WatchCopy? watchTogetherCopy,
   bool Function()? isLaunchCurrent,
   Duration? initialPosition,
+  bool startsExactly = false,
   bool strictMediaSelection = false,
   bool explicitStartPolicy = false,
   PlaybackLaunchObserver? launchObserver,
@@ -504,6 +507,7 @@ Future<bool?> navigateToVideoPlayer(
         isOffline: isOffline,
         watchTogetherCopy: watchTogetherCopy,
         initialPosition: initialPosition,
+        startsExactly: startsExactly,
         strictMediaSelection: strictMediaSelection,
         isLaunchCurrent: isLaunchCurrent,
         launchObserver: launchObserver,
