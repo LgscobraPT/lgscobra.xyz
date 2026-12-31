@@ -16,6 +16,7 @@ import '../watch_together/widgets/stage_actions.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/home_stage.dart' show kBackdropFocus;
 import '../widgets/optimized_media_image.dart';
+import '../widgets/spoiler_veil.dart';
 import 'handoff_desk.dart';
 import 'spot.dart';
 
@@ -111,93 +112,96 @@ class _HandoffCardState extends State<HandoffCard> {
       container: true,
       liveRegion: true,
       label: _state,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: HandoffCard._width),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: tk.surface,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: tk.text.withValues(alpha: 0.12)),
-            boxShadow: const [BoxShadow(color: Color(0xB3000000), blurRadius: 40, offset: Offset(0, 16))],
-          ),
-          child: Material(
-            type: MaterialType.transparency,
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(2, 0, 2, 11),
-                    child: ExcludeSemantics(
-                      child: _Where(spot: spot, text: _state, color: tk.textMuted),
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      _Still(item: item, client: widget.client, spot: spot, position: position, drawn: widget.drawn),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              item.displayTitle,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 19,
-                                height: 1.2,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: -0.3,
-                                color: tk.text,
-                              ),
-                            ),
-                            if (below != null) ...[
-                              const SizedBox(height: 4),
-                              Text(
-                                below,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(fontSize: 13, height: 1.3, color: tk.textMuted),
-                              ),
-                            ],
-                          ],
-                        ),
+      child: SpoilerArea(
+        item: item,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: HandoffCard._width),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: tk.surface,
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: tk.text.withValues(alpha: 0.12)),
+              boxShadow: const [BoxShadow(color: Color(0xB3000000), blurRadius: 40, offset: Offset(0, 16))],
+            ),
+            child: Material(
+              type: MaterialType.transparency,
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(2, 0, 2, 11),
+                      child: ExcludeSemantics(
+                        child: _Where(spot: spot, text: _state, color: tk.textMuted),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: DefaultTextStyle.merge(
-                          style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()]),
-                          child: StageButton(
-                            main: true,
-                            expand: true,
-                            autofocus: large,
-                            busy: widget.busy,
-                            height: 44,
-                            icon: leftHere && !spot.isStopped ? Symbols.undo_rounded : Symbols.play_arrow_rounded,
-                            label: leftHere && !spot.isStopped
-                                ? t.handoff.back
-                                : t.handoff.go(time: formatDurationTimestamp(position)),
-                            onPressed: widget.busy ? null : widget.onTake,
+                    ),
+                    Row(
+                      children: [
+                        _Still(item: item, client: widget.client, spot: spot, position: position, drawn: widget.drawn),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                item.displayTitle,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 19,
+                                  height: 1.2,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: -0.3,
+                                  color: tk.text,
+                                ),
+                              ),
+                              if (below != null) ...[
+                                const SizedBox(height: 4),
+                                Text(
+                                  below,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(fontSize: 13, height: 1.3, color: tk.textMuted),
+                                ),
+                              ],
+                            ],
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      StageButton(
-                        height: 44,
-                        label: leftHere && !spot.isStopped ? t.common.ok : t.common.notNow,
-                        onPressed: widget.busy ? null : widget.onDismiss,
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: DefaultTextStyle.merge(
+                            style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()]),
+                            child: StageButton(
+                              main: true,
+                              expand: true,
+                              autofocus: large,
+                              busy: widget.busy,
+                              height: 44,
+                              icon: leftHere && !spot.isStopped ? Symbols.undo_rounded : Symbols.play_arrow_rounded,
+                              label: leftHere && !spot.isStopped
+                                  ? t.handoff.back
+                                  : t.handoff.go(time: formatDurationTimestamp(position)),
+                              onPressed: widget.busy ? null : widget.onTake,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        StageButton(
+                          height: 44,
+                          label: leftHere && !spot.isStopped ? t.common.ok : t.common.notNow,
+                          onPressed: widget.busy ? null : widget.onDismiss,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -327,6 +331,13 @@ class _Still extends StatelessWidget {
     final picture = item.kind == MediaKind.episode
         ? item.thumbPath ?? item.grandparentArtPath ?? item.artPath
         : item.artPath ?? item.thumbPath;
+    final image = OptimizedMediaImage.thumb(
+      client: client,
+      imagePath: picture,
+      width: _width,
+      height: _width * 9 / 16,
+      alignment: kBackdropFocus,
+    );
     final total = spot.duration.inMilliseconds;
     final fraction = total > 0 ? math.min(1.0, position.inMilliseconds / total) : 0.0;
     return Column(
@@ -337,13 +348,8 @@ class _Still extends StatelessWidget {
           child: SizedBox(
             width: _width,
             height: _width * 9 / 16,
-            child: OptimizedMediaImage.thumb(
-              client: client,
-              imagePath: picture,
-              width: _width,
-              height: _width * 9 / 16,
-              alignment: kBackdropFocus,
-            ),
+            // Someone in the middle of an episode has not seen all of it.
+            child: picture == item.thumbPath ? SpoilerVeil(child: image) : image,
           ),
         ),
         const SizedBox(height: 7),
