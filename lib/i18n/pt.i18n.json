@@ -1801,6 +1801,67 @@
     "pileAgain": "Mostrar de novo os que você pulou",
     "pileSurprise": "Algo diferente"
   },
+  "missingSeasons": {
+    "title": "Temporadas em falta",
+    "seasons": {
+      "one": "${n} temporada",
+      "other": "${n} temporadas"
+    },
+    "series": {
+      "one": "${n} série",
+      "other": "${n} séries"
+    },
+    "episodes": {
+      "one": "${n} episódio",
+      "other": "${n} episódios"
+    },
+    "summary": "${seasons} em falta em ${series}",
+    "complete": {
+      "one": "${n} série está completa.",
+      "other": "${n} séries estão completas."
+    },
+    "allComplete": "Todas as séries estão completas",
+    "allCompleteMessage": "Não falta nenhuma temporada às séries do servidor.",
+    "allAsked": "Tudo o que falta já foi pedido",
+    "looking": "Vendo as suas séries",
+    "progress": "${done} de ${total}",
+    "requestAll": "Pedir tudo",
+    "request": {
+      "one": "Pedir ${n} temporada",
+      "other": "Pedir ${n} temporadas"
+    },
+    "asking": "Pedindo ${seasons}",
+    "askingHint": "Mudou de ideia? Desfazer cancela tudo.",
+    "stop": "Parar",
+    "have": "${have} de ${total} temporadas no servidor",
+    "missing": {
+      "one": "Falta a temporada ${list}",
+      "other": "Faltam as temporadas ${list}"
+    },
+    "asked": {
+      "one": "A temporada ${list} foi pedida",
+      "other": "As temporadas ${list} foram pedidas"
+    },
+    "failed": {
+      "one": "O pedido da temporada ${list} não deu certo",
+      "other": "Os pedidos das temporadas ${list} não deram certo"
+    },
+    "and": "${a} e ${b}",
+    "range": "${a} a ${b}",
+    "stateMissing": "em falta",
+    "stateAsked": "pedida",
+    "stateFailed": "o pedido não deu certo",
+    "stateComing": "ainda não saiu",
+    "stateHere": "no servidor",
+    "statePartly": "${have} de ${total} episódios",
+    "leaveOut": "Deixar esta série de fora",
+    "leftOut": "De fora",
+    "bringBack": "Incluir de novo",
+    "again": "Ver de novo",
+    "unknown": "Não reconhecidas: ${names}",
+    "done": "Pedido feito: ${seasons}",
+    "limited": "Por enquanto você não pode pedir mais. Pedido: ${seasons}."
+  },
   "alerts": {
     "title": "",
     "episode": "",

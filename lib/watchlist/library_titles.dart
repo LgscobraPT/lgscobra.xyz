@@ -75,6 +75,7 @@ class ServerTitles {
 class LibraryTitles {
   LibraryTitles(Iterable<LibraryTitle> titles) {
     for (final title in titles) {
+      if (title.kind == MediaKind.show) shows.add(title);
       if (title.saga case final saga?) {
         _sagas[title.id] = saga;
         (_bySaga[saga] ??= []).add(title);
@@ -88,6 +89,7 @@ class LibraryTitles {
     }
   }
 
+  final List<LibraryTitle> shows = [];
   final Map<String, LibraryTitle> _byId = {};
   final Map<String, List<LibraryTitle>> _byName = {};
   final Map<String, String> _sagas = {};

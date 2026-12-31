@@ -11,6 +11,19 @@ class ServerEpisode {
 
   /// Set when one file holds several episodes.
   final int? lastNumber;
+
+  /// Every episode in the file; none when it has no number.
+  Iterable<int> get numbers sync* {
+    final first = number;
+    if (first == null) return;
+    yield first;
+    // A last number far off is a mistake in a file's name.
+    if (lastNumber case final last? when last > first && last - first < 100) {
+      for (var next = first + 1; next <= last; next++) {
+        yield next;
+      }
+    }
+  }
 }
 
 /// Which episodes of a series are known, by season and number.
@@ -33,19 +46,11 @@ class EpisodeNumbers {
   bool get isEmpty => _seasons.isEmpty && _ids.isEmpty;
 
   void add(ServerEpisode episode) {
-    final number = episode.number;
-    if (number == null) {
+    if (episode.number == null) {
       _ids.add(episode.id);
       return;
     }
-    final season = _seasons[episode.season ?? 1] ??= {};
-    season.add(number);
-    // A last number far off is a mistake in a file's name.
-    if (episode.lastNumber case final last? when last > number && last - number < 100) {
-      for (var next = number + 1; next <= last; next++) {
-        season.add(next);
-      }
-    }
+    (_seasons[episode.season ?? 1] ??= {}).addAll(episode.numbers);
   }
 
   void addAll(EpisodeNumbers other) {

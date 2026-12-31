@@ -50,6 +50,7 @@ import '../utils/app_logger.dart';
 import '../watch_together/providers/watch_together_provider.dart';
 import '../watch_together/watch_together.dart' show WatchNoticeListener;
 import '../watchlist/library_titles.dart';
+import '../watchlist/missing_seasons.dart';
 import '../watchlist/own_list_source.dart';
 import '../watchlist/request_desk.dart';
 import '../watchlist/watchlist.dart';
@@ -296,6 +297,17 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                 create: (context) {
                   final servers = context.read<MultiServerProvider>();
                   return ServerTitles(() => _jellyfinOf(servers));
+                },
+              ),
+              ChangeNotifierProvider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  return MissingSeasons(
+                    desk: context.read<RequestDesk>(),
+                    titles: context.read<ServerTitles>(),
+                    server: () => _jellyfinOf(servers),
+                    account: () => _jellyfinOf(servers)?.connection.id,
+                  );
                 },
               ),
               ChangeNotifierProxyProvider3<
