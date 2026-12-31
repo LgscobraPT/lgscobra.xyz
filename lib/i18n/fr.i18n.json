@@ -3105,6 +3105,26 @@
       "one": "",
       "other": ""
     },
+    "banner": {
+      "title": "Bannière animée",
+      "add": "Ajouter une bannière animée",
+      "hint": "Une scène de film ou de série, en boucle en haut de votre page.",
+      "change": "Changer",
+      "remove": "Retirer",
+      "which": "De quel titre vient-elle ?",
+      "episode": "De quel épisode ?",
+      "scene": "Choisissez la scène",
+      "whole": "Le titre entier",
+      "minute": "De plus près",
+      "surprise": "Surprenez-moi",
+      "use": "Utiliser cette scène",
+      "onComputer": "Sur ordinateur",
+      "onPhone": "Sur téléphone",
+      "moveHint": "Faites glisser l’image pour choisir ce qui s’affiche sur un téléphone",
+      "noScenes": "Impossible de créer des scènes à partir de ce titre.",
+      "other": "Choisir un autre titre",
+      "from": "Scène de ${title}"
+    },
     "look": {
       "title": "",
       "open": "",

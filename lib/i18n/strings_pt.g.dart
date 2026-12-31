@@ -2948,6 +2948,7 @@ class Translations$people$pt extends Translations$people$en {
 		one: 'minuto nos últimos 7 dias',
 		other: 'minutos nos últimos 7 dias',
 	);
+	@override late final Translations$people$banner$pt banner = Translations$people$banner$pt.internal(_root);
 	@override late final Translations$people$look$pt look = Translations$people$look$pt.internal(_root);
 }
 
@@ -3985,6 +3986,33 @@ class Translations$finishLine$when$pt extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => 'em ${date}';
 	@override String get today => 'hoje';
 	@override String get tomorrow => 'amanhã';
+}
+
+// Path: people.banner
+class Translations$people$banner$pt extends Translations$people$banner$en {
+	Translations$people$banner$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Banner em movimento';
+	@override String get add => 'Adicionar banner em movimento';
+	@override String get hint => 'Uma cena de um filme ou série, repetindo no topo da sua página.';
+	@override String get change => 'Mudar';
+	@override String get remove => 'Remover';
+	@override String get which => 'De qual título?';
+	@override String get episode => 'De qual episódio?';
+	@override String get scene => 'Escolha a cena';
+	@override String get whole => 'O título inteiro';
+	@override String get minute => 'Em detalhe';
+	@override String get surprise => 'Me surpreenda';
+	@override String get use => 'Usar esta cena';
+	@override String get onComputer => 'No computador';
+	@override String get onPhone => 'No celular';
+	@override String get moveHint => 'Arraste a imagem para escolher o que aparece no celular';
+	@override String get noScenes => 'Não dá para criar cenas deste título.';
+	@override String get other => 'Escolher outro título';
+	@override String from({required Object title}) => 'Cena de ${title}';
 }
 
 // Path: people.look
@@ -6908,6 +6936,24 @@ extension on TranslationsPt {
 			'people.hoursThisWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'hora nos últimos 7 dias', other: 'horas nos últimos 7 dias', ), 
 			'people.showAll' => 'Mostrar todas',
 			'people.minutesThisWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'minuto nos últimos 7 dias', other: 'minutos nos últimos 7 dias', ), 
+			'people.banner.title' => 'Banner em movimento',
+			'people.banner.add' => 'Adicionar banner em movimento',
+			'people.banner.hint' => 'Uma cena de um filme ou série, repetindo no topo da sua página.',
+			'people.banner.change' => 'Mudar',
+			'people.banner.remove' => 'Remover',
+			'people.banner.which' => 'De qual título?',
+			'people.banner.episode' => 'De qual episódio?',
+			'people.banner.scene' => 'Escolha a cena',
+			'people.banner.whole' => 'O título inteiro',
+			'people.banner.minute' => 'Em detalhe',
+			'people.banner.surprise' => 'Me surpreenda',
+			'people.banner.use' => 'Usar esta cena',
+			'people.banner.onComputer' => 'No computador',
+			'people.banner.onPhone' => 'No celular',
+			'people.banner.moveHint' => 'Arraste a imagem para escolher o que aparece no celular',
+			'people.banner.noScenes' => 'Não dá para criar cenas deste título.',
+			'people.banner.other' => 'Escolher outro título',
+			'people.banner.from' => ({required Object title}) => 'Cena de ${title}',
 			'people.look.title' => 'Deixe com a sua cara',
 			'people.look.open' => 'Personalizar',
 			'people.look.line' => 'Uma frase sobre você',

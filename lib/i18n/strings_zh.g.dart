@@ -100,6 +100,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$timePick$zh timePick = Translations$timePick$zh.internal(_root);
 	@override late final Translations$swipe$zh swipe = Translations$swipe$zh.internal(_root);
 	@override late final Translations$finishLine$zh finishLine = Translations$finishLine$zh.internal(_root);
+	@override late final Translations$people$zh people = Translations$people$zh.internal(_root);
 }
 
 // Path: cinema
@@ -2636,6 +2637,16 @@ class Translations$finishLine$zh extends Translations$finishLine$en {
 	@override String get settingDescription => '在剧集页面显示何时看完以及还需多久';
 }
 
+// Path: people
+class Translations$people$zh extends Translations$people$en {
+	Translations$people$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$people$banner$zh banner = Translations$people$banner$zh.internal(_root);
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$zh extends Translations$appIcon$names$en {
 	Translations$appIcon$names$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -3594,6 +3605,33 @@ class Translations$finishLine$when$zh extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => '${date}';
 	@override String get today => '今天';
 	@override String get tomorrow => '明天';
+}
+
+// Path: people.banner
+class Translations$people$banner$zh extends Translations$people$banner$en {
+	Translations$people$banner$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '动态横幅';
+	@override String get add => '添加动态横幅';
+	@override String get hint => '在你的主页顶部循环播放一段电影或剧集片段。';
+	@override String get change => '更换';
+	@override String get remove => '移除';
+	@override String get which => '选自哪部作品？';
+	@override String get episode => '选自哪一集？';
+	@override String get scene => '选择片段';
+	@override String get whole => '整部作品';
+	@override String get minute => '细看';
+	@override String get surprise => '随机选一段';
+	@override String get use => '使用此片段';
+	@override String get onComputer => '在电脑上';
+	@override String get onPhone => '在手机上';
+	@override String get moveHint => '拖动画面，选择手机上显示的部分';
+	@override String get noScenes => '无法用这部作品制作片段。';
+	@override String get other => '选择其他作品';
+	@override String from({required Object title}) => '片段来自《${title}》';
 }
 
 /// The flat map containing all translations for locale <zh>.
@@ -6033,6 +6071,24 @@ extension on TranslationsZh {
 			'finishLine.usualPace' => '恢复我自己的节奏',
 			'finishLine.setting' => '何时看完一部剧',
 			'finishLine.settingDescription' => '在剧集页面显示何时看完以及还需多久',
+			'people.banner.title' => '动态横幅',
+			'people.banner.add' => '添加动态横幅',
+			'people.banner.hint' => '在你的主页顶部循环播放一段电影或剧集片段。',
+			'people.banner.change' => '更换',
+			'people.banner.remove' => '移除',
+			'people.banner.which' => '选自哪部作品？',
+			'people.banner.episode' => '选自哪一集？',
+			'people.banner.scene' => '选择片段',
+			'people.banner.whole' => '整部作品',
+			'people.banner.minute' => '细看',
+			'people.banner.surprise' => '随机选一段',
+			'people.banner.use' => '使用此片段',
+			'people.banner.onComputer' => '在电脑上',
+			'people.banner.onPhone' => '在手机上',
+			'people.banner.moveHint' => '拖动画面，选择手机上显示的部分',
+			'people.banner.noScenes' => '无法用这部作品制作片段。',
+			'people.banner.other' => '选择其他作品',
+			'people.banner.from' => ({required Object title}) => '片段来自《${title}》',
 			_ => null,
 		};
 	}

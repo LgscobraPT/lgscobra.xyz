@@ -100,6 +100,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$de timePick = _Translations$timePick$de._(_root);
 	@override late final _Translations$swipe$de swipe = _Translations$swipe$de._(_root);
 	@override late final _Translations$finishLine$de finishLine = _Translations$finishLine$de._(_root);
+	@override late final _Translations$people$de people = _Translations$people$de._(_root);
 }
 
 // Path: cinema
@@ -2651,6 +2652,16 @@ class _Translations$finishLine$de extends Translations$finishLine$en {
 	@override String get settingDescription => 'Auf der Seite einer Serie zeigen, wann du fertig bist und wie lange es noch dauert';
 }
 
+// Path: people
+class _Translations$people$de extends Translations$people$en {
+	_Translations$people$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$de banner = _Translations$people$banner$de._(_root);
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$de extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$de._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -3611,6 +3622,33 @@ class _Translations$finishLine$when$de extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => 'am ${date}';
 	@override String get today => 'heute';
 	@override String get tomorrow => 'morgen';
+}
+
+// Path: people.banner
+class _Translations$people$banner$de extends Translations$people$banner$en {
+	_Translations$people$banner$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bewegtes Banner';
+	@override String get add => 'Bewegtes Banner hinzufügen';
+	@override String get hint => 'Eine Szene aus einem Film oder einer Serie, in Endlosschleife ganz oben auf deiner Seite.';
+	@override String get change => 'Ändern';
+	@override String get remove => 'Entfernen';
+	@override String get which => 'Aus welchem Titel?';
+	@override String get episode => 'Aus welcher Folge?';
+	@override String get scene => 'Szene auswählen';
+	@override String get whole => 'Der ganze Titel';
+	@override String get minute => 'Aus der Nähe';
+	@override String get surprise => 'Überrasche mich';
+	@override String get use => 'Diese Szene verwenden';
+	@override String get onComputer => 'Am Computer';
+	@override String get onPhone => 'Am Handy';
+	@override String get moveHint => 'Zieh das Bild, um zu wählen, was am Handy zu sehen ist';
+	@override String get noScenes => 'Aus diesem Titel lassen sich keine Szenen erstellen.';
+	@override String get other => 'Anderen Titel wählen';
+	@override String from({required Object title}) => 'Szene aus ${title}';
 }
 
 /// The flat map containing all translations for locale <de>.
@@ -6050,6 +6088,24 @@ extension on TranslationsDe {
 			'finishLine.usualPace' => 'Zurück zu meinem Tempo',
 			'finishLine.setting' => 'Wann du eine Serie beendest',
 			'finishLine.settingDescription' => 'Auf der Seite einer Serie zeigen, wann du fertig bist und wie lange es noch dauert',
+			'people.banner.title' => 'Bewegtes Banner',
+			'people.banner.add' => 'Bewegtes Banner hinzufügen',
+			'people.banner.hint' => 'Eine Szene aus einem Film oder einer Serie, in Endlosschleife ganz oben auf deiner Seite.',
+			'people.banner.change' => 'Ändern',
+			'people.banner.remove' => 'Entfernen',
+			'people.banner.which' => 'Aus welchem Titel?',
+			'people.banner.episode' => 'Aus welcher Folge?',
+			'people.banner.scene' => 'Szene auswählen',
+			'people.banner.whole' => 'Der ganze Titel',
+			'people.banner.minute' => 'Aus der Nähe',
+			'people.banner.surprise' => 'Überrasche mich',
+			'people.banner.use' => 'Diese Szene verwenden',
+			'people.banner.onComputer' => 'Am Computer',
+			'people.banner.onPhone' => 'Am Handy',
+			'people.banner.moveHint' => 'Zieh das Bild, um zu wählen, was am Handy zu sehen ist',
+			'people.banner.noScenes' => 'Aus diesem Titel lassen sich keine Szenen erstellen.',
+			'people.banner.other' => 'Anderen Titel wählen',
+			'people.banner.from' => ({required Object title}) => 'Szene aus ${title}',
 			_ => null,
 		};
 	}

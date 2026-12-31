@@ -100,6 +100,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$nb timePick = _Translations$timePick$nb._(_root);
 	@override late final _Translations$swipe$nb swipe = _Translations$swipe$nb._(_root);
 	@override late final _Translations$finishLine$nb finishLine = _Translations$finishLine$nb._(_root);
+	@override late final _Translations$people$nb people = _Translations$people$nb._(_root);
 }
 
 // Path: cinema
@@ -2651,6 +2652,16 @@ class _Translations$finishLine$nb extends Translations$finishLine$en {
 	@override String get settingDescription => 'Vis på siden til en serie når du er ferdig og hvor lang tid det tar';
 }
 
+// Path: people
+class _Translations$people$nb extends Translations$people$en {
+	_Translations$people$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$nb banner = _Translations$people$banner$nb._(_root);
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$nb extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$nb._(TranslationsNb root) : this._root = root, super.internal(root);
@@ -3611,6 +3622,33 @@ class _Translations$finishLine$when$nb extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => '${date}';
 	@override String get today => 'i dag';
 	@override String get tomorrow => 'i morgen';
+}
+
+// Path: people.banner
+class _Translations$people$banner$nb extends Translations$people$banner$en {
+	_Translations$people$banner$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Levende banner';
+	@override String get add => 'Legg til et levende banner';
+	@override String get hint => 'En scene fra en film eller serie som går i sløyfe øverst på siden din.';
+	@override String get change => 'Endre';
+	@override String get remove => 'Fjern';
+	@override String get which => 'Fra hvilken tittel?';
+	@override String get episode => 'Fra hvilken episode?';
+	@override String get scene => 'Velg scenen';
+	@override String get whole => 'Hele tittelen';
+	@override String get minute => 'På nært hold';
+	@override String get surprise => 'Overrask meg';
+	@override String get use => 'Bruk denne scenen';
+	@override String get onComputer => 'På en datamaskin';
+	@override String get onPhone => 'På en telefon';
+	@override String get moveHint => 'Dra bildet for å velge hva som vises på en telefon';
+	@override String get noScenes => 'Det kan ikke lages scener av denne tittelen.';
+	@override String get other => 'Velg en annen tittel';
+	@override String from({required Object title}) => 'Scene fra ${title}';
 }
 
 /// The flat map containing all translations for locale <nb>.
@@ -6050,6 +6088,24 @@ extension on TranslationsNb {
 			'finishLine.usualPace' => 'Tilbake til mitt eget tempo',
 			'finishLine.setting' => 'Når du er ferdig med en serie',
 			'finishLine.settingDescription' => 'Vis på siden til en serie når du er ferdig og hvor lang tid det tar',
+			'people.banner.title' => 'Levende banner',
+			'people.banner.add' => 'Legg til et levende banner',
+			'people.banner.hint' => 'En scene fra en film eller serie som går i sløyfe øverst på siden din.',
+			'people.banner.change' => 'Endre',
+			'people.banner.remove' => 'Fjern',
+			'people.banner.which' => 'Fra hvilken tittel?',
+			'people.banner.episode' => 'Fra hvilken episode?',
+			'people.banner.scene' => 'Velg scenen',
+			'people.banner.whole' => 'Hele tittelen',
+			'people.banner.minute' => 'På nært hold',
+			'people.banner.surprise' => 'Overrask meg',
+			'people.banner.use' => 'Bruk denne scenen',
+			'people.banner.onComputer' => 'På en datamaskin',
+			'people.banner.onPhone' => 'På en telefon',
+			'people.banner.moveHint' => 'Dra bildet for å velge hva som vises på en telefon',
+			'people.banner.noScenes' => 'Det kan ikke lages scener av denne tittelen.',
+			'people.banner.other' => 'Velg en annen tittel',
+			'people.banner.from' => ({required Object title}) => 'Scene fra ${title}',
 			_ => null,
 		};
 	}

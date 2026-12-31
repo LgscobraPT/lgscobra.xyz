@@ -3105,6 +3105,26 @@
       "one": "",
       "other": ""
     },
+    "banner": {
+      "title": "Harakatli banner",
+      "add": "Harakatli banner qo‘shish",
+      "hint": "Sahifangiz tepasida qayta-qayta aylanadigan film yoki serial sahnasi.",
+      "change": "O‘zgartirish",
+      "remove": "Olib tashlash",
+      "which": "Qaysi film yoki serialdan?",
+      "episode": "Qaysi qismdan?",
+      "scene": "Sahnani tanlang",
+      "whole": "Boshidan oxirigacha",
+      "minute": "Yaqindan",
+      "surprise": "Meni hayratda qoldir",
+      "use": "Shu sahnani ishlatish",
+      "onComputer": "Kompyuterda",
+      "onPhone": "Telefonda",
+      "moveHint": "Telefonda nima ko‘rinishini tanlash uchun rasmni suring",
+      "noScenes": "Bundan sahna tayyorlab bo‘lmaydi.",
+      "other": "Boshqasini tanlash",
+      "from": "Sahna: ${title}"
+    },
     "look": {
       "title": "",
       "open": "",

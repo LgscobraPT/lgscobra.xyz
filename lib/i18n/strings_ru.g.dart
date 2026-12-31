@@ -100,6 +100,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$ru timePick = _Translations$timePick$ru._(_root);
 	@override late final _Translations$swipe$ru swipe = _Translations$swipe$ru._(_root);
 	@override late final _Translations$finishLine$ru finishLine = _Translations$finishLine$ru._(_root);
+	@override late final _Translations$people$ru people = _Translations$people$ru._(_root);
 }
 
 // Path: cinema
@@ -2681,6 +2682,16 @@ class _Translations$finishLine$ru extends Translations$finishLine$en {
 	@override String get settingDescription => 'Показывать на странице сериала, когда вы его закончите и сколько это займёт';
 }
 
+// Path: people
+class _Translations$people$ru extends Translations$people$en {
+	_Translations$people$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$ru banner = _Translations$people$banner$ru._(_root);
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$ru extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -3645,6 +3656,33 @@ class _Translations$finishLine$when$ru extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => '${date}';
 	@override String get today => 'сегодня';
 	@override String get tomorrow => 'завтра';
+}
+
+// Path: people.banner
+class _Translations$people$banner$ru extends Translations$people$banner$en {
+	_Translations$people$banner$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Живой баннер';
+	@override String get add => 'Добавить живой баннер';
+	@override String get hint => 'Сцена из фильма или сериала, которая повторяется вверху вашей страницы.';
+	@override String get change => 'Изменить';
+	@override String get remove => 'Убрать';
+	@override String get which => 'Из какого фильма или сериала?';
+	@override String get episode => 'Из какой серии?';
+	@override String get scene => 'Выберите сцену';
+	@override String get whole => 'Целиком';
+	@override String get minute => 'Вблизи';
+	@override String get surprise => 'Удиви меня';
+	@override String get use => 'Использовать эту сцену';
+	@override String get onComputer => 'На компьютере';
+	@override String get onPhone => 'На телефоне';
+	@override String get moveHint => 'Перетащите картинку, чтобы выбрать, что видно на телефоне';
+	@override String get noScenes => 'Из этого видео нельзя сделать сцену.';
+	@override String get other => 'Выбрать другое';
+	@override String from({required Object title}) => 'Сцена из «${title}»';
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -6084,6 +6122,24 @@ extension on TranslationsRu {
 			'finishLine.usualPace' => 'Вернуться к моему темпу',
 			'finishLine.setting' => 'Когда вы закончите сериал',
 			'finishLine.settingDescription' => 'Показывать на странице сериала, когда вы его закончите и сколько это займёт',
+			'people.banner.title' => 'Живой баннер',
+			'people.banner.add' => 'Добавить живой баннер',
+			'people.banner.hint' => 'Сцена из фильма или сериала, которая повторяется вверху вашей страницы.',
+			'people.banner.change' => 'Изменить',
+			'people.banner.remove' => 'Убрать',
+			'people.banner.which' => 'Из какого фильма или сериала?',
+			'people.banner.episode' => 'Из какой серии?',
+			'people.banner.scene' => 'Выберите сцену',
+			'people.banner.whole' => 'Целиком',
+			'people.banner.minute' => 'Вблизи',
+			'people.banner.surprise' => 'Удиви меня',
+			'people.banner.use' => 'Использовать эту сцену',
+			'people.banner.onComputer' => 'На компьютере',
+			'people.banner.onPhone' => 'На телефоне',
+			'people.banner.moveHint' => 'Перетащите картинку, чтобы выбрать, что видно на телефоне',
+			'people.banner.noScenes' => 'Из этого видео нельзя сделать сцену.',
+			'people.banner.other' => 'Выбрать другое',
+			'people.banner.from' => ({required Object title}) => 'Сцена из «${title}»',
 			_ => null,
 		};
 	}

@@ -3105,6 +3105,26 @@
       "one": "",
       "other": ""
     },
+    "banner": {
+      "title": "Hərəkətli banner",
+      "add": "Hərəkətli banner əlavə et",
+      "hint": "Səhifənin yuxarısında təkrar-təkrar oynayan film və ya serial səhnəsi.",
+      "change": "Dəyiş",
+      "remove": "Sil",
+      "which": "Hansı filmdən və ya serialdan?",
+      "episode": "Hansı epizoddan?",
+      "scene": "Səhnəni seç",
+      "whole": "Bütövlükdə",
+      "minute": "Yaxından",
+      "surprise": "Məni təəccübləndir",
+      "use": "Bu səhnəni istifadə et",
+      "onComputer": "Kompüterdə",
+      "onPhone": "Telefonda",
+      "moveHint": "Telefonda nəyin görünəcəyini seçmək üçün şəkli sürüşdür",
+      "noScenes": "Buradan səhnə hazırlamaq mümkün deyil.",
+      "other": "Başqasını seç",
+      "from": "Səhnə: ${title}"
+    },
     "look": {
       "title": "",
       "open": "",

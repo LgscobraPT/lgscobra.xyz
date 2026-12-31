@@ -31,7 +31,17 @@ public sealed record Person(
 {
     /// <summary>Whether this server is theirs.</summary>
     public bool Owner { get; init; }
+
+    /// <summary>The scene at the top of their page; null too when whoever is looking may not see its title.</summary>
+    public Banner? Banner { get; init; }
 }
+
+/// <param name="AtMs">Where in the title the scene begins.</param>
+/// <param name="Focus">What of its width is to stay in sight on a narrow screen, 0 (left) to 100.</param>
+public sealed record Banner(string ItemId, long AtMs, int Focus);
+
+/// <param name="State">Making, Ready or Failed.</param>
+public sealed record SceneAnswer(string State);
 
 public sealed record NowWatching(string ItemId, string Type, long PositionTicks, long RunTimeTicks, bool Paused);
 

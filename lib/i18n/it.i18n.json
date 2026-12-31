@@ -3105,6 +3105,26 @@
       "one": "",
       "other": ""
     },
+    "banner": {
+      "title": "Banner in movimento",
+      "add": "Aggiungi un banner in movimento",
+      "hint": "Una scena di un film o di una serie, in loop in cima alla tua pagina.",
+      "change": "Cambia",
+      "remove": "Rimuovi",
+      "which": "Da quale titolo?",
+      "episode": "Da quale episodio?",
+      "scene": "Scegli la scena",
+      "whole": "Il titolo intero",
+      "minute": "Da vicino",
+      "surprise": "Sorprendimi",
+      "use": "Usa questa scena",
+      "onComputer": "Su un computer",
+      "onPhone": "Su un telefono",
+      "moveHint": "Trascina l’immagine per scegliere cosa si vede su un telefono",
+      "noScenes": "Non è possibile creare scene da questo titolo.",
+      "other": "Scegli un altro titolo",
+      "from": "Scena da ${title}"
+    },
     "look": {
       "title": "",
       "open": "",

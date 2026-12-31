@@ -3105,6 +3105,26 @@
       "one": "",
       "other": ""
     },
+    "banner": {
+      "title": "Mozgó banner",
+      "add": "Mozgó banner hozzáadása",
+      "hint": "Egy jelenet egy filmből vagy sorozatból, újra és újra az oldalad tetején.",
+      "change": "Csere",
+      "remove": "Eltávolítás",
+      "which": "Melyik címből?",
+      "episode": "Melyik epizódból?",
+      "scene": "Válaszd ki a jelenetet",
+      "whole": "A teljes cím",
+      "minute": "Közelről",
+      "surprise": "Lepj meg",
+      "use": "Ezt a jelenetet kérem",
+      "onComputer": "Számítógépen",
+      "onPhone": "Telefonon",
+      "moveHint": "Húzd a képet, hogy kiválaszd, mi látszik telefonon",
+      "noScenes": "Ebből a címből nem készíthető jelenet.",
+      "other": "Másik cím választása",
+      "from": "Jelenet innen: ${title}"
+    },
     "look": {
       "title": "",
       "open": "",

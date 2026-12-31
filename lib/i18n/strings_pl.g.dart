@@ -100,6 +100,7 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$pl timePick = _Translations$timePick$pl._(_root);
 	@override late final _Translations$swipe$pl swipe = _Translations$swipe$pl._(_root);
 	@override late final _Translations$finishLine$pl finishLine = _Translations$finishLine$pl._(_root);
+	@override late final _Translations$people$pl people = _Translations$people$pl._(_root);
 }
 
 // Path: cinema
@@ -2681,6 +2682,16 @@ class _Translations$finishLine$pl extends Translations$finishLine$en {
 	@override String get settingDescription => 'Pokazuj na stronie serialu, kiedy go skończysz i ile to zajmie';
 }
 
+// Path: people
+class _Translations$people$pl extends Translations$people$en {
+	_Translations$people$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$pl banner = _Translations$people$banner$pl._(_root);
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$pl extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$pl._(TranslationsPl root) : this._root = root, super.internal(root);
@@ -3645,6 +3656,33 @@ class _Translations$finishLine$when$pl extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => '${date}';
 	@override String get today => 'dzisiaj';
 	@override String get tomorrow => 'jutro';
+}
+
+// Path: people.banner
+class _Translations$people$banner$pl extends Translations$people$banner$en {
+	_Translations$people$banner$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ruchomy baner';
+	@override String get add => 'Dodaj ruchomy baner';
+	@override String get hint => 'Scena z filmu lub serialu, odtwarzana w kółko na górze twojej strony.';
+	@override String get change => 'Zmień';
+	@override String get remove => 'Usuń';
+	@override String get which => 'Z jakiego tytułu?';
+	@override String get episode => 'Z którego odcinka?';
+	@override String get scene => 'Wybierz scenę';
+	@override String get whole => 'Cały tytuł';
+	@override String get minute => 'Z bliska';
+	@override String get surprise => 'Zaskocz mnie';
+	@override String get use => 'Użyj tej sceny';
+	@override String get onComputer => 'Na komputerze';
+	@override String get onPhone => 'Na telefonie';
+	@override String get moveHint => 'Przeciągnij obraz, aby wybrać, co widać na telefonie';
+	@override String get noScenes => 'Z tego tytułu nie da się zrobić scen.';
+	@override String get other => 'Wybierz inny tytuł';
+	@override String from({required Object title}) => 'Scena z: ${title}';
 }
 
 /// The flat map containing all translations for locale <pl>.
@@ -6084,6 +6122,24 @@ extension on TranslationsPl {
 			'finishLine.usualPace' => 'Wróć do mojego tempa',
 			'finishLine.setting' => 'Kiedy skończysz serial',
 			'finishLine.settingDescription' => 'Pokazuj na stronie serialu, kiedy go skończysz i ile to zajmie',
+			'people.banner.title' => 'Ruchomy baner',
+			'people.banner.add' => 'Dodaj ruchomy baner',
+			'people.banner.hint' => 'Scena z filmu lub serialu, odtwarzana w kółko na górze twojej strony.',
+			'people.banner.change' => 'Zmień',
+			'people.banner.remove' => 'Usuń',
+			'people.banner.which' => 'Z jakiego tytułu?',
+			'people.banner.episode' => 'Z którego odcinka?',
+			'people.banner.scene' => 'Wybierz scenę',
+			'people.banner.whole' => 'Cały tytuł',
+			'people.banner.minute' => 'Z bliska',
+			'people.banner.surprise' => 'Zaskocz mnie',
+			'people.banner.use' => 'Użyj tej sceny',
+			'people.banner.onComputer' => 'Na komputerze',
+			'people.banner.onPhone' => 'Na telefonie',
+			'people.banner.moveHint' => 'Przeciągnij obraz, aby wybrać, co widać na telefonie',
+			'people.banner.noScenes' => 'Z tego tytułu nie da się zrobić scen.',
+			'people.banner.other' => 'Wybierz inny tytuł',
+			'people.banner.from' => ({required Object title}) => 'Scena z: ${title}',
 			_ => null,
 		};
 	}

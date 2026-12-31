@@ -9,6 +9,7 @@ import '../utils/app_logger.dart';
 import 'people.dart';
 import 'people_source.dart';
 import 'person_look.dart';
+import 'scenes.dart';
 
 /// Everyone on the server and what they are doing, for the open profile.
 ///
@@ -59,8 +60,17 @@ class PeopleBoard extends ChangeNotifier with DisposableChangeNotifierMixin, Wid
   /// Whether pages can be made one's own there: since 1.1.
   bool get keepsLooks => _version == null || !_isBefore(_version!, '1.1.0');
 
+  /// Whether it cuts scenes for the top of a page: since 1.3.
+  bool get cutsScenes => _version == null || !_isBefore(_version!, '1.3.0');
+
+  /// Where those scenes come from; null when it cuts none.
+  SceneSource? get scenes => switch (_source()) {
+    final SceneSource source when cutsScenes && (_available ?? false) => source,
+    _ => null,
+  };
+
   /// The version of the add-on that this app was made with.
-  static const addOnVersion = '1.2.0';
+  static const addOnVersion = '1.3.0';
 
   static bool _isBefore(String a, String b) {
     List<int> parts(String version) => [for (final part in version.split('.')) int.tryParse(part) ?? 0];
@@ -89,6 +99,9 @@ class PeopleBoard extends ChangeNotifier with DisposableChangeNotifierMixin, Wid
   ];
 
   MediaItem? titleOf(String? itemId) => _titles[itemId];
+
+  /// Takes in a title someone just chose, so that the page knows it at once.
+  void meet(MediaItem title) => _titles[title.id] = title;
 
   /// The series of an episode, any other title itself. Of episodes that were
   /// watched only on someone's page ([profileOf]).
@@ -171,6 +184,7 @@ class PeopleBoard extends ChangeNotifier with DisposableChangeNotifierMixin, Wid
       await _loadTitles(source, [
         ?profile.person.now?.itemId,
         ?profile.person.latest?.itemId,
+        ?profile.person.banner?.itemId,
         for (final place in profile.series) ...[place.seriesId, place.episodeId],
         for (final title in profile.recent) title.itemId,
         ...profile.favorites,

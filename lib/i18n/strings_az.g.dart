@@ -100,6 +100,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$az timePick = _Translations$timePick$az._(_root);
 	@override late final _Translations$swipe$az swipe = _Translations$swipe$az._(_root);
 	@override late final _Translations$finishLine$az finishLine = _Translations$finishLine$az._(_root);
+	@override late final _Translations$people$az people = _Translations$people$az._(_root);
 }
 
 // Path: cinema
@@ -2651,6 +2652,16 @@ class _Translations$finishLine$az extends Translations$finishLine$en {
 	@override String get settingDescription => 'Serialın səhifəsində onu nə vaxt bitirəcəyini və nə qədər qaldığını göstər';
 }
 
+// Path: people
+class _Translations$people$az extends Translations$people$en {
+	_Translations$people$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$az banner = _Translations$people$banner$az._(_root);
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$az extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$az._(TranslationsAz root) : this._root = root, super.internal(root);
@@ -3611,6 +3622,33 @@ class _Translations$finishLine$when$az extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => '${date}';
 	@override String get today => 'bu gün';
 	@override String get tomorrow => 'sabah';
+}
+
+// Path: people.banner
+class _Translations$people$banner$az extends Translations$people$banner$en {
+	_Translations$people$banner$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Hərəkətli banner';
+	@override String get add => 'Hərəkətli banner əlavə et';
+	@override String get hint => 'Səhifənin yuxarısında təkrar-təkrar oynayan film və ya serial səhnəsi.';
+	@override String get change => 'Dəyiş';
+	@override String get remove => 'Sil';
+	@override String get which => 'Hansı filmdən və ya serialdan?';
+	@override String get episode => 'Hansı epizoddan?';
+	@override String get scene => 'Səhnəni seç';
+	@override String get whole => 'Bütövlükdə';
+	@override String get minute => 'Yaxından';
+	@override String get surprise => 'Məni təəccübləndir';
+	@override String get use => 'Bu səhnəni istifadə et';
+	@override String get onComputer => 'Kompüterdə';
+	@override String get onPhone => 'Telefonda';
+	@override String get moveHint => 'Telefonda nəyin görünəcəyini seçmək üçün şəkli sürüşdür';
+	@override String get noScenes => 'Buradan səhnə hazırlamaq mümkün deyil.';
+	@override String get other => 'Başqasını seç';
+	@override String from({required Object title}) => 'Səhnə: ${title}';
 }
 
 /// The flat map containing all translations for locale <az>.
@@ -6050,6 +6088,24 @@ extension on TranslationsAz {
 			'finishLine.usualPace' => 'Öz tempimə qayıt',
 			'finishLine.setting' => 'Serialı nə vaxt bitirirsən',
 			'finishLine.settingDescription' => 'Serialın səhifəsində onu nə vaxt bitirəcəyini və nə qədər qaldığını göstər',
+			'people.banner.title' => 'Hərəkətli banner',
+			'people.banner.add' => 'Hərəkətli banner əlavə et',
+			'people.banner.hint' => 'Səhifənin yuxarısında təkrar-təkrar oynayan film və ya serial səhnəsi.',
+			'people.banner.change' => 'Dəyiş',
+			'people.banner.remove' => 'Sil',
+			'people.banner.which' => 'Hansı filmdən və ya serialdan?',
+			'people.banner.episode' => 'Hansı epizoddan?',
+			'people.banner.scene' => 'Səhnəni seç',
+			'people.banner.whole' => 'Bütövlükdə',
+			'people.banner.minute' => 'Yaxından',
+			'people.banner.surprise' => 'Məni təəccübləndir',
+			'people.banner.use' => 'Bu səhnəni istifadə et',
+			'people.banner.onComputer' => 'Kompüterdə',
+			'people.banner.onPhone' => 'Telefonda',
+			'people.banner.moveHint' => 'Telefonda nəyin görünəcəyini seçmək üçün şəkli sürüşdür',
+			'people.banner.noScenes' => 'Buradan səhnə hazırlamaq mümkün deyil.',
+			'people.banner.other' => 'Başqasını seç',
+			'people.banner.from' => ({required Object title}) => 'Səhnə: ${title}',
 			_ => null,
 		};
 	}

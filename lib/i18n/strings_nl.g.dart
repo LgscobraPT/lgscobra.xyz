@@ -100,6 +100,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$nl timePick = _Translations$timePick$nl._(_root);
 	@override late final _Translations$swipe$nl swipe = _Translations$swipe$nl._(_root);
 	@override late final _Translations$finishLine$nl finishLine = _Translations$finishLine$nl._(_root);
+	@override late final _Translations$people$nl people = _Translations$people$nl._(_root);
 }
 
 // Path: cinema
@@ -2651,6 +2652,16 @@ class _Translations$finishLine$nl extends Translations$finishLine$en {
 	@override String get settingDescription => 'Toon op de pagina van een serie wanneer je klaar bent en hoelang dat duurt';
 }
 
+// Path: people
+class _Translations$people$nl extends Translations$people$en {
+	_Translations$people$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$nl banner = _Translations$people$banner$nl._(_root);
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$nl extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -3611,6 +3622,33 @@ class _Translations$finishLine$when$nl extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => 'op ${date}';
 	@override String get today => 'vandaag';
 	@override String get tomorrow => 'morgen';
+}
+
+// Path: people.banner
+class _Translations$people$banner$nl extends Translations$people$banner$en {
+	_Translations$people$banner$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bewegende banner';
+	@override String get add => 'Bewegende banner toevoegen';
+	@override String get hint => 'Een scène uit een film of serie die steeds opnieuw speelt, boven aan je pagina.';
+	@override String get change => 'Wijzigen';
+	@override String get remove => 'Verwijderen';
+	@override String get which => 'Uit welke titel?';
+	@override String get episode => 'Uit welke aflevering?';
+	@override String get scene => 'Kies de scène';
+	@override String get whole => 'De hele titel';
+	@override String get minute => 'Van dichtbij';
+	@override String get surprise => 'Verras me';
+	@override String get use => 'Deze scène gebruiken';
+	@override String get onComputer => 'Op een computer';
+	@override String get onPhone => 'Op een telefoon';
+	@override String get moveHint => 'Sleep het beeld om te kiezen wat je op een telefoon ziet';
+	@override String get noScenes => 'Van deze titel kunnen geen scènes worden gemaakt.';
+	@override String get other => 'Andere titel kiezen';
+	@override String from({required Object title}) => 'Scène uit ${title}';
 }
 
 /// The flat map containing all translations for locale <nl>.
@@ -6050,6 +6088,24 @@ extension on TranslationsNl {
 			'finishLine.usualPace' => 'Terug naar mijn eigen tempo',
 			'finishLine.setting' => 'Wanneer je een serie uit hebt',
 			'finishLine.settingDescription' => 'Toon op de pagina van een serie wanneer je klaar bent en hoelang dat duurt',
+			'people.banner.title' => 'Bewegende banner',
+			'people.banner.add' => 'Bewegende banner toevoegen',
+			'people.banner.hint' => 'Een scène uit een film of serie die steeds opnieuw speelt, boven aan je pagina.',
+			'people.banner.change' => 'Wijzigen',
+			'people.banner.remove' => 'Verwijderen',
+			'people.banner.which' => 'Uit welke titel?',
+			'people.banner.episode' => 'Uit welke aflevering?',
+			'people.banner.scene' => 'Kies de scène',
+			'people.banner.whole' => 'De hele titel',
+			'people.banner.minute' => 'Van dichtbij',
+			'people.banner.surprise' => 'Verras me',
+			'people.banner.use' => 'Deze scène gebruiken',
+			'people.banner.onComputer' => 'Op een computer',
+			'people.banner.onPhone' => 'Op een telefoon',
+			'people.banner.moveHint' => 'Sleep het beeld om te kiezen wat je op een telefoon ziet',
+			'people.banner.noScenes' => 'Van deze titel kunnen geen scènes worden gemaakt.',
+			'people.banner.other' => 'Andere titel kiezen',
+			'people.banner.from' => ({required Object title}) => 'Scène uit ${title}',
 			_ => null,
 		};
 	}

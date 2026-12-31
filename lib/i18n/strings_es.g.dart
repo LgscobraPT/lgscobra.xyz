@@ -100,6 +100,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$es timePick = _Translations$timePick$es._(_root);
 	@override late final _Translations$swipe$es swipe = _Translations$swipe$es._(_root);
 	@override late final _Translations$finishLine$es finishLine = _Translations$finishLine$es._(_root);
+	@override late final _Translations$people$es people = _Translations$people$es._(_root);
 }
 
 // Path: cinema
@@ -2651,6 +2652,16 @@ class _Translations$finishLine$es extends Translations$finishLine$en {
 	@override String get settingDescription => 'Mostrar en la página de la serie cuándo la terminas y cuánto falta';
 }
 
+// Path: people
+class _Translations$people$es extends Translations$people$en {
+	_Translations$people$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$es banner = _Translations$people$banner$es._(_root);
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$es extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$es._(TranslationsEs root) : this._root = root, super.internal(root);
@@ -3611,6 +3622,33 @@ class _Translations$finishLine$when$es extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => 'el ${date}';
 	@override String get today => 'hoy';
 	@override String get tomorrow => 'mañana';
+}
+
+// Path: people.banner
+class _Translations$people$banner$es extends Translations$people$banner$en {
+	_Translations$people$banner$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Banner en movimiento';
+	@override String get add => 'Añadir un banner en movimiento';
+	@override String get hint => 'Una escena de una película o serie, en bucle en lo alto de tu página.';
+	@override String get change => 'Cambiar';
+	@override String get remove => 'Quitar';
+	@override String get which => '¿De qué título es?';
+	@override String get episode => '¿De qué episodio?';
+	@override String get scene => 'Elige la escena';
+	@override String get whole => 'El título entero';
+	@override String get minute => 'De cerca';
+	@override String get surprise => 'Sorpréndeme';
+	@override String get use => 'Usar esta escena';
+	@override String get onComputer => 'En un ordenador';
+	@override String get onPhone => 'En un móvil';
+	@override String get moveHint => 'Arrastra la imagen para elegir qué se ve en un móvil';
+	@override String get noScenes => 'No se pueden crear escenas de este título.';
+	@override String get other => 'Elegir otro título';
+	@override String from({required Object title}) => 'Escena de ${title}';
 }
 
 /// The flat map containing all translations for locale <es>.
@@ -6050,6 +6088,24 @@ extension on TranslationsEs {
 			'finishLine.usualPace' => 'Volver a mi ritmo',
 			'finishLine.setting' => 'Cuándo terminas una serie',
 			'finishLine.settingDescription' => 'Mostrar en la página de la serie cuándo la terminas y cuánto falta',
+			'people.banner.title' => 'Banner en movimiento',
+			'people.banner.add' => 'Añadir un banner en movimiento',
+			'people.banner.hint' => 'Una escena de una película o serie, en bucle en lo alto de tu página.',
+			'people.banner.change' => 'Cambiar',
+			'people.banner.remove' => 'Quitar',
+			'people.banner.which' => '¿De qué título es?',
+			'people.banner.episode' => '¿De qué episodio?',
+			'people.banner.scene' => 'Elige la escena',
+			'people.banner.whole' => 'El título entero',
+			'people.banner.minute' => 'De cerca',
+			'people.banner.surprise' => 'Sorpréndeme',
+			'people.banner.use' => 'Usar esta escena',
+			'people.banner.onComputer' => 'En un ordenador',
+			'people.banner.onPhone' => 'En un móvil',
+			'people.banner.moveHint' => 'Arrastra la imagen para elegir qué se ve en un móvil',
+			'people.banner.noScenes' => 'No se pueden crear escenas de este título.',
+			'people.banner.other' => 'Elegir otro título',
+			'people.banner.from' => ({required Object title}) => 'Escena de ${title}',
 			_ => null,
 		};
 	}

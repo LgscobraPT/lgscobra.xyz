@@ -100,6 +100,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$hu timePick = _Translations$timePick$hu._(_root);
 	@override late final _Translations$swipe$hu swipe = _Translations$swipe$hu._(_root);
 	@override late final _Translations$finishLine$hu finishLine = _Translations$finishLine$hu._(_root);
+	@override late final _Translations$people$hu people = _Translations$people$hu._(_root);
 }
 
 // Path: cinema
@@ -2651,6 +2652,16 @@ class _Translations$finishLine$hu extends Translations$finishLine$en {
 	@override String get settingDescription => 'Mutassa a sorozat oldalán, mikor fejezed be és mennyi idő van hátra';
 }
 
+// Path: people
+class _Translations$people$hu extends Translations$people$en {
+	_Translations$people$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$hu banner = _Translations$people$banner$hu._(_root);
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$hu extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -3611,6 +3622,33 @@ class _Translations$finishLine$when$hu extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => '${date}';
 	@override String get today => 'ma';
 	@override String get tomorrow => 'holnap';
+}
+
+// Path: people.banner
+class _Translations$people$banner$hu extends Translations$people$banner$en {
+	_Translations$people$banner$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mozgó banner';
+	@override String get add => 'Mozgó banner hozzáadása';
+	@override String get hint => 'Egy jelenet egy filmből vagy sorozatból, újra és újra az oldalad tetején.';
+	@override String get change => 'Csere';
+	@override String get remove => 'Eltávolítás';
+	@override String get which => 'Melyik címből?';
+	@override String get episode => 'Melyik epizódból?';
+	@override String get scene => 'Válaszd ki a jelenetet';
+	@override String get whole => 'A teljes cím';
+	@override String get minute => 'Közelről';
+	@override String get surprise => 'Lepj meg';
+	@override String get use => 'Ezt a jelenetet kérem';
+	@override String get onComputer => 'Számítógépen';
+	@override String get onPhone => 'Telefonon';
+	@override String get moveHint => 'Húzd a képet, hogy kiválaszd, mi látszik telefonon';
+	@override String get noScenes => 'Ebből a címből nem készíthető jelenet.';
+	@override String get other => 'Másik cím választása';
+	@override String from({required Object title}) => 'Jelenet innen: ${title}';
 }
 
 /// The flat map containing all translations for locale <hu>.
@@ -6050,6 +6088,24 @@ extension on TranslationsHu {
 			'finishLine.usualPace' => 'Vissza a saját tempómhoz',
 			'finishLine.setting' => 'Mikor fejezel be egy sorozatot',
 			'finishLine.settingDescription' => 'Mutassa a sorozat oldalán, mikor fejezed be és mennyi idő van hátra',
+			'people.banner.title' => 'Mozgó banner',
+			'people.banner.add' => 'Mozgó banner hozzáadása',
+			'people.banner.hint' => 'Egy jelenet egy filmből vagy sorozatból, újra és újra az oldalad tetején.',
+			'people.banner.change' => 'Csere',
+			'people.banner.remove' => 'Eltávolítás',
+			'people.banner.which' => 'Melyik címből?',
+			'people.banner.episode' => 'Melyik epizódból?',
+			'people.banner.scene' => 'Válaszd ki a jelenetet',
+			'people.banner.whole' => 'A teljes cím',
+			'people.banner.minute' => 'Közelről',
+			'people.banner.surprise' => 'Lepj meg',
+			'people.banner.use' => 'Ezt a jelenetet kérem',
+			'people.banner.onComputer' => 'Számítógépen',
+			'people.banner.onPhone' => 'Telefonon',
+			'people.banner.moveHint' => 'Húzd a képet, hogy kiválaszd, mi látszik telefonon',
+			'people.banner.noScenes' => 'Ebből a címből nem készíthető jelenet.',
+			'people.banner.other' => 'Másik cím választása',
+			'people.banner.from' => ({required Object title}) => 'Jelenet innen: ${title}',
 			_ => null,
 		};
 	}

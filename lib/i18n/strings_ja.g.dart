@@ -100,6 +100,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$ja timePick = _Translations$timePick$ja._(_root);
 	@override late final _Translations$swipe$ja swipe = _Translations$swipe$ja._(_root);
 	@override late final _Translations$finishLine$ja finishLine = _Translations$finishLine$ja._(_root);
+	@override late final _Translations$people$ja people = _Translations$people$ja._(_root);
 }
 
 // Path: cinema
@@ -2636,6 +2637,16 @@ class _Translations$finishLine$ja extends Translations$finishLine$en {
 	@override String get settingDescription => 'シリーズのページに、見終わる日と残り時間を表示します';
 }
 
+// Path: people
+class _Translations$people$ja extends Translations$people$en {
+	_Translations$people$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$ja banner = _Translations$people$banner$ja._(_root);
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$ja extends Translations$appIcon$names$en {
 	_Translations$appIcon$names$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -3594,6 +3605,33 @@ class _Translations$finishLine$when$ja extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => '${date}';
 	@override String get today => '今日';
 	@override String get tomorrow => '明日';
+}
+
+// Path: people.banner
+class _Translations$people$banner$ja extends Translations$people$banner$en {
+	_Translations$people$banner$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '動くバナー';
+	@override String get add => '動くバナーを追加';
+	@override String get hint => '映画やシリーズのワンシーンを、あなたのページの一番上で繰り返し流します。';
+	@override String get change => '変更';
+	@override String get remove => '削除';
+	@override String get which => 'どの作品のシーン？';
+	@override String get episode => 'どのエピソード？';
+	@override String get scene => 'シーンを選ぶ';
+	@override String get whole => '作品全体';
+	@override String get minute => '拡大';
+	@override String get surprise => 'おまかせ';
+	@override String get use => 'このシーンを使う';
+	@override String get onComputer => 'パソコンの場合';
+	@override String get onPhone => 'スマホの場合';
+	@override String get moveHint => '画像をドラッグして、スマホに表示する部分を選びます';
+	@override String get noScenes => 'この作品からはシーンを作れません。';
+	@override String get other => '別の作品を選ぶ';
+	@override String from({required Object title}) => '「${title}」のシーン';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -6033,6 +6071,24 @@ extension on TranslationsJa {
 			'finishLine.usualPace' => '自分のペースに戻す',
 			'finishLine.setting' => 'シリーズを見終わる日',
 			'finishLine.settingDescription' => 'シリーズのページに、見終わる日と残り時間を表示します',
+			'people.banner.title' => '動くバナー',
+			'people.banner.add' => '動くバナーを追加',
+			'people.banner.hint' => '映画やシリーズのワンシーンを、あなたのページの一番上で繰り返し流します。',
+			'people.banner.change' => '変更',
+			'people.banner.remove' => '削除',
+			'people.banner.which' => 'どの作品のシーン？',
+			'people.banner.episode' => 'どのエピソード？',
+			'people.banner.scene' => 'シーンを選ぶ',
+			'people.banner.whole' => '作品全体',
+			'people.banner.minute' => '拡大',
+			'people.banner.surprise' => 'おまかせ',
+			'people.banner.use' => 'このシーンを使う',
+			'people.banner.onComputer' => 'パソコンの場合',
+			'people.banner.onPhone' => 'スマホの場合',
+			'people.banner.moveHint' => '画像をドラッグして、スマホに表示する部分を選びます',
+			'people.banner.noScenes' => 'この作品からはシーンを作れません。',
+			'people.banner.other' => '別の作品を選ぶ',
+			'people.banner.from' => ({required Object title}) => '「${title}」のシーン',
 			_ => null,
 		};
 	}
