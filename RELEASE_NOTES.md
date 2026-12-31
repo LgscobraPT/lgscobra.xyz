@@ -4,27 +4,16 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 
 ## 2.51.0
 
-- Search is new. Before you type anything it shows what is popular right now, what you searched for last, and ideas such as "Comedies from the 90s" or "Horror I haven't seen". The picture of the title you are at lights the page.
-- Type what you feel like watching: "funny movies under 100 minutes", "movies like Inception", "comedies with Tom Hanks". Every part of it that was understood is shown as a small label; take one away and the search goes on without it. It works in English and in Portuguese.
-- Results are there from the first letter, and typos are forgiven: "interstelar" finds Interstellar.
-- The best match has the page to itself, with its picture, its story and a play button. Search for an actor or a director and their titles from your server come up.
-- Titles are found by their name in another language too, and what your server does not have can be requested right there.
-- No more spoilers: pictures and descriptions of episodes you have not watched are blurred. Point at one and it comes into focus.
-- On a phone, tap the description or hold the episode to see it. On a TV, hold OK. You can turn it off in Settings, Appearance.
-- Stop a movie or an episode on one device, and the others offer to carry on from that same second. If the app is open there, a small card slides in within a moment. If not, it is waiting when you open the app.
-- Still playing on the TV or the PC? Open the app on your phone, press "Carry on", and it stops there and goes on in your hand. "Bring it back" does the reverse.
-- Works between phones, tablets, TVs and computers with the same account, for each profile on its own. On a slow connection it may start a few seconds earlier instead of making you wait.
-- It can be turned off in Settings, Playback. Both devices need this version.
-- New on the Requests page: "Missing seasons". It compares the series on the server with every season there is of them and shows each as a row of covers, what you have in colour and what is missing as a shadow.
-- "Request everything" asks for every missing season at once, and the covers light up as it goes. You can undo it for 8 seconds, or stop it halfway. Each series has a button of its own too.
-- Point at a cover, or tap it on a phone, and it says how that season stands.
-- Specials and seasons that are not out yet do not count as missing. A season with only some of its episodes has a small bar, but cannot be requested: Jellyseerr does not take a request for those.
-- A series you do not want to complete can be left out, and brought back.
-- "Request everything" is for accounts whose requests go through without approval. Everyone else asks for one series at a time.
-- Moving banner: put a looping scene from a film, series or anime at the top of your profile. Open My profile, press "Add a moving banner", and pick the title and the moment.
-- For whoever runs the server: press "Update" on Friends to get version 1.3.0 of the small Jellyfin add-on, which cuts the scenes. Jellyfin restarts. Until then nobody sees the button for the banner.
-- Glow around the film: the black bars softly take the colours of the scene, also on old square films and on a phone held upright. It is on, except on TVs. The switch is in the player menu, Picture, "Glow around the picture".
+- **No more spoilers.** Pictures and descriptions of episodes you have not watched are blurred. Point at one and it comes into focus. On a phone, tap the description or hold the episode; on a TV, hold OK. The switch is in Settings, Appearance.
+- **Carry on from another device.** Stop a movie or an episode on one device, and the others offer to go on from that same second. Still playing on the TV or the PC? Open the app on your phone, press "Carry on", and it goes on in your hand. "Bring it back" does the reverse. Both devices need this version. The switch is in Settings, Playback.
+- **New search.** Before you type it shows what is popular right now, what you searched for last, and ideas such as "Comedies from the 90s". Results are there from the first letter, and typos are forgiven.
+- Search for what you feel like watching: "funny movies under 100 minutes", "movies like Inception", "comedies with Tom Hanks". It works in English and in Portuguese. Actors, directors and names in another language are found too, and what the server does not have can be requested right there.
+- **Missing seasons**, on the Requests page. It shows which seasons the series on the server lack, and "Request everything" asks for all of them at once. You can undo it for 8 seconds, or stop it halfway.
+- "Request everything" is for accounts whose requests go through without approval. Everyone else asks for one series at a time. Specials and seasons that are not out yet do not count, and a season with only some of its episodes cannot be requested.
+- **Moving banner.** Put a looping scene from a film, series or anime at the top of your profile: open My profile, press "Add a moving banner", and pick the title and the moment.
+- **Glow around the film.** The black bars softly take the colours of the scene, also on old square films and on a phone held upright. It is on, except on TVs. The switch is in the player menu, Picture, "Glow around the picture".
 - Zoom in the player's menu goes past 110% again.
+- For whoever runs the server: press "Update" on Friends once. It updates the small Jellyfin add-on, which cuts the scenes for the banners, and Jellyfin restarts. Until then nobody sees the button for a banner.
 
 ## 2.50.0
 
