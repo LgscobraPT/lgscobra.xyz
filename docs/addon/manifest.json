@@ -8,6 +8,14 @@
     "category": "General",
     "versions": [
       {
+        "version": "1.3.0.0",
+        "changelog": "A looping scene from a film or an episode at the top of a profile.",
+        "targetAbi": "10.11.11.0",
+        "sourceUrl": "https://lgscobrapt.github.io/lgscobra.xyz/addon/lgscobra-people-1.3.0.0.zip",
+        "checksum": "33e77d9c12d8b97cdc10882075cf4c03",
+        "timestamp": "2026-12-31T03:42:20Z"
+      },
+      {
         "version": "1.2.0.0",
         "changelog": "Shows whose server it is, with a tag on their profile.",
         "targetAbi": "10.11.11.0",

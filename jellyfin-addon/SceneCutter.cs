@@ -29,6 +29,12 @@ public sealed partial class SceneCutter(IMediaEncoder encoder, IApplicationPaths
     private const int Rows = 4;
     private const int StripMs = 60_000;
 
+    /// <summary>
+    /// How many places of a film are open at the same time. All of those for a
+    /// strip would take gigabytes of memory where the film is in 4K.
+    /// </summary>
+    private const int AtOnce = 3;
+
     private const long MostBytes = 600L << 20;
 
     private static readonly TimeSpan ForgottenAfter = TimeSpan.FromSeconds(25);
@@ -133,7 +139,9 @@ public sealed partial class SceneCutter(IMediaEncoder encoder, IApplicationPaths
 
             Directory.CreateDirectory(Path.GetDirectoryName(file)!);
             var frame = await FrameOf(video).ConfigureAwait(false);
-            await Run([.. Arguments(video, piece, frame), "-y", made], TimeSpan.FromMinutes(piece.Kind == SceneKind.Loop ? 6 : 1.5))
+            await (piece.Kind == SceneKind.Overview
+                ? Overview(video, frame, made)
+                : Run([.. Arguments(video, piece, frame), "-y", made], TimeSpan.FromMinutes(piece.Kind == SceneKind.Loop ? 6 : 1.5)))
                 .ConfigureAwait(false);
             File.Move(made, file, true);
             Tidy();
@@ -159,8 +167,6 @@ public sealed partial class SceneCutter(IMediaEncoder encoder, IApplicationPaths
         var at = piece.AtMs / 1000.0;
         switch (piece.Kind)
         {
-            case SceneKind.Overview:
-                return [.. Glimpses(video, Columns * Rows, $"{frame}{Shape(stream, 320 * 180, "bilinear")}", $"tile={Columns}x{Rows}"), .. Still(78)];
             case SceneKind.Near:
                 return
                 [
@@ -199,22 +205,67 @@ public sealed partial class SceneCutter(IMediaEncoder encoder, IApplicationPaths
     private static string[] Still(int quality) =>
         ["-frames:v", "1", "-c:v", "libwebp", "-quality", Number(quality), "-f", "webp"];
 
-    /// <summary>Single pictures from all along a film, put in a row and then through <paramref name="after"/>.</summary>
-    private static List<string> Glimpses(Video video, int count, string each, string after)
+    /// <summary>Pictures from all along the film, in one. They are taken a few at a time.</summary>
+    private async Task Overview(Video video, string frame, string made)
+    {
+        const int Count = Columns * Rows;
+        var parts = new List<string>();
+        try
+        {
+            for (var first = 0; first < Count; first += AtOnce)
+            {
+                var part = $"{made}.{first}";
+                parts.Add(part);
+                await Run(
+                    [
+                        .. Glimpses(video, Count, first, $"{frame}{Shape(video.GetDefaultVideoStream(), 320 * 180, "bilinear")}", "setpts=N/TB"),
+                        // Each of them, whatever their times say.
+                        "-fps_mode", "passthrough", "-c:v", "ffv1", "-f", "nut", "-y", part,
+                    ],
+                    TimeSpan.FromMinutes(1)).ConfigureAwait(false);
+            }
+
+            var names = string.Concat(parts.Select((_, i) => $"[{i}:v:0]"));
+            await Run(
+                [
+                    .. parts.SelectMany(part => new[] { "-f", "nut", "-i", "file:" + part }),
+                    "-filter_complex", $"{names}concat=n={parts.Count}:v=1,tile={Columns}x{Rows}[all]", "-map", "[all]", .. Still(78), "-y", made,
+                ],
+                TimeSpan.FromMinutes(1)).ConfigureAwait(false);
+        }
+        finally
+        {
+            foreach (var part in parts)
+            {
+                File.Delete(part);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Single pictures from all along a film, <see cref="AtOnce"/> of the
+    /// <paramref name="count"/> from <paramref name="first"/> on, put in a row
+    /// and then through <paramref name="after"/>.
+    /// </summary>
+    private static List<string> Glimpses(Video video, int count, int first, string each, string after)
     {
         var arguments = new List<string>();
         var filters = string.Empty;
         var names = string.Empty;
         var length = TimeSpan.FromTicks(video.RunTimeTicks ?? 0).TotalSeconds;
-        for (var i = 0; i < count; i++)
+        var those = Math.Min(AtOnce, count - first);
+        for (var i = 0; i < those; i++)
         {
             arguments.AddRange(
-                ["-noaccurate_seek", "-skip_frame", "nokey", "-ss", Number((i + 0.5) * length / count), "-t", "30", "-i", Source(video)]);
+                [
+                    "-threads", "1", "-noaccurate_seek", "-skip_frame", "nokey",
+                    "-ss", Number((first + i + 0.5) * length / count), "-t", "30", "-i", Source(video),
+                ]);
             filters += $"[{i}:v:0]trim=end_frame=1,setpts=PTS-STARTPTS,{each}[p{i}];";
             names += $"[p{i}]";
         }
 
-        return [.. arguments, "-an", "-sn", "-dn", "-filter_complex", $"{filters}{names}concat=n={count}:v=1,{after}[all]", "-map", "[all]"];
+        return [.. arguments, "-an", "-sn", "-dn", "-filter_complex", $"{filters}{names}concat=n={those}:v=1,{after}[all]", "-map", "[all]"];
     }
 
     /// <summary>
@@ -270,21 +321,30 @@ public sealed partial class SceneCutter(IMediaEncoder encoder, IApplicationPaths
 
         async Task<string> Look()
         {
-            var said = await Run(
-                [.. Glimpses(video, 8, "setsar=1", "cropdetect=limit=0.1:round=2:skip=0:reset=0"), "-f", "null", "-"],
-                TimeSpan.FromMinutes(1.5),
-                "info").ConfigureAwait(false);
-            if (Crop().Matches(said).LastOrDefault() is not { } crop)
+            const int Count = 8;
+            int left = int.MaxValue, top = int.MaxValue, right = 0, bottom = 0;
+            for (var first = 0; first < Count; first += AtOnce)
             {
-                return string.Empty;
+                var said = await Run(
+                    [.. Glimpses(video, Count, first, "setsar=1", "cropdetect=limit=0.1:round=2:skip=0:reset=0"), "-f", "null", "-"],
+                    TimeSpan.FromMinutes(1),
+                    "info").ConfigureAwait(false);
+                if (Crop().Matches(said).LastOrDefault() is { } crop)
+                {
+                    int Part(int i) => int.Parse(crop.Groups[i].Value, CultureInfo.InvariantCulture);
+                    left = Math.Min(left, Part(3));
+                    top = Math.Min(top, Part(4));
+                    right = Math.Max(right, Part(3) + Part(1));
+                    bottom = Math.Max(bottom, Part(4) + Part(2));
+                }
             }
 
             var stream = video.GetDefaultVideoStream();
-            int Part(int i) => int.Parse(crop.Groups[i].Value, CultureInfo.InvariantCulture);
-            // A picture that is nearly all black tells nothing.
-            return stream?.Width is { } width && stream.Height is { } height && (Part(1) < width / 2 || Part(2) < height / 2)
+            var (width, height) = (right - left, bottom - top);
+            // A film that is nearly all black tells nothing.
+            return right == 0 || width < stream?.Width / 2 || height < stream?.Height / 2
                 ? string.Empty
-                : $"crop={crop.Groups[1]}:{crop.Groups[2]}:{crop.Groups[3]}:{crop.Groups[4]},";
+                : $"crop={width}:{height}:{left}:{top},";
         }
     }
 
