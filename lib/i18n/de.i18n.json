@@ -3214,6 +3214,26 @@
       "one": "",
       "other": ""
     },
+    "banner": {
+      "title": "Bewegtes Banner",
+      "add": "Bewegtes Banner hinzufügen",
+      "hint": "Eine Szene aus einem Film oder einer Serie, in Endlosschleife ganz oben auf deiner Seite.",
+      "change": "Ändern",
+      "remove": "Entfernen",
+      "which": "Aus welchem Titel?",
+      "episode": "Aus welcher Folge?",
+      "scene": "Szene auswählen",
+      "whole": "Der ganze Titel",
+      "minute": "Aus der Nähe",
+      "surprise": "Überrasche mich",
+      "use": "Diese Szene verwenden",
+      "onComputer": "Am Computer",
+      "onPhone": "Am Handy",
+      "moveHint": "Zieh das Bild, um zu wählen, was am Handy zu sehen ist",
+      "noScenes": "Aus diesem Titel lassen sich keine Szenen erstellen.",
+      "other": "Anderen Titel wählen",
+      "from": "Szene aus ${title}"
+    },
     "look": {
       "title": "",
       "open": "",

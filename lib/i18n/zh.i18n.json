@@ -3214,6 +3214,26 @@
       "one": "",
       "other": ""
     },
+    "banner": {
+      "title": "动态横幅",
+      "add": "添加动态横幅",
+      "hint": "在你的主页顶部循环播放一段电影或剧集片段。",
+      "change": "更换",
+      "remove": "移除",
+      "which": "选自哪部作品？",
+      "episode": "选自哪一集？",
+      "scene": "选择片段",
+      "whole": "整部作品",
+      "minute": "细看",
+      "surprise": "随机选一段",
+      "use": "使用此片段",
+      "onComputer": "在电脑上",
+      "onPhone": "在手机上",
+      "moveHint": "拖动画面，选择手机上显示的部分",
+      "noScenes": "无法用这部作品制作片段。",
+      "other": "选择其他作品",
+      "from": "片段来自《${title}》"
+    },
     "look": {
       "title": "",
       "open": "",

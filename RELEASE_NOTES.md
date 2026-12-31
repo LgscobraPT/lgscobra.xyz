@@ -21,6 +21,8 @@ A push to `main` with a new version in `pubspec.yaml` publishes the section of t
 - Specials and seasons that are not out yet do not count as missing. A season with only some of its episodes has a small bar, but cannot be requested: Jellyseerr does not take a request for those.
 - A series you do not want to complete can be left out, and brought back.
 - "Request everything" is for accounts whose requests go through without approval. Everyone else asks for one series at a time.
+- Moving banner: put a looping scene from a film, series or anime at the top of your profile. Open My profile, press "Add a moving banner", and pick the title and the moment.
+- For whoever runs the server: press "Update" on Friends to get version 1.3.0 of the small Jellyfin add-on, which cuts the scenes. Jellyfin restarts. Until then nobody sees the button for the banner.
 
 ## 2.50.0
 

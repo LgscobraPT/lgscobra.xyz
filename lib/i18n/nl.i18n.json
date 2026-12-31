@@ -3214,6 +3214,26 @@
       "one": "",
       "other": ""
     },
+    "banner": {
+      "title": "Bewegende banner",
+      "add": "Bewegende banner toevoegen",
+      "hint": "Een scène uit een film of serie die steeds opnieuw speelt, boven aan je pagina.",
+      "change": "Wijzigen",
+      "remove": "Verwijderen",
+      "which": "Uit welke titel?",
+      "episode": "Uit welke aflevering?",
+      "scene": "Kies de scène",
+      "whole": "De hele titel",
+      "minute": "Van dichtbij",
+      "surprise": "Verras me",
+      "use": "Deze scène gebruiken",
+      "onComputer": "Op een computer",
+      "onPhone": "Op een telefoon",
+      "moveHint": "Sleep het beeld om te kiezen wat je op een telefoon ziet",
+      "noScenes": "Van deze titel kunnen geen scènes worden gemaakt.",
+      "other": "Andere titel kiezen",
+      "from": "Scène uit ${title}"
+    },
     "look": {
       "title": "",
       "open": "",

@@ -3214,6 +3214,26 @@
       "one": "",
       "other": ""
     },
+    "banner": {
+      "title": "Rörlig banner",
+      "add": "Lägg till en rörlig banner",
+      "hint": "En scen ur en film eller serie som spelas om och om igen högst upp på din sida.",
+      "change": "Ändra",
+      "remove": "Ta bort",
+      "which": "Från vilken titel?",
+      "episode": "Från vilket avsnitt?",
+      "scene": "Välj scenen",
+      "whole": "Hela titeln",
+      "minute": "På nära håll",
+      "surprise": "Överraska mig",
+      "use": "Använd den här scenen",
+      "onComputer": "På en dator",
+      "onPhone": "På en telefon",
+      "moveHint": "Dra bilden för att välja vad som syns på en telefon",
+      "noScenes": "Det går inte att göra scener av den här titeln.",
+      "other": "Välj en annan titel",
+      "from": "Scen ur ${title}"
+    },
     "look": {
       "title": "",
       "open": "",

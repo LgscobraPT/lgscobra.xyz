@@ -3300,6 +3300,26 @@
       "many": "",
       "other": ""
     },
+    "banner": {
+      "title": "Ruchomy baner",
+      "add": "Dodaj ruchomy baner",
+      "hint": "Scena z filmu lub serialu, odtwarzana w kółko na górze twojej strony.",
+      "change": "Zmień",
+      "remove": "Usuń",
+      "which": "Z jakiego tytułu?",
+      "episode": "Z którego odcinka?",
+      "scene": "Wybierz scenę",
+      "whole": "Cały tytuł",
+      "minute": "Z bliska",
+      "surprise": "Zaskocz mnie",
+      "use": "Użyj tej sceny",
+      "onComputer": "Na komputerze",
+      "onPhone": "Na telefonie",
+      "moveHint": "Przeciągnij obraz, aby wybrać, co widać na telefonie",
+      "noScenes": "Z tego tytułu nie da się zrobić scen.",
+      "other": "Wybierz inny tytuł",
+      "from": "Scena z: ${title}"
+    },
     "look": {
       "title": "",
       "open": "",

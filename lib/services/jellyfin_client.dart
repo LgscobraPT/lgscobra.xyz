@@ -100,6 +100,7 @@ import '../app_config.dart';
 import '../handoff/device_link.dart';
 import '../people/people.dart';
 import '../people/people_source.dart';
+import '../people/scenes.dart';
 import '../search/search_catalog.dart';
 import '../search/title_index.dart';
 import '../profiles/avatar_gallery.dart';
@@ -113,6 +114,7 @@ part 'jellyfin_client/parts/viewer_profiles.dart';
 part 'jellyfin_client/parts/device_link.dart';
 part 'jellyfin_client/parts/vote_board.dart';
 part 'jellyfin_client/parts/people.dart';
+part 'jellyfin_client/parts/scenes.dart';
 part 'jellyfin_client/parts/shelves.dart';
 part 'jellyfin_client/parts/series_progress.dart';
 part 'jellyfin_client/parts/time_pick.dart';
@@ -307,6 +309,7 @@ class JellyfinClient
         _JellyfinDeviceLinkMethods,
         _JellyfinVoteBoardMethods,
         _JellyfinPeopleMethods,
+        _JellyfinSceneMethods,
         _JellyfinShelfMethods,
         _JellyfinYearReviewMethods,
         _JellyfinTimePickMethods,
@@ -329,6 +332,7 @@ class JellyfinClient
         MediaDeletionPermissionClient,
         ScopedMediaServerClient,
         PeopleSource,
+        SceneSource,
         GracefullyCloseable {
   JellyfinClient._({required this._connection, required this._http, FavoriteChannelsRepository? favoritesRepository})
     : _favoritesRepository = favoritesRepository ?? const SharedPreferencesFavoriteChannelsRepository(),

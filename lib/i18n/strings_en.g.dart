@@ -7789,6 +7789,7 @@ class Translations$people$en {
 		other: 'minutes in the last 7 days',
 	);
 
+	late final Translations$people$banner$en banner = Translations$people$banner$en.internal(_root);
 	late final Translations$people$look$en look = Translations$people$look$en.internal(_root);
 }
 
@@ -10070,6 +10071,69 @@ class Translations$finishLine$when$en {
 
 	/// en: 'tomorrow'
 	String get tomorrow => 'tomorrow';
+}
+
+// Path: people.banner
+class Translations$people$banner$en {
+	Translations$people$banner$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Moving banner'
+	String get title => 'Moving banner';
+
+	/// en: 'Add a moving banner'
+	String get add => 'Add a moving banner';
+
+	/// en: 'A scene from a film or series, playing over and over at the top of your page.'
+	String get hint => 'A scene from a film or series, playing over and over at the top of your page.';
+
+	/// en: 'Change'
+	String get change => 'Change';
+
+	/// en: 'Remove'
+	String get remove => 'Remove';
+
+	/// en: 'Which title is it from?'
+	String get which => 'Which title is it from?';
+
+	/// en: 'Which episode?'
+	String get episode => 'Which episode?';
+
+	/// en: 'Choose the scene'
+	String get scene => 'Choose the scene';
+
+	/// en: 'The whole title'
+	String get whole => 'The whole title';
+
+	/// en: 'Close up'
+	String get minute => 'Close up';
+
+	/// en: 'Surprise me'
+	String get surprise => 'Surprise me';
+
+	/// en: 'Use this scene'
+	String get use => 'Use this scene';
+
+	/// en: 'On a computer'
+	String get onComputer => 'On a computer';
+
+	/// en: 'On a phone'
+	String get onPhone => 'On a phone';
+
+	/// en: 'Drag the picture to choose what shows on a phone'
+	String get moveHint => 'Drag the picture to choose what shows on a phone';
+
+	/// en: 'No scenes can be made from this title.'
+	String get noScenes => 'No scenes can be made from this title.';
+
+	/// en: 'Choose another title'
+	String get other => 'Choose another title';
+
+	/// en: 'Scene from ${title}'
+	String from({required Object title}) => 'Scene from ${title}';
 }
 
 // Path: people.look
@@ -13323,6 +13387,24 @@ extension on Translations {
 			'people.hoursThisWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'hour in the last 7 days', other: 'hours in the last 7 days', ), 
 			'people.showAll' => 'Show all',
 			'people.minutesThisWeek' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'minute in the last 7 days', other: 'minutes in the last 7 days', ), 
+			'people.banner.title' => 'Moving banner',
+			'people.banner.add' => 'Add a moving banner',
+			'people.banner.hint' => 'A scene from a film or series, playing over and over at the top of your page.',
+			'people.banner.change' => 'Change',
+			'people.banner.remove' => 'Remove',
+			'people.banner.which' => 'Which title is it from?',
+			'people.banner.episode' => 'Which episode?',
+			'people.banner.scene' => 'Choose the scene',
+			'people.banner.whole' => 'The whole title',
+			'people.banner.minute' => 'Close up',
+			'people.banner.surprise' => 'Surprise me',
+			'people.banner.use' => 'Use this scene',
+			'people.banner.onComputer' => 'On a computer',
+			'people.banner.onPhone' => 'On a phone',
+			'people.banner.moveHint' => 'Drag the picture to choose what shows on a phone',
+			'people.banner.noScenes' => 'No scenes can be made from this title.',
+			'people.banner.other' => 'Choose another title',
+			'people.banner.from' => ({required Object title}) => 'Scene from ${title}',
 			'people.look.title' => 'Make it yours',
 			'people.look.open' => 'Make it yours',
 			'people.look.line' => 'A line about you',

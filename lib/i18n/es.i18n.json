@@ -3214,6 +3214,26 @@
       "one": "",
       "other": ""
     },
+    "banner": {
+      "title": "Banner en movimiento",
+      "add": "Añadir un banner en movimiento",
+      "hint": "Una escena de una película o serie, en bucle en lo alto de tu página.",
+      "change": "Cambiar",
+      "remove": "Quitar",
+      "which": "¿De qué título es?",
+      "episode": "¿De qué episodio?",
+      "scene": "Elige la escena",
+      "whole": "El título entero",
+      "minute": "De cerca",
+      "surprise": "Sorpréndeme",
+      "use": "Usar esta escena",
+      "onComputer": "En un ordenador",
+      "onPhone": "En un móvil",
+      "moveHint": "Arrastra la imagen para elegir qué se ve en un móvil",
+      "noScenes": "No se pueden crear escenas de este título.",
+      "other": "Elegir otro título",
+      "from": "Escena de ${title}"
+    },
     "look": {
       "title": "",
       "open": "",

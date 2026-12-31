@@ -3214,6 +3214,26 @@
       "one": "minute in the last 7 days",
       "other": "minutes in the last 7 days"
     },
+    "banner": {
+      "title": "Moving banner",
+      "add": "Add a moving banner",
+      "hint": "A scene from a film or series, playing over and over at the top of your page.",
+      "change": "Change",
+      "remove": "Remove",
+      "which": "Which title is it from?",
+      "episode": "Which episode?",
+      "scene": "Choose the scene",
+      "whole": "The whole title",
+      "minute": "Close up",
+      "surprise": "Surprise me",
+      "use": "Use this scene",
+      "onComputer": "On a computer",
+      "onPhone": "On a phone",
+      "moveHint": "Drag the picture to choose what shows on a phone",
+      "noScenes": "No scenes can be made from this title.",
+      "other": "Choose another title",
+      "from": "Scene from ${title}"
+    },
     "look": {
       "title": "Make it yours",
       "open": "Make it yours",

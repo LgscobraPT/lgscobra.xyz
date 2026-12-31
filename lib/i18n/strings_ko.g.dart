@@ -101,6 +101,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$ko timePick = _Translations$timePick$ko._(_root);
 	@override late final _Translations$swipe$ko swipe = _Translations$swipe$ko._(_root);
 	@override late final _Translations$finishLine$ko finishLine = _Translations$finishLine$ko._(_root);
+	@override late final _Translations$people$ko people = _Translations$people$ko._(_root);
 	@override late final _Translations$opening$ko opening = _Translations$opening$ko._(_root);
 }
 
@@ -2668,6 +2669,16 @@ class _Translations$finishLine$ko extends Translations$finishLine$en {
 	@override String get settingDescription => '시리즈 페이지에 다 보는 날과 남은 시간을 표시합니다';
 }
 
+// Path: people
+class _Translations$people$ko extends Translations$people$en {
+	_Translations$people$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$ko banner = _Translations$people$banner$ko._(_root);
+}
+
 // Path: opening
 class _Translations$opening$ko extends Translations$opening$en {
 	_Translations$opening$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -3640,6 +3651,33 @@ class _Translations$finishLine$when$ko extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => '${date}';
 	@override String get today => '오늘';
 	@override String get tomorrow => '내일';
+}
+
+// Path: people.banner
+class _Translations$people$banner$ko extends Translations$people$banner$en {
+	_Translations$people$banner$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '움직이는 배너';
+	@override String get add => '움직이는 배너 추가';
+	@override String get hint => '영화나 시리즈의 한 장면이 내 페이지 맨 위에서 계속 반복돼요.';
+	@override String get change => '변경';
+	@override String get remove => '제거';
+	@override String get which => '어떤 작품의 장면인가요?';
+	@override String get episode => '어떤 에피소드인가요?';
+	@override String get scene => '장면 선택';
+	@override String get whole => '작품 전체';
+	@override String get minute => '가까이 보기';
+	@override String get surprise => '아무거나 골라 줘';
+	@override String get use => '이 장면 사용';
+	@override String get onComputer => '컴퓨터에서';
+	@override String get onPhone => '휴대폰에서';
+	@override String get moveHint => '이미지를 드래그해 휴대폰에 보일 부분을 고르세요';
+	@override String get noScenes => '이 작품으로는 장면을 만들 수 없어요.';
+	@override String get other => '다른 작품 선택';
+	@override String from({required Object title}) => '${title}의 한 장면';
 }
 
 /// The flat map containing all translations for locale <ko>.
@@ -6100,6 +6138,24 @@ extension on TranslationsKo {
 			'finishLine.usualPace' => '내 속도로 돌아가기',
 			'finishLine.setting' => '시리즈를 다 보는 날',
 			'finishLine.settingDescription' => '시리즈 페이지에 다 보는 날과 남은 시간을 표시합니다',
+			'people.banner.title' => '움직이는 배너',
+			'people.banner.add' => '움직이는 배너 추가',
+			'people.banner.hint' => '영화나 시리즈의 한 장면이 내 페이지 맨 위에서 계속 반복돼요.',
+			'people.banner.change' => '변경',
+			'people.banner.remove' => '제거',
+			'people.banner.which' => '어떤 작품의 장면인가요?',
+			'people.banner.episode' => '어떤 에피소드인가요?',
+			'people.banner.scene' => '장면 선택',
+			'people.banner.whole' => '작품 전체',
+			'people.banner.minute' => '가까이 보기',
+			'people.banner.surprise' => '아무거나 골라 줘',
+			'people.banner.use' => '이 장면 사용',
+			'people.banner.onComputer' => '컴퓨터에서',
+			'people.banner.onPhone' => '휴대폰에서',
+			'people.banner.moveHint' => '이미지를 드래그해 휴대폰에 보일 부분을 고르세요',
+			'people.banner.noScenes' => '이 작품으로는 장면을 만들 수 없어요.',
+			'people.banner.other' => '다른 작품 선택',
+			'people.banner.from' => ({required Object title}) => '${title}의 한 장면',
 			'opening.title' => '오프닝',
 			'opening.withSound' => '소리 켬',
 			'opening.silent' => '소리 끔',

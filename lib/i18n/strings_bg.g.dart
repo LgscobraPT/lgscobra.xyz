@@ -101,6 +101,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$bg timePick = _Translations$timePick$bg._(_root);
 	@override late final _Translations$swipe$bg swipe = _Translations$swipe$bg._(_root);
 	@override late final _Translations$finishLine$bg finishLine = _Translations$finishLine$bg._(_root);
+	@override late final _Translations$people$bg people = _Translations$people$bg._(_root);
 	@override late final _Translations$opening$bg opening = _Translations$opening$bg._(_root);
 }
 
@@ -2683,6 +2684,16 @@ class _Translations$finishLine$bg extends Translations$finishLine$en {
 	@override String get settingDescription => 'Показвай на страницата на сериала кога го свършваш и колко време остава';
 }
 
+// Path: people
+class _Translations$people$bg extends Translations$people$en {
+	_Translations$people$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$bg banner = _Translations$people$banner$bg._(_root);
+}
+
 // Path: opening
 class _Translations$opening$bg extends Translations$opening$en {
 	_Translations$opening$bg._(TranslationsBg root) : this._root = root, super.internal(root);
@@ -3657,6 +3668,33 @@ class _Translations$finishLine$when$bg extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => 'на ${date}';
 	@override String get today => 'днес';
 	@override String get tomorrow => 'утре';
+}
+
+// Path: people.banner
+class _Translations$people$banner$bg extends Translations$people$banner$en {
+	_Translations$people$banner$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Движещ се банер';
+	@override String get add => 'Добавяне на движещ се банер';
+	@override String get hint => 'Сцена от филм или сериал, която се повтаря най-горе на страницата ти.';
+	@override String get change => 'Промяна';
+	@override String get remove => 'Премахване';
+	@override String get which => 'От кое заглавие?';
+	@override String get episode => 'От кой епизод?';
+	@override String get scene => 'Избери сцената';
+	@override String get whole => 'Цялото заглавие';
+	@override String get minute => 'Отблизо';
+	@override String get surprise => 'Изненадай ме';
+	@override String get use => 'Използвай тази сцена';
+	@override String get onComputer => 'На компютър';
+	@override String get onPhone => 'На телефон';
+	@override String get moveHint => 'Плъзни картината, за да избереш какво се вижда на телефон';
+	@override String get noScenes => 'От това заглавие не могат да се направят сцени.';
+	@override String get other => 'Избери друго заглавие';
+	@override String from({required Object title}) => 'Сцена от ${title}';
 }
 
 /// The flat map containing all translations for locale <bg>.
@@ -6117,6 +6155,24 @@ extension on TranslationsBg {
 			'finishLine.usualPace' => 'Обратно към моето темпо',
 			'finishLine.setting' => 'Кога свършваш сериал',
 			'finishLine.settingDescription' => 'Показвай на страницата на сериала кога го свършваш и колко време остава',
+			'people.banner.title' => 'Движещ се банер',
+			'people.banner.add' => 'Добавяне на движещ се банер',
+			'people.banner.hint' => 'Сцена от филм или сериал, която се повтаря най-горе на страницата ти.',
+			'people.banner.change' => 'Промяна',
+			'people.banner.remove' => 'Премахване',
+			'people.banner.which' => 'От кое заглавие?',
+			'people.banner.episode' => 'От кой епизод?',
+			'people.banner.scene' => 'Избери сцената',
+			'people.banner.whole' => 'Цялото заглавие',
+			'people.banner.minute' => 'Отблизо',
+			'people.banner.surprise' => 'Изненадай ме',
+			'people.banner.use' => 'Използвай тази сцена',
+			'people.banner.onComputer' => 'На компютър',
+			'people.banner.onPhone' => 'На телефон',
+			'people.banner.moveHint' => 'Плъзни картината, за да избереш какво се вижда на телефон',
+			'people.banner.noScenes' => 'От това заглавие не могат да се направят сцени.',
+			'people.banner.other' => 'Избери друго заглавие',
+			'people.banner.from' => ({required Object title}) => 'Сцена от ${title}',
 			'opening.title' => 'Начална анимация',
 			'opening.withSound' => 'Със звук',
 			'opening.silent' => 'Без звук',

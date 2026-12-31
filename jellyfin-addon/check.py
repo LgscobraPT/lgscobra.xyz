@@ -155,6 +155,47 @@ a.call("POST", f"/UserPlayedItems/{films[0]['Id']}?userId={a.id}&datePlayed={aga
 check("watched again, it is back", films[0]["Id"] in {r["ItemId"] for r in b.profile(a.id)["Recent"]})
 a.row("look-main", {})
 
+# The scene at the top of a page: which one it is, and cutting it.
+film = max(films, key=lambda f: f["RunTimeTicks"])
+a.row("look-main", {"banner": f"{film['Id']}@20000@35"})
+wanted = {"ItemId": film["Id"], "AtMs": 20000, "Focus": 35}
+check("others are told of their scene", b.people()["addon-a"].get("Banner") == b.profile(a.id)["Person"].get("Banner") == wanted)
+for nonsense in ("", "x", film["Id"], f"{film['Id']}@-1@50", f"{film['Id']}@1", f"{b.id}@20000@50"):
+    a.row("look-main", {"banner": nonsense})
+    check(f"{nonsense[-6:]!r} is no scene", "Banner" not in b.people()["addon-a"])
+a.row("look-main", {"banner": f"{film['Id']}@20000@35"})
+
+
+def scene(account, piece, item=film["Id"]):
+    """Asks until it is there, or cannot be; answers with how it stands and the picture."""
+    until = time.time() + 180
+    while (state := account.call("GET", f"/Lgscobra/Scenes/{item}/{piece}")[1]["State"]) == "Making" and time.time() < until:
+        pass
+    picture = account.call("GET", f"/Lgscobra/Scenes/{item}/{piece}/Picture", ok=state == "Ready")
+    return state, picture[1] if state == "Ready" else picture[0]
+
+
+route = f"/Lgscobra/Scenes/{film['Id']}"
+check("nobody without an account has scenes cut", {call("GET", f"{route}/{p}", ok=False)[0] for p in ("overview", "overview/Picture")} == {401})
+check("nor of what is no piece or no film", {b.call("GET", p, ok=False)[0] for p in (f"{route}/loop", f"{route}/loop-1-2", f"{route}/all-1", f"{route}/loop-1x", f"/Lgscobra/Scenes/{b.id}/overview", f"/Lgscobra/Scenes/{first['SeriesId']}/overview")} == {404})
+check("past the end there is none", scene(b, f"loop-{film['RunTimeTicks'] // 10_000}") == ("Failed", 404))
+check("one that was not asked for has no picture", b.call("GET", f"{route}/still-20123/Picture", ok=False)[0] == 404)
+for piece in ("overview", "near-0", "still-20000", "draft-20000", "loop-20000"):
+    state, picture = scene(b, piece)
+    frames = picture.count(b"ANMF") if state == "Ready" else 0
+    check(f"{piece} is cut", state == "Ready" and picture[:4] == b"RIFF" and picture[8:12] == b"WEBP" and (frames >= 90) == piece.startswith(("draft", "loop")))
+
+
+def everything(account, yes):
+    policy = admin.call("GET", f"/Users/{account.id}")[1]["Policy"]
+    admin.call("POST", f"/Users/{account.id}/Policy", {**policy, "EnableAllFolders": yes, "EnabledFolders": []})
+
+
+everything(b, False)
+check("who may not see the film gets nothing of it", "Banner" not in b.people()["addon-a"] and {b.call("GET", f"{route}/{p}", ok=False)[0] for p in ("loop-20000", "loop-20000/Picture")} == {404})
+everything(b, True)
+check("and who may again, does", b.people()["addon-a"].get("Banner") == wanted)
+
 badges = {"night-owl": [1, first["SeriesName"]], "triple-bill": [2, "Not on this server"], "early-bird": [3]}
 a.row("badges-main", {"badges": json.dumps(badges)})
 seen = json.loads(b.profile(a.id)["Badges"])
@@ -164,12 +205,12 @@ check("their owner gets them whole", json.loads(a.profile(a.id)["Badges"]) == ba
 # Turning it off.
 a.call("POST", "/Sessions/Playing", {"ItemId": first["Id"], "PositionTicks": 0})
 a.row("privacy-main", {"public": "false"})
-a.row("look-main", {"line": "Hi", "light": "teal"})
+a.row("look-main", {"line": "Hi", "light": "teal", "banner": f"{film['Id']}@20000@35"})
 hidden, page = b.people()["addon-a"], b.profile(a.id)
 check("a private person shows a name alone", hidden["Private"] and not hidden["Online"] and not {"Now", "Latest", "LastSeen"} & set(hidden))
 check("and an empty page", set(page) == {"Person"} and not {"Now", "Latest", "LastSeen"} & set(page["Person"]))
 check("the administrator sees no more", set(admin.profile(a.id)) == {"Person"})
-check("nor their line", not {"Line", "Light"} & set(hidden))
+check("nor their line or scene", not {"Line", "Light", "Banner"} & set(hidden) | {"Banner"} & set(page["Person"]))
 check("they still see their own", "Now" in a.people()["addon-a"] and "Totals" in a.profile(a.id))
 a.row("privacy-main", {"public": "true"})
 check("and can turn it on again", "Now" in b.people()["addon-a"])
@@ -177,7 +218,8 @@ a.call("POST", "/Sessions/Playing/Stopped", {"ItemId": first["Id"], "PositionTic
 
 # Whose server it is. The one who set it up, until someone goes by the name.
 def owners():
-    return [p["Id"] for p in b.people().values() if p["Owner"]]
+    # Not by name: two of them have the same here.
+    return [p["Id"] for p in b.call("GET", "/Lgscobra/People?profile=main")[1]["People"] if p["Owner"]]
 
 
 def named(account, name, **extra):

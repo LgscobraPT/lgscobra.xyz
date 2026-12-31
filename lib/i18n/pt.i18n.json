@@ -3214,6 +3214,26 @@
       "one": "minuto nos últimos 7 dias",
       "other": "minutos nos últimos 7 dias"
     },
+    "banner": {
+      "title": "Banner em movimento",
+      "add": "Adicionar banner em movimento",
+      "hint": "Uma cena de um filme ou série, repetindo no topo da sua página.",
+      "change": "Mudar",
+      "remove": "Remover",
+      "which": "De qual título?",
+      "episode": "De qual episódio?",
+      "scene": "Escolha a cena",
+      "whole": "O título inteiro",
+      "minute": "Em detalhe",
+      "surprise": "Me surpreenda",
+      "use": "Usar esta cena",
+      "onComputer": "No computador",
+      "onPhone": "No celular",
+      "moveHint": "Arraste a imagem para escolher o que aparece no celular",
+      "noScenes": "Não dá para criar cenas deste título.",
+      "other": "Escolher outro título",
+      "from": "Cena de ${title}"
+    },
     "look": {
       "title": "Deixe com a sua cara",
       "open": "Personalizar",

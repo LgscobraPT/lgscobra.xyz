@@ -3214,6 +3214,26 @@
       "one": "",
       "other": ""
     },
+    "banner": {
+      "title": "Hareketli afiş",
+      "add": "Hareketli afiş ekle",
+      "hint": "Sayfanın en üstünde durmadan tekrarlanan bir film ya da dizi sahnesi.",
+      "change": "Değiştir",
+      "remove": "Kaldır",
+      "which": "Hangi yapımdan?",
+      "episode": "Hangi bölümden?",
+      "scene": "Sahneyi seç",
+      "whole": "Yapımın tamamı",
+      "minute": "Yakından",
+      "surprise": "Beni şaşırt",
+      "use": "Bu sahneyi kullan",
+      "onComputer": "Bilgisayarda",
+      "onPhone": "Telefonda",
+      "moveHint": "Telefonda neyin görüneceğini seçmek için resmi sürükle",
+      "noScenes": "Bu yapımdan sahne oluşturulamıyor.",
+      "other": "Başka bir yapım seç",
+      "from": "Sahne: ${title}"
+    },
     "look": {
       "title": "",
       "open": "",

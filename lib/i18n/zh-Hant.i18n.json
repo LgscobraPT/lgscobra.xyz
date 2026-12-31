@@ -3214,6 +3214,26 @@
       "one": "",
       "other": ""
     },
+    "banner": {
+      "title": "動態橫幅",
+      "add": "新增動態橫幅",
+      "hint": "在你的個人頁面頂端循環播放一段電影或影集片段。",
+      "change": "更換",
+      "remove": "移除",
+      "which": "選自哪部作品？",
+      "episode": "選自哪一集？",
+      "scene": "選擇片段",
+      "whole": "整部作品",
+      "minute": "細看",
+      "surprise": "隨機選一段",
+      "use": "使用此片段",
+      "onComputer": "在電腦上",
+      "onPhone": "在手機上",
+      "moveHint": "拖曳畫面，選擇手機上顯示的部分",
+      "noScenes": "無法用這部作品製作片段。",
+      "other": "選擇其他作品",
+      "from": "片段來自《${title}》"
+    },
     "look": {
       "title": "",
       "open": "",

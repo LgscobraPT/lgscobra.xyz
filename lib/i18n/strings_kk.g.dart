@@ -101,6 +101,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$kk timePick = _Translations$timePick$kk._(_root);
 	@override late final _Translations$swipe$kk swipe = _Translations$swipe$kk._(_root);
 	@override late final _Translations$finishLine$kk finishLine = _Translations$finishLine$kk._(_root);
+	@override late final _Translations$people$kk people = _Translations$people$kk._(_root);
 	@override late final _Translations$opening$kk opening = _Translations$opening$kk._(_root);
 }
 
@@ -2683,6 +2684,16 @@ class _Translations$finishLine$kk extends Translations$finishLine$en {
 	@override String get settingDescription => 'Сериал бетінде оны қашан аяқтайтыныңды және қанша қалғанын көрсету';
 }
 
+// Path: people
+class _Translations$people$kk extends Translations$people$en {
+	_Translations$people$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$kk banner = _Translations$people$banner$kk._(_root);
+}
+
 // Path: opening
 class _Translations$opening$kk extends Translations$opening$en {
 	_Translations$opening$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -3657,6 +3668,33 @@ class _Translations$finishLine$when$kk extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => '${date}';
 	@override String get today => 'бүгін';
 	@override String get tomorrow => 'ертең';
+}
+
+// Path: people.banner
+class _Translations$people$banner$kk extends Translations$people$banner$en {
+	_Translations$people$banner$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Қозғалмалы баннер';
+	@override String get add => 'Қозғалмалы баннер қосу';
+	@override String get hint => 'Бетіңіздің жоғарғы жағында қайталана беретін фильм не сериал көрінісі.';
+	@override String get change => 'Өзгерту';
+	@override String get remove => 'Алып тастау';
+	@override String get which => 'Қай фильмнен не сериалдан?';
+	@override String get episode => 'Қай эпизодтан?';
+	@override String get scene => 'Көріністі таңдаңыз';
+	@override String get whole => 'Басынан аяғына дейін';
+	@override String get minute => 'Жақыннан';
+	@override String get surprise => 'Мені таңғалдыр';
+	@override String get use => 'Осы көріністі пайдалану';
+	@override String get onComputer => 'Компьютерде';
+	@override String get onPhone => 'Телефонда';
+	@override String get moveHint => 'Телефонда не көрінетінін таңдау үшін суретті сүйреңіз';
+	@override String get noScenes => 'Бұдан көріністер жасау мүмкін емес.';
+	@override String get other => 'Басқасын таңдау';
+	@override String from({required Object title}) => 'Көрініс: ${title}';
 }
 
 /// The flat map containing all translations for locale <kk>.
@@ -6117,6 +6155,24 @@ extension on TranslationsKk {
 			'finishLine.usualPace' => 'Өз қарқыныма оралу',
 			'finishLine.setting' => 'Сериалды қашан аяқтайсың',
 			'finishLine.settingDescription' => 'Сериал бетінде оны қашан аяқтайтыныңды және қанша қалғанын көрсету',
+			'people.banner.title' => 'Қозғалмалы баннер',
+			'people.banner.add' => 'Қозғалмалы баннер қосу',
+			'people.banner.hint' => 'Бетіңіздің жоғарғы жағында қайталана беретін фильм не сериал көрінісі.',
+			'people.banner.change' => 'Өзгерту',
+			'people.banner.remove' => 'Алып тастау',
+			'people.banner.which' => 'Қай фильмнен не сериалдан?',
+			'people.banner.episode' => 'Қай эпизодтан?',
+			'people.banner.scene' => 'Көріністі таңдаңыз',
+			'people.banner.whole' => 'Басынан аяғына дейін',
+			'people.banner.minute' => 'Жақыннан',
+			'people.banner.surprise' => 'Мені таңғалдыр',
+			'people.banner.use' => 'Осы көріністі пайдалану',
+			'people.banner.onComputer' => 'Компьютерде',
+			'people.banner.onPhone' => 'Телефонда',
+			'people.banner.moveHint' => 'Телефонда не көрінетінін таңдау үшін суретті сүйреңіз',
+			'people.banner.noScenes' => 'Бұдан көріністер жасау мүмкін емес.',
+			'people.banner.other' => 'Басқасын таңдау',
+			'people.banner.from' => ({required Object title}) => 'Көрініс: ${title}',
 			'opening.title' => 'Кіріспе',
 			'opening.withSound' => 'Дыбыспен',
 			'opening.silent' => 'Дыбыссыз',

@@ -4,6 +4,7 @@ import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/people/people.dart';
 import 'package:plezy/people/people_board.dart';
 import 'package:plezy/people/person_look.dart';
+import 'package:plezy/people/scenes.dart';
 
 import '../test_helpers/people_fakes.dart';
 import '../test_helpers/viewer_store.dart';
@@ -170,8 +171,9 @@ void main() {
       (null, false),
       ('1.0.0.0', true),
       ('1.1.9', true),
-      ('1.2.0.0', false),
-      ('1.2', false),
+      ('1.2.0.0', true),
+      ('1.3.0.0', false),
+      ('1.3', false),
       ('1.10.0.0', false),
       ('2.0.0.0', false),
     ]) {
@@ -180,6 +182,47 @@ void main() {
       expect(board.isOutdated, outdated, reason: '$version');
       expect(board.keepsLooks, version != '1.0.0.0', reason: '$version');
     }
+  });
+
+  boardTest('scenes come from an add-on that cuts them', (tester) async {
+    source.people = [const Person(id: 'a', name: 'Alex', isMe: true)];
+    final board = open('local-main');
+    expect(board.scenes, isNull, reason: 'nothing is known of the server yet');
+    source.peopleVersion = '1.2.0.0';
+    await board.refresh();
+    expect(board.scenes, isNull);
+    source.peopleVersion = '1.3.0.0';
+    await board.refresh();
+    expect(board.scenes, same(source));
+  });
+
+  boardTest('knows the title a banner is from', (tester) async {
+    source.profile = const PersonProfile(
+      person: Person(
+        id: 'r',
+        name: 'Rita',
+        banner: Scene(itemId: 'e1', at: Duration(minutes: 3)),
+      ),
+    );
+    final board = open('local-main');
+    await board.profileOf('r');
+    expect(board.titleOf('e1')!.title, 'Chapter 1');
+    expect(board.titleOf('f1'), isNull);
+    board.meet(source.titles['f1']!);
+    expect(board.titleOf('f1')!.title, 'Film');
+  });
+
+  boardTest('a banner is kept with the look, and taken away again', (tester) async {
+    store.rows['look-main'] = {'line': 'Hello', 'picks': 'f1'};
+    final board = open('local-main');
+    const scene = Scene(itemId: 'f1', at: Duration(minutes: 3), focus: 0.25);
+    await board.changeLook((look) => look.copyWith(banner: () => scene));
+    expect(store.rows['look-main'], {'line': 'Hello', 'picks': 'f1', 'banner': 'f1@180000@25'});
+    expect((await board.look()).banner, scene);
+    await board.changeLook((look) => look.copyWith(line: 'Bye'));
+    expect(store.rows['look-main']!['banner'], 'f1@180000@25');
+    await board.changeLook((look) => look.copyWith(banner: () => null));
+    expect(store.rows['look-main'], {'line': 'Bye', 'picks': 'f1'});
   });
 
   boardTest('says so when the server could not be told', (tester) async {

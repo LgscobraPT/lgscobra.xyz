@@ -101,6 +101,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$timePick$uz timePick = _Translations$timePick$uz._(_root);
 	@override late final _Translations$swipe$uz swipe = _Translations$swipe$uz._(_root);
 	@override late final _Translations$finishLine$uz finishLine = _Translations$finishLine$uz._(_root);
+	@override late final _Translations$people$uz people = _Translations$people$uz._(_root);
 	@override late final _Translations$opening$uz opening = _Translations$opening$uz._(_root);
 }
 
@@ -2683,6 +2684,16 @@ class _Translations$finishLine$uz extends Translations$finishLine$en {
 	@override String get settingDescription => 'Serial sahifasida uni qachon tugatishingiz va qancha qolganini ko‘rsatish';
 }
 
+// Path: people
+class _Translations$people$uz extends Translations$people$en {
+	_Translations$people$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$people$banner$uz banner = _Translations$people$banner$uz._(_root);
+}
+
 // Path: opening
 class _Translations$opening$uz extends Translations$opening$en {
 	_Translations$opening$uz._(TranslationsUz root) : this._root = root, super.internal(root);
@@ -3657,6 +3668,33 @@ class _Translations$finishLine$when$uz extends Translations$finishLine$when$en {
 	@override String on({required Object date}) => '${date}';
 	@override String get today => 'bugun';
 	@override String get tomorrow => 'ertaga';
+}
+
+// Path: people.banner
+class _Translations$people$banner$uz extends Translations$people$banner$en {
+	_Translations$people$banner$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Harakatli banner';
+	@override String get add => 'Harakatli banner qo‘shish';
+	@override String get hint => 'Sahifangiz tepasida qayta-qayta aylanadigan film yoki serial sahnasi.';
+	@override String get change => 'O‘zgartirish';
+	@override String get remove => 'Olib tashlash';
+	@override String get which => 'Qaysi film yoki serialdan?';
+	@override String get episode => 'Qaysi qismdan?';
+	@override String get scene => 'Sahnani tanlang';
+	@override String get whole => 'Boshidan oxirigacha';
+	@override String get minute => 'Yaqindan';
+	@override String get surprise => 'Meni hayratda qoldir';
+	@override String get use => 'Shu sahnani ishlatish';
+	@override String get onComputer => 'Kompyuterda';
+	@override String get onPhone => 'Telefonda';
+	@override String get moveHint => 'Telefonda nima ko‘rinishini tanlash uchun rasmni suring';
+	@override String get noScenes => 'Bundan sahna tayyorlab bo‘lmaydi.';
+	@override String get other => 'Boshqasini tanlash';
+	@override String from({required Object title}) => 'Sahna: ${title}';
 }
 
 /// The flat map containing all translations for locale <uz>.
@@ -6117,6 +6155,24 @@ extension on TranslationsUz {
 			'finishLine.usualPace' => 'O‘z sur’atimga qaytish',
 			'finishLine.setting' => 'Serialni qachon tugatasiz',
 			'finishLine.settingDescription' => 'Serial sahifasida uni qachon tugatishingiz va qancha qolganini ko‘rsatish',
+			'people.banner.title' => 'Harakatli banner',
+			'people.banner.add' => 'Harakatli banner qo‘shish',
+			'people.banner.hint' => 'Sahifangiz tepasida qayta-qayta aylanadigan film yoki serial sahnasi.',
+			'people.banner.change' => 'O‘zgartirish',
+			'people.banner.remove' => 'Olib tashlash',
+			'people.banner.which' => 'Qaysi film yoki serialdan?',
+			'people.banner.episode' => 'Qaysi qismdan?',
+			'people.banner.scene' => 'Sahnani tanlang',
+			'people.banner.whole' => 'Boshidan oxirigacha',
+			'people.banner.minute' => 'Yaqindan',
+			'people.banner.surprise' => 'Meni hayratda qoldir',
+			'people.banner.use' => 'Shu sahnani ishlatish',
+			'people.banner.onComputer' => 'Kompyuterda',
+			'people.banner.onPhone' => 'Telefonda',
+			'people.banner.moveHint' => 'Telefonda nima ko‘rinishini tanlash uchun rasmni suring',
+			'people.banner.noScenes' => 'Bundan sahna tayyorlab bo‘lmaydi.',
+			'people.banner.other' => 'Boshqasini tanlash',
+			'people.banner.from' => ({required Object title}) => 'Sahna: ${title}',
 			'opening.title' => 'Kirish animatsiyasi',
 			'opening.withSound' => 'Ovoz bilan',
 			'opening.silent' => 'Ovozsiz',

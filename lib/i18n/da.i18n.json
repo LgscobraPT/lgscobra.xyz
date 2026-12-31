@@ -3214,6 +3214,26 @@
       "one": "",
       "other": ""
     },
+    "banner": {
+      "title": "Levende banner",
+      "add": "Tilføj et levende banner",
+      "hint": "En scene fra en film eller serie, der kører i ring øverst på din side.",
+      "change": "Skift",
+      "remove": "Fjern",
+      "which": "Fra hvilken titel?",
+      "episode": "Fra hvilket afsnit?",
+      "scene": "Vælg scenen",
+      "whole": "Hele titlen",
+      "minute": "Tæt på",
+      "surprise": "Overrask mig",
+      "use": "Brug denne scene",
+      "onComputer": "På en computer",
+      "onPhone": "På en telefon",
+      "moveHint": "Træk i billedet for at vælge, hvad der vises på en telefon",
+      "noScenes": "Der kan ikke laves scener af denne titel.",
+      "other": "Vælg en anden titel",
+      "from": "Scene fra ${title}"
+    },
     "look": {
       "title": "",
       "open": "",
