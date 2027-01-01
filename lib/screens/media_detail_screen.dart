@@ -30,6 +30,8 @@ import '../widgets/focus_builders.dart';
 import '../media/library_query.dart';
 import '../media/library_change_event.dart';
 import '../media/media_hub.dart';
+import '../tracks/track_habits.dart';
+import '../tracks/track_learning.dart';
 import '../utils/provider_extensions.dart';
 import '../utils/plex_season_display.dart';
 import '../media/media_item.dart';

@@ -50,6 +50,7 @@ import '../services/offline_watch_sync_service.dart';
 import '../services/settings_service.dart';
 import '../services/storage_service.dart';
 import '../services/system_shelf_service.dart';
+import '../tracks/track_habits.dart';
 import '../utils/app_logger.dart';
 import '../watch_together/providers/watch_together_provider.dart';
 import '../watch_together/watch_together.dart' show WatchNoticeListener;
@@ -258,6 +259,22 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                     profileId: activeId ?? '',
                     prefs: context.read<StorageService>().prefs,
                     store: () => _jellyfinOf(servers),
+                  );
+                },
+              ),
+              ChangeNotifierProvider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  return TrackHabits(
+                    profileId: activeId ?? '',
+                    prefs: context.read<StorageService>().prefs,
+                    store: () => _jellyfinOf(servers),
+                    isOn: () {
+                      final settings = SettingsService.instance;
+                      return settings.read(SettingsService.learnTrackHabits) &&
+                          settings.read(SettingsService.rememberTrackSelections) &&
+                          !settings.read(SettingsService.followServerTrackSelections);
+                    },
                   );
                 },
               ),

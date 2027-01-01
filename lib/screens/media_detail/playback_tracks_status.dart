@@ -23,6 +23,9 @@ extension _MediaDetailPlaybackTracksStatus on _MediaDetailScreenState {
   }
 
   Future<void> _listenForPlaybackVersionChanges() async {
+    // Another choice in the player, or on another device, changes what Play does here.
+    final habits = context.read<TrackHabits?>();
+    if (habits != null) bindListenable(habits, _onPlaybackVersionChanged);
     final settings = await SettingsService.getInstance();
     if (!_canUseDetail) return;
     bindListenable(settings.listenableOf(SettingsService.mediaVersionPreferences), _onPlaybackVersionChanged);
@@ -68,6 +71,7 @@ extension _MediaDetailPlaybackTracksStatus on _MediaDetailScreenState {
   ) async {
     final key = target.globalKey;
     final request = Object();
+    final habits = context.read<TrackHabits?>();
     _playbackProbeRequests[key] = request;
     bool current() => _canUseDetail && generation == _playbackProbeGeneration && _playbackProbeRequests[key] == request;
     try {
@@ -105,6 +109,11 @@ extension _MediaDetailPlaybackTracksStatus on _MediaDetailScreenState {
         );
         if (!current() || source == null) return;
         mediaIndex = source.mediaIndex ?? selection?.index ?? 0;
+        final title = _fullMetadata;
+        if (title != null && title.id == TrackHabits.titleIdOf(item) && title.genres != null) habits?.meet(title);
+        final planner = await habits?.plannerFor(item, client: client);
+        if (!current()) return;
+        if (planner != null) source = source.startingWith(planner(source));
       }
       if (!current()) return;
       _playbackSources[key] = (item: item, source: source, mediaIndex: mediaIndex);

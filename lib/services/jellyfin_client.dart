@@ -53,6 +53,7 @@ import '../media/media_sort.dart';
 import '../media/media_version.dart';
 import '../alerts/episode_alerts.dart';
 import '../alerts/episode_numbers.dart';
+import '../tracks/track_learning.dart';
 import '../watchlist/library_titles.dart';
 import '../watchlist/season_gaps.dart';
 import '../media/finish_line.dart';

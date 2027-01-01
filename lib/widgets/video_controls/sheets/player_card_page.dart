@@ -9,7 +9,7 @@ import '../../bottom_sheet_header.dart';
 /// The page is as tall as [child] wants to be, up to the height of the card,
 /// so [child] should shrink-wrap.
 class PlayerCardPage extends StatelessWidget {
-  const PlayerCardPage({super.key, this.title, this.header, this.onBack, required this.child})
+  const PlayerCardPage({super.key, this.title, this.header, this.onBack, this.footer, required this.child})
     : assert(title != null || header != null);
 
   final String? title;
@@ -19,6 +19,9 @@ class PlayerCardPage extends StatelessWidget {
 
   /// Goes back to the page this one was opened from.
   final VoidCallback? onBack;
+
+  /// Stays in place below [child].
+  final Widget? footer;
   final Widget child;
 
   @override
@@ -38,6 +41,7 @@ class PlayerCardPage extends StatelessWidget {
         else
           SheetCardHeader(title: Text(title!), onBack: onBack),
         Flexible(child: child),
+        ?footer,
       ],
     );
     final back = onBack;

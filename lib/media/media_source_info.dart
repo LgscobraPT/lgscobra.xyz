@@ -55,10 +55,15 @@ class MediaSourceInfo {
     this.videoAspectRatio,
   });
 
-  /// Field-preserving rebuild. Track lists are the only members that the
-  /// playback pipeline rewrites after construction; every other field must
-  /// survive those rewrites untouched.
-  MediaSourceInfo copyWith({List<MediaAudioTrack>? audioTracks, List<MediaSubtitleTrack>? subtitleTracks}) {
+  /// Field-preserving rebuild. Track lists, and which of them start, are the
+  /// only members that the playback pipeline rewrites after construction; every
+  /// other field must survive those rewrites untouched.
+  MediaSourceInfo copyWith({
+    List<MediaAudioTrack>? audioTracks,
+    List<MediaSubtitleTrack>? subtitleTracks,
+    int? defaultAudioStreamIndex,
+    int? defaultSubtitleStreamIndex,
+  }) {
     return MediaSourceInfo(
       videoUrl: videoUrl,
       audioTracks: audioTracks ?? this.audioTracks,
@@ -70,8 +75,8 @@ class MediaSourceInfo {
       mediaIndex: mediaIndex,
       partIndex: partIndex,
       partTimeline: partTimeline,
-      defaultAudioStreamIndex: defaultAudioStreamIndex,
-      defaultSubtitleStreamIndex: defaultSubtitleStreamIndex,
+      defaultAudioStreamIndex: defaultAudioStreamIndex ?? this.defaultAudioStreamIndex,
+      defaultSubtitleStreamIndex: defaultSubtitleStreamIndex ?? this.defaultSubtitleStreamIndex,
       trickplayByWidth: trickplayByWidth,
       videoAspectRatio: videoAspectRatio,
     );

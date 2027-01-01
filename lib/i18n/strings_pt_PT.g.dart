@@ -112,6 +112,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$badges$pt_PT badges = _Translations$badges$pt_PT._(_root);
 	@override late final _Translations$opening$pt_PT opening = _Translations$opening$pt_PT._(_root);
 	@override late final _Translations$handoff$pt_PT handoff = _Translations$handoff$pt_PT._(_root);
+	@override late final _Translations$trackHabits$pt_PT trackHabits = _Translations$trackHabits$pt_PT._(_root);
 }
 
 // Path: cinema
@@ -3281,6 +3282,45 @@ class _Translations$handoff$pt_PT extends Translations$handoff$pt {
 	@override late final _Translations$handoff$where$pt_PT where = _Translations$handoff$where$pt_PT._(_root);
 }
 
+// Path: trackHabits
+class _Translations$trackHabits$pt_PT extends Translations$trackHabits$pt {
+	_Translations$trackHabits$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Dobrado ou legendado';
+	@override String get settingDescription => 'As línguas em que o anime, os filmes e as séries começam.';
+	@override String get intro => 'Escolhe uma língua enquanto vês, e o próximo título do mesmo tipo começa da mesma maneira.';
+	@override String get learn => 'Lembrar para cada tipo de título';
+	@override String get learnDescription => 'Só contam o som e as legendas que tu escolhes.';
+	@override String needs({required Object setting}) => 'Espera enquanto “${setting}” estiver desligado.';
+	@override String waitsFor({required Object setting}) => 'Espera enquanto “${setting}” estiver ligado.';
+	@override late final _Translations$trackHabits$kinds$pt_PT kinds = _Translations$trackHabits$kinds$pt_PT._(_root);
+	@override late final _Translations$trackHabits$everyOne$pt_PT everyOne = _Translations$trackHabits$everyOne$pt_PT._(_root);
+	@override String get fromNowOn => 'A partir de agora';
+	@override String get onlyThis => 'Só neste';
+	@override String heardIn({required Object kind, required Object language}) => '${kind} em ${language}';
+	@override String heardOriginal({required Object kind}) => '${kind} na língua original';
+	@override String readIn({required Object language}) => 'com legendas em ${language}';
+	@override String get readSigns => 'com legendas só para letreiros e canções';
+	@override String get readNone => 'sem legendas';
+	@override String get original => 'Língua original';
+	@override String get asPicked => 'Como eu escolho';
+	@override String get nothing => 'Ainda nada';
+	@override String get nothingHint => 'Começa como vem no ficheiro, até escolheres uma língua num deles.';
+	@override String get nothingAnimation => 'Começa como os teus filmes e séries, até escolheres uma língua num deles.';
+	@override String subtitles({required Object language}) => 'Legendas em ${language}';
+	@override String get subtitlesNone => 'Sem legendas';
+	@override String get subtitlesSigns => 'Legendas só para letreiros e canções';
+	@override String get subtitlesUnknown => 'Legendas como vêm no ficheiro';
+	@override String get audioUnknown => 'Som como vem no ficheiro';
+	@override String get settled => 'Escolhido por ti';
+	@override late final _Translations$trackHabits$learnedFrom$pt_PT learnedFrom = _Translations$trackHabits$learnedFrom$pt_PT._(_root);
+	@override String get forget => 'Esquecer o que aprendeu';
+	@override late final _Translations$trackHabits$languages$pt_PT languages = _Translations$trackHabits$languages$pt_PT._(_root);
+}
+
 // Path: appIcon.names
 class _Translations$appIcon$names$pt_PT extends Translations$appIcon$names$pt {
 	_Translations$appIcon$names$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
@@ -4586,6 +4626,88 @@ class _Translations$handoff$where$pt_PT extends Translations$handoff$where$pt {
 	@override String get otherTv => 'na outra TV';
 	@override String get otherPc => 'no outro PC';
 	@override String get otherMac => 'no outro Mac';
+}
+
+// Path: trackHabits.kinds
+class _Translations$trackHabits$kinds$pt_PT extends Translations$trackHabits$kinds$pt {
+	_Translations$trackHabits$kinds$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get anime => 'Anime';
+	@override String get animation => 'Animação';
+	@override String get movie => 'Filmes';
+	@override String get series => 'Séries';
+}
+
+// Path: trackHabits.everyOne
+class _Translations$trackHabits$everyOne$pt_PT extends Translations$trackHabits$everyOne$pt {
+	_Translations$trackHabits$everyOne$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get anime => 'Começar todo o anime assim';
+	@override String get animation => 'Começar toda a animação assim';
+	@override String get movie => 'Começar todos os filmes assim';
+	@override String get series => 'Começar todas as séries assim';
+}
+
+// Path: trackHabits.learnedFrom
+class _Translations$trackHabits$learnedFrom$pt_PT extends Translations$trackHabits$learnedFrom$pt {
+	_Translations$trackHabits$learnedFrom$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String one({required Object first}) => 'Aprendeu com ${first}';
+	@override String two({required Object first, required Object second}) => 'Aprendeu com ${first} e ${second}';
+	@override String more({required Object first, required Object second, required Object n}) => 'Aprendeu com ${first}, ${second} e mais ${n}';
+}
+
+// Path: trackHabits.languages
+class _Translations$trackHabits$languages$pt_PT extends Translations$trackHabits$languages$pt {
+	_Translations$trackHabits$languages$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get ar => 'árabe';
+	@override String get bg => 'búlgaro';
+	@override String get ca => 'catalão';
+	@override String get cs => 'checo';
+	@override String get da => 'dinamarquês';
+	@override String get de => 'alemão';
+	@override String get el => 'grego';
+	@override String get en => 'inglês';
+	@override String get es => 'espanhol';
+	@override String get es419 => 'espanhol da América Latina';
+	@override String get esES => 'espanhol de Espanha';
+	@override String get fi => 'finlandês';
+	@override String get fr => 'francês';
+	@override String get he => 'hebraico';
+	@override String get hi => 'hindi';
+	@override String get hr => 'croata';
+	@override String get hu => 'húngaro';
+	@override String get id => 'indonésio';
+	@override String get it => 'italiano';
+	@override String get ja => 'japonês';
+	@override String get ko => 'coreano';
+	@override String get nl => 'neerlandês';
+	@override String get no => 'norueguês';
+	@override String get pl => 'polaco';
+	@override String get pt => 'português';
+	@override String get ptBR => 'português do Brasil';
+	@override String get ptPT => 'português de Portugal';
+	@override String get ro => 'romeno';
+	@override String get ru => 'russo';
+	@override String get sv => 'sueco';
+	@override String get th => 'tailandês';
+	@override String get tr => 'turco';
+	@override String get uk => 'ucraniano';
+	@override String get vi => 'vietnamita';
+	@override String get zh => 'chinês';
 }
 
 /// The flat map containing all translations for locale <pt-PT>.
@@ -7565,6 +7687,78 @@ extension on TranslationsPtPt {
 			'handoff.where.otherTv' => 'na outra TV',
 			'handoff.where.otherPc' => 'no outro PC',
 			'handoff.where.otherMac' => 'no outro Mac',
+			'trackHabits.title' => 'Dobrado ou legendado',
+			'trackHabits.settingDescription' => 'As línguas em que o anime, os filmes e as séries começam.',
+			'trackHabits.intro' => 'Escolhe uma língua enquanto vês, e o próximo título do mesmo tipo começa da mesma maneira.',
+			'trackHabits.learn' => 'Lembrar para cada tipo de título',
+			'trackHabits.learnDescription' => 'Só contam o som e as legendas que tu escolhes.',
+			'trackHabits.needs' => ({required Object setting}) => 'Espera enquanto “${setting}” estiver desligado.',
+			'trackHabits.waitsFor' => ({required Object setting}) => 'Espera enquanto “${setting}” estiver ligado.',
+			'trackHabits.kinds.anime' => 'Anime',
+			'trackHabits.kinds.animation' => 'Animação',
+			'trackHabits.kinds.movie' => 'Filmes',
+			'trackHabits.kinds.series' => 'Séries',
+			'trackHabits.everyOne.anime' => 'Começar todo o anime assim',
+			'trackHabits.everyOne.animation' => 'Começar toda a animação assim',
+			'trackHabits.everyOne.movie' => 'Começar todos os filmes assim',
+			'trackHabits.everyOne.series' => 'Começar todas as séries assim',
+			'trackHabits.fromNowOn' => 'A partir de agora',
+			'trackHabits.onlyThis' => 'Só neste',
+			'trackHabits.heardIn' => ({required Object kind, required Object language}) => '${kind} em ${language}',
+			'trackHabits.heardOriginal' => ({required Object kind}) => '${kind} na língua original',
+			'trackHabits.readIn' => ({required Object language}) => 'com legendas em ${language}',
+			'trackHabits.readSigns' => 'com legendas só para letreiros e canções',
+			'trackHabits.readNone' => 'sem legendas',
+			'trackHabits.original' => 'Língua original',
+			'trackHabits.asPicked' => 'Como eu escolho',
+			'trackHabits.nothing' => 'Ainda nada',
+			'trackHabits.nothingHint' => 'Começa como vem no ficheiro, até escolheres uma língua num deles.',
+			'trackHabits.nothingAnimation' => 'Começa como os teus filmes e séries, até escolheres uma língua num deles.',
+			'trackHabits.subtitles' => ({required Object language}) => 'Legendas em ${language}',
+			'trackHabits.subtitlesNone' => 'Sem legendas',
+			'trackHabits.subtitlesSigns' => 'Legendas só para letreiros e canções',
+			'trackHabits.subtitlesUnknown' => 'Legendas como vêm no ficheiro',
+			'trackHabits.audioUnknown' => 'Som como vem no ficheiro',
+			'trackHabits.settled' => 'Escolhido por ti',
+			'trackHabits.learnedFrom.one' => ({required Object first}) => 'Aprendeu com ${first}',
+			'trackHabits.learnedFrom.two' => ({required Object first, required Object second}) => 'Aprendeu com ${first} e ${second}',
+			'trackHabits.learnedFrom.more' => ({required Object first, required Object second, required Object n}) => 'Aprendeu com ${first}, ${second} e mais ${n}',
+			'trackHabits.forget' => 'Esquecer o que aprendeu',
+			'trackHabits.languages.ar' => 'árabe',
+			'trackHabits.languages.bg' => 'búlgaro',
+			'trackHabits.languages.ca' => 'catalão',
+			'trackHabits.languages.cs' => 'checo',
+			'trackHabits.languages.da' => 'dinamarquês',
+			'trackHabits.languages.de' => 'alemão',
+			'trackHabits.languages.el' => 'grego',
+			'trackHabits.languages.en' => 'inglês',
+			'trackHabits.languages.es' => 'espanhol',
+			'trackHabits.languages.es419' => 'espanhol da América Latina',
+			'trackHabits.languages.esES' => 'espanhol de Espanha',
+			'trackHabits.languages.fi' => 'finlandês',
+			'trackHabits.languages.fr' => 'francês',
+			'trackHabits.languages.he' => 'hebraico',
+			'trackHabits.languages.hi' => 'hindi',
+			'trackHabits.languages.hr' => 'croata',
+			'trackHabits.languages.hu' => 'húngaro',
+			'trackHabits.languages.id' => 'indonésio',
+			'trackHabits.languages.it' => 'italiano',
+			'trackHabits.languages.ja' => 'japonês',
+			'trackHabits.languages.ko' => 'coreano',
+			'trackHabits.languages.nl' => 'neerlandês',
+			'trackHabits.languages.no' => 'norueguês',
+			'trackHabits.languages.pl' => 'polaco',
+			'trackHabits.languages.pt' => 'português',
+			'trackHabits.languages.ptBR' => 'português do Brasil',
+			'trackHabits.languages.ptPT' => 'português de Portugal',
+			'trackHabits.languages.ro' => 'romeno',
+			'trackHabits.languages.ru' => 'russo',
+			'trackHabits.languages.sv' => 'sueco',
+			'trackHabits.languages.th' => 'tailandês',
+			'trackHabits.languages.tr' => 'turco',
+			'trackHabits.languages.uk' => 'ucraniano',
+			'trackHabits.languages.vi' => 'vietnamita',
+			'trackHabits.languages.zh' => 'chinês',
 			_ => null,
 		};
 	}

@@ -112,6 +112,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$badges$en badges = Translations$badges$en.internal(_root);
 	late final Translations$opening$en opening = Translations$opening$en.internal(_root);
 	late final Translations$handoff$en handoff = Translations$handoff$en.internal(_root);
+	late final Translations$trackHabits$en trackHabits = Translations$trackHabits$en.internal(_root);
 }
 
 // Path: cinema
@@ -7937,6 +7938,100 @@ class Translations$handoff$en {
 	late final Translations$handoff$where$en where = Translations$handoff$where$en.internal(_root);
 }
 
+// Path: trackHabits
+class Translations$trackHabits$en {
+	Translations$trackHabits$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Dub or sub'
+	String get title => 'Dub or sub';
+
+	/// en: 'The languages anime, movies and series start in.'
+	String get settingDescription => 'The languages anime, movies and series start in.';
+
+	/// en: 'Pick a language while you watch, and the next title of that kind starts the same way.'
+	String get intro => 'Pick a language while you watch, and the next title of that kind starts the same way.';
+
+	/// en: 'Remember each kind of title'
+	String get learn => 'Remember each kind of title';
+
+	/// en: 'Only the sound and subtitles you press yourself count.'
+	String get learnDescription => 'Only the sound and subtitles you press yourself count.';
+
+	/// en: 'Waits while “${setting}” is off.'
+	String needs({required Object setting}) => 'Waits while “${setting}” is off.';
+
+	/// en: 'Waits while “${setting}” is on.'
+	String waitsFor({required Object setting}) => 'Waits while “${setting}” is on.';
+
+	late final Translations$trackHabits$kinds$en kinds = Translations$trackHabits$kinds$en.internal(_root);
+	late final Translations$trackHabits$everyOne$en everyOne = Translations$trackHabits$everyOne$en.internal(_root);
+
+	/// en: 'From now on'
+	String get fromNowOn => 'From now on';
+
+	/// en: 'Only this one'
+	String get onlyThis => 'Only this one';
+
+	/// en: '${kind} in ${language}'
+	String heardIn({required Object kind, required Object language}) => '${kind} in ${language}';
+
+	/// en: '${kind} in the original language'
+	String heardOriginal({required Object kind}) => '${kind} in the original language';
+
+	/// en: 'with ${language} subtitles'
+	String readIn({required Object language}) => 'with ${language} subtitles';
+
+	/// en: 'with subtitles only for signs'
+	String get readSigns => 'with subtitles only for signs';
+
+	/// en: 'without subtitles'
+	String get readNone => 'without subtitles';
+
+	/// en: 'Original language'
+	String get original => 'Original language';
+
+	/// en: 'As I pick'
+	String get asPicked => 'As I pick';
+
+	/// en: 'Nothing yet'
+	String get nothing => 'Nothing yet';
+
+	/// en: 'Starts as the file says, until you pick a language in one.'
+	String get nothingHint => 'Starts as the file says, until you pick a language in one.';
+
+	/// en: 'Starts like your movies and series, until you pick a language in one.'
+	String get nothingAnimation => 'Starts like your movies and series, until you pick a language in one.';
+
+	/// en: '${language} subtitles'
+	String subtitles({required Object language}) => '${language} subtitles';
+
+	/// en: 'No subtitles'
+	String get subtitlesNone => 'No subtitles';
+
+	/// en: 'Subtitles only for signs'
+	String get subtitlesSigns => 'Subtitles only for signs';
+
+	/// en: 'Subtitles as the file says'
+	String get subtitlesUnknown => 'Subtitles as the file says';
+
+	/// en: 'Sound as the file says'
+	String get audioUnknown => 'Sound as the file says';
+
+	/// en: 'Chosen by you'
+	String get settled => 'Chosen by you';
+
+	late final Translations$trackHabits$learnedFrom$en learnedFrom = Translations$trackHabits$learnedFrom$en.internal(_root);
+
+	/// en: 'Forget what it learned'
+	String get forget => 'Forget what it learned';
+
+	late final Translations$trackHabits$languages$en languages = Translations$trackHabits$languages$en.internal(_root);
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$en {
 	Translations$appIcon$names$en.internal(this._root);
@@ -10536,6 +10631,180 @@ class Translations$handoff$where$en {
 
 	/// en: 'on your other Mac'
 	String get otherMac => 'on your other Mac';
+}
+
+// Path: trackHabits.kinds
+class Translations$trackHabits$kinds$en {
+	Translations$trackHabits$kinds$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Anime'
+	String get anime => 'Anime';
+
+	/// en: 'Animation'
+	String get animation => 'Animation';
+
+	/// en: 'Movies'
+	String get movie => 'Movies';
+
+	/// en: 'Series'
+	String get series => 'Series';
+}
+
+// Path: trackHabits.everyOne
+class Translations$trackHabits$everyOne$en {
+	Translations$trackHabits$everyOne$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Start all anime like this'
+	String get anime => 'Start all anime like this';
+
+	/// en: 'Start all animation like this'
+	String get animation => 'Start all animation like this';
+
+	/// en: 'Start all movies like this'
+	String get movie => 'Start all movies like this';
+
+	/// en: 'Start all series like this'
+	String get series => 'Start all series like this';
+}
+
+// Path: trackHabits.learnedFrom
+class Translations$trackHabits$learnedFrom$en {
+	Translations$trackHabits$learnedFrom$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Learned from ${first}'
+	String one({required Object first}) => 'Learned from ${first}';
+
+	/// en: 'Learned from ${first} and ${second}'
+	String two({required Object first, required Object second}) => 'Learned from ${first} and ${second}';
+
+	/// en: 'Learned from ${first}, ${second} and ${n} more'
+	String more({required Object first, required Object second, required Object n}) => 'Learned from ${first}, ${second} and ${n} more';
+}
+
+// Path: trackHabits.languages
+class Translations$trackHabits$languages$en {
+	Translations$trackHabits$languages$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Arabic'
+	String get ar => 'Arabic';
+
+	/// en: 'Bulgarian'
+	String get bg => 'Bulgarian';
+
+	/// en: 'Catalan'
+	String get ca => 'Catalan';
+
+	/// en: 'Czech'
+	String get cs => 'Czech';
+
+	/// en: 'Danish'
+	String get da => 'Danish';
+
+	/// en: 'German'
+	String get de => 'German';
+
+	/// en: 'Greek'
+	String get el => 'Greek';
+
+	/// en: 'English'
+	String get en => 'English';
+
+	/// en: 'Spanish'
+	String get es => 'Spanish';
+
+	/// en: 'Latin American Spanish'
+	String get es419 => 'Latin American Spanish';
+
+	/// en: 'Spanish from Spain'
+	String get esES => 'Spanish from Spain';
+
+	/// en: 'Finnish'
+	String get fi => 'Finnish';
+
+	/// en: 'French'
+	String get fr => 'French';
+
+	/// en: 'Hebrew'
+	String get he => 'Hebrew';
+
+	/// en: 'Hindi'
+	String get hi => 'Hindi';
+
+	/// en: 'Croatian'
+	String get hr => 'Croatian';
+
+	/// en: 'Hungarian'
+	String get hu => 'Hungarian';
+
+	/// en: 'Indonesian'
+	String get id => 'Indonesian';
+
+	/// en: 'Italian'
+	String get it => 'Italian';
+
+	/// en: 'Japanese'
+	String get ja => 'Japanese';
+
+	/// en: 'Korean'
+	String get ko => 'Korean';
+
+	/// en: 'Dutch'
+	String get nl => 'Dutch';
+
+	/// en: 'Norwegian'
+	String get no => 'Norwegian';
+
+	/// en: 'Polish'
+	String get pl => 'Polish';
+
+	/// en: 'Portuguese'
+	String get pt => 'Portuguese';
+
+	/// en: 'Brazilian Portuguese'
+	String get ptBR => 'Brazilian Portuguese';
+
+	/// en: 'European Portuguese'
+	String get ptPT => 'European Portuguese';
+
+	/// en: 'Romanian'
+	String get ro => 'Romanian';
+
+	/// en: 'Russian'
+	String get ru => 'Russian';
+
+	/// en: 'Swedish'
+	String get sv => 'Swedish';
+
+	/// en: 'Thai'
+	String get th => 'Thai';
+
+	/// en: 'Turkish'
+	String get tr => 'Turkish';
+
+	/// en: 'Ukrainian'
+	String get uk => 'Ukrainian';
+
+	/// en: 'Vietnamese'
+	String get vi => 'Vietnamese';
+
+	/// en: 'Chinese'
+	String get zh => 'Chinese';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -13515,6 +13784,78 @@ extension on Translations {
 			'handoff.where.otherTv' => 'on the other TV',
 			'handoff.where.otherPc' => 'on your other PC',
 			'handoff.where.otherMac' => 'on your other Mac',
+			'trackHabits.title' => 'Dub or sub',
+			'trackHabits.settingDescription' => 'The languages anime, movies and series start in.',
+			'trackHabits.intro' => 'Pick a language while you watch, and the next title of that kind starts the same way.',
+			'trackHabits.learn' => 'Remember each kind of title',
+			'trackHabits.learnDescription' => 'Only the sound and subtitles you press yourself count.',
+			'trackHabits.needs' => ({required Object setting}) => 'Waits while “${setting}” is off.',
+			'trackHabits.waitsFor' => ({required Object setting}) => 'Waits while “${setting}” is on.',
+			'trackHabits.kinds.anime' => 'Anime',
+			'trackHabits.kinds.animation' => 'Animation',
+			'trackHabits.kinds.movie' => 'Movies',
+			'trackHabits.kinds.series' => 'Series',
+			'trackHabits.everyOne.anime' => 'Start all anime like this',
+			'trackHabits.everyOne.animation' => 'Start all animation like this',
+			'trackHabits.everyOne.movie' => 'Start all movies like this',
+			'trackHabits.everyOne.series' => 'Start all series like this',
+			'trackHabits.fromNowOn' => 'From now on',
+			'trackHabits.onlyThis' => 'Only this one',
+			'trackHabits.heardIn' => ({required Object kind, required Object language}) => '${kind} in ${language}',
+			'trackHabits.heardOriginal' => ({required Object kind}) => '${kind} in the original language',
+			'trackHabits.readIn' => ({required Object language}) => 'with ${language} subtitles',
+			'trackHabits.readSigns' => 'with subtitles only for signs',
+			'trackHabits.readNone' => 'without subtitles',
+			'trackHabits.original' => 'Original language',
+			'trackHabits.asPicked' => 'As I pick',
+			'trackHabits.nothing' => 'Nothing yet',
+			'trackHabits.nothingHint' => 'Starts as the file says, until you pick a language in one.',
+			'trackHabits.nothingAnimation' => 'Starts like your movies and series, until you pick a language in one.',
+			'trackHabits.subtitles' => ({required Object language}) => '${language} subtitles',
+			'trackHabits.subtitlesNone' => 'No subtitles',
+			'trackHabits.subtitlesSigns' => 'Subtitles only for signs',
+			'trackHabits.subtitlesUnknown' => 'Subtitles as the file says',
+			'trackHabits.audioUnknown' => 'Sound as the file says',
+			'trackHabits.settled' => 'Chosen by you',
+			'trackHabits.learnedFrom.one' => ({required Object first}) => 'Learned from ${first}',
+			'trackHabits.learnedFrom.two' => ({required Object first, required Object second}) => 'Learned from ${first} and ${second}',
+			'trackHabits.learnedFrom.more' => ({required Object first, required Object second, required Object n}) => 'Learned from ${first}, ${second} and ${n} more',
+			'trackHabits.forget' => 'Forget what it learned',
+			'trackHabits.languages.ar' => 'Arabic',
+			'trackHabits.languages.bg' => 'Bulgarian',
+			'trackHabits.languages.ca' => 'Catalan',
+			'trackHabits.languages.cs' => 'Czech',
+			'trackHabits.languages.da' => 'Danish',
+			'trackHabits.languages.de' => 'German',
+			'trackHabits.languages.el' => 'Greek',
+			'trackHabits.languages.en' => 'English',
+			'trackHabits.languages.es' => 'Spanish',
+			'trackHabits.languages.es419' => 'Latin American Spanish',
+			'trackHabits.languages.esES' => 'Spanish from Spain',
+			'trackHabits.languages.fi' => 'Finnish',
+			'trackHabits.languages.fr' => 'French',
+			'trackHabits.languages.he' => 'Hebrew',
+			'trackHabits.languages.hi' => 'Hindi',
+			'trackHabits.languages.hr' => 'Croatian',
+			'trackHabits.languages.hu' => 'Hungarian',
+			'trackHabits.languages.id' => 'Indonesian',
+			'trackHabits.languages.it' => 'Italian',
+			'trackHabits.languages.ja' => 'Japanese',
+			'trackHabits.languages.ko' => 'Korean',
+			'trackHabits.languages.nl' => 'Dutch',
+			'trackHabits.languages.no' => 'Norwegian',
+			'trackHabits.languages.pl' => 'Polish',
+			'trackHabits.languages.pt' => 'Portuguese',
+			'trackHabits.languages.ptBR' => 'Brazilian Portuguese',
+			'trackHabits.languages.ptPT' => 'European Portuguese',
+			'trackHabits.languages.ro' => 'Romanian',
+			'trackHabits.languages.ru' => 'Russian',
+			'trackHabits.languages.sv' => 'Swedish',
+			'trackHabits.languages.th' => 'Thai',
+			'trackHabits.languages.tr' => 'Turkish',
+			'trackHabits.languages.uk' => 'Ukrainian',
+			'trackHabits.languages.vi' => 'Vietnamese',
+			'trackHabits.languages.zh' => 'Chinese',
 			_ => null,
 		};
 	}
