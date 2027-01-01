@@ -1324,6 +1324,9 @@ abstract class PlayerBase with PlayerStreamControllersMixin implements Player {
     bool bold = false,
     bool italic = false,
     bool anchorToScreen = false,
+    String? fontPath,
+    double blur = 0,
+    double shadow = 0,
   }) async {}
 
   @override

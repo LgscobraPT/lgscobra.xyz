@@ -12,6 +12,7 @@ import '../../../services/player_sync_offsets.dart';
 import '../../../services/track_selection_service.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../services/settings_service.dart';
+import '../../../services/subtitle_look.dart';
 import '../../../services/subtitle_scale.dart';
 import '../../../tracks/track_habits.dart';
 import '../../../tracks/track_words.dart';
@@ -19,11 +20,14 @@ import '../../../utils/codec_utils.dart';
 import '../../../utils/formatters.dart';
 import '../../../utils/track_label_builder.dart';
 import '../../../widgets/overlay_sheet.dart';
+import '../../settings_builder.dart';
+import '../../subtitle_style_gallery.dart';
 import 'player_card_page.dart';
 import 'player_card_parts.dart';
 import 'sheet_selection_column.dart';
 import 'subtitle_search_sheet.dart';
 import 'subtitle_sync_tile.dart';
+import 'subtitle_style_bar.dart';
 import 'sync_bar.dart';
 import '../models/track_controls_state.dart';
 import '../helpers/track_filter_helper.dart';
@@ -544,11 +548,33 @@ List<Widget> _buildSubtitleFooter({
     // Subtitles that are part of the picture can be neither moved nor sized,
     // and those that are pictures themselves only moved.
     if (showing && !state.burnsSelectedSubtitle) ...[
-      if (!CodecUtils.isImageSubtitleCodec(codec))
+      if (!CodecUtils.isImageSubtitleCodec(codec)) ...[
+        // ExoPlayer draws subtitles that bring a look of their own as they come.
+        if (player.playerType != 'exoplayer' || !CodecUtils.isStyledSubtitleCodec(codec))
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: SettingsBuilder(
+              prefs: subtitleLookPrefs,
+              builder: (_) => PlayerCardTile(
+                icon: Symbols.style_rounded,
+                label: t.subtitleStyles.title,
+                value: subtitleLookLabel(SubtitleLook.read(SettingsService.instance)),
+                opensPage: true,
+                onTap: () => showSubtitleStyleBar(
+                  context,
+                  player: player,
+                  film: state.metadata,
+                  styled: CodecUtils.isStyledSubtitleCodec(codec),
+                  onOpenChanged: state.onSubtitleStylesOpenChanged,
+                ),
+              ),
+            ),
+          ),
         Padding(
           padding: const EdgeInsets.only(top: 8),
           child: _SubtitleSize(player: player),
         ),
+      ],
       if (state.subtitleSync case final sync? when sync.isOffered)
         Padding(
           padding: const EdgeInsets.only(top: 8),

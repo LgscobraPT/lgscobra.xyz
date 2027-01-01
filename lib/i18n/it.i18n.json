@@ -1092,6 +1092,41 @@
     "renderResolutionScreen": "Risoluzione dello schermo",
     "renderResolutionVideo": "Risoluzione del video"
   },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
+  },
   "mpvConfig": {
     "title": "mpv.conf",
     "description": "Impostazioni avanzate del lettore video",

@@ -194,6 +194,7 @@ extension _PlexVideoControlsTrackMethods on _PlexVideoControlsState {
       onSecondarySubtitleTrackChanged: widget.onSecondarySubtitleTrackChanged,
       onRateRequested: widget.onRateRequested,
       onCardOpenChanged: _onCardOpenChanged,
+      onSubtitleStylesOpenChanged: _onSubtitleStylesOpenChanged,
       serverId: widget.metadata.serverId,
       metadata: widget.metadata,
       shaderService: widget.shaderService,

@@ -1096,6 +1096,9 @@ class ExoPlayerPlugin :
     val bold = call.argument<Boolean>("bold") ?: false
     val italic = call.argument<Boolean>("italic") ?: false
     val anchorToScreen = call.argument<Boolean>("anchorToScreen") ?: false
+    val fontPath = call.argument<String>("fontPath")
+    val blur = call.argument<Number>("blur")?.toFloat() ?: 0f
+    val shadow = call.argument<Number>("shadow")?.toFloat() ?: 0f
 
     if (usingMpvFallback) {
       // MPV fallback handles styling via setProperty, no-op here
@@ -1103,7 +1106,21 @@ class ExoPlayerPlugin :
       return
     }
 
-    playerCore?.setSubtitleStyle(fontSize, textColor, borderSize, borderColor, bgColor, bgOpacity, subtitlePosition, bold, italic, anchorToScreen)
+    playerCore?.setSubtitleStyle(
+      fontSize,
+      textColor,
+      borderSize,
+      borderColor,
+      bgColor,
+      bgOpacity,
+      subtitlePosition,
+      bold,
+      italic,
+      anchorToScreen,
+      fontPath,
+      blur,
+      shadow
+    )
     result.success(null)
   }
 

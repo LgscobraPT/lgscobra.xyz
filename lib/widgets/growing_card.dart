@@ -91,6 +91,7 @@ class CardPressable extends StatefulWidget {
     this.value,
     this.checked,
     this.onHold,
+    this.onLit,
     this.autofocus = false,
     this.focusNode,
   });
@@ -108,6 +109,9 @@ class CardPressable extends StatefulWidget {
 
   /// A long press, or the other mouse button.
   final VoidCallback? onHold;
+
+  /// Told when it is pointed at, by mouse or keyboard, and when no more.
+  final ValueChanged<bool>? onLit;
   final double radius;
   final Widget Function(BuildContext context, bool lit) builder;
   final bool autofocus;
@@ -120,11 +124,16 @@ class CardPressable extends StatefulWidget {
 class _CardPressableState extends State<CardPressable> {
   bool _hovered = false;
   bool _focused = false;
+  bool _wasLit = false;
 
   @override
   Widget build(BuildContext context) {
     final enabled = widget.onTap != null;
     final lit = enabled && (_hovered || (_focused && InputModeTracker.isKeyboardMode(context)));
+    if (lit != _wasLit) {
+      _wasLit = lit;
+      if (widget.onLit case final onLit?) WidgetsBinding.instance.addPostFrameCallback((_) => onLit(lit));
+    }
     return FocusableWrapper(
       autofocus: widget.autofocus,
       focusNode: widget.focusNode,

@@ -503,6 +503,9 @@ class PlayerAndroid extends PlayerBase with PictureReading {
     bool bold = false,
     bool italic = false,
     bool anchorToScreen = false,
+    String? fontPath,
+    double blur = 0,
+    double shadow = 0,
   }) async {
     if (disposed || !initialized) return;
     await invoke('setSubtitleStyle', {
@@ -516,6 +519,9 @@ class PlayerAndroid extends PlayerBase with PictureReading {
       'bold': bold,
       'italic': italic,
       'anchorToScreen': anchorToScreen,
+      'fontPath': fontPath,
+      'blur': blur,
+      'shadow': shadow,
     });
   }
 

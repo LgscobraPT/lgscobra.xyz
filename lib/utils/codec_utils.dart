@@ -45,6 +45,12 @@ class CodecUtils {
     };
   }
 
+  /// Subtitle codecs that bring a look of their own: typeface, colours, place.
+  static bool isStyledSubtitleCodec(String? codec) => switch (codec?.toLowerCase()) {
+    'ass' || 'ssa' => true,
+    _ => false,
+  };
+
   /// Image-based (bitmap) subtitle codecs. Plex burns these into the video
   /// when the selected output transport cannot carry a bitmap subtitle
   /// rendition.

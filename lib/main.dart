@@ -1242,6 +1242,7 @@ void _registerAppLicenses() {
   _registerShaderLicenses();
   _registerAvatarLicense();
   _registerLookFontLicenses();
+  _registerSubtitleFontLicenses();
   // iOS covers iPhone, iPad, and Apple TV; mpv-build links SpatialAudioBridge
   // into libmpv there and not on macOS.
   if (Platform.isIOS) _registerSpatialAudioLicenses();
@@ -1260,6 +1261,14 @@ void _registerLookFontLicenses() {
   LicenseRegistry.addLicense(() async* {
     final notice = await rootBundle.loadString('assets/licenses/LookFonts.txt');
     yield LicenseEntryWithLineBreaks(const ['Title page fonts'], notice);
+  });
+}
+
+/// The typefaces of the subtitle styles in assets/subtitle_fonts.
+void _registerSubtitleFontLicenses() {
+  LicenseRegistry.addLicense(() async* {
+    final notice = await rootBundle.loadString('assets/licenses/SubtitleFonts.txt');
+    yield LicenseEntryWithLineBreaks(const ['Subtitle styles'], notice);
   });
 }
 

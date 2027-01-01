@@ -124,6 +124,17 @@ extension _PlexVideoControlsVisibilityMethods on _PlexVideoControlsState {
     }
   }
 
+  void _onSubtitleStylesOpenChanged(bool open) {
+    if (!mounted) return;
+    if (open) {
+      // The hold keeps the pause screen away; the controls go all the same.
+      widget.chromeController.hold(PlayerChromeHold.subtitleStyles);
+      widget.chromeController.hide(ignoreHolds: true);
+    } else {
+      widget.chromeController.release(PlayerChromeHold.subtitleStyles);
+    }
+  }
+
   /// Restart the hide timer on user interaction for the current playback state.
   void _restartHideTimerForCurrentPlaybackState() => widget.chromeController.restartAutoHideForCurrentPlaybackState();
 
