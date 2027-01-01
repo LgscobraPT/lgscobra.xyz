@@ -3417,7 +3417,7 @@
     "nothingHint": "Start a series and its next episodes come here.",
     "allOnWifi": "They come as soon as there is Wi-Fi.",
     "restOnWifi": "The rest comes on Wi-Fi.",
-    "serverAway": "Looks again when the server answers.",
+    "serverAway": "Looks again once the server can be reached.",
     "fits": "More does not fit in ${size}.",
     "deviceFull": "This device is almost full, so nothing more comes for now.",
     "used": "${used} of ${limit}",

@@ -8006,8 +8006,8 @@ class Translations$smartDownloads$en {
 	/// en: 'The rest comes on Wi-Fi.'
 	String get restOnWifi => 'The rest comes on Wi-Fi.';
 
-	/// en: 'Looks again when the server answers.'
-	String get serverAway => 'Looks again when the server answers.';
+	/// en: 'Looks again once the server can be reached.'
+	String get serverAway => 'Looks again once the server can be reached.';
 
 	/// en: 'More does not fit in ${size}.'
 	String fits({required Object size}) => 'More does not fit in ${size}.';
@@ -13670,7 +13670,7 @@ extension on Translations {
 			'smartDownloads.nothingHint' => 'Start a series and its next episodes come here.',
 			'smartDownloads.allOnWifi' => 'They come as soon as there is Wi-Fi.',
 			'smartDownloads.restOnWifi' => 'The rest comes on Wi-Fi.',
-			'smartDownloads.serverAway' => 'Looks again when the server answers.',
+			'smartDownloads.serverAway' => 'Looks again once the server can be reached.',
 			'smartDownloads.fits' => ({required Object size}) => 'More does not fit in ${size}.',
 			'smartDownloads.deviceFull' => 'This device is almost full, so nothing more comes for now.',
 			'smartDownloads.used' => ({required Object used, required Object limit}) => '${used} of ${limit}',

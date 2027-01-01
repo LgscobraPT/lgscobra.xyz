@@ -3311,7 +3311,7 @@ class _Translations$smartDownloads$pt_PT extends Translations$smartDownloads$pt 
 	@override String get nothingHint => 'Começa uma série e os próximos episódios aparecem aqui.';
 	@override String get allOnWifi => 'Chegam assim que houver Wi-Fi.';
 	@override String get restOnWifi => 'O resto chega quando houver Wi-Fi.';
-	@override String get serverAway => 'Volta a procurar quando o servidor responder.';
+	@override String get serverAway => 'Volta a procurar assim que chegar ao servidor.';
 	@override String fits({required Object size}) => 'Mais do que isto não cabe em ${size}.';
 	@override String get deviceFull => 'Este dispositivo está quase cheio, por isso não chega mais nada para já.';
 	@override String used({required Object used, required Object limit}) => '${used} de ${limit}';
@@ -7640,7 +7640,7 @@ extension on TranslationsPtPt {
 			'smartDownloads.nothingHint' => 'Começa uma série e os próximos episódios aparecem aqui.',
 			'smartDownloads.allOnWifi' => 'Chegam assim que houver Wi-Fi.',
 			'smartDownloads.restOnWifi' => 'O resto chega quando houver Wi-Fi.',
-			'smartDownloads.serverAway' => 'Volta a procurar quando o servidor responder.',
+			'smartDownloads.serverAway' => 'Volta a procurar assim que chegar ao servidor.',
 			'smartDownloads.fits' => ({required Object size}) => 'Mais do que isto não cabe em ${size}.',
 			'smartDownloads.deviceFull' => 'Este dispositivo está quase cheio, por isso não chega mais nada para já.',
 			'smartDownloads.used' => ({required Object used, required Object limit}) => '${used} de ${limit}',

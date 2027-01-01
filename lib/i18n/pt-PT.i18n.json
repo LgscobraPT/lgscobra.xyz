@@ -3417,7 +3417,7 @@
     "nothingHint": "Começa uma série e os próximos episódios aparecem aqui.",
     "allOnWifi": "Chegam assim que houver Wi-Fi.",
     "restOnWifi": "O resto chega quando houver Wi-Fi.",
-    "serverAway": "Volta a procurar quando o servidor responder.",
+    "serverAway": "Volta a procurar assim que chegar ao servidor.",
     "fits": "Mais do que isto não cabe em ${size}.",
     "deviceFull": "Este dispositivo está quase cheio, por isso não chega mais nada para já.",
     "used": "${used} de ${limit}",
