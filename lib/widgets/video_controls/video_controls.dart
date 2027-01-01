@@ -75,6 +75,8 @@ import '../../intros/intro_habits.dart';
 import '../../intros/intro_skipped_button.dart';
 import 'pause_screen/pause_screen_controller.dart';
 import 'player_chrome_controller.dart';
+import 'scene_flight/scene_flight.dart';
+import 'scene_flight/scene_strip.dart';
 import 'playback_extras_loader.dart';
 import 'subtitle_lift.dart';
 import 'widgets/player_toast_indicator.dart';
@@ -685,6 +687,10 @@ class PlexVideoControls extends StatefulWidget {
   /// Optional callback that returns thumbnail image bytes for a given timestamp.
   final ScrubFrame? Function(Duration time)? thumbnailDataBuilder;
 
+  /// The pictures behind [thumbnailDataBuilder], for somebody who flies through
+  /// them.
+  final ScrubPreviewSource? scenes;
+
   /// Whether this is a live TV stream (disables seek, progress, etc.)
   final bool isLive;
 
@@ -790,6 +796,7 @@ class PlexVideoControls extends StatefulWidget {
     this.shaderService,
     this.onShaderChanged,
     this.thumbnailDataBuilder,
+    this.scenes,
     this.isLive = false,
     this.liveChannelName,
     this.captureBuffer,
@@ -916,6 +923,9 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
 
   /// Latched for the whole Back press; see [_handleLocalPlayerNavigationKeyEvent].
   bool _skipMarkerOwnsBackPress = false;
+
+  /// Latched the same way: Back called off a flight through the scenes.
+  bool _backEndedFlight = false;
   late List<MediaMarker> _markers = widget.initialMarkers ?? [];
   late bool _markersLoaded = widget.initialMarkers != null;
   // Playback state subscription for auto-hide timer
@@ -1357,6 +1367,16 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                       onLongPressEnd: (_) => _handleLongPressEnd(),
                       onLongPressCancel: _handleLongPressCancel,
                     ),
+                  // Under the controls: the timeline steers it.
+                  Positioned.fill(
+                    child: SceneStrip(
+                      flight: widget.chromeController.flight,
+                      scenes: widget.isLive ? null : widget.scenes,
+                      player: widget.player,
+                      chapters: _chapters,
+                      covers: widget.boxFitMode == 1,
+                    ),
+                  ),
                   // Custom controls overlay
                   // Positioned AFTER double-tap zones so controls receive taps first
                   Positioned.fill(
@@ -1426,6 +1446,7 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                                                 : isMobile
                                                 ? _phoneScrim
                                                 : _desktopScrim,
+                                            fade: widget.chromeController.flight.cover,
                                             child: child,
                                           );
                                         },

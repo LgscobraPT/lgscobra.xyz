@@ -276,6 +276,42 @@ void main() {
     });
   });
 
+  testWidgets('hands out many pictures at once, and brings only the sheets it is told to', (tester) async {
+    final client = (await tester.runAsync(() => JellyfinClient.create(_conn())))!;
+    addTearDown(client.close);
+    final fetched = <String>[];
+    final svc = JellyfinTrickplayService.create(
+      client: client,
+      itemId: 'item-1',
+      mediaSourceId: null,
+      // 2x2 tiles per sheet, 9 thumbnails => sheets 0..2.
+      manifest: {320: _info(interval: 10000, tileWidth: 2, tileHeight: 2, thumbnailCount: 9)},
+      fetchSheet: (url, _) async {
+        fetched.add(url);
+        return Uint8List(1);
+      },
+    )!;
+    expect(svc.step, const Duration(seconds: 10));
+    final frames = [for (var scene = 0; scene < 9; scene++) svc.frameAt(svc.step! * scene)! as SheetScrubFrame];
+    expect([for (final frame in frames) (frame.tileColumn, frame.tileRow)].take(5), [
+      (0, 0),
+      (1, 0),
+      (0, 1),
+      (1, 1),
+      (0, 0),
+    ]);
+    expect(frames[3].image, frames[0].image);
+    expect(frames[4].image, isNot(frames[0].image));
+    await tester.pump(const Duration(seconds: 1));
+    expect(fetched, isEmpty);
+
+    svc.bring([svc.step! * 8, svc.step! * 7, svc.step! * 6]);
+    await tester.pump(const Duration(seconds: 1));
+    expect(fetched, [svc.sheetUrlFor(2), svc.sheetUrlFor(1)]);
+    svc.dispose();
+    expect(svc.step, isNull);
+  });
+
   testWidgets('only small sheets come while the film needs the line', (tester) async {
     Future<List<String>> look({required int bandwidth}) async {
       final client = (await tester.runAsync(() => JellyfinClient.create(_conn())))!;

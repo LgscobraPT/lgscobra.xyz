@@ -92,6 +92,16 @@ extension _PlexVideoControlsKeyEventMethods on _PlexVideoControlsState {
       return handlePlayerNavigationKeyAction(event, navigationKey, sheetController!.pop);
     }
 
+    // Held for the whole press: the flight is over on the way down.
+    final flight = widget.chromeController.flight;
+    final backEndsFlight = event is KeyDownEvent ? flight.isFlying : _backEndedFlight;
+    _backEndedFlight = backEndsFlight && event is! KeyUpEvent;
+    if (backEndsFlight) {
+      BackKeyCoordinator.markHandled();
+      flight.leave();
+      return KeyEventResult.handled;
+    }
+
     if (widget.chromeController.contentStripVisible) {
       return handlePlayerNavigationKeyAction(event, navigationKey, () {
         _desktopControlsKey.currentState?.dismissContentStrip();

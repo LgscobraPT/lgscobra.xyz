@@ -348,6 +348,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                             // ignore: no-empty-block - state update triggers rebuild to reflect shader change
                             onShaderChanged: () => _setPlayerState(() {}),
                             thumbnailDataBuilder: _scrubPreviewSource?.isAvailable == true ? _pictureAt : null,
+                            scenes: _scrubPreviewSource,
                             isLive: widget.isLive,
                             liveChannelName: _live.channelName,
                             captureBuffer: _live.captureBuffer,
