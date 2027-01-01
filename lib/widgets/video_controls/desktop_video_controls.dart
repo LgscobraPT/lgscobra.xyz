@@ -24,6 +24,8 @@ import '../../models/livetv_capture_buffer.dart';
 import 'models/track_controls_state.dart';
 import 'pause_screen/pause_screen_scope.dart';
 import 'player_chrome_controller.dart';
+import 'scene_flight/makes_way_for_flight.dart';
+import 'scene_flight/scene_flight.dart';
 import 'widgets/content_strip.dart';
 import 'widgets/content_strip_panel.dart';
 import 'widgets/live_timeline_bar.dart';
@@ -214,6 +216,11 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
   /// Where the timeline's preview is, for what has to make way for it.
   ValueNotifier<PreviewSpan?> get _preview => widget.chromeController?.preview ?? _ownPreview;
 
+  SceneFlight? get _flight => widget.chromeController?.flight;
+
+  /// A held key flies through the scenes, and [_flight] is not the timeline's.
+  bool _flyingByKey = false;
+
   bool get _hasStripContent {
     return widget.chapters.isNotEmpty || (widget.showQueueTab && widget.onQueueItemSelected != null);
   }
@@ -242,6 +249,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
       _goToLiveFocusNode,
     ];
     widget.chromeController?.addListener(_onChromeControllerChanged);
+    _flight?.addListener(_onFlight);
     _timelineSeek = DebouncedSeekAccumulator(
       currentPosition: () => widget.player.state.position,
       duration: () => widget.player.state.duration,
@@ -258,6 +266,51 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
   /// it was seeking through is being replaced.
   void abandonPendingSeek() => _timelineSeek.cancel();
 
+  /// A key held on the timeline flies through the scenes, as a drag does.
+  void _flyByKey() {
+    final flight = _flight;
+    final target = _timelineSeek.pendingPosition;
+    if (flight == null || target == null) return;
+    // What one press moves is what one can look for.
+    final finest = Duration(seconds: widget.seekTimeSmall);
+    if (_flyingByKey) return flight.steer(target, finest: finest);
+    final duration = widget.player.state.duration;
+    final timeline = _timelineFocusNode.context?.findRenderObject();
+    if (flight.isFlying || !flight.mayFly(duration) || timeline is! RenderBox || !timeline.hasSize) return;
+    _flyingByKey = true;
+    flight.begin(
+      from: widget.player.state.position,
+      target: target,
+      duration: duration,
+      finest: finest,
+      bottom: timeline.localToGlobal(Offset.zero).dy,
+    );
+  }
+
+  /// Seeks to where the keys went: to the scene in the middle after a flight.
+  void _commitTimelineSeek() {
+    final flight = _flight;
+    if (_flyingByKey && flight != null) {
+      _flyingByKey = false;
+      final target = _timelineSeek.pendingPosition;
+      if (flight.isFlying) {
+        if (target == null) {
+          flight.leave();
+        } else {
+          _timelineSeek.seekBy(flight.land() - target);
+        }
+      }
+    }
+    _timelineSeek.flush();
+  }
+
+  /// Something else ended the flight of a held key.
+  void _onFlight() {
+    if (!_flyingByKey || (_flight?.isFlying ?? false)) return;
+    _flyingByKey = false;
+    _timelineSeek.cancel();
+  }
+
   @override
   void didUpdateWidget(DesktopVideoControls oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -266,13 +319,20 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     }
     if (oldWidget.chromeController != widget.chromeController) {
       oldWidget.chromeController?.removeListener(_onChromeControllerChanged);
+      oldWidget.chromeController?.flight.removeListener(_onFlight);
       widget.chromeController?.addListener(_onChromeControllerChanged);
+      _flight?.addListener(_onFlight);
     }
   }
 
   @override
   void dispose() {
     widget.chromeController?.removeListener(_onChromeControllerChanged);
+    _flight?.removeListener(_onFlight);
+    if (_flyingByKey) {
+      final flight = _flight;
+      WidgetsBinding.instance.addPostFrameCallback((_) => flight?.leave());
+    }
     _keyRepeatThumbnailTimer?.cancel();
     _timelineSeek.dispose();
     _prevItemFocusNode.dispose();
@@ -334,7 +394,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
       widget.onFocusActivity?.call();
     } else {
       // Reset progressive seek state when timeline loses focus
-      _timelineSeek.flush();
+      _commitTimelineSeek();
       _resetSeekState();
     }
   }
@@ -508,7 +568,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     // seek (a no-op when nothing is pending) and reset progressive seek state.
     if (event is KeyUpEvent) {
       if (key == LogicalKeyboardKey.arrowLeft || key == LogicalKeyboardKey.arrowRight) {
-        _timelineSeek.flush();
+        _commitTimelineSeek();
         _resetSeekState();
         return KeyEventResult.handled;
       }
@@ -523,7 +583,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
 
     // UP arrow - hide controls and reset seek state
     if (key == LogicalKeyboardKey.arrowUp) {
-      _timelineSeek.flush();
+      _commitTimelineSeek();
       _resetSeekState();
       widget.onHideControls?.call();
       return KeyEventResult.handled;
@@ -531,7 +591,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
 
     // DOWN arrow - move focus to play/pause button and reset seek state
     if (key == LogicalKeyboardKey.arrowDown) {
-      _timelineSeek.flush();
+      _commitTimelineSeek();
       _resetSeekState();
       _playPauseFocusNode.requestFocus();
       widget.onFocusActivity?.call();
@@ -574,6 +634,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
       final step = Duration(milliseconds: stepMs);
 
       _timelineSeek.seekBy(isForward ? step : -step);
+      if (event is KeyRepeatEvent) _flyByKey();
 
       // Move only the preview while the key is held; commit a single seek once
       // the burst pauses (debounce) or the key is released. Firing a real seek
@@ -594,7 +655,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
     return Column(
       children: [
         // Top bar with back button and title (always visible)
-        _buildTopBar(context),
+        MakesWayForFlight(flight: _flight, child: _buildTopBar(context)),
         FirstFrameGuard(
           hasFirstFrame: widget.hasFirstFrame,
           placeholder: const Expanded(child: SizedBox.shrink()),
@@ -611,7 +672,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                         _buildBottomControls(constraints.maxWidth),
                         // Down arrow hint when strip content is available
                         if (widget.useDpadNavigation && _hasStripContent)
-                          const ContentStripHint(Symbols.keyboard_arrow_down_rounded),
+                          ContentStripHint(Symbols.keyboard_arrow_down_rounded, flight: _flight),
                       ],
                     ),
                   ),
@@ -731,7 +792,10 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                 Focus(
                   onFocusChange: _onButtonRowFocusChange,
                   skipTraversal: true,
-                  child: _buildButtonRow(compact: compact),
+                  child: MakesWayForFlight(
+                    flight: _flight,
+                    child: _buildButtonRow(compact: compact),
+                  ),
                 ),
               ],
             ),
@@ -814,6 +878,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
       onScrubEnd: widget.onScrubEnd,
       onHover: widget.onTimelineHover,
       onPreview: (span) => preview.value = span,
+      flight: _flight,
       horizontalLayout: true,
       focusNode: _timelineFocusNode,
       onKeyEvent: _handleTimelineKeyEvent,

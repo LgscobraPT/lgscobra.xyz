@@ -88,6 +88,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$ja shaders = _Translations$shaders$ja._(_root);
 	@override late final _Translations$companionRemote$ja companionRemote = _Translations$companionRemote$ja._(_root);
 	@override late final _Translations$videoSettings$ja videoSettings = _Translations$videoSettings$ja._(_root);
+	@override late final _Translations$subtitleVoices$ja subtitleVoices = _Translations$subtitleVoices$ja._(_root);
 	@override late final _Translations$performanceOverlay$ja performanceOverlay = _Translations$performanceOverlay$ja._(_root);
 	@override late final _Translations$externalPlayer$ja externalPlayer = _Translations$externalPlayer$ja._(_root);
 	@override late final _Translations$metadataEdit$ja metadataEdit = _Translations$metadataEdit$ja._(_root);
@@ -102,6 +103,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$ja swipe = _Translations$swipe$ja._(_root);
 	@override late final _Translations$finishLine$ja finishLine = _Translations$finishLine$ja._(_root);
 	@override late final _Translations$people$ja people = _Translations$people$ja._(_root);
+	@override late final _Translations$screensaver$ja screensaver = _Translations$screensaver$ja._(_root);
 	@override late final _Translations$opening$ja opening = _Translations$opening$ja._(_root);
 }
 
@@ -383,6 +385,8 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get visualEffectsFull => 'フル';
 	@override String get visualEffectsReduced => '軽減';
 	@override String get visualEffectsReducedDescription => 'アニメーションを減らし、低解像度のアートワークを使用します';
+	@override String get titleLooks => '作品ごとの色';
+	@override String get titleLooksDescription => '映画、シリーズ、アニメのページが、その作品の色、書体、雰囲気になります';
 	@override String get hideSpoilers => '未視聴エピソードのネタバレを非表示';
 	@override String get hideSpoilersDescription => '未視聴エピソードのサムネイルと説明をぼかします';
 	@override String get playerBackend => 'プレーヤーバックエンド';
@@ -2195,6 +2199,28 @@ class _Translations$videoSettings$ja extends Translations$videoSettings$en {
 	@override String get subtitleTiming => '字幕のタイミング';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$ja extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '声に合わせる';
+	@override String get hint => 'ずれていますか？1回押すだけ';
+	@override String get working => '声を聞いています';
+	@override String get stop => '押すと中止';
+	@override String get done => '字幕を合わせました';
+	@override String later({required Object time}) => '${time}遅くしました。押すと元に戻ります';
+	@override String earlier({required Object time}) => '${time}早くしました。押すと元に戻ります';
+	@override String get right => 'もともと合っていました';
+	@override String get failed => '声とはっきり一致しませんでした';
+	@override String get failedHint => '手動で動かしてください';
+	@override String get again => '調整済み。押すとやり直します';
+	@override String get pictures => 'テキスト字幕のみ';
+	@override String get offline => 'サーバーが必要です';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$ja extends Translations$performanceOverlay$en {
 	_Translations$performanceOverlay$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -2677,6 +2703,22 @@ class _Translations$people$ja extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$ja banner = _Translations$people$banner$ja._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$ja extends Translations$screensaver$en {
+	_Translations$screensaver$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'スクリーンセーバー';
+	@override String get off => 'オフ';
+	@override String after({required Object minutes}) => '${minutes}分間操作がないとき';
+	@override String get start => '今すぐ開始';
+	@override String get startHint => 'ライブラリのシーンと時刻を表示します。何か操作するまで画面は消えません。';
+	@override String get youSaw => 'さっき映っていた作品';
+	@override String get pressOk => 'OKを押すとこの作品を表示';
 }
 
 // Path: opening
@@ -3928,6 +3970,8 @@ extension on TranslationsJa {
 			'settings.visualEffectsFull' => 'フル',
 			'settings.visualEffectsReduced' => '軽減',
 			'settings.visualEffectsReducedDescription' => 'アニメーションを減らし、低解像度のアートワークを使用します',
+			'settings.titleLooks' => '作品ごとの色',
+			'settings.titleLooksDescription' => '映画、シリーズ、アニメのページが、その作品の色、書体、雰囲気になります',
 			'settings.hideSpoilers' => '未視聴エピソードのネタバレを非表示',
 			'settings.hideSpoilersDescription' => '未視聴エピソードのサムネイルと説明をぼかします',
 			'settings.playerBackend' => 'プレーヤーバックエンド',
@@ -4198,10 +4242,10 @@ extension on TranslationsJa {
 			'themeEditor.locked' => 'テーマ＆アイコンパックでロック解除',
 			'themeEditor.savedLocked' => '保存済み — テーマ＆アイコンパックでロック解除',
 			'themeEditor.title' => 'カスタムテーマ',
-			'themeEditor.startFrom' => '元にするテーマ',
-			'themeEditor.startFromDescription' => '別のテーマからすべての色をコピー',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => '元にするテーマ',
+			'themeEditor.startFromDescription' => '別のテーマからすべての色をコピー',
 			'themeEditor.colors' => '色',
 			'themeEditor.preview' => 'プレビュー',
 			'themeEditor.slots.bg' => '背景',
@@ -4712,10 +4756,10 @@ extension on TranslationsJa {
 			'profiles.plexHomeAccount' => 'Plex Homeアカウント',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plexアカウント: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account}経由の${user}',
-			'profiles.connectionDefault' => 'デフォルト',
-			'profiles.connectionAs' => ({required Object displayName}) => '${displayName}として',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'デフォルト',
+			'profiles.connectionAs' => ({required Object displayName}) => '${displayName}として',
 			'profiles.makeDefault' => 'デフォルトに設定',
 			'profiles.removeConnection' => '削除',
 			'profiles.profileRenamed' => 'プロフィール名を変更しました。',
@@ -5226,10 +5270,10 @@ extension on TranslationsJa {
 			'liveTv.evening' => '夕方',
 			'liveTv.lateNight' => '夜更け',
 			'liveTv.whatsOn' => '放送中',
-			'liveTv.watchChannel' => 'チャンネルを視聴',
-			'liveTv.favorites' => 'お気に入り',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'チャンネルを視聴',
+			'liveTv.favorites' => 'お気に入り',
 			'liveTv.reorderFavorites' => 'お気に入りを並べ替え',
 			'liveTv.noFavoriteChannels' => 'お気に入りのチャンネルがありません',
 			'liveTv.noFavoriteChannelsHint' => 'すべてのチャンネルを表示し、チャンネルを長押ししてお気に入りに追加してください。',
@@ -5740,10 +5784,10 @@ extension on TranslationsJa {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'サラウンド',
-			'videoSettings.audioOutputSpatial' => '空間オーディオ',
-			'videoSettings.audioOutputStereo' => 'ステレオ',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => '空間オーディオ',
+			'videoSettings.audioOutputStereo' => 'ステレオ',
 			'videoSettings.audioNormalization' => 'ラウドネス正規化',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '音声をPCMにデコードします。オンの間はパススルーがオフになります',
 			'videoSettings.on' => 'オン',
@@ -5756,6 +5800,19 @@ extension on TranslationsJa {
 			'videoSettings.fill' => 'フィル',
 			'videoSettings.subtitleSize' => '字幕のサイズ',
 			'videoSettings.subtitleTiming' => '字幕のタイミング',
+			'subtitleVoices.title' => '声に合わせる',
+			'subtitleVoices.hint' => 'ずれていますか？1回押すだけ',
+			'subtitleVoices.working' => '声を聞いています',
+			'subtitleVoices.stop' => '押すと中止',
+			'subtitleVoices.done' => '字幕を合わせました',
+			'subtitleVoices.later' => ({required Object time}) => '${time}遅くしました。押すと元に戻ります',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time}早くしました。押すと元に戻ります',
+			'subtitleVoices.right' => 'もともと合っていました',
+			'subtitleVoices.failed' => '声とはっきり一致しませんでした',
+			'subtitleVoices.failedHint' => '手動で動かしてください',
+			'subtitleVoices.again' => '調整済み。押すとやり直します',
+			'subtitleVoices.pictures' => 'テキスト字幕のみ',
+			'subtitleVoices.offline' => 'サーバーが必要です',
 			'performanceOverlay.color' => '色',
 			'performanceOverlay.performance' => 'パフォーマンス',
 			'performanceOverlay.buffer' => 'バッファ',
@@ -6156,6 +6213,13 @@ extension on TranslationsJa {
 			'people.banner.noScenes' => 'この作品からはシーンを作れません。',
 			'people.banner.other' => '別の作品を選ぶ',
 			'people.banner.from' => ({required Object title}) => '「${title}」のシーン',
+			'screensaver.title' => 'スクリーンセーバー',
+			'screensaver.off' => 'オフ',
+			'screensaver.after' => ({required Object minutes}) => '${minutes}分間操作がないとき',
+			'screensaver.start' => '今すぐ開始',
+			'screensaver.startHint' => 'ライブラリのシーンと時刻を表示します。何か操作するまで画面は消えません。',
+			'screensaver.youSaw' => 'さっき映っていた作品',
+			'screensaver.pressOk' => 'OKを押すとこの作品を表示',
 			'opening.title' => 'オープニング',
 			'opening.withSound' => '音声あり',
 			'opening.silent' => '音声なし',

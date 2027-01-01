@@ -34,6 +34,7 @@ class CyclingMediaBackdrop extends StatefulWidget {
     this.alignment = Alignment.center,
     this.rotationInterval = const Duration(seconds: 10),
     this.fadeDuration = const Duration(milliseconds: 280),
+    this.onTurn,
   });
 
   final Object? mediaKey;
@@ -58,6 +59,9 @@ class CyclingMediaBackdrop extends StatefulWidget {
   final Color fallbackColor;
   final Duration rotationInterval;
   final Duration fadeDuration;
+
+  /// Called with the picture that comes next when it is its turn.
+  final ValueChanged<String>? onTurn;
 
   @override
   State<CyclingMediaBackdrop> createState() => _CyclingMediaBackdropState();
@@ -180,6 +184,7 @@ class _CyclingMediaBackdropState extends State<CyclingMediaBackdrop> with Widget
       if (_failedPaths.contains(_rotationPaths[next])) continue;
       if (next == _rotationIndex) return;
       setState(() => _rotationIndex = next);
+      widget.onTurn?.call(_rotationPaths[next]);
       return;
     }
   }

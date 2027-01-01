@@ -340,12 +340,24 @@ class PlaybackSettingsScreen extends StatelessWidget {
         labelText: t.settings.secondsLabel,
         suffixText: t.settings.secondsShort,
       ),
+      SettingSwitchTile(
+        pref: SettingsService.noticeSleep,
+        icon: Symbols.bedtime_rounded,
+        title: t.night.setting,
+        subtitle: t.night.settingDescription,
+      ),
       SettingSelectionTile<SkipMarkerMode>(
         pref: SettingsService.skipIntroMode,
         icon: Symbols.fast_forward_rounded,
         title: t.settings.skipIntroMode,
         subtitleBuilder: (mode) => '${_skipMarkerModeLabel(mode)} · ${_skipIntroModeDescription(mode)}',
         options: SkipMarkerMode.values.map((m) => DialogOption(value: m, title: _skipMarkerModeLabel(m))).toList(),
+      ),
+      SettingSwitchTile(
+        pref: SettingsService.skipIntroByHabit,
+        icon: Symbols.auto_awesome_rounded,
+        title: t.settings.skipIntroByHabit,
+        subtitle: t.settings.skipIntroByHabitDescription,
       ),
       SettingSelectionTile<SkipMarkerMode>(
         pref: SettingsService.skipCreditsMode,

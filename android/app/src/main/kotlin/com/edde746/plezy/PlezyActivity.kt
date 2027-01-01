@@ -12,6 +12,7 @@ import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Process
+import android.os.StatFs
 import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
@@ -488,6 +489,13 @@ class PlezyActivity : FlutterActivity() {
     return if (!bt.isNullOrBlank()) bt else null
   }
 
+  /** Bytes the app can still write where [folder] is, or null where that cannot be told. */
+  private fun getFreeSpace(folder: String?): Long? = try {
+    folder?.let { StatFs(it).availableBytes }
+  } catch (_: IllegalArgumentException) {
+    null
+  }
+
   override fun onCreate(savedInstanceState: Bundle?) {
     // Snapshot the previous process phase before this launch can overwrite it.
     initializeStartupPhaseStore()
@@ -857,6 +865,7 @@ class PlezyActivity : FlutterActivity() {
           val target = BackgroundSettingsTarget.fromId(call.arguments as? String)
           result.success(target != null && BackgroundWorkDiagnostics.openSettings(this, target))
         }
+        "getFreeSpace" -> result.success(getFreeSpace(call.arguments as? String))
         "getPreviousExit" -> handlePreviousExit(result)
         "setStartupPhase" -> queueStartupPhase(call.arguments as? String, result)
         "setRuntimeUiState" -> {

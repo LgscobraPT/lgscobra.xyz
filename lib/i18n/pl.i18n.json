@@ -288,6 +288,8 @@
     "visualEffectsFull": "Pełne",
     "visualEffectsReduced": "Ograniczone",
     "visualEffectsReducedDescription": "Mniej animacji i grafiki o niższej rozdzielczości",
+    "titleLooks": "Każdy tytuł we własnych kolorach",
+    "titleLooksDescription": "Strona filmu, serialu lub anime przejmuje kolory, krój pisma i nastrój tytułu",
     "hideSpoilers": "Ukryj spoilery nieobejrzanych odcinków",
     "hideSpoilersDescription": "Rozmywaj miniatury i opisy nieobejrzanych odcinków",
     "playerBackend": "Mechanizm odtwarzania",
@@ -1097,6 +1099,41 @@
     "renderResolution": "Rozdzielczość renderowania",
     "renderResolutionScreen": "Rozdzielczość ekranu",
     "renderResolutionVideo": "Rozdzielczość wideo"
+  },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
   },
   "mpvConfig": {
     "title": "mpv.conf",
@@ -2631,6 +2668,21 @@
     "subtitleSize": "Rozmiar napisów",
     "subtitleTiming": "Czas napisów"
   },
+  "subtitleVoices": {
+    "title": "Dopasuj do głosów",
+    "hint": "Rozjechane? Naciśnij raz",
+    "working": "Słucham głosów",
+    "stop": "Naciśnij, aby zatrzymać",
+    "done": "Napisy dopasowane",
+    "later": "${time} później. Naciśnij, aby cofnąć",
+    "earlier": "${time} wcześniej. Naciśnij, aby cofnąć",
+    "right": "Już były dobrze",
+    "failed": "Brak wyraźnej zgodności z głosami",
+    "failedHint": "Przesuń je ręcznie",
+    "again": "Już zrobione. Naciśnij, aby powtórzyć",
+    "pictures": "Tylko dla napisów tekstowych",
+    "offline": "Wymaga serwera"
+  },
   "performanceOverlay": {
     "color": "Kolor",
     "performance": "Wydajność",
@@ -3462,11 +3514,35 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Wygaszacz ekranu",
+    "off": "Wyłączony",
+    "after": "Po ${minutes} min bez dotyku",
+    "start": "Uruchom teraz",
+    "startHint": "Sceny z twojej biblioteki i godzina. Ekran pozostaje włączony, dopóki czegoś nie dotkniesz.",
+    "youSaw": "Przed chwilą widać było",
+    "pressOk": "Naciśnij OK, aby zobaczyć ten tytuł"
+  },
   "opening": {
     "title": "Czołówka",
     "withSound": "Z dźwiękiem",
     "silent": "Bez dźwięku",
     "off": "Wyłączona",
     "watch": "Obejrzyj czołówkę"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

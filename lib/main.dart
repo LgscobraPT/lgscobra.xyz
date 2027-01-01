@@ -36,6 +36,7 @@ import 'mixins/mounted_set_state_mixin.dart';
 import 'theme/mono_theme.dart';
 import 'profiles/plex_home_service.dart';
 import 'screens/auth_screen.dart';
+import 'screensaver/screensaver.dart';
 import 'screens/profile/pin_screen.dart';
 import 'screens/profile/profile_switch_screen.dart';
 import 'services/storage_service.dart';
@@ -46,6 +47,7 @@ import 'services/macos_window_service.dart';
 import 'services/native_window_service.dart';
 import 'services/fullscreen_state_manager.dart';
 import 'services/settings_service.dart';
+import 'smart_downloads/smart_downloads.dart';
 import 'services/agent_control_service.dart';
 import 'widgets/agent_control_scope.dart';
 import 'widgets/language_reveal.dart';
@@ -1240,6 +1242,8 @@ FutureOr<SentryEvent?> _beforeSend(SentryEvent event, Hint _) {
 void _registerAppLicenses() {
   _registerShaderLicenses();
   _registerAvatarLicense();
+  _registerLookFontLicenses();
+  _registerSubtitleFontLicenses();
   // iOS covers iPhone, iPad, and Apple TV; mpv-build links SpatialAudioBridge
   // into libmpv there and not on macOS.
   if (Platform.isIOS) _registerSpatialAudioLicenses();
@@ -1250,6 +1254,22 @@ void _registerAvatarLicense() {
   LicenseRegistry.addLicense(() async* {
     final notice = await rootBundle.loadString('assets/licenses/FluentEmoji.txt');
     yield LicenseEntryWithLineBreaks(const ['Fluent Emoji'], notice);
+  });
+}
+
+/// The lettering of title pages in assets/look/fonts.
+void _registerLookFontLicenses() {
+  LicenseRegistry.addLicense(() async* {
+    final notice = await rootBundle.loadString('assets/licenses/LookFonts.txt');
+    yield LicenseEntryWithLineBreaks(const ['Title page fonts'], notice);
+  });
+}
+
+/// The typefaces of the subtitle styles in assets/subtitle_fonts.
+void _registerSubtitleFontLicenses() {
+  LicenseRegistry.addLicense(() async* {
+    final notice = await rootBundle.loadString('assets/licenses/SubtitleFonts.txt');
+    yield LicenseEntryWithLineBreaks(const ['Subtitle styles'], notice);
   });
 }
 
@@ -1448,6 +1468,7 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
       database: _appDatabase,
       storageService: DownloadStorageService.instance,
       clientResolver: _serverManager.resolveDownloadClient,
+      automatic: SmartDownloadsOfAll(() => SettingsService.instanceOrNull?.prefs),
     );
     // Keep the awaitable assigned synchronously, but do not let recovery's
     // Drift/native work compete with SetupScreen's first frame.
@@ -2007,6 +2028,7 @@ class _AppShell extends StatelessWidget {
               return Listener(
                 onPointerDown: (event) {
                   if ((event.buttons & kBackMouseButton) != 0) {
+                    if (Screensaver.wake()) return;
                     unawaited(() async {
                       final rootNavigator = rootNavigatorKey.currentState;
                       if (rootNavigator?.canPop() ?? false) {

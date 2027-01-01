@@ -24,7 +24,9 @@ extension _VideoPlayerCompanionRemoteMethods on VideoPlayerScreenState {
   /// the choice this one started with.
   void _cycleSubtitleTrackNatively() {
     final cycled = _trackManager?.cycleSubtitleTrack();
-    if (cycled != null) _rememberNativeSubtitleSelection(cycled);
+    if (cycled == null) return;
+    _rememberNativeSubtitleSelection(cycled);
+    _noteTrackChosen(subtitle: cycled);
   }
 
   Future<void> _drainSubtitleCycles() async {
@@ -61,5 +63,8 @@ extension _VideoPlayerCompanionRemoteMethods on VideoPlayerScreenState {
     }
   }
 
-  void _cycleAudioTrack() => _trackManager?.cycleAudioTrack();
+  void _cycleAudioTrack() {
+    final cycled = _trackManager?.cycleAudioTrack();
+    if (cycled != null) _noteTrackChosen(audio: cycled);
+  }
 }

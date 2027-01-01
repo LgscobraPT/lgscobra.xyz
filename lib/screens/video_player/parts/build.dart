@@ -171,6 +171,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
     // Cache platform detection to avoid multiple calls
     final isMobile = PlatformDetector.isMobile(context);
     final hideChromeOnMouseExit = !(isMobile && !PlatformDetector.isTV());
+    final lateNext = _episode.showPlayNextDialog ? _lateFinishOfNext() : null;
 
     // Back handling (sheet-close + player exit) is owned by the OverlaySheetHost
     // that wraps this widget — see video_player_screen.dart (canPop/onSystemBack).
@@ -348,6 +349,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                             // ignore: no-empty-block - state update triggers rebuild to reflect shader change
                             onShaderChanged: () => _setPlayerState(() {}),
                             thumbnailDataBuilder: _scrubPreviewSource?.isAvailable == true ? _pictureAt : null,
+                            scenes: _scrubPreviewSource,
                             isLive: widget.isLive,
                             liveChannelName: _live.channelName,
                             captureBuffer: _live.captureBuffer,
@@ -362,6 +364,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                                 : null,
                             toastController: _toastController,
                             pauseScreen: _pauseScreen,
+                            subtitleSync: _subtitleSync,
                           ),
                         ],
                       ),
@@ -377,8 +380,11 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                 cancelFocusNode: _playNextCancelFocusNode,
                 confirmFocusNode: _playNextConfirmFocusNode,
                 chromeController: _chromeController,
-                onCancel: _cancelAutoPlay,
+                onCancel: lateNext == null ? _cancelAutoPlay : () => unawaited(_handleBackButton()),
                 onPlayNext: _playNext,
+                asksIfAwake: _episode.asksIfAwake,
+                lateFinish: lateNext?.finish,
+                pastHour: lateNext?.past,
               ),
               // "Still watching?" overlay (hidden in PiP mode)
               VideoPlayerStillWatchingOverlay(
@@ -389,6 +395,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                 chromeController: _chromeController,
                 onPause: _onStillWatchingPause,
                 onContinue: _onStillWatchingContinue,
+                ended: _endAsksIfAwake ? _currentMetadata : null,
               ),
               // Buffering indicator (also shows during initial load, but not when exiting)
               // Hidden in PiP mode
@@ -396,6 +403,12 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                 isBuffering: _isBuffering,
                 hasFirstFrame: _firstFrame.uiReady,
                 isExiting: _isExiting,
+              ),
+              // Languages just learned (hidden in PiP mode)
+              ValueListenableBuilder<bool>(
+                valueListenable: PipService().isPipActive,
+                builder: (context, isInPip, notice) => isInPip ? const SizedBox.shrink() : notice!,
+                child: HabitNotice(news: _habitNotice),
               ),
               // Watch Together overlays (isolated from video surface repaints)
               const VideoPlayerWatchTogetherOverlays(),

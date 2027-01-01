@@ -115,17 +115,26 @@ abstract final class _Mesh {
 
 /// Reads the colours of a still, for pages that show no film.
 Future<LightField?> lightOf(ImageProvider still) async {
-  const columns = 8;
-  const rows = 5;
+  final read = await pixelsOf(still, width: 8, height: 5);
+  return read == null ? null : LightField.fromBytes(read.pixels, columns: read.width, rows: read.height, step: 4);
+}
+
+/// The colours of a still, made small: red, green, blue and alpha of each
+/// field, row by row. Null for a picture that does not load.
+Future<({Uint8List pixels, int width, int height})?> pixelsOf(
+  ImageProvider still, {
+  required int width,
+  required int height,
+}) async {
   // One size after another is not possible.
   final source = still is ResizeImage ? still.imageProvider : still;
-  final stream = ResizeImage(source, width: columns, height: rows).resolve(ImageConfiguration.empty);
+  final stream = ResizeImage(source, width: width, height: height).resolve(ImageConfiguration.empty);
   final image = await _firstFrameOf(stream);
   if (image == null) return null;
   try {
     final bytes = await image.toByteData();
     if (bytes == null || bytes.lengthInBytes < image.width * image.height * 4) return null;
-    return LightField.fromBytes(bytes.buffer.asUint8List(), columns: image.width, rows: image.height, step: 4);
+    return (pixels: bytes.buffer.asUint8List(), width: image.width, height: image.height);
   } finally {
     image.dispose();
   }

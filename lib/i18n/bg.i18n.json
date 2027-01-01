@@ -288,6 +288,8 @@
     "visualEffectsFull": "Всички",
     "visualEffectsReduced": "Намалени",
     "visualEffectsReducedDescription": "По-малко анимации и изображения с по-ниска резолюция",
+    "titleLooks": "Всяко заглавие в своите цветове",
+    "titleLooksDescription": "Страницата на филм, сериал или аниме взема цветовете, шрифта и настроението на заглавието",
     "hideSpoilers": "Скривай спойлери за негледани епизоди",
     "hideSpoilersDescription": "Замазвай миниатюри и описания за негледани епизоди",
     "playerBackend": "Система за възпроизвеждане",
@@ -1089,6 +1091,41 @@
     "renderResolution": "Резолюция на изобразяване",
     "renderResolutionScreen": "Резолюция на екрана",
     "renderResolutionVideo": "Резолюция на видеото"
+  },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
   },
   "mpvConfig": {
     "title": "mpv.conf",
@@ -2581,6 +2618,21 @@
     "subtitleSize": "Размер на субтитрите",
     "subtitleTiming": "Време на субтитрите"
   },
+  "subtitleVoices": {
+    "title": "Нагласи по гласовете",
+    "hint": "Разминават се? Натисни веднъж",
+    "working": "Слушам гласовете",
+    "stop": "Натисни за спиране",
+    "done": "Субтитрите са нагласени",
+    "later": "${time} по-късно. Натисни за отмяна",
+    "earlier": "${time} по-рано. Натисни за отмяна",
+    "right": "Вече бяха наред",
+    "failed": "Няма ясно съвпадение с гласовете",
+    "failedHint": "Премести ги на ръка",
+    "again": "Вече направено. Натисни за повторение",
+    "pictures": "Само за текстови субтитри",
+    "offline": "Нужен е сървърът"
+  },
   "performanceOverlay": {
     "color": "Цвят",
     "performance": "Производителност",
@@ -3364,11 +3416,35 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Скрийнсейвър",
+    "off": "Изключен",
+    "after": "След ${minutes} мин без докосване",
+    "start": "Стартирай сега",
+    "startHint": "Сцени от твоята библиотека и часът. Екранът остава включен, докато не докоснеш нещо.",
+    "youSaw": "Току-що гледаше",
+    "pressOk": "Натисни OK, за да видиш заглавието"
+  },
   "opening": {
     "title": "Начална анимация",
     "withSound": "Със звук",
     "silent": "Без звук",
     "off": "Изключена",
     "watch": "Гледай началната анимация"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

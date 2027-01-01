@@ -88,6 +88,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$nl shaders = _Translations$shaders$nl._(_root);
 	@override late final _Translations$companionRemote$nl companionRemote = _Translations$companionRemote$nl._(_root);
 	@override late final _Translations$videoSettings$nl videoSettings = _Translations$videoSettings$nl._(_root);
+	@override late final _Translations$subtitleVoices$nl subtitleVoices = _Translations$subtitleVoices$nl._(_root);
 	@override late final _Translations$performanceOverlay$nl performanceOverlay = _Translations$performanceOverlay$nl._(_root);
 	@override late final _Translations$externalPlayer$nl externalPlayer = _Translations$externalPlayer$nl._(_root);
 	@override late final _Translations$metadataEdit$nl metadataEdit = _Translations$metadataEdit$nl._(_root);
@@ -102,6 +103,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$nl swipe = _Translations$swipe$nl._(_root);
 	@override late final _Translations$finishLine$nl finishLine = _Translations$finishLine$nl._(_root);
 	@override late final _Translations$people$nl people = _Translations$people$nl._(_root);
+	@override late final _Translations$screensaver$nl screensaver = _Translations$screensaver$nl._(_root);
 	@override late final _Translations$opening$nl opening = _Translations$opening$nl._(_root);
 }
 
@@ -383,6 +385,8 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Volledig';
 	@override String get visualEffectsReduced => 'Verminderd';
 	@override String get visualEffectsReducedDescription => 'Minder animaties en illustraties met lagere resolutie';
+	@override String get titleLooks => 'Elke titel in eigen kleuren';
+	@override String get titleLooksDescription => 'De pagina van een film, serie of anime krijgt de kleuren, letters en sfeer van de titel';
 	@override String get hideSpoilers => 'Spoilers voor ongekeken afleveringen verbergen';
 	@override String get hideSpoilersDescription => 'Vervaag miniaturen en beschrijvingen van ongekeken afleveringen';
 	@override String get playerBackend => 'Afspeelbackend';
@@ -2205,6 +2209,28 @@ class _Translations$videoSettings$nl extends Translations$videoSettings$en {
 	@override String get subtitleTiming => 'Timing ondertitels';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$nl extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Gelijkzetten met de stemmen';
+	@override String get hint => 'Loopt het niet gelijk? Druk één keer';
+	@override String get working => 'Luistert naar de stemmen';
+	@override String get stop => 'Druk om te stoppen';
+	@override String get done => 'Ondertitels gelijkgezet';
+	@override String later({required Object time}) => '${time} later. Druk voor ongedaan maken';
+	@override String earlier({required Object time}) => '${time} eerder. Druk voor ongedaan maken';
+	@override String get right => 'Ze liepen al gelijk';
+	@override String get failed => 'Geen duidelijke match met de stemmen';
+	@override String get failedHint => 'Verschuif ze met de hand';
+	@override String get again => 'Al gedaan. Druk om te herhalen';
+	@override String get pictures => 'Alleen voor tekstondertitels';
+	@override String get offline => 'Heeft de server nodig';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$nl extends Translations$performanceOverlay$en {
 	_Translations$performanceOverlay$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -2692,6 +2718,22 @@ class _Translations$people$nl extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$nl banner = _Translations$people$banner$nl._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$nl extends Translations$screensaver$en {
+	_Translations$screensaver$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Schermbeveiliging';
+	@override String get off => 'Uit';
+	@override String after({required Object minutes}) => 'Na ${minutes} min zonder aanraking';
+	@override String get start => 'Nu starten';
+	@override String get startHint => 'Scènes uit je bibliotheek en de tijd. Het scherm blijft aan tot je iets aanraakt.';
+	@override String get youSaw => 'Je zag net';
+	@override String get pressOk => 'Druk op OK om deze titel te bekijken';
 }
 
 // Path: opening
@@ -3945,6 +3987,8 @@ extension on TranslationsNl {
 			'settings.visualEffectsFull' => 'Volledig',
 			'settings.visualEffectsReduced' => 'Verminderd',
 			'settings.visualEffectsReducedDescription' => 'Minder animaties en illustraties met lagere resolutie',
+			'settings.titleLooks' => 'Elke titel in eigen kleuren',
+			'settings.titleLooksDescription' => 'De pagina van een film, serie of anime krijgt de kleuren, letters en sfeer van de titel',
 			'settings.hideSpoilers' => 'Spoilers voor ongekeken afleveringen verbergen',
 			'settings.hideSpoilersDescription' => 'Vervaag miniaturen en beschrijvingen van ongekeken afleveringen',
 			'settings.playerBackend' => 'Afspeelbackend',
@@ -4215,10 +4259,10 @@ extension on TranslationsNl {
 			'themeEditor.locked' => 'Ontgrendelen met het Thema- en iconenpakket',
 			'themeEditor.savedLocked' => 'Opgeslagen — wordt ontgrendeld met het Thema- en iconenpakket',
 			'themeEditor.title' => 'Aangepast thema',
-			'themeEditor.startFrom' => 'Beginnen vanaf',
-			'themeEditor.startFromDescription' => 'Kopieer alle kleuren van een ander thema',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Beginnen vanaf',
+			'themeEditor.startFromDescription' => 'Kopieer alle kleuren van een ander thema',
 			'themeEditor.colors' => 'Kleuren',
 			'themeEditor.preview' => 'Voorbeeld',
 			'themeEditor.slots.bg' => 'Achtergrond',
@@ -4729,10 +4773,10 @@ extension on TranslationsNl {
 			'profiles.plexHomeAccount' => 'Plex Home-account',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-account: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
-			'profiles.connectionDefault' => 'Standaard',
-			'profiles.connectionAs' => ({required Object displayName}) => 'als ${displayName}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'Standaard',
+			'profiles.connectionAs' => ({required Object displayName}) => 'als ${displayName}',
 			'profiles.makeDefault' => 'Als standaard instellen',
 			'profiles.removeConnection' => 'Verwijderen',
 			'profiles.profileRenamed' => 'Profiel hernoemd.',
@@ -5243,10 +5287,10 @@ extension on TranslationsNl {
 			'liveTv.evening' => 'Avond',
 			'liveTv.lateNight' => 'Late avond',
 			'liveTv.whatsOn' => 'Nu op tv',
-			'liveTv.watchChannel' => 'Kanaal bekijken',
-			'liveTv.favorites' => 'Favorieten',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Kanaal bekijken',
+			'liveTv.favorites' => 'Favorieten',
 			'liveTv.reorderFavorites' => 'Favorieten herordenen',
 			'liveTv.noFavoriteChannels' => 'Geen favoriete zenders',
 			'liveTv.noFavoriteChannelsHint' => 'Toon alle zenders en houd daarna een zender ingedrukt om deze aan je favorieten toe te voegen.',
@@ -5757,10 +5801,10 @@ extension on TranslationsNl {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Surround',
-			'videoSettings.audioOutputSpatial' => 'Ruimtelijke audio',
-			'videoSettings.audioOutputStereo' => 'Stereo',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Ruimtelijke audio',
+			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Volume normaliseren',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Decodeert audio naar PCM; doorvoer is uit zolang dit aan staat',
 			'videoSettings.on' => 'Aan',
@@ -5773,6 +5817,19 @@ extension on TranslationsNl {
 			'videoSettings.fill' => 'Vullen',
 			'videoSettings.subtitleSize' => 'Ondertitelgrootte',
 			'videoSettings.subtitleTiming' => 'Timing ondertitels',
+			'subtitleVoices.title' => 'Gelijkzetten met de stemmen',
+			'subtitleVoices.hint' => 'Loopt het niet gelijk? Druk één keer',
+			'subtitleVoices.working' => 'Luistert naar de stemmen',
+			'subtitleVoices.stop' => 'Druk om te stoppen',
+			'subtitleVoices.done' => 'Ondertitels gelijkgezet',
+			'subtitleVoices.later' => ({required Object time}) => '${time} later. Druk voor ongedaan maken',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} eerder. Druk voor ongedaan maken',
+			'subtitleVoices.right' => 'Ze liepen al gelijk',
+			'subtitleVoices.failed' => 'Geen duidelijke match met de stemmen',
+			'subtitleVoices.failedHint' => 'Verschuif ze met de hand',
+			'subtitleVoices.again' => 'Al gedaan. Druk om te herhalen',
+			'subtitleVoices.pictures' => 'Alleen voor tekstondertitels',
+			'subtitleVoices.offline' => 'Heeft de server nodig',
 			'performanceOverlay.color' => 'Kleur',
 			'performanceOverlay.performance' => 'Prestaties',
 			'performanceOverlay.buffer' => 'Buffer',
@@ -6173,6 +6230,13 @@ extension on TranslationsNl {
 			'people.banner.noScenes' => 'Van deze titel kunnen geen scènes worden gemaakt.',
 			'people.banner.other' => 'Andere titel kiezen',
 			'people.banner.from' => ({required Object title}) => 'Scène uit ${title}',
+			'screensaver.title' => 'Schermbeveiliging',
+			'screensaver.off' => 'Uit',
+			'screensaver.after' => ({required Object minutes}) => 'Na ${minutes} min zonder aanraking',
+			'screensaver.start' => 'Nu starten',
+			'screensaver.startHint' => 'Scènes uit je bibliotheek en de tijd. Het scherm blijft aan tot je iets aanraakt.',
+			'screensaver.youSaw' => 'Je zag net',
+			'screensaver.pressOk' => 'Druk op OK om deze titel te bekijken',
 			'opening.title' => 'Opening',
 			'opening.withSound' => 'Met geluid',
 			'opening.silent' => 'Zonder geluid',

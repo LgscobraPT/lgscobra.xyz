@@ -17,6 +17,7 @@ import '../models/mpv_config_models.dart';
 import '../models/player_setting_scope.dart';
 import '../models/external_player_models.dart';
 import '../utils/language_codes.dart';
+import '../calendar/airing.dart';
 import 'base_shared_preferences_service.dart';
 import 'sensitive_prefs.dart';
 import 'device_performance.dart';
@@ -35,9 +36,11 @@ export 'base_shared_preferences_service.dart'
         JsonPref;
 import '../models/audio_channel_limit.dart';
 import '../models/audio_quality_preset.dart';
+import '../models/subtitle_style.dart';
 import '../models/transcode_quality_preset.dart';
 import '../navigation/navigation_tabs.dart';
 import '../opening/opening_mode.dart';
+import '../screensaver/screensaver_wait.dart';
 import '../utils/platform_detector.dart';
 import 'trackers/tracker_constants.dart';
 import '../profiles/profile.dart';
@@ -699,6 +702,20 @@ class SettingsService extends BaseSharedPreferencesService {
   static const subtitleBold = BoolPref('subtitle_bold');
   static const subtitleItalic = BoolPref('subtitle_italic');
 
+  /// The style from the gallery that the look above started from. It also
+  /// decides what cannot be set by hand, such as the typeface.
+  static const subtitleStyle = EnumPref<SubtitleStyle>(
+    'subtitle_style',
+    values: SubtitleStyle.values,
+    defaultValue: SubtitleStyle.classic,
+  );
+
+  /// Whether that style also goes on subtitles that bring a look of their own.
+  static const subtitleStyleOnStyled = BoolPref('subtitle_style_on_styled', defaultValue: true);
+
+  /// The look the viewer made by hand, kept while another style is on.
+  static const subtitleOwnLook = NullableStringPref('subtitle_own_look');
+
   /// Allow MPV text subtitles to use space outside the video rectangle.
   /// Authored ASS placement remains controlled by its existing styling rules.
   static const subtitleUseMargins = BoolPref('subtitle_use_margins', defaultValue: true);
@@ -719,6 +736,10 @@ class SettingsService extends BaseSharedPreferencesService {
   /// Episode advance follows the server's per-episode audio/subtitle
   /// selections instead of carrying the current choice over (#1717).
   static const followServerTrackSelections = BoolPref('follow_server_track_selections');
+
+  /// Titles start in the languages chosen in others of their kind, see
+  /// `TrackHabits`.
+  static const learnTrackHabits = BoolPref('learn_track_habits', defaultValue: true);
   static const showChapterMarkersOnTimeline = BoolPref('show_chapter_markers_on_timeline', defaultValue: true);
 
   /// On with a mouse, where the picture is the largest pause button there is.
@@ -735,11 +756,19 @@ class SettingsService extends BaseSharedPreferencesService {
   /// with what they stopped at.
   static const handoff = BoolPref('carry_on_elsewhere', defaultValue: true);
 
+  /// Stops at night when nobody has touched anything for a few episodes, and
+  /// helps to find the last scene they remember.
+  static const noticeSleep = BoolPref('notice_sleep', defaultValue: true);
+
   /// When the viewer wants to stop for the day, in minutes after midnight.
   /// Below zero there is no such hour.
   static const pauseStopAt = IntPref('pause_stop_at', defaultValue: -1);
   static const skipIntroMode = _SkipMarkerModePref('skip_intro_mode', legacyKey: _legacyAutoSkipIntroKey);
   static const skipCreditsMode = _SkipMarkerModePref('skip_credits_mode', legacyKey: _legacyAutoSkipCreditsKey);
+
+  /// Skips the intros of a series once the viewer always does, except for a new
+  /// one (see IntroGuide). Counts while [skipIntroMode] shows the button.
+  static const skipIntroByHabit = BoolPref('skip_intro_by_habit', defaultValue: true);
 
   /// Previous format-v1 boolean representations of enum preferences, keyed by
   /// the old key. Shared by the typed migration, reset, and the portable
@@ -757,6 +786,9 @@ class SettingsService extends BaseSharedPreferencesService {
   static const creditsPattern = StringPref('credits_pattern', defaultValue: defaultCreditsPattern);
   static const customDownloadPathType = NullableStringPref('custom_download_path_type');
   static const downloadOnWifiOnly = BoolPref('download_on_wifi_only');
+
+  /// Whether Downloads still offers the smart downloads while they are off.
+  static const smartDownloadsOffer = BoolPref('smart_downloads_offer', defaultValue: true);
   static const autoRemoveWatchedDownloads = BoolPref('auto_remove_watched_downloads');
 
   /// Set once the user has seen the pre-flight "background downloads are
@@ -909,6 +941,13 @@ class SettingsService extends BaseSharedPreferencesService {
     defaultValue: OpeningMode.withSound,
   );
 
+  /// Pictures of the library when nobody touches the app, see lib/screensaver/.
+  static const screensaver = EnumPref<ScreensaverWait>(
+    'screensaver',
+    values: ScreensaverWait.values,
+    defaultValue: ScreensaverWait.three,
+  );
+
   /// Whether the Explore tab (Plex Discover / tracker catalog rows) is shown
   /// at all. UI-only: catalog sources stay connected so watchlist surfaces
   /// keep working while the tab is hidden.
@@ -929,6 +968,10 @@ class SettingsService extends BaseSharedPreferencesService {
   /// Blurs the pictures and the stories of episodes not watched yet, until
   /// someone points at them. See SpoilerVeil.
   static const hideSpoilers = BoolPref('hide_spoilers', defaultValue: true);
+
+  /// Whether the page of a title takes its colours and its mood from the title.
+  /// See TitleLookScope.
+  static const titleLooks = BoolPref('title_looks', defaultValue: true);
   static const showNavBarLabels = BoolPref('show_nav_bar_labels', defaultValue: true);
   static const globalShaderPreset = StringPref('global_shader_preset', defaultValue: 'none');
   static const requireProfileSelectionOnOpen = BoolPref('require_profile_selection_on_open', defaultValue: true);
@@ -986,6 +1029,14 @@ class SettingsService extends BaseSharedPreferencesService {
 
   /// Series whose missing seasons nobody wants, by their number at TMDB.
   static const seriesLeftOut = StringListPref('missing_seasons_left_out');
+
+  /// Whose clock the release calendar goes by, and whether it shows a month.
+  static const calendarClock = EnumPref<CalendarClock>(
+    'calendar_clock',
+    values: CalendarClock.values,
+    defaultValue: CalendarClock.japan,
+  );
+  static const calendarByMonth = BoolPref('calendar_by_month');
 
   static NullableStringPref recentRoomsForProfile(String profileId) {
     if (profileId.trim().isEmpty) {
@@ -1115,6 +1166,15 @@ class SettingsService extends BaseSharedPreferencesService {
   /// [ScopedPlayerPrefs]: property id → scope key → `{'v': value, 't': ms}`.
   static final scopedPlayerPrefValues = JsonPref<Map<String, dynamic>>(
     'scoped_player_pref_values',
+    defaultValue: const {},
+    encode: json.encode,
+    decode: (raw) => Map<String, dynamic>.from(raw as Map),
+  );
+
+  /// How the subtitles of each file were lined up with the voices, managed by
+  /// [SubtitleFitStore].
+  static final subtitleFits = JsonPref<Map<String, dynamic>>(
+    'subtitle_fits',
     defaultValue: const {},
     encode: json.encode,
     decode: (raw) => Map<String, dynamic>.from(raw as Map),
@@ -1565,8 +1625,12 @@ class SettingsService extends BaseSharedPreferencesService {
     subtitleBorderColor,
     subtitleBackgroundColor,
     subtitleBackgroundOpacity,
+    subtitleStyle,
+    subtitleStyleOnStyled,
+    subtitleOwnLook,
     rememberTrackSelections,
     followServerTrackSelections,
+    learnTrackHabits,
     downloadOnWifiOnly,
     backgroundDownloadWarningAcknowledged,
     downloadIncludeSpecials,
@@ -1599,6 +1663,7 @@ class SettingsService extends BaseSharedPreferencesService {
     useExoPlayer,
     startupSection,
     openingMode,
+    screensaver,
     showExploreTab,
     alwaysKeepSidebarOpen,
     librariesSectionExpanded,
@@ -1607,6 +1672,7 @@ class SettingsService extends BaseSharedPreferencesService {
     showEpisodeNumberOnCards,
     showSeasonPostersOnTabs,
     hideSpoilers,
+    titleLooks,
     showNavBarLabels,
     globalShaderPreset,
     requireProfileSelectionOnOpen,
@@ -1634,6 +1700,7 @@ class SettingsService extends BaseSharedPreferencesService {
     videoZoomScope,
     syncOffsetScope,
     scopedPlayerPrefValues,
+    subtitleFits,
     themeMode,
     customThemePalette,
     videoPlayerNavigationEnabled,
@@ -1669,8 +1736,10 @@ class SettingsService extends BaseSharedPreferencesService {
     clickVideoTogglesPlayback,
     pauseScreen,
     handoff,
+    noticeSleep,
     pauseStopAt,
     skipIntroMode,
+    skipIntroByHabit,
     skipCreditsMode,
     forceSkipMarkerFallback,
     autoSkipDelay,
@@ -1722,6 +1791,7 @@ class SettingsService extends BaseSharedPreferencesService {
     for (final pref in [..._resetAndPortablePrefs, ..._portableOnlyPrefs])
       if (pref != backgroundDownloadWarningAcknowledged &&
           pref != scopedPlayerPrefValues &&
+          pref != subtitleFits &&
           pref != keyboardHotkeys &&
           pref != globalShaderPreset)
         pref,

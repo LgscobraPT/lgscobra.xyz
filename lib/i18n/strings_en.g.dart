@@ -63,6 +63,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$videoControls$en videoControls = Translations$videoControls$en.internal(_root);
 	late final Translations$messages$en messages = Translations$messages$en.internal(_root);
 	late final Translations$subtitlingStyling$en subtitlingStyling = Translations$subtitlingStyling$en.internal(_root);
+	late final Translations$subtitleStyles$en subtitleStyles = Translations$subtitleStyles$en.internal(_root);
 	late final Translations$mpvConfig$en mpvConfig = Translations$mpvConfig$en.internal(_root);
 	late final Translations$dialog$en dialog = Translations$dialog$en.internal(_root);
 	late final Translations$profiles$en profiles = Translations$profiles$en.internal(_root);
@@ -83,6 +84,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$requests$en requests = Translations$requests$en.internal(_root);
 	late final Translations$missingSeasons$en missingSeasons = Translations$missingSeasons$en.internal(_root);
 	late final Translations$alerts$en alerts = Translations$alerts$en.internal(_root);
+	late final Translations$calendar$en calendar = Translations$calendar$en.internal(_root);
 	late final Translations$liveTv$en liveTv = Translations$liveTv$en.internal(_root);
 	late final Translations$collections$en collections = Translations$collections$en.internal(_root);
 	late final Translations$playlists$en playlists = Translations$playlists$en.internal(_root);
@@ -92,6 +94,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$shaders$en shaders = Translations$shaders$en.internal(_root);
 	late final Translations$companionRemote$en companionRemote = Translations$companionRemote$en.internal(_root);
 	late final Translations$videoSettings$en videoSettings = Translations$videoSettings$en.internal(_root);
+	late final Translations$subtitleVoices$en subtitleVoices = Translations$subtitleVoices$en.internal(_root);
 	late final Translations$performanceOverlay$en performanceOverlay = Translations$performanceOverlay$en.internal(_root);
 	late final Translations$externalPlayer$en externalPlayer = Translations$externalPlayer$en.internal(_root);
 	late final Translations$metadataEdit$en metadataEdit = Translations$metadataEdit$en.internal(_root);
@@ -110,8 +113,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$finishLine$en finishLine = Translations$finishLine$en.internal(_root);
 	late final Translations$people$en people = Translations$people$en.internal(_root);
 	late final Translations$badges$en badges = Translations$badges$en.internal(_root);
+	late final Translations$screensaver$en screensaver = Translations$screensaver$en.internal(_root);
 	late final Translations$opening$en opening = Translations$opening$en.internal(_root);
 	late final Translations$handoff$en handoff = Translations$handoff$en.internal(_root);
+	late final Translations$trackHabits$en trackHabits = Translations$trackHabits$en.internal(_root);
+	late final Translations$night$en night = Translations$night$en.internal(_root);
+	late final Translations$smartDownloads$en smartDownloads = Translations$smartDownloads$en.internal(_root);
 }
 
 // Path: cinema
@@ -835,6 +842,12 @@ class Translations$settings$en {
 	/// en: 'Fewer animations and lower-resolution artwork'
 	String get visualEffectsReducedDescription => 'Fewer animations and lower-resolution artwork';
 
+	/// en: 'Each title in its own colors'
+	String get titleLooks => 'Each title in its own colors';
+
+	/// en: 'The page of a movie, series or anime takes its colors, lettering and mood from the title'
+	String get titleLooksDescription => 'The page of a movie, series or anime takes its colors, lettering and mood from the title';
+
 	/// en: 'Hide Spoilers for Unwatched Episodes'
 	String get hideSpoilers => 'Hide Spoilers for Unwatched Episodes';
 
@@ -1134,6 +1147,12 @@ class Translations$settings$en {
 
 	/// en: 'Skip intros automatically after the delay below'
 	String get skipIntroModeAutoDescription => 'Skip intros automatically after the delay below';
+
+	/// en: 'Skip Intros You Always Skip'
+	String get skipIntroByHabit => 'Skip Intros You Always Skip';
+
+	/// en: 'Skip the intro of a series twice in a row and the app does it from then on. A new intro still plays the first time.'
+	String get skipIntroByHabitDescription => 'Skip the intro of a series twice in a row and the app does it from then on. A new intro still plays the first time.';
 
 	/// en: 'Skip Credits'
 	String get skipCreditsMode => 'Skip Credits';
@@ -2699,6 +2718,15 @@ class Translations$videoControls$en {
 	/// en: 'Skip Intro'
 	String get skipIntro => 'Skip Intro';
 
+	/// en: 'Intro skipped'
+	String get introSkipped => 'Intro skipped';
+
+	/// en: 'Watch it'
+	String get watchIntro => 'Watch it';
+
+	/// en: 'New intro'
+	String get newIntro => 'New intro';
+
 	/// en: 'Skip Credits'
 	String get skipCredits => 'Skip Credits';
 
@@ -3022,6 +3050,33 @@ class Translations$subtitlingStyling$en {
 
 	/// en: 'Video resolution'
 	String get renderResolutionVideo => 'Video resolution';
+}
+
+// Path: subtitleStyles
+class Translations$subtitleStyles$en {
+	Translations$subtitleStyles$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Subtitle style'
+	String get title => 'Subtitle style';
+
+	/// en: 'Yours'
+	String get own => 'Yours';
+
+	/// en: 'Also on styled subtitles'
+	String get onStyled => 'Also on styled subtitles';
+
+	/// en: 'Many anime subtitles bring a look of their own. Signs and songs keep theirs either way.'
+	String get onStyledDescription => 'Many anime subtitles bring a look of their own. Signs and songs keep theirs either way.';
+
+	/// en: 'This is how everyone will speak in whatever you watch.'
+	String get example => 'This is how everyone will speak\nin whatever you watch.';
+
+	late final Translations$subtitleStyles$names$en names = Translations$subtitleStyles$names$en.internal(_root);
+	late final Translations$subtitleStyles$samples$en samples = Translations$subtitleStyles$samples$en.internal(_root);
 }
 
 // Path: mpvConfig
@@ -4686,6 +4741,153 @@ class Translations$alerts$en {
 	String get settingDescription => 'Tells you when a series or anime on your watchlist gets a new episode';
 }
 
+// Path: calendar
+class Translations$calendar$en {
+	Translations$calendar$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Calendar'
+	String get title => 'Calendar';
+
+	/// en: 'The days new episodes first air in Japan'
+	String get intro => 'The days new episodes first air in Japan';
+
+	/// en: 'My anime'
+	String get mine => 'My anime';
+
+	/// en: 'All anime'
+	String get everything => 'All anime';
+
+	/// en: 'Week'
+	String get week => 'Week';
+
+	/// en: 'Month'
+	String get month => 'Month';
+
+	/// en: 'Japan time'
+	String get japanTime => 'Japan time';
+
+	/// en: 'Japan'
+	String get japan => 'Japan';
+
+	/// en: 'My time'
+	String get myTime => 'My time';
+
+	/// en: 'Today'
+	String get today => 'Today';
+
+	/// en: 'Earlier'
+	String get earlier => 'Earlier';
+
+	/// en: 'Later'
+	String get later => 'Later';
+
+	/// en: 'Episode ${n}'
+	String episode({required Object n}) => 'Episode ${n}';
+
+	/// en: 'Ep. ${n}'
+	String episodeShort({required Object n}) => 'Ep. ${n}';
+
+	/// en: 'Episodes ${a} to ${b}'
+	String episodes({required Object a, required Object b}) => 'Episodes ${a} to ${b}';
+
+	/// en: 'In cinemas'
+	String get film => 'In cinemas';
+
+	/// en: 'First episode'
+	String get first => 'First episode';
+
+	/// en: 'Last episode'
+	String get last => 'Last episode';
+
+	/// en: '${when} for you'
+	String forYou({required Object when}) => '${when} for you';
+
+	/// en: '${when} in Japan'
+	String inJapan({required Object when}) => '${when} in Japan';
+
+	/// en: 'in ${time}'
+	String isIn({required Object time}) => 'in ${time}';
+
+	/// en: 'any moment now'
+	String get now => 'any moment now';
+
+	/// en: 'Next episode'
+	String get next => 'Next episode';
+
+	/// en: 'Next in cinemas'
+	String get nextFilm => 'Next in cinemas';
+
+	/// en: 'On the server'
+	String get onServer => 'On the server';
+
+	/// en: 'Not on the server yet'
+	String get notYet => 'Not on the server yet';
+
+	/// en: 'Coming later'
+	String get coming => 'Coming later';
+
+	/// en: 'No date yet'
+	String get noDate => 'No date yet';
+
+	/// en: 'Back ${date}'
+	String back({required Object date}) => 'Back ${date}';
+
+	/// en: 'Follow'
+	String get follow => 'Follow';
+
+	/// en: 'Following'
+	String get following => 'Following';
+
+	/// en: 'Anime you follow are kept on your watchlist.'
+	String get followHint => 'Anime you follow are kept on your watchlist.';
+
+	/// en: '${title} is on your calendar and your watchlist.'
+	String followed({required Object title}) => '${title} is on your calendar and your watchlist.';
+
+	/// en: '${title} is off your calendar and your watchlist.'
+	String unfollowed({required Object title}) => '${title} is off your calendar and your watchlist.';
+
+	/// en: 'No anime on your calendar yet'
+	String get empty => 'No anime on your calendar yet';
+
+	/// en: 'Every anime on your watchlist shows up here on the day it first airs in Japan. Pick some from everything that is on right now.'
+	String get emptyMessage => 'Every anime on your watchlist shows up here on the day it first airs in Japan. Pick some from everything that is on right now.';
+
+	/// en: 'See all anime'
+	String get pick => 'See all anime';
+
+	/// en: 'None of your anime has an episode this week'
+	String get quietWeek => 'None of your anime has an episode this week';
+
+	/// en: 'Earlier this week'
+	String get earlierThisWeek => 'Earlier this week';
+
+	/// en: 'None of your anime today'
+	String get quietToday => 'None of your anime today';
+
+	/// en: 'Nothing airs on this day'
+	String get quietDay => 'Nothing airs on this day';
+
+	/// en: 'Airing now and already on your server'
+	String get alsoOnServer => 'Airing now and already on your server';
+
+	/// en: 'The release dates could not be loaded'
+	String get failed => 'The release dates could not be loaded';
+
+	/// en: 'Open the week of ${date}'
+	String openDay({required Object date}) => 'Open the week of ${date}';
+
+	/// en: '${n} more'
+	String more({required Object n}) => '${n} more';
+
+	/// en: 'Release dates from AniList'
+	String get credit => 'Release dates from AniList';
+}
+
 // Path: liveTv
 class Translations$liveTv$en {
 	Translations$liveTv$en.internal(this._root);
@@ -6110,6 +6312,54 @@ class Translations$videoSettings$en {
 
 	/// en: 'Subtitle timing'
 	String get subtitleTiming => 'Subtitle timing';
+}
+
+// Path: subtitleVoices
+class Translations$subtitleVoices$en {
+	Translations$subtitleVoices$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Line up with the voices'
+	String get title => 'Line up with the voices';
+
+	/// en: 'Out of sync? Press once'
+	String get hint => 'Out of sync? Press once';
+
+	/// en: 'Listening to the voices'
+	String get working => 'Listening to the voices';
+
+	/// en: 'Press to stop'
+	String get stop => 'Press to stop';
+
+	/// en: 'Subtitles lined up'
+	String get done => 'Subtitles lined up';
+
+	/// en: '${time} later. Press to undo'
+	String later({required Object time}) => '${time} later. Press to undo';
+
+	/// en: '${time} earlier. Press to undo'
+	String earlier({required Object time}) => '${time} earlier. Press to undo';
+
+	/// en: 'They were already right'
+	String get right => 'They were already right';
+
+	/// en: 'No clear match with the voices'
+	String get failed => 'No clear match with the voices';
+
+	/// en: 'Move them by hand instead'
+	String get failedHint => 'Move them by hand instead';
+
+	/// en: 'Done before. Press to do it again'
+	String get again => 'Done before. Press to do it again';
+
+	/// en: 'Only for text subtitles'
+	String get pictures => 'Only for text subtitles';
+
+	/// en: 'Needs the server'
+	String get offline => 'Needs the server';
 }
 
 // Path: performanceOverlay
@@ -7875,6 +8125,36 @@ class Translations$badges$en {
 	late final Translations$badges$hidingFromTheFamily$en hidingFromTheFamily = Translations$badges$hidingFromTheFamily$en.internal(_root);
 }
 
+// Path: screensaver
+class Translations$screensaver$en {
+	Translations$screensaver$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Screensaver'
+	String get title => 'Screensaver';
+
+	/// en: 'Off'
+	String get off => 'Off';
+
+	/// en: 'After ${minutes} min without a touch'
+	String after({required Object minutes}) => 'After ${minutes} min without a touch';
+
+	/// en: 'Start it now'
+	String get start => 'Start it now';
+
+	/// en: 'Scenes from your library and the time. The screen stays on until you touch something.'
+	String get startHint => 'Scenes from your library and the time. The screen stays on until you touch something.';
+
+	/// en: 'You were just looking at'
+	String get youSaw => 'You were just looking at';
+
+	/// en: 'Press OK to see this title'
+	String get pressOk => 'Press OK to see this title';
+}
+
 // Path: opening
 class Translations$opening$en {
 	Translations$opening$en.internal(this._root);
@@ -7935,6 +8215,283 @@ class Translations$handoff$en {
 	String get settingDescription => 'Stop on one device, and the next one you open offers to go on from the same second.';
 
 	late final Translations$handoff$where$en where = Translations$handoff$where$en.internal(_root);
+}
+
+// Path: trackHabits
+class Translations$trackHabits$en {
+	Translations$trackHabits$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Dub or sub'
+	String get title => 'Dub or sub';
+
+	/// en: 'The languages anime, movies and series start in.'
+	String get settingDescription => 'The languages anime, movies and series start in.';
+
+	/// en: 'Pick a language while you watch, and the next title of that kind starts the same way.'
+	String get intro => 'Pick a language while you watch, and the next title of that kind starts the same way.';
+
+	/// en: 'Remember each kind of title'
+	String get learn => 'Remember each kind of title';
+
+	/// en: 'Only the sound and subtitles you press yourself count.'
+	String get learnDescription => 'Only the sound and subtitles you press yourself count.';
+
+	/// en: 'Waits while “${setting}” is off.'
+	String needs({required Object setting}) => 'Waits while “${setting}” is off.';
+
+	/// en: 'Waits while “${setting}” is on.'
+	String waitsFor({required Object setting}) => 'Waits while “${setting}” is on.';
+
+	late final Translations$trackHabits$kinds$en kinds = Translations$trackHabits$kinds$en.internal(_root);
+	late final Translations$trackHabits$everyOne$en everyOne = Translations$trackHabits$everyOne$en.internal(_root);
+
+	/// en: 'From now on'
+	String get fromNowOn => 'From now on';
+
+	/// en: 'Only this one'
+	String get onlyThis => 'Only this one';
+
+	/// en: '${kind} in ${language}'
+	String heardIn({required Object kind, required Object language}) => '${kind} in ${language}';
+
+	/// en: '${kind} in the original language'
+	String heardOriginal({required Object kind}) => '${kind} in the original language';
+
+	/// en: 'with ${language} subtitles'
+	String readIn({required Object language}) => 'with ${language} subtitles';
+
+	/// en: 'with subtitles only for signs'
+	String get readSigns => 'with subtitles only for signs';
+
+	/// en: 'without subtitles'
+	String get readNone => 'without subtitles';
+
+	/// en: 'Original language'
+	String get original => 'Original language';
+
+	/// en: 'As I pick'
+	String get asPicked => 'As I pick';
+
+	/// en: 'Nothing yet'
+	String get nothing => 'Nothing yet';
+
+	/// en: 'Starts as the file says, until you pick a language in one.'
+	String get nothingHint => 'Starts as the file says, until you pick a language in one.';
+
+	/// en: 'Starts like your movies and series, until you pick a language in one.'
+	String get nothingAnimation => 'Starts like your movies and series, until you pick a language in one.';
+
+	/// en: '${language} subtitles'
+	String subtitles({required Object language}) => '${language} subtitles';
+
+	/// en: 'No subtitles'
+	String get subtitlesNone => 'No subtitles';
+
+	/// en: 'Subtitles only for signs'
+	String get subtitlesSigns => 'Subtitles only for signs';
+
+	/// en: 'Subtitles as the file says'
+	String get subtitlesUnknown => 'Subtitles as the file says';
+
+	/// en: 'Sound as the file says'
+	String get audioUnknown => 'Sound as the file says';
+
+	/// en: 'Chosen by you'
+	String get settled => 'Chosen by you';
+
+	late final Translations$trackHabits$learnedFrom$en learnedFrom = Translations$trackHabits$learnedFrom$en.internal(_root);
+
+	/// en: 'Forget what it learned'
+	String get forget => 'Forget what it learned';
+
+	late final Translations$trackHabits$languages$en languages = Translations$trackHabits$languages$en.internal(_root);
+}
+
+// Path: night
+class Translations$night$en {
+	Translations$night$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Still there?'
+	String get stillThere => 'Still there?';
+
+	/// en: 'I'm here'
+	String get here => 'I\'m here';
+
+	/// en: 'You'd finish at ${time}'
+	String finishAt({required Object time}) => 'You\'d finish at ${time}';
+
+	/// en: 'Go to sleep'
+	String get sleep => 'Go to sleep';
+
+	/// en: 'Paused at ${time}'
+	String pausedAt({required Object time}) => 'Paused at ${time}';
+
+	/// en: 'Did you fall asleep?'
+	String get title => 'Did you fall asleep?';
+
+	/// en: 'You were still here at ${time}. Pick the last scene you remember, and everything after it goes back to unwatched.'
+	String hint({required Object time}) => 'You were still here at ${time}. Pick the last scene you remember, and everything after it goes back to unwatched.';
+
+	/// en: 'You were still here at ${time}. Pick the last scene you remember.'
+	String hintOne({required Object time}) => 'You were still here at ${time}. Pick the last scene you remember.';
+
+	/// en: 'around ${time}'
+	String around({required Object time}) => 'around ${time}';
+
+	/// en: 'Watch from here'
+	String get fromHere => 'Watch from here';
+
+	/// en: 'I was awake'
+	String get awake => 'I was awake';
+
+	/// en: 'Notice when I fall asleep'
+	String get setting => 'Notice when I fall asleep';
+
+	/// en: 'When nobody touches anything for a few episodes at night, it pauses and helps you find the last scene you remember.'
+	String get settingDescription => 'When nobody touches anything for a few episodes at night, it pauses and helps you find the last scene you remember.';
+}
+
+// Path: smartDownloads
+class Translations$smartDownloads$en {
+	Translations$smartDownloads$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Smart downloads'
+	String get title => 'Smart downloads';
+
+	/// en: 'Your next episodes, with you'
+	String get invite => 'Your next episodes, with you';
+
+	/// en: 'On Wi-Fi the next episodes of what you watch come by themselves, and the ones you have seen go.'
+	String get hint => 'On Wi-Fi the next episodes of what you watch come by themselves, and the ones you have seen go.';
+
+	/// en: 'Turn on'
+	String get turnOn => 'Turn on';
+
+	/// en: 'Not now'
+	String get notNow => 'Not now';
+
+	/// en: 'They come on Wi-Fi'
+	String get pointArrive => 'They come on Wi-Fi';
+
+	/// en: 'The next episodes of every series you are watching, without asking.'
+	String get pointArriveHint => 'The next episodes of every series you are watching, without asking.';
+
+	/// en: 'Seen ones make room'
+	String get pointLeave => 'Seen ones make room';
+
+	/// en: 'An episode you finish goes, and the next one takes its place.'
+	String get pointLeaveHint => 'An episode you finish goes, and the next one takes its place.';
+
+	/// en: 'Yours stay yours'
+	String get pointYours => 'Yours stay yours';
+
+	/// en: 'What you download yourself is never deleted.'
+	String get pointYoursHint => 'What you download yourself is never deleted.';
+
+	/// en: '(one) {${n} episode ready} (other) {${n} episodes ready}'
+	String ready({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} episode ready',
+		other: '${n} episodes ready',
+	);
+
+	/// en: '${time} without internet'
+	String time({required Object time}) => '${time} without internet';
+
+	/// en: 'Looking for your next episodes'
+	String get looking => 'Looking for your next episodes';
+
+	/// en: 'Your next episodes are coming'
+	String get coming => 'Your next episodes are coming';
+
+	/// en: 'Nothing to bring yet'
+	String get nothing => 'Nothing to bring yet';
+
+	/// en: 'Start a series and its next episodes come here.'
+	String get nothingHint => 'Start a series and its next episodes come here.';
+
+	/// en: 'They come as soon as there is Wi-Fi.'
+	String get allOnWifi => 'They come as soon as there is Wi-Fi.';
+
+	/// en: 'The rest comes on Wi-Fi.'
+	String get restOnWifi => 'The rest comes on Wi-Fi.';
+
+	/// en: 'Looks again once the server can be reached.'
+	String get serverAway => 'Looks again once the server can be reached.';
+
+	/// en: 'More does not fit in ${size}.'
+	String fits({required Object size}) => 'More does not fit in ${size}.';
+
+	/// en: 'This device is almost full, so nothing more comes for now.'
+	String get deviceFull => 'This device is almost full, so nothing more comes for now.';
+
+	/// en: '${used} of ${limit}'
+	String used({required Object used, required Object limit}) => '${used} of ${limit}';
+
+	/// en: 'Next in line'
+	String get next => 'Next in line';
+
+	/// en: 'Waits for Wi-Fi'
+	String get waiting => 'Waits for Wi-Fi';
+
+	/// en: 'Paused'
+	String get paused => 'Paused';
+
+	/// en: 'Did not arrive. Tries again later.'
+	String get failed => 'Did not arrive. Tries again later.';
+
+	/// en: 'Keep it'
+	String get keep => 'Keep it';
+
+	/// en: 'Stays here until you delete it'
+	String get kept => 'Stays here until you delete it';
+
+	/// en: 'Leave this series out'
+	String get leaveOut => 'Leave this series out';
+
+	/// en: 'Left out'
+	String get leftOut => 'Left out';
+
+	/// en: 'Bring it back'
+	String get takeIn => 'Bring it back';
+
+	/// en: 'Episodes per series'
+	String get perSeries => 'Episodes per series';
+
+	/// en: 'Space they may use'
+	String get space => 'Space they may use';
+
+	/// en: 'No limit'
+	String get noLimit => 'No limit';
+
+	/// en: 'Also on mobile data'
+	String get mobileData => 'Also on mobile data';
+
+	/// en: 'An episode can take more than 1 GB.'
+	String get mobileDataHint => 'An episode can take more than 1 GB.';
+
+	/// en: '(one) {${n} episode is still here (${size})} (other) {${n} episodes are still here (${size})}'
+	String stillHere({required num n, required Object size}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} episode is still here (${size})',
+		other: '${n} episodes are still here (${size})',
+	);
+
+	/// en: 'Delete them'
+	String get deleteAll => 'Delete them';
+
+	/// en: 'Getting your next episodes'
+	String get notification => 'Getting your next episodes';
 }
 
 // Path: appIcon.names
@@ -8385,6 +8942,96 @@ class Translations$videoControls$pipErrors$en {
 
 	/// en: 'An error occurred: ${error}'
 	String unknown({required Object error}) => 'An error occurred: ${error}';
+}
+
+// Path: subtitleStyles.names
+class Translations$subtitleStyles$names$en {
+	Translations$subtitleStyles$names$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Classic'
+	String get classic => 'Classic';
+
+	/// en: 'Cinema'
+	String get cinema => 'Cinema';
+
+	/// en: 'Anime'
+	String get anime => 'Anime';
+
+	/// en: 'Neon'
+	String get neon => 'Neon';
+
+	/// en: 'Arthouse'
+	String get arthouse => 'Arthouse';
+
+	/// en: 'Whisper'
+	String get whisper => 'Whisper';
+
+	/// en: 'Easy to read'
+	String get clear => 'Easy to read';
+
+	/// en: 'Comic book'
+	String get comic => 'Comic book';
+
+	/// en: 'Typewriter'
+	String get typewriter => 'Typewriter';
+
+	/// en: 'Fairy tale'
+	String get storybook => 'Fairy tale';
+
+	/// en: 'Arcade'
+	String get arcade => 'Arcade';
+
+	/// en: 'Karaoke'
+	String get karaoke => 'Karaoke';
+}
+
+// Path: subtitleStyles.samples
+class Translations$subtitleStyles$samples$en {
+	Translations$subtitleStyles$samples$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'As always.'
+	String get classic => 'As always.';
+
+	/// en: 'Lights, camera…'
+	String get cinema => 'Lights, camera…';
+
+	/// en: 'I won't give up!'
+	String get anime => 'I won\'t give up!';
+
+	/// en: 'Open all night'
+	String get neon => 'Open all night';
+
+	/// en: 'C'est la vie.'
+	String get arthouse => 'C\'est la vie.';
+
+	/// en: 'Did you hear that?'
+	String get whisper => 'Did you hear that?';
+
+	/// en: 'Clear as day.'
+	String get clear => 'Clear as day.';
+
+	/// en: 'Bam! Got you.'
+	String get comic => 'Bam! Got you.';
+
+	/// en: 'Dear diary,'
+	String get typewriter => 'Dear diary,';
+
+	/// en: 'Once upon a time'
+	String get storybook => 'Once upon a time';
+
+	/// en: 'Press start'
+	String get arcade => 'Press start';
+
+	/// en: 'Everybody sing!'
+	String get karaoke => 'Everybody sing!';
 }
 
 // Path: accountPreferences.groups
@@ -10538,6 +11185,180 @@ class Translations$handoff$where$en {
 	String get otherMac => 'on your other Mac';
 }
 
+// Path: trackHabits.kinds
+class Translations$trackHabits$kinds$en {
+	Translations$trackHabits$kinds$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Anime'
+	String get anime => 'Anime';
+
+	/// en: 'Animation'
+	String get animation => 'Animation';
+
+	/// en: 'Movies'
+	String get movie => 'Movies';
+
+	/// en: 'Series'
+	String get series => 'Series';
+}
+
+// Path: trackHabits.everyOne
+class Translations$trackHabits$everyOne$en {
+	Translations$trackHabits$everyOne$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Start all anime like this'
+	String get anime => 'Start all anime like this';
+
+	/// en: 'Start all animation like this'
+	String get animation => 'Start all animation like this';
+
+	/// en: 'Start all movies like this'
+	String get movie => 'Start all movies like this';
+
+	/// en: 'Start all series like this'
+	String get series => 'Start all series like this';
+}
+
+// Path: trackHabits.learnedFrom
+class Translations$trackHabits$learnedFrom$en {
+	Translations$trackHabits$learnedFrom$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Learned from ${first}'
+	String one({required Object first}) => 'Learned from ${first}';
+
+	/// en: 'Learned from ${first} and ${second}'
+	String two({required Object first, required Object second}) => 'Learned from ${first} and ${second}';
+
+	/// en: 'Learned from ${first}, ${second} and ${n} more'
+	String more({required Object first, required Object second, required Object n}) => 'Learned from ${first}, ${second} and ${n} more';
+}
+
+// Path: trackHabits.languages
+class Translations$trackHabits$languages$en {
+	Translations$trackHabits$languages$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Arabic'
+	String get ar => 'Arabic';
+
+	/// en: 'Bulgarian'
+	String get bg => 'Bulgarian';
+
+	/// en: 'Catalan'
+	String get ca => 'Catalan';
+
+	/// en: 'Czech'
+	String get cs => 'Czech';
+
+	/// en: 'Danish'
+	String get da => 'Danish';
+
+	/// en: 'German'
+	String get de => 'German';
+
+	/// en: 'Greek'
+	String get el => 'Greek';
+
+	/// en: 'English'
+	String get en => 'English';
+
+	/// en: 'Spanish'
+	String get es => 'Spanish';
+
+	/// en: 'Latin American Spanish'
+	String get es419 => 'Latin American Spanish';
+
+	/// en: 'Spanish from Spain'
+	String get esES => 'Spanish from Spain';
+
+	/// en: 'Finnish'
+	String get fi => 'Finnish';
+
+	/// en: 'French'
+	String get fr => 'French';
+
+	/// en: 'Hebrew'
+	String get he => 'Hebrew';
+
+	/// en: 'Hindi'
+	String get hi => 'Hindi';
+
+	/// en: 'Croatian'
+	String get hr => 'Croatian';
+
+	/// en: 'Hungarian'
+	String get hu => 'Hungarian';
+
+	/// en: 'Indonesian'
+	String get id => 'Indonesian';
+
+	/// en: 'Italian'
+	String get it => 'Italian';
+
+	/// en: 'Japanese'
+	String get ja => 'Japanese';
+
+	/// en: 'Korean'
+	String get ko => 'Korean';
+
+	/// en: 'Dutch'
+	String get nl => 'Dutch';
+
+	/// en: 'Norwegian'
+	String get no => 'Norwegian';
+
+	/// en: 'Polish'
+	String get pl => 'Polish';
+
+	/// en: 'Portuguese'
+	String get pt => 'Portuguese';
+
+	/// en: 'Brazilian Portuguese'
+	String get ptBR => 'Brazilian Portuguese';
+
+	/// en: 'European Portuguese'
+	String get ptPT => 'European Portuguese';
+
+	/// en: 'Romanian'
+	String get ro => 'Romanian';
+
+	/// en: 'Russian'
+	String get ru => 'Russian';
+
+	/// en: 'Swedish'
+	String get sv => 'Swedish';
+
+	/// en: 'Thai'
+	String get th => 'Thai';
+
+	/// en: 'Turkish'
+	String get tr => 'Turkish';
+
+	/// en: 'Ukrainian'
+	String get uk => 'Ukrainian';
+
+	/// en: 'Vietnamese'
+	String get vi => 'Vietnamese';
+
+	/// en: 'Chinese'
+	String get zh => 'Chinese';
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -10808,6 +11629,8 @@ extension on Translations {
 			'settings.visualEffectsFull' => 'Full',
 			'settings.visualEffectsReduced' => 'Reduced',
 			'settings.visualEffectsReducedDescription' => 'Fewer animations and lower-resolution artwork',
+			'settings.titleLooks' => 'Each title in its own colors',
+			'settings.titleLooksDescription' => 'The page of a movie, series or anime takes its colors, lettering and mood from the title',
 			'settings.hideSpoilers' => 'Hide Spoilers for Unwatched Episodes',
 			'settings.hideSpoilersDescription' => 'Blur thumbnails and descriptions for unwatched episodes',
 			'settings.playerBackend' => 'Player Backend',
@@ -10908,6 +11731,8 @@ extension on Translations {
 			'settings.skipIntroModeOffDescription' => 'Play intros normally without a skip button',
 			'settings.skipIntroModeButtonDescription' => 'Show a skip button when an intro starts',
 			'settings.skipIntroModeAutoDescription' => 'Skip intros automatically after the delay below',
+			'settings.skipIntroByHabit' => 'Skip Intros You Always Skip',
+			'settings.skipIntroByHabitDescription' => 'Skip the intro of a series twice in a row and the app does it from then on. A new intro still plays the first time.',
 			'settings.skipCreditsMode' => 'Skip Credits',
 			'settings.skipCreditsModeOffDescription' => 'Play credits normally without a skip button',
 			'settings.skipCreditsModeButtonDescription' => 'Show a skip button when credits start',
@@ -11054,12 +11879,12 @@ extension on Translations {
 			'settings.gestureVolumeSwipeDescription' => 'Swipe up or down on the right edge to adjust volume',
 			'settings.gesturePinchToZoom' => 'Pinch to Zoom',
 			'settings.gesturePinchToZoomDescription' => 'Pinch on the video to zoom in or out',
+			_ => null,
+		} ?? switch (path) {
 			'settings.rememberBrightnessLevel' => 'Remember Brightness Level',
 			'settings.rememberBrightnessLevelDescription' => 'Start playback at the brightness set by the last swipe',
 			'settings.controls' => 'Controls',
 			'settings.rememberPlayerChanges' => 'Remember Player Changes',
-			_ => null,
-		} ?? switch (path) {
 			'settings.rememberPlayerChangesDescription' => 'Where a change made during playback is saved and reapplied from',
 			'settings.scopePlaybackSpeed' => 'Playback Speed',
 			'settings.scopeShaderPreset' => 'Shader Preset',
@@ -11461,6 +12286,9 @@ extension on Translations {
 			'videoControls.subtitleDownloadTimedOut' => 'The subtitle didn\'t appear in time. The download may have failed',
 			'videoControls.searchLanguages' => 'Search languages...',
 			'videoControls.skipIntro' => 'Skip Intro',
+			'videoControls.introSkipped' => 'Intro skipped',
+			'videoControls.watchIntro' => 'Watch it',
+			'videoControls.newIntro' => 'New intro',
 			'videoControls.skipCredits' => 'Skip Credits',
 			'videoControls.nextEpisode' => 'Next Episode',
 			'videoControls.subtitleTrack' => ({required Object n}) => 'Track ${n}',
@@ -11562,6 +12390,37 @@ extension on Translations {
 			'subtitlingStyling.renderResolution' => 'Render Resolution',
 			'subtitlingStyling.renderResolutionScreen' => 'Screen resolution',
 			'subtitlingStyling.renderResolutionVideo' => 'Video resolution',
+			'subtitleStyles.title' => 'Subtitle style',
+			'subtitleStyles.own' => 'Yours',
+			'subtitleStyles.onStyled' => 'Also on styled subtitles',
+			_ => null,
+		} ?? switch (path) {
+			'subtitleStyles.onStyledDescription' => 'Many anime subtitles bring a look of their own. Signs and songs keep theirs either way.',
+			'subtitleStyles.example' => 'This is how everyone will speak\nin whatever you watch.',
+			'subtitleStyles.names.classic' => 'Classic',
+			'subtitleStyles.names.cinema' => 'Cinema',
+			'subtitleStyles.names.anime' => 'Anime',
+			'subtitleStyles.names.neon' => 'Neon',
+			'subtitleStyles.names.arthouse' => 'Arthouse',
+			'subtitleStyles.names.whisper' => 'Whisper',
+			'subtitleStyles.names.clear' => 'Easy to read',
+			'subtitleStyles.names.comic' => 'Comic book',
+			'subtitleStyles.names.typewriter' => 'Typewriter',
+			'subtitleStyles.names.storybook' => 'Fairy tale',
+			'subtitleStyles.names.arcade' => 'Arcade',
+			'subtitleStyles.names.karaoke' => 'Karaoke',
+			'subtitleStyles.samples.classic' => 'As always.',
+			'subtitleStyles.samples.cinema' => 'Lights, camera…',
+			'subtitleStyles.samples.anime' => 'I won\'t give up!',
+			'subtitleStyles.samples.neon' => 'Open all night',
+			'subtitleStyles.samples.arthouse' => 'C\'est la vie.',
+			'subtitleStyles.samples.whisper' => 'Did you hear that?',
+			'subtitleStyles.samples.clear' => 'Clear as day.',
+			'subtitleStyles.samples.comic' => 'Bam! Got you.',
+			'subtitleStyles.samples.typewriter' => 'Dear diary,',
+			'subtitleStyles.samples.storybook' => 'Once upon a time',
+			'subtitleStyles.samples.arcade' => 'Press start',
+			'subtitleStyles.samples.karaoke' => 'Everybody sing!',
 			'mpvConfig.title' => 'mpv.conf',
 			'mpvConfig.description' => 'Advanced video player settings',
 			'mpvConfig.presets' => 'Presets',
@@ -11572,8 +12431,6 @@ extension on Translations {
 			'mpvConfig.loadPreset' => 'Load',
 			'mpvConfig.deletePreset' => 'Delete',
 			'mpvConfig.presetSaved' => 'Preset saved',
-			_ => null,
-		} ?? switch (path) {
 			'mpvConfig.presetLoaded' => 'Preset loaded',
 			'mpvConfig.presetDeleted' => 'Preset deleted',
 			'mpvConfig.confirmDeletePreset' => 'Are you sure you want to delete this preset?',
@@ -12050,6 +12907,8 @@ extension on Translations {
 			'explore.stats.comments' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} comment', other: '${n} comments', ), 
 			'explore.stats.votes' => ({required Object n}) => '${n} votes',
 			'explore.stats.watching' => ({required Object n}) => '${n} watching it',
+			_ => null,
+		} ?? switch (path) {
 			'explore.stats.completed' => ({required Object n}) => '${n} completed',
 			'explore.stats.onHold' => ({required Object n}) => '${n} on hold',
 			'explore.stats.dropped' => ({required Object n}) => '${n} dropped',
@@ -12086,8 +12945,6 @@ extension on Translations {
 			'explore.relation.sideStory' => 'Side story',
 			'explore.relation.spinOff' => 'Spin-off',
 			'explore.relation.alternativeVersion' => 'Alternative version',
-			_ => null,
-		} ?? switch (path) {
 			'explore.relation.summary' => 'Summary',
 			'explore.relation.parentStory' => 'Parent story',
 			'explore.relation.adaptation' => 'Adaptation',
@@ -12261,6 +13118,52 @@ extension on Translations {
 			'alerts.notifications' => 'Notifications',
 			'alerts.setting' => 'New episode alerts',
 			'alerts.settingDescription' => 'Tells you when a series or anime on your watchlist gets a new episode',
+			'calendar.title' => 'Calendar',
+			'calendar.intro' => 'The days new episodes first air in Japan',
+			'calendar.mine' => 'My anime',
+			'calendar.everything' => 'All anime',
+			'calendar.week' => 'Week',
+			'calendar.month' => 'Month',
+			'calendar.japanTime' => 'Japan time',
+			'calendar.japan' => 'Japan',
+			'calendar.myTime' => 'My time',
+			'calendar.today' => 'Today',
+			'calendar.earlier' => 'Earlier',
+			'calendar.later' => 'Later',
+			'calendar.episode' => ({required Object n}) => 'Episode ${n}',
+			'calendar.episodeShort' => ({required Object n}) => 'Ep. ${n}',
+			'calendar.episodes' => ({required Object a, required Object b}) => 'Episodes ${a} to ${b}',
+			'calendar.film' => 'In cinemas',
+			'calendar.first' => 'First episode',
+			'calendar.last' => 'Last episode',
+			'calendar.forYou' => ({required Object when}) => '${when} for you',
+			'calendar.inJapan' => ({required Object when}) => '${when} in Japan',
+			'calendar.isIn' => ({required Object time}) => 'in ${time}',
+			'calendar.now' => 'any moment now',
+			'calendar.next' => 'Next episode',
+			'calendar.nextFilm' => 'Next in cinemas',
+			'calendar.onServer' => 'On the server',
+			'calendar.notYet' => 'Not on the server yet',
+			'calendar.coming' => 'Coming later',
+			'calendar.noDate' => 'No date yet',
+			'calendar.back' => ({required Object date}) => 'Back ${date}',
+			'calendar.follow' => 'Follow',
+			'calendar.following' => 'Following',
+			'calendar.followHint' => 'Anime you follow are kept on your watchlist.',
+			'calendar.followed' => ({required Object title}) => '${title} is on your calendar and your watchlist.',
+			'calendar.unfollowed' => ({required Object title}) => '${title} is off your calendar and your watchlist.',
+			'calendar.empty' => 'No anime on your calendar yet',
+			'calendar.emptyMessage' => 'Every anime on your watchlist shows up here on the day it first airs in Japan. Pick some from everything that is on right now.',
+			'calendar.pick' => 'See all anime',
+			'calendar.quietWeek' => 'None of your anime has an episode this week',
+			'calendar.earlierThisWeek' => 'Earlier this week',
+			'calendar.quietToday' => 'None of your anime today',
+			'calendar.quietDay' => 'Nothing airs on this day',
+			'calendar.alsoOnServer' => 'Airing now and already on your server',
+			'calendar.failed' => 'The release dates could not be loaded',
+			'calendar.openDay' => ({required Object date}) => 'Open the week of ${date}',
+			'calendar.more' => ({required Object n}) => '${n} more',
+			'calendar.credit' => 'Release dates from AniList',
 			'liveTv.title' => 'Live TV',
 			'liveTv.guide' => 'Guide',
 			'liveTv.noChannels' => 'No channels available',
@@ -12518,6 +13421,8 @@ extension on Translations {
 			'watchTogether.stopMedia' => 'Stop Video for Everyone',
 			'watchTogether.syncOffset' => 'Sync Offset',
 			'watchTogether.syncOffsetDescription' => 'Shift your video if it runs ahead of or behind the room.',
+			_ => null,
+		} ?? switch (path) {
 			'watchTogether.offsetHint' => ({required Object difference}) => 'Your copy is ${difference} than the room\'s video.',
 			'watchTogether.applyDifference' => ({required Object offset}) => 'Use ${offset}',
 			'watchTogether.offsetMinusSecond' => '-1 s',
@@ -12600,8 +13505,6 @@ extension on Translations {
 			'watchTogether.errors.forbidden' => 'Only the host can do that.',
 			'watchTogether.errors.notInRoom' => 'You\'re not in a room.',
 			'watchTogether.errors.alreadyInRoom' => 'You\'re already in a room.',
-			_ => null,
-		} ?? switch (path) {
 			'watchTogether.errors.resumeFailed' => 'Couldn\'t rejoin the room.',
 			'watchTogether.errors.unsupported' => 'The relay doesn\'t support this.',
 			'watchTogether.errors.generic' => 'Something went wrong. Try again.',
@@ -12870,6 +13773,19 @@ extension on Translations {
 			'videoSettings.fill' => 'Fill',
 			'videoSettings.subtitleSize' => 'Subtitle size',
 			'videoSettings.subtitleTiming' => 'Subtitle timing',
+			'subtitleVoices.title' => 'Line up with the voices',
+			'subtitleVoices.hint' => 'Out of sync? Press once',
+			'subtitleVoices.working' => 'Listening to the voices',
+			'subtitleVoices.stop' => 'Press to stop',
+			'subtitleVoices.done' => 'Subtitles lined up',
+			'subtitleVoices.later' => ({required Object time}) => '${time} later. Press to undo',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} earlier. Press to undo',
+			'subtitleVoices.right' => 'They were already right',
+			'subtitleVoices.failed' => 'No clear match with the voices',
+			'subtitleVoices.failedHint' => 'Move them by hand instead',
+			'subtitleVoices.again' => 'Done before. Press to do it again',
+			'subtitleVoices.pictures' => 'Only for text subtitles',
+			'subtitleVoices.offline' => 'Needs the server',
 			'performanceOverlay.color' => 'Color',
 			'performanceOverlay.performance' => 'Performance',
 			'performanceOverlay.buffer' => 'Buffer',
@@ -13019,6 +13935,8 @@ extension on Translations {
 			'matchScreen.fixMatch' => 'Fix Match...',
 			'matchScreen.unmatch' => 'Unmatch',
 			'matchScreen.unmatchConfirm' => 'Clear this match? Plex treats it as unmatched until rematched.',
+			_ => null,
+		} ?? switch (path) {
 			'matchScreen.unmatchSuccess' => 'Item unmatched',
 			'matchScreen.unmatchFailed' => 'Failed to unmatch item',
 			'matchScreen.matchApplied' => 'Match applied',
@@ -13114,8 +14032,6 @@ extension on Translations {
 			'services.deviceCode.codeCopied' => 'Code copied',
 			'services.oauthProxy.title' => ({required Object service}) => 'Sign in to ${service}',
 			'services.oauthProxy.body' => 'Scan this QR code or open the URL on any device.',
-			_ => null,
-		} ?? switch (path) {
 			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Open ${service} to sign in',
 			'services.pendingAuth.copyUrl' => 'Copy sign-in URL',
 			'services.pendingAuth.urlCopied' => 'URL copied',
@@ -13491,6 +14407,13 @@ extension on Translations {
 			'badges.theUsual.how' => 'Press play on the same title ten times.',
 			'badges.hidingFromTheFamily.name' => 'Hiding from the family',
 			'badges.hidingFromTheFamily.how' => 'Watch something on Christmas Day.',
+			'screensaver.title' => 'Screensaver',
+			'screensaver.off' => 'Off',
+			'screensaver.after' => ({required Object minutes}) => 'After ${minutes} min without a touch',
+			'screensaver.start' => 'Start it now',
+			'screensaver.startHint' => 'Scenes from your library and the time. The screen stays on until you touch something.',
+			'screensaver.youSaw' => 'You were just looking at',
+			'screensaver.pressOk' => 'Press OK to see this title',
 			'opening.title' => 'Opening',
 			'opening.withSound' => 'With sound',
 			'opening.silent' => 'Without sound',
@@ -13515,6 +14438,133 @@ extension on Translations {
 			'handoff.where.otherTv' => 'on the other TV',
 			'handoff.where.otherPc' => 'on your other PC',
 			'handoff.where.otherMac' => 'on your other Mac',
+			'trackHabits.title' => 'Dub or sub',
+			'trackHabits.settingDescription' => 'The languages anime, movies and series start in.',
+			'trackHabits.intro' => 'Pick a language while you watch, and the next title of that kind starts the same way.',
+			'trackHabits.learn' => 'Remember each kind of title',
+			'trackHabits.learnDescription' => 'Only the sound and subtitles you press yourself count.',
+			'trackHabits.needs' => ({required Object setting}) => 'Waits while “${setting}” is off.',
+			'trackHabits.waitsFor' => ({required Object setting}) => 'Waits while “${setting}” is on.',
+			'trackHabits.kinds.anime' => 'Anime',
+			'trackHabits.kinds.animation' => 'Animation',
+			'trackHabits.kinds.movie' => 'Movies',
+			'trackHabits.kinds.series' => 'Series',
+			_ => null,
+		} ?? switch (path) {
+			'trackHabits.everyOne.anime' => 'Start all anime like this',
+			'trackHabits.everyOne.animation' => 'Start all animation like this',
+			'trackHabits.everyOne.movie' => 'Start all movies like this',
+			'trackHabits.everyOne.series' => 'Start all series like this',
+			'trackHabits.fromNowOn' => 'From now on',
+			'trackHabits.onlyThis' => 'Only this one',
+			'trackHabits.heardIn' => ({required Object kind, required Object language}) => '${kind} in ${language}',
+			'trackHabits.heardOriginal' => ({required Object kind}) => '${kind} in the original language',
+			'trackHabits.readIn' => ({required Object language}) => 'with ${language} subtitles',
+			'trackHabits.readSigns' => 'with subtitles only for signs',
+			'trackHabits.readNone' => 'without subtitles',
+			'trackHabits.original' => 'Original language',
+			'trackHabits.asPicked' => 'As I pick',
+			'trackHabits.nothing' => 'Nothing yet',
+			'trackHabits.nothingHint' => 'Starts as the file says, until you pick a language in one.',
+			'trackHabits.nothingAnimation' => 'Starts like your movies and series, until you pick a language in one.',
+			'trackHabits.subtitles' => ({required Object language}) => '${language} subtitles',
+			'trackHabits.subtitlesNone' => 'No subtitles',
+			'trackHabits.subtitlesSigns' => 'Subtitles only for signs',
+			'trackHabits.subtitlesUnknown' => 'Subtitles as the file says',
+			'trackHabits.audioUnknown' => 'Sound as the file says',
+			'trackHabits.settled' => 'Chosen by you',
+			'trackHabits.learnedFrom.one' => ({required Object first}) => 'Learned from ${first}',
+			'trackHabits.learnedFrom.two' => ({required Object first, required Object second}) => 'Learned from ${first} and ${second}',
+			'trackHabits.learnedFrom.more' => ({required Object first, required Object second, required Object n}) => 'Learned from ${first}, ${second} and ${n} more',
+			'trackHabits.forget' => 'Forget what it learned',
+			'trackHabits.languages.ar' => 'Arabic',
+			'trackHabits.languages.bg' => 'Bulgarian',
+			'trackHabits.languages.ca' => 'Catalan',
+			'trackHabits.languages.cs' => 'Czech',
+			'trackHabits.languages.da' => 'Danish',
+			'trackHabits.languages.de' => 'German',
+			'trackHabits.languages.el' => 'Greek',
+			'trackHabits.languages.en' => 'English',
+			'trackHabits.languages.es' => 'Spanish',
+			'trackHabits.languages.es419' => 'Latin American Spanish',
+			'trackHabits.languages.esES' => 'Spanish from Spain',
+			'trackHabits.languages.fi' => 'Finnish',
+			'trackHabits.languages.fr' => 'French',
+			'trackHabits.languages.he' => 'Hebrew',
+			'trackHabits.languages.hi' => 'Hindi',
+			'trackHabits.languages.hr' => 'Croatian',
+			'trackHabits.languages.hu' => 'Hungarian',
+			'trackHabits.languages.id' => 'Indonesian',
+			'trackHabits.languages.it' => 'Italian',
+			'trackHabits.languages.ja' => 'Japanese',
+			'trackHabits.languages.ko' => 'Korean',
+			'trackHabits.languages.nl' => 'Dutch',
+			'trackHabits.languages.no' => 'Norwegian',
+			'trackHabits.languages.pl' => 'Polish',
+			'trackHabits.languages.pt' => 'Portuguese',
+			'trackHabits.languages.ptBR' => 'Brazilian Portuguese',
+			'trackHabits.languages.ptPT' => 'European Portuguese',
+			'trackHabits.languages.ro' => 'Romanian',
+			'trackHabits.languages.ru' => 'Russian',
+			'trackHabits.languages.sv' => 'Swedish',
+			'trackHabits.languages.th' => 'Thai',
+			'trackHabits.languages.tr' => 'Turkish',
+			'trackHabits.languages.uk' => 'Ukrainian',
+			'trackHabits.languages.vi' => 'Vietnamese',
+			'trackHabits.languages.zh' => 'Chinese',
+			'night.stillThere' => 'Still there?',
+			'night.here' => 'I\'m here',
+			'night.finishAt' => ({required Object time}) => 'You\'d finish at ${time}',
+			'night.sleep' => 'Go to sleep',
+			'night.pausedAt' => ({required Object time}) => 'Paused at ${time}',
+			'night.title' => 'Did you fall asleep?',
+			'night.hint' => ({required Object time}) => 'You were still here at ${time}. Pick the last scene you remember, and everything after it goes back to unwatched.',
+			'night.hintOne' => ({required Object time}) => 'You were still here at ${time}. Pick the last scene you remember.',
+			'night.around' => ({required Object time}) => 'around ${time}',
+			'night.fromHere' => 'Watch from here',
+			'night.awake' => 'I was awake',
+			'night.setting' => 'Notice when I fall asleep',
+			'night.settingDescription' => 'When nobody touches anything for a few episodes at night, it pauses and helps you find the last scene you remember.',
+			'smartDownloads.title' => 'Smart downloads',
+			'smartDownloads.invite' => 'Your next episodes, with you',
+			'smartDownloads.hint' => 'On Wi-Fi the next episodes of what you watch come by themselves, and the ones you have seen go.',
+			'smartDownloads.turnOn' => 'Turn on',
+			'smartDownloads.notNow' => 'Not now',
+			'smartDownloads.pointArrive' => 'They come on Wi-Fi',
+			'smartDownloads.pointArriveHint' => 'The next episodes of every series you are watching, without asking.',
+			'smartDownloads.pointLeave' => 'Seen ones make room',
+			'smartDownloads.pointLeaveHint' => 'An episode you finish goes, and the next one takes its place.',
+			'smartDownloads.pointYours' => 'Yours stay yours',
+			'smartDownloads.pointYoursHint' => 'What you download yourself is never deleted.',
+			'smartDownloads.ready' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} episode ready', other: '${n} episodes ready', ), 
+			'smartDownloads.time' => ({required Object time}) => '${time} without internet',
+			'smartDownloads.looking' => 'Looking for your next episodes',
+			'smartDownloads.coming' => 'Your next episodes are coming',
+			'smartDownloads.nothing' => 'Nothing to bring yet',
+			'smartDownloads.nothingHint' => 'Start a series and its next episodes come here.',
+			'smartDownloads.allOnWifi' => 'They come as soon as there is Wi-Fi.',
+			'smartDownloads.restOnWifi' => 'The rest comes on Wi-Fi.',
+			'smartDownloads.serverAway' => 'Looks again once the server can be reached.',
+			'smartDownloads.fits' => ({required Object size}) => 'More does not fit in ${size}.',
+			'smartDownloads.deviceFull' => 'This device is almost full, so nothing more comes for now.',
+			'smartDownloads.used' => ({required Object used, required Object limit}) => '${used} of ${limit}',
+			'smartDownloads.next' => 'Next in line',
+			'smartDownloads.waiting' => 'Waits for Wi-Fi',
+			'smartDownloads.paused' => 'Paused',
+			'smartDownloads.failed' => 'Did not arrive. Tries again later.',
+			'smartDownloads.keep' => 'Keep it',
+			'smartDownloads.kept' => 'Stays here until you delete it',
+			'smartDownloads.leaveOut' => 'Leave this series out',
+			'smartDownloads.leftOut' => 'Left out',
+			'smartDownloads.takeIn' => 'Bring it back',
+			'smartDownloads.perSeries' => 'Episodes per series',
+			'smartDownloads.space' => 'Space they may use',
+			'smartDownloads.noLimit' => 'No limit',
+			'smartDownloads.mobileData' => 'Also on mobile data',
+			'smartDownloads.mobileDataHint' => 'An episode can take more than 1 GB.',
+			'smartDownloads.stillHere' => ({required num n, required Object size}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} episode is still here (${size})', other: '${n} episodes are still here (${size})', ), 
+			'smartDownloads.deleteAll' => 'Delete them',
+			'smartDownloads.notification' => 'Getting your next episodes',
 			_ => null,
 		};
 	}

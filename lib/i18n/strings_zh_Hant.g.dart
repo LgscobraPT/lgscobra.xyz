@@ -89,6 +89,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$shaders$zh_Hant shaders = _Translations$shaders$zh_Hant._(_root);
 	@override late final _Translations$companionRemote$zh_Hant companionRemote = _Translations$companionRemote$zh_Hant._(_root);
 	@override late final _Translations$videoSettings$zh_Hant videoSettings = _Translations$videoSettings$zh_Hant._(_root);
+	@override late final _Translations$subtitleVoices$zh_Hant subtitleVoices = _Translations$subtitleVoices$zh_Hant._(_root);
 	@override late final _Translations$performanceOverlay$zh_Hant performanceOverlay = _Translations$performanceOverlay$zh_Hant._(_root);
 	@override late final _Translations$externalPlayer$zh_Hant externalPlayer = _Translations$externalPlayer$zh_Hant._(_root);
 	@override late final _Translations$metadataEdit$zh_Hant metadataEdit = _Translations$metadataEdit$zh_Hant._(_root);
@@ -103,6 +104,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$swipe$zh_Hant swipe = _Translations$swipe$zh_Hant._(_root);
 	@override late final _Translations$finishLine$zh_Hant finishLine = _Translations$finishLine$zh_Hant._(_root);
 	@override late final _Translations$people$zh_Hant people = _Translations$people$zh_Hant._(_root);
+	@override late final _Translations$screensaver$zh_Hant screensaver = _Translations$screensaver$zh_Hant._(_root);
 	@override late final _Translations$opening$zh_Hant opening = _Translations$opening$zh_Hant._(_root);
 }
 
@@ -384,6 +386,8 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get visualEffectsFull => '完整效果';
 	@override String get visualEffectsReduced => '簡化效果';
 	@override String get visualEffectsReducedDescription => '減少動畫並使用較低解析度的封面圖片';
+	@override String get titleLooks => '每部作品都有自己的色彩';
+	@override String get titleLooksDescription => '電影、影集或動漫的頁面會採用該作品的色彩、字體和氛圍';
 	@override String get hideSpoilers => '隱藏未觀看單集的劇透內容';
 	@override String get hideSpoilersDescription => '模糊未觀看單集的縮圖與描述';
 	@override String get playerBackend => '播放器引擎';
@@ -2196,6 +2200,28 @@ class _Translations$videoSettings$zh_Hant extends Translations$videoSettings$zh 
 	@override String get subtitleTiming => '字幕時間';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$zh_Hant extends Translations$subtitleVoices$zh {
+	_Translations$subtitleVoices$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '對齊人聲';
+	@override String get hint => '不同步？按一下就好';
+	@override String get working => '正在聽人聲';
+	@override String get stop => '按下即可停止';
+	@override String get done => '字幕已對齊';
+	@override String later({required Object time}) => '延後 ${time}，按下可復原';
+	@override String earlier({required Object time}) => '提前 ${time}，按下可復原';
+	@override String get right => '本來就是對的';
+	@override String get failed => '與人聲沒有明確相符';
+	@override String get failedHint => '請手動調整';
+	@override String get again => '之前已對齊，按下可重做';
+	@override String get pictures => '僅適用於文字字幕';
+	@override String get offline => '需要連線伺服器';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$zh_Hant extends Translations$performanceOverlay$zh {
 	_Translations$performanceOverlay$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -2678,6 +2704,22 @@ class _Translations$people$zh_Hant extends Translations$people$zh {
 
 	// Translations
 	@override late final _Translations$people$banner$zh_Hant banner = _Translations$people$banner$zh_Hant._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$zh_Hant extends Translations$screensaver$zh {
+	_Translations$screensaver$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '螢幕保護';
+	@override String get off => '關閉';
+	@override String after({required Object minutes}) => '${minutes} 分鐘無操作後';
+	@override String get start => '立即開始';
+	@override String get startHint => '顯示媒體庫中的畫面和時間。在您觸碰之前螢幕會保持開啟。';
+	@override String get youSaw => '剛才看到的是';
+	@override String get pressOk => '按 OK 查看此影片';
 }
 
 // Path: opening
@@ -3929,6 +3971,8 @@ extension on TranslationsZhHant {
 			'settings.visualEffectsFull' => '完整效果',
 			'settings.visualEffectsReduced' => '簡化效果',
 			'settings.visualEffectsReducedDescription' => '減少動畫並使用較低解析度的封面圖片',
+			'settings.titleLooks' => '每部作品都有自己的色彩',
+			'settings.titleLooksDescription' => '電影、影集或動漫的頁面會採用該作品的色彩、字體和氛圍',
 			'settings.hideSpoilers' => '隱藏未觀看單集的劇透內容',
 			'settings.hideSpoilersDescription' => '模糊未觀看單集的縮圖與描述',
 			'settings.playerBackend' => '播放器引擎',
@@ -4199,10 +4243,10 @@ extension on TranslationsZhHant {
 			'themeEditor.locked' => '透過主題與圖示包解鎖',
 			'themeEditor.savedLocked' => '已儲存 — 透過主題與圖示包解鎖',
 			'themeEditor.title' => '自訂主題',
-			'themeEditor.startFrom' => '從現有主題開始',
-			'themeEditor.startFromDescription' => '從其他主題複製所有顏色',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => '從現有主題開始',
+			'themeEditor.startFromDescription' => '從其他主題複製所有顏色',
 			'themeEditor.colors' => '顏色',
 			'themeEditor.preview' => '預覽',
 			'themeEditor.slots.bg' => '背景',
@@ -4713,10 +4757,10 @@ extension on TranslationsZhHant {
 			'profiles.plexHomeAccount' => 'Plex Home 帳戶',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex 帳戶：${account}',
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 帳戶下的 ${user}',
-			'profiles.connectionDefault' => '預設',
-			'profiles.connectionAs' => ({required Object displayName}) => '以 ${displayName} 身分',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => '預設',
+			'profiles.connectionAs' => ({required Object displayName}) => '以 ${displayName} 身分',
 			'profiles.makeDefault' => '設為預設值',
 			'profiles.removeConnection' => '移除',
 			'profiles.profileRenamed' => '使用者設定檔已重新命名。',
@@ -5227,10 +5271,10 @@ extension on TranslationsZhHant {
 			'liveTv.evening' => '晚上',
 			'liveTv.lateNight' => '深夜',
 			'liveTv.whatsOn' => '正在播出',
-			'liveTv.watchChannel' => '觀看頻道',
-			'liveTv.favorites' => '最愛',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => '觀看頻道',
+			'liveTv.favorites' => '最愛',
 			'liveTv.reorderFavorites' => '重新排序最愛頻道',
 			'liveTv.noFavoriteChannels' => '沒有最愛頻道',
 			'liveTv.noFavoriteChannelsHint' => '顯示所有頻道，然後長按頻道即可將其加入最愛。',
@@ -5741,10 +5785,10 @@ extension on TranslationsZhHant {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => '環繞聲',
-			'videoSettings.audioOutputSpatial' => '空間音訊',
-			'videoSettings.audioOutputStereo' => '立體聲',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => '空間音訊',
+			'videoSettings.audioOutputStereo' => '立體聲',
 			'videoSettings.audioNormalization' => '音量標準化',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '將音訊解碼為 PCM；開啟時直通關閉',
 			'videoSettings.on' => '開',
@@ -5757,6 +5801,19 @@ extension on TranslationsZhHant {
 			'videoSettings.fill' => '填滿',
 			'videoSettings.subtitleSize' => '字幕大小',
 			'videoSettings.subtitleTiming' => '字幕時間',
+			'subtitleVoices.title' => '對齊人聲',
+			'subtitleVoices.hint' => '不同步？按一下就好',
+			'subtitleVoices.working' => '正在聽人聲',
+			'subtitleVoices.stop' => '按下即可停止',
+			'subtitleVoices.done' => '字幕已對齊',
+			'subtitleVoices.later' => ({required Object time}) => '延後 ${time}，按下可復原',
+			'subtitleVoices.earlier' => ({required Object time}) => '提前 ${time}，按下可復原',
+			'subtitleVoices.right' => '本來就是對的',
+			'subtitleVoices.failed' => '與人聲沒有明確相符',
+			'subtitleVoices.failedHint' => '請手動調整',
+			'subtitleVoices.again' => '之前已對齊，按下可重做',
+			'subtitleVoices.pictures' => '僅適用於文字字幕',
+			'subtitleVoices.offline' => '需要連線伺服器',
 			'performanceOverlay.color' => '色彩',
 			'performanceOverlay.performance' => '效能',
 			'performanceOverlay.buffer' => '緩衝',
@@ -6157,6 +6214,13 @@ extension on TranslationsZhHant {
 			'people.banner.noScenes' => '無法用這部作品製作片段。',
 			'people.banner.other' => '選擇其他作品',
 			'people.banner.from' => ({required Object title}) => '片段來自《${title}》',
+			'screensaver.title' => '螢幕保護',
+			'screensaver.off' => '關閉',
+			'screensaver.after' => ({required Object minutes}) => '${minutes} 分鐘無操作後',
+			'screensaver.start' => '立即開始',
+			'screensaver.startHint' => '顯示媒體庫中的畫面和時間。在您觸碰之前螢幕會保持開啟。',
+			'screensaver.youSaw' => '剛才看到的是',
+			'screensaver.pressOk' => '按 OK 查看此影片',
 			'opening.title' => '開場動畫',
 			'opening.withSound' => '有聲',
 			'opening.silent' => '靜音',

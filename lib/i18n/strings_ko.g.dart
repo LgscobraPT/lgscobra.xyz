@@ -88,6 +88,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$ko shaders = _Translations$shaders$ko._(_root);
 	@override late final _Translations$companionRemote$ko companionRemote = _Translations$companionRemote$ko._(_root);
 	@override late final _Translations$videoSettings$ko videoSettings = _Translations$videoSettings$ko._(_root);
+	@override late final _Translations$subtitleVoices$ko subtitleVoices = _Translations$subtitleVoices$ko._(_root);
 	@override late final _Translations$performanceOverlay$ko performanceOverlay = _Translations$performanceOverlay$ko._(_root);
 	@override late final _Translations$externalPlayer$ko externalPlayer = _Translations$externalPlayer$ko._(_root);
 	@override late final _Translations$metadataEdit$ko metadataEdit = _Translations$metadataEdit$ko._(_root);
@@ -102,6 +103,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$ko swipe = _Translations$swipe$ko._(_root);
 	@override late final _Translations$finishLine$ko finishLine = _Translations$finishLine$ko._(_root);
 	@override late final _Translations$people$ko people = _Translations$people$ko._(_root);
+	@override late final _Translations$screensaver$ko screensaver = _Translations$screensaver$ko._(_root);
 	@override late final _Translations$opening$ko opening = _Translations$opening$ko._(_root);
 }
 
@@ -383,6 +385,8 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get visualEffectsFull => '전체';
 	@override String get visualEffectsReduced => '축소';
 	@override String get visualEffectsReducedDescription => '애니메이션을 줄이고 아트워크 해상도를 낮춥니다';
+	@override String get titleLooks => '작품마다 고유한 색';
+	@override String get titleLooksDescription => '영화, 시리즈, 애니메이션 페이지가 그 작품의 색, 글꼴, 분위기로 바뀝니다';
 	@override String get hideSpoilers => '미시청 에피소드 스포일러 숨기기';
 	@override String get hideSpoilersDescription => '시청하지 않은 에피소드의 썸네일과 설명을 흐리게 처리';
 	@override String get playerBackend => '플레이어 백엔드';
@@ -2195,6 +2199,28 @@ class _Translations$videoSettings$ko extends Translations$videoSettings$en {
 	@override String get subtitleTiming => '자막 타이밍';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$ko extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '목소리에 맞추기';
+	@override String get hint => '안 맞나요? 한 번만 누르세요';
+	@override String get working => '목소리를 듣는 중';
+	@override String get stop => '눌러서 중지';
+	@override String get done => '자막을 맞췄습니다';
+	@override String later({required Object time}) => '${time} 늦춤. 누르면 되돌리기';
+	@override String earlier({required Object time}) => '${time} 앞당김. 누르면 되돌리기';
+	@override String get right => '이미 맞아 있었습니다';
+	@override String get failed => '목소리와 뚜렷이 맞지 않습니다';
+	@override String get failedHint => '직접 옮겨 보세요';
+	@override String get again => '이미 맞춤. 누르면 다시';
+	@override String get pictures => '텍스트 자막만 가능';
+	@override String get offline => '서버가 필요합니다';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$ko extends Translations$performanceOverlay$en {
 	_Translations$performanceOverlay$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -2677,6 +2703,22 @@ class _Translations$people$ko extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$ko banner = _Translations$people$banner$ko._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$ko extends Translations$screensaver$en {
+	_Translations$screensaver$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '화면 보호기';
+	@override String get off => '끔';
+	@override String after({required Object minutes}) => '${minutes}분 동안 조작이 없을 때';
+	@override String get start => '지금 시작';
+	@override String get startHint => '라이브러리의 장면과 시간을 보여줍니다. 무언가를 누를 때까지 화면이 켜져 있습니다.';
+	@override String get youSaw => '방금 보던 작품';
+	@override String get pressOk => 'OK를 눌러 이 작품 보기';
 }
 
 // Path: opening
@@ -3928,6 +3970,8 @@ extension on TranslationsKo {
 			'settings.visualEffectsFull' => '전체',
 			'settings.visualEffectsReduced' => '축소',
 			'settings.visualEffectsReducedDescription' => '애니메이션을 줄이고 아트워크 해상도를 낮춥니다',
+			'settings.titleLooks' => '작품마다 고유한 색',
+			'settings.titleLooksDescription' => '영화, 시리즈, 애니메이션 페이지가 그 작품의 색, 글꼴, 분위기로 바뀝니다',
 			'settings.hideSpoilers' => '미시청 에피소드 스포일러 숨기기',
 			'settings.hideSpoilersDescription' => '시청하지 않은 에피소드의 썸네일과 설명을 흐리게 처리',
 			'settings.playerBackend' => '플레이어 백엔드',
@@ -4198,10 +4242,10 @@ extension on TranslationsKo {
 			'themeEditor.locked' => '테마 & 아이콘 팩으로 잠금 해제',
 			'themeEditor.savedLocked' => '저장됨 — 테마 & 아이콘 팩으로 잠금 해제',
 			'themeEditor.title' => '사용자 지정 테마',
-			'themeEditor.startFrom' => '기반 테마',
-			'themeEditor.startFromDescription' => '다른 테마의 모든 색상을 복사합니다',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => '기반 테마',
+			'themeEditor.startFromDescription' => '다른 테마의 모든 색상을 복사합니다',
 			'themeEditor.colors' => '색상',
 			'themeEditor.preview' => '미리보기',
 			'themeEditor.slots.bg' => '배경',
@@ -4712,10 +4756,10 @@ extension on TranslationsKo {
 			'profiles.plexHomeAccount' => 'Plex Home 계정',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex 계정: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 계정의 ${user}',
-			'profiles.connectionDefault' => '기본값',
-			'profiles.connectionAs' => ({required Object displayName}) => '${displayName}(으)로',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => '기본값',
+			'profiles.connectionAs' => ({required Object displayName}) => '${displayName}(으)로',
 			'profiles.makeDefault' => '기본값으로 설정',
 			'profiles.removeConnection' => '제거',
 			'profiles.profileRenamed' => '프로필 이름이 변경되었습니다.',
@@ -5226,10 +5270,10 @@ extension on TranslationsKo {
 			'liveTv.evening' => '저녁',
 			'liveTv.lateNight' => '심야 방송',
 			'liveTv.whatsOn' => '지금 방송 중',
-			'liveTv.watchChannel' => '채널 시청',
-			'liveTv.favorites' => '즐겨찾기',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => '채널 시청',
+			'liveTv.favorites' => '즐겨찾기',
 			'liveTv.reorderFavorites' => '즐겨찾기 순서 변경',
 			'liveTv.noFavoriteChannels' => '즐겨찾기 채널 없음',
 			'liveTv.noFavoriteChannelsHint' => '모든 채널을 표시한 다음 채널을 길게 눌러 즐겨찾기에 추가하세요.',
@@ -5740,10 +5784,10 @@ extension on TranslationsKo {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => '서라운드',
-			'videoSettings.audioOutputSpatial' => '공간 음향',
-			'videoSettings.audioOutputStereo' => '스테레오',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => '공간 음향',
+			'videoSettings.audioOutputStereo' => '스테레오',
 			'videoSettings.audioNormalization' => '음량 정규화',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '오디오를 PCM으로 디코딩합니다. 켜져 있는 동안 패스스루가 꺼집니다',
 			'videoSettings.on' => '켜짐',
@@ -5756,6 +5800,19 @@ extension on TranslationsKo {
 			'videoSettings.fill' => '채우기',
 			'videoSettings.subtitleSize' => '자막 크기',
 			'videoSettings.subtitleTiming' => '자막 타이밍',
+			'subtitleVoices.title' => '목소리에 맞추기',
+			'subtitleVoices.hint' => '안 맞나요? 한 번만 누르세요',
+			'subtitleVoices.working' => '목소리를 듣는 중',
+			'subtitleVoices.stop' => '눌러서 중지',
+			'subtitleVoices.done' => '자막을 맞췄습니다',
+			'subtitleVoices.later' => ({required Object time}) => '${time} 늦춤. 누르면 되돌리기',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} 앞당김. 누르면 되돌리기',
+			'subtitleVoices.right' => '이미 맞아 있었습니다',
+			'subtitleVoices.failed' => '목소리와 뚜렷이 맞지 않습니다',
+			'subtitleVoices.failedHint' => '직접 옮겨 보세요',
+			'subtitleVoices.again' => '이미 맞춤. 누르면 다시',
+			'subtitleVoices.pictures' => '텍스트 자막만 가능',
+			'subtitleVoices.offline' => '서버가 필요합니다',
 			'performanceOverlay.color' => '색상',
 			'performanceOverlay.performance' => '성능',
 			'performanceOverlay.buffer' => '버퍼',
@@ -6156,6 +6213,13 @@ extension on TranslationsKo {
 			'people.banner.noScenes' => '이 작품으로는 장면을 만들 수 없어요.',
 			'people.banner.other' => '다른 작품 선택',
 			'people.banner.from' => ({required Object title}) => '${title}의 한 장면',
+			'screensaver.title' => '화면 보호기',
+			'screensaver.off' => '끔',
+			'screensaver.after' => ({required Object minutes}) => '${minutes}분 동안 조작이 없을 때',
+			'screensaver.start' => '지금 시작',
+			'screensaver.startHint' => '라이브러리의 장면과 시간을 보여줍니다. 무언가를 누를 때까지 화면이 켜져 있습니다.',
+			'screensaver.youSaw' => '방금 보던 작품',
+			'screensaver.pressOk' => 'OK를 눌러 이 작품 보기',
 			'opening.title' => '오프닝',
 			'opening.withSound' => '소리 켬',
 			'opening.silent' => '소리 끔',

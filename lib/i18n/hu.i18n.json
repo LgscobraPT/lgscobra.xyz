@@ -288,6 +288,8 @@
     "visualEffectsFull": "Teljes",
     "visualEffectsReduced": "Csökkentett",
     "visualEffectsReducedDescription": "Kevesebb animáció és alacsonyabb felbontású képek",
+    "titleLooks": "Minden cím a saját színeiben",
+    "titleLooksDescription": "A film, sorozat vagy anime oldala a cím színeit, betűit és hangulatát veszi fel",
     "hideSpoilers": "Spoilerek elrejtése a nem látott epizódoknál",
     "hideSpoilersDescription": "Bélyegképek és leírások elhomályosítása a még meg nem nézett epizódoknál",
     "playerBackend": "Lejátszómotor",
@@ -1089,6 +1091,41 @@
     "renderResolution": "Renderelési felbontás",
     "renderResolutionScreen": "Képernyőfelbontás",
     "renderResolutionVideo": "Videófelbontás"
+  },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
   },
   "mpvConfig": {
     "title": "mpv.conf",
@@ -2581,6 +2618,21 @@
     "subtitleSize": "Felirat mérete",
     "subtitleTiming": "Felirat időzítése"
   },
+  "subtitleVoices": {
+    "title": "Igazítás a hangokhoz",
+    "hint": "Elcsúszott? Nyomd meg egyszer",
+    "working": "Hangok figyelése",
+    "stop": "Nyomd meg a leállításhoz",
+    "done": "A felirat a helyén van",
+    "later": "${time} később. Nyomd meg a visszavonáshoz",
+    "earlier": "${time} korábban. Nyomd meg a visszavonáshoz",
+    "right": "Már jó helyen volt",
+    "failed": "Nincs egyértelmű egyezés a hangokkal",
+    "failedHint": "Mozgasd kézzel",
+    "again": "Már kész. Nyomd meg az ismétléshez",
+    "pictures": "Csak szöveges feliratokhoz",
+    "offline": "A szerver kell hozzá"
+  },
   "performanceOverlay": {
     "color": "Szín",
     "performance": "Teljesítmény",
@@ -3364,11 +3416,35 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Képernyővédő",
+    "off": "Ki",
+    "after": "${minutes} perc érintés nélkül",
+    "start": "Indítás most",
+    "startHint": "Jelenetek a könyvtáradból és az idő. A képernyő bekapcsolva marad, amíg hozzá nem érsz valamihez.",
+    "youSaw": "Az előbb ezt láttad",
+    "pressOk": "Nyomd meg az OK gombot a cím megnyitásához"
+  },
   "opening": {
     "title": "Nyitóanimáció",
     "withSound": "Hanggal",
     "silent": "Hang nélkül",
     "off": "Ki",
     "watch": "Nyitóanimáció megtekintése"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

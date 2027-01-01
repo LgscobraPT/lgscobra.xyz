@@ -8,6 +8,7 @@ import '../../../mpv/mpv.dart';
 import '../../../services/playback_initialization_types.dart';
 import '../../../services/playback_subtitle_resolver.dart';
 import '../../../services/shader_service.dart';
+import '../../../subtitle_sync/subtitle_sync.dart';
 import '../helpers/track_filter_helper.dart';
 
 enum SubtitleDownloadApplyOutcome { applied, timedOut, busy, superseded, unavailable, failed }
@@ -34,6 +35,10 @@ class TrackControlsState {
   final double videoZoomScale;
   final int audioSyncOffset;
   final int subtitleSyncOffset;
+
+  /// Lines the subtitles up with the voices. Null where there is no film to
+  /// listen to.
+  final SubtitleSync? subtitleSync;
   final bool isRotationLocked;
   final bool isFullscreen;
   final bool isAlwaysOnTop;
@@ -61,6 +66,10 @@ class TrackControlsState {
   /// Told when a card opens from one of the buttons, and when it is gone, so
   /// that the controls stay for as long as it stands on them.
   final ValueChanged<bool>? onCardOpenChanged;
+
+  /// Told when the gallery of subtitle styles opens, and when it is gone, so
+  /// that nothing else lies over the subtitles it is judged by.
+  final ValueChanged<bool>? onSubtitleStylesOpenChanged;
   final String? serverId;
   final ShaderService? shaderService;
   final VoidCallback? onShaderChanged;
@@ -104,6 +113,7 @@ class TrackControlsState {
     this.videoZoomScale = 1.0,
     this.audioSyncOffset = 0,
     this.subtitleSyncOffset = 0,
+    this.subtitleSync,
     this.isRotationLocked = false,
     this.isFullscreen = false,
     this.isAlwaysOnTop = false,
@@ -124,6 +134,7 @@ class TrackControlsState {
     this.onSecondarySubtitleTrackChanged,
     this.onRateRequested,
     this.onCardOpenChanged,
+    this.onSubtitleStylesOpenChanged,
     this.serverId,
     this.metadata,
     this.shaderService,

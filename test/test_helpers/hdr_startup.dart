@@ -383,9 +383,10 @@ Future<void> expectQuotedCustomConfigValuesReachWireUnquoted(WidgetTester tester
 
       // `.last` rather than the whole list: startup writes its own bundled
       // fallback `sub-font` first when the font loader succeeds, and the
-      // custom pass lands after it. The config line must win, unquoted.
+      // chosen subtitle style writes its `sub-blur`. The custom pass lands
+      // after both. The config line must win, unquoted.
       expect(_valueWrites(calls, 'sub-font').last, 'NetflixSans-Bold');
-      expect(_valueWrites(calls, 'sub-blur'), ['0.2']);
+      expect(_valueWrites(calls, 'sub-blur').last, '0.2');
       expect(_valueWrites(calls, 'sub-scale'), ['1.5']);
 
       // Same deterministic teardown as [expectCustomConfigCannotOverrideEmbeddedVo].

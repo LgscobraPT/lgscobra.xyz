@@ -222,7 +222,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Переопределение ASS'));
+    // The gallery of styles stands above it.
+    final row = find.text('Переопределение ASS');
+    await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await tester.tap(row);
     await tester.pumpAndSettle();
 
     final dialog = find.byType(AlertDialog);

@@ -18,7 +18,9 @@ import '../../profiles/profile_connection_cleanup.dart';
 import '../../profiles/profile_connection_registry.dart';
 import '../../profiles/profile_registry.dart';
 import '../../handoff/handoff_desk.dart';
+import '../../intros/intro_habits.dart';
 import '../../profiles/series_paces.dart';
+import '../../tracks/track_habits.dart';
 import '../../profiles/viewer_history.dart';
 import '../../profiles/viewer_profiles.dart';
 import '../../providers/account_preferences_controller.dart';
@@ -36,6 +38,8 @@ import '../../utils/app_logger.dart';
 import '../../alerts/background_check.dart';
 import '../../alerts/episode_alerts.dart';
 import '../../badges/badge_case.dart';
+import '../../calendar/release_calendar.dart';
+import '../../smart_downloads/smart_downloads.dart';
 import '../../watchlist/missing_seasons.dart';
 import '../../watchlist/watchlist.dart';
 import '../../utils/dialogs.dart';
@@ -224,9 +228,12 @@ Future<void> deleteProfile(BuildContext context, Profile profile) async {
     await ViewerHistory.forget(profile.id);
     await Watchlist.forget(scope.storage.prefs, profile.id);
     await SeriesPaces.forget(scope.storage.prefs, profile.id);
+    await IntroHabits.forget(scope.storage.prefs, profile.id);
+    await TrackHabits.forget(scope.storage.prefs, profile.id);
     await HandoffDesk.forget(scope.storage.prefs, profile.id);
     await BadgeCase.forget(scope.storage.prefs, profile.id);
     await EpisodeAlerts.forget(scope.storage.prefs, profile.id);
+    await SmartDownloads.forget(scope.storage.prefs, profile.id);
     await BackgroundCheck.forget(scope.storage.prefs, profile.id);
     if (account != null) await _forgetViewerOnServer(scope, profile, account);
 
@@ -249,6 +256,8 @@ Future<void> _forgetViewerOnServer(SessionTeardownScope scope, Profile profile, 
     await client.writeViewerRow(ViewerHistory.rowIdFor(profile.id), const {});
     await client.writeViewerRow(Watchlist.rowIdFor(profile.id), const {});
     await client.writeViewerRow(SeriesPaces.rowIdFor(profile.id), const {});
+    await client.writeViewerRow(IntroHabits.rowIdFor(profile.id), const {});
+    await client.writeViewerRow(TrackHabits.rowIdFor(profile.id), const {});
     await client.writeViewerRow(PeopleBoard.rowIdFor(profile.id), const {});
     await client.writeViewerRow(BadgeCase.rowIdFor(profile.id), const {});
   } catch (error, stackTrace) {
@@ -431,10 +440,14 @@ Future<void> logoutAllProfiles(BuildContext context) async {
   await ViewerHistory.forgetAll();
   await Watchlist.forgetAll(scope.storage.prefs);
   await MissingSeasons.forgetAll();
+  await ReleaseCalendar.forgetAll();
   await SeriesPaces.forgetAll(scope.storage.prefs);
+  await IntroHabits.forgetAll(scope.storage.prefs);
+  await TrackHabits.forgetAll(scope.storage.prefs);
   await HandoffDesk.forgetAll(scope.storage.prefs);
   await BadgeCase.forgetAll(scope.storage.prefs);
   await EpisodeAlerts.forgetAll(scope.storage.prefs);
+  await SmartDownloads.forgetAll(scope.storage.prefs);
   await BackgroundCheck.stop(scope.storage.prefs);
   await ViewerProfiles.forgetAll(scope.storage.prefs);
   // Queued watch actions, sync rules and downloads' collection membership are

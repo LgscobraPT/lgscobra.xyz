@@ -36,6 +36,9 @@ class EpisodeSessionState {
 
   bool showPlayNextDialog = false;
 
+  /// The dialog asks whether anybody is there, and nobody has answered yet.
+  bool asksIfAwake = false;
+
   Timer? autoPlayTimer;
   final ValueNotifier<int> autoPlayCountdown = ValueNotifier<int>(5);
 

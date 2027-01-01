@@ -23,22 +23,29 @@ import '../profiles/active_profile_provider.dart';
 import '../profiles/plex_home_service.dart';
 import '../profiles/profile_connection_registry.dart';
 import '../profiles/profile_selection_policy.dart';
+import '../intros/intro_habits.dart';
 import '../profiles/series_paces.dart';
 import '../providers/catalog_sources_provider.dart';
 import '../providers/companion_remote_provider.dart';
 import '../providers/discover_provider.dart';
+import '../providers/download_provider.dart';
 import '../providers/explore_provider.dart';
 import '../providers/hidden_libraries_provider.dart';
 import '../providers/libraries_provider.dart';
 import '../providers/multi_server_provider.dart';
+import '../providers/offline_mode_provider.dart';
 import '../providers/playback_state_provider.dart';
 import '../providers/seerr_account_provider.dart';
 import '../providers/trackers_provider.dart';
 import '../providers/watch_state_store.dart';
 import '../database/app_database.dart';
 import '../screens/main_screen.dart';
+import '../screensaver/screensaver.dart';
 import '../screens/video_player_screen.dart';
 import '../search/recent_searches.dart';
+import '../smart_downloads/download_shelf.dart';
+import '../smart_downloads/smart_downloads.dart';
+import '../smart_downloads/smart_downloads_keeper.dart';
 import '../services/jellyfin_client.dart';
 import '../services/api_cache.dart';
 import '../services/agent_control_service.dart';
@@ -50,10 +57,12 @@ import '../services/offline_watch_sync_service.dart';
 import '../services/settings_service.dart';
 import '../services/storage_service.dart';
 import '../services/system_shelf_service.dart';
+import '../tracks/track_habits.dart';
 import '../utils/app_logger.dart';
 import '../watch_together/providers/watch_together_provider.dart';
 import '../watch_together/watch_together.dart' show WatchNoticeListener;
 import '../watchlist/library_titles.dart';
+import '../calendar/release_calendar.dart';
 import '../watchlist/missing_seasons.dart';
 import '../watchlist/own_list_source.dart';
 import '../watchlist/request_desk.dart';
@@ -261,6 +270,33 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                   );
                 },
               ),
+              Provider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  return IntroHabits(
+                    profileId: activeId ?? '',
+                    prefs: context.read<StorageService>().prefs,
+                    store: () => _jellyfinOf(servers),
+                  );
+                },
+                dispose: (_, habits) => habits.dispose(),
+              ),
+              ChangeNotifierProvider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  return TrackHabits(
+                    profileId: activeId ?? '',
+                    prefs: context.read<StorageService>().prefs,
+                    store: () => _jellyfinOf(servers),
+                    isOn: () {
+                      final settings = SettingsService.instance;
+                      return settings.read(SettingsService.learnTrackHabits) &&
+                          settings.read(SettingsService.rememberTrackSelections) &&
+                          !settings.read(SettingsService.followServerTrackSelections);
+                    },
+                  );
+                },
+              ),
               ChangeNotifierProvider(
                 // Tells the server which profile is open, whatever page shows.
                 lazy: false,
@@ -301,6 +337,28 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                     EpisodeAlerts(profileId: activeId ?? '', prefs: context.read<StorageService>().prefs),
               ),
               ChangeNotifierProvider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  final network = context.read<OfflineModeProvider>();
+                  return SmartDownloads(
+                    profileId: activeId ?? '',
+                    prefs: context.read<StorageService>().prefs,
+                    shelf: DownloadShelf(
+                      profileId: activeId ?? '',
+                      downloads: context.read<DownloadProvider>(),
+                      client: () => _jellyfinOf(servers),
+                    ),
+                    source: () => _jellyfinOf(servers),
+                    line: () => switch (network) {
+                      OfflineModeProvider(hasNetworkConnection: false) => SmartLine.none,
+                      OfflineModeProvider(isCellularOnly: true) => SmartLine.mobile,
+                      _ => SmartLine.wifi,
+                    },
+                    isWatching: () => VideoPlayerScreenState.activeGlobalKey != null,
+                  );
+                },
+              ),
+              ChangeNotifierProvider(
                 create: (context) =>
                     RecentSearches(profileId: activeId ?? '', prefs: context.read<StorageService>().prefs),
               ),
@@ -328,6 +386,17 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                     titles: context.read<ServerTitles>(),
                     server: () => _jellyfinOf(servers),
                     account: () => _jellyfinOf(servers)?.connection.id,
+                  );
+                },
+              ),
+              ChangeNotifierProvider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  return ReleaseCalendar(
+                    profileId: activeId ?? '',
+                    list: context.read<Watchlist>(),
+                    titles: context.read<ServerTitles>(),
+                    server: () => _jellyfinOf(servers),
                   );
                 },
               ),
@@ -452,11 +521,13 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
               child: EpisodeWatcher(
                 child: PublicProfileTeller(
                   child: BadgeWatcher(
-                    child: CoveredRouteFocusBoundary(
-                      child: _ProfileSessionNavigator(
-                        isOfflineMode: widget.isOfflineMode,
-                        initialPromptHandled: initialPromptHandled,
-                        profileShellBuilder: widget.profileShellBuilder,
+                    child: SmartDownloadsKeeper(
+                      child: CoveredRouteFocusBoundary(
+                        child: _ProfileSessionNavigator(
+                          isOfflineMode: widget.isOfflineMode,
+                          initialPromptHandled: initialPromptHandled,
+                          profileShellBuilder: widget.profileShellBuilder,
+                        ),
                       ),
                     ),
                   ),
@@ -532,7 +603,7 @@ class _ProfileSessionNavigatorState extends State<_ProfileSessionNavigator> {
         PopScope(
           canPop: false,
           onPopInvokedWithResult: (didPop, _) {
-            if (didPop) return;
+            if (didPop || Screensaver.wake()) return;
             unawaited(_navigatorKey.currentState?.maybePop());
           },
           child: MultiProvider(
@@ -547,22 +618,25 @@ class _ProfileSessionNavigatorState extends State<_ProfileSessionNavigator> {
             child: SettingsShortcut(
               navigatorKey: _navigatorKey,
               settingsRoutes: _settingsRouteTracker,
-              child: Stack(
-                children: [
-                  Navigator(
-                    key: _navigatorKey,
-                    observers: [
-                      _routeObserver,
-                      _musicRouteObserver,
-                      _settingsRouteTracker,
-                      BackKeySuppressorObserver(),
-                    ],
-                    onGenerateRoute: _onGenerateRoute,
-                  ),
-                  const Positioned.fill(child: MusicMiniPlayerOverlay()),
-                  Positioned.fill(child: HandoffNotice(navigator: _navigatorKey)),
-                  Positioned.fill(child: BadgeNotice(navigator: _navigatorKey)),
-                ],
+              child: Screensaver(
+                navigator: _navigatorKey,
+                child: Stack(
+                  children: [
+                    Navigator(
+                      key: _navigatorKey,
+                      observers: [
+                        _routeObserver,
+                        _musicRouteObserver,
+                        _settingsRouteTracker,
+                        BackKeySuppressorObserver(),
+                      ],
+                      onGenerateRoute: _onGenerateRoute,
+                    ),
+                    const Positioned.fill(child: MusicMiniPlayerOverlay()),
+                    Positioned.fill(child: HandoffNotice(navigator: _navigatorKey)),
+                    Positioned.fill(child: BadgeNotice(navigator: _navigatorKey)),
+                  ],
+                ),
               ),
             ),
           ),

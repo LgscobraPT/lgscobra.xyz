@@ -288,6 +288,8 @@
     "visualEffectsFull": "Completi",
     "visualEffectsReduced": "Ridotti",
     "visualEffectsReducedDescription": "Meno animazioni e immagini a risoluzione inferiore",
+    "titleLooks": "Ogni titolo con i suoi colori",
+    "titleLooksDescription": "La pagina di un film, una serie o un anime prende i colori, i caratteri e l'atmosfera del titolo",
     "hideSpoilers": "Nascondi spoiler per episodi non visti",
     "hideSpoilersDescription": "Sfoca miniature e descrizioni degli episodi non visti",
     "playerBackend": "Motore di riproduzione",
@@ -1089,6 +1091,41 @@
     "renderResolution": "Risoluzione di rendering",
     "renderResolutionScreen": "Risoluzione dello schermo",
     "renderResolutionVideo": "Risoluzione del video"
+  },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
   },
   "mpvConfig": {
     "title": "mpv.conf",
@@ -2581,6 +2618,21 @@
     "subtitleSize": "Dimensione sottotitoli",
     "subtitleTiming": "Tempi dei sottotitoli"
   },
+  "subtitleVoices": {
+    "title": "Allinea alle voci",
+    "hint": "Fuori tempo? Premi una volta",
+    "working": "Ascolto delle voci",
+    "stop": "Premi per fermare",
+    "done": "Sottotitoli allineati",
+    "later": "${time} più tardi. Premi per annullare",
+    "earlier": "${time} prima. Premi per annullare",
+    "right": "Erano già giusti",
+    "failed": "Nessuna corrispondenza con le voci",
+    "failedHint": "Spostali a mano",
+    "again": "Già fatto. Premi per rifarlo",
+    "pictures": "Solo per sottotitoli di testo",
+    "offline": "Serve il server"
+  },
   "performanceOverlay": {
     "color": "Colore",
     "performance": "Prestazioni",
@@ -3364,11 +3416,35 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Salvaschermo",
+    "off": "Disattivato",
+    "after": "Dopo ${minutes} min senza toccare nulla",
+    "start": "Avvia ora",
+    "startHint": "Scene dalla tua libreria e l'ora. Lo schermo resta acceso finché non tocchi qualcosa.",
+    "youSaw": "Appena passato sullo schermo",
+    "pressOk": "Premi OK per vedere questo titolo"
+  },
   "opening": {
     "title": "Apertura",
     "withSound": "Con audio",
     "silent": "Senza audio",
     "off": "Disattivata",
     "watch": "Guarda l'apertura"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

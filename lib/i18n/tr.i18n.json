@@ -288,6 +288,8 @@
     "visualEffectsFull": "Tam",
     "visualEffectsReduced": "Azaltılmış",
     "visualEffectsReducedDescription": "Daha az animasyon ve daha düşük çözünürlüklü görseller",
+    "titleLooks": "Her yapım kendi renklerinde",
+    "titleLooksDescription": "Film, dizi veya anime sayfası yapımın renklerini, yazı tipini ve havasını alır",
     "hideSpoilers": "İzlenmeyen Bölümler İçin Sürpriz Bozanları Gizle",
     "hideSpoilersDescription": "İzlenmeyen bölümler için küçük resimleri ve açıklamaları bulanıklaştır",
     "playerBackend": "Oynatıcı Altyapısı",
@@ -1089,6 +1091,41 @@
     "renderResolution": "İşleme Çözünürlüğü",
     "renderResolutionScreen": "Ekran çözünürlüğü",
     "renderResolutionVideo": "Video çözünürlüğü"
+  },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
   },
   "mpvConfig": {
     "title": "mpv.conf",
@@ -2581,6 +2618,21 @@
     "subtitleSize": "Altyazı boyutu",
     "subtitleTiming": "Altyazı zamanlaması"
   },
+  "subtitleVoices": {
+    "title": "Seslere göre hizala",
+    "hint": "Uyumsuz mu? Bir kez bas",
+    "working": "Sesler dinleniyor",
+    "stop": "Durdurmak için bas",
+    "done": "Altyazılar hizalandı",
+    "later": "${time} sonra. Geri almak için bas",
+    "earlier": "${time} önce. Geri almak için bas",
+    "right": "Zaten doğruydu",
+    "failed": "Seslerle net bir eşleşme yok",
+    "failedHint": "Elle kaydır",
+    "again": "Daha önce yapıldı. Tekrarlamak için bas",
+    "pictures": "Yalnızca metin altyazılar için",
+    "offline": "Sunucu gerekiyor"
+  },
   "performanceOverlay": {
     "color": "Renk",
     "performance": "Performans",
@@ -3364,11 +3416,35 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Ekran koruyucu",
+    "off": "Kapalı",
+    "after": "${minutes} dk dokunulmazsa",
+    "start": "Şimdi başlat",
+    "startHint": "Kitaplığından sahneler ve saat. Bir şeye dokunana kadar ekran açık kalır.",
+    "youSaw": "Az önce gördüğün",
+    "pressOk": "Bu yapımı görmek için OK'a bas"
+  },
   "opening": {
     "title": "Açılış",
     "withSound": "Sesli",
     "silent": "Sessiz",
     "off": "Kapalı",
     "watch": "Açılışı izle"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

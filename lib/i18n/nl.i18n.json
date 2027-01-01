@@ -288,6 +288,8 @@
     "visualEffectsFull": "Volledig",
     "visualEffectsReduced": "Verminderd",
     "visualEffectsReducedDescription": "Minder animaties en illustraties met lagere resolutie",
+    "titleLooks": "Elke titel in eigen kleuren",
+    "titleLooksDescription": "De pagina van een film, serie of anime krijgt de kleuren, letters en sfeer van de titel",
     "hideSpoilers": "Spoilers voor ongekeken afleveringen verbergen",
     "hideSpoilersDescription": "Vervaag miniaturen en beschrijvingen van ongekeken afleveringen",
     "playerBackend": "Afspeelbackend",
@@ -1089,6 +1091,41 @@
     "renderResolution": "Renderresolutie",
     "renderResolutionScreen": "Schermresolutie",
     "renderResolutionVideo": "Videoresolutie"
+  },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
   },
   "mpvConfig": {
     "title": "mpv.conf",
@@ -2581,6 +2618,21 @@
     "subtitleSize": "Ondertitelgrootte",
     "subtitleTiming": "Timing ondertitels"
   },
+  "subtitleVoices": {
+    "title": "Gelijkzetten met de stemmen",
+    "hint": "Loopt het niet gelijk? Druk één keer",
+    "working": "Luistert naar de stemmen",
+    "stop": "Druk om te stoppen",
+    "done": "Ondertitels gelijkgezet",
+    "later": "${time} later. Druk voor ongedaan maken",
+    "earlier": "${time} eerder. Druk voor ongedaan maken",
+    "right": "Ze liepen al gelijk",
+    "failed": "Geen duidelijke match met de stemmen",
+    "failedHint": "Verschuif ze met de hand",
+    "again": "Al gedaan. Druk om te herhalen",
+    "pictures": "Alleen voor tekstondertitels",
+    "offline": "Heeft de server nodig"
+  },
   "performanceOverlay": {
     "color": "Kleur",
     "performance": "Prestaties",
@@ -3364,11 +3416,35 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Schermbeveiliging",
+    "off": "Uit",
+    "after": "Na ${minutes} min zonder aanraking",
+    "start": "Nu starten",
+    "startHint": "Scènes uit je bibliotheek en de tijd. Het scherm blijft aan tot je iets aanraakt.",
+    "youSaw": "Je zag net",
+    "pressOk": "Druk op OK om deze titel te bekijken"
+  },
   "opening": {
     "title": "Opening",
     "withSound": "Met geluid",
     "silent": "Zonder geluid",
     "off": "Uit",
     "watch": "Opening bekijken"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

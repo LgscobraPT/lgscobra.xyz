@@ -44,6 +44,7 @@ import '../../media/stepped_seek.dart';
 import '../../media/keyframe_index.dart';
 import '../../models/livetv_capture_buffer.dart';
 import '../../providers/multi_server_provider.dart';
+import '../../media/media_kind.dart';
 import '../../media/media_source_info.dart';
 import '../../models/transcode_quality_preset.dart';
 import '../../media/media_version.dart';
@@ -64,13 +65,19 @@ import '../../utils/orientation_helper.dart';
 import '../../utils/interactive_hit_test.dart';
 import '../../utils/platform_detector.dart';
 import '../../utils/player_utils.dart';
+import '../../subtitle_sync/subtitle_sync.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/provider_extensions.dart';
 import '../../utils/snackbar_helper.dart';
 import '../../utils/latest_async_write.dart';
 import 'icons.dart';
+import '../../intros/intro_guide.dart';
+import '../../intros/intro_habits.dart';
+import '../../intros/intro_skipped_button.dart';
 import 'pause_screen/pause_screen_controller.dart';
 import 'player_chrome_controller.dart';
+import 'scene_flight/scene_flight.dart';
+import 'scene_flight/scene_strip.dart';
 import 'playback_extras_loader.dart';
 import 'subtitle_lift.dart';
 import 'widgets/player_toast_indicator.dart';
@@ -581,6 +588,9 @@ enum PlaybackSourceChangeOutcome { applied, unchanged, busy, unavailable, supers
 
 typedef _EdgeAdjustmentIndicatorState = ({bool visible, MobileEdgeAdjustmentSide? side, double value});
 
+/// How long the way back to a skipped intro stands there.
+const _introSkippedStays = Duration(seconds: 7);
+
 class PlexVideoControls extends StatefulWidget {
   final Player player;
   final VideoVolumeController volumeController;
@@ -678,6 +688,10 @@ class PlexVideoControls extends StatefulWidget {
   /// Optional callback that returns thumbnail image bytes for a given timestamp.
   final ScrubFrame? Function(Duration time)? thumbnailDataBuilder;
 
+  /// The pictures behind [thumbnailDataBuilder], for somebody who flies through
+  /// them.
+  final ScrubPreviewSource? scenes;
+
   /// Whether this is a live TV stream (disables seek, progress, etc.)
   final bool isLive;
 
@@ -716,6 +730,9 @@ class PlexVideoControls extends StatefulWidget {
 
   /// What stands beside the picture while it is paused.
   final PauseScreenController? pauseScreen;
+
+  /// Lines the subtitles up with the voices, from the menu of the subtitles.
+  final SubtitleSync? subtitleSync;
 
   /// Seeds the chapter list so widget tests can exercise chapter-dependent
   /// behaviour without a media-server client. Production always loads through
@@ -783,6 +800,7 @@ class PlexVideoControls extends StatefulWidget {
     this.shaderService,
     this.onShaderChanged,
     this.thumbnailDataBuilder,
+    this.scenes,
     this.isLive = false,
     this.liveChannelName,
     this.captureBuffer,
@@ -794,6 +812,7 @@ class PlexVideoControls extends StatefulWidget {
     this.isAmbientLightingEnabled = false,
     this.onToggleAmbientLighting,
     this.pauseScreen,
+    this.subtitleSync,
   });
 
   @override
@@ -909,6 +928,9 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
 
   /// Latched for the whole Back press; see [_handleLocalPlayerNavigationKeyEvent].
   bool _skipMarkerOwnsBackPress = false;
+
+  /// Latched the same way: Back called off a flight through the scenes.
+  bool _backEndedFlight = false;
   late List<MediaMarker> _markers = widget.initialMarkers ?? [];
   late bool _markersLoaded = widget.initialMarkers != null;
   // Playback state subscription for auto-hide timer
@@ -927,6 +949,16 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
   // Skip button dismiss state
   bool _skipButtonDismissed = false;
   Timer? _skipButtonDismissTimer;
+  // Intros the viewer always skips
+  IntroGuide? _introGuide;
+  IntroVerdict _introVerdict = IntroVerdict.ask;
+
+  /// Where the app skipped the intro, for as long as it offers to go back.
+  Duration? _introSkippedFrom;
+  Timer? _introSkippedTimer;
+
+  /// A press in the first moment was meant for the skip button.
+  bool _introJustSkipped = false;
   // Performance overlay
   bool get _showPerformanceOverlay => _settings.read(SettingsService.showPerformanceOverlay);
   bool get _autoHidePerformanceOverlay => _settings.read(SettingsService.autoHidePerformanceOverlay);
@@ -1080,6 +1112,10 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
       // setRate(defaultSpeed) emission during player startup is missed.
       _lastReportedRate = widget.player.state.rate;
       _rateSubscription = widget.player.streams.rate.listen(_onRateChanged);
+      if (context.read<IntroHabits?>() case final habits?) {
+        _introGuide = IntroGuide(habits: habits, sound: _introSound);
+        _openIntroGuide();
+      }
       _loadPlaybackExtras();
       // The player surface owns the remote whenever no chrome control was
       // deliberately given focus. A route that opens with the chrome already up
@@ -1148,6 +1184,9 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
         _markersLoaded = false;
       });
       _clearCurrentMarker();
+      _introGuide?.close();
+      _introVerdict = IntroVerdict.ask;
+      _forgetSkippedIntro();
       _loadPlaybackExtras();
     }
     // Whether credits that run to the end have anywhere to skip to.
@@ -1174,6 +1213,8 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
     _autoSkipProgress.dispose();
     _autoSkipActive.dispose();
     _skipButtonDismissTimer?.cancel();
+    _introSkippedTimer?.cancel();
+    _introGuide?.dispose();
     _singleTapTimer?.cancel();
     _seekThrottle.cancel();
     _hiddenSeek.dispose();
@@ -1331,6 +1372,16 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                       onLongPressEnd: (_) => _handleLongPressEnd(),
                       onLongPressCancel: _handleLongPressCancel,
                     ),
+                  // Under the controls: the timeline steers it.
+                  Positioned.fill(
+                    child: SceneStrip(
+                      flight: widget.chromeController.flight,
+                      scenes: widget.isLive ? null : widget.scenes,
+                      player: widget.player,
+                      chapters: _chapters,
+                      covers: widget.boxFitMode == 1,
+                    ),
+                  ),
                   // Custom controls overlay
                   // Positioned AFTER double-tap zones so controls receive taps first
                   Positioned.fill(
@@ -1400,6 +1451,7 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                                                 : isMobile
                                                 ? _phoneScrim
                                                 : _desktopScrim,
+                                            fade: widget.chromeController.flight.cover,
                                             child: child,
                                           );
                                         },

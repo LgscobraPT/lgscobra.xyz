@@ -33,6 +33,15 @@ class ScrubPreview extends StatelessWidget {
   /// server are 320 wide, a larger one would only be blurred.
   static double pictureWidth(double width) => math.min(width, (width * 0.16).clamp(176, 320));
 
+  /// Where a picture of [aspectRatio] is over a timeline of [width], counted
+  /// from its top left corner.
+  static Rect pictureRect(double x, double width, {required double aspectRatio}) {
+    final picture = pictureWidth(width);
+    final bottom = -(_gap + _labelHeight + _gap * 2);
+    final height = picture / aspectRatio;
+    return Rect.fromLTWH(span(x, width, picture: true).left, bottom - height, picture, height);
+  }
+
   /// Half of the room the time takes.
   static double _labelReach(double width) => math.min(width / 2, 34);
 

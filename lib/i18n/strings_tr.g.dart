@@ -88,6 +88,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$tr shaders = _Translations$shaders$tr._(_root);
 	@override late final _Translations$companionRemote$tr companionRemote = _Translations$companionRemote$tr._(_root);
 	@override late final _Translations$videoSettings$tr videoSettings = _Translations$videoSettings$tr._(_root);
+	@override late final _Translations$subtitleVoices$tr subtitleVoices = _Translations$subtitleVoices$tr._(_root);
 	@override late final _Translations$performanceOverlay$tr performanceOverlay = _Translations$performanceOverlay$tr._(_root);
 	@override late final _Translations$externalPlayer$tr externalPlayer = _Translations$externalPlayer$tr._(_root);
 	@override late final _Translations$metadataEdit$tr metadataEdit = _Translations$metadataEdit$tr._(_root);
@@ -102,6 +103,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$tr swipe = _Translations$swipe$tr._(_root);
 	@override late final _Translations$finishLine$tr finishLine = _Translations$finishLine$tr._(_root);
 	@override late final _Translations$people$tr people = _Translations$people$tr._(_root);
+	@override late final _Translations$screensaver$tr screensaver = _Translations$screensaver$tr._(_root);
 	@override late final _Translations$opening$tr opening = _Translations$opening$tr._(_root);
 }
 
@@ -383,6 +385,8 @@ class _Translations$settings$tr extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Tam';
 	@override String get visualEffectsReduced => 'Azaltılmış';
 	@override String get visualEffectsReducedDescription => 'Daha az animasyon ve daha düşük çözünürlüklü görseller';
+	@override String get titleLooks => 'Her yapım kendi renklerinde';
+	@override String get titleLooksDescription => 'Film, dizi veya anime sayfası yapımın renklerini, yazı tipini ve havasını alır';
 	@override String get hideSpoilers => 'İzlenmeyen Bölümler İçin Sürpriz Bozanları Gizle';
 	@override String get hideSpoilersDescription => 'İzlenmeyen bölümler için küçük resimleri ve açıklamaları bulanıklaştır';
 	@override String get playerBackend => 'Oynatıcı Altyapısı';
@@ -2205,6 +2209,28 @@ class _Translations$videoSettings$tr extends Translations$videoSettings$en {
 	@override String get subtitleTiming => 'Altyazı zamanlaması';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$tr extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Seslere göre hizala';
+	@override String get hint => 'Uyumsuz mu? Bir kez bas';
+	@override String get working => 'Sesler dinleniyor';
+	@override String get stop => 'Durdurmak için bas';
+	@override String get done => 'Altyazılar hizalandı';
+	@override String later({required Object time}) => '${time} sonra. Geri almak için bas';
+	@override String earlier({required Object time}) => '${time} önce. Geri almak için bas';
+	@override String get right => 'Zaten doğruydu';
+	@override String get failed => 'Seslerle net bir eşleşme yok';
+	@override String get failedHint => 'Elle kaydır';
+	@override String get again => 'Daha önce yapıldı. Tekrarlamak için bas';
+	@override String get pictures => 'Yalnızca metin altyazılar için';
+	@override String get offline => 'Sunucu gerekiyor';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$tr extends Translations$performanceOverlay$en {
 	_Translations$performanceOverlay$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -2692,6 +2718,22 @@ class _Translations$people$tr extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$tr banner = _Translations$people$banner$tr._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$tr extends Translations$screensaver$en {
+	_Translations$screensaver$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ekran koruyucu';
+	@override String get off => 'Kapalı';
+	@override String after({required Object minutes}) => '${minutes} dk dokunulmazsa';
+	@override String get start => 'Şimdi başlat';
+	@override String get startHint => 'Kitaplığından sahneler ve saat. Bir şeye dokunana kadar ekran açık kalır.';
+	@override String get youSaw => 'Az önce gördüğün';
+	@override String get pressOk => 'Bu yapımı görmek için OK\'a bas';
 }
 
 // Path: opening
@@ -3945,6 +3987,8 @@ extension on TranslationsTr {
 			'settings.visualEffectsFull' => 'Tam',
 			'settings.visualEffectsReduced' => 'Azaltılmış',
 			'settings.visualEffectsReducedDescription' => 'Daha az animasyon ve daha düşük çözünürlüklü görseller',
+			'settings.titleLooks' => 'Her yapım kendi renklerinde',
+			'settings.titleLooksDescription' => 'Film, dizi veya anime sayfası yapımın renklerini, yazı tipini ve havasını alır',
 			'settings.hideSpoilers' => 'İzlenmeyen Bölümler İçin Sürpriz Bozanları Gizle',
 			'settings.hideSpoilersDescription' => 'İzlenmeyen bölümler için küçük resimleri ve açıklamaları bulanıklaştır',
 			'settings.playerBackend' => 'Oynatıcı Altyapısı',
@@ -4215,10 +4259,10 @@ extension on TranslationsTr {
 			'themeEditor.locked' => 'Tema ve Simge Paketi ile kilidi açın',
 			'themeEditor.savedLocked' => 'Kaydedildi — Tema ve Simge Paketi ile kilidi açılır',
 			'themeEditor.title' => 'Özel Tema',
-			'themeEditor.startFrom' => 'Başlangıç teması',
-			'themeEditor.startFromDescription' => 'Tüm renkleri başka bir temadan kopyalayın',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Başlangıç teması',
+			'themeEditor.startFromDescription' => 'Tüm renkleri başka bir temadan kopyalayın',
 			'themeEditor.colors' => 'Renkler',
 			'themeEditor.preview' => 'Önizleme',
 			'themeEditor.slots.bg' => 'Arka plan',
@@ -4729,10 +4773,10 @@ extension on TranslationsTr {
 			'profiles.plexHomeAccount' => 'Plex Ev hesabı',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex hesabı: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} hesabı üzerinden ${user}',
-			'profiles.connectionDefault' => 'Varsayılan',
-			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} olarak',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'Varsayılan',
+			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} olarak',
 			'profiles.makeDefault' => 'Varsayılan yap',
 			'profiles.removeConnection' => 'Kaldır',
 			'profiles.profileRenamed' => 'Profil yeniden adlandırıldı.',
@@ -5243,10 +5287,10 @@ extension on TranslationsTr {
 			'liveTv.evening' => 'Akşam',
 			'liveTv.lateNight' => 'Gece Geç Saatler',
 			'liveTv.whatsOn' => 'Şimdi Ne Var?',
-			'liveTv.watchChannel' => 'Kanalı İzle',
-			'liveTv.favorites' => 'Favoriler',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Kanalı İzle',
+			'liveTv.favorites' => 'Favoriler',
 			'liveTv.reorderFavorites' => 'Favorileri Yeniden Sırala',
 			'liveTv.noFavoriteChannels' => 'Favori kanal yok',
 			'liveTv.noFavoriteChannelsHint' => 'Tüm kanalları gösterin, ardından favorilerinize eklemek için bir kanalı basılı tutun.',
@@ -5757,10 +5801,10 @@ extension on TranslationsTr {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Çevreleyen Ses',
-			'videoSettings.audioOutputSpatial' => 'Uzamsal Ses',
-			'videoSettings.audioOutputStereo' => 'Stereo',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Uzamsal Ses',
+			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Ses Yüksekliğini Normalleştir',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Sesi PCM\'e çözer; bu açıkken doğrudan geçiş kapalıdır',
 			'videoSettings.on' => 'Açık',
@@ -5773,6 +5817,19 @@ extension on TranslationsTr {
 			'videoSettings.fill' => 'Doldur',
 			'videoSettings.subtitleSize' => 'Altyazı boyutu',
 			'videoSettings.subtitleTiming' => 'Altyazı zamanlaması',
+			'subtitleVoices.title' => 'Seslere göre hizala',
+			'subtitleVoices.hint' => 'Uyumsuz mu? Bir kez bas',
+			'subtitleVoices.working' => 'Sesler dinleniyor',
+			'subtitleVoices.stop' => 'Durdurmak için bas',
+			'subtitleVoices.done' => 'Altyazılar hizalandı',
+			'subtitleVoices.later' => ({required Object time}) => '${time} sonra. Geri almak için bas',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} önce. Geri almak için bas',
+			'subtitleVoices.right' => 'Zaten doğruydu',
+			'subtitleVoices.failed' => 'Seslerle net bir eşleşme yok',
+			'subtitleVoices.failedHint' => 'Elle kaydır',
+			'subtitleVoices.again' => 'Daha önce yapıldı. Tekrarlamak için bas',
+			'subtitleVoices.pictures' => 'Yalnızca metin altyazılar için',
+			'subtitleVoices.offline' => 'Sunucu gerekiyor',
 			'performanceOverlay.color' => 'Renk',
 			'performanceOverlay.performance' => 'Performans',
 			'performanceOverlay.buffer' => 'Arabellek',
@@ -6173,6 +6230,13 @@ extension on TranslationsTr {
 			'people.banner.noScenes' => 'Bu yapımdan sahne oluşturulamıyor.',
 			'people.banner.other' => 'Başka bir yapım seç',
 			'people.banner.from' => ({required Object title}) => 'Sahne: ${title}',
+			'screensaver.title' => 'Ekran koruyucu',
+			'screensaver.off' => 'Kapalı',
+			'screensaver.after' => ({required Object minutes}) => '${minutes} dk dokunulmazsa',
+			'screensaver.start' => 'Şimdi başlat',
+			'screensaver.startHint' => 'Kitaplığından sahneler ve saat. Bir şeye dokunana kadar ekran açık kalır.',
+			'screensaver.youSaw' => 'Az önce gördüğün',
+			'screensaver.pressOk' => 'Bu yapımı görmek için OK\'a bas',
 			'opening.title' => 'Açılış',
 			'opening.withSound' => 'Sesli',
 			'opening.silent' => 'Sessiz',

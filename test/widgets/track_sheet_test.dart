@@ -9,11 +9,17 @@ import 'package:plezy/mpv/mpv.dart';
 import 'package:plezy/services/playback_subtitle_resolver.dart';
 import 'package:plezy/services/playback_initialization_types.dart';
 import 'package:plezy/services/settings_service.dart';
+import 'package:plezy/services/storage_service.dart';
+import 'package:plezy/tracks/track_habits.dart';
+import 'package:plezy/tracks/track_taste.dart';
 import 'package:plezy/widgets/overlay_sheet.dart';
+import 'package:plezy/widgets/subtitle_style_gallery.dart';
 import 'package:plezy/widgets/video_controls/models/track_controls_state.dart';
 import 'package:plezy/widgets/video_controls/sheets/player_card_parts.dart';
 import 'package:plezy/widgets/video_controls/sheets/track_sheet.dart';
+import 'package:provider/provider.dart';
 
+import '../test_helpers/media_items.dart';
 import '../test_helpers/prefs.dart';
 import '../test_helpers/theme.dart';
 
@@ -53,6 +59,52 @@ void main() {
       );
 
       expect(find.text('Search Subtitles'), findsOneWidget);
+    });
+
+    testWidgets('offers to start the others of its kind like this one, once something was picked', (tester) async {
+      final item = testMediaItem(id: 'film', genres: ['Anime']);
+      final habits = TrackHabits(
+        profileId: 'viewer',
+        prefs: (await tester.runAsync(StorageService.getInstance))!.prefs,
+        store: () => null,
+        isOn: () => true,
+      );
+      addTearDown(habits.dispose);
+      const sounds = [AudioTrack(id: 'a1', language: 'eng'), AudioTrack(id: 'a2', language: 'jpn')];
+      await _pumpTrackSheet(
+        tester,
+        player: _FakeTrackSheetPlayer(
+          tracks: const Tracks(audio: sounds),
+          track: TrackSelection(audio: sounds.last, subtitle: SubtitleTrack.off),
+        ),
+        trackControlsState: TrackControlsState(metadata: item),
+        habits: habits,
+      );
+      final tile = find.byKey(const ValueKey('start_all_like_this'));
+      expect(tile, findsNothing);
+
+      habits.meet(item);
+      await tester.runAsync(
+        () => habits.chose(
+          item,
+          pressedAudio: true,
+          audio: sounds.last,
+          subtitle: SubtitleTrack.off,
+          sounds: sounds,
+          hasSubtitles: false,
+        ),
+      );
+      await tester.pump();
+      expect(find.descendant(of: tile, matching: find.text('Start all anime like this')), findsOneWidget);
+      expect(find.descendant(of: tile, matching: find.text('Japanese')), findsOneWidget);
+      expect(tester.widget<PlayerCardTile>(tile).on, isTrue);
+
+      await tester.tap(tile);
+      await tester.pump();
+      expect(tester.widget<PlayerCardTile>(tile).on, isFalse);
+      expect(habits.of(TitleKind.anime).isEmpty, isTrue);
+      // It waits a little before it tells the server.
+      await tester.pump(const Duration(seconds: 6));
     });
 
     testWidgets('hides subtitle search when external subtitle search is unsupported', (tester) async {
@@ -550,18 +602,32 @@ void main() {
       expect(player.properties['sub-scale'], '1.0');
     });
 
-    testWidgets('offers neither size nor timing while subtitles are off', (tester) async {
+    testWidgets('names the style and opens the gallery of them', (tester) async {
+      await open(tester);
+      expect(find.text(t.subtitleStyles.title), findsOneWidget);
+      expect(find.text('Classic'), findsOneWidget);
+
+      await tester.tap(find.text(t.subtitleStyles.title));
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.byType(SubtitleLookTile), findsWidgets);
+    });
+
+    testWidgets('offers neither style, size nor timing while subtitles are off', (tester) async {
       await open(tester, selected: SubtitleTrack.off);
 
       expect(find.text('English'), findsOneWidget);
+      expect(find.text(t.subtitleStyles.title), findsNothing);
       expect(find.text(t.videoSettings.subtitleSize), findsNothing);
       expect(find.text(t.videoSettings.subtitleTiming), findsNothing);
     });
 
-    testWidgets('offers no size for subtitles that are pictures', (tester) async {
+    testWidgets('offers neither style nor size for subtitles that are pictures', (tester) async {
       const pictures = SubtitleTrack(id: 's3', language: 'eng', codec: 'hdmv_pgs_subtitle');
       await open(tester, selected: pictures, tracks: const [pictures]);
 
+      expect(find.text(t.subtitleStyles.title), findsNothing);
       expect(find.text(t.videoSettings.subtitleSize), findsNothing);
       expect(find.text(t.videoSettings.subtitleTiming), findsOneWidget);
     });
@@ -796,16 +862,20 @@ Future<void> _pumpTrackSheet(
   WidgetTester tester, {
   required Player player,
   required TrackControlsState trackControlsState,
+  TrackHabits? habits,
 }) async {
   await tester.pumpWidget(
-    MaterialApp(
-      theme: ThemeData(extensions: const [testMonoTokens]),
-      home: OverlaySheetHost(
-        child: Scaffold(
-          body: SizedBox(
-            width: 700,
-            height: 400,
-            child: TrackSheet(player: player, trackControlsState: trackControlsState),
+    ChangeNotifierProvider<TrackHabits?>.value(
+      value: habits,
+      child: MaterialApp(
+        theme: ThemeData(extensions: const [testMonoTokens]),
+        home: OverlaySheetHost(
+          child: Scaffold(
+            body: SizedBox(
+              width: 700,
+              height: 400,
+              child: TrackSheet(player: player, trackControlsState: trackControlsState),
+            ),
           ),
         ),
       ),

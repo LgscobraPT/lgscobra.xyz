@@ -288,6 +288,8 @@
     "visualEffectsFull": "フル",
     "visualEffectsReduced": "軽減",
     "visualEffectsReducedDescription": "アニメーションを減らし、低解像度のアートワークを使用します",
+    "titleLooks": "作品ごとの色",
+    "titleLooksDescription": "映画、シリーズ、アニメのページが、その作品の色、書体、雰囲気になります",
     "hideSpoilers": "未視聴エピソードのネタバレを非表示",
     "hideSpoilersDescription": "未視聴エピソードのサムネイルと説明をぼかします",
     "playerBackend": "プレーヤーバックエンド",
@@ -1089,6 +1091,41 @@
     "renderResolution": "レンダリング解像度",
     "renderResolutionScreen": "画面解像度",
     "renderResolutionVideo": "動画解像度"
+  },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
   },
   "mpvConfig": {
     "title": "mpv.conf",
@@ -2581,6 +2618,21 @@
     "subtitleSize": "字幕のサイズ",
     "subtitleTiming": "字幕のタイミング"
   },
+  "subtitleVoices": {
+    "title": "声に合わせる",
+    "hint": "ずれていますか？1回押すだけ",
+    "working": "声を聞いています",
+    "stop": "押すと中止",
+    "done": "字幕を合わせました",
+    "later": "${time}遅くしました。押すと元に戻ります",
+    "earlier": "${time}早くしました。押すと元に戻ります",
+    "right": "もともと合っていました",
+    "failed": "声とはっきり一致しませんでした",
+    "failedHint": "手動で動かしてください",
+    "again": "調整済み。押すとやり直します",
+    "pictures": "テキスト字幕のみ",
+    "offline": "サーバーが必要です"
+  },
   "performanceOverlay": {
     "color": "色",
     "performance": "パフォーマンス",
@@ -3364,11 +3416,35 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "スクリーンセーバー",
+    "off": "オフ",
+    "after": "${minutes}分間操作がないとき",
+    "start": "今すぐ開始",
+    "startHint": "ライブラリのシーンと時刻を表示します。何か操作するまで画面は消えません。",
+    "youSaw": "さっき映っていた作品",
+    "pressOk": "OKを押すとこの作品を表示"
+  },
   "opening": {
     "title": "オープニング",
     "withSound": "音声あり",
     "silent": "音声なし",
     "off": "オフ",
     "watch": "オープニングを見る"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

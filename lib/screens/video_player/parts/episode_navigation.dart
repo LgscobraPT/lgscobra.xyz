@@ -139,7 +139,8 @@ extension _VideoPlayerEpisodeNavigationMethods on VideoPlayerScreenState {
   /// in-place swap (previous session still on screen) from rejected or
   /// superseded attempts. The screen-replacement fallback reports
   /// [MediaReloadOutcome.rejected]: no in-place reload ran.
-  Future<MediaReloadOutcome> _navigateToEpisode(MediaItem episodeMetadata) async {
+  /// It starts at [from], or where the server has it.
+  Future<MediaReloadOutcome> _navigateToEpisode(MediaItem episodeMetadata, {Duration? from}) async {
     _episode.lastReloadFailureReason = null;
     final currentPlayer = player;
     if (currentPlayer == null) {
@@ -166,7 +167,14 @@ extension _VideoPlayerEpisodeNavigationMethods on VideoPlayerScreenState {
       if (!mounted || currentPlayer != player) {
         return MediaReloadOutcome.superseded;
       }
-      final followServerSelections = settingsService.read(SettingsService.followServerTrackSelections);
+      // Another title starts in the languages its own kind is watched in, where
+      // those are known, and not in the ones of the title before it.
+      final startsItsOwnWay =
+          TrackHabits.titleIdOf(episodeMetadata) != TrackHabits.titleIdOf(_currentMetadata) &&
+          await _trackPlannerFor(episodeMetadata, client: _isOfflinePlayback ? null : _tryMediaServerClient()) != null;
+      if (!mounted || currentPlayer != player) return MediaReloadOutcome.superseded;
+      final followServerSelections =
+          startsItsOwnWay || settingsService.read(SettingsService.followServerTrackSelections);
       final committedSubtitleSelection = _playbackSession?.subtitleSelection;
       final primarySubtitlePreference = followServerSelections
           ? null
@@ -187,6 +195,7 @@ extension _VideoPlayerEpisodeNavigationMethods on VideoPlayerScreenState {
             );
       return await _reloadMediaInPlace(
         metadata: episodeMetadata,
+        resumePosition: from,
         selectedMediaIndex: _effectiveSelectedMediaIndex,
         selectedMediaSourceId: null,
         preferredVersionSignature: currentVersionSignature,

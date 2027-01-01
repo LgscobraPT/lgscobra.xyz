@@ -288,6 +288,8 @@
     "visualEffectsFull": "전체",
     "visualEffectsReduced": "축소",
     "visualEffectsReducedDescription": "애니메이션을 줄이고 아트워크 해상도를 낮춥니다",
+    "titleLooks": "작품마다 고유한 색",
+    "titleLooksDescription": "영화, 시리즈, 애니메이션 페이지가 그 작품의 색, 글꼴, 분위기로 바뀝니다",
     "hideSpoilers": "미시청 에피소드 스포일러 숨기기",
     "hideSpoilersDescription": "시청하지 않은 에피소드의 썸네일과 설명을 흐리게 처리",
     "playerBackend": "플레이어 백엔드",
@@ -1089,6 +1091,41 @@
     "renderResolution": "렌더링 해상도",
     "renderResolutionScreen": "화면 해상도",
     "renderResolutionVideo": "영상 해상도"
+  },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
   },
   "mpvConfig": {
     "title": "mpv.conf",
@@ -2581,6 +2618,21 @@
     "subtitleSize": "자막 크기",
     "subtitleTiming": "자막 타이밍"
   },
+  "subtitleVoices": {
+    "title": "목소리에 맞추기",
+    "hint": "안 맞나요? 한 번만 누르세요",
+    "working": "목소리를 듣는 중",
+    "stop": "눌러서 중지",
+    "done": "자막을 맞췄습니다",
+    "later": "${time} 늦춤. 누르면 되돌리기",
+    "earlier": "${time} 앞당김. 누르면 되돌리기",
+    "right": "이미 맞아 있었습니다",
+    "failed": "목소리와 뚜렷이 맞지 않습니다",
+    "failedHint": "직접 옮겨 보세요",
+    "again": "이미 맞춤. 누르면 다시",
+    "pictures": "텍스트 자막만 가능",
+    "offline": "서버가 필요합니다"
+  },
   "performanceOverlay": {
     "color": "색상",
     "performance": "성능",
@@ -3364,11 +3416,35 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "화면 보호기",
+    "off": "끔",
+    "after": "${minutes}분 동안 조작이 없을 때",
+    "start": "지금 시작",
+    "startHint": "라이브러리의 장면과 시간을 보여줍니다. 무언가를 누를 때까지 화면이 켜져 있습니다.",
+    "youSaw": "방금 보던 작품",
+    "pressOk": "OK를 눌러 이 작품 보기"
+  },
   "opening": {
     "title": "오프닝",
     "withSound": "소리 켬",
     "silent": "소리 끔",
     "off": "끄기",
     "watch": "오프닝 보기"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

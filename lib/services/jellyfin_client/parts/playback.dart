@@ -289,6 +289,8 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
       trickplay: bundle.trickplay,
       mediaIndex: bundle.selectedSourceIndex,
     );
+    final plan = (await options.trackPlanner)?.call(mediaInfo);
+    if (plan != null) mediaInfo = mediaInfo.startingWith(plan);
     var effectiveSourceId = bundle.selectedSourceId;
     var effectiveContainer = bundle.container;
 
@@ -312,7 +314,13 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
               ? null
               : findSourceAudioTrackForIntent(options.preferredAudioTrack!, mediaInfo.audioTracks)?.id
         : _validJellyfinAudioStreamId(options.selectedAudioStreamId, mediaInfo);
-    final requestedSubtitleStreamId = _validJellyfinSubtitleStreamId(options.preferredSubtitleTrack, mediaInfo);
+    final requestedSubtitleStreamId =
+        _validJellyfinSubtitleStreamId(options.preferredSubtitleTrack, mediaInfo) ??
+        (plan == null
+            ? null
+            : plan.subtitlesOff
+            ? -1
+            : plan.subtitle?.id);
     // A real external subtitle file stays a file the client fetches, on a transcode as much as on
     // a direct play - it is the one case where the client genuinely holds it. Jellyfin decides
     // delivery from the profile and matches on format alone, never on whether a stream is embedded
@@ -357,7 +365,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
         maxStreamingBitrate: maxStreamingBitrate,
         mediaSourceId: bundle.selectedSourceId,
         startTimeTicks: transcodeStartTimeTicks,
-        audioStreamIndex: requestedAudioStreamId,
+        audioStreamIndex: requestedAudioStreamId ?? plan?.audio?.id,
         subtitleStreamIndex: requestedSubtitleStreamId,
         audioProfile: isTrack,
         // A capped preset is the only way a transcode is asked for, and on one the server
@@ -393,6 +401,7 @@ mixin _JellyfinPlaybackMethods on _JellyfinClientInternals {
           trickplay: bundle.trickplay,
           mediaIndex: bundle.selectedSourceIndex,
         );
+        if (plan != null) mediaInfo = mediaInfo.startingWith(plan);
       }
 
       final transcodingUrl = chosenSource['TranscodingUrl'];

@@ -12,7 +12,9 @@ void main() {
     addTearDown(TvDetectionService.debugReset);
   });
 
-  final tabs = allNavigationTabs.where((tab) => tab.id != NavigationTabId.settings).toList();
+  // What a phone shows, see mainScreenBottomNavigationTabs.
+  const elsewhere = {NavigationTabId.settings, NavigationTabId.calendar};
+  final tabs = allNavigationTabs.where((tab) => !elsewhere.contains(tab.id)).toList();
 
   Widget wrap(Widget rail, {TextDirection direction = TextDirection.ltr}) {
     return MaterialApp(

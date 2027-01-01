@@ -60,6 +60,8 @@ import 'general_settings_screen.dart';
 import 'keyboard_shortcuts_screen.dart';
 import 'logs_screen.dart';
 import 'playback_settings_screen.dart';
+import '../../smart_downloads/smart_downloads_keeper.dart' show isDeviceToTakeAlong;
+import '../downloads/smart/smart_downloads_screen.dart';
 import '../profile/profile_switch_screen.dart';
 import '../year_review/year_review_screen.dart';
 import 'services_settings_screen.dart';
@@ -67,6 +69,7 @@ import 'settings_utils.dart';
 import 'supporter_settings_tile.dart';
 import 'tracker_service_info.dart';
 import '../../widgets/loading_indicator_box.dart';
+import 'track_habits_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
@@ -103,6 +106,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
   static const _kGeneral = 'general';
   static const _kAppearance = 'appearance';
   static const _kPlayback = 'playback';
+  static const _kTrackHabits = 'track_habits';
   static const _kManageLibraries = 'manage_libraries';
   static const _kServices = 'services';
   static const _kDownloadLocation = 'download_location';
@@ -227,6 +231,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
                       _buildGeneralTile(),
                       _buildAppearanceTile(),
                       _buildPlaybackTile(),
+                      _buildTrackHabitsTile(),
                       if (hasLibraries) _buildManageLibrariesTile(sheetContext),
                       _buildServicesTile(),
                     ],
@@ -321,6 +326,16 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
       title: t.settings.videoPlayback,
       subtitle: t.settings.videoPlaybackDescription,
       destinationBuilder: (context) => const PlaybackSettingsScreen(),
+    );
+  }
+
+  Widget _buildTrackHabitsTile() {
+    return SettingNavigationTile(
+      focusNode: _focusTracker.get(_kTrackHabits),
+      icon: Symbols.record_voice_over_rounded,
+      title: t.trackHabits.title,
+      subtitle: t.trackHabits.settingDescription,
+      destinationBuilder: (context) => const TrackHabitsScreen(),
     );
   }
 
@@ -439,6 +454,13 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
                 onTap: () => _showDownloadLocationDialog(),
               );
             },
+          ),
+        if (isDeviceToTakeAlong)
+          SettingNavigationTile(
+            icon: Symbols.download_for_offline_rounded,
+            title: t.smartDownloads.title,
+            subtitle: t.smartDownloads.hint,
+            destinationBuilder: (_) => const SmartDownloadsScreen(),
           ),
         SettingSwitchTile(
           focusNode: _focusTracker.get(_kDownloadOnWifiOnly),

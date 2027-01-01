@@ -288,6 +288,8 @@
     "visualEffectsFull": "Tam",
     "visualEffectsReduced": "Azaldılmış",
     "visualEffectsReducedDescription": "Daha az animasiya və daha aşağı keyfiyyətli şəkillər",
+    "titleLooks": "Hər başlıq öz rənglərində",
+    "titleLooksDescription": "Film, serial və ya anime səhifəsi başlığın rənglərini, şriftini və ab-havasını alır",
     "hideSpoilers": "Baxılmamış seriyalar üçün spoylerləri gizlə",
     "hideSpoilersDescription": "Baxılmamış seriyalar üçün miniatürləri və təsvirləri bulanıqlaşdır",
     "playerBackend": "Oynadıcı infrastrukturu",
@@ -1089,6 +1091,41 @@
     "renderResolution": "Emal imkanı (Resolution)",
     "renderResolutionScreen": "Ekran imkanı",
     "renderResolutionVideo": "Video imkanı"
+  },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
   },
   "mpvConfig": {
     "title": "mpv.conf",
@@ -2581,6 +2618,21 @@
     "subtitleSize": "Altyazı ölçüsü",
     "subtitleTiming": "Altyazı vaxtı"
   },
+  "subtitleVoices": {
+    "title": "Səslərə uyğunlaşdır",
+    "hint": "Uyğun deyil? Bir dəfə bas",
+    "working": "Səslər dinlənilir",
+    "stop": "Dayandırmaq üçün bas",
+    "done": "Altyazılar uyğunlaşdırıldı",
+    "later": "${time} gec. Geri qaytarmaq üçün bas",
+    "earlier": "${time} tez. Geri qaytarmaq üçün bas",
+    "right": "Onsuz da düz idi",
+    "failed": "Səslərlə aydın uyğunluq yoxdur",
+    "failedHint": "Əl ilə sürüşdür",
+    "again": "Artıq edilib. Təkrarlamaq üçün bas",
+    "pictures": "Yalnız mətn altyazıları üçün",
+    "offline": "Server lazımdır"
+  },
   "performanceOverlay": {
     "color": "Rəng",
     "performance": "Məhsuldarlıq",
@@ -3364,11 +3416,35 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Ekran qoruyucusu",
+    "off": "Söndürülüb",
+    "after": "${minutes} dəq toxunulmadıqda",
+    "start": "İndi başlat",
+    "startHint": "Kitabxanandan səhnələr və saat. Nəyəsə toxunana qədər ekran açıq qalır.",
+    "youSaw": "Bayaq gördüyün",
+    "pressOk": "Bu başlığı görmək üçün OK düyməsini bas"
+  },
   "opening": {
     "title": "Açılış",
     "withSound": "Səsli",
     "silent": "Səssiz",
     "off": "Söndürülüb",
     "watch": "Açılışa bax"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

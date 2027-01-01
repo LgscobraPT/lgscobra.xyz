@@ -88,6 +88,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$sv shaders = _Translations$shaders$sv._(_root);
 	@override late final _Translations$companionRemote$sv companionRemote = _Translations$companionRemote$sv._(_root);
 	@override late final _Translations$videoSettings$sv videoSettings = _Translations$videoSettings$sv._(_root);
+	@override late final _Translations$subtitleVoices$sv subtitleVoices = _Translations$subtitleVoices$sv._(_root);
 	@override late final _Translations$performanceOverlay$sv performanceOverlay = _Translations$performanceOverlay$sv._(_root);
 	@override late final _Translations$externalPlayer$sv externalPlayer = _Translations$externalPlayer$sv._(_root);
 	@override late final _Translations$metadataEdit$sv metadataEdit = _Translations$metadataEdit$sv._(_root);
@@ -102,6 +103,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$sv swipe = _Translations$swipe$sv._(_root);
 	@override late final _Translations$finishLine$sv finishLine = _Translations$finishLine$sv._(_root);
 	@override late final _Translations$people$sv people = _Translations$people$sv._(_root);
+	@override late final _Translations$screensaver$sv screensaver = _Translations$screensaver$sv._(_root);
 	@override late final _Translations$opening$sv opening = _Translations$opening$sv._(_root);
 }
 
@@ -383,6 +385,8 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Fullständiga';
 	@override String get visualEffectsReduced => 'Minskade';
 	@override String get visualEffectsReducedDescription => 'Färre animationer och grafik med lägre upplösning';
+	@override String get titleLooks => 'Varje titel i egna färger';
+	@override String get titleLooksDescription => 'Sidan för en film, serie eller anime får titelns färger, typsnitt och stämning';
 	@override String get hideSpoilers => 'Dölj spoilers för osedda avsnitt';
 	@override String get hideSpoilersDescription => 'Gör miniatyrbilder och beskrivningar oskarpa för osedda avsnitt';
 	@override String get playerBackend => 'Uppspelningsmotor';
@@ -2205,6 +2209,28 @@ class _Translations$videoSettings$sv extends Translations$videoSettings$en {
 	@override String get subtitleTiming => 'Undertexttiming';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$sv extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Passa in mot rösterna';
+	@override String get hint => 'Ur synk? Tryck en gång';
+	@override String get working => 'Lyssnar på rösterna';
+	@override String get stop => 'Tryck för att stoppa';
+	@override String get done => 'Undertexterna är inpassade';
+	@override String later({required Object time}) => '${time} senare. Tryck för att ångra';
+	@override String earlier({required Object time}) => '${time} tidigare. Tryck för att ångra';
+	@override String get right => 'De låg redan rätt';
+	@override String get failed => 'Ingen tydlig träff mot rösterna';
+	@override String get failedHint => 'Flytta dem för hand';
+	@override String get again => 'Redan gjort. Tryck för att göra om';
+	@override String get pictures => 'Bara för textundertexter';
+	@override String get offline => 'Behöver servern';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$sv extends Translations$performanceOverlay$en {
 	_Translations$performanceOverlay$sv._(TranslationsSv root) : this._root = root, super.internal(root);
@@ -2692,6 +2718,22 @@ class _Translations$people$sv extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$sv banner = _Translations$people$banner$sv._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$sv extends Translations$screensaver$en {
+	_Translations$screensaver$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Skärmsläckare';
+	@override String get off => 'Av';
+	@override String after({required Object minutes}) => 'Efter ${minutes} min utan beröring';
+	@override String get start => 'Starta nu';
+	@override String get startHint => 'Scener från ditt bibliotek och klockan. Skärmen är på tills du rör något.';
+	@override String get youSaw => 'Du såg nyss';
+	@override String get pressOk => 'Tryck på OK för att se titeln';
 }
 
 // Path: opening
@@ -3945,6 +3987,8 @@ extension on TranslationsSv {
 			'settings.visualEffectsFull' => 'Fullständiga',
 			'settings.visualEffectsReduced' => 'Minskade',
 			'settings.visualEffectsReducedDescription' => 'Färre animationer och grafik med lägre upplösning',
+			'settings.titleLooks' => 'Varje titel i egna färger',
+			'settings.titleLooksDescription' => 'Sidan för en film, serie eller anime får titelns färger, typsnitt och stämning',
 			'settings.hideSpoilers' => 'Dölj spoilers för osedda avsnitt',
 			'settings.hideSpoilersDescription' => 'Gör miniatyrbilder och beskrivningar oskarpa för osedda avsnitt',
 			'settings.playerBackend' => 'Uppspelningsmotor',
@@ -4215,10 +4259,10 @@ extension on TranslationsSv {
 			'themeEditor.locked' => 'Lås upp med Tema- och ikonpaketet',
 			'themeEditor.savedLocked' => 'Sparat — låses upp med Tema- och ikonpaketet',
 			'themeEditor.title' => 'Anpassat tema',
-			'themeEditor.startFrom' => 'Utgå från',
-			'themeEditor.startFromDescription' => 'Kopiera alla färger från ett annat tema',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Utgå från',
+			'themeEditor.startFromDescription' => 'Kopiera alla färger från ett annat tema',
 			'themeEditor.colors' => 'Färger',
 			'themeEditor.preview' => 'Förhandsgranskning',
 			'themeEditor.slots.bg' => 'Bakgrund',
@@ -4729,10 +4773,10 @@ extension on TranslationsSv {
 			'profiles.plexHomeAccount' => 'Plex Home-konto',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-konto: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
-			'profiles.connectionDefault' => 'Standard',
-			'profiles.connectionAs' => ({required Object displayName}) => 'som ${displayName}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'Standard',
+			'profiles.connectionAs' => ({required Object displayName}) => 'som ${displayName}',
 			'profiles.makeDefault' => 'Gör till standard',
 			'profiles.removeConnection' => 'Ta bort',
 			'profiles.profileRenamed' => 'Profilen har bytt namn.',
@@ -5243,10 +5287,10 @@ extension on TranslationsSv {
 			'liveTv.evening' => 'Kväll',
 			'liveTv.lateNight' => 'Sen kväll',
 			'liveTv.whatsOn' => 'På TV nu',
-			'liveTv.watchChannel' => 'Titta på kanal',
-			'liveTv.favorites' => 'Favoriter',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Titta på kanal',
+			'liveTv.favorites' => 'Favoriter',
 			'liveTv.reorderFavorites' => 'Ordna om favoriter',
 			'liveTv.noFavoriteChannels' => 'Inga favoritkanaler',
 			'liveTv.noFavoriteChannelsHint' => 'Visa alla kanaler och tryck sedan länge på en kanal för att lägga till den som favorit.',
@@ -5757,10 +5801,10 @@ extension on TranslationsSv {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Surround',
-			'videoSettings.audioOutputSpatial' => 'Rumsligt ljud',
-			'videoSettings.audioOutputStereo' => 'Stereo',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Rumsligt ljud',
+			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Normalisera ljudstyrka',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Avkodar ljudet till PCM; genomströmning är av medan detta är på',
 			'videoSettings.on' => 'På',
@@ -5773,6 +5817,19 @@ extension on TranslationsSv {
 			'videoSettings.fill' => 'Fyll',
 			'videoSettings.subtitleSize' => 'Undertextstorlek',
 			'videoSettings.subtitleTiming' => 'Undertexttiming',
+			'subtitleVoices.title' => 'Passa in mot rösterna',
+			'subtitleVoices.hint' => 'Ur synk? Tryck en gång',
+			'subtitleVoices.working' => 'Lyssnar på rösterna',
+			'subtitleVoices.stop' => 'Tryck för att stoppa',
+			'subtitleVoices.done' => 'Undertexterna är inpassade',
+			'subtitleVoices.later' => ({required Object time}) => '${time} senare. Tryck för att ångra',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} tidigare. Tryck för att ångra',
+			'subtitleVoices.right' => 'De låg redan rätt',
+			'subtitleVoices.failed' => 'Ingen tydlig träff mot rösterna',
+			'subtitleVoices.failedHint' => 'Flytta dem för hand',
+			'subtitleVoices.again' => 'Redan gjort. Tryck för att göra om',
+			'subtitleVoices.pictures' => 'Bara för textundertexter',
+			'subtitleVoices.offline' => 'Behöver servern',
 			'performanceOverlay.color' => 'Färg',
 			'performanceOverlay.performance' => 'Prestanda',
 			'performanceOverlay.buffer' => 'Buffert',
@@ -6173,6 +6230,13 @@ extension on TranslationsSv {
 			'people.banner.noScenes' => 'Det går inte att göra scener av den här titeln.',
 			'people.banner.other' => 'Välj en annan titel',
 			'people.banner.from' => ({required Object title}) => 'Scen ur ${title}',
+			'screensaver.title' => 'Skärmsläckare',
+			'screensaver.off' => 'Av',
+			'screensaver.after' => ({required Object minutes}) => 'Efter ${minutes} min utan beröring',
+			'screensaver.start' => 'Starta nu',
+			'screensaver.startHint' => 'Scener från ditt bibliotek och klockan. Skärmen är på tills du rör något.',
+			'screensaver.youSaw' => 'Du såg nyss',
+			'screensaver.pressOk' => 'Tryck på OK för att se titeln',
 			'opening.title' => 'Öppning',
 			'opening.withSound' => 'Med ljud',
 			'opening.silent' => 'Utan ljud',

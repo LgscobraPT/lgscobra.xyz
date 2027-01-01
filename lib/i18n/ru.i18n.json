@@ -288,6 +288,8 @@
     "visualEffectsFull": "Полные",
     "visualEffectsReduced": "Уменьшенные",
     "visualEffectsReducedDescription": "Меньше анимаций и графика с более низким разрешением",
+    "titleLooks": "У каждого названия свои цвета",
+    "titleLooksDescription": "Страница фильма, сериала или аниме берёт цвета, шрифт и настроение у самого произведения",
     "hideSpoilers": "Скрыть спойлеры непросмотренных эпизодов",
     "hideSpoilersDescription": "Размывать миниатюры и описания непросмотренных серий",
     "playerBackend": "Бэкенд плеера",
@@ -1097,6 +1099,41 @@
     "renderResolution": "Разрешение отрисовки",
     "renderResolutionScreen": "Разрешение экрана",
     "renderResolutionVideo": "Разрешение видео"
+  },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
   },
   "mpvConfig": {
     "title": "mpv.conf",
@@ -2631,6 +2668,21 @@
     "subtitleSize": "Размер субтитров",
     "subtitleTiming": "Время субтитров"
   },
+  "subtitleVoices": {
+    "title": "Подогнать под голоса",
+    "hint": "Не совпадают? Нажмите один раз",
+    "working": "Слушаю голоса",
+    "stop": "Нажмите, чтобы остановить",
+    "done": "Субтитры подогнаны",
+    "later": "На ${time} позже. Нажмите для отмены",
+    "earlier": "На ${time} раньше. Нажмите для отмены",
+    "right": "Они уже совпадали",
+    "failed": "Нет ясного совпадения с голосами",
+    "failedHint": "Сдвиньте их вручную",
+    "again": "Уже сделано. Нажмите для повтора",
+    "pictures": "Только для текстовых субтитров",
+    "offline": "Нужен сервер"
+  },
   "performanceOverlay": {
     "color": "Цвет",
     "performance": "Производительность",
@@ -3462,11 +3514,35 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Заставка",
+    "off": "Выключена",
+    "after": "Через ${minutes} мин без действий",
+    "start": "Запустить сейчас",
+    "startHint": "Кадры из вашей медиатеки и время. Экран не гаснет, пока вы чего-нибудь не коснётесь.",
+    "youSaw": "Вы только что видели",
+    "pressOk": "Нажмите OK, чтобы открыть"
+  },
   "opening": {
     "title": "Заставка",
     "withSound": "Со звуком",
     "silent": "Без звука",
     "off": "Выключена",
     "watch": "Посмотреть заставку"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

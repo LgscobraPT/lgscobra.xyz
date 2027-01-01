@@ -1,3 +1,5 @@
+import '../subtitle_sync/voice_stretch.dart' show voiceSampleRate;
+
 /// [mediaSegment] selects the endpoint family: Jellyfin serves the identical
 /// static-stream contract under `/Videos/{id}/stream` and `/Audio/{id}/stream`
 /// — music track playback passes `'Audio'`.
@@ -64,6 +66,35 @@ String buildJellyfinSmallStreamUrl({
     'StartTimeTicks': '${start.inMicroseconds * 10}',
   };
   return '$baseUrl/Videos/${Uri.encodeComponent(itemId)}/stream.$container?${_encodeQuery(params)}';
+}
+
+/// Only the sound of a film from [start] on, in the smallest form that is still
+/// easy to read: see [readVoiceSound].
+String buildJellyfinVoicesUrl({
+  required String baseUrl,
+  required String accessToken,
+  required String tokenQueryParam,
+  required String deviceId,
+  required String itemId,
+  required String playSessionId,
+  required Duration start,
+  String? mediaSourceId,
+}) {
+  final params = <String, String>{
+    'Static': 'false',
+    tokenQueryParam: accessToken,
+    'DeviceId': deviceId,
+    'PlaySessionId': playSessionId,
+    'MediaSourceId': ?mediaSourceId,
+    'AudioCodec': 'adpcm_ima_wav',
+    'AudioSampleRate': '$voiceSampleRate',
+    'AudioChannels': '1',
+    'MaxAudioChannels': '1',
+    'EnableAutoStreamCopy': 'false',
+    'AllowAudioStreamCopy': 'false',
+    'StartTimeTicks': '${start.inMicroseconds * 10}',
+  };
+  return '$baseUrl/Audio/${Uri.encodeComponent(itemId)}/stream.wav?${_encodeQuery(params)}';
 }
 
 String? _safeContainerExtension(String? container) {

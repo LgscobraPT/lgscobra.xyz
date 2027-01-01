@@ -2,22 +2,32 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:provider/provider.dart';
 
+import '../../../media/media_item.dart';
 import '../../../media/media_source_info.dart';
 import '../../../mpv/mpv.dart';
 import '../../../services/playback_subtitle_resolver.dart';
+import '../../../services/player_sync_offsets.dart';
 import '../../../services/track_selection_service.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../services/settings_service.dart';
+import '../../../services/subtitle_look.dart';
 import '../../../services/subtitle_scale.dart';
+import '../../../tracks/track_habits.dart';
+import '../../../tracks/track_words.dart';
 import '../../../utils/codec_utils.dart';
 import '../../../utils/formatters.dart';
 import '../../../utils/track_label_builder.dart';
 import '../../../widgets/overlay_sheet.dart';
+import '../../settings_builder.dart';
+import '../../subtitle_style_gallery.dart';
 import 'player_card_page.dart';
 import 'player_card_parts.dart';
 import 'sheet_selection_column.dart';
 import 'subtitle_search_sheet.dart';
+import 'subtitle_sync_tile.dart';
+import 'subtitle_style_bar.dart';
 import 'sync_bar.dart';
 import '../models/track_controls_state.dart';
 import '../helpers/track_filter_helper.dart';
@@ -68,6 +78,7 @@ class TrackSheet extends StatelessWidget {
               : showAudio
               ? t.videoControls.audioLabel
               : t.videoControls.subtitlesLabel,
+          footer: _StartAllLikeThis.offered(context, state.metadata),
           child: StreamBuilder<TrackSelection>(
             stream: player.streams.track,
             initialData: player.state.track,
@@ -129,6 +140,40 @@ class TrackSheet extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Whether the others of its kind start as was chosen in this title.
+class _StartAllLikeThis extends StatelessWidget {
+  const _StartAllLikeThis({required this.item, required this.habits});
+
+  final MediaItem item;
+  final TrackHabits habits;
+
+  /// Null while nothing was chosen in the title of [item].
+  static Widget? offered(BuildContext context, MediaItem? item) {
+    // Absent in tests that show the card on its own.
+    final habits = context.watch<TrackHabits?>();
+    if (item == null || habits == null || !habits.isOn || habits.pickFor(item) == null) return null;
+    return _StartAllLikeThis(item: item, habits: habits);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pick = habits.pickFor(item);
+    if (pick == null) return const SizedBox.shrink();
+    final on = habits.startsAllLike(item);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(playerCardPadding, 0, playerCardPadding, playerCardPadding),
+      child: PlayerCardTile(
+        key: const ValueKey('start_all_like_this'),
+        icon: Symbols.record_voice_over_rounded,
+        label: pick.traits.kind.startAllLikeThis,
+        value: pickInWords(pick),
+        on: on,
+        onTap: () => habits.startAllLike(item, !on),
+      ),
     );
   }
 }
@@ -503,20 +548,53 @@ List<Widget> _buildSubtitleFooter({
     // Subtitles that are part of the picture can be neither moved nor sized,
     // and those that are pictures themselves only moved.
     if (showing && !state.burnsSelectedSubtitle) ...[
-      if (!CodecUtils.isImageSubtitleCodec(codec))
+      if (!CodecUtils.isImageSubtitleCodec(codec)) ...[
+        // ExoPlayer draws subtitles that bring a look of their own as they come.
+        if (player.playerType != 'exoplayer' || !CodecUtils.isStyledSubtitleCodec(codec))
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: SettingsBuilder(
+              prefs: subtitleLookPrefs,
+              builder: (_) => PlayerCardTile(
+                icon: Symbols.style_rounded,
+                label: t.subtitleStyles.title,
+                value: subtitleLookLabel(SubtitleLook.read(SettingsService.instance)),
+                opensPage: true,
+                onTap: () => showSubtitleStyleBar(
+                  context,
+                  player: player,
+                  film: state.metadata,
+                  styled: CodecUtils.isStyledSubtitleCodec(codec),
+                  onOpenChanged: state.onSubtitleStylesOpenChanged,
+                ),
+              ),
+            ),
+          ),
         Padding(
           padding: const EdgeInsets.only(top: 8),
           child: _SubtitleSize(player: player),
         ),
+      ],
+      if (state.subtitleSync case final sync? when sync.isOffered)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: SubtitleSyncTile(sync: sync),
+        ),
       Padding(
         padding: const EdgeInsets.only(top: 8),
-        child: PlayerCardTile(
-          icon: Symbols.sync_rounded,
-          label: t.videoSettings.subtitleTiming,
-          value: formatSyncOffset(state.subtitleSyncOffset.toDouble()),
-          changed: state.subtitleSyncOffset != 0,
-          turn: 0.5,
-          onTap: () => showSyncBar(context, player: player, state: state, isSubtitle: true),
+        child: ListenableBuilder(
+          listenable: PlayerSyncOffsets.of(player),
+          builder: (context, _) {
+            final offset = PlayerSyncOffsets.of(player).subtitleMs;
+            return PlayerCardTile(
+              icon: Symbols.sync_rounded,
+              label: t.videoSettings.subtitleTiming,
+              value: formatSyncOffset(offset.toDouble()),
+              changed: offset != 0,
+              turn: 0.5,
+              onTap: () => showSyncBar(context, player: player, state: state, isSubtitle: true),
+            );
+          },
         ),
       ),
     ],

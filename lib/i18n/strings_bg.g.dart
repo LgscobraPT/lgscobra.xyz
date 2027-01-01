@@ -88,6 +88,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$bg shaders = _Translations$shaders$bg._(_root);
 	@override late final _Translations$companionRemote$bg companionRemote = _Translations$companionRemote$bg._(_root);
 	@override late final _Translations$videoSettings$bg videoSettings = _Translations$videoSettings$bg._(_root);
+	@override late final _Translations$subtitleVoices$bg subtitleVoices = _Translations$subtitleVoices$bg._(_root);
 	@override late final _Translations$performanceOverlay$bg performanceOverlay = _Translations$performanceOverlay$bg._(_root);
 	@override late final _Translations$externalPlayer$bg externalPlayer = _Translations$externalPlayer$bg._(_root);
 	@override late final _Translations$metadataEdit$bg metadataEdit = _Translations$metadataEdit$bg._(_root);
@@ -102,6 +103,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$bg swipe = _Translations$swipe$bg._(_root);
 	@override late final _Translations$finishLine$bg finishLine = _Translations$finishLine$bg._(_root);
 	@override late final _Translations$people$bg people = _Translations$people$bg._(_root);
+	@override late final _Translations$screensaver$bg screensaver = _Translations$screensaver$bg._(_root);
 	@override late final _Translations$opening$bg opening = _Translations$opening$bg._(_root);
 }
 
@@ -383,6 +385,8 @@ class _Translations$settings$bg extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Всички';
 	@override String get visualEffectsReduced => 'Намалени';
 	@override String get visualEffectsReducedDescription => 'По-малко анимации и изображения с по-ниска резолюция';
+	@override String get titleLooks => 'Всяко заглавие в своите цветове';
+	@override String get titleLooksDescription => 'Страницата на филм, сериал или аниме взема цветовете, шрифта и настроението на заглавието';
 	@override String get hideSpoilers => 'Скривай спойлери за негледани епизоди';
 	@override String get hideSpoilersDescription => 'Замазвай миниатюри и описания за негледани епизоди';
 	@override String get playerBackend => 'Система за възпроизвеждане';
@@ -2205,6 +2209,28 @@ class _Translations$videoSettings$bg extends Translations$videoSettings$en {
 	@override String get subtitleTiming => 'Време на субтитрите';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$bg extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Нагласи по гласовете';
+	@override String get hint => 'Разминават се? Натисни веднъж';
+	@override String get working => 'Слушам гласовете';
+	@override String get stop => 'Натисни за спиране';
+	@override String get done => 'Субтитрите са нагласени';
+	@override String later({required Object time}) => '${time} по-късно. Натисни за отмяна';
+	@override String earlier({required Object time}) => '${time} по-рано. Натисни за отмяна';
+	@override String get right => 'Вече бяха наред';
+	@override String get failed => 'Няма ясно съвпадение с гласовете';
+	@override String get failedHint => 'Премести ги на ръка';
+	@override String get again => 'Вече направено. Натисни за повторение';
+	@override String get pictures => 'Само за текстови субтитри';
+	@override String get offline => 'Нужен е сървърът';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$bg extends Translations$performanceOverlay$en {
 	_Translations$performanceOverlay$bg._(TranslationsBg root) : this._root = root, super.internal(root);
@@ -2692,6 +2718,22 @@ class _Translations$people$bg extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$bg banner = _Translations$people$banner$bg._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$bg extends Translations$screensaver$en {
+	_Translations$screensaver$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Скрийнсейвър';
+	@override String get off => 'Изключен';
+	@override String after({required Object minutes}) => 'След ${minutes} мин без докосване';
+	@override String get start => 'Стартирай сега';
+	@override String get startHint => 'Сцени от твоята библиотека и часът. Екранът остава включен, докато не докоснеш нещо.';
+	@override String get youSaw => 'Току-що гледаше';
+	@override String get pressOk => 'Натисни OK, за да видиш заглавието';
 }
 
 // Path: opening
@@ -3945,6 +3987,8 @@ extension on TranslationsBg {
 			'settings.visualEffectsFull' => 'Всички',
 			'settings.visualEffectsReduced' => 'Намалени',
 			'settings.visualEffectsReducedDescription' => 'По-малко анимации и изображения с по-ниска резолюция',
+			'settings.titleLooks' => 'Всяко заглавие в своите цветове',
+			'settings.titleLooksDescription' => 'Страницата на филм, сериал или аниме взема цветовете, шрифта и настроението на заглавието',
 			'settings.hideSpoilers' => 'Скривай спойлери за негледани епизоди',
 			'settings.hideSpoilersDescription' => 'Замазвай миниатюри и описания за негледани епизоди',
 			'settings.playerBackend' => 'Система за възпроизвеждане',
@@ -4215,10 +4259,10 @@ extension on TranslationsBg {
 			'themeEditor.locked' => 'Отключва се с пакета с теми и икони',
 			'themeEditor.savedLocked' => 'Запазена — отключва се с пакета с теми и икони',
 			'themeEditor.title' => 'Персонализирана тема',
-			'themeEditor.startFrom' => 'Започни от',
-			'themeEditor.startFromDescription' => 'Копирай всички цветове от друга тема',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Започни от',
+			'themeEditor.startFromDescription' => 'Копирай всички цветове от друга тема',
 			'themeEditor.colors' => 'Цветове',
 			'themeEditor.preview' => 'Визуализация',
 			'themeEditor.slots.bg' => 'Фон',
@@ -4729,10 +4773,10 @@ extension on TranslationsBg {
 			'profiles.plexHomeAccount' => 'Plex Home акаунт',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex акаунт: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} през ${account}',
-			'profiles.connectionDefault' => 'По подразбиране',
-			'profiles.connectionAs' => ({required Object displayName}) => 'като ${displayName}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'По подразбиране',
+			'profiles.connectionAs' => ({required Object displayName}) => 'като ${displayName}',
 			'profiles.makeDefault' => 'Направи по подразбиране',
 			'profiles.removeConnection' => 'Премахни',
 			'profiles.profileRenamed' => 'Профилът е преименуван.',
@@ -5243,10 +5287,10 @@ extension on TranslationsBg {
 			'liveTv.evening' => 'Вечер',
 			'liveTv.lateNight' => 'Късно вечер',
 			'liveTv.whatsOn' => 'Какво дават',
-			'liveTv.watchChannel' => 'Гледай канал',
-			'liveTv.favorites' => 'Любими',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Гледай канал',
+			'liveTv.favorites' => 'Любими',
 			'liveTv.reorderFavorites' => 'Пренареди любимите',
 			'liveTv.noFavoriteChannels' => 'Няма любими канали',
 			'liveTv.noFavoriteChannelsHint' => 'Покажете всички канали, след което натиснете и задръжте канал, за да го добавите към любимите си.',
@@ -5757,10 +5801,10 @@ extension on TranslationsBg {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Съраунд',
-			'videoSettings.audioOutputSpatial' => 'Пространствено аудио',
-			'videoSettings.audioOutputStereo' => 'Стерео',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Пространствено аудио',
+			'videoSettings.audioOutputStereo' => 'Стерео',
 			'videoSettings.audioNormalization' => 'Нормализиране на силата на звука',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Декодира аудиото до PCM; директното предаване е изключено, докато това е включено',
 			'videoSettings.on' => 'Вкл.',
@@ -5773,6 +5817,19 @@ extension on TranslationsBg {
 			'videoSettings.fill' => 'Запълване',
 			'videoSettings.subtitleSize' => 'Размер на субтитрите',
 			'videoSettings.subtitleTiming' => 'Време на субтитрите',
+			'subtitleVoices.title' => 'Нагласи по гласовете',
+			'subtitleVoices.hint' => 'Разминават се? Натисни веднъж',
+			'subtitleVoices.working' => 'Слушам гласовете',
+			'subtitleVoices.stop' => 'Натисни за спиране',
+			'subtitleVoices.done' => 'Субтитрите са нагласени',
+			'subtitleVoices.later' => ({required Object time}) => '${time} по-късно. Натисни за отмяна',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} по-рано. Натисни за отмяна',
+			'subtitleVoices.right' => 'Вече бяха наред',
+			'subtitleVoices.failed' => 'Няма ясно съвпадение с гласовете',
+			'subtitleVoices.failedHint' => 'Премести ги на ръка',
+			'subtitleVoices.again' => 'Вече направено. Натисни за повторение',
+			'subtitleVoices.pictures' => 'Само за текстови субтитри',
+			'subtitleVoices.offline' => 'Нужен е сървърът',
 			'performanceOverlay.color' => 'Цвят',
 			'performanceOverlay.performance' => 'Производителност',
 			'performanceOverlay.buffer' => 'Буфер',
@@ -6173,6 +6230,13 @@ extension on TranslationsBg {
 			'people.banner.noScenes' => 'От това заглавие не могат да се направят сцени.',
 			'people.banner.other' => 'Избери друго заглавие',
 			'people.banner.from' => ({required Object title}) => 'Сцена от ${title}',
+			'screensaver.title' => 'Скрийнсейвър',
+			'screensaver.off' => 'Изключен',
+			'screensaver.after' => ({required Object minutes}) => 'След ${minutes} мин без докосване',
+			'screensaver.start' => 'Стартирай сега',
+			'screensaver.startHint' => 'Сцени от твоята библиотека и часът. Екранът остава включен, докато не докоснеш нещо.',
+			'screensaver.youSaw' => 'Току-що гледаше',
+			'screensaver.pressOk' => 'Натисни OK, за да видиш заглавието',
 			'opening.title' => 'Начална анимация',
 			'opening.withSound' => 'Със звук',
 			'opening.silent' => 'Без звук',

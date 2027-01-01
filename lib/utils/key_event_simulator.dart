@@ -42,6 +42,10 @@ void simulateKeyUp(LogicalKeyboardKey logicalKey) {
 /// Separate instances isolate held keys and repeat timers when multiple input
 /// sources are active.
 class KeyEventSimulatorController {
+  /// Asked about every simulated key before the focused widget, as the handlers
+  /// of [HardwareKeyboard] are about real ones. One that answers true keeps it.
+  static final List<bool Function(KeyEvent event)> interceptors = [];
+
   final ui.KeyEventDeviceType deviceType;
   final Map<LogicalKeyboardKey, PhysicalKeyboardKey> physicalKeyByLogicalKey;
   final void Function(String) _log;
@@ -230,6 +234,11 @@ class KeyEventSimulatorController {
     // The HardwareKeyboard phase this dispatch bypasses: suppressors end an
     // armed press on its release there.
     observeSimulatedKeyEvent(event);
+    var kept = false;
+    for (final ask in List.of(interceptors)) {
+      if (ask(event)) kept = true;
+    }
+    if (kept) return;
     FocusNode? node = focusNode;
     while (node != null) {
       if (node.onKeyEvent != null) {

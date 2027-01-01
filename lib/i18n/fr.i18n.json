@@ -288,6 +288,8 @@
     "visualEffectsFull": "Complets",
     "visualEffectsReduced": "Réduits",
     "visualEffectsReducedDescription": "Moins d’animations et d’illustrations de plus faible résolution",
+    "titleLooks": "Chaque titre a ses couleurs",
+    "titleLooksDescription": "La page d'un film, d'une série ou d'un anime prend les couleurs, le lettrage et l'ambiance du titre",
     "hideSpoilers": "Masquer les spoilers des épisodes non vus",
     "hideSpoilersDescription": "Flouter les miniatures et descriptions des épisodes non vus",
     "playerBackend": "Moteur de lecture",
@@ -1089,6 +1091,41 @@
     "renderResolution": "Résolution de rendu",
     "renderResolutionScreen": "Résolution de l'écran",
     "renderResolutionVideo": "Résolution de la vidéo"
+  },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
   },
   "mpvConfig": {
     "title": "Configuration mpv",
@@ -2581,6 +2618,21 @@
     "subtitleSize": "Taille des sous-titres",
     "subtitleTiming": "Décalage des sous-titres"
   },
+  "subtitleVoices": {
+    "title": "Caler sur les voix",
+    "hint": "Décalés ? Un appui suffit",
+    "working": "Écoute des voix",
+    "stop": "Appuyer pour arrêter",
+    "done": "Sous-titres calés",
+    "later": "${time} plus tard. Appuyer pour annuler",
+    "earlier": "${time} plus tôt. Appuyer pour annuler",
+    "right": "Ils étaient déjà bien calés",
+    "failed": "Pas de correspondance avec les voix",
+    "failedHint": "Réglez-les à la main",
+    "again": "Déjà fait. Appuyer pour refaire",
+    "pictures": "Sous-titres en texte seulement",
+    "offline": "Nécessite le serveur"
+  },
   "performanceOverlay": {
     "color": "Couleur",
     "performance": "Performances",
@@ -3364,11 +3416,35 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Économiseur d'écran",
+    "off": "Désactivé",
+    "after": "Après ${minutes} min sans toucher à rien",
+    "start": "Lancer maintenant",
+    "startHint": "Des scènes de votre bibliothèque et l'heure. L'écran reste allumé jusqu'à ce que vous touchiez quelque chose.",
+    "youSaw": "À l'écran à l'instant",
+    "pressOk": "Appuyez sur OK pour voir ce titre"
+  },
   "opening": {
     "title": "Ouverture",
     "withSound": "Avec le son",
     "silent": "Sans le son",
     "off": "Désactivée",
     "watch": "Voir l'ouverture"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

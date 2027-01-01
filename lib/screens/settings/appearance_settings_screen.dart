@@ -9,11 +9,14 @@ import '../../providers/catalog_sources_provider.dart';
 import '../../providers/theme_provider.dart';
 import '../../services/settings_service.dart' hide ThemeMode;
 import '../../focus/focusable_slider.dart';
+import '../../screensaver/screensaver.dart';
+import '../../screensaver/screensaver_wait.dart';
 import '../../services/device_performance.dart';
 import '../../swipe/clip_player.dart';
 import '../../utils/platform_detector.dart';
 import '../../trailers/trailer_stage.dart';
 import '../../widgets/app_icon.dart';
+import '../../widgets/focusable_list_tile.dart';
 import '../../widgets/overlay_sheet.dart';
 import '../../widgets/setting_tile.dart';
 import '../../widgets/settings_page.dart';
@@ -34,6 +37,11 @@ class AppearanceSettingsScreen extends StatelessWidget {
     return OverlaySheetHost(canPop: true, child: Builder(builder: _buildContent));
   }
 
+  static String _screensaverLabel(ScreensaverWait wait) => switch (wait.minutes) {
+    null => t.screensaver.off,
+    final minutes => t.screensaver.after(minutes: minutes),
+  };
+
   Widget _buildContent(BuildContext context) {
     // Nullable watch: hosts without the profile session scope (tests) simply
     // never show the Explore toggle, mirroring the tab's own visibility.
@@ -48,6 +56,23 @@ class AppearanceSettingsScreen extends StatelessWidget {
             if (AppIconSetting.isShown(context)) const AppIconSetting(),
             if (PlatformDetector.isAutomotive()) _displayScaleSelector(),
             if (Platform.isAndroid) _visualEffectsSelector(context),
+            if (!PlatformDetector.isAutomotive()) ...[
+              SettingSelectionTile<ScreensaverWait>(
+                pref: SettingsService.screensaver,
+                icon: Symbols.wallpaper_slideshow_rounded,
+                title: t.screensaver.title,
+                subtitleBuilder: _screensaverLabel,
+                options: [
+                  for (final wait in ScreensaverWait.values) DialogOption(value: wait, title: _screensaverLabel(wait)),
+                ],
+              ),
+              FocusableListTile(
+                leading: const AppIcon(Symbols.play_circle_rounded, fill: 1),
+                title: Text(t.screensaver.start),
+                subtitle: Text(t.screensaver.startHint),
+                onTap: Screensaver.start,
+              ),
+            ],
           ],
         ),
 
@@ -71,6 +96,12 @@ class AppearanceSettingsScreen extends StatelessWidget {
                 title: t.settings.showSeasonPostersOnTabs,
                 subtitle: t.settings.showSeasonPostersOnTabsDescription,
               ),
+            SettingSwitchTile(
+              pref: SettingsService.titleLooks,
+              icon: Symbols.palette_rounded,
+              title: t.settings.titleLooks,
+              subtitle: t.settings.titleLooksDescription,
+            ),
             SettingSwitchTile(
               pref: SettingsService.hideSpoilers,
               icon: Symbols.visibility_off_rounded,

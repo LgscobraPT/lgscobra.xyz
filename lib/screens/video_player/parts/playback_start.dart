@@ -194,6 +194,7 @@ extension _VideoPlayerPlaybackStartMethods on VideoPlayerScreenState {
             selectedAudioStreamId: _selectedAudioStreamId,
             preferredAudioTrack: _preferredAudioTrack,
             preferredSubtitleTrack: _preferredSubtitleTrack,
+            trackPlanner: _trackPlannerFor(_currentMetadata),
             sessionIdentifier: _playbackSessionIdentifier,
             transcodeSessionId: _playbackTranscodeSessionId,
             startPosition: startPosition,

@@ -88,6 +88,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$es shaders = _Translations$shaders$es._(_root);
 	@override late final _Translations$companionRemote$es companionRemote = _Translations$companionRemote$es._(_root);
 	@override late final _Translations$videoSettings$es videoSettings = _Translations$videoSettings$es._(_root);
+	@override late final _Translations$subtitleVoices$es subtitleVoices = _Translations$subtitleVoices$es._(_root);
 	@override late final _Translations$performanceOverlay$es performanceOverlay = _Translations$performanceOverlay$es._(_root);
 	@override late final _Translations$externalPlayer$es externalPlayer = _Translations$externalPlayer$es._(_root);
 	@override late final _Translations$metadataEdit$es metadataEdit = _Translations$metadataEdit$es._(_root);
@@ -102,6 +103,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$es swipe = _Translations$swipe$es._(_root);
 	@override late final _Translations$finishLine$es finishLine = _Translations$finishLine$es._(_root);
 	@override late final _Translations$people$es people = _Translations$people$es._(_root);
+	@override late final _Translations$screensaver$es screensaver = _Translations$screensaver$es._(_root);
 	@override late final _Translations$opening$es opening = _Translations$opening$es._(_root);
 }
 
@@ -383,6 +385,8 @@ class _Translations$settings$es extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Completos';
 	@override String get visualEffectsReduced => 'Reducidos';
 	@override String get visualEffectsReducedDescription => 'Menos animaciones e ilustraciones de menor resolución';
+	@override String get titleLooks => 'Cada título con sus colores';
+	@override String get titleLooksDescription => 'La página de una película, serie o anime toma los colores, las letras y el ambiente del título';
 	@override String get hideSpoilers => 'Ocultar spoilers de episodios no vistos';
 	@override String get hideSpoilersDescription => 'Desenfocar miniaturas y descripciones de episodios no vistos';
 	@override String get playerBackend => 'Motor de reproducción';
@@ -2205,6 +2209,28 @@ class _Translations$videoSettings$es extends Translations$videoSettings$en {
 	@override String get subtitleTiming => 'Tiempo de los subtítulos';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$es extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ajustar a las voces';
+	@override String get hint => '¿Desfasados? Pulsa una vez';
+	@override String get working => 'Escuchando las voces';
+	@override String get stop => 'Pulsa para parar';
+	@override String get done => 'Subtítulos ajustados';
+	@override String later({required Object time}) => '${time} más tarde. Pulsa para deshacer';
+	@override String earlier({required Object time}) => '${time} antes. Pulsa para deshacer';
+	@override String get right => 'Ya estaban bien';
+	@override String get failed => 'No coinciden con las voces';
+	@override String get failedHint => 'Muévelos a mano';
+	@override String get again => 'Ya hecho. Pulsa para repetir';
+	@override String get pictures => 'Solo para subtítulos de texto';
+	@override String get offline => 'Necesita el servidor';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$es extends Translations$performanceOverlay$en {
 	_Translations$performanceOverlay$es._(TranslationsEs root) : this._root = root, super.internal(root);
@@ -2692,6 +2718,22 @@ class _Translations$people$es extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$es banner = _Translations$people$banner$es._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$es extends Translations$screensaver$en {
+	_Translations$screensaver$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Salvapantallas';
+	@override String get off => 'Desactivado';
+	@override String after({required Object minutes}) => 'Tras ${minutes} min sin tocar nada';
+	@override String get start => 'Iniciar ahora';
+	@override String get startHint => 'Escenas de tu biblioteca y la hora. La pantalla sigue encendida hasta que toques algo.';
+	@override String get youSaw => 'Acaba de salir en pantalla';
+	@override String get pressOk => 'Pulsa OK para ver este título';
 }
 
 // Path: opening
@@ -3945,6 +3987,8 @@ extension on TranslationsEs {
 			'settings.visualEffectsFull' => 'Completos',
 			'settings.visualEffectsReduced' => 'Reducidos',
 			'settings.visualEffectsReducedDescription' => 'Menos animaciones e ilustraciones de menor resolución',
+			'settings.titleLooks' => 'Cada título con sus colores',
+			'settings.titleLooksDescription' => 'La página de una película, serie o anime toma los colores, las letras y el ambiente del título',
 			'settings.hideSpoilers' => 'Ocultar spoilers de episodios no vistos',
 			'settings.hideSpoilersDescription' => 'Desenfocar miniaturas y descripciones de episodios no vistos',
 			'settings.playerBackend' => 'Motor de reproducción',
@@ -4215,10 +4259,10 @@ extension on TranslationsEs {
 			'themeEditor.locked' => 'Desbloquear con el Pack de temas e iconos',
 			'themeEditor.savedLocked' => 'Guardado — se desbloquea con el Pack de temas e iconos',
 			'themeEditor.title' => 'Tema personalizado',
-			'themeEditor.startFrom' => 'Partir de',
-			'themeEditor.startFromDescription' => 'Copia todos los colores de otro tema',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Partir de',
+			'themeEditor.startFromDescription' => 'Copia todos los colores de otro tema',
 			'themeEditor.colors' => 'Colores',
 			'themeEditor.preview' => 'Vista previa',
 			'themeEditor.slots.bg' => 'Fondo',
@@ -4729,10 +4773,10 @@ extension on TranslationsEs {
 			'profiles.plexHomeAccount' => 'Cuenta Plex Home',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Cuenta Plex: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} a través de ${account}',
-			'profiles.connectionDefault' => 'Predeterminada',
-			'profiles.connectionAs' => ({required Object displayName}) => 'como ${displayName}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'Predeterminada',
+			'profiles.connectionAs' => ({required Object displayName}) => 'como ${displayName}',
 			'profiles.makeDefault' => 'Establecer como predeterminada',
 			'profiles.removeConnection' => 'Eliminar',
 			'profiles.profileRenamed' => 'Se cambió el nombre del perfil.',
@@ -5243,10 +5287,10 @@ extension on TranslationsEs {
 			'liveTv.evening' => 'Noche',
 			'liveTv.lateNight' => 'Trasnoche',
 			'liveTv.whatsOn' => 'En emisión',
-			'liveTv.watchChannel' => 'Ver canal',
-			'liveTv.favorites' => 'Favoritos',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Ver canal',
+			'liveTv.favorites' => 'Favoritos',
 			'liveTv.reorderFavorites' => 'Reordenar favoritos',
 			'liveTv.noFavoriteChannels' => 'No hay canales favoritos',
 			'liveTv.noFavoriteChannelsHint' => 'Muestra todos los canales y mantén pulsado uno para añadirlo a tus favoritos.',
@@ -5757,10 +5801,10 @@ extension on TranslationsEs {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Envolvente',
-			'videoSettings.audioOutputSpatial' => 'Audio espacial',
-			'videoSettings.audioOutputStereo' => 'Estéreo',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Audio espacial',
+			'videoSettings.audioOutputStereo' => 'Estéreo',
 			'videoSettings.audioNormalization' => 'Normalizar volumen',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Decodifica el audio a PCM; la transferencia directa está desactivada mientras esta opción esté activa',
 			'videoSettings.on' => 'Activado',
@@ -5773,6 +5817,19 @@ extension on TranslationsEs {
 			'videoSettings.fill' => 'Rellenar',
 			'videoSettings.subtitleSize' => 'Tamaño de los subtítulos',
 			'videoSettings.subtitleTiming' => 'Tiempo de los subtítulos',
+			'subtitleVoices.title' => 'Ajustar a las voces',
+			'subtitleVoices.hint' => '¿Desfasados? Pulsa una vez',
+			'subtitleVoices.working' => 'Escuchando las voces',
+			'subtitleVoices.stop' => 'Pulsa para parar',
+			'subtitleVoices.done' => 'Subtítulos ajustados',
+			'subtitleVoices.later' => ({required Object time}) => '${time} más tarde. Pulsa para deshacer',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} antes. Pulsa para deshacer',
+			'subtitleVoices.right' => 'Ya estaban bien',
+			'subtitleVoices.failed' => 'No coinciden con las voces',
+			'subtitleVoices.failedHint' => 'Muévelos a mano',
+			'subtitleVoices.again' => 'Ya hecho. Pulsa para repetir',
+			'subtitleVoices.pictures' => 'Solo para subtítulos de texto',
+			'subtitleVoices.offline' => 'Necesita el servidor',
 			'performanceOverlay.color' => 'Color',
 			'performanceOverlay.performance' => 'Rendimiento',
 			'performanceOverlay.buffer' => 'Búfer',
@@ -6173,6 +6230,13 @@ extension on TranslationsEs {
 			'people.banner.noScenes' => 'No se pueden crear escenas de este título.',
 			'people.banner.other' => 'Elegir otro título',
 			'people.banner.from' => ({required Object title}) => 'Escena de ${title}',
+			'screensaver.title' => 'Salvapantallas',
+			'screensaver.off' => 'Desactivado',
+			'screensaver.after' => ({required Object minutes}) => 'Tras ${minutes} min sin tocar nada',
+			'screensaver.start' => 'Iniciar ahora',
+			'screensaver.startHint' => 'Escenas de tu biblioteca y la hora. La pantalla sigue encendida hasta que toques algo.',
+			'screensaver.youSaw' => 'Acaba de salir en pantalla',
+			'screensaver.pressOk' => 'Pulsa OK para ver este título',
 			'opening.title' => 'Intro',
 			'opening.withSound' => 'Con sonido',
 			'opening.silent' => 'Sin sonido',

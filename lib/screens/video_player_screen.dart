@@ -2,7 +2,9 @@ import 'dart:async';
 import '../services/playback_launch_observer.dart';
 import '../media/ids.dart';
 import 'dart:io';
+import 'dart:math' as math;
 
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/material.dart';
@@ -81,10 +83,14 @@ import '../services/preferred_audio_device.dart';
 import '../services/scoped_player_prefs.dart';
 import '../services/settings_service.dart';
 import '../services/sleep_timer_service.dart';
+import '../services/subtitle_look.dart';
 import '../services/subtitle_preference.dart';
 import '../services/subtitle_scale.dart';
 import '../services/track_manager.dart';
 import '../services/track_selection_service.dart';
+import '../tracks/habit_notice.dart';
+import '../tracks/track_habits.dart';
+import '../tracks/track_words.dart';
 import '../services/ambient_lighting_service.dart';
 import '../services/video_filter_manager.dart';
 import '../services/video_volume_controller.dart';
@@ -92,6 +98,8 @@ import '../services/pip_service.dart';
 import '../services/shader_service.dart';
 import '../providers/shader_provider.dart';
 import '../providers/account_preferences_controller.dart';
+import '../subtitle_sync/subtitle_sync.dart';
+import '../subtitle_sync/voice_source.dart';
 import '../utils/app_logger.dart';
 import '../utils/dialogs.dart';
 import '../utils/iphone_duo.dart';
@@ -155,6 +163,13 @@ import '../watch_together/services/player_adapter.dart';
 import '../watchlist/library_titles.dart';
 import '../watchlist/watchlist.dart';
 import '../providers/watch_state_store.dart';
+import '../widgets/video_controls/pause_screen/pause_evening.dart';
+import '../night/computer_idle.dart';
+import '../night/night_page.dart';
+import '../night/night_pictures.dart';
+import '../night/night_repair.dart';
+import '../night/night_watch.dart';
+import '../night/signs_of_life.dart';
 import '../what_next/next_film_finder.dart';
 import '../what_next/what_next.dart';
 import '../utils/error_message_utils.dart';
@@ -167,6 +182,7 @@ part 'video_player/parts/errors.dart';
 part 'video_player/parts/film_ending.dart';
 part 'video_player/parts/lifecycle.dart';
 part 'video_player/parts/live_tv.dart';
+part 'video_player/parts/night.dart';
 part 'video_player/parts/pause_screen.dart';
 part 'video_player/parts/pip.dart';
 part 'video_player/parts/playback_open.dart';
@@ -175,6 +191,8 @@ part 'video_player/parts/playback_reload.dart';
 part 'video_player/parts/playback_services.dart';
 part 'video_player/parts/playback_start.dart';
 part 'video_player/parts/seeking.dart';
+part 'video_player/parts/track_habits.dart';
+part 'video_player/parts/subtitle_sync.dart';
 part 'video_player/parts/build.dart';
 part 'video_player/parts/watch_together.dart';
 
@@ -720,7 +738,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     final failed = _hasFatalPlaybackError || _playerInitializationError != null;
     final blocker = !automotivePlaybackAllowedNow()
         ? 'automotiveRestricted'
-        : (_showStillWatchingPrompt || _episode.showPlayNextDialog)
+        : (_showStillWatchingPrompt || _episode.showPlayNextDialog || _isNightOpen)
         ? 'confirmationRequired'
         : widget.launchObserver?.blocker;
     // An EOF the screen is already acting on — resolving the adjacent
@@ -983,6 +1001,16 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   bool _castAsked = false;
   Timer? _castTimer;
 
+  // What plays while nobody touches anything.
+  final NightWatch _night = NightWatch();
+  late final SignsOfLife _signsOfLife;
+
+  /// The dark page that waits for somebody to come back.
+  bool _isNightOpen = false;
+
+  /// "Still watching?" stands for the end of the last episode.
+  bool _endAsksIfAwake = false;
+
   late final VisualEffectsController _visualEffects = VisualEffectsController(
     player: () => player,
     shaderService: () => _shaderService,
@@ -993,6 +1021,11 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     isMounted: () => mounted,
     requestRebuild: () => _setPlayerState(() {}),
     toast: _toastController,
+  );
+  late final SubtitleSync _subtitleSync = SubtitleSync(
+    player: () => player,
+    subject: _subtitleSyncSubject,
+    onEnded: _tellSubtitleSyncEnded,
   );
   bool _reclaimingFocus = false;
 
@@ -1098,6 +1131,13 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   bool _pinchZoomChanged = false;
   WatchTogetherProvider? _watchTogetherProvider;
   HandoffDesk? _handoffDesk;
+  TrackHabits? _trackHabits;
+
+  /// A kind of title that just changed the way it starts, and how it started
+  /// before, until the viewer is told.
+  HabitChange? _newHabit;
+  Timer? _newHabitTimer;
+  final _habitNotice = ValueNotifier<HabitNews?>(null);
 
   /// The room's view of the file the player has open; see
   /// [_VideoPlayerWatchTogetherMethods._bindWatchTogether].
@@ -1177,6 +1217,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _requestedMediaSourceId = session.mediaSourceId;
     _selectedQualityPreset = session.qualityPreset;
     _selectedAudioStreamId = session.audioStreamId;
+    _subtitleSync.showingChanged();
     // Any freshly opened stream ends a dead-stream park (#1520).
     _eofRecovery.clearPark();
     // Every successful open passes through here (never live TV), making it
@@ -1193,6 +1234,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   ) {
     final updated = session.withSubtitleSelection(selection);
     _playbackSession = updated;
+    _subtitleSync.showingChanged();
     return updated;
   }
 
@@ -1465,6 +1507,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       try {
         _watchTogetherProvider = context.read<WatchTogetherProvider?>();
         _handoffDesk = context.read<HandoffDesk?>();
+        _trackHabits = context.read<TrackHabits?>()?..addListener(_dropOldHabitNews);
       } catch (_) {
         // Watch Together lives in the profile session; a player outside it
         // plays on its own.
@@ -1604,6 +1647,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _companionRemote.bind();
     _setupAppleTvRemotePlaybackActions();
 
+    _signsOfLife = SignsOfLife(_onSignOfLife);
     _sleepTimerSubscription = SleepTimerService().onPrompt.listen((_) {
       if (mounted) _showStillWatchingDialog();
     });
@@ -1880,6 +1924,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
             selectedAudioStreamId: _selectedAudioStreamId,
             preferredAudioTrack: _preferredAudioTrack,
             preferredSubtitleTrack: _preferredSubtitleTrack,
+            trackPlanner: _trackPlannerFor(_currentMetadata, client: genericClient),
             sessionIdentifier: _playbackSessionIdentifier,
             transcodeSessionId: _playbackTranscodeSessionId,
             // The same resume the open will land on (see
@@ -2008,56 +2053,10 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
         }
       }
 
-      // Subtitle styling is a preference, never a reason to fail playback.
-      // mpv 0.40's OPT_COLOR parser accepts only #RRGGBB/#AARRGGBB (or
-      // r/g/b/a floats), so a stored colour that does not parse would make
-      // mpv refuse the write - and, unwrapped, that refusal aborts player
-      // initialization on every open. Values are sanitized first, and
-      // whatever is left is a logged warning with mpv keeping its own
-      // default styling.
-      try {
-        await currentPlayer.setProperty(
-          'sub-font-size',
-          settingsService.read(SettingsService.subtitleFontSize).toString(),
-        );
-        await currentPlayer.setProperty(
-          'sub-color',
-          _sanitizedSubtitleColor(
-            settingsService.read(SettingsService.subtitleTextColor),
-            SettingsService.subtitleTextColor.defaultValue,
-          ),
-        );
-        await currentPlayer.setProperty(
-          'sub-border-size',
-          settingsService.read(SettingsService.subtitleBorderSize).toString(),
-        );
-        await currentPlayer.setProperty(
-          'sub-border-color',
-          _sanitizedSubtitleColor(
-            settingsService.read(SettingsService.subtitleBorderColor),
-            SettingsService.subtitleBorderColor.defaultValue,
-          ),
-        );
-        await currentPlayer.setProperty('sub-bold', settingsService.read(SettingsService.subtitleBold) ? 'yes' : 'no');
-        await currentPlayer.setProperty(
-          'sub-italic',
-          settingsService.read(SettingsService.subtitleItalic) ? 'yes' : 'no',
-        );
-        final bgOpacity = (settingsService.read(SettingsService.subtitleBackgroundOpacity) * 255 / 100).toInt();
-        final bgColor = _sanitizedSubtitleColor(
-          settingsService.read(SettingsService.subtitleBackgroundColor),
-          SettingsService.subtitleBackgroundColor.defaultValue,
-        ).replaceFirst('#', '');
-        await currentPlayer.setProperty(
-          'sub-back-color',
-          '#${bgOpacity.toRadixString(16).padLeft(2, '0').toUpperCase()}$bgColor',
-        );
-        if (settingsService.read(SettingsService.subtitleBackgroundOpacity) > 0) {
-          await currentPlayer.setProperty('sub-border-style', 'background-box');
-        }
-      } catch (e) {
-        appLogger.w('VideoPlayerScreen: subtitle styling not applied', error: e);
-      }
+      await writeSubtitleLook(currentPlayer, [
+        ('sub-font-size', settingsService.read(SettingsService.subtitleFontSize).toString()),
+        ...SubtitleLook.read(settingsService).properties,
+      ]);
       // ASS policy and placement are preferences too. `sub-ass-video-aspect-
       // override` only exists from mpv 0.39 (libmpv 2.4): a runner linked
       // against a distro libmpv 2.2 (mpv 0.37, Ubuntu 24.04) refuses it with
@@ -2197,7 +2196,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
         }
       }
 
-      await PlayerSyncOffsets.of(currentPlayer).applyFor(_currentMetadata);
+      final syncOffsets = PlayerSyncOffsets.of(currentPlayer)..subtitleFitFor = _subtitleSync.fitFor;
+      await syncOffsets.applyFor(_currentMetadata);
 
       if (settingsService.read(SettingsService.audioNormalization)) {
         await currentPlayer.setAudioNormalization(true);
@@ -2539,6 +2539,9 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _retireLaunchObserver();
     _playerInitializationGeneration++;
     _frameRate.dispose();
+    _newHabitTimer?.cancel();
+    _trackHabits?.removeListener(_dropOldHabitNews);
+    _habitNotice.dispose();
     WidgetsBinding.instance.removeObserver(this);
     CarUxRestrictionsService.instance.listenable.removeListener(_handleCarRestrictionsChanged);
 
@@ -2562,9 +2565,11 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _firstFrame.dispose();
     _isExiting.dispose();
     _castTimer?.cancel();
+    _signsOfLife.dispose();
     _pauseScreen.dispose();
     _chromeController.dispose();
     _toastController.dispose();
+    _subtitleSync.dispose();
 
     // The release sequence below mirrors _tearDownFailedPlayerAttempt but is
     // deliberately separate: dispose() cannot await, and it destroys the
@@ -2905,12 +2910,14 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   Future<void> _onAudioTrackChanged(AudioTrack track) async {
     if (track.id != AudioTrack.auto.id && track.id != AudioTrack.off.id) {
       _sessionAudioPreference = track;
+      _noteTrackChosen(audio: track);
     }
     await _trackManager?.onAudioTrackSelectedByUser(track);
   }
 
   Future<void> _onSubtitleTrackChanged(SubtitleTrack track, {int? sourceStreamId}) async {
     _rememberNativeSubtitleSelection(track, sourceStreamId: sourceStreamId);
+    _noteTrackChosen(subtitle: track);
     await _trackManager?.onSubtitleTrackSelectedByUser(track, sourceStreamId: sourceStreamId);
   }
 
@@ -3229,19 +3236,6 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       ),
     );
   }
-}
-
-/// mpv's OPT_COLOR parser accepts only #RRGGBB / #AARRGGBB (plus r/g/b/a
-/// floats). The stored subtitle colours are free-form strings, so a legacy,
-/// tampered or foreign value (named colour, 3-digit hex, ARGB-int text) makes
-/// mpv refuse the write with MPV_ERROR_PROPERTY_FORMAT. Sanitized here so a
-/// bad preference degrades to the default colour instead of failing playback.
-String _sanitizedSubtitleColor(String value, String fallback) {
-  final cleaned = value.replaceFirst('#', '').toUpperCase();
-  if (RegExp(r'^[0-9A-F]{6}([0-9A-F]{2})?$').hasMatch(cleaned)) {
-    return '#$cleaned';
-  }
-  return fallback;
 }
 
 /// Returns the appropriate hwdec value based on platform and user preference.

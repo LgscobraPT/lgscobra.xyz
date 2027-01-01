@@ -288,6 +288,8 @@
     "visualEffectsFull": "完整效果",
     "visualEffectsReduced": "简化",
     "visualEffectsReducedDescription": "减少动画并使用较低分辨率的封面图片",
+    "titleLooks": "每部作品都有自己的色彩",
+    "titleLooksDescription": "电影、剧集或动漫的页面会采用该作品的色彩、字体和氛围",
     "hideSpoilers": "隐藏未看剧集的剧透内容",
     "hideSpoilersDescription": "模糊未观看剧集的缩略图和描述",
     "playerBackend": "播放器引擎",
@@ -1089,6 +1091,41 @@
     "renderResolution": "渲染分辨率",
     "renderResolutionScreen": "屏幕分辨率",
     "renderResolutionVideo": "视频分辨率"
+  },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
   },
   "mpvConfig": {
     "title": "mpv 配置",
@@ -2581,6 +2618,21 @@
     "subtitleSize": "字幕大小",
     "subtitleTiming": "字幕时间"
   },
+  "subtitleVoices": {
+    "title": "对齐人声",
+    "hint": "不同步？按一下就好",
+    "working": "正在听人声",
+    "stop": "按下即可停止",
+    "done": "字幕已对齐",
+    "later": "延后 ${time}，按下可撤销",
+    "earlier": "提前 ${time}，按下可撤销",
+    "right": "本来就是对的",
+    "failed": "与人声没有明确匹配",
+    "failedHint": "请手动调整",
+    "again": "之前已对齐，按下可重做",
+    "pictures": "仅适用于文本字幕",
+    "offline": "需要连接服务器"
+  },
   "performanceOverlay": {
     "color": "颜色",
     "performance": "性能",
@@ -3364,11 +3416,35 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "屏幕保护",
+    "off": "关闭",
+    "after": "${minutes} 分钟无操作后",
+    "start": "立即开始",
+    "startHint": "显示媒体库中的画面和时间。在您触碰之前屏幕保持常亮。",
+    "youSaw": "刚才看到的是",
+    "pressOk": "按 OK 查看此影片"
+  },
   "opening": {
     "title": "开场动画",
     "withSound": "有声",
     "silent": "静音",
     "off": "关闭",
     "watch": "观看开场动画"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

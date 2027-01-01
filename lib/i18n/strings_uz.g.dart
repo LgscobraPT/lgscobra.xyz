@@ -88,6 +88,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$uz shaders = _Translations$shaders$uz._(_root);
 	@override late final _Translations$companionRemote$uz companionRemote = _Translations$companionRemote$uz._(_root);
 	@override late final _Translations$videoSettings$uz videoSettings = _Translations$videoSettings$uz._(_root);
+	@override late final _Translations$subtitleVoices$uz subtitleVoices = _Translations$subtitleVoices$uz._(_root);
 	@override late final _Translations$performanceOverlay$uz performanceOverlay = _Translations$performanceOverlay$uz._(_root);
 	@override late final _Translations$externalPlayer$uz externalPlayer = _Translations$externalPlayer$uz._(_root);
 	@override late final _Translations$metadataEdit$uz metadataEdit = _Translations$metadataEdit$uz._(_root);
@@ -102,6 +103,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$uz swipe = _Translations$swipe$uz._(_root);
 	@override late final _Translations$finishLine$uz finishLine = _Translations$finishLine$uz._(_root);
 	@override late final _Translations$people$uz people = _Translations$people$uz._(_root);
+	@override late final _Translations$screensaver$uz screensaver = _Translations$screensaver$uz._(_root);
 	@override late final _Translations$opening$uz opening = _Translations$opening$uz._(_root);
 }
 
@@ -383,6 +385,8 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Toʻliq';
 	@override String get visualEffectsReduced => 'Kamaytirilgan';
 	@override String get visualEffectsReducedDescription => 'Kamroq animatsiya va pastroq sifatli rasmlar';
+	@override String get titleLooks => 'Har bir asar oʻz ranglarida';
+	@override String get titleLooksDescription => 'Film, serial yoki anime sahifasi asarning ranglari, shrifti va kayfiyatini oladi';
 	@override String get hideSpoilers => 'Koʻrilmagan qismlar uchun spoylerlarni yashirish';
 	@override String get hideSpoilersDescription => 'Koʻrilmagan qismlar rasmlari va tavsiflarini xiralashtirish';
 	@override String get playerBackend => 'Pleyer infratuzilmasi';
@@ -2205,6 +2209,28 @@ class _Translations$videoSettings$uz extends Translations$videoSettings$en {
 	@override String get subtitleTiming => 'Subtitr vaqti';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$uz extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ovozlarga moslash';
+	@override String get hint => 'Mos emasmi? Bir marta bosing';
+	@override String get working => 'Ovozlar tinglanmoqda';
+	@override String get stop => 'To‘xtatish uchun bosing';
+	@override String get done => 'Subtitrlar moslandi';
+	@override String later({required Object time}) => '${time} kechroq. Bekor qilish uchun bosing';
+	@override String earlier({required Object time}) => '${time} ertaroq. Bekor qilish uchun bosing';
+	@override String get right => 'Ular shundoq ham to‘g‘ri edi';
+	@override String get failed => 'Ovozlar bilan aniq moslik yo‘q';
+	@override String get failedHint => 'Qo‘lda suring';
+	@override String get again => 'Avval qilingan. Takrorlash uchun bosing';
+	@override String get pictures => 'Faqat matnli subtitrlar uchun';
+	@override String get offline => 'Server kerak';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$uz extends Translations$performanceOverlay$en {
 	_Translations$performanceOverlay$uz._(TranslationsUz root) : this._root = root, super.internal(root);
@@ -2692,6 +2718,22 @@ class _Translations$people$uz extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$uz banner = _Translations$people$banner$uz._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$uz extends Translations$screensaver$en {
+	_Translations$screensaver$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ekran lavhasi';
+	@override String get off => 'Oʻchirilgan';
+	@override String after({required Object minutes}) => '${minutes} daqiqa tegilmasa';
+	@override String get start => 'Hozir boshlash';
+	@override String get startHint => 'Kutubxonangizdan sahnalar va soat. Biror narsaga tegmaguningizcha ekran yoniq turadi.';
+	@override String get youSaw => 'Hozirgina koʻrganingiz';
+	@override String get pressOk => 'Bu nomni koʻrish uchun OK tugmasini bosing';
 }
 
 // Path: opening
@@ -3945,6 +3987,8 @@ extension on TranslationsUz {
 			'settings.visualEffectsFull' => 'Toʻliq',
 			'settings.visualEffectsReduced' => 'Kamaytirilgan',
 			'settings.visualEffectsReducedDescription' => 'Kamroq animatsiya va pastroq sifatli rasmlar',
+			'settings.titleLooks' => 'Har bir asar oʻz ranglarida',
+			'settings.titleLooksDescription' => 'Film, serial yoki anime sahifasi asarning ranglari, shrifti va kayfiyatini oladi',
 			'settings.hideSpoilers' => 'Koʻrilmagan qismlar uchun spoylerlarni yashirish',
 			'settings.hideSpoilersDescription' => 'Koʻrilmagan qismlar rasmlari va tavsiflarini xiralashtirish',
 			'settings.playerBackend' => 'Pleyer infratuzilmasi',
@@ -4215,10 +4259,10 @@ extension on TranslationsUz {
 			'themeEditor.locked' => 'Mavzu va belgilar toʻplami bilan ochiladi',
 			'themeEditor.savedLocked' => 'Saqlangan — Mavzu va belgilar toʻplami bilan ochiladi',
 			'themeEditor.title' => 'Shaxsiy mavzu',
-			'themeEditor.startFrom' => 'Asos qilib olish',
-			'themeEditor.startFromDescription' => 'Boshqa mavzudan barcha ranglarni nusxalash',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Asos qilib olish',
+			'themeEditor.startFromDescription' => 'Boshqa mavzudan barcha ranglarni nusxalash',
 			'themeEditor.colors' => 'Ranglar',
 			'themeEditor.preview' => 'Oldindan koʻrish',
 			'themeEditor.slots.bg' => 'Fon',
@@ -4729,10 +4773,10 @@ extension on TranslationsUz {
 			'profiles.plexHomeAccount' => 'Plex Home hisobi',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex hisobi: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} hisobi orqali ${user}',
-			'profiles.connectionDefault' => 'Standart',
-			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} sifatida',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'Standart',
+			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} sifatida',
 			'profiles.makeDefault' => 'Standart qilish',
 			'profiles.removeConnection' => 'Oʻchirish',
 			'profiles.profileRenamed' => 'Profil nomi oʻzgartirildi.',
@@ -5243,10 +5287,10 @@ extension on TranslationsUz {
 			'liveTv.evening' => 'Kechqurun',
 			'liveTv.lateNight' => 'Tunda',
 			'liveTv.whatsOn' => 'Hozir nima efirda?',
-			'liveTv.watchChannel' => 'Kanalni tomosha qilish',
-			'liveTv.favorites' => 'Tanlanganlar',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Kanalni tomosha qilish',
+			'liveTv.favorites' => 'Tanlanganlar',
 			'liveTv.reorderFavorites' => 'Tanlanganlarni tartiblash',
 			'liveTv.noFavoriteChannels' => 'Sevimli kanallar yoʻq',
 			'liveTv.noFavoriteChannelsHint' => 'Barcha kanallarni koʻrsating, soʻng kanalni sevimlilarga qoʻshish uchun uni bosib turing.',
@@ -5757,10 +5801,10 @@ extension on TranslationsUz {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Hajmli ovoz',
-			'videoSettings.audioOutputSpatial' => 'Fazoviy audio',
-			'videoSettings.audioOutputStereo' => 'Stereo',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Fazoviy audio',
+			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Ovoz balandligini meʼyorlashtirish',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Ovozni PCM-ga dekodlaydi; bu yoqilganda toʻgʻridan-toʻgʻri oʻtkazish oʻchiriladi',
 			'videoSettings.on' => 'Yoqilgan',
@@ -5773,6 +5817,19 @@ extension on TranslationsUz {
 			'videoSettings.fill' => 'To‘ldirish',
 			'videoSettings.subtitleSize' => 'Subtitr hajmi',
 			'videoSettings.subtitleTiming' => 'Subtitr vaqti',
+			'subtitleVoices.title' => 'Ovozlarga moslash',
+			'subtitleVoices.hint' => 'Mos emasmi? Bir marta bosing',
+			'subtitleVoices.working' => 'Ovozlar tinglanmoqda',
+			'subtitleVoices.stop' => 'To‘xtatish uchun bosing',
+			'subtitleVoices.done' => 'Subtitrlar moslandi',
+			'subtitleVoices.later' => ({required Object time}) => '${time} kechroq. Bekor qilish uchun bosing',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} ertaroq. Bekor qilish uchun bosing',
+			'subtitleVoices.right' => 'Ular shundoq ham to‘g‘ri edi',
+			'subtitleVoices.failed' => 'Ovozlar bilan aniq moslik yo‘q',
+			'subtitleVoices.failedHint' => 'Qo‘lda suring',
+			'subtitleVoices.again' => 'Avval qilingan. Takrorlash uchun bosing',
+			'subtitleVoices.pictures' => 'Faqat matnli subtitrlar uchun',
+			'subtitleVoices.offline' => 'Server kerak',
 			'performanceOverlay.color' => 'Rang',
 			'performanceOverlay.performance' => 'Unumdorlik',
 			'performanceOverlay.buffer' => 'Bufer',
@@ -6173,6 +6230,13 @@ extension on TranslationsUz {
 			'people.banner.noScenes' => 'Bundan sahna tayyorlab bo‘lmaydi.',
 			'people.banner.other' => 'Boshqasini tanlash',
 			'people.banner.from' => ({required Object title}) => 'Sahna: ${title}',
+			'screensaver.title' => 'Ekran lavhasi',
+			'screensaver.off' => 'Oʻchirilgan',
+			'screensaver.after' => ({required Object minutes}) => '${minutes} daqiqa tegilmasa',
+			'screensaver.start' => 'Hozir boshlash',
+			'screensaver.startHint' => 'Kutubxonangizdan sahnalar va soat. Biror narsaga tegmaguningizcha ekran yoniq turadi.',
+			'screensaver.youSaw' => 'Hozirgina koʻrganingiz',
+			'screensaver.pressOk' => 'Bu nomni koʻrish uchun OK tugmasini bosing',
 			'opening.title' => 'Kirish animatsiyasi',
 			'opening.withSound' => 'Ovoz bilan',
 			'opening.silent' => 'Ovozsiz',

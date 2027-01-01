@@ -288,6 +288,8 @@
     "visualEffectsFull": "Vollständig",
     "visualEffectsReduced": "Reduziert",
     "visualEffectsReducedDescription": "Weniger Animationen und Grafiken mit niedrigerer Auflösung",
+    "titleLooks": "Jeder Titel in eigenen Farben",
+    "titleLooksDescription": "Die Seite eines Films, einer Serie oder eines Animes übernimmt Farben, Schrift und Stimmung des Titels",
     "hideSpoilers": "Spoiler für nicht gesehene Episoden verbergen",
     "hideSpoilersDescription": "Vorschaubilder und Beschreibungen ungesehener Episoden verwischen",
     "playerBackend": "Wiedergabe-Engine",
@@ -1089,6 +1091,41 @@
     "renderResolution": "Render-Auflösung",
     "renderResolutionScreen": "Bildschirmauflösung",
     "renderResolutionVideo": "Videoauflösung"
+  },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
   },
   "mpvConfig": {
     "title": "mpv-Konfiguration",
@@ -2581,6 +2618,21 @@
     "subtitleSize": "Untertitelgröße",
     "subtitleTiming": "Untertitel-Timing"
   },
+  "subtitleVoices": {
+    "title": "An die Stimmen anpassen",
+    "hint": "Nicht synchron? Einmal drücken",
+    "working": "Stimmen werden angehört",
+    "stop": "Zum Stoppen drücken",
+    "done": "Untertitel angepasst",
+    "later": "${time} später. Drücken zum Zurücknehmen",
+    "earlier": "${time} früher. Drücken zum Zurücknehmen",
+    "right": "Sie stimmten schon",
+    "failed": "Passt nicht eindeutig zu den Stimmen",
+    "failedHint": "Von Hand verschieben",
+    "again": "Schon gemacht. Drücken zum Wiederholen",
+    "pictures": "Nur für Text-Untertitel",
+    "offline": "Braucht den Server"
+  },
   "performanceOverlay": {
     "color": "Farbe",
     "performance": "Leistung",
@@ -3364,11 +3416,35 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Bildschirmschoner",
+    "off": "Aus",
+    "after": "Nach ${minutes} Min. ohne Eingabe",
+    "start": "Jetzt starten",
+    "startHint": "Szenen aus deiner Mediathek und die Uhrzeit. Der Bildschirm bleibt an, bis du etwas berührst.",
+    "youSaw": "Gerade zu sehen war",
+    "pressOk": "OK drücken, um diesen Titel zu öffnen"
+  },
   "opening": {
     "title": "Vorspann",
     "withSound": "Mit Ton",
     "silent": "Ohne Ton",
     "off": "Aus",
     "watch": "Vorspann ansehen"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

@@ -5,10 +5,21 @@ import 'package:flutter/material.dart'
     show BuildContext, ListenableBuilder, MouseRegion, State, StatefulWidget, SystemMouseCursors, Widget;
 
 import '../window_frame.dart';
+import 'scene_flight/scene_flight.dart';
 import 'widgets/scrub_preview.dart' show PreviewSpan;
 
 /// Reasons that keep the video-player chrome visible and suppress auto-hide.
-enum PlayerChromeHold { pip, contentStrip, promptInteraction, scrub, pointerPress, windowFrame, card, pauseScreen }
+enum PlayerChromeHold {
+  pip,
+  contentStrip,
+  promptInteraction,
+  scrub,
+  pointerPress,
+  windowFrame,
+  card,
+  subtitleStyles,
+  pauseScreen,
+}
 
 /// Owns video-player chrome visibility and auto-hide policy for one player route.
 class PlayerChromeController extends ChangeNotifier implements ValueListenable<bool> {
@@ -37,6 +48,10 @@ class PlayerChromeController extends ChangeNotifier implements ValueListenable<b
   /// Never disposed: a timeline tells that its picture is gone after it is
   /// gone itself.
   final ValueNotifier<PreviewSpan?> preview = ValueNotifier(null);
+
+  /// Flying through the scenes of the film, which the timeline steers. Never
+  /// disposed, for the same reason.
+  final SceneFlight flight = SceneFlight();
 
   @override
   bool get value => _controlsVisible;

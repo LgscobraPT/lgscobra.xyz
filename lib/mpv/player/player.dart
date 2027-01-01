@@ -326,6 +326,8 @@ abstract class Player {
   /// ExoPlayer renders subtitles natively (CaptionStyleCompat for text subs,
   /// libass font scale for ASS), so styling must be pushed after [open].
   /// No-op on mpv backends, which style subtitles via `sub-*` properties.
+  /// [fontPath] is a font file to write in; [blur] and [shadow] are measured
+  /// like [fontSize], in parts of a picture 720 high.
   Future<void> setSubtitleStyle({
     required double fontSize,
     required String textColor,
@@ -337,6 +339,9 @@ abstract class Player {
     bool bold = false,
     bool italic = false,
     bool anchorToScreen = false,
+    String? fontPath,
+    double blur = 0,
+    double shadow = 0,
   });
 
   /// Apply the box-fit mode to the native video layer

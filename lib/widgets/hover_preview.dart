@@ -53,6 +53,9 @@ abstract final class HoverPreview {
   /// Closes the open preview, if any.
   static void dismiss() => _open?.close();
 
+  /// Whether someone watches the open preview with its sound on.
+  static bool get isHeard => _open != null && !_muted;
+
   /// Closes the open title unless the mouse is on it, or on a neighbour that
   /// is about to take over from it.
   static void _closeIfLeft() {

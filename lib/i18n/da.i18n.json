@@ -288,6 +288,8 @@
     "visualEffectsFull": "Fuld",
     "visualEffectsReduced": "Reduceret",
     "visualEffectsReducedDescription": "Færre animationer og illustrationer i lavere opløsning",
+    "titleLooks": "Hver titel i sine egne farver",
+    "titleLooksDescription": "Siden for en film, serie eller anime får titlens farver, skrift og stemning",
     "hideSpoilers": "Skjul spoilere for usete episoder",
     "hideSpoilersDescription": "Slør miniaturebilleder og beskrivelser for usete episoder",
     "playerBackend": "Afspillermotor",
@@ -1089,6 +1091,41 @@
     "renderResolution": "Gengivelsesopløsning",
     "renderResolutionScreen": "Skærmopløsning",
     "renderResolutionVideo": "Videoopløsning"
+  },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
   },
   "mpvConfig": {
     "title": "mpv.conf",
@@ -2581,6 +2618,21 @@
     "subtitleSize": "Undertekststørrelse",
     "subtitleTiming": "Undertekst-timing"
   },
+  "subtitleVoices": {
+    "title": "Tilpas til stemmerne",
+    "hint": "Ude af takt? Tryk én gang",
+    "working": "Lytter til stemmerne",
+    "stop": "Tryk for at stoppe",
+    "done": "Underteksterne er tilpasset",
+    "later": "${time} senere. Tryk for at fortryde",
+    "earlier": "${time} tidligere. Tryk for at fortryde",
+    "right": "De passede allerede",
+    "failed": "Intet klart match med stemmerne",
+    "failedHint": "Flyt dem i hånden",
+    "again": "Allerede gjort. Tryk for at gentage",
+    "pictures": "Kun til tekstundertekster",
+    "offline": "Kræver serveren"
+  },
   "performanceOverlay": {
     "color": "Farve",
     "performance": "Ydeevne",
@@ -3364,11 +3416,35 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Pauseskærm",
+    "off": "Fra",
+    "after": "Efter ${minutes} min. uden berøring",
+    "start": "Start nu",
+    "startHint": "Scener fra dit bibliotek og klokken. Skærmen er tændt, indtil du rører ved noget.",
+    "youSaw": "Du så lige",
+    "pressOk": "Tryk på OK for at se titlen"
+  },
   "opening": {
     "title": "Åbning",
     "withSound": "Med lyd",
     "silent": "Uden lyd",
     "off": "Fra",
     "watch": "Se åbningen"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

@@ -288,6 +288,8 @@
     "visualEffectsFull": "Fullständiga",
     "visualEffectsReduced": "Minskade",
     "visualEffectsReducedDescription": "Färre animationer och grafik med lägre upplösning",
+    "titleLooks": "Varje titel i egna färger",
+    "titleLooksDescription": "Sidan för en film, serie eller anime får titelns färger, typsnitt och stämning",
     "hideSpoilers": "Dölj spoilers för osedda avsnitt",
     "hideSpoilersDescription": "Gör miniatyrbilder och beskrivningar oskarpa för osedda avsnitt",
     "playerBackend": "Uppspelningsmotor",
@@ -1089,6 +1091,41 @@
     "renderResolution": "Renderingsupplösning",
     "renderResolutionScreen": "Skärmupplösning",
     "renderResolutionVideo": "Videoupplösning"
+  },
+  "subtitleStyles": {
+    "title": "",
+    "own": "",
+    "onStyled": "",
+    "onStyledDescription": "",
+    "example": "",
+    "names": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    },
+    "samples": {
+      "classic": "",
+      "cinema": "",
+      "anime": "",
+      "neon": "",
+      "arthouse": "",
+      "whisper": "",
+      "clear": "",
+      "comic": "",
+      "typewriter": "",
+      "storybook": "",
+      "arcade": "",
+      "karaoke": ""
+    }
   },
   "mpvConfig": {
     "title": "mpv.conf",
@@ -2581,6 +2618,21 @@
     "subtitleSize": "Undertextstorlek",
     "subtitleTiming": "Undertexttiming"
   },
+  "subtitleVoices": {
+    "title": "Passa in mot rösterna",
+    "hint": "Ur synk? Tryck en gång",
+    "working": "Lyssnar på rösterna",
+    "stop": "Tryck för att stoppa",
+    "done": "Undertexterna är inpassade",
+    "later": "${time} senare. Tryck för att ångra",
+    "earlier": "${time} tidigare. Tryck för att ångra",
+    "right": "De låg redan rätt",
+    "failed": "Ingen tydlig träff mot rösterna",
+    "failedHint": "Flytta dem för hand",
+    "again": "Redan gjort. Tryck för att göra om",
+    "pictures": "Bara för textundertexter",
+    "offline": "Behöver servern"
+  },
   "performanceOverlay": {
     "color": "Färg",
     "performance": "Prestanda",
@@ -3364,11 +3416,35 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Skärmsläckare",
+    "off": "Av",
+    "after": "Efter ${minutes} min utan beröring",
+    "start": "Starta nu",
+    "startHint": "Scener från ditt bibliotek och klockan. Skärmen är på tills du rör något.",
+    "youSaw": "Du såg nyss",
+    "pressOk": "Tryck på OK för att se titeln"
+  },
   "opening": {
     "title": "Öppning",
     "withSound": "Med ljud",
     "silent": "Utan ljud",
     "off": "Av",
     "watch": "Visa öppningen"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

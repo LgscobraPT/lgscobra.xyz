@@ -227,6 +227,7 @@ class ExoPlayerCore(private val activity: Activity) :
   @Volatile private var assVideoLatencyFrames = 0
   private var subtitlePositionPercent: Int = 100
   private var subtitleFontSize: Float = 55f
+  private var subtitleGlow: SubtitleGlow? = null
   private var subtitleAnchorToScreen: Boolean = false
   private var lastSubtitleCues: List<Cue> = emptyList()
 
@@ -1120,7 +1121,7 @@ class ExoPlayerCore(private val activity: Activity) :
     val bitmapCues = cues.filter { it.bitmap != null }
     updateBitmapSubtitlePlaneAspect(bitmapCues)
     val outgoing = SubtitleCueLayout.layout(textCues, subtitlePositionPercent, subtitleFontSize)
-    subtitleView?.setCues(outgoing)
+    subtitleView?.let { view -> view.setCues(subtitleGlow?.on(outgoing, view.height) ?: outgoing) }
     bitmapSubtitleView?.setCues(bitmapCues)
   }
 
@@ -3996,7 +3997,10 @@ class ExoPlayerCore(private val activity: Activity) :
     subtitlePosition: Int = 100,
     bold: Boolean = false,
     italic: Boolean = false,
-    anchorToScreen: Boolean = false
+    anchorToScreen: Boolean = false,
+    fontPath: String? = null,
+    blur: Float = 0f,
+    shadow: Float = 0f
   ) {
     activity.runOnUiThread {
       // 1. Non-ASS subtitles: CaptionStyleCompat on SubtitleView
@@ -4006,10 +4010,13 @@ class ExoPlayerCore(private val activity: Activity) :
         Color.argb(bgAlpha, Color.red(it), Color.green(it), Color.blue(it))
       }
       val edgeColor = Color.parseColor(borderColor)
-      val edgeType = if (borderSize > 0) {
-        CaptionStyleCompat.EDGE_TYPE_OUTLINE
-      } else {
-        CaptionStyleCompat.EDGE_TYPE_NONE
+      // Media3 draws hard edges only; a soft one is a light on the letters.
+      subtitleGlow = if (blur > 1f && borderSize > 0) SubtitleGlow(borderSize + blur, edgeColor) else null
+      val edgeType = when {
+        subtitleGlow != null -> CaptionStyleCompat.EDGE_TYPE_NONE
+        borderSize > 0 -> CaptionStyleCompat.EDGE_TYPE_OUTLINE
+        shadow > 0 -> CaptionStyleCompat.EDGE_TYPE_DROP_SHADOW
+        else -> CaptionStyleCompat.EDGE_TYPE_NONE
       }
 
       val typefaceStyle = when {
@@ -4018,10 +4025,18 @@ class ExoPlayerCore(private val activity: Activity) :
         italic -> Typeface.ITALIC
         else -> Typeface.NORMAL
       }
+      val face = fontPath?.let {
+        try {
+          Typeface.createFromFile(it)
+        } catch (e: RuntimeException) {
+          Log.w(TAG, "Subtitle font not loaded: ${e.message}")
+          null
+        }
+      }
       val typeface = if (typefaceStyle != Typeface.NORMAL) {
-        Typeface.create(Typeface.DEFAULT, typefaceStyle)
+        Typeface.create(face ?: Typeface.DEFAULT, typefaceStyle)
       } else {
-        null
+        face
       }
 
       val style = CaptionStyleCompat(

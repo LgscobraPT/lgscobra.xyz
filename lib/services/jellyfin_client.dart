@@ -11,6 +11,7 @@ import '../media/chapter_marker_classifier.dart';
 import '../media/account_preferences.dart';
 import '../media/artist_discography.dart';
 import '../media/episode_collection.dart';
+import '../media/episodes_ahead.dart';
 import '../media/library_filter_result.dart';
 import '../media/library_genre.dart';
 import '../media/library_query.dart';
@@ -53,6 +54,7 @@ import '../media/media_sort.dart';
 import '../media/media_version.dart';
 import '../alerts/episode_alerts.dart';
 import '../alerts/episode_numbers.dart';
+import '../tracks/track_learning.dart';
 import '../watchlist/library_titles.dart';
 import '../watchlist/season_gaps.dart';
 import '../media/finish_line.dart';
@@ -69,6 +71,7 @@ import '../utils/log_redaction_manager.dart';
 import '../utils/external_ids.dart';
 import '../utils/media_server_http_client.dart';
 import '../utils/resolution_label.dart';
+import '../screensaver/scene_pool.dart';
 import '../utils/search_relevance.dart';
 import '../utils/track_label_builder.dart';
 import '../exceptions/media_server_exceptions.dart';
@@ -98,9 +101,12 @@ import 'video_decode_capabilities.dart';
 import '../mpv/mpv.dart';
 import '../app_config.dart';
 import '../handoff/device_link.dart';
+import '../intros/intro_guide.dart';
+import '../intros/opening_print.dart';
 import '../people/people.dart';
 import '../people/people_source.dart';
 import '../people/scenes.dart';
+import '../subtitle_sync/voice_source.dart';
 import '../search/search_catalog.dart';
 import '../search/title_index.dart';
 import '../profiles/avatar_gallery.dart';
@@ -115,13 +121,17 @@ part 'jellyfin_client/parts/device_link.dart';
 part 'jellyfin_client/parts/vote_board.dart';
 part 'jellyfin_client/parts/people.dart';
 part 'jellyfin_client/parts/scenes.dart';
+part 'jellyfin_client/parts/intro_sound.dart';
+part 'jellyfin_client/parts/voices.dart';
 part 'jellyfin_client/parts/shelves.dart';
 part 'jellyfin_client/parts/series_progress.dart';
 part 'jellyfin_client/parts/time_pick.dart';
+part 'jellyfin_client/parts/random_titles.dart';
 part 'jellyfin_client/parts/search_titles.dart';
 part 'jellyfin_client/parts/year_review.dart';
 part 'jellyfin_client/parts/account_preferences.dart';
 part 'jellyfin_client/parts/browse.dart';
+part 'jellyfin_client/parts/episodes_ahead.dart';
 part 'jellyfin_client/parts/music.dart';
 part 'jellyfin_client/parts/playback.dart';
 part 'jellyfin_client/parts/watch_state.dart';
@@ -313,10 +323,12 @@ class JellyfinClient
         _JellyfinShelfMethods,
         _JellyfinYearReviewMethods,
         _JellyfinTimePickMethods,
+        _JellyfinRandomTitlesMethods,
         _JellyfinSearchMethods,
         _JellyfinSeriesProgressMethods,
         _JellyfinAccountPreferencesMethods,
         _JellyfinBrowseMethods,
+        _JellyfinEpisodesAheadMethods,
         _JellyfinMusicMethods,
         _JellyfinPlaybackMethods,
         _JellyfinWatchStateMethods,
@@ -325,7 +337,9 @@ class JellyfinClient
         _JellyfinFileInfoMethods,
         _JellyfinLiveTvMethods,
         _JellyfinImageDownloadMethods,
-        _JellyfinMetadataEditMethods
+        _JellyfinMetadataEditMethods,
+        _JellyfinIntroSoundMethods,
+        _JellyfinVoiceMethods
     implements
         MediaServerClient,
         SeasonEpisodePagingClient,

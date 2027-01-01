@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show File;
 import 'dart:math' as math;
 import '../media/ids.dart';
 
@@ -30,6 +31,8 @@ import '../widgets/focus_builders.dart';
 import '../media/library_query.dart';
 import '../media/library_change_event.dart';
 import '../media/media_hub.dart';
+import '../tracks/track_habits.dart';
+import '../tracks/track_learning.dart';
 import '../utils/provider_extensions.dart';
 import '../utils/plex_season_display.dart';
 import '../media/media_item.dart';
@@ -47,6 +50,10 @@ import '../widgets/media_rating_badge.dart';
 import '../widgets/fitted_metadata_line.dart';
 import '../i18n/server_names.dart';
 import '../i18n/strings.g.dart';
+import '../look/title_air.dart';
+import '../look/title_light.dart';
+import '../look/title_look_scope.dart';
+import '../look/title_mood.dart';
 import '../theme/mono_tokens.dart';
 import '../widgets/cycling_media_backdrop.dart';
 import '../widgets/optimized_media_image.dart';
@@ -329,12 +336,14 @@ PageRoute<bool> mediaDetailRoute({
   String? initialSeasonId,
   String? initialEpisodeId,
 }) {
-  final page = MediaDetailScreen(
-    metadata: metadata,
-    isOffline: isOffline,
-    initialSeasonIndex: initialSeasonIndex,
-    initialSeasonId: initialSeasonId,
-    initialEpisodeId: initialEpisodeId,
+  final page = TitleLookScope(
+    child: MediaDetailScreen(
+      metadata: metadata,
+      isOffline: isOffline,
+      initialSeasonIndex: initialSeasonIndex,
+      initialSeasonId: initialSeasonId,
+      initialEpisodeId: initialEpisodeId,
+    ),
   );
   if (!PlatformDetector.isTV()) return MaterialPageRoute<bool>(builder: (_) => page);
 
@@ -417,6 +426,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   // (same isolation pattern as DiscoverScreen._spotlightItem).
   final ValueNotifier<MediaItem?> _tvDetailFocusedEpisode = ValueNotifier(null);
   bool _tvDetailActionRowHasFocus = false;
+  bool _lookDescribed = false;
 
   // Full item snapshots are reusable across preference changes; resolved
   // sources are not. A generation retires probes after refresh or selection.
@@ -1065,6 +1075,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     super.didChangeDependencies();
     final routeObserver = ProfileNavigationScope.of(context).routeObserver;
     final route = ModalRoute.of(context);
+    if (!_lookDescribed) _describeLook();
     _trackTvDetailRouteSettled(route);
     if (route is! PageRoute<dynamic>) return;
     if (route == _route && routeObserver == _routeObserver) return;
@@ -1072,6 +1083,56 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     _route = route;
     _routeObserver = routeObserver;
     routeObserver.subscribe(this, route);
+  }
+
+  /// Tells the page whose colours and mood it takes. The title as it came from
+  /// a row has its pictures already; its genres often follow with the rest, and
+  /// the library it is in comes last: then this [isAll] there is to know.
+  void _describeLook({bool isAll = false}) {
+    _lookDescribed = true;
+    final scope = TitleLookScope.maybeOf(context);
+    if (scope == null) return;
+    final item = _metadata;
+    final genres = item.genres ?? const <String>[];
+    final isAnime = isAnimeTitle(item) || TitleMood.isJapaneseAnimation(genres, item.originalTitle);
+    final still = item.heroArtCandidates(containerAspectRatio: 16 / 9).firstOrNull;
+    // That of the series for a season.
+    final poster = item.grandparentThumbPath ?? item.parentThumbPath ?? item.thumbPath;
+    scope.describe(
+      key: '$still $poster',
+      still: _smallPicture(still, const Size(256, 144)),
+      poster: _smallPicture(poster, const Size(120, 180)),
+      kind: isAll || isAnime || (genres.isNotEmpty && !TitleMood.isAnimation(genres))
+          ? (genres: genres, isAnime: isAnime)
+          : null,
+    );
+  }
+
+  /// The picture changes, and its light on the page with it.
+  void _shineWith(String path) {
+    final picture = _smallPicture(path, const Size(256, 144));
+    if (picture != null) unawaited(TitleLookScope.maybeOf(context)?.shine(picture));
+  }
+
+  /// [path] as small as its colours need it.
+  ImageProvider? _smallPicture(String? path, Size size) {
+    if (path == null || path.isEmpty) return null;
+    if (_offlineArtworkCandidatePath(context, path) case final local?) return FileImage(File(local));
+    if (widget.isOffline) return null;
+    final url = MediaImageHelper.getOptimizedImageUrl(
+      client: _getArtworkMediaClient(context),
+      thumbPath: path,
+      maxWidth: size.width,
+      maxHeight: size.height,
+      pixelRatio: 1,
+      imageType: size.width > size.height ? ImageType.thumb : ImageType.poster,
+    );
+    if (url.isEmpty) return null;
+    return MediaImageHelper.serverArtworkProvider(
+      imageUrl: url,
+      memWidth: size.width.round(),
+      memHeight: size.height.round(),
+    );
   }
 
   void _trackTvDetailRouteSettled(ModalRoute<dynamic>? route) {
@@ -1808,6 +1869,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
         _hasLoadedExtras = true;
         _hasLoadedRelatedHubs = true;
       });
+      _describeLook(isAll: true);
 
       if (_metadata.isShow) {
         _loadSeasonsFromDownloads();
@@ -1838,6 +1900,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
           _hasLoadedExtras = true;
           _hasLoadedRelatedHubs = true;
         });
+        _describeLook(isAll: true);
         return;
       }
 
@@ -1874,6 +1937,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
           if (onDeckSettled) _onDeckEpisode = onDeckWithServerId;
           _isLoadingMetadata = false;
         });
+        _describeLook(isAll: onDeckSettled);
         return base;
       }
 
@@ -1921,6 +1985,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
         _hasLoadedExtras = true;
         _hasLoadedRelatedHubs = true;
       });
+      _describeLook(isAll: true);
 
       if (_metadata.isShow) {
         unawaited(_loadSeasons());
@@ -3667,6 +3732,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                 // Background art sits behind the scroll view so it can be
                 // taller than the hero sliver without displacing content.
                 _buildHeroBackdropLayer(context, metadata, size, headerHeight),
+                _buildLook(context, metadata, size, _heroArtHeight(size, headerHeight)),
 
                 CustomScrollView(
                   primary: true,
@@ -4892,6 +4958,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                               height: artHeight,
                               alignment: kBackdropFocus,
                               fallbackColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                              onTurn: _shineWith,
                             ),
                           );
                     return TrailerStage(controller: _trailer, scrollController: _scrollController, still: still);
@@ -4946,6 +5013,47 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  /// The light of the picture on the page, and what is in its air.
+  Widget _buildLook(BuildContext context, MediaItem metadata, Size size, double artHeight) {
+    final scope = TitleLookScope.maybeOf(context);
+    if (scope == null || metadata.heroArtCandidates(containerAspectRatio: 16 / 9).isEmpty) {
+      return const SizedBox.shrink();
+    }
+    return Positioned(
+      top: 0,
+      left: 0,
+      right: 0,
+      height: artHeight + TitleLight.reachOn(size.height),
+      child: AnimatedBuilder(
+        animation: _scrollController,
+        builder: (context, child) => Transform.translate(
+          offset: Offset(0, _scrollController.hasClients ? -_scrollController.offset : 0),
+          child: child,
+        ),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: TitleLight(scope: scope, pictureHeight: artHeight),
+            ),
+            if (TitleAir.isWelcome(context))
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                height: artHeight,
+                child: TitleAir(
+                  scope: scope,
+                  pictureHeight: artHeight,
+                  scrollController: _scrollController,
+                  givesWay: _trailer.isPlaying,
+                ),
+              ),
+          ],
         ),
       ),
     );

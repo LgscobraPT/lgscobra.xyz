@@ -34,6 +34,29 @@ void main() {
     expect(events.map((event) => event.deviceType), everyElement(ui.KeyEventDeviceType.directionalPad));
   });
 
+  testWidgets('a key that someone keeps does not reach the focus', (tester) async {
+    final events = await _pumpKeyEventRecorder(tester);
+    final asked = <KeyEvent>[];
+    var keeps = true;
+    bool keep(KeyEvent event) {
+      asked.add(event);
+      return keeps;
+    }
+
+    KeyEventSimulatorController.interceptors.add(keep);
+    addTearDown(() => KeyEventSimulatorController.interceptors.remove(keep));
+
+    simulateKeyPress(LogicalKeyboardKey.enter);
+    await tester.pump();
+    expect(asked, hasLength(2));
+    expect(events, isEmpty);
+
+    keeps = false;
+    simulateKeyPress(LogicalKeyboardKey.enter);
+    await tester.pump();
+    expect(events, hasLength(2));
+  });
+
   testWidgets('custom simulator preserves gamepad device and physical key mapping', (tester) async {
     final events = await _pumpKeyEventRecorder(tester);
     final simulator = KeyEventSimulatorController(

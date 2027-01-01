@@ -88,6 +88,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$ru shaders = _Translations$shaders$ru._(_root);
 	@override late final _Translations$companionRemote$ru companionRemote = _Translations$companionRemote$ru._(_root);
 	@override late final _Translations$videoSettings$ru videoSettings = _Translations$videoSettings$ru._(_root);
+	@override late final _Translations$subtitleVoices$ru subtitleVoices = _Translations$subtitleVoices$ru._(_root);
 	@override late final _Translations$performanceOverlay$ru performanceOverlay = _Translations$performanceOverlay$ru._(_root);
 	@override late final _Translations$externalPlayer$ru externalPlayer = _Translations$externalPlayer$ru._(_root);
 	@override late final _Translations$metadataEdit$ru metadataEdit = _Translations$metadataEdit$ru._(_root);
@@ -102,6 +103,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$ru swipe = _Translations$swipe$ru._(_root);
 	@override late final _Translations$finishLine$ru finishLine = _Translations$finishLine$ru._(_root);
 	@override late final _Translations$people$ru people = _Translations$people$ru._(_root);
+	@override late final _Translations$screensaver$ru screensaver = _Translations$screensaver$ru._(_root);
 	@override late final _Translations$opening$ru opening = _Translations$opening$ru._(_root);
 }
 
@@ -383,6 +385,8 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Полные';
 	@override String get visualEffectsReduced => 'Уменьшенные';
 	@override String get visualEffectsReducedDescription => 'Меньше анимаций и графика с более низким разрешением';
+	@override String get titleLooks => 'У каждого названия свои цвета';
+	@override String get titleLooksDescription => 'Страница фильма, сериала или аниме берёт цвета, шрифт и настроение у самого произведения';
 	@override String get hideSpoilers => 'Скрыть спойлеры непросмотренных эпизодов';
 	@override String get hideSpoilersDescription => 'Размывать миниатюры и описания непросмотренных серий';
 	@override String get playerBackend => 'Бэкенд плеера';
@@ -2225,6 +2229,28 @@ class _Translations$videoSettings$ru extends Translations$videoSettings$en {
 	@override String get subtitleTiming => 'Время субтитров';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$ru extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Подогнать под голоса';
+	@override String get hint => 'Не совпадают? Нажмите один раз';
+	@override String get working => 'Слушаю голоса';
+	@override String get stop => 'Нажмите, чтобы остановить';
+	@override String get done => 'Субтитры подогнаны';
+	@override String later({required Object time}) => 'На ${time} позже. Нажмите для отмены';
+	@override String earlier({required Object time}) => 'На ${time} раньше. Нажмите для отмены';
+	@override String get right => 'Они уже совпадали';
+	@override String get failed => 'Нет ясного совпадения с голосами';
+	@override String get failedHint => 'Сдвиньте их вручную';
+	@override String get again => 'Уже сделано. Нажмите для повтора';
+	@override String get pictures => 'Только для текстовых субтитров';
+	@override String get offline => 'Нужен сервер';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$ru extends Translations$performanceOverlay$en {
 	_Translations$performanceOverlay$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -2722,6 +2748,22 @@ class _Translations$people$ru extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$ru banner = _Translations$people$banner$ru._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$ru extends Translations$screensaver$en {
+	_Translations$screensaver$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Заставка';
+	@override String get off => 'Выключена';
+	@override String after({required Object minutes}) => 'Через ${minutes} мин без действий';
+	@override String get start => 'Запустить сейчас';
+	@override String get startHint => 'Кадры из вашей медиатеки и время. Экран не гаснет, пока вы чего-нибудь не коснётесь.';
+	@override String get youSaw => 'Вы только что видели';
+	@override String get pressOk => 'Нажмите OK, чтобы открыть';
 }
 
 // Path: opening
@@ -3979,6 +4021,8 @@ extension on TranslationsRu {
 			'settings.visualEffectsFull' => 'Полные',
 			'settings.visualEffectsReduced' => 'Уменьшенные',
 			'settings.visualEffectsReducedDescription' => 'Меньше анимаций и графика с более низким разрешением',
+			'settings.titleLooks' => 'У каждого названия свои цвета',
+			'settings.titleLooksDescription' => 'Страница фильма, сериала или аниме берёт цвета, шрифт и настроение у самого произведения',
 			'settings.hideSpoilers' => 'Скрыть спойлеры непросмотренных эпизодов',
 			'settings.hideSpoilersDescription' => 'Размывать миниатюры и описания непросмотренных серий',
 			'settings.playerBackend' => 'Бэкенд плеера',
@@ -4249,10 +4293,10 @@ extension on TranslationsRu {
 			'themeEditor.locked' => 'Доступно с набором тем и значков',
 			'themeEditor.savedLocked' => 'Сохранено — станет доступно с набором тем и значков',
 			'themeEditor.title' => 'Своя тема',
-			'themeEditor.startFrom' => 'Взять за основу',
-			'themeEditor.startFromDescription' => 'Скопировать все цвета из другой темы',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Взять за основу',
+			'themeEditor.startFromDescription' => 'Скопировать все цвета из другой темы',
 			'themeEditor.colors' => 'Цвета',
 			'themeEditor.preview' => 'Предпросмотр',
 			'themeEditor.slots.bg' => 'Фон',
@@ -4763,10 +4807,10 @@ extension on TranslationsRu {
 			'profiles.plexHomeAccount' => 'Аккаунт Plex Home',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Аккаунт Plex: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} через ${account}',
-			'profiles.connectionDefault' => 'По умолчанию',
-			'profiles.connectionAs' => ({required Object displayName}) => 'как ${displayName}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'По умолчанию',
+			'profiles.connectionAs' => ({required Object displayName}) => 'как ${displayName}',
 			'profiles.makeDefault' => 'Сделать по умолчанию',
 			'profiles.removeConnection' => 'Удалить',
 			'profiles.profileRenamed' => 'Профиль переименован.',
@@ -5277,10 +5321,10 @@ extension on TranslationsRu {
 			'liveTv.evening' => 'Вечер',
 			'liveTv.lateNight' => 'Поздний вечер',
 			'liveTv.whatsOn' => 'Что идёт',
-			'liveTv.watchChannel' => 'Смотреть канал',
-			'liveTv.favorites' => 'Избранное',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Смотреть канал',
+			'liveTv.favorites' => 'Избранное',
 			'liveTv.reorderFavorites' => 'Изменить порядок избранного',
 			'liveTv.noFavoriteChannels' => 'Нет избранных каналов',
 			'liveTv.noFavoriteChannelsHint' => 'Покажите все каналы, затем нажмите и удерживайте канал, чтобы добавить его в избранное.',
@@ -5791,10 +5835,10 @@ extension on TranslationsRu {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Объёмный звук',
-			'videoSettings.audioOutputSpatial' => 'Пространственное аудио',
-			'videoSettings.audioOutputStereo' => 'Стерео',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Пространственное аудио',
+			'videoSettings.audioOutputStereo' => 'Стерео',
 			'videoSettings.audioNormalization' => 'Нормализация громкости',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Декодирует аудио в PCM; сквозной вывод отключён, пока эта опция включена',
 			'videoSettings.on' => 'Вкл.',
@@ -5807,6 +5851,19 @@ extension on TranslationsRu {
 			'videoSettings.fill' => 'Заполнить',
 			'videoSettings.subtitleSize' => 'Размер субтитров',
 			'videoSettings.subtitleTiming' => 'Время субтитров',
+			'subtitleVoices.title' => 'Подогнать под голоса',
+			'subtitleVoices.hint' => 'Не совпадают? Нажмите один раз',
+			'subtitleVoices.working' => 'Слушаю голоса',
+			'subtitleVoices.stop' => 'Нажмите, чтобы остановить',
+			'subtitleVoices.done' => 'Субтитры подогнаны',
+			'subtitleVoices.later' => ({required Object time}) => 'На ${time} позже. Нажмите для отмены',
+			'subtitleVoices.earlier' => ({required Object time}) => 'На ${time} раньше. Нажмите для отмены',
+			'subtitleVoices.right' => 'Они уже совпадали',
+			'subtitleVoices.failed' => 'Нет ясного совпадения с голосами',
+			'subtitleVoices.failedHint' => 'Сдвиньте их вручную',
+			'subtitleVoices.again' => 'Уже сделано. Нажмите для повтора',
+			'subtitleVoices.pictures' => 'Только для текстовых субтитров',
+			'subtitleVoices.offline' => 'Нужен сервер',
 			'performanceOverlay.color' => 'Цвет',
 			'performanceOverlay.performance' => 'Производительность',
 			'performanceOverlay.buffer' => 'Буфер',
@@ -6207,6 +6264,13 @@ extension on TranslationsRu {
 			'people.banner.noScenes' => 'Из этого видео нельзя сделать сцену.',
 			'people.banner.other' => 'Выбрать другое',
 			'people.banner.from' => ({required Object title}) => 'Сцена из «${title}»',
+			'screensaver.title' => 'Заставка',
+			'screensaver.off' => 'Выключена',
+			'screensaver.after' => ({required Object minutes}) => 'Через ${minutes} мин без действий',
+			'screensaver.start' => 'Запустить сейчас',
+			'screensaver.startHint' => 'Кадры из вашей медиатеки и время. Экран не гаснет, пока вы чего-нибудь не коснётесь.',
+			'screensaver.youSaw' => 'Вы только что видели',
+			'screensaver.pressOk' => 'Нажмите OK, чтобы открыть',
 			'opening.title' => 'Заставка',
 			'opening.withSound' => 'Со звуком',
 			'opening.silent' => 'Без звука',
