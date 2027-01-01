@@ -7,6 +7,7 @@ import '../media/media_version.dart';
 import '../models/audio_quality_preset.dart';
 import '../models/transcode_quality_preset.dart';
 import '../mpv/mpv.dart';
+import '../tracks/track_habits.dart' show TrackPlanner;
 import 'subtitle_preference.dart';
 
 /// Inputs for [MediaServerClient.getPlaybackInitialization]. Most fields
@@ -55,6 +56,11 @@ class PlaybackInitializationOptions {
   /// sidecar-capable backends keep subtitle delivery independent.
   final SubtitlePreference? preferredSubtitleTrack;
 
+  /// What this viewer is used to hearing and reading, asked once the source's
+  /// tracks are known. It takes the place of the server's own choice, so
+  /// whatever was carried or asked for above still comes first.
+  final Future<TrackPlanner?>? trackPlanner;
+
   /// Plex transcode `X-Plex-Session-Identifier`. Required for Plex transcode.
   final String? sessionIdentifier;
 
@@ -85,6 +91,7 @@ class PlaybackInitializationOptions {
     this.selectedAudioStreamId,
     this.preferredAudioTrack,
     this.preferredSubtitleTrack,
+    this.trackPlanner,
     this.sessionIdentifier,
     this.transcodeSessionId,
     this.startPosition,

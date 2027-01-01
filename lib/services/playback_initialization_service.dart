@@ -10,6 +10,7 @@ import '../media/media_item_types.dart';
 import '../media/media_server_client.dart';
 import '../media/media_source_info.dart';
 import '../mpv/models.dart';
+import '../tracks/track_learning.dart';
 import '../utils/app_logger.dart';
 import '../utils/global_key_utils.dart';
 import 'cached_playback_metadata_service.dart';
@@ -139,7 +140,11 @@ class PlaybackInitializationService {
     // Downloaded playback must not wait on a live server. Cached media info
     // preserves track labels where available; the local file is enough to play.
     if (offlineSource != null) {
-      final mediaInfo = await _cachedMediaInfo(metadata, offlineSource.mediaIndex, position: options.startPosition);
+      var mediaInfo = await _cachedMediaInfo(metadata, offlineSource.mediaIndex, position: options.startPosition);
+      if (mediaInfo != null) {
+        final plan = (await options.trackPlanner)?.call(mediaInfo);
+        if (plan != null) mediaInfo = mediaInfo.startingWith(plan);
+      }
       var offlineVideoPath = offlineSource.path;
       // A stacked item plays the downloaded file holding the start position.
       final partIndex = mediaInfo?.partTimeline?.currentIndex ?? 0;

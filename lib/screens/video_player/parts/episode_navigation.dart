@@ -166,7 +166,14 @@ extension _VideoPlayerEpisodeNavigationMethods on VideoPlayerScreenState {
       if (!mounted || currentPlayer != player) {
         return MediaReloadOutcome.superseded;
       }
-      final followServerSelections = settingsService.read(SettingsService.followServerTrackSelections);
+      // Another title starts in the languages its own kind is watched in, where
+      // those are known, and not in the ones of the title before it.
+      final startsItsOwnWay =
+          TrackHabits.titleIdOf(episodeMetadata) != TrackHabits.titleIdOf(_currentMetadata) &&
+          await _trackPlannerFor(episodeMetadata, client: _isOfflinePlayback ? null : _tryMediaServerClient()) != null;
+      if (!mounted || currentPlayer != player) return MediaReloadOutcome.superseded;
+      final followServerSelections =
+          startsItsOwnWay || settingsService.read(SettingsService.followServerTrackSelections);
       final committedSubtitleSelection = _playbackSession?.subtitleSelection;
       final primarySubtitlePreference = followServerSelections
           ? null

@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:provider/provider.dart';
 
+import '../../../media/media_item.dart';
 import '../../../media/media_source_info.dart';
 import '../../../mpv/mpv.dart';
 import '../../../services/playback_subtitle_resolver.dart';
@@ -10,6 +12,8 @@ import '../../../services/track_selection_service.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../services/settings_service.dart';
 import '../../../services/subtitle_scale.dart';
+import '../../../tracks/track_habits.dart';
+import '../../../tracks/track_words.dart';
 import '../../../utils/codec_utils.dart';
 import '../../../utils/formatters.dart';
 import '../../../utils/track_label_builder.dart';
@@ -68,6 +72,7 @@ class TrackSheet extends StatelessWidget {
               : showAudio
               ? t.videoControls.audioLabel
               : t.videoControls.subtitlesLabel,
+          footer: _StartAllLikeThis.offered(context, state.metadata),
           child: StreamBuilder<TrackSelection>(
             stream: player.streams.track,
             initialData: player.state.track,
@@ -129,6 +134,40 @@ class TrackSheet extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Whether the others of its kind start as was chosen in this title.
+class _StartAllLikeThis extends StatelessWidget {
+  const _StartAllLikeThis({required this.item, required this.habits});
+
+  final MediaItem item;
+  final TrackHabits habits;
+
+  /// Null while nothing was chosen in the title of [item].
+  static Widget? offered(BuildContext context, MediaItem? item) {
+    // Absent in tests that show the card on its own.
+    final habits = context.watch<TrackHabits?>();
+    if (item == null || habits == null || !habits.isOn || habits.pickFor(item) == null) return null;
+    return _StartAllLikeThis(item: item, habits: habits);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pick = habits.pickFor(item);
+    if (pick == null) return const SizedBox.shrink();
+    final on = habits.startsAllLike(item);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(playerCardPadding, 0, playerCardPadding, playerCardPadding),
+      child: PlayerCardTile(
+        key: const ValueKey('start_all_like_this'),
+        icon: Symbols.record_voice_over_rounded,
+        label: pick.traits.kind.startAllLikeThis,
+        value: pickInWords(pick),
+        on: on,
+        onTap: () => habits.startAllLike(item, !on),
+      ),
     );
   }
 }

@@ -100,7 +100,9 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
       if (streamId == null || mediaInfo == null) return;
       for (final row in mediaInfo.audioTracks) {
         if (row.id == streamId) {
-          _sessionAudioPreference = PlaybackSubtitleResolver.audioTrackForSource(row);
+          final chosen = PlaybackSubtitleResolver.audioTrackForSource(row);
+          _sessionAudioPreference = chosen;
+          _noteTrackChosen(audio: chosen);
           return;
         }
       }
@@ -114,7 +116,15 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
       // this covers picks that had to reload, whose resolved outcome never
       // reaches _rememberNativeSubtitleSelectionForSlot.
       final preference = sessionPreferenceForSourceSubtitleChoice(choice, mediaInfo.subtitleTracks);
-      if (preference != null) _sessionSubtitlePreference = preference;
+      if (preference == null) return;
+      _sessionSubtitlePreference = preference;
+      switch (preference) {
+        case SubtitleOffPreference():
+          _noteTrackChosen(subtitle: SubtitleTrack.off);
+        case SubtitleTrackPreference(:final track):
+          _noteTrackChosen(subtitle: track);
+        case SubtitleIntentPreference():
+      }
     }
 
     // Snapshot the backend client before subtitle selection can cross an
@@ -569,6 +579,7 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
         // below must not: Plex can use that stop to terminate any new
         // transcode sharing this playback session identifier.
         final stoppedProgressFuture = _sendStoppedProgressOnce();
+        final trackPlanner = _trackPlannerFor(metadata, client: _offlineLibraryMode ? null : _tryMediaServerClient());
 
         var openResumePosition = await _resolveOpenResumePosition(
           metadata: metadata,
@@ -591,6 +602,7 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
             selectedAudioStreamId: targetAudioStreamId,
             preferredAudioTrack: initializationAudioTrack,
             preferredSubtitleTrack: initializationSubtitleTrack,
+            trackPlanner: trackPlanner,
             sessionIdentifier: _playbackSessionIdentifier,
             transcodeSessionId: _playbackTranscodeSessionId,
             startPosition: openResumePosition,

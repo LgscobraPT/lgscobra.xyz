@@ -576,7 +576,12 @@ class _OverlaySheetHostState extends State<OverlaySheetHost> with SingleTickerPr
   void _focusFirstDescendant() {
     final descendants = _sheetFocusScopeNode.traversalDescendants.toList();
     if (descendants.isNotEmpty) {
-      descendants.first.requestFocus();
+      // They come in the order they were built, and the lists of a card are
+      // built after what stands below them.
+      final first = _card == null
+          ? descendants.first
+          : descendants.reduce((a, b) => b.rect.top < a.rect.top - 1 ? b : a);
+      first.requestFocus();
     } else {
       _sheetFocusScopeNode.requestFocus();
     }

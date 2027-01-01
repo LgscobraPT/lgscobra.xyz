@@ -85,6 +85,9 @@ import '../services/subtitle_preference.dart';
 import '../services/subtitle_scale.dart';
 import '../services/track_manager.dart';
 import '../services/track_selection_service.dart';
+import '../tracks/habit_notice.dart';
+import '../tracks/track_habits.dart';
+import '../tracks/track_words.dart';
 import '../services/ambient_lighting_service.dart';
 import '../services/video_filter_manager.dart';
 import '../services/video_volume_controller.dart';
@@ -175,6 +178,7 @@ part 'video_player/parts/playback_reload.dart';
 part 'video_player/parts/playback_services.dart';
 part 'video_player/parts/playback_start.dart';
 part 'video_player/parts/seeking.dart';
+part 'video_player/parts/track_habits.dart';
 part 'video_player/parts/build.dart';
 part 'video_player/parts/watch_together.dart';
 
@@ -1098,6 +1102,13 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   bool _pinchZoomChanged = false;
   WatchTogetherProvider? _watchTogetherProvider;
   HandoffDesk? _handoffDesk;
+  TrackHabits? _trackHabits;
+
+  /// A kind of title that just changed the way it starts, and how it started
+  /// before, until the viewer is told.
+  HabitChange? _newHabit;
+  Timer? _newHabitTimer;
+  final _habitNotice = ValueNotifier<HabitNews?>(null);
 
   /// The room's view of the file the player has open; see
   /// [_VideoPlayerWatchTogetherMethods._bindWatchTogether].
@@ -1465,6 +1476,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       try {
         _watchTogetherProvider = context.read<WatchTogetherProvider?>();
         _handoffDesk = context.read<HandoffDesk?>();
+        _trackHabits = context.read<TrackHabits?>()?..addListener(_dropOldHabitNews);
       } catch (_) {
         // Watch Together lives in the profile session; a player outside it
         // plays on its own.
@@ -1880,6 +1892,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
             selectedAudioStreamId: _selectedAudioStreamId,
             preferredAudioTrack: _preferredAudioTrack,
             preferredSubtitleTrack: _preferredSubtitleTrack,
+            trackPlanner: _trackPlannerFor(_currentMetadata, client: genericClient),
             sessionIdentifier: _playbackSessionIdentifier,
             transcodeSessionId: _playbackTranscodeSessionId,
             // The same resume the open will land on (see
@@ -2539,6 +2552,9 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _retireLaunchObserver();
     _playerInitializationGeneration++;
     _frameRate.dispose();
+    _newHabitTimer?.cancel();
+    _trackHabits?.removeListener(_dropOldHabitNews);
+    _habitNotice.dispose();
     WidgetsBinding.instance.removeObserver(this);
     CarUxRestrictionsService.instance.listenable.removeListener(_handleCarRestrictionsChanged);
 
@@ -2905,12 +2921,14 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   Future<void> _onAudioTrackChanged(AudioTrack track) async {
     if (track.id != AudioTrack.auto.id && track.id != AudioTrack.off.id) {
       _sessionAudioPreference = track;
+      _noteTrackChosen(audio: track);
     }
     await _trackManager?.onAudioTrackSelectedByUser(track);
   }
 
   Future<void> _onSubtitleTrackChanged(SubtitleTrack track, {int? sourceStreamId}) async {
     _rememberNativeSubtitleSelection(track, sourceStreamId: sourceStreamId);
+    _noteTrackChosen(subtitle: track);
     await _trackManager?.onSubtitleTrackSelectedByUser(track, sourceStreamId: sourceStreamId);
   }
 

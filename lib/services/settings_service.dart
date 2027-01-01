@@ -720,6 +720,10 @@ class SettingsService extends BaseSharedPreferencesService {
   /// Episode advance follows the server's per-episode audio/subtitle
   /// selections instead of carrying the current choice over (#1717).
   static const followServerTrackSelections = BoolPref('follow_server_track_selections');
+
+  /// Titles start in the languages chosen in others of their kind, see
+  /// `TrackHabits`.
+  static const learnTrackHabits = BoolPref('learn_track_habits', defaultValue: true);
   static const showChapterMarkersOnTimeline = BoolPref('show_chapter_markers_on_timeline', defaultValue: true);
 
   /// On with a mouse, where the picture is the largest pause button there is.
@@ -1584,6 +1588,7 @@ class SettingsService extends BaseSharedPreferencesService {
     subtitleBackgroundOpacity,
     rememberTrackSelections,
     followServerTrackSelections,
+    learnTrackHabits,
     downloadOnWifiOnly,
     backgroundDownloadWarningAcknowledged,
     downloadIncludeSpecials,

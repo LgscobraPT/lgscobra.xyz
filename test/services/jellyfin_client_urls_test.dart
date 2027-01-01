@@ -12,6 +12,7 @@ import 'package:plezy/media/library_query.dart';
 import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_kind.dart';
+import 'package:plezy/media/media_source_info.dart';
 import 'package:plezy/media/media_playlist.dart';
 import 'package:plezy/media/media_server_client.dart';
 import 'package:plezy/models/transcode_quality_preset.dart';
@@ -23,6 +24,8 @@ import 'package:plezy/utils/device_identity.dart';
 import 'package:plezy/utils/media_server_http_client.dart';
 import 'package:plezy/services/video_decode_capabilities.dart';
 import 'package:plezy/services/settings_service.dart';
+import 'package:plezy/tracks/track_habits.dart';
+import 'package:plezy/tracks/track_learning.dart';
 
 import '../test_helpers/backend_client_fixtures.dart';
 import '../test_helpers/http_fixtures.dart';
@@ -68,8 +71,15 @@ JellyfinClient _clientWithPlaybackInfo(
   );
 }
 
+TrackPlan _japanese(MediaSourceInfo source) =>
+    (audio: source.audioTracks.firstWhere((row) => row.languageCode == 'jpn'), subtitle: null, subtitlesOff: false);
+
 Future<({PlaybackInitializationResult result, Uri playbackInfoUri, Map<String, dynamic> playbackInfoBody})>
-_initializeJellyfinAudioCarry({int? selectedAudioStreamId, AudioTrack? preferredAudioTrack}) async {
+_initializeJellyfinAudioCarry({
+  int? selectedAudioStreamId,
+  AudioTrack? preferredAudioTrack,
+  Future<TrackPlanner?>? trackPlanner,
+}) async {
   late Uri playbackInfoUri;
   late String playbackInfoBody;
   final client = _clientWithPlaybackInfo(
@@ -106,6 +116,7 @@ _initializeJellyfinAudioCarry({int? selectedAudioStreamId, AudioTrack? preferred
         selectedMediaIndex: 0,
         selectedAudioStreamId: selectedAudioStreamId,
         preferredAudioTrack: preferredAudioTrack,
+        trackPlanner: trackPlanner,
       ),
     );
     return (
@@ -2109,6 +2120,27 @@ void main() {
       expect(initialized.playbackInfoUri.queryParameters.containsKey('AudioStreamIndex'), isFalse);
       expect(initialized.playbackInfoBody.containsKey('AudioStreamIndex'), isFalse);
       expect(initialized.result.activeAudioStreamId, isNull);
+    });
+
+    test('the sound a viewer is used to is asked for and takes the place of the server\'s', () async {
+      final initialized = await _initializeJellyfinAudioCarry(trackPlanner: Future.value(_japanese));
+
+      expect(initialized.playbackInfoBody['AudioStreamIndex'], 4);
+      final info = initialized.result.mediaInfo!;
+      expect(info.audioTracks.singleWhere((row) => row.selected).id, 4);
+      expect(info.defaultAudioStreamIndex, 4);
+      // Not asked for in this playback, only where it starts.
+      expect(initialized.result.activeAudioStreamId, isNull);
+    });
+
+    test('the sound picked for this playback comes before the one a viewer is used to', () async {
+      final initialized = await _initializeJellyfinAudioCarry(
+        selectedAudioStreamId: 1,
+        trackPlanner: Future.value(_japanese),
+      );
+
+      expect(initialized.playbackInfoBody['AudioStreamIndex'], 1);
+      expect(initialized.result.activeAudioStreamId, 1);
     });
 
     test('stale selected audio stream is not sent for a source without that stream', () async {
