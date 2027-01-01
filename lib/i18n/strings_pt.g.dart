@@ -3168,7 +3168,7 @@ class Translations$smartDownloads$pt extends Translations$smartDownloads$en {
 	);
 	@override String time({required Object time}) => '${time} sem internet';
 	@override String get looking => 'Procurando seus próximos episódios';
-	@override String get coming => 'Seus próximos episódios estão a caminho';
+	@override String get coming => 'Os próximos episódios vêm aí';
 	@override String get nothing => 'Ainda não há nada para trazer';
 	@override String get nothingHint => 'Comece uma série e os próximos episódios aparecem aqui.';
 	@override String get allOnWifi => 'Chegam assim que houver Wi-Fi.';
@@ -7400,7 +7400,7 @@ extension on TranslationsPt {
 			'smartDownloads.ready' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio pronto', other: '${n} episódios prontos', ), 
 			'smartDownloads.time' => ({required Object time}) => '${time} sem internet',
 			'smartDownloads.looking' => 'Procurando seus próximos episódios',
-			'smartDownloads.coming' => 'Seus próximos episódios estão a caminho',
+			'smartDownloads.coming' => 'Os próximos episódios vêm aí',
 			'smartDownloads.nothing' => 'Ainda não há nada para trazer',
 			'smartDownloads.nothingHint' => 'Comece uma série e os próximos episódios aparecem aqui.',
 			'smartDownloads.allOnWifi' => 'Chegam assim que houver Wi-Fi.',

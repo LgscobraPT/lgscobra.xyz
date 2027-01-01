@@ -159,7 +159,7 @@ void main() {
     await smart.turnOn();
     show();
     await open(tester, const SmartDownloadsScreen());
-    expect(find.text('Your next episodes are on their way'), findsOneWidget);
+    expect(find.text('Your next episodes are coming'), findsOneWidget);
     expect(find.text('They come as soon as there is Wi-Fi.'), findsOneWidget);
   });
 

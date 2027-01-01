@@ -7991,8 +7991,8 @@ class Translations$smartDownloads$en {
 	/// en: 'Looking for your next episodes'
 	String get looking => 'Looking for your next episodes';
 
-	/// en: 'Your next episodes are on their way'
-	String get coming => 'Your next episodes are on their way';
+	/// en: 'Your next episodes are coming'
+	String get coming => 'Your next episodes are coming';
 
 	/// en: 'Nothing to bring yet'
 	String get nothing => 'Nothing to bring yet';
@@ -13665,7 +13665,7 @@ extension on Translations {
 			'smartDownloads.ready' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} episode ready', other: '${n} episodes ready', ), 
 			'smartDownloads.time' => ({required Object time}) => '${time} without internet',
 			'smartDownloads.looking' => 'Looking for your next episodes',
-			'smartDownloads.coming' => 'Your next episodes are on their way',
+			'smartDownloads.coming' => 'Your next episodes are coming',
 			'smartDownloads.nothing' => 'Nothing to bring yet',
 			'smartDownloads.nothingHint' => 'Start a series and its next episodes come here.',
 			'smartDownloads.allOnWifi' => 'They come as soon as there is Wi-Fi.',

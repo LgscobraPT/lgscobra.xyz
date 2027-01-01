@@ -3412,7 +3412,7 @@
     },
     "time": "${time} without internet",
     "looking": "Looking for your next episodes",
-    "coming": "Your next episodes are on their way",
+    "coming": "Your next episodes are coming",
     "nothing": "Nothing to bring yet",
     "nothingHint": "Start a series and its next episodes come here.",
     "allOnWifi": "They come as soon as there is Wi-Fi.",
