@@ -586,6 +586,7 @@ class _NightPageState extends State<NightPage> with TickerProviderStateMixin, Wi
                       stops: [0, math.min(1, 56 / bounds.width)],
                     ).createShader(bounds),
                     child: ClipRect(
+                      clipper: const _Sides(),
                       child: _buildScenes(width: scenes, picture: picture, ratio: ratio),
                     ),
                   ),
@@ -601,6 +602,17 @@ class _NightPageState extends State<NightPage> with TickerProviderStateMixin, Wi
       },
     );
   }
+}
+
+/// Cuts off what is beside it, and leaves the shadows under it alone.
+class _Sides extends CustomClipper<Rect> {
+  const _Sides();
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(0, -size.height, size.width, size.height * 2);
+
+  @override
+  bool shouldReclip(_Sides oldClipper) => false;
 }
 
 /// Comes up once the light has reached [from].
