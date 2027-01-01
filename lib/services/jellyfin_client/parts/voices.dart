@@ -16,12 +16,11 @@ mixin _JellyfinVoiceMethods on _JellyfinClientInternals, _JellyfinPlaybackMethod
     if (path == null) throw StateError('No address for these subtitles');
     // Subtitles inside a film are taken out of it the first time somebody asks
     // for them, which means reading all of it.
-    final bytes = await _http.getBytes(
+    final bytes = await _http.getFirstBytes(
       _withApiKey(path),
+      32 << 20,
       timeout: const Duration(minutes: 3),
       abort: abort,
-      maxBytes: 32 << 20,
-      throwOnError: true,
     );
     return utf8.decode(bytes, allowMalformed: true);
   }
@@ -36,7 +35,7 @@ mixin _JellyfinVoiceMethods on _JellyfinClientInternals, _JellyfinPlaybackMethod
   }) async {
     final session = 'voices-$itemId-${DateTime.now().millisecondsSinceEpoch}-${_voiceJobs++}';
     try {
-      return await _http.getBytes(
+      return await _http.getFirstBytes(
         buildJellyfinVoicesUrl(
           baseUrl: connection.baseUrl,
           accessToken: connection.accessToken,
@@ -47,10 +46,9 @@ mixin _JellyfinVoiceMethods on _JellyfinClientInternals, _JellyfinPlaybackMethod
           mediaSourceId: sourceId,
           start: Duration(milliseconds: (start * 1000).round()),
         ),
+        voiceBytes(seconds),
         timeout: const Duration(seconds: 60),
         abort: abort,
-        firstBytes: voiceBytes(seconds),
-        throwOnError: true,
       );
     } finally {
       // The server would go on to the end of the film.
