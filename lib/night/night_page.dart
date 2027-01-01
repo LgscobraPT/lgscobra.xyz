@@ -109,6 +109,7 @@ class _NightPageState extends State<NightPage> with TickerProviderStateMixin, Wi
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _signs;
+    _room.addListener(_keepFocus);
     _drifting = Timer.periodic(const Duration(minutes: 1), (_) => setState(() => _minutes++));
     WidgetsBinding.instance.addPostFrameCallback((_) => WindowFrame.controlsVisible.value = !_asleep);
   }
@@ -121,7 +122,9 @@ class _NightPageState extends State<NightPage> with TickerProviderStateMixin, Wi
     _signs.dispose();
     _place.dispose();
     _light.dispose();
-    _room.dispose();
+    _room
+      ..removeListener(_keepFocus)
+      ..dispose();
     _strip.dispose();
     super.dispose();
   }
@@ -130,6 +133,17 @@ class _NightPageState extends State<NightPage> with TickerProviderStateMixin, Wi
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // A phone that is unlocked in the morning.
     if (state == AppLifecycleState.resumed) _wake();
+  }
+
+  /// The player and the page under it still reach for the keys, and a key that
+  /// gets to them would play in the dark.
+  void _keepFocus() {
+    if (_room.hasFocus) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _room.hasFocus || ModalRoute.of(context)?.isCurrent != true) return;
+      // Goes to whatever had it last in here.
+      FocusScope.of(context).requestFocus();
+    });
   }
 
   /// Waits for whatever woke it to have gone by, so that it is not taken for an

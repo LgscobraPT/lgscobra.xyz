@@ -38,6 +38,9 @@ class _Visit {
   _Visit(this.tester);
 
   final WidgetTester tester;
+
+  /// Something on the page underneath.
+  final FocusNode below = FocusNode();
   NightAnswer? answer;
   bool left = false;
 
@@ -46,6 +49,7 @@ class _Visit {
       ..physicalSize = size
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    addTearDown(below.dispose);
     final shown = night ?? _night();
     await tester.pumpWidget(
       InputModeTracker(
@@ -55,6 +59,7 @@ class _Visit {
               MediaQuery(data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true), child: child!),
           home: Builder(
             builder: (context) => TextButton(
+              focusNode: below,
               onPressed: () async {
                 answer = await Navigator.of(context).push(
                   NightPage.route(
@@ -189,6 +194,23 @@ void main() {
     expect(visit.left, isTrue);
     expect(visit.answer, isNotNull);
     expect(visit.answer!.mark, isNull, reason: 'they were awake');
+  });
+
+  testWidgets('the keys stay here, whatever reaches for them underneath', (tester) async {
+    final visit = _Visit(tester);
+    await visit.open();
+    visit.below.requestFocus();
+    await tester.pumpAndSettle();
+    expect(visit.below.hasFocus, isFalse);
+    await visit.key(LogicalKeyboardKey.space);
+    expect(visit.isLit, isTrue);
+
+    await visit.key(LogicalKeyboardKey.arrowDown);
+    visit.below.requestFocus();
+    await tester.pumpAndSettle();
+    await visit.key(LogicalKeyboardKey.arrowRight);
+    await visit.key(LogicalKeyboardKey.enter);
+    expect(visit.answer!.mark, isNull, reason: 'it went on from the button it was on');
   });
 
   testWidgets('a finger pulls the scenes along', (tester) async {
