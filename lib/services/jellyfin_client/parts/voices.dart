@@ -21,6 +21,7 @@ mixin _JellyfinVoiceMethods on _JellyfinClientInternals, _JellyfinPlaybackMethod
       timeout: const Duration(minutes: 3),
       abort: abort,
       maxBytes: 32 << 20,
+      throwOnError: true,
     );
     return utf8.decode(bytes, allowMalformed: true);
   }
@@ -51,6 +52,7 @@ mixin _JellyfinVoiceMethods on _JellyfinClientInternals, _JellyfinPlaybackMethod
         timeout: const Duration(seconds: 60),
         abort: abort,
         firstBytes: voiceBytes(seconds),
+        throwOnError: true,
       );
     } finally {
       // The server would go on to the end of the film.

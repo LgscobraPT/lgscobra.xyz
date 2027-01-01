@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:isolate';
 import 'dart:math' as math;
 
+import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 
 import '../media/media_item.dart';
@@ -189,20 +190,18 @@ class SubtitleSync extends ChangeNotifier {
       final ear = _Ear(subject, job, cues);
       final first = chooseStretches(cues, length: length, count: 3, near: player.state.position.inMilliseconds / 1000);
       await Future.wait([
-        for (final part in first) ear.listen(part).then((_) => isCurrent() ? _advance(_progress + 0.25) : null),
+        for (final part in first) ear.listen(part).then((_) => isCurrent() ? _advance(_progress + 0.15) : null),
       ]);
       var match = await ear.match();
       if (match == null || !match.isSure) {
-        // Not sure yet: on to the rest, checking on the way.
-        final rest = ear.rest(length);
-        for (final (i, part) in rest.indexed) {
+        // Not sure yet: on to the rest, two at a time, checking on the way.
+        final rest = ear.rest(length).slices(2).toList(growable: false);
+        for (final (i, parts) in rest.indexed) {
           if (!isCurrent()) return;
-          await ear.listen(part);
-          _advance(0.9 + 0.1 * (i + 1) / rest.length);
-          if (i.isOdd || i == rest.length - 1) {
-            match = await ear.match();
-            if (match != null && match.isSure) break;
-          }
+          await Future.wait(parts.map(ear.listen));
+          _advance(0.6 + 0.4 * (i + 1) / rest.length);
+          match = await ear.match();
+          if (match != null && match.isSure) break;
         }
       }
       if (!isCurrent()) return;

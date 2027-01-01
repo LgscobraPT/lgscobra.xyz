@@ -510,6 +510,11 @@ List<Widget> _buildSubtitleFooter({
           padding: const EdgeInsets.only(top: 8),
           child: _SubtitleSize(player: player),
         ),
+      if (state.subtitleSync case final sync? when sync.isOffered)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: SubtitleSyncTile(sync: sync),
+        ),
       Padding(
         padding: const EdgeInsets.only(top: 8),
         child: ListenableBuilder(
@@ -527,11 +532,6 @@ List<Widget> _buildSubtitleFooter({
           },
         ),
       ),
-      if (state.subtitleSync case final sync? when sync.isOffered)
-        Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: SubtitleSyncTile(sync: sync),
-        ),
     ],
   ];
 }

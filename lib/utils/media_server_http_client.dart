@@ -175,6 +175,8 @@ class MediaServerHttpClient {
   ///
   /// [firstBytes] leaves the rest of a longer body alone and closes the
   /// connection: for what the server makes while it sends it.
+  ///
+  /// The body of an error is returned like any other unless [throwOnError].
   Future<Uint8List> getBytes(
     String url, {
     Map<String, String>? headers,
@@ -182,6 +184,7 @@ class MediaServerHttpClient {
     AbortController? abort,
     int? maxBytes,
     int? firstBytes,
+    bool throwOnError = false,
   }) {
     return _perform<Uint8List>(
       'GET',
@@ -191,11 +194,14 @@ class MediaServerHttpClient {
       abort: abort,
       consume: (streamed, scope) async {
         final bytes = await scope.receive(
-          firstBytes == null
-              ? _readBody(streamed, scope.uri, maxBytes: maxBytes)
-              : _readStart(streamed, firstBytes),
+          firstBytes == null ? _readBody(streamed, scope.uri, maxBytes: maxBytes) : _readStart(streamed, firstBytes),
         );
         scope.logResponse(streamed.statusCode);
+        if (throwOnError) {
+          throwIfHttpError(
+            MediaServerResponse(statusCode: streamed.statusCode, headers: streamed.headers, requestUri: scope.uri),
+          );
+        }
         return bytes;
       },
     );

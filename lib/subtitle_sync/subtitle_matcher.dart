@@ -136,7 +136,7 @@ SubtitleMatch? matchSubtitles(List<SubtitleCue> cues, List<VoiceStretch> stretch
     final pieces = <SubtitleFitPiece>[];
     for (final (i, place) in cut.indexed) {
       final shift = _fine(heard, cues, place);
-      final from = i == 0 ? 0.0 : _whereItChanges(cues, heard, place.from, pieces.last.shift, shift);
+      final from = i == 0 ? 0.0 : _whereItChanges(cues, heard, place, pieces.last, shift);
       pieces.add(SubtitleFitPiece(from: from, shift: shift));
     }
     return match(pieces, cut.map((place) => place.sureness).reduce(math.min));
@@ -402,37 +402,47 @@ double _fine(List<VoiceStretch> stretches, List<SubtitleCue> cues, _Place place)
   return rough + (top - around) * voiceStep;
 }
 
-/// Where around [moment] the lines stop going with the voices at [before] and
-/// start to at [after].
+/// Where around the start of [place] the lines stop going with the voices as
+/// [last] has them, and start to with the shift [after].
 double _whereItChanges(
   List<SubtitleCue> cues,
   List<VoiceStretch> stretches,
-  double moment,
-  double before,
+  _Place place,
+  SubtitleFitPiece last,
   double after,
 ) {
+  final before = last.shift;
+  // The half minutes only tell roughly where: one full of noise misleads.
+  final from = math.max(place.from - 240, last.from), to = math.min(place.from + 240, place.to);
+
+  // How likely a line belongs there, for two things: voices while it is shown,
+  // and voices that set in when it does. What each counts for comes from the
+  // films this was tried on.
   double heard(SubtitleCue cue, double shift) {
     final middle = (cue.start + cue.end) / 2 + shift;
     for (final stretch in stretches) {
       if (middle < stretch.start || middle >= stretch.end) continue;
-      final from = math.max(((cue.start + shift - stretch.start) / voiceStep).round(), 0);
-      final to = math.min(((cue.end + shift - stretch.start) / voiceStep).round(), stretch.length);
-      var sum = 0.0;
-      for (var i = from; i < to; i++) {
-        sum += stretch.coarse[i];
+      int at(double time) => ((time + shift - stretch.start) / voiceStep).round().clamp(0, stretch.length);
+      var during = 0.0, rise = 0.0;
+      for (var i = at(cue.start); i < at(cue.end); i++) {
+        during += stretch.coarse[i];
       }
-      return sum;
+      final start = at(cue.start) - 1, side = (0.4 / voiceStep).round();
+      if (start >= side && start + side <= stretch.length) {
+        for (var i = 0; i < side; i++) {
+          rise += stretch.fine[start + i] - stretch.fine[start - 1 - i];
+        }
+      }
+      return 0.4 * during * voiceStep + 0.7 * rise / side;
     }
     return 0;
   }
 
-  const around = 50;
   final near = [
     for (final cue in cues)
-      if (cue.end + math.max(before, after) > moment - around && cue.start + math.min(before, after) < moment + around)
-        cue,
+      if (cue.end + math.max(before, after) > from && cue.start + math.min(before, after) < to) cue,
   ];
-  if (near.isEmpty) return moment;
+  if (near.isEmpty) return place.from;
   // For every line that could be the first one behind the change: what was
   // heard during the lines until then, and during those from there on.
   var score = near.fold(0.0, (sum, cue) => sum + heard(cue, after));
