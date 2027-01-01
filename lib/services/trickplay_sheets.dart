@@ -41,10 +41,6 @@ class TrickplaySheets {
   /// The one looked at has to wait for one of those on their way.
   bool _queued = false;
   Timer? _timer;
-
-  /// Looked at together, the most important one first.
-  List<int> _together = const [];
-  Timer? _togetherTimer;
   bool _disposed = false;
 
   bool isHere(int sheet) => _here.contains(sheet);
@@ -69,31 +65,6 @@ class TrickplaySheets {
   void _bringLookedAt() {
     _queued = _running.length >= _atOnce;
     if (!_queued) unawaited(_bring(_lookedAt!));
-  }
-
-  /// Somebody looks at all of [sheets] at once, the first one the most. They
-  /// come in that order for as long as they are looked at, even to somebody who
-  /// never comes to rest. None ends it.
-  void lookAtAll(Set<int> sheets) {
-    if (_disposed) return;
-    _together = [...sheets];
-    if (_together.isEmpty) {
-      _togetherTimer?.cancel();
-      _togetherTimer = null;
-      return;
-    }
-    if (_togetherTimer != null || !_together.any(_canBring)) return;
-    _togetherTimer = Timer(_rest, () {
-      _togetherTimer = null;
-      _bringTogether();
-    });
-  }
-
-  void _bringTogether() {
-    for (final sheet in _together) {
-      if (_running.length >= _atOnce) return;
-      if (_canBring(sheet)) unawaited(_bring(sheet));
-    }
   }
 
   /// Completes once [sheet] is here, which may take until somebody looks at it
@@ -148,15 +119,12 @@ class TrickplaySheets {
     } finally {
       unawaited(_running.remove(sheet));
       if (_queued) _bringLookedAt();
-      _bringTogether();
     }
   }
 
   void dispose() {
     _disposed = true;
     _timer?.cancel();
-    _togetherTimer?.cancel();
-    _together = const [];
     for (final waiting in _waiting.values) {
       waiting.completeError(StateError('The film is over'));
     }

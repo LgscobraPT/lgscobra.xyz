@@ -84,39 +84,6 @@ void main() {
     });
   });
 
-  test('sheets looked at together come one after the other, the first one first', () {
-    fakeAsync((async) {
-      final film = sheets()..lookAtAll({3, 2, 4, 1});
-      async.elapse(const Duration(milliseconds: 100));
-      expect(asked, [3, 2], reason: 'never more than two at once');
-      answers[3]!.complete(Uint8List(1));
-      async.flushMicrotasks();
-      expect(asked, [3, 2, 4]);
-      film.lookAtAll({0, 4});
-      answers[2]!.completeError(StateError('offline'));
-      async.flushMicrotasks();
-      expect(asked, [3, 2, 4, 0], reason: 'nobody looks at 1 any more');
-      film.lookAtAll(const {});
-      answers[4]!.complete(Uint8List(1));
-      answers[0]!.complete(Uint8List(1));
-      async.elapse(const Duration(seconds: 1));
-      expect(asked, [3, 2, 4, 0]);
-      film.dispose();
-    });
-  });
-
-  test('somebody who never comes to rest still gets sheets', () {
-    fakeAsync((async) {
-      final film = sheets();
-      for (var sheet = 0; sheet < 5; sheet++) {
-        film.lookAtAll({sheet});
-        async.elapse(const Duration(milliseconds: 30));
-      }
-      expect(asked, [2]);
-      film.dispose();
-    });
-  });
-
   test('a mouse that keeps moving over one sheet still gets it', () {
     fakeAsync((async) {
       final film = sheets();

@@ -12,7 +12,6 @@ import '../../utils/platform_detector.dart';
 import '../../i18n/strings.g.dart';
 import 'player_chrome_controller.dart';
 import 'icons.dart';
-import 'scene_flight/makes_way_for_flight.dart';
 import 'video_control_button.dart';
 import 'widgets/content_strip.dart';
 import 'widgets/content_strip_panel.dart';
@@ -238,9 +237,9 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
     if (!_hasStripContent) {
       return Column(
         children: [
-          _makesWay(_buildTopBar(context)),
+          _buildTopBar(context),
           const Spacer(),
-          _makesWay(_buildPlaybackControls(context)),
+          _buildPlaybackControls(context),
           const Spacer(),
           _buildBottomBar(context),
         ],
@@ -251,7 +250,7 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
     // fade out and the content strip slides up from the bottom on swipe.
     return Column(
       children: [
-        _makesWay(_buildTopBar(context)),
+        _buildTopBar(context),
         Expanded(
           child: GestureDetector(
             onVerticalDragStart: _onVerticalDragStart,
@@ -276,15 +275,12 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
                               Column(
                                 children: [
                                   const Spacer(),
-                                  _makesWay(_buildPlaybackControls(context)),
+                                  _buildPlaybackControls(context),
                                   const Spacer(),
                                   _buildBottomBar(context),
                                 ],
                               ),
-                              ContentStripHint(
-                                Symbols.keyboard_arrow_up_rounded,
-                                flight: widget.chromeController?.flight,
-                              ),
+                              const ContentStripHint(Symbols.keyboard_arrow_up_rounded),
                             ],
                           ),
                         ),
@@ -326,8 +322,6 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
       ],
     );
   }
-
-  Widget _makesWay(Widget child) => MakesWayForFlight(flight: widget.chromeController?.flight, child: child);
 
   Widget _buildTopBar(BuildContext context) {
     // A portrait phone header is too narrow for the clock beside the back button,
@@ -487,7 +481,6 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
           onScrubStart: widget.onScrubStart,
           onScrubEnd: widget.onScrubEnd,
           onPreview: (span) => preview?.value = span,
-          flight: widget.chromeController?.flight,
           horizontalLayout: false,
           enabled: widget.canControl,
           showFinishTime: true,

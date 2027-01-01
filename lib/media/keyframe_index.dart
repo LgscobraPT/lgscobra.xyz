@@ -7,9 +7,7 @@ typedef ReadBytes = Future<Uint8List> Function(int offset, int length);
 /// Decides where a jump to [target] goes: there, or to a spot close by that
 /// shows its picture much sooner. A step counted from [from] always moves on,
 /// and a [precise] target, such as the end of an intro, is left by a moment only.
-/// Somebody who picked the [picture] that the server took at [target] goes to
-/// what it shows.
-typedef AimSeek = Duration Function(Duration target, {Duration? from, bool precise, bool picture});
+typedef AimSeek = Duration Function(Duration target, {Duration? from, bool precise});
 
 /// Where the keyframes of a film are: the pictures that can be drawn on their
 /// own.
@@ -71,16 +69,6 @@ class KeyframeIndex {
         ? reach.inMilliseconds
         : min(reach.inMilliseconds, (target - from).inMilliseconds.abs() ~/ 2);
     return (nearest - target).inMilliseconds.abs() <= allowed ? nearest + margin : target;
-  }
-
-  /// The keyframe before [target], which is the last one that a picture of the
-  /// film taken at [target] can show. [target] itself when that is further back
-  /// than [reach].
-  Duration before(Duration target, {required Duration reach}) {
-    final next = _firstAfter(target.inMilliseconds);
-    if (next == 0) return target;
-    final before = Duration(milliseconds: _timesMs[next - 1]);
-    return target - before > reach ? target : before + margin;
   }
 
   /// The part of the file that the player needs to show the picture at [target]
