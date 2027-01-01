@@ -365,10 +365,35 @@ class _DayState extends State<_Day> {
 
   Widget _picture(BuildContext context, CalendarAnime anime, double width, double height) {
     // A wide scene where the room is wide as well.
-    final scene = width > height ? widget.scenes.of(anime) : null;
+    final scene = width > height * 1.35 ? widget.scenes.of(anime) : null;
     if (scene != null) {
       return SceneImage(scene: scene, width: width, height: height, onLost: () => widget.scenes.lost(anime));
     }
-    return CoverImage(cover: anime.cover, width: width, height: height);
+    // As wide as the day it would be cut down to a chest or a pair of legs: it
+    // stands to the right, and comes out of its own colour.
+    final wide = height * 1.1;
+    if (width < wide * 1.2) return CoverImage(cover: anime.cover, width: width, height: height);
+    final bg = tokens(context).bg;
+    final color = anime.color;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: color == null
+              ? [bg, bg]
+              : [
+                  for (final much in const [0.14, 0.5]) Color.lerp(bg, Color(0xFF000000 | color), much)!,
+                ],
+        ),
+      ),
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: ShaderMask(
+          blendMode: BlendMode.dstIn,
+          shaderCallback: (bounds) =>
+              const LinearGradient(colors: [Colors.transparent, Colors.black], stops: [0, 0.55]).createShader(bounds),
+          child: CoverImage(cover: anime.cover, width: wide, height: height),
+        ),
+      ),
+    );
   }
 }
