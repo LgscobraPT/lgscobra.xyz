@@ -111,10 +111,10 @@ class NightPictures extends ChangeNotifier {
       ..drawImageRect(
         image,
         whole,
-        (Offset.zero & size).inflate(4),
+        (Offset.zero & size).inflate(6),
         Paint()
           ..filterQuality = FilterQuality.medium
-          ..imageFilter = ui.ImageFilter.blur(sigmaX: 4.5, sigmaY: 4.5),
+          ..imageFilter = ui.ImageFilter.blur(sigmaX: 6.5, sigmaY: 6.5),
       );
   }
 

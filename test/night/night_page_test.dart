@@ -95,6 +95,13 @@ void main() {
     await visit.open();
     expect(find.text('Paused at 01:16'), findsOneWidget);
     expect(visit.isLit, isFalse);
+    // Everything else is there already, but not to be seen.
+    for (final text in ['Did you fall asleep?', 'S1 E2 · Chapter 2', 'S1 E3', 'Watch from here']) {
+      final shades = find.ancestor(of: find.text(text), matching: find.byType(Opacity));
+      expect(tester.widgetList<Opacity>(shades).any((shade) => shade.opacity == 0), isTrue, reason: text);
+    }
+    final strip = find.ancestor(of: find.byKey(const ValueKey('night scenes')), matching: find.byType(Opacity));
+    expect(tester.widget<Opacity>(strip.first).opacity, 0);
 
     // Right where the button is.
     await tester.tapAt(tester.getCenter(find.text('Watch from here')));

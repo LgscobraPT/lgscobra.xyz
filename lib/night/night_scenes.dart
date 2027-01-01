@@ -46,6 +46,7 @@ class _NightSky extends StatelessWidget {
 /// after it may be new to them, so only its colours show.
 class _NightScenes extends StatelessWidget {
   const _NightScenes({
+    super.key,
     required this.night,
     required this.scenes,
     required this.pictures,
@@ -368,13 +369,17 @@ class _NightLine extends StatelessWidget {
                 ),
                 if (night.titles.length > 1) ...[
                   const SizedBox(height: 4),
-                  SizedBox(
-                    height: 18,
-                    child: Stack(
-                      children: [
-                        for (var index = 0; index < night.titles.length; index++)
-                          _buildName(index, width, lit: index == title),
-                      ],
+                  _Arriving(
+                    light: light,
+                    from: 0.5,
+                    child: SizedBox(
+                      height: 18,
+                      child: Stack(
+                        children: [
+                          for (var index = 0; index < night.titles.length; index++)
+                            _buildName(index, width, lit: index == title),
+                        ],
+                      ),
                     ),
                   ),
                 ],

@@ -376,22 +376,28 @@ class _NightPageState extends State<NightPage> with TickerProviderStateMixin, Wi
     );
   }
 
-  Widget _buildScenes({required double width, required double picture, required double ratio}) => _NightScenes(
-    night: widget.night,
-    scenes: _scenes,
-    pictures: widget.pictures,
-    client: widget.client,
-    place: _place,
+  Widget _buildScenes({required double width, required double picture, required double ratio}) => _Arriving(
     light: _light,
-    focusNode: _strip,
-    width: width,
-    picture: Size(picture, picture / ratio),
-    describe: (scene) => _caption(context, scene).join(', '),
-    onKeyEvent: _onStripKey,
-    onDrag: _drag,
-    onLetGo: _letGo,
-    onChoose: _choose,
-    chosen: _chosen,
+    from: 0.1,
+    rise: 0,
+    child: _NightScenes(
+      key: const ValueKey('night scenes'),
+      night: widget.night,
+      scenes: _scenes,
+      pictures: widget.pictures,
+      client: widget.client,
+      place: _place,
+      light: _light,
+      focusNode: _strip,
+      width: width,
+      picture: Size(picture, picture / ratio),
+      describe: (scene) => _caption(context, scene).join(', '),
+      onKeyEvent: _onStripKey,
+      onDrag: _drag,
+      onLetGo: _letGo,
+      onChoose: _choose,
+      chosen: _chosen,
+    ),
   );
 
   List<String> _caption(BuildContext context, int scene) {
