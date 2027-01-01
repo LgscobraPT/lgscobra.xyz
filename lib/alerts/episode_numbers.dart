@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 /// An episode as the server lists it.
 @immutable
 class ServerEpisode {
-  const ServerEpisode({required this.id, this.season, this.number, this.lastNumber});
+  const ServerEpisode({required this.id, this.season, this.number, this.lastNumber, this.aired});
 
   final String id;
   final int? season;
@@ -11,6 +11,9 @@ class ServerEpisode {
 
   /// Set when one file holds several episodes.
   final int? lastNumber;
+
+  /// The day it was first shown, as midnight UTC.
+  final DateTime? aired;
 
   /// Every episode in the file; none when it has no number.
   Iterable<int> get numbers sync* {

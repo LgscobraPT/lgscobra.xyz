@@ -168,6 +168,11 @@ mixin _JellyfinShelfMethods on _JellyfinClientInternals
       season: (row['ParentIndexNumber'] as num?)?.toInt(),
       number: (row['IndexNumber'] as num?)?.toInt(),
       lastNumber: (row['IndexNumberEnd'] as num?)?.toInt(),
+      aired: switch (DateTime.tryParse('${row['PremiereDate']}')) {
+        // A date without a zone that means anything.
+        final day? => DateTime.utc(day.year, day.month, day.day),
+        null => null,
+      },
     ),
     _ => null,
   };

@@ -83,6 +83,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$requests$en requests = Translations$requests$en.internal(_root);
 	late final Translations$missingSeasons$en missingSeasons = Translations$missingSeasons$en.internal(_root);
 	late final Translations$alerts$en alerts = Translations$alerts$en.internal(_root);
+	late final Translations$calendar$en calendar = Translations$calendar$en.internal(_root);
 	late final Translations$liveTv$en liveTv = Translations$liveTv$en.internal(_root);
 	late final Translations$collections$en collections = Translations$collections$en.internal(_root);
 	late final Translations$playlists$en playlists = Translations$playlists$en.internal(_root);
@@ -4684,6 +4685,153 @@ class Translations$alerts$en {
 
 	/// en: 'Tells you when a series or anime on your watchlist gets a new episode'
 	String get settingDescription => 'Tells you when a series or anime on your watchlist gets a new episode';
+}
+
+// Path: calendar
+class Translations$calendar$en {
+	Translations$calendar$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Calendar'
+	String get title => 'Calendar';
+
+	/// en: 'The days new episodes first air in Japan'
+	String get intro => 'The days new episodes first air in Japan';
+
+	/// en: 'My anime'
+	String get mine => 'My anime';
+
+	/// en: 'All anime'
+	String get everything => 'All anime';
+
+	/// en: 'Week'
+	String get week => 'Week';
+
+	/// en: 'Month'
+	String get month => 'Month';
+
+	/// en: 'Japan time'
+	String get japanTime => 'Japan time';
+
+	/// en: 'Japan'
+	String get japan => 'Japan';
+
+	/// en: 'My time'
+	String get myTime => 'My time';
+
+	/// en: 'Today'
+	String get today => 'Today';
+
+	/// en: 'Earlier'
+	String get earlier => 'Earlier';
+
+	/// en: 'Later'
+	String get later => 'Later';
+
+	/// en: 'Episode ${n}'
+	String episode({required Object n}) => 'Episode ${n}';
+
+	/// en: 'Ep. ${n}'
+	String episodeShort({required Object n}) => 'Ep. ${n}';
+
+	/// en: 'Episodes ${a} to ${b}'
+	String episodes({required Object a, required Object b}) => 'Episodes ${a} to ${b}';
+
+	/// en: 'In cinemas'
+	String get film => 'In cinemas';
+
+	/// en: 'First episode'
+	String get first => 'First episode';
+
+	/// en: 'Last episode'
+	String get last => 'Last episode';
+
+	/// en: '${when} for you'
+	String forYou({required Object when}) => '${when} for you';
+
+	/// en: '${when} in Japan'
+	String inJapan({required Object when}) => '${when} in Japan';
+
+	/// en: 'in ${time}'
+	String isIn({required Object time}) => 'in ${time}';
+
+	/// en: 'any moment now'
+	String get now => 'any moment now';
+
+	/// en: 'Next episode'
+	String get next => 'Next episode';
+
+	/// en: 'Next in cinemas'
+	String get nextFilm => 'Next in cinemas';
+
+	/// en: 'On the server'
+	String get onServer => 'On the server';
+
+	/// en: 'Not on the server yet'
+	String get notYet => 'Not on the server yet';
+
+	/// en: 'Coming later'
+	String get coming => 'Coming later';
+
+	/// en: 'No date yet'
+	String get noDate => 'No date yet';
+
+	/// en: 'Back ${date}'
+	String back({required Object date}) => 'Back ${date}';
+
+	/// en: 'Follow'
+	String get follow => 'Follow';
+
+	/// en: 'Following'
+	String get following => 'Following';
+
+	/// en: 'Anime you follow are kept on your watchlist.'
+	String get followHint => 'Anime you follow are kept on your watchlist.';
+
+	/// en: '${title} is on your calendar and your watchlist.'
+	String followed({required Object title}) => '${title} is on your calendar and your watchlist.';
+
+	/// en: '${title} is off your calendar and your watchlist.'
+	String unfollowed({required Object title}) => '${title} is off your calendar and your watchlist.';
+
+	/// en: 'No anime on your calendar yet'
+	String get empty => 'No anime on your calendar yet';
+
+	/// en: 'Every anime on your watchlist shows up here on the day it first airs in Japan. Pick some from everything that is on right now.'
+	String get emptyMessage => 'Every anime on your watchlist shows up here on the day it first airs in Japan. Pick some from everything that is on right now.';
+
+	/// en: 'See all anime'
+	String get pick => 'See all anime';
+
+	/// en: 'None of your anime has an episode this week'
+	String get quietWeek => 'None of your anime has an episode this week';
+
+	/// en: 'Earlier this week'
+	String get earlierThisWeek => 'Earlier this week';
+
+	/// en: 'None of your anime today'
+	String get quietToday => 'None of your anime today';
+
+	/// en: 'Nothing airs on this day'
+	String get quietDay => 'Nothing airs on this day';
+
+	/// en: 'Airing now and already on your server'
+	String get alsoOnServer => 'Airing now and already on your server';
+
+	/// en: 'The release dates could not be loaded'
+	String get failed => 'The release dates could not be loaded';
+
+	/// en: 'Open the week of ${date}'
+	String openDay({required Object date}) => 'Open the week of ${date}';
+
+	/// en: '${n} more'
+	String more({required Object n}) => '${n} more';
+
+	/// en: 'Release dates from AniList'
+	String get credit => 'Release dates from AniList';
 }
 
 // Path: liveTv
@@ -12261,6 +12409,52 @@ extension on Translations {
 			'alerts.notifications' => 'Notifications',
 			'alerts.setting' => 'New episode alerts',
 			'alerts.settingDescription' => 'Tells you when a series or anime on your watchlist gets a new episode',
+			'calendar.title' => 'Calendar',
+			'calendar.intro' => 'The days new episodes first air in Japan',
+			'calendar.mine' => 'My anime',
+			'calendar.everything' => 'All anime',
+			'calendar.week' => 'Week',
+			'calendar.month' => 'Month',
+			'calendar.japanTime' => 'Japan time',
+			'calendar.japan' => 'Japan',
+			'calendar.myTime' => 'My time',
+			'calendar.today' => 'Today',
+			'calendar.earlier' => 'Earlier',
+			'calendar.later' => 'Later',
+			'calendar.episode' => ({required Object n}) => 'Episode ${n}',
+			'calendar.episodeShort' => ({required Object n}) => 'Ep. ${n}',
+			'calendar.episodes' => ({required Object a, required Object b}) => 'Episodes ${a} to ${b}',
+			'calendar.film' => 'In cinemas',
+			'calendar.first' => 'First episode',
+			'calendar.last' => 'Last episode',
+			'calendar.forYou' => ({required Object when}) => '${when} for you',
+			'calendar.inJapan' => ({required Object when}) => '${when} in Japan',
+			'calendar.isIn' => ({required Object time}) => 'in ${time}',
+			'calendar.now' => 'any moment now',
+			'calendar.next' => 'Next episode',
+			'calendar.nextFilm' => 'Next in cinemas',
+			'calendar.onServer' => 'On the server',
+			'calendar.notYet' => 'Not on the server yet',
+			'calendar.coming' => 'Coming later',
+			'calendar.noDate' => 'No date yet',
+			'calendar.back' => ({required Object date}) => 'Back ${date}',
+			'calendar.follow' => 'Follow',
+			'calendar.following' => 'Following',
+			'calendar.followHint' => 'Anime you follow are kept on your watchlist.',
+			'calendar.followed' => ({required Object title}) => '${title} is on your calendar and your watchlist.',
+			'calendar.unfollowed' => ({required Object title}) => '${title} is off your calendar and your watchlist.',
+			'calendar.empty' => 'No anime on your calendar yet',
+			'calendar.emptyMessage' => 'Every anime on your watchlist shows up here on the day it first airs in Japan. Pick some from everything that is on right now.',
+			'calendar.pick' => 'See all anime',
+			'calendar.quietWeek' => 'None of your anime has an episode this week',
+			'calendar.earlierThisWeek' => 'Earlier this week',
+			'calendar.quietToday' => 'None of your anime today',
+			'calendar.quietDay' => 'Nothing airs on this day',
+			'calendar.alsoOnServer' => 'Airing now and already on your server',
+			'calendar.failed' => 'The release dates could not be loaded',
+			'calendar.openDay' => ({required Object date}) => 'Open the week of ${date}',
+			'calendar.more' => ({required Object n}) => '${n} more',
+			'calendar.credit' => 'Release dates from AniList',
 			'liveTv.title' => 'Live TV',
 			'liveTv.guide' => 'Guide',
 			'liveTv.noChannels' => 'No channels available',
@@ -12554,6 +12748,8 @@ extension on Translations {
 			'watchTogether.leaveRoomConfirm' => 'You can join again with the room code.',
 			'watchTogether.leave' => 'Leave',
 			'watchTogether.endRoom' => 'End Room',
+			_ => null,
+		} ?? switch (path) {
 			'watchTogether.endRoomQuestion' => 'End Room?',
 			'watchTogether.endRoomConfirm' => 'This ends the room for everyone.',
 			'watchTogether.end' => 'End',
@@ -12600,8 +12796,6 @@ extension on Translations {
 			'watchTogether.errors.forbidden' => 'Only the host can do that.',
 			'watchTogether.errors.notInRoom' => 'You\'re not in a room.',
 			'watchTogether.errors.alreadyInRoom' => 'You\'re already in a room.',
-			_ => null,
-		} ?? switch (path) {
 			'watchTogether.errors.resumeFailed' => 'Couldn\'t rejoin the room.',
 			'watchTogether.errors.unsupported' => 'The relay doesn\'t support this.',
 			'watchTogether.errors.generic' => 'Something went wrong. Try again.',
@@ -13068,6 +13262,8 @@ extension on Translations {
 			'seerr.requestSubmitted' => 'Request submitted',
 			'seerr.requestFailed' => ({required Object error}) => 'Request failed: ${error}',
 			'seerr.requestsLoadFailed' => 'Couldn\'t load request options',
+			_ => null,
+		} ?? switch (path) {
 			'seerr.nothingToRequest' => 'Everything is already available or requested.',
 			'seerr.statusAvailable' => 'Available',
 			'seerr.statusPartiallyAvailable' => 'Partially available',
@@ -13114,8 +13310,6 @@ extension on Translations {
 			'services.deviceCode.codeCopied' => 'Code copied',
 			'services.oauthProxy.title' => ({required Object service}) => 'Sign in to ${service}',
 			'services.oauthProxy.body' => 'Scan this QR code or open the URL on any device.',
-			_ => null,
-		} ?? switch (path) {
 			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Open ${service} to sign in',
 			'services.pendingAuth.copyUrl' => 'Copy sign-in URL',
 			'services.pendingAuth.urlCopied' => 'URL copied',

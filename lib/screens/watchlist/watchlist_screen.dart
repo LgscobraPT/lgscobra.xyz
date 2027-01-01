@@ -28,6 +28,7 @@ import '../../widgets/hub_section.dart';
 import '../../widgets/loading_indicator_box.dart';
 import '../../widgets/media_card_sliver_layout.dart';
 import '../../widgets/settings_builder.dart';
+import '../calendar/release_calendar_screen.dart';
 import '../libraries/state_messages.dart';
 import '../main_screen.dart';
 import 'add_titles_screen.dart';
@@ -288,14 +289,18 @@ class _WatchlistScreenState extends State<WatchlistScreen>
     final title = Column(
       crossAxisAlignment: .start,
       children: [
-        Text(
-          t.watchlist.title,
-          style: TextStyle(
-            color: tk.text,
-            fontSize: 32,
-            height: 1.15,
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.6,
+        // Beside the calendar there is little room for it on a phone.
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            t.watchlist.title,
+            style: TextStyle(
+              color: tk.text,
+              fontSize: 32,
+              height: 1.15,
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.6,
+            ),
           ),
         ),
         if (count > 0)
@@ -357,19 +362,44 @@ class _WatchlistScreenState extends State<WatchlistScreen>
         crossAxisAlignment: .start,
         children: [
           if (constraints.maxWidth < 640) ...[
-            title,
+            // Phones have no room for the calendar in their bar.
+            if (PlatformDetector.isMobile(context))
+              Row(
+                children: [
+                  Expanded(child: title),
+                  const SizedBox(width: 12),
+                  _calendarButton(),
+                ],
+              )
+            else
+              title,
             const SizedBox(height: 16),
             FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: actions),
           ] else
             Row(
               children: [
                 Expanded(child: title),
+                if (PlatformDetector.isMobile(context)) ...[_calendarButton(), const SizedBox(width: 12)],
                 actions,
               ],
             ),
           const SizedBox(height: 20),
           chips,
         ],
+      ),
+    );
+  }
+
+  Widget _calendarButton() {
+    void open() => unawaited(
+      Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const ReleaseCalendarScreen(onItsOwn: true))),
+    );
+    return FocusableButton(
+      onPressed: open,
+      child: GlassButton(
+        onPressed: open,
+        size: 44,
+        child: _buttonLabel(Symbols.calendar_month_rounded, t.calendar.title),
       ),
     );
   }
