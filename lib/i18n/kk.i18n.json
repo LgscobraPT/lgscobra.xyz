@@ -3370,5 +3370,20 @@
     "silent": "Дыбыссыз",
     "off": "Өшірулі",
     "watch": "Кіріспені көру"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

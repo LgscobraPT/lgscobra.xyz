@@ -3468,5 +3468,20 @@
     "silent": "Bez dźwięku",
     "off": "Wyłączona",
     "watch": "Obejrzyj czołówkę"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }

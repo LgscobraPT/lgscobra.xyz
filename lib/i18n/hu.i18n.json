@@ -3370,5 +3370,20 @@
     "silent": "Hang nélkül",
     "off": "Ki",
     "watch": "Nyitóanimáció megtekintése"
+  },
+  "night": {
+    "stillThere": "",
+    "here": "",
+    "finishAt": "",
+    "sleep": "",
+    "pausedAt": "",
+    "title": "",
+    "hint": "",
+    "hintOne": "",
+    "around": "",
+    "fromHere": "",
+    "awake": "",
+    "setting": "",
+    "settingDescription": ""
   }
 }
