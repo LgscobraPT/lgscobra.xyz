@@ -193,6 +193,42 @@ class MediaServerHttpClient {
     );
   }
 
+  /// Fetch the first [count] bytes of a body that may never end, such as one
+  /// the server is still making, and hang up.
+  Future<Uint8List> getFirstBytes(String url, int count, {Duration? timeout, AbortController? abort}) {
+    return _perform<Uint8List>(
+      'GET',
+      url,
+      timeout: timeout,
+      abort: abort,
+      consume: (streamed, scope) async {
+        if (streamed.statusCode < 200 || streamed.statusCode >= 300) {
+          await streamed.stream.listen(null).cancel();
+          throw MediaServerHttpException(
+            type: MediaServerHttpErrorType.unknown,
+            statusCode: streamed.statusCode,
+            requestUri: scope.uri,
+            message: 'HTTP ${streamed.statusCode}',
+          );
+        }
+        Future<Uint8List> read() async {
+          final bytes = BytesBuilder(copy: false);
+          await for (final chunk in streamed.stream) {
+            bytes.add(chunk);
+            // Leaving the loop cancels the body, which closes the connection.
+            if (bytes.length >= count) break;
+          }
+          final all = bytes.takeBytes();
+          return all.length > count ? Uint8List.sublistView(all, 0, count) : all;
+        }
+
+        final bytes = await scope.receive(read());
+        scope.logResponse(streamed.statusCode);
+        return bytes;
+      },
+    );
+  }
+
   /// Reads [response]'s body into one buffer. `ByteStream.toBytes` grows its
   /// buffer by doubling and then copies the result twice, so a multi-MB body
   /// (a BIF scrub preview) allocated about five times its size - enough to

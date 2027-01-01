@@ -18,6 +18,7 @@ import '../../profiles/profile_connection_cleanup.dart';
 import '../../profiles/profile_connection_registry.dart';
 import '../../profiles/profile_registry.dart';
 import '../../handoff/handoff_desk.dart';
+import '../../intros/intro_habits.dart';
 import '../../profiles/series_paces.dart';
 import '../../profiles/viewer_history.dart';
 import '../../profiles/viewer_profiles.dart';
@@ -225,6 +226,7 @@ Future<void> deleteProfile(BuildContext context, Profile profile) async {
     await ViewerHistory.forget(profile.id);
     await Watchlist.forget(scope.storage.prefs, profile.id);
     await SeriesPaces.forget(scope.storage.prefs, profile.id);
+    await IntroHabits.forget(scope.storage.prefs, profile.id);
     await HandoffDesk.forget(scope.storage.prefs, profile.id);
     await BadgeCase.forget(scope.storage.prefs, profile.id);
     await EpisodeAlerts.forget(scope.storage.prefs, profile.id);
@@ -250,6 +252,7 @@ Future<void> _forgetViewerOnServer(SessionTeardownScope scope, Profile profile, 
     await client.writeViewerRow(ViewerHistory.rowIdFor(profile.id), const {});
     await client.writeViewerRow(Watchlist.rowIdFor(profile.id), const {});
     await client.writeViewerRow(SeriesPaces.rowIdFor(profile.id), const {});
+    await client.writeViewerRow(IntroHabits.rowIdFor(profile.id), const {});
     await client.writeViewerRow(PeopleBoard.rowIdFor(profile.id), const {});
     await client.writeViewerRow(BadgeCase.rowIdFor(profile.id), const {});
   } catch (error, stackTrace) {
@@ -434,6 +437,7 @@ Future<void> logoutAllProfiles(BuildContext context) async {
   await MissingSeasons.forgetAll();
   await ReleaseCalendar.forgetAll();
   await SeriesPaces.forgetAll(scope.storage.prefs);
+  await IntroHabits.forgetAll(scope.storage.prefs);
   await HandoffDesk.forgetAll(scope.storage.prefs);
   await BadgeCase.forgetAll(scope.storage.prefs);
   await EpisodeAlerts.forgetAll(scope.storage.prefs);

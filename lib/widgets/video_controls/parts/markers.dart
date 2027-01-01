@@ -4,7 +4,83 @@ extension _PlexVideoControlsMarkerMethods on _PlexVideoControlsState {
   void _listenToPosition() {
     _positionSubscription = widget.player.streams.position.listen((position) {
       _syncCurrentMarkerForPosition(position);
+      _introGuide?.moved(position);
+      _skipIntroByHabit();
     });
+  }
+
+  /// Tells the guide which intro is coming. A room watches together, and what
+  /// one of them always skips is not for the others.
+  void _openIntroGuide() {
+    final guide = _introGuide;
+    if (guide == null) return;
+    final metadata = widget.metadata;
+    final learns =
+        metadata.kind == MediaKind.episode &&
+        widget.canControl &&
+        !_isInRoom() &&
+        _settings.read(SettingsService.skipIntroByHabit) &&
+        _settings.read(SettingsService.skipIntroMode) == SkipMarkerMode.button;
+    guide.open(
+      itemId: metadata.id,
+      seriesId: learns ? metadata.grandparentId : null,
+      season: metadata.parentIndex,
+      intro: _markers.where((marker) => !marker.isCredits).firstOrNull,
+    );
+  }
+
+  IntroSound? _introSound() {
+    final serverId = widget.metadata.serverId;
+    final client = serverId == null || !mounted ? null : context.tryGetMediaClientForServer(ServerId(serverId));
+    return client is IntroSound ? client as IntroSound : null;
+  }
+
+  bool _isInRoom() {
+    try {
+      return context.read<WatchTogetherProvider>().isInSession;
+    } catch (_) {
+      return false; // No session provider above this surface.
+    }
+  }
+
+  /// Skips the intro that plays when the viewer always does, and says so.
+  void _skipIntroByHabit() {
+    final guide = _introGuide, marker = _currentMarker;
+    if (guide == null || marker == null) return;
+    final verdict = guide.verdictOn(marker);
+    if (verdict != _introVerdict) _setControlsState(() => _introVerdict = verdict);
+    if (verdict != IntroVerdict.skip || !widget.canControl || _isInRoom()) return;
+    guide.skippedByItself();
+    final from = widget.player.state.position;
+    unawaited(_skipMarker());
+    _introSkippedTimer?.cancel();
+    _introJustSkipped = true;
+    _introSkippedTimer = Timer(const Duration(seconds: 1), () {
+      _introJustSkipped = false;
+      _introSkippedTimer = Timer(_introSkippedStays - const Duration(seconds: 1), _forgetSkippedIntro);
+    });
+    _setControlsState(() {
+      _introVerdict = IntroVerdict.ask;
+      _introSkippedFrom = from;
+    });
+    _focusSkipMarkerOnTv();
+  }
+
+  void _forgetSkippedIntro() {
+    _introSkippedTimer?.cancel();
+    _introSkippedTimer = null;
+    if (_introSkippedFrom == null || !mounted) return;
+    _setControlsState(() => _introSkippedFrom = null);
+    _releaseSkipMarkerFocusToSurface();
+  }
+
+  /// Back to where the app skipped the intro.
+  void _watchSkippedIntro() {
+    final from = _introSkippedFrom;
+    if (from == null || _introJustSkipped) return;
+    _forgetSkippedIntro();
+    _introGuide?.wantsIt();
+    unawaited(_seekToPosition(_aim(from, precise: true)));
   }
 
   void _syncCurrentMarkerForCurrentPosition() {
@@ -62,7 +138,7 @@ extension _PlexVideoControlsMarkerMethods on _PlexVideoControlsState {
   /// own node, and the next Select raises the chrome instead of toggling
   /// playback (#1890).
   void _releaseSkipMarkerFocusToSurface() {
-    if (!_skipMarkerFocusNode.hasFocus) return;
+    if (!_skipMarkerFocusNode.hasFocus || _introSkippedFrom != null) return;
     _claimPlayerSurfaceFocus();
   }
 
@@ -91,7 +167,11 @@ extension _PlexVideoControlsMarkerMethods on _PlexVideoControlsState {
       _startSkipButtonDismissTimer();
     }
 
-    // Auto-focus skip button on TV when marker appears (only in keyboard/TV mode)
+    _focusSkipMarkerOnTv();
+  }
+
+  /// Auto-focus skip button on TV when it appears (only in keyboard/TV mode)
+  void _focusSkipMarkerOnTv() {
     if (PlatformDetector.isTV() && InputModeTracker.isKeyboardMode(context, listen: false)) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -219,6 +299,7 @@ extension _PlexVideoControlsMarkerMethods on _PlexVideoControlsState {
   void _performAutoSkip({bool skipAutoPlayCountdown = false}) {
     if (!widget.canControl) return;
     if (_currentMarker == null || !_hasRenderedFirstFrame) return;
+    if (!_currentMarker!.isCredits) _introGuide?.skipped();
     unawaited(_skipMarker(skipAutoPlayCountdown: skipAutoPlayCountdown));
   }
 
@@ -229,16 +310,18 @@ extension _PlexVideoControlsMarkerMethods on _PlexVideoControlsState {
     return _shouldAutoSkipForMarker(_currentMarker!);
   }
 
+  /// The same place offers to skip a marker and to go back to a skipped intro.
   bool get _isSkipMarkerButtonVisible => shouldShowSkipMarkerButton(
     hasFirstFrame: _hasRenderedFirstFrame,
-    hasMarker: _currentMarker != null,
+    hasMarker: _currentMarker != null || _introSkippedFrom != null,
     hasPlayNextPrompt: widget.playNextFocusNode != null,
-    skipButtonDismissed: _skipButtonDismissed,
+    skipButtonDismissed: _skipButtonDismissed && _introSkippedFrom == null,
     controlsVisible: _showControls,
   );
 
   void _activateSkipMarker() {
     if (!_isSkipMarkerButtonVisible) return;
+    if (_introSkippedFrom != null) return _watchSkippedIntro();
     _cancelAutoSkipTimer();
     _performAutoSkip();
   }
@@ -252,6 +335,7 @@ extension _PlexVideoControlsMarkerMethods on _PlexVideoControlsState {
   /// remote off a control the viewer can still see.
   void _dismissSkipMarker() {
     if (!_isSkipMarkerButtonVisible) return;
+    if (_introSkippedFrom != null) return _forgetSkippedIntro();
     // Cancelled here rather than left to the global key handler's
     // _cancelAutoSkipFromUserInteraction: gamepad and companion-remote presses
     // are synthesized straight onto the focus chain and never reach
@@ -266,7 +350,16 @@ extension _PlexVideoControlsMarkerMethods on _PlexVideoControlsState {
   }
 
   Widget _buildSkipMarkerButton() {
-    return ValueListenableBuilder<double>(
+    void focusDown() => _desktopControlsKey.currentState?.requestPlayPauseFocus();
+    if (_introSkippedFrom != null) {
+      return IntroSkippedButton(
+        stays: _introSkippedStays,
+        focusNode: _skipMarkerFocusNode,
+        onWatch: _watchSkippedIntro,
+        onFocusDown: focusDown,
+      );
+    }
+    final button = ValueListenableBuilder<double>(
       valueListenable: _autoSkipProgress,
       builder: (context, autoSkipProgress, _) {
         return ValueListenableBuilder<bool>(
@@ -282,11 +375,18 @@ extension _PlexVideoControlsMarkerMethods on _PlexVideoControlsState {
               autoSkipProgress: autoSkipProgress,
               focusNode: _skipMarkerFocusNode,
               onActivate: _activateSkipMarker,
-              onFocusDown: () => _desktopControlsKey.currentState?.requestPlayPauseFocus(),
+              onFocusDown: focusDown,
             );
           },
         );
       },
+    );
+    if (_introVerdict != IntroVerdict.playNew) return button;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      spacing: 8,
+      children: [const NewIntroLabel(), button],
     );
   }
 }

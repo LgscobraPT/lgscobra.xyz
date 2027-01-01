@@ -347,6 +347,12 @@ class PlaybackSettingsScreen extends StatelessWidget {
         subtitleBuilder: (mode) => '${_skipMarkerModeLabel(mode)} · ${_skipIntroModeDescription(mode)}',
         options: SkipMarkerMode.values.map((m) => DialogOption(value: m, title: _skipMarkerModeLabel(m))).toList(),
       ),
+      SettingSwitchTile(
+        pref: SettingsService.skipIntroByHabit,
+        icon: Symbols.auto_awesome_rounded,
+        title: t.settings.skipIntroByHabit,
+        subtitle: t.settings.skipIntroByHabitDescription,
+      ),
       SettingSelectionTile<SkipMarkerMode>(
         pref: SettingsService.skipCreditsMode,
         icon: Symbols.skip_next_rounded,

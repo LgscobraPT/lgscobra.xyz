@@ -44,6 +44,7 @@ import '../../media/stepped_seek.dart';
 import '../../media/keyframe_index.dart';
 import '../../models/livetv_capture_buffer.dart';
 import '../../providers/multi_server_provider.dart';
+import '../../media/media_kind.dart';
 import '../../media/media_source_info.dart';
 import '../../models/transcode_quality_preset.dart';
 import '../../media/media_version.dart';
@@ -69,6 +70,9 @@ import '../../utils/provider_extensions.dart';
 import '../../utils/snackbar_helper.dart';
 import '../../utils/latest_async_write.dart';
 import 'icons.dart';
+import '../../intros/intro_guide.dart';
+import '../../intros/intro_habits.dart';
+import '../../intros/intro_skipped_button.dart';
 import 'pause_screen/pause_screen_controller.dart';
 import 'player_chrome_controller.dart';
 import 'playback_extras_loader.dart';
@@ -581,6 +585,9 @@ enum PlaybackSourceChangeOutcome { applied, unchanged, busy, unavailable, supers
 
 typedef _EdgeAdjustmentIndicatorState = ({bool visible, MobileEdgeAdjustmentSide? side, double value});
 
+/// How long the way back to a skipped intro stands there.
+const _introSkippedStays = Duration(seconds: 7);
+
 class PlexVideoControls extends StatefulWidget {
   final Player player;
   final VideoVolumeController volumeController;
@@ -927,6 +934,16 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
   // Skip button dismiss state
   bool _skipButtonDismissed = false;
   Timer? _skipButtonDismissTimer;
+  // Intros the viewer always skips
+  IntroGuide? _introGuide;
+  IntroVerdict _introVerdict = IntroVerdict.ask;
+
+  /// Where the app skipped the intro, for as long as it offers to go back.
+  Duration? _introSkippedFrom;
+  Timer? _introSkippedTimer;
+
+  /// A press in the first moment was meant for the skip button.
+  bool _introJustSkipped = false;
   // Performance overlay
   bool get _showPerformanceOverlay => _settings.read(SettingsService.showPerformanceOverlay);
   bool get _autoHidePerformanceOverlay => _settings.read(SettingsService.autoHidePerformanceOverlay);
@@ -1080,6 +1097,10 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
       // setRate(defaultSpeed) emission during player startup is missed.
       _lastReportedRate = widget.player.state.rate;
       _rateSubscription = widget.player.streams.rate.listen(_onRateChanged);
+      if (context.read<IntroHabits?>() case final habits?) {
+        _introGuide = IntroGuide(habits: habits, sound: _introSound);
+        _openIntroGuide();
+      }
       _loadPlaybackExtras();
       // The player surface owns the remote whenever no chrome control was
       // deliberately given focus. A route that opens with the chrome already up
@@ -1148,6 +1169,9 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
         _markersLoaded = false;
       });
       _clearCurrentMarker();
+      _introGuide?.close();
+      _introVerdict = IntroVerdict.ask;
+      _forgetSkippedIntro();
       _loadPlaybackExtras();
     }
     // Whether credits that run to the end have anywhere to skip to.
@@ -1174,6 +1198,8 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
     _autoSkipProgress.dispose();
     _autoSkipActive.dispose();
     _skipButtonDismissTimer?.cancel();
+    _introSkippedTimer?.cancel();
+    _introGuide?.dispose();
     _singleTapTimer?.cancel();
     _seekThrottle.cancel();
     _hiddenSeek.dispose();
