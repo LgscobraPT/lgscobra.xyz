@@ -476,6 +476,7 @@ class SideNavigationRailState extends State<SideNavigationRail>
   static const _kWatchlist = 'watchlist';
   static const _kNowPlaying = 'nowPlaying';
   static const _kLibraries = 'libraries';
+  static const _kCalendar = 'calendar';
   static const _kRequests = 'requests';
   static const _kSearch = 'search';
   static const _kDownloads = 'downloads';
@@ -638,6 +639,8 @@ class SideNavigationRailState extends State<SideNavigationRail>
         return _kExplore;
       case NavigationTabId.watchlist:
         return _kWatchlist;
+      case NavigationTabId.calendar:
+        return _kCalendar;
       case NavigationTabId.requests:
         return _kRequests;
       case NavigationTabId.libraries:
@@ -698,6 +701,7 @@ class SideNavigationRailState extends State<SideNavigationRail>
       _kLibraries,
       if (hasExplore) _kExplore,
       _kWatchlist,
+      _kCalendar,
       _kRequests,
       _kSearch,
       if (_showDownloads) _kDownloads,
@@ -1102,6 +1106,16 @@ class SideNavigationRailState extends State<SideNavigationRail>
                                         isSelected: widget.selectedTab == NavigationTabId.watchlist,
                                         onTap: () => widget.onDestinationSelected(NavigationTabId.watchlist),
                                         focusNode: _focusTracker.get(_kWatchlist),
+                                        isCollapsed: isCollapsed,
+                                      ),
+                                      const SizedBox(height: _itemGap),
+                                      _buildNavItem(
+                                        icon: Symbols.calendar_month_rounded,
+                                        selectedIcon: Symbols.calendar_month_rounded,
+                                        label: Translations.of(context).calendar.title,
+                                        isSelected: widget.selectedTab == NavigationTabId.calendar,
+                                        onTap: () => widget.onDestinationSelected(NavigationTabId.calendar),
+                                        focusNode: _focusTracker.get(_kCalendar),
                                         isCollapsed: isCollapsed,
                                       ),
                                       const SizedBox(height: _itemGap),

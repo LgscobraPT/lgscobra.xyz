@@ -83,6 +83,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$requests$pt_PT requests = _Translations$requests$pt_PT._(_root);
 	@override late final _Translations$missingSeasons$pt_PT missingSeasons = _Translations$missingSeasons$pt_PT._(_root);
 	@override late final _Translations$alerts$pt_PT alerts = _Translations$alerts$pt_PT._(_root);
+	@override late final _Translations$calendar$pt_PT calendar = _Translations$calendar$pt_PT._(_root);
 	@override late final _Translations$liveTv$pt_PT liveTv = _Translations$liveTv$pt_PT._(_root);
 	@override late final _Translations$collections$pt_PT collections = _Translations$collections$pt_PT._(_root);
 	@override late final _Translations$playlists$pt_PT playlists = _Translations$playlists$pt_PT._(_root);
@@ -1948,6 +1949,61 @@ class _Translations$alerts$pt_PT extends Translations$alerts$en {
 	@override String get notifications => 'Notificações';
 	@override String get setting => 'Avisos de episódios novos';
 	@override String get settingDescription => 'Avisa quando uma série ou anime da tua lista tem um episódio novo';
+}
+
+// Path: calendar
+class _Translations$calendar$pt_PT extends Translations$calendar$pt {
+	_Translations$calendar$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Calendário';
+	@override String get intro => 'Os dias em que os episódios novos estreiam no Japão';
+	@override String get mine => 'Os meus animes';
+	@override String get everything => 'Todos os animes';
+	@override String get week => 'Semana';
+	@override String get month => 'Mês';
+	@override String get japanTime => 'Hora do Japão';
+	@override String get japan => 'Japão';
+	@override String get myTime => 'A minha hora';
+	@override String get today => 'Hoje';
+	@override String get earlier => 'Antes';
+	@override String get later => 'Depois';
+	@override String episode({required Object n}) => 'Episódio ${n}';
+	@override String episodeShort({required Object n}) => 'Ep. ${n}';
+	@override String episodes({required Object a, required Object b}) => 'Episódios ${a} a ${b}';
+	@override String get film => 'Nos cinemas';
+	@override String get first => 'Primeiro episódio';
+	@override String get last => 'Último episódio';
+	@override String forYou({required Object when}) => '${when} para ti';
+	@override String inJapan({required Object when}) => '${when} no Japão';
+	@override String isIn({required Object time}) => 'daqui a ${time}';
+	@override String get now => 'a qualquer momento';
+	@override String get next => 'Próximo episódio';
+	@override String get nextFilm => 'Próximo nos cinemas';
+	@override String get onServer => 'No servidor';
+	@override String get notYet => 'Ainda não está no servidor';
+	@override String get coming => 'Mais tarde';
+	@override String get noDate => 'Ainda sem data';
+	@override String back({required Object date}) => 'Volta a ${date}';
+	@override String get follow => 'Seguir';
+	@override String get following => 'A seguir';
+	@override String get followHint => 'Os animes que segues ficam na tua lista para ver.';
+	@override String followed({required Object title}) => '${title} está no teu calendário e na tua lista.';
+	@override String unfollowed({required Object title}) => '${title} saiu do teu calendário e da tua lista.';
+	@override String get empty => 'Ainda não tens animes no calendário';
+	@override String get emptyMessage => 'Cada anime da tua lista para ver aparece aqui no dia em que estreia no Japão. Escolhe alguns entre tudo o que está a dar agora.';
+	@override String get pick => 'Ver todos os animes';
+	@override String get quietWeek => 'Nenhum dos teus animes tem episódio esta semana';
+	@override String get earlierThisWeek => 'Antes, nesta semana';
+	@override String get quietToday => 'Nenhum dos teus animes hoje';
+	@override String get quietDay => 'Neste dia não estreia nada';
+	@override String get alsoOnServer => 'A dar agora e já no teu servidor';
+	@override String get failed => 'Não foi possível obter as datas';
+	@override String openDay({required Object date}) => 'Abrir a semana de ${date}';
+	@override String more({required Object n}) => 'mais ${n}';
+	@override String get credit => 'Datas de estreia do AniList';
 }
 
 // Path: liveTv
@@ -6311,6 +6367,52 @@ extension on TranslationsPtPt {
 			'alerts.notifications' => 'Notificações',
 			'alerts.setting' => 'Avisos de episódios novos',
 			'alerts.settingDescription' => 'Avisa quando uma série ou anime da tua lista tem um episódio novo',
+			'calendar.title' => 'Calendário',
+			'calendar.intro' => 'Os dias em que os episódios novos estreiam no Japão',
+			'calendar.mine' => 'Os meus animes',
+			'calendar.everything' => 'Todos os animes',
+			'calendar.week' => 'Semana',
+			'calendar.month' => 'Mês',
+			'calendar.japanTime' => 'Hora do Japão',
+			'calendar.japan' => 'Japão',
+			'calendar.myTime' => 'A minha hora',
+			'calendar.today' => 'Hoje',
+			'calendar.earlier' => 'Antes',
+			'calendar.later' => 'Depois',
+			'calendar.episode' => ({required Object n}) => 'Episódio ${n}',
+			'calendar.episodeShort' => ({required Object n}) => 'Ep. ${n}',
+			'calendar.episodes' => ({required Object a, required Object b}) => 'Episódios ${a} a ${b}',
+			'calendar.film' => 'Nos cinemas',
+			'calendar.first' => 'Primeiro episódio',
+			'calendar.last' => 'Último episódio',
+			'calendar.forYou' => ({required Object when}) => '${when} para ti',
+			'calendar.inJapan' => ({required Object when}) => '${when} no Japão',
+			'calendar.isIn' => ({required Object time}) => 'daqui a ${time}',
+			'calendar.now' => 'a qualquer momento',
+			'calendar.next' => 'Próximo episódio',
+			'calendar.nextFilm' => 'Próximo nos cinemas',
+			'calendar.onServer' => 'No servidor',
+			'calendar.notYet' => 'Ainda não está no servidor',
+			'calendar.coming' => 'Mais tarde',
+			'calendar.noDate' => 'Ainda sem data',
+			'calendar.back' => ({required Object date}) => 'Volta a ${date}',
+			'calendar.follow' => 'Seguir',
+			'calendar.following' => 'A seguir',
+			'calendar.followHint' => 'Os animes que segues ficam na tua lista para ver.',
+			'calendar.followed' => ({required Object title}) => '${title} está no teu calendário e na tua lista.',
+			'calendar.unfollowed' => ({required Object title}) => '${title} saiu do teu calendário e da tua lista.',
+			'calendar.empty' => 'Ainda não tens animes no calendário',
+			'calendar.emptyMessage' => 'Cada anime da tua lista para ver aparece aqui no dia em que estreia no Japão. Escolhe alguns entre tudo o que está a dar agora.',
+			'calendar.pick' => 'Ver todos os animes',
+			'calendar.quietWeek' => 'Nenhum dos teus animes tem episódio esta semana',
+			'calendar.earlierThisWeek' => 'Antes, nesta semana',
+			'calendar.quietToday' => 'Nenhum dos teus animes hoje',
+			'calendar.quietDay' => 'Neste dia não estreia nada',
+			'calendar.alsoOnServer' => 'A dar agora e já no teu servidor',
+			'calendar.failed' => 'Não foi possível obter as datas',
+			'calendar.openDay' => ({required Object date}) => 'Abrir a semana de ${date}',
+			'calendar.more' => ({required Object n}) => 'mais ${n}',
+			'calendar.credit' => 'Datas de estreia do AniList',
 			'liveTv.title' => 'TV em direto',
 			'liveTv.guide' => 'Guia',
 			'liveTv.noChannels' => 'Nenhum canal disponível',
@@ -6604,6 +6706,8 @@ extension on TranslationsPtPt {
 			'watchTogether.leaveRoomConfirm' => 'Pode voltar a entrar com o código da sala.',
 			'watchTogether.leave' => 'Sair',
 			'watchTogether.endRoom' => 'Encerrar sala',
+			_ => null,
+		} ?? switch (path) {
 			'watchTogether.endRoomQuestion' => 'Encerrar sala?',
 			'watchTogether.endRoomConfirm' => 'Isto encerra a sala para todos.',
 			'watchTogether.end' => 'Encerrar',
@@ -6650,8 +6754,6 @@ extension on TranslationsPtPt {
 			'watchTogether.errors.forbidden' => 'Apenas o anfitrião pode fazer isto.',
 			'watchTogether.errors.notInRoom' => 'Não está numa sala.',
 			'watchTogether.errors.alreadyInRoom' => 'Já está numa sala.',
-			_ => null,
-		} ?? switch (path) {
 			'watchTogether.errors.resumeFailed' => 'Não foi possível voltar à sala.',
 			'watchTogether.errors.unsupported' => 'O servidor de retransmissão não suporta isto.',
 			'watchTogether.errors.generic' => 'Algo correu mal. Tente novamente.',
@@ -7118,6 +7220,8 @@ extension on TranslationsPtPt {
 			'seerr.requestSubmitted' => 'Pedido enviado',
 			'seerr.requestFailed' => ({required Object error}) => 'Falha no pedido: ${error}',
 			'seerr.requestsLoadFailed' => 'Não foi possível carregar as opções de pedido',
+			_ => null,
+		} ?? switch (path) {
 			'seerr.nothingToRequest' => 'Tudo já está disponível ou foi pedido.',
 			'seerr.statusAvailable' => 'Disponível',
 			'seerr.statusPartiallyAvailable' => 'Parcialmente disponível',
@@ -7164,8 +7268,6 @@ extension on TranslationsPtPt {
 			'services.deviceCode.codeCopied' => 'Código copiado',
 			'services.oauthProxy.title' => ({required Object service}) => 'Iniciar sessão no ${service}',
 			'services.oauthProxy.body' => 'Digitalize este código QR ou abra o URL em qualquer dispositivo.',
-			_ => null,
-		} ?? switch (path) {
 			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Abrir ${service} para iniciar sessão',
 			'services.pendingAuth.copyUrl' => 'Copiar URL de acesso',
 			'services.pendingAuth.urlCopied' => 'URL copiado',

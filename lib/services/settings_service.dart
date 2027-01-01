@@ -17,6 +17,7 @@ import '../models/mpv_config_models.dart';
 import '../models/player_setting_scope.dart';
 import '../models/external_player_models.dart';
 import '../utils/language_codes.dart';
+import '../calendar/airing.dart';
 import 'base_shared_preferences_service.dart';
 import 'sensitive_prefs.dart';
 import 'device_performance.dart';
@@ -986,6 +987,14 @@ class SettingsService extends BaseSharedPreferencesService {
 
   /// Series whose missing seasons nobody wants, by their number at TMDB.
   static const seriesLeftOut = StringListPref('missing_seasons_left_out');
+
+  /// Whose clock the release calendar goes by, and whether it shows a month.
+  static const calendarClock = EnumPref<CalendarClock>(
+    'calendar_clock',
+    values: CalendarClock.values,
+    defaultValue: CalendarClock.japan,
+  );
+  static const calendarByMonth = BoolPref('calendar_by_month');
 
   static NullableStringPref recentRoomsForProfile(String profileId) {
     if (profileId.trim().isEmpty) {

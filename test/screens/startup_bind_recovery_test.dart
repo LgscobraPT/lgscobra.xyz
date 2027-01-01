@@ -127,6 +127,18 @@ void main() {
       expect(_ids(tabs), isNot(contains(NavigationTabId.settings)));
     });
 
+    test('mobile leaves the calendar to the watchlist page', () {
+      final tabs = mainScreenBottomNavigationTabs(
+        visibleTabs: allNavigationTabs,
+        isMobile: true,
+        isOffline: false,
+        currentTab: NavigationTabId.watchlist,
+      );
+
+      expect(_ids(tabs), contains(NavigationTabId.watchlist));
+      expect(_ids(tabs), isNot(contains(NavigationTabId.calendar)));
+    });
+
     test('mobile offline includes Downloads and Settings', () {
       final offlineTabs = allNavigationTabs
           .where((tab) => tab.id == NavigationTabId.downloads || tab.id == NavigationTabId.settings)
