@@ -199,13 +199,14 @@ void main() {
       await mouse.moveTo(const Offset(301, 300));
       await wait(tester, const Duration(minutes: 3));
       expect(Screensaver.isShowing, isTrue);
-      await mouse.moveTo(const Offset(303, 301));
-      await mouse.moveTo(const Offset(305, 301));
+      for (var knock = 0; knock < 8; knock++) {
+        await mouse.moveTo(Offset(303 + knock * 3, 301), timeStamp: Duration(seconds: 1 + knock * 3));
+      }
       await fade(tester);
       expect(Screensaver.isShowing, isTrue);
 
-      await mouse.moveTo(const Offset(340, 320), timeStamp: const Duration(milliseconds: 200));
-      await mouse.moveTo(const Offset(380, 340), timeStamp: const Duration(milliseconds: 220));
+      // However long it stood there before.
+      await mouse.moveTo(const Offset(380, 340), timeStamp: const Duration(seconds: 40));
       await fade(tester);
       expect(Screensaver.isShowing, isFalse);
       await mouse.removePointer();

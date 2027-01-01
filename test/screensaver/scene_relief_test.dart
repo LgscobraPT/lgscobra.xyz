@@ -60,6 +60,17 @@ void main() {
     expect(sunset.tone.b, lessThan(0.4));
   });
 
+  test('a dark picture gives way as evenly as a bright one', () {
+    Color at(int x, int y, double light) =>
+        Color.from(alpha: 1, red: light * x / width, green: light * x / width, blue: light * x / width);
+    for (final light in [0.25, 1.0]) {
+      final relief = SceneRelief.fromPixels(picture((x, y) => at(x, y, light)));
+      expect(relief.turn.reduce((a, b) => a + b) / SceneRelief.points, closeTo(0.5, 0.02));
+      expect(relief.turn[2], lessThan(0.3));
+      expect(relief.turn[SceneRelief.across - 2], greaterThan(0.7));
+    }
+  });
+
   test('one plain colour moves as one piece', () {
     final plain = SceneRelief.fromPixels(picture((_, _) => const Color(0xFF000000)));
     // The ground still is a little nearer, but nothing breaks.

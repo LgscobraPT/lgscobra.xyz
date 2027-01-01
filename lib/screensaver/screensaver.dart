@@ -109,8 +109,11 @@ class _ScreensaverState extends State<Screensaver> with TickerProviderStateMixin
   MediaItem? _left;
 
   final Set<PhysicalKeyboardKey> _kept = {};
+
+  /// Where the mouse is, since when, and where it stood before it moved.
   Offset? _mouse;
   Duration _mouseAt = Duration.zero;
+  Offset? _stood;
 
   @override
   void initState() {
@@ -190,7 +193,7 @@ class _ScreensaverState extends State<Screensaver> with TickerProviderStateMixin
       _showing = true;
       _resting = false;
       _left = null;
-      _mouse = null;
+      _mouse = _stood = null;
     });
     _takeScreen();
     _checks = Timer.periodic(_check, (_) {
@@ -374,14 +377,12 @@ class _ScreensaverState extends State<Screensaver> with TickerProviderStateMixin
   bool _onSimulatedKey(KeyEvent event) => _onKey(event) == KeyEventResult.handled;
 
   void _onHover(PointerHoverEvent event) {
-    final from = _mouse;
-    final rested = event.timeStamp - _mouseAt > _nudgeWithin;
+    final last = _mouse;
+    if (_stood == null || event.timeStamp - _mouseAt > _nudgeWithin) _stood = last;
+    _mouse = event.position;
     _mouseAt = event.timeStamp;
-    if (from == null || rested) {
-      _mouse = event.position;
-    } else if ((event.position - from).distance > _nudge) {
-      _wake();
-    }
+    final stood = _stood ??= event.position;
+    if ((event.position - stood).distance > _nudge) _wake();
   }
 
   void _onDown(PointerDownEvent event) {

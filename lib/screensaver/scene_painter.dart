@@ -90,9 +90,9 @@ class ScenePainter extends CustomPainter {
       for (var column = 0; column <= SceneRelief.across; column++, i++) {
         looks[i * 2] = image.width * column / SceneRelief.across;
         looks[i * 2 + 1] = y;
-        final light = relief.light[i];
+        final turn = relief.turn[i];
         // What is bright goes ahead when it comes and stays behind when it goes.
-        final shown = _eased(appeared * 1.7 - 0.7 * (1 - light)) * (1 - _eased(left * 1.7 - 0.7 * light));
+        final shown = _eased(appeared * 1.7 - 0.7 * (1 - turn)) * (1 - _eased(left * 1.7 - 0.7 * turn));
         final grey = (shown * brightness * 255).round();
         shades[i] = 0xFF000000 | grey << 16 | grey << 8 | grey;
       }

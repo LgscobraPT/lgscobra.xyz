@@ -13,12 +13,13 @@ import 'package:flutter/painting.dart';
 /// ground at the bottom; sky, walls and blurred backgrounds are far. It is only
 /// used for a few pixels of movement, for which a good guess will do.
 class SceneRelief {
-  SceneRelief._(this.near, this.light, this.focus, this.tone);
+  SceneRelief._(this.near, this.light, this.turn, this.focus, this.tone);
 
   /// Nothing known: the picture moves as one piece.
   SceneRelief.flat()
     : near = Float32List(points),
       light = Float32List(points)..fillRange(0, points, 0.5),
+      turn = Float32List(points)..fillRange(0, points, 0.5),
       focus = const Offset(0.5, 0.45),
       tone = const Color(0xFFFFFFFF);
 
@@ -37,6 +38,11 @@ class SceneRelief {
 
   /// How bright it is there, from 0 to 1.
   final Float32List light;
+
+  /// The same, measured by this picture alone: from 0 for its darkest places to
+  /// 1 for its brightest, 0.5 being the middle. So that a dark picture becomes
+  /// another one as evenly as a bright one.
+  final Float32List turn;
 
   /// Where whatever the picture is about stands, from 0 to 1 both ways.
   final Offset focus;
@@ -139,10 +145,18 @@ class SceneRelief {
         shine[i] = _at(lights, x, y).clamp(0.0, 1.0);
       }
     }
+    final usual = shine.reduce((a, b) => a + b) / points;
+    final spread = math.sqrt(shine.fold(0.0, (sum, light) => sum + (light - usual) * (light - usual)) / points);
+    final turn = Float32List(points);
+    for (var i = 0; i < points; i++) {
+      turn[i] = (0.5 + (shine[i] - usual) / (4 * math.max(spread, 0.06))).clamp(0.0, 1.0);
+    }
+
     final strongest = math.max(1e-6, math.max(red, math.max(green, blue)));
     return SceneRelief._(
       net,
       shine,
+      turn,
       Offset((sumX / weight).clamp(0.2, 0.8), (sumY / weight).clamp(0.25, 0.65)),
       Color.from(alpha: 1, red: red / strongest, green: green / strongest, blue: blue / strongest),
     );
