@@ -108,6 +108,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$badges$pt badges = Translations$badges$pt.internal(_root);
 	@override late final Translations$opening$pt opening = Translations$opening$pt.internal(_root);
 	@override late final Translations$handoff$pt handoff = Translations$handoff$pt.internal(_root);
+	@override late final Translations$night$pt night = Translations$night$pt.internal(_root);
 }
 
 // Path: cinema
@@ -3141,6 +3142,27 @@ class Translations$handoff$pt extends Translations$handoff$en {
 	@override String get setting => 'Continuar de outro aparelho';
 	@override String get settingDescription => 'Pare em um aparelho, e o próximo que você abrir oferece continuar no mesmo segundo.';
 	@override late final Translations$handoff$where$pt where = Translations$handoff$where$pt.internal(_root);
+}
+
+// Path: night
+class Translations$night$pt extends Translations$night$en {
+	Translations$night$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get stillThere => 'Ainda está aí?';
+	@override String finishAt({required Object time}) => 'Você termina às ${time}';
+	@override String get sleep => 'Vou dormir';
+	@override String pausedAt({required Object time}) => 'Em pausa desde as ${time}';
+	@override String get title => 'Você dormiu?';
+	@override String hint({required Object time}) => 'Às ${time} você ainda estava aqui. Escolha a última cena de que se lembra, e tudo o que vem depois volta a ficar como não assistido.';
+	@override String hintOne({required Object time}) => 'Às ${time} você ainda estava aqui. Escolha a última cena de que se lembra.';
+	@override String around({required Object time}) => 'por volta das ${time}';
+	@override String get fromHere => 'Assistir daqui';
+	@override String get awake => 'Não dormi';
+	@override String get setting => 'Perceber quando eu dormir';
+	@override String get settingDescription => 'Se ninguém mexer em nada por alguns episódios à noite, ele pausa e ajuda você a encontrar a última cena de que se lembra.';
 }
 
 // Path: appIcon.names
@@ -7330,6 +7352,18 @@ extension on TranslationsPt {
 			'handoff.where.otherTv' => 'na outra TV',
 			'handoff.where.otherPc' => 'no outro PC',
 			'handoff.where.otherMac' => 'no outro Mac',
+			'night.stillThere' => 'Ainda está aí?',
+			'night.finishAt' => ({required Object time}) => 'Você termina às ${time}',
+			'night.sleep' => 'Vou dormir',
+			'night.pausedAt' => ({required Object time}) => 'Em pausa desde as ${time}',
+			'night.title' => 'Você dormiu?',
+			'night.hint' => ({required Object time}) => 'Às ${time} você ainda estava aqui. Escolha a última cena de que se lembra, e tudo o que vem depois volta a ficar como não assistido.',
+			'night.hintOne' => ({required Object time}) => 'Às ${time} você ainda estava aqui. Escolha a última cena de que se lembra.',
+			'night.around' => ({required Object time}) => 'por volta das ${time}',
+			'night.fromHere' => 'Assistir daqui',
+			'night.awake' => 'Não dormi',
+			'night.setting' => 'Perceber quando eu dormir',
+			'night.settingDescription' => 'Se ninguém mexer em nada por alguns episódios à noite, ele pausa e ajuda você a encontrar a última cena de que se lembra.',
 			_ => null,
 		};
 	}

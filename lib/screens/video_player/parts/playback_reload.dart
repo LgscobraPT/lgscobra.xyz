@@ -552,6 +552,7 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
         VideoPlayerScreenState._activeRouteGuard.update(this, targetLaunchIdentity);
         _unfocusPlayNextPrompt();
         _episode.showPlayNextDialog = false;
+        _episode.asksIfAwake = false;
         _episode.autoPlayTimer?.cancel();
         _firstFrame.resetUiForOpen();
 

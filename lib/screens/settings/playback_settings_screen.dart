@@ -340,6 +340,12 @@ class PlaybackSettingsScreen extends StatelessWidget {
         labelText: t.settings.secondsLabel,
         suffixText: t.settings.secondsShort,
       ),
+      SettingSwitchTile(
+        pref: SettingsService.noticeSleep,
+        icon: Symbols.bedtime_rounded,
+        title: t.night.setting,
+        subtitle: t.night.settingDescription,
+      ),
       SettingSelectionTile<SkipMarkerMode>(
         pref: SettingsService.skipIntroMode,
         icon: Symbols.fast_forward_rounded,

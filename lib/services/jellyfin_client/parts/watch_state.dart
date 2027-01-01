@@ -46,6 +46,31 @@ mixin _JellyfinWatchStateMethods on _JellyfinClientInternals {
     throwIfHttpError(response);
   }
 
+  /// Puts [item] back to [position], as if it had been stopped there just now.
+  /// Unless [watched], it counts as not seen to the end.
+  Future<void> putBack(MediaItem item, Duration position, {bool watched = false}) async {
+    if (ViewerHistory.active case final own?) {
+      return own.putBack(
+        item.id,
+        position: position,
+        played: watched,
+        seriesId: item.grandparentId,
+        seasonId: item.parentId,
+      );
+    }
+    final response = await _http.post(
+      paths.userItemData(item.id),
+      queryParameters: {'userId': connection.userId},
+      body: {
+        'PlaybackPositionTicks': msToJellyfinTicks(position.inMilliseconds),
+        'Played': watched,
+        // What "Continue watching" goes by.
+        'LastPlayedDate': DateTime.now().toUtc().toIso8601String(),
+      },
+    );
+    throwIfHttpError(response);
+  }
+
   /// Hide [item] from Continue Watching while keeping its resume position.
   ///
   /// Emby-only. `POST /Users/{uid}/Items/{id}/HideFromResume?Hide=true` drops

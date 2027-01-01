@@ -3,6 +3,7 @@ part of '../../video_player_screen.dart';
 extension _VideoPlayerPlaybackPromptMethods on VideoPlayerScreenState {
   void _onVideoCompleted(bool completed, {bool skipAutoPlayCountdown = false}) async {
     if (!completed) return;
+    if (_isNightOpen) return;
     // Live TV streams are continuous — ignore transient EOF events while an
     // HLS playlist refreshes or crosses a discontinuity.
     if (widget.isLive) {
@@ -111,6 +112,12 @@ extension _VideoPlayerPlaybackPromptMethods on VideoPlayerScreenState {
       final autoPlayEnabled = !serverStopped && settings.read(SettingsService.autoPlayNextEpisode);
       final countdownSeconds = settings.read(SettingsService.playNextCountdown);
 
+      if (autoPlayEnabled && _looksAsleep(settings)) {
+        _logVideoCompleted('action=presentNext asksIfAwake');
+        _askIfAwake(isKeyboardMode: isKeyboardMode);
+        return;
+      }
+
       // Straight into the next episode, no prompt: auto-play with nothing to
       // count down — a zero countdown (#1827), or PiP, where nobody can answer
       // the prompt. With auto-play off, PiP takes the prompt below; it stays
@@ -142,7 +149,11 @@ extension _VideoPlayerPlaybackPromptMethods on VideoPlayerScreenState {
     } else if (navigationAction == CompletionNavigationAction.exit && !_episode.completionLatch.triggered) {
       _logVideoCompleted('action=exit');
       _episode.completionLatch.latch();
-      unawaited(_leaveAtEnd());
+      if (_looksAsleep(SettingsService.instance)) {
+        _askIfAwakeAtTheEnd();
+      } else {
+        unawaited(_leaveAtEnd());
+      }
     } else {
       _logVideoCompleted('action=${navigationAction.name} latched');
     }
@@ -193,11 +204,16 @@ extension _VideoPlayerPlaybackPromptMethods on VideoPlayerScreenState {
       // would start the next episode behind the viewer's back; the countdown
       // holds until they return.
       if (_playNextPromptOutOfSight()) return;
+      if (_episode.asksIfAwake) _checkComputer();
       final nextCountdown = _episode.autoPlayCountdown.value - 1;
       _episode.autoPlayCountdown.value = nextCountdown;
       if (nextCountdown <= 0) {
         timer.cancel();
-        _playNext();
+        if (_episode.asksIfAwake) {
+          unawaited(_fallAsleep());
+        } else {
+          _playNext();
+        }
       }
     });
   }
@@ -331,6 +347,7 @@ extension _VideoPlayerPlaybackPromptMethods on VideoPlayerScreenState {
     // seeks back clear of the end region (see the position listener) or new media loads.
     _setPlayerState(() {
       _episode.showPlayNextDialog = false;
+      _episode.asksIfAwake = false;
     });
   }
 
@@ -378,6 +395,8 @@ extension _VideoPlayerPlaybackPromptMethods on VideoPlayerScreenState {
         timer.cancel();
         return;
       }
+      if (_endAsksIfAwake) _checkComputer();
+      if (!timer.isActive) return;
       final nextCountdown = _stillWatchingCountdown.value - 1;
       _stillWatchingCountdown.value = nextCountdown;
       if (nextCountdown <= 0) {
@@ -389,6 +408,10 @@ extension _VideoPlayerPlaybackPromptMethods on VideoPlayerScreenState {
 
   void _onStillWatchingTimeout() {
     _unfocusStillWatchingPrompt();
+    if (_endAsksIfAwake) {
+      unawaited(_fallAsleep());
+      return;
+    }
     final currentPlayer = player;
     if (currentPlayer != null) {
       _dispatchPlaybackIntent(_pauseWithPlaybackIntent(currentPlayer), source: 'Still watching');
@@ -396,6 +419,7 @@ extension _VideoPlayerPlaybackPromptMethods on VideoPlayerScreenState {
     _setPlayerState(() {
       _showStillWatchingPrompt = false;
     });
+    if (_sleptThroughTimer(SettingsService.instance)) unawaited(_fallAsleep());
   }
 
   void _onStillWatchingContinue() {

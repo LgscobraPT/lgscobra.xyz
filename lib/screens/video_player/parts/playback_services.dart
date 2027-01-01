@@ -317,6 +317,7 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
           countdownActive: _episode.autoPlayTimer?.isActive == true,
         );
         if (_endsOnWhatNext()) _filmEnding.onPosition(_currentMetadata, position, duration);
+        _followTheNight(activePlayer, position);
       }),
     );
   }
@@ -638,6 +639,9 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
           appLogger.d('Media control: ${event.runtimeType} ignored while Android TV background-suspended');
           return;
         }
+        // Headphones or a keyboard's play button: somebody is there.
+        if (_isNightOpen) return;
+        _onSignOfLife();
 
         if (_isAppleAudioSessionEvent(event)) {
           unawaited(_handleAppleAudioSessionEvent(event));

@@ -3393,5 +3393,19 @@
       "otherPc": "no outro PC",
       "otherMac": "no outro Mac"
     }
+  },
+  "night": {
+    "stillThere": "Ainda estás aí?",
+    "finishAt": "Acabas às ${time}",
+    "sleep": "Vou dormir",
+    "pausedAt": "Em pausa desde as ${time}",
+    "title": "Adormeceste?",
+    "hint": "Às ${time} ainda cá estavas. Escolhe a última cena de que te lembras, e tudo o que vem depois volta a ficar por ver.",
+    "hintOne": "Às ${time} ainda cá estavas. Escolhe a última cena de que te lembras.",
+    "around": "por volta das ${time}",
+    "fromHere": "Ver a partir daqui",
+    "awake": "Não adormeci",
+    "setting": "Reparar quando adormeço",
+    "settingDescription": "Se ninguém mexer em nada durante alguns episódios à noite, para e ajuda-te a encontrar a última cena de que te lembras."
   }
 }

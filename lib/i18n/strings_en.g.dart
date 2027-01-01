@@ -112,6 +112,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$badges$en badges = Translations$badges$en.internal(_root);
 	late final Translations$opening$en opening = Translations$opening$en.internal(_root);
 	late final Translations$handoff$en handoff = Translations$handoff$en.internal(_root);
+	late final Translations$night$en night = Translations$night$en.internal(_root);
 }
 
 // Path: cinema
@@ -7937,6 +7938,51 @@ class Translations$handoff$en {
 	late final Translations$handoff$where$en where = Translations$handoff$where$en.internal(_root);
 }
 
+// Path: night
+class Translations$night$en {
+	Translations$night$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Still there?'
+	String get stillThere => 'Still there?';
+
+	/// en: 'You'd finish at ${time}'
+	String finishAt({required Object time}) => 'You\'d finish at ${time}';
+
+	/// en: 'Go to sleep'
+	String get sleep => 'Go to sleep';
+
+	/// en: 'Paused at ${time}'
+	String pausedAt({required Object time}) => 'Paused at ${time}';
+
+	/// en: 'Did you fall asleep?'
+	String get title => 'Did you fall asleep?';
+
+	/// en: 'You were still here at ${time}. Pick the last scene you remember, and everything after it goes back to unwatched.'
+	String hint({required Object time}) => 'You were still here at ${time}. Pick the last scene you remember, and everything after it goes back to unwatched.';
+
+	/// en: 'You were still here at ${time}. Pick the last scene you remember.'
+	String hintOne({required Object time}) => 'You were still here at ${time}. Pick the last scene you remember.';
+
+	/// en: 'around ${time}'
+	String around({required Object time}) => 'around ${time}';
+
+	/// en: 'Watch from here'
+	String get fromHere => 'Watch from here';
+
+	/// en: 'I was awake'
+	String get awake => 'I was awake';
+
+	/// en: 'Notice when I fall asleep'
+	String get setting => 'Notice when I fall asleep';
+
+	/// en: 'When nobody touches anything for a few episodes at night, it pauses and helps you find the last scene you remember.'
+	String get settingDescription => 'When nobody touches anything for a few episodes at night, it pauses and helps you find the last scene you remember.';
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$en {
 	Translations$appIcon$names$en.internal(this._root);
@@ -13515,6 +13561,18 @@ extension on Translations {
 			'handoff.where.otherTv' => 'on the other TV',
 			'handoff.where.otherPc' => 'on your other PC',
 			'handoff.where.otherMac' => 'on your other Mac',
+			'night.stillThere' => 'Still there?',
+			'night.finishAt' => ({required Object time}) => 'You\'d finish at ${time}',
+			'night.sleep' => 'Go to sleep',
+			'night.pausedAt' => ({required Object time}) => 'Paused at ${time}',
+			'night.title' => 'Did you fall asleep?',
+			'night.hint' => ({required Object time}) => 'You were still here at ${time}. Pick the last scene you remember, and everything after it goes back to unwatched.',
+			'night.hintOne' => ({required Object time}) => 'You were still here at ${time}. Pick the last scene you remember.',
+			'night.around' => ({required Object time}) => 'around ${time}',
+			'night.fromHere' => 'Watch from here',
+			'night.awake' => 'I was awake',
+			'night.setting' => 'Notice when I fall asleep',
+			'night.settingDescription' => 'When nobody touches anything for a few episodes at night, it pauses and helps you find the last scene you remember.',
 			_ => null,
 		};
 	}

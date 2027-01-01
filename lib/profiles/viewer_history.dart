@@ -186,6 +186,12 @@ class ViewerHistory {
     _put(itemId, positionMs: 0, played: played, pushIn: _pushAfterMark);
   }
 
+  /// The viewer goes back to [position], however far it was played.
+  void putBack(String itemId, {required Duration position, required bool played, String? seriesId, String? seasonId}) {
+    if (seriesId != null || seasonId != null) _remember(itemId, seriesId, seasonId);
+    _put(itemId, positionMs: position.inMilliseconds, played: played, pushIn: _pushAfterMark);
+  }
+
   void _put(
     String itemId, {
     required int positionMs,

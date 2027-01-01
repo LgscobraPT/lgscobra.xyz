@@ -2,6 +2,7 @@ import 'dart:async';
 import '../services/playback_launch_observer.dart';
 import '../media/ids.dart';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
@@ -155,6 +156,13 @@ import '../watch_together/services/player_adapter.dart';
 import '../watchlist/library_titles.dart';
 import '../watchlist/watchlist.dart';
 import '../providers/watch_state_store.dart';
+import '../widgets/video_controls/pause_screen/pause_evening.dart';
+import '../night/computer_idle.dart';
+import '../night/night_page.dart';
+import '../night/night_pictures.dart';
+import '../night/night_repair.dart';
+import '../night/night_watch.dart';
+import '../night/signs_of_life.dart';
 import '../what_next/next_film_finder.dart';
 import '../what_next/what_next.dart';
 import '../utils/error_message_utils.dart';
@@ -167,6 +175,7 @@ part 'video_player/parts/errors.dart';
 part 'video_player/parts/film_ending.dart';
 part 'video_player/parts/lifecycle.dart';
 part 'video_player/parts/live_tv.dart';
+part 'video_player/parts/night.dart';
 part 'video_player/parts/pause_screen.dart';
 part 'video_player/parts/pip.dart';
 part 'video_player/parts/playback_open.dart';
@@ -720,7 +729,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     final failed = _hasFatalPlaybackError || _playerInitializationError != null;
     final blocker = !automotivePlaybackAllowedNow()
         ? 'automotiveRestricted'
-        : (_showStillWatchingPrompt || _episode.showPlayNextDialog)
+        : (_showStillWatchingPrompt || _episode.showPlayNextDialog || _isNightOpen)
         ? 'confirmationRequired'
         : widget.launchObserver?.blocker;
     // An EOF the screen is already acting on — resolving the adjacent
@@ -982,6 +991,16 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   String? _castOf;
   bool _castAsked = false;
   Timer? _castTimer;
+
+  // What plays while nobody touches anything.
+  final NightWatch _night = NightWatch();
+  late final SignsOfLife _signsOfLife;
+
+  /// The dark page that waits for somebody to come back.
+  bool _isNightOpen = false;
+
+  /// "Still watching?" stands for the end of the last episode.
+  bool _endAsksIfAwake = false;
 
   late final VisualEffectsController _visualEffects = VisualEffectsController(
     player: () => player,
@@ -1604,6 +1623,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _companionRemote.bind();
     _setupAppleTvRemotePlaybackActions();
 
+    _signsOfLife = SignsOfLife(_onSignOfLife);
     _sleepTimerSubscription = SleepTimerService().onPrompt.listen((_) {
       if (mounted) _showStillWatchingDialog();
     });
@@ -2562,6 +2582,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _firstFrame.dispose();
     _isExiting.dispose();
     _castTimer?.cancel();
+    _signsOfLife.dispose();
     _pauseScreen.dispose();
     _chromeController.dispose();
     _toastController.dispose();

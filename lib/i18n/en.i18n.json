@@ -3393,5 +3393,19 @@
       "otherPc": "on your other PC",
       "otherMac": "on your other Mac"
     }
+  },
+  "night": {
+    "stillThere": "Still there?",
+    "finishAt": "You'd finish at ${time}",
+    "sleep": "Go to sleep",
+    "pausedAt": "Paused at ${time}",
+    "title": "Did you fall asleep?",
+    "hint": "You were still here at ${time}. Pick the last scene you remember, and everything after it goes back to unwatched.",
+    "hintOne": "You were still here at ${time}. Pick the last scene you remember.",
+    "around": "around ${time}",
+    "fromHere": "Watch from here",
+    "awake": "I was awake",
+    "setting": "Notice when I fall asleep",
+    "settingDescription": "When nobody touches anything for a few episodes at night, it pauses and helps you find the last scene you remember."
   }
 }

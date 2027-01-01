@@ -43,6 +43,7 @@ extension _VideoPlayerPauseScreen on VideoPlayerScreenState {
         (state.duration <= Duration.zero || state.duration - state.position > _end) &&
         !_episode.showPlayNextDialog &&
         !_showStillWatchingPrompt &&
+        !_isNightOpen &&
         !_chromeController.contentStripVisible &&
         !_chromeController.isHeld(PlayerChromeHold.card) &&
         !PipService().isPipActive.value;
