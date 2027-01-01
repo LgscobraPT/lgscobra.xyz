@@ -265,6 +265,12 @@ class ServerLimitPlexClient with PlaybackReportRecorder implements MediaServerCl
   /// The intros and credits of whatever is played.
   List<MediaMarker> markers = const [];
 
+  /// What was marked as not watched, by id.
+  final List<String> unwatched = [];
+
+  @override
+  Future<void> markUnwatched(MediaItem item) async => unwatched.add(item.id);
+
   @override
   Future<MediaItem?> fetchItem(String id) async => items[id];
 

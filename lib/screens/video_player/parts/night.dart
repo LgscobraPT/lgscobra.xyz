@@ -30,7 +30,7 @@ extension _VideoPlayerNightMethods on VideoPlayerScreenState {
   void _checkComputer() {
     final idle = computerIdle();
     if (idle == null || idle + _inexact >= _night.sinceLastSign) return;
-    _night.sign(DateTime.now().subtract(idle));
+    _night.sign(clock.now().subtract(idle));
     _answerIfAsked();
   }
 
@@ -106,7 +106,7 @@ extension _VideoPlayerNightMethods on VideoPlayerScreenState {
   ({DateTime finish, Duration? past})? _lateFinishOfNext() {
     final length = _episode.next?.durationMs;
     if (length == null || _watchTogetherRoom() != null) return null;
-    final now = DateTime.now();
+    final now = clock.now();
     final rate = player?.state.rate ?? 1;
     final duration = Duration(milliseconds: length ~/ (rate > 0 ? rate : 1));
     final stop = PauseEvening.hourNear(now, SettingsService.instance.read(SettingsService.pauseStopAt));

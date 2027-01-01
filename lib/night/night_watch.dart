@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 
 import '../media/media_item.dart';
@@ -76,7 +77,7 @@ class Night {
 
 /// Remembers what plays while nobody touches anything.
 class NightWatch {
-  NightWatch({DateTime Function()? now}) : _now = now ?? DateTime.now {
+  NightWatch({DateTime Function()? now}) : _now = now ?? (() => clock.now()) {
     _lastSign = _now();
   }
 

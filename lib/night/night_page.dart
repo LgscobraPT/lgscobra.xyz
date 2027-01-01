@@ -485,7 +485,7 @@ class _NightPageState extends State<NightPage> with TickerProviderStateMixin, Wi
         // What the words, the line and the buttons need below and above it.
         final height = math.max(140.0, size.height - (narrow ? 470 : 400));
         final picture = math.min(height * ratio, narrow ? size.width * 0.76 : (size.width * 0.42).clamp(340.0, 620.0));
-        return Column(
+        final page = Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Padding(
@@ -513,6 +513,13 @@ class _NightPageState extends State<NightPage> with TickerProviderStateMixin, Wi
               ),
             ),
           ],
+        );
+        // Large letters on a small phone.
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: size.height),
+            child: page,
+          ),
         );
       },
     );
