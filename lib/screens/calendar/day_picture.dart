@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../calendar/airing.dart';
 import '../../services/device_performance.dart';
 import '../../theme/mono_motion.dart';
+import '../../theme/mono_tokens.dart';
 import '../../utils/media_image_helper.dart';
 import '../../widgets/home_stage.dart';
 import '../../widgets/optimized_media_image.dart';
@@ -217,6 +218,54 @@ class CoverImage extends StatelessWidget {
       errorWidget: (_, _, _) => const SizedBox.expand(),
     ),
   );
+}
+
+/// A cover in a wide box. As wide as the box it would be cut down to a chest or
+/// a pair of legs, so it stands to the right, [inset] from the edge, and comes
+/// out of its own colour.
+class CoverAside extends StatelessWidget {
+  const CoverAside({super.key, required this.anime, required this.width, required this.height, this.inset = 0});
+
+  final CalendarAnime anime;
+  final double width;
+  final double height;
+  final double inset;
+
+  @override
+  Widget build(BuildContext context) {
+    final part = height * 1.1;
+    if (width < part * 1.2) return CoverImage(cover: anime.cover, width: width, height: height);
+    final bg = tokens(context).bg;
+    final color = Color(0xFF000000 | (anime.color ?? 0));
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            for (final much in const [0.14, 0.5]) Color.lerp(bg, color, anime.color == null ? 0 : much)!,
+          ],
+        ),
+      ),
+      child: Stack(
+        children: [
+          AnimatedPositioned(
+            duration: MonoMotion.shape(context),
+            curve: MonoMotion.emphasized,
+            right: inset,
+            width: part,
+            height: height,
+            child: ShaderMask(
+              blendMode: BlendMode.dstIn,
+              shaderCallback: (bounds) => const LinearGradient(
+                colors: [Colors.transparent, Colors.black],
+                stops: [0, 0.55],
+              ).createShader(bounds),
+              child: CoverImage(cover: anime.cover, width: part, height: height),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _Scene extends StatelessWidget {

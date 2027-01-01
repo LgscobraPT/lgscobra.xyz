@@ -369,31 +369,6 @@ class _DayState extends State<_Day> {
     if (scene != null) {
       return SceneImage(scene: scene, width: width, height: height, onLost: () => widget.scenes.lost(anime));
     }
-    // As wide as the day it would be cut down to a chest or a pair of legs: it
-    // stands to the right, and comes out of its own colour.
-    final wide = height * 1.1;
-    if (width < wide * 1.2) return CoverImage(cover: anime.cover, width: width, height: height);
-    final bg = tokens(context).bg;
-    final color = anime.color;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: color == null
-              ? [bg, bg]
-              : [
-                  for (final much in const [0.14, 0.5]) Color.lerp(bg, Color(0xFF000000 | color), much)!,
-                ],
-        ),
-      ),
-      child: Align(
-        alignment: Alignment.centerRight,
-        child: ShaderMask(
-          blendMode: BlendMode.dstIn,
-          shaderCallback: (bounds) =>
-              const LinearGradient(colors: [Colors.transparent, Colors.black], stops: [0, 0.55]).createShader(bounds),
-          child: CoverImage(cover: anime.cover, width: wide, height: height),
-        ),
-      ),
-    );
+    return CoverAside(anime: anime, width: width, height: height);
   }
 }

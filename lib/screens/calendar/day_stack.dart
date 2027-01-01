@@ -6,14 +6,15 @@ import '../../focus/focusable_wrapper.dart';
 import '../../i18n/strings.g.dart';
 import '../../theme/mono_motion.dart';
 import '../../theme/mono_tokens.dart';
-import '../../utils/media_image_helper.dart';
-import '../../widgets/optimized_media_image.dart';
 import 'airing_cards.dart';
 import 'anime_scenes.dart';
 import 'calendar_words.dart';
 import 'day_picture.dart';
 import 'day_schedule.dart';
 import 'week_wall.dart';
+
+/// How far from the left the picture of a closed day begins.
+const _aside = 0.34;
 
 /// The week from top to bottom, for narrow windows: each day a strip of its
 /// picture, and the one that was tapped open. Days with nothing are left out,
@@ -143,8 +144,8 @@ class _DayStackState extends State<DayStack> {
                 AnimatedPositioned(
                   duration: change,
                   curve: MonoMotion.emphasized,
-                  left: isOpen ? 0 : width * 0.34,
-                  top: isOpen ? 0 : (closed - picture) * 0.3,
+                  left: isOpen ? 0 : width * _aside,
+                  top: isOpen ? 0 : (closed - picture) / 2,
                   width: width,
                   height: picture,
                   child: AnimatedOpacity(
@@ -314,7 +315,8 @@ class _Picture extends StatelessWidget {
               ],
               stops: const [0, 0.5, 1],
             ).createShader(bounds),
-            child: child,
+            // Between two pixels the mask would leave a thin line.
+            child: Padding(padding: const EdgeInsets.only(bottom: 1), child: child),
           ),
           child: AnimatedSwitcher(
             duration: MonoMotion.shape(context),
@@ -327,15 +329,13 @@ class _Picture extends StatelessWidget {
                     height: size.height,
                     onLost: () => scenes.lost(anime),
                   )
-                : OptimizedMediaImage(
+                : CoverAside(
                     key: ValueKey(-anime.id),
-                    imagePath: anime.banner ?? anime.cover,
+                    anime: anime,
                     width: size.width,
                     height: size.height,
-                    imageType: ImageType.art,
-                    alignment: anime.banner == null ? const Alignment(0, -0.5) : Alignment.center,
-                    placeholder: (_, _) => const SizedBox.expand(),
-                    errorWidget: (_, _, _) => const SizedBox.expand(),
+                    // A closed day shows no more than the left of it.
+                    inset: open ? 0 : size.width * _aside,
                   ),
           ),
         );
