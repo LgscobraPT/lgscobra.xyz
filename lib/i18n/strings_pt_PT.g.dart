@@ -1996,7 +1996,6 @@ class _Translations$calendar$pt_PT extends Translations$calendar$pt {
 	@override String get week => 'Semana';
 	@override String get month => 'Mês';
 	@override String get japanTime => 'Hora do Japão';
-	@override String get japan => 'Japão';
 	@override String get myTime => 'A minha hora';
 	@override String get today => 'Hoje';
 	@override String get earlier => 'Antes';
@@ -6722,7 +6721,6 @@ extension on TranslationsPtPt {
 			'calendar.week' => 'Semana',
 			'calendar.month' => 'Mês',
 			'calendar.japanTime' => 'Hora do Japão',
-			'calendar.japan' => 'Japão',
 			'calendar.myTime' => 'A minha hora',
 			'calendar.today' => 'Hoje',
 			'calendar.earlier' => 'Antes',
@@ -7016,9 +7014,9 @@ extension on TranslationsPtPt {
 			'watchTogether.joinCurrentPlayback' => 'Entrar na reprodução atual',
 			'watchTogether.joinCurrentPlaybackDescription' => 'Voltar ao conteúdo que o anfitrião está a ver agora',
 			'watchTogether.stopMedia' => 'Parar o vídeo para todos',
+			'watchTogether.syncOffset' => 'Ajuste de sincronização',
 			_ => null,
 		} ?? switch (path) {
-			'watchTogether.syncOffset' => 'Ajuste de sincronização',
 			'watchTogether.syncOffsetDescription' => 'Ajuste o seu vídeo se estiver adiantado ou atrasado em relação à sala.',
 			'watchTogether.offsetHint' => ({required Object difference}) => 'A sua cópia é ${difference} que o vídeo da sala.',
 			'watchTogether.applyDifference' => ({required Object offset}) => 'Usar ${offset}',
@@ -7530,9 +7528,9 @@ extension on TranslationsPtPt {
 			'metadataEdit.label' => 'Etiqueta',
 			'metadataEdit.quickTag' => 'Tag rápida...',
 			'matchScreen.match' => 'Associar...',
+			'matchScreen.fixMatch' => 'Corrigir correspondência...',
 			_ => null,
 		} ?? switch (path) {
-			'matchScreen.fixMatch' => 'Corrigir correspondência...',
 			'matchScreen.unmatch' => 'Desassociar',
 			'matchScreen.unmatchConfirm' => 'Limpar esta correspondência? O Plex tratará o item como sem correspondência até voltar a ser associado.',
 			'matchScreen.unmatchSuccess' => 'Item desassociado',
@@ -8044,9 +8042,9 @@ extension on TranslationsPtPt {
 			'trackHabits.needs' => ({required Object setting}) => 'Espera enquanto “${setting}” estiver desligado.',
 			'trackHabits.waitsFor' => ({required Object setting}) => 'Espera enquanto “${setting}” estiver ligado.',
 			'trackHabits.kinds.anime' => 'Anime',
+			'trackHabits.kinds.animation' => 'Animação',
 			_ => null,
 		} ?? switch (path) {
-			'trackHabits.kinds.animation' => 'Animação',
 			'trackHabits.kinds.movie' => 'Filmes',
 			'trackHabits.kinds.series' => 'Séries',
 			'trackHabits.everyOne.anime' => 'Começar todo o anime assim',

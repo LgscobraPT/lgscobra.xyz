@@ -1886,7 +1886,6 @@ class Translations$calendar$pt extends Translations$calendar$en {
 	@override String get week => 'Semana';
 	@override String get month => 'Mês';
 	@override String get japanTime => 'Hora do Japão';
-	@override String get japan => 'Japão';
 	@override String get myTime => 'Minha hora';
 	@override String get today => 'Hoje';
 	@override String get earlier => 'Antes';
@@ -6506,7 +6505,6 @@ extension on TranslationsPt {
 			'calendar.week' => 'Semana',
 			'calendar.month' => 'Mês',
 			'calendar.japanTime' => 'Hora do Japão',
-			'calendar.japan' => 'Japão',
 			'calendar.myTime' => 'Minha hora',
 			'calendar.today' => 'Hoje',
 			'calendar.earlier' => 'Antes',
@@ -6877,9 +6875,9 @@ extension on TranslationsPt {
 			'watchTogether.errors.roomFull' => 'Essa sala está cheia.',
 			'watchTogether.errors.roomLocked' => 'O anfitrião bloqueou essa sala.',
 			'watchTogether.errors.relayFull' => 'O Assistir Juntos está sobrecarregado no momento. Tente novamente mais tarde.',
+			'watchTogether.errors.unreachable' => 'Não foi possível acessar o servidor de retransmissão do Assistir Juntos. Verifique sua conexão.',
 			_ => null,
 		} ?? switch (path) {
-			'watchTogether.errors.unreachable' => 'Não foi possível acessar o servidor de retransmissão do Assistir Juntos. Verifique sua conexão.',
 			'watchTogether.errors.rateLimited' => 'Muitas tentativas. Aguarde um momento e tente novamente.',
 			'watchTogether.errors.clientBlocked' => 'Esta versão do lgscobra.xyz não pode usar o servidor de retransmissão. Atualize o app.',
 			'watchTogether.errors.forbidden' => 'Apenas o anfitrião pode fazer isso.',
@@ -7391,9 +7389,9 @@ extension on TranslationsPt {
 			'services.notConnected' => 'Não conectado',
 			'services.connectedAs' => ({required Object username}) => 'Conectado como @${username}',
 			'services.scrobble' => 'Registrar progresso automaticamente',
+			'services.scrobbleDescription' => 'Atualiza sua lista quando você termina um episódio ou filme.',
 			_ => null,
 		} ?? switch (path) {
-			'services.scrobbleDescription' => 'Atualiza sua lista quando você termina um episódio ou filme.',
 			'services.disconnectConfirm' => ({required Object service}) => 'Desconectar ${service}?',
 			'services.disconnectConfirmBody' => ({required Object service}) => 'O lgscobra.xyz deixará de atualizar ${service}. Reconecte quando quiser.',
 			'services.connectFailed' => ({required Object service}) => 'Não foi possível conectar ao ${service}. Tente novamente.',
@@ -7905,9 +7903,9 @@ extension on TranslationsPt {
 			'smartDownloads.nothingHint' => 'Comece uma série e os próximos episódios aparecem aqui.',
 			'smartDownloads.allOnWifi' => 'Chegam assim que houver Wi-Fi.',
 			'smartDownloads.restOnWifi' => 'O resto chega quando houver Wi-Fi.',
+			'smartDownloads.serverAway' => 'Procura de novo assim que alcançar o servidor.',
 			_ => null,
 		} ?? switch (path) {
-			'smartDownloads.serverAway' => 'Procura de novo assim que alcançar o servidor.',
 			'smartDownloads.fits' => ({required Object size}) => 'Mais do que isto não cabe em ${size}.',
 			'smartDownloads.deviceFull' => 'Este dispositivo está quase cheio, então não chega mais nada por enquanto.',
 			'smartDownloads.used' => ({required Object used, required Object limit}) => '${used} de ${limit}',
