@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 
 import '../../../media/media_source_info.dart';
 import '../../../mpv/models.dart';
-import '../../../theme/aurora.dart';
 import '../widgets/player_focus_disc.dart';
 
 /// Draws the whole seek bar: the track with a gap at each chapter, what is
@@ -20,7 +19,6 @@ class TimelineTrackPainter extends CustomPainter {
     this.emphasis = 0,
     this.idleKnobRadius = 0,
     this.focused = false,
-    this.mark,
   });
 
   /// Played part, from 0 to 1.
@@ -38,9 +36,6 @@ class TimelineTrackPainter extends CustomPainter {
 
   /// Whether keyboard or D-pad focus is on the bar.
   final bool focused;
-
-  /// A place to find back to, from 0 to 1.
-  final double? mark;
 
   static const double _knobRadius = 7;
   static const double _chapterGap = 3;
@@ -84,14 +79,6 @@ class TimelineTrackPainter extends CustomPainter {
       );
     }
 
-    if (mark case final mark?) {
-      final at = Offset(mark.clamp(0.0, 1.0) * size.width, size.height / 2);
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(Rect.fromCenter(center: at, width: 4, height: 16), const Radius.circular(2)),
-        Paint()..color = activeBlue,
-      );
-    }
-
     final knob = Offset(playedTo, size.height / 2);
     if (focused) {
       paintPlayerFocusKnob(canvas, knob);
@@ -127,7 +114,6 @@ class TimelineTrackPainter extends CustomPainter {
       oldDelegate.emphasis != emphasis ||
       oldDelegate.idleKnobRadius != idleKnobRadius ||
       oldDelegate.focused != focused ||
-      oldDelegate.mark != mark ||
       oldDelegate.duration != duration ||
       !listEquals(oldDelegate.playedColors, playedColors) ||
       !listEquals(oldDelegate.ranges, ranges) ||

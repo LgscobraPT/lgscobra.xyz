@@ -5,7 +5,6 @@ import '../../../mpv/mpv.dart';
 import '../../../media/media_source_info.dart';
 import '../../../services/scrub_preview_source.dart';
 import '../../../utils/formatters.dart';
-import '../scene_flight/scene_flight.dart';
 import 'finish_time_builder.dart';
 import 'scrub_preview.dart';
 import 'timeline_slider.dart';
@@ -30,9 +29,6 @@ class VideoTimelineBar extends StatelessWidget {
 
   /// See [TimelineSlider.onPreview].
   final ValueChanged<PreviewSpan?>? onPreview;
-
-  /// See [TimelineSlider.flight].
-  final SceneFlight? flight;
 
   /// If true, timestamps are shown in a row beside the slider (desktop layout).
   /// If false, timestamps are shown in a row below the slider (mobile layout).
@@ -74,7 +70,6 @@ class VideoTimelineBar extends StatelessWidget {
     this.onScrubEnd,
     this.onHover,
     this.onPreview,
-    this.flight,
     this.horizontalLayout = true,
     this.focusNode,
     this.onKeyEvent,
@@ -208,7 +203,6 @@ class VideoTimelineBar extends StatelessWidget {
       onScrubEnd: onScrubEnd,
       onHover: onHover,
       onPreview: onPreview,
-      flight: flight,
       focusNode: focusNode,
       onKeyEvent: onKeyEvent,
       onFocusChange: onFocusChange,

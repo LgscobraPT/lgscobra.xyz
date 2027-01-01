@@ -145,29 +145,15 @@ class JellyfinTrickplayService implements ScrubPreviewSource {
     final loc = tileLocationFor(time);
     if (loc == null) return null;
     _sheets.look(loc.sheetIndex, mayLoad: _mayLoad(lineIsFree));
-    return _frameOn(_imageOf(loc.sheetIndex), loc);
+    return SheetScrubFrame(
+      sheet: _imageOf(loc.sheetIndex),
+      tileColumn: loc.tileColumn,
+      tileRow: loc.tileRow,
+      sheetColumns: loc.sheetColumns,
+      sheetRows: loc.sheetRows,
+      sourceTileSize: loc.sourceTileSize,
+    );
   }
-
-  static ScrubFrame _frameOn(TrickplaySheetImage sheet, TrickplayTileLocation loc) => SheetScrubFrame(
-    sheet: sheet,
-    tileColumn: loc.tileColumn,
-    tileRow: loc.tileRow,
-    sheetColumns: loc.sheetColumns,
-    sheetRows: loc.sheetRows,
-    sourceTileSize: loc.sourceTileSize,
-  );
-
-  @override
-  Duration? get step => isAvailable && _info.interval > 0 ? Duration(milliseconds: _info.interval) : null;
-
-  @override
-  ScrubFrame? frameAt(Duration time) {
-    final loc = tileLocationFor(time);
-    return loc == null ? null : _frameOn(TrickplaySheetImage(_sheets, loc.sheetIndex), loc);
-  }
-
-  @override
-  void bring(List<Duration> times) => _sheets.lookAtAll({for (final time in times) ?tileLocationFor(time)?.sheetIndex});
 
   TrickplaySheetImage _imageOf(int sheetIndex) {
     if (_decoded.isNotEmpty && _decoded.last.sheet == sheetIndex) return _decoded.last;
