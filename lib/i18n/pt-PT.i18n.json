@@ -3406,7 +3406,7 @@
     "around": "por volta das ${time}",
     "fromHere": "Ver a partir daqui",
     "awake": "Não adormeci",
-    "setting": "Reparar quando adormeço",
+    "setting": "Notar quando adormeço",
     "settingDescription": "Se ninguém mexer em nada durante alguns episódios à noite, para e ajuda-te a encontrar a última cena de que te lembras."
   }
 }

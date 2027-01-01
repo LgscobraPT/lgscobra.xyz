@@ -3300,7 +3300,7 @@ class _Translations$night$pt_PT extends Translations$night$pt {
 	@override String around({required Object time}) => 'por volta das ${time}';
 	@override String get fromHere => 'Ver a partir daqui';
 	@override String get awake => 'Não adormeci';
-	@override String get setting => 'Reparar quando adormeço';
+	@override String get setting => 'Notar quando adormeço';
 	@override String get settingDescription => 'Se ninguém mexer em nada durante alguns episódios à noite, para e ajuda-te a encontrar a última cena de que te lembras.';
 }
 
@@ -7599,7 +7599,7 @@ extension on TranslationsPtPt {
 			'night.around' => ({required Object time}) => 'por volta das ${time}',
 			'night.fromHere' => 'Ver a partir daqui',
 			'night.awake' => 'Não adormeci',
-			'night.setting' => 'Reparar quando adormeço',
+			'night.setting' => 'Notar quando adormeço',
 			'night.settingDescription' => 'Se ninguém mexer em nada durante alguns episódios à noite, para e ajuda-te a encontrar a última cena de que te lembras.',
 			_ => null,
 		};
