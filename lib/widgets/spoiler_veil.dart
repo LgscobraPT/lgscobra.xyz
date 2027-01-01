@@ -43,6 +43,18 @@ bool hidesSpoilersOf(MediaItem item) => canPeekAt(item) && !SpoilerPeeks.instanc
 bool canPeekAt(MediaItem item) =>
     item.shouldHideSpoiler && (SettingsService.instanceOrNull?.read(SettingsService.hideSpoilers) ?? false);
 
+/// Marks a list of the episodes of a series, where the ones to come stand next
+/// to each other. Only there are they blurred: a row such as Continue Watching
+/// shows one episode, the one its viewer is about to see.
+class EpisodeList extends InheritedWidget {
+  const EpisodeList({super.key, required super.child});
+
+  static bool isAround(BuildContext context) => context.getInheritedWidgetOfExactType<EpisodeList>() != null;
+
+  @override
+  bool updateShouldNotify(EpisodeList oldWidget) => false;
+}
+
 /// The card of an episode. Pointing at it with the mouse brings every
 /// [SpoilerVeil] on it into focus, and leaving it blurs them again.
 ///

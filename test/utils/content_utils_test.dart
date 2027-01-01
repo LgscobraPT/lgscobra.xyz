@@ -7,11 +7,19 @@ import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/utils/content_utils.dart';
 import '../test_helpers/media_items.dart';
 
-MediaItem _episode({int? viewOffsetMs, int? durationMs, int? viewCount, int? leafCount, int? viewedLeafCount}) {
+MediaItem _episode({
+  int? index,
+  int? viewOffsetMs,
+  int? durationMs,
+  int? viewCount,
+  int? leafCount,
+  int? viewedLeafCount,
+}) {
   return testMediaItem(
     id: '1',
     backend: MediaBackend.plex,
     kind: MediaKind.episode,
+    index: index,
     viewOffsetMs: viewOffsetMs,
     durationMs: durationMs,
     viewCount: viewCount,
@@ -77,6 +85,11 @@ void main() {
     test('true when no progress at all (unwatched)', () {
       expect(_episode().shouldHideSpoiler, isTrue);
       expect(_episode(viewOffsetMs: 0).shouldHideSpoiler, isTrue);
+    });
+
+    test('false for the first episode of a season, which has nothing before it', () {
+      expect(_episode(index: 1).shouldHideSpoiler, isFalse);
+      expect(_episode(index: 2).shouldHideSpoiler, isTrue);
     });
 
     test('true when duration is missing', () {

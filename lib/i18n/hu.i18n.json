@@ -291,7 +291,7 @@
     "titleLooks": "Minden cím a saját színeiben",
     "titleLooksDescription": "A film, sorozat vagy anime oldala a cím színeit, betűit és hangulatát veszi fel",
     "hideSpoilers": "Spoilerek elrejtése a nem látott epizódoknál",
-    "hideSpoilersDescription": "Bélyegképek és leírások elhomályosítása a még meg nem nézett epizódoknál",
+    "hideSpoilersDescription": "Elhomályosítja a képeket és leírásokat a sorozatok epizódlistájában. Az első epizód mindig látható.",
     "playerBackend": "Lejátszómotor",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -846,7 +846,9 @@
     "hide": "Elhomályosítás újra",
     "tapToSee": "Koppints a megtekintéshez",
     "holdToSee": "Elrejtve, hogy semmi ne derüljön ki előre. Tartsd nyomva az OK gombot a megtekintéshez.",
-    "hidden": "A leírás a spoilerek elkerülése miatt rejtve van"
+    "hidden": "A leírás a spoilerek elkerülése miatt rejtve van",
+    "turnOff": "Homályosítás ki",
+    "turnOn": "Homályosítás be"
   },
   "rateSheet": {
     "title": "Értékelés",

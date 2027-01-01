@@ -388,7 +388,7 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get titleLooks => 'Әр туынды өз түстерінде';
 	@override String get titleLooksDescription => 'Фильм, сериал немесе аниме беті туындының түстерін, қарпін және көңіл күйін алады';
 	@override String get hideSpoilers => 'Көрілмеген бөлімдер үшін спойлерлерді жасыру';
-	@override String get hideSpoilersDescription => 'Көрілмеген бөлімдердің суреттері мен сипаттамаларын бұлдырату';
+	@override String get hideSpoilersDescription => 'Сериалдың бөлімдер тізіміндегі суреттер мен сипаттамаларды бұлдыратады. Бірінші бөлім әрқашан көрінеді.';
 	@override String get playerBackend => 'Ойнатқыш инфрақұрылымы';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -919,6 +919,8 @@ class _Translations$spoilers$kk extends Translations$spoilers$en {
 	@override String get tapToSee => 'Көру үшін түртіңіз';
 	@override String get holdToSee => 'Ештеңе ашылып қалмас үшін жасырылған. Көру үшін OK түймесін басып тұрыңыз.';
 	@override String get hidden => 'Спойлер болмас үшін сипаттама жасырылған';
+	@override String get turnOff => 'Бұлдыратуды өшіру';
+	@override String get turnOn => 'Бұлдыратуды қосу';
 }
 
 // Path: rateSheet
@@ -3990,7 +3992,7 @@ extension on TranslationsKk {
 			'settings.titleLooks' => 'Әр туынды өз түстерінде',
 			'settings.titleLooksDescription' => 'Фильм, сериал немесе аниме беті туындының түстерін, қарпін және көңіл күйін алады',
 			'settings.hideSpoilers' => 'Көрілмеген бөлімдер үшін спойлерлерді жасыру',
-			'settings.hideSpoilersDescription' => 'Көрілмеген бөлімдердің суреттері мен сипаттамаларын бұлдырату',
+			'settings.hideSpoilersDescription' => 'Сериалдың бөлімдер тізіміндегі суреттер мен сипаттамаларды бұлдыратады. Бірінші бөлім әрқашан көрінеді.',
 			'settings.playerBackend' => 'Ойнатқыш инфрақұрылымы',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4495,6 +4497,8 @@ extension on TranslationsKk {
 			'spoilers.tapToSee' => 'Көру үшін түртіңіз',
 			'spoilers.holdToSee' => 'Ештеңе ашылып қалмас үшін жасырылған. Көру үшін OK түймесін басып тұрыңыз.',
 			'spoilers.hidden' => 'Спойлер болмас үшін сипаттама жасырылған',
+			'spoilers.turnOff' => 'Бұлдыратуды өшіру',
+			'spoilers.turnOn' => 'Бұлдыратуды қосу',
 			'rateSheet.title' => 'Бағалау',
 			'rateSheet.server' => 'Сервер',
 			'rateSheet.favorite' => 'Таңдаулы',
@@ -4771,10 +4775,10 @@ extension on TranslationsKk {
 			'profiles.noConnectionsHint' => 'Қосылымдар жоқ — бұл профильді пайдалану үшін қосылым қосыңыз.',
 			'profiles.noConnections' => 'Қосылымдар жоқ',
 			'profiles.plexHomeAccount' => 'Plex Home тіркелгісі',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex тіркелгісі: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} арқылы ${user}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Plex тіркелгісі: ${account}',
+			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} арқылы ${user}',
 			'profiles.connectionDefault' => 'Әдепкі',
 			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} ретінде',
 			'profiles.makeDefault' => 'Әдепкі ету',
@@ -5285,10 +5289,10 @@ extension on TranslationsKk {
 			'liveTv.morning' => 'Таңертең',
 			'liveTv.daytime' => 'Күндіз',
 			'liveTv.evening' => 'Кешке',
-			'liveTv.lateNight' => 'Түнде',
-			'liveTv.whatsOn' => 'Қазір не болып жатыр?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => 'Түнде',
+			'liveTv.whatsOn' => 'Қазір не болып жатыр?',
 			'liveTv.watchChannel' => 'Арнаны көру',
 			'liveTv.favorites' => 'Таңдаулылар',
 			'liveTv.reorderFavorites' => 'Таңдаулыларды қайта реттеу',
@@ -5799,10 +5803,10 @@ extension on TranslationsKk {
 			'videoSettings.audioOutput' => 'Аудио шығысы',
 			'videoSettings.performanceOverlay' => 'Өнімділік панелі',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => 'Көлемді дыбыс',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => 'Көлемді дыбыс',
 			'videoSettings.audioOutputSpatial' => 'Кеңістіктік дыбыс',
 			'videoSettings.audioOutputStereo' => 'Стерео',
 			'videoSettings.audioNormalization' => 'Дыбыс деңгейін нормалау',

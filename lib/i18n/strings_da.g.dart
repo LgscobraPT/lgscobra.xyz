@@ -388,7 +388,7 @@ class _Translations$settings$da extends Translations$settings$en {
 	@override String get titleLooks => 'Hver titel i sine egne farver';
 	@override String get titleLooksDescription => 'Siden for en film, serie eller anime får titlens farver, skrift og stemning';
 	@override String get hideSpoilers => 'Skjul spoilere for usete episoder';
-	@override String get hideSpoilersDescription => 'Slør miniaturebilleder og beskrivelser for usete episoder';
+	@override String get hideSpoilersDescription => 'Slører billeder og beskrivelser i seriens afsnitsliste. Det første afsnit kan altid ses.';
 	@override String get playerBackend => 'Afspillermotor';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -919,6 +919,8 @@ class _Translations$spoilers$da extends Translations$spoilers$en {
 	@override String get tapToSee => 'Tryk for at se';
 	@override String get holdToSee => 'Skjult, så intet bliver afsløret. Hold OK nede for at se det.';
 	@override String get hidden => 'Beskrivelse skjult for at undgå spoilere';
+	@override String get turnOff => 'Slå sløring fra';
+	@override String get turnOn => 'Slå sløring til';
 }
 
 // Path: rateSheet
@@ -3990,7 +3992,7 @@ extension on TranslationsDa {
 			'settings.titleLooks' => 'Hver titel i sine egne farver',
 			'settings.titleLooksDescription' => 'Siden for en film, serie eller anime får titlens farver, skrift og stemning',
 			'settings.hideSpoilers' => 'Skjul spoilere for usete episoder',
-			'settings.hideSpoilersDescription' => 'Slør miniaturebilleder og beskrivelser for usete episoder',
+			'settings.hideSpoilersDescription' => 'Slører billeder og beskrivelser i seriens afsnitsliste. Det første afsnit kan altid ses.',
 			'settings.playerBackend' => 'Afspillermotor',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4495,6 +4497,8 @@ extension on TranslationsDa {
 			'spoilers.tapToSee' => 'Tryk for at se',
 			'spoilers.holdToSee' => 'Skjult, så intet bliver afsløret. Hold OK nede for at se det.',
 			'spoilers.hidden' => 'Beskrivelse skjult for at undgå spoilere',
+			'spoilers.turnOff' => 'Slå sløring fra',
+			'spoilers.turnOn' => 'Slå sløring til',
 			'rateSheet.title' => 'Bedøm',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Favorit',
@@ -4771,10 +4775,10 @@ extension on TranslationsDa {
 			'profiles.noConnectionsHint' => 'Ingen forbindelser — tilføj en for at bruge denne profil.',
 			'profiles.noConnections' => 'Ingen forbindelser',
 			'profiles.plexHomeAccount' => 'Plex Home-konto',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-konto: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-konto: ${account}',
+			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
 			'profiles.connectionDefault' => 'Standard',
 			'profiles.connectionAs' => ({required Object displayName}) => 'som ${displayName}',
 			'profiles.makeDefault' => 'Gør til standard',
@@ -5285,10 +5289,10 @@ extension on TranslationsDa {
 			'liveTv.morning' => 'Morgen',
 			'liveTv.daytime' => 'Dagtid',
 			'liveTv.evening' => 'Aften',
-			'liveTv.lateNight' => 'Sen aften',
-			'liveTv.whatsOn' => 'Hvad vises der?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => 'Sen aften',
+			'liveTv.whatsOn' => 'Hvad vises der?',
 			'liveTv.watchChannel' => 'Se kanal',
 			'liveTv.favorites' => 'Favoritter',
 			'liveTv.reorderFavorites' => 'Omarranger favoritter',
@@ -5799,10 +5803,10 @@ extension on TranslationsDa {
 			'videoSettings.audioOutput' => 'Lydoutput',
 			'videoSettings.performanceOverlay' => 'Ydelsesoverlay',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => 'Surround',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => 'Surround',
 			'videoSettings.audioOutputSpatial' => 'Rumlig lyd',
 			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Normalisér lydstyrke',

@@ -291,7 +291,7 @@
     "titleLooks": "Each title in its own colors",
     "titleLooksDescription": "The page of a movie, series or anime takes its colors, lettering and mood from the title",
     "hideSpoilers": "Hide Spoilers for Unwatched Episodes",
-    "hideSpoilersDescription": "Blur thumbnails and descriptions for unwatched episodes",
+    "hideSpoilersDescription": "Blurs pictures and descriptions in the episode list of a series. The first episode is always clear.",
     "playerBackend": "Player Backend",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -848,7 +848,9 @@
     "hide": "Blur again",
     "tapToSee": "Tap to see",
     "holdToSee": "Hidden so nothing gets spoiled. Hold OK to see it.",
-    "hidden": "Description hidden to avoid spoilers"
+    "hidden": "Description hidden to avoid spoilers",
+    "turnOff": "Turn off blur",
+    "turnOn": "Turn on blur"
   },
   "rateSheet": {
     "title": "Rate",

@@ -851,8 +851,8 @@ class Translations$settings$en {
 	/// en: 'Hide Spoilers for Unwatched Episodes'
 	String get hideSpoilers => 'Hide Spoilers for Unwatched Episodes';
 
-	/// en: 'Blur thumbnails and descriptions for unwatched episodes'
-	String get hideSpoilersDescription => 'Blur thumbnails and descriptions for unwatched episodes';
+	/// en: 'Blurs pictures and descriptions in the episode list of a series. The first episode is always clear.'
+	String get hideSpoilersDescription => 'Blurs pictures and descriptions in the episode list of a series. The first episode is always clear.';
 
 	/// en: 'Player Backend'
 	String get playerBackend => 'Player Backend';
@@ -2325,6 +2325,12 @@ class Translations$spoilers$en {
 
 	/// en: 'Description hidden to avoid spoilers'
 	String get hidden => 'Description hidden to avoid spoilers';
+
+	/// en: 'Turn off blur'
+	String get turnOff => 'Turn off blur';
+
+	/// en: 'Turn on blur'
+	String get turnOn => 'Turn on blur';
 }
 
 // Path: rateSheet
@@ -11632,7 +11638,7 @@ extension on Translations {
 			'settings.titleLooks' => 'Each title in its own colors',
 			'settings.titleLooksDescription' => 'The page of a movie, series or anime takes its colors, lettering and mood from the title',
 			'settings.hideSpoilers' => 'Hide Spoilers for Unwatched Episodes',
-			'settings.hideSpoilersDescription' => 'Blur thumbnails and descriptions for unwatched episodes',
+			'settings.hideSpoilersDescription' => 'Blurs pictures and descriptions in the episode list of a series. The first episode is always clear.',
 			'settings.playerBackend' => 'Player Backend',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -12163,6 +12169,8 @@ extension on Translations {
 			'spoilers.tapToSee' => 'Tap to see',
 			'spoilers.holdToSee' => 'Hidden so nothing gets spoiled. Hold OK to see it.',
 			'spoilers.hidden' => 'Description hidden to avoid spoilers',
+			'spoilers.turnOff' => 'Turn off blur',
+			'spoilers.turnOn' => 'Turn on blur',
 			'rateSheet.title' => 'Rate',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Favorite',
@@ -12391,10 +12399,10 @@ extension on Translations {
 			'subtitlingStyling.renderResolutionScreen' => 'Screen resolution',
 			'subtitlingStyling.renderResolutionVideo' => 'Video resolution',
 			'subtitleStyles.title' => 'Subtitle style',
-			'subtitleStyles.own' => 'Yours',
-			'subtitleStyles.onStyled' => 'Also on styled subtitles',
 			_ => null,
 		} ?? switch (path) {
+			'subtitleStyles.own' => 'Yours',
+			'subtitleStyles.onStyled' => 'Also on styled subtitles',
 			'subtitleStyles.onStyledDescription' => 'Many anime subtitles bring a look of their own. Signs and songs keep theirs either way.',
 			'subtitleStyles.example' => 'This is how everyone will speak\nin whatever you watch.',
 			'subtitleStyles.names.classic' => 'Classic',
@@ -12905,10 +12913,10 @@ extension on Translations {
 			'explore.stats.favorited' => ({required Object n}) => '${n} favorites',
 			'explore.stats.dropRate' => ({required Object percent}) => '${percent} dropped it',
 			'explore.stats.comments' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} comment', other: '${n} comments', ), 
-			'explore.stats.votes' => ({required Object n}) => '${n} votes',
-			'explore.stats.watching' => ({required Object n}) => '${n} watching it',
 			_ => null,
 		} ?? switch (path) {
+			'explore.stats.votes' => ({required Object n}) => '${n} votes',
+			'explore.stats.watching' => ({required Object n}) => '${n} watching it',
 			'explore.stats.completed' => ({required Object n}) => '${n} completed',
 			'explore.stats.onHold' => ({required Object n}) => '${n} on hold',
 			'explore.stats.dropped' => ({required Object n}) => '${n} dropped',
@@ -13419,10 +13427,10 @@ extension on Translations {
 			'watchTogether.joinCurrentPlayback' => 'Join Current Playback',
 			'watchTogether.joinCurrentPlaybackDescription' => 'Jump back into what the host is currently watching',
 			'watchTogether.stopMedia' => 'Stop Video for Everyone',
-			'watchTogether.syncOffset' => 'Sync Offset',
-			'watchTogether.syncOffsetDescription' => 'Shift your video if it runs ahead of or behind the room.',
 			_ => null,
 		} ?? switch (path) {
+			'watchTogether.syncOffset' => 'Sync Offset',
+			'watchTogether.syncOffsetDescription' => 'Shift your video if it runs ahead of or behind the room.',
 			'watchTogether.offsetHint' => ({required Object difference}) => 'Your copy is ${difference} than the room\'s video.',
 			'watchTogether.applyDifference' => ({required Object offset}) => 'Use ${offset}',
 			'watchTogether.offsetMinusSecond' => '-1 s',
@@ -13933,10 +13941,10 @@ extension on Translations {
 			'metadataEdit.quickTag' => 'Quick Tag...',
 			'matchScreen.match' => 'Match...',
 			'matchScreen.fixMatch' => 'Fix Match...',
-			'matchScreen.unmatch' => 'Unmatch',
-			'matchScreen.unmatchConfirm' => 'Clear this match? Plex treats it as unmatched until rematched.',
 			_ => null,
 		} ?? switch (path) {
+			'matchScreen.unmatch' => 'Unmatch',
+			'matchScreen.unmatchConfirm' => 'Clear this match? Plex treats it as unmatched until rematched.',
 			'matchScreen.unmatchSuccess' => 'Item unmatched',
 			'matchScreen.unmatchFailed' => 'Failed to unmatch item',
 			'matchScreen.matchApplied' => 'Match applied',
@@ -14447,10 +14455,10 @@ extension on Translations {
 			'trackHabits.waitsFor' => ({required Object setting}) => 'Waits while “${setting}” is on.',
 			'trackHabits.kinds.anime' => 'Anime',
 			'trackHabits.kinds.animation' => 'Animation',
-			'trackHabits.kinds.movie' => 'Movies',
-			'trackHabits.kinds.series' => 'Series',
 			_ => null,
 		} ?? switch (path) {
+			'trackHabits.kinds.movie' => 'Movies',
+			'trackHabits.kinds.series' => 'Series',
 			'trackHabits.everyOne.anime' => 'Start all anime like this',
 			'trackHabits.everyOne.animation' => 'Start all animation like this',
 			'trackHabits.everyOne.movie' => 'Start all movies like this',

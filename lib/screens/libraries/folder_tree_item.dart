@@ -396,12 +396,14 @@ class _FolderTreeItemState extends State<FolderTreeItem> with ContextMenuTapMixi
     );
 
     if (_isMediaRow) {
-      gesture = MediaContextMenu(
-        key: contextMenuKey,
-        item: widget.item,
-        onRefresh: widget.onRefresh,
-        onListRefresh: widget.onListRefresh,
-        child: gesture,
+      gesture = EpisodeList(
+        child: MediaContextMenu(
+          key: contextMenuKey,
+          item: widget.item,
+          onRefresh: widget.onRefresh,
+          onListRefresh: widget.onListRefresh,
+          child: gesture,
+        ),
       );
     }
 

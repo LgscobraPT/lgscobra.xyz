@@ -286,7 +286,7 @@ class ExploreScreenState extends State<ExploreScreen>
     // sources so users can always switch away from a source with no rows.
     if (PlatformDetector.isTV()) {
       return SettingsBuilder(
-        prefs: const [SettingsService.hideSpoilers, SettingsService.libraryDensity, SettingsService.episodePosterMode],
+        prefs: const [SettingsService.libraryDensity, SettingsService.episodePosterMode],
         builder: (context) => _buildTvContent(rowHubs, sources),
       );
     }

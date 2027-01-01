@@ -291,7 +291,7 @@
     "titleLooks": "Her yapım kendi renklerinde",
     "titleLooksDescription": "Film, dizi veya anime sayfası yapımın renklerini, yazı tipini ve havasını alır",
     "hideSpoilers": "İzlenmeyen Bölümler İçin Sürpriz Bozanları Gizle",
-    "hideSpoilersDescription": "İzlenmeyen bölümler için küçük resimleri ve açıklamaları bulanıklaştır",
+    "hideSpoilersDescription": "Bir dizinin bölüm listesindeki resimleri ve açıklamaları bulanıklaştırır. İlk bölüm her zaman görünür.",
     "playerBackend": "Oynatıcı Altyapısı",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -846,7 +846,9 @@
     "hide": "Yeniden bulanıklaştır",
     "tapToSee": "Görmek için dokun",
     "holdToSee": "Sürprizi bozmamak için gizlendi. Görmek için OK tuşunu basılı tut.",
-    "hidden": "Açıklama spoiler vermemek için gizlendi"
+    "hidden": "Açıklama spoiler vermemek için gizlendi",
+    "turnOff": "Bulanıklığı kapat",
+    "turnOn": "Bulanıklığı aç"
   },
   "rateSheet": {
     "title": "Oyla",

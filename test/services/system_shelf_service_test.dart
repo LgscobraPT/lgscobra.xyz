@@ -233,7 +233,7 @@ void main() {
     grandparentTitle: 'Show',
     parentThumbPath: parentThumbPath,
     grandparentThumbPath: grandparentThumbPath,
-    grandparentArtPath: '/spoiler-safe-art',
+    grandparentArtPath: '/series-art',
     thumbPath: '/episode-still',
     serverId: 'server-a',
     serverName: 'Server',
@@ -246,7 +246,7 @@ void main() {
     (EpisodePosterMode.seriesPoster, ['/series-poster', '/series-poster', '/episode-still']),
     (EpisodePosterMode.episodeThumbnail, ['/series-poster', '/series-poster', '/episode-still']),
   ]) {
-    test('tvOS target with ${mode.name} walks its poster chain at 600x900 and skips the spoiler override', () async {
+    test('tvOS target with ${mode.name} walks its poster chain at 600x900', () async {
       messenger.setMockMethodCallHandler(channel, (call) async => true);
       final client = _ShelfClient();
       final service = SystemShelfService.forTesting(
@@ -265,9 +265,6 @@ void main() {
             shelfEpisode(),
           ],
           (_) => client,
-          // Unwatched episodes would take the spoiler-safe art on Android;
-          // posters cannot spoil, so tvOS must ignore the flag entirely.
-          hideSpoilers: true,
           episodePosterMode: mode,
         ),
         isTrue,
@@ -280,7 +277,7 @@ void main() {
     });
   }
 
-  test('non-tvOS target keeps 640x360 episode thumbnails and the spoiler-safe override', () async {
+  test('non-tvOS target keeps the still of an unwatched episode at 640x360', () async {
     messenger.setMockMethodCallHandler(channel, (call) async => true);
     final client = _ShelfClient();
     final service = SystemShelfService.forTesting(
@@ -291,10 +288,9 @@ void main() {
     service.beginProfileSession('owner-a');
     final episode = shelfEpisode(parentThumbPath: '/season-poster', grandparentThumbPath: '/series-poster');
 
-    expect(await service.syncFromContinueWatching('owner-a', [episode], (_) => client, hideSpoilers: true), isTrue);
     expect(await service.syncFromContinueWatching('owner-a', [episode], (_) => client), isTrue);
 
-    expect(client.thumbnailRequests.map((request) => request.path), ['/spoiler-safe-art', '/episode-still']);
+    expect(client.thumbnailRequests.map((request) => request.path), ['/episode-still']);
     for (final request in client.thumbnailRequests) {
       expect((request.width, request.height), (640, 360));
     }

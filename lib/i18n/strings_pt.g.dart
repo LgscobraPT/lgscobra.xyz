@@ -420,7 +420,7 @@ class Translations$settings$pt extends Translations$settings$en {
 	@override String get titleLooks => 'Cada título com suas cores';
 	@override String get titleLooksDescription => 'A página de um filme, série ou anime ganha as cores, as letras e o clima do título';
 	@override String get hideSpoilers => 'Ocultar spoilers de episódios não assistidos';
-	@override String get hideSpoilersDescription => 'Desfocar miniaturas e descrições de episódios não assistidos';
+	@override String get hideSpoilersDescription => 'Desfoca as imagens e descrições na lista de episódios de uma série. O primeiro episódio fica sempre visível.';
 	@override String get playerBackend => 'Mecanismo de reprodução';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -955,6 +955,8 @@ class Translations$spoilers$pt extends Translations$spoilers$en {
 	@override String get tapToSee => 'Toque para ver';
 	@override String get holdToSee => 'Oculto para não estragar a surpresa. Segure OK para ver.';
 	@override String get hidden => 'Descrição oculta para evitar spoilers';
+	@override String get turnOff => 'Desligar desfoque';
+	@override String get turnOn => 'Ligar desfoque';
 }
 
 // Path: rateSheet
@@ -5085,7 +5087,7 @@ extension on TranslationsPt {
 			'settings.titleLooks' => 'Cada título com suas cores',
 			'settings.titleLooksDescription' => 'A página de um filme, série ou anime ganha as cores, as letras e o clima do título',
 			'settings.hideSpoilers' => 'Ocultar spoilers de episódios não assistidos',
-			'settings.hideSpoilersDescription' => 'Desfocar miniaturas e descrições de episódios não assistidos',
+			'settings.hideSpoilersDescription' => 'Desfoca as imagens e descrições na lista de episódios de uma série. O primeiro episódio fica sempre visível.',
 			'settings.playerBackend' => 'Mecanismo de reprodução',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -5616,6 +5618,8 @@ extension on TranslationsPt {
 			'spoilers.tapToSee' => 'Toque para ver',
 			'spoilers.holdToSee' => 'Oculto para não estragar a surpresa. Segure OK para ver.',
 			'spoilers.hidden' => 'Descrição oculta para evitar spoilers',
+			'spoilers.turnOff' => 'Desligar desfoque',
+			'spoilers.turnOn' => 'Ligar desfoque',
 			'rateSheet.title' => 'Avaliar',
 			'rateSheet.server' => 'Servidor',
 			'rateSheet.favorite' => 'Favorito',
@@ -5844,10 +5848,10 @@ extension on TranslationsPt {
 			'subtitleStyles.own' => 'O seu',
 			'subtitleStyles.onStyled' => 'Também em legendas com estilo próprio',
 			'subtitleStyles.onStyledDescription' => 'Muitas legendas de anime trazem seu próprio visual. Letreiros e músicas sempre mantêm o deles.',
-			'subtitleStyles.example' => 'É assim que todo mundo vai falar\nem tudo o que você assistir.',
-			'subtitleStyles.names.classic' => 'Clássico',
 			_ => null,
 		} ?? switch (path) {
+			'subtitleStyles.example' => 'É assim que todo mundo vai falar\nem tudo o que você assistir.',
+			'subtitleStyles.names.classic' => 'Clássico',
 			'subtitleStyles.names.cinema' => 'Cinema',
 			'subtitleStyles.names.anime' => 'Anime',
 			'subtitleStyles.names.neon' => 'Neon',
@@ -6358,10 +6362,10 @@ extension on TranslationsPt {
 			'explore.stats.dropped' => ({required Object n}) => '${n} abandonaram',
 			'explore.season.winter' => 'Inverno',
 			'explore.season.spring' => 'Primavera',
-			'explore.season.summer' => 'Verão',
-			'explore.season.fall' => 'Outono',
 			_ => null,
 		} ?? switch (path) {
+			'explore.season.summer' => 'Verão',
+			'explore.season.fall' => 'Outono',
 			'explore.season.withYear' => ({required Object season, required Object year}) => '${season} ${year}',
 			'explore.format.tv' => 'TV',
 			'explore.format.tvShort' => 'Curta de TV',
@@ -6872,10 +6876,10 @@ extension on TranslationsPt {
 			'watchTogether.errors.roomFull' => 'Essa sala está cheia.',
 			'watchTogether.errors.roomLocked' => 'O anfitrião bloqueou essa sala.',
 			'watchTogether.errors.relayFull' => 'O Assistir Juntos está sobrecarregado no momento. Tente novamente mais tarde.',
-			'watchTogether.errors.unreachable' => 'Não foi possível acessar o servidor de retransmissão do Assistir Juntos. Verifique sua conexão.',
-			'watchTogether.errors.rateLimited' => 'Muitas tentativas. Aguarde um momento e tente novamente.',
 			_ => null,
 		} ?? switch (path) {
+			'watchTogether.errors.unreachable' => 'Não foi possível acessar o servidor de retransmissão do Assistir Juntos. Verifique sua conexão.',
+			'watchTogether.errors.rateLimited' => 'Muitas tentativas. Aguarde um momento e tente novamente.',
 			'watchTogether.errors.clientBlocked' => 'Esta versão do lgscobra.xyz não pode usar o servidor de retransmissão. Atualize o app.',
 			'watchTogether.errors.forbidden' => 'Apenas o anfitrião pode fazer isso.',
 			'watchTogether.errors.notInRoom' => 'Você não está em uma sala.',
@@ -7386,10 +7390,10 @@ extension on TranslationsPt {
 			'services.connectedAs' => ({required Object username}) => 'Conectado como @${username}',
 			'services.scrobble' => 'Registrar progresso automaticamente',
 			'services.scrobbleDescription' => 'Atualiza sua lista quando você termina um episódio ou filme.',
-			'services.disconnectConfirm' => ({required Object service}) => 'Desconectar ${service}?',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'O lgscobra.xyz deixará de atualizar ${service}. Reconecte quando quiser.',
 			_ => null,
 		} ?? switch (path) {
+			'services.disconnectConfirm' => ({required Object service}) => 'Desconectar ${service}?',
+			'services.disconnectConfirmBody' => ({required Object service}) => 'O lgscobra.xyz deixará de atualizar ${service}. Reconecte quando quiser.',
 			'services.connectFailed' => ({required Object service}) => 'Não foi possível conectar ao ${service}. Tente novamente.',
 			'services.names.mal' => 'MyAnimeList',
 			'services.names.anilist' => 'AniList',
@@ -7900,10 +7904,10 @@ extension on TranslationsPt {
 			'smartDownloads.allOnWifi' => 'Chegam assim que houver Wi-Fi.',
 			'smartDownloads.restOnWifi' => 'O resto chega quando houver Wi-Fi.',
 			'smartDownloads.serverAway' => 'Procura de novo assim que alcançar o servidor.',
-			'smartDownloads.fits' => ({required Object size}) => 'Mais do que isto não cabe em ${size}.',
-			'smartDownloads.deviceFull' => 'Este dispositivo está quase cheio, então não chega mais nada por enquanto.',
 			_ => null,
 		} ?? switch (path) {
+			'smartDownloads.fits' => ({required Object size}) => 'Mais do que isto não cabe em ${size}.',
+			'smartDownloads.deviceFull' => 'Este dispositivo está quase cheio, então não chega mais nada por enquanto.',
 			'smartDownloads.used' => ({required Object used, required Object limit}) => '${used} de ${limit}',
 			'smartDownloads.next' => 'A seguir na fila',
 			'smartDownloads.waiting' => 'Esperando Wi-Fi',

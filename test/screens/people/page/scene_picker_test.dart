@@ -175,8 +175,9 @@ void main() {
     await show(tester);
     await tester.tap(card('s1'));
     await settle(tester);
-    expect(card('e1-1'), findsOneWidget);
-    expect(find.text('Chapter 1 of 1'), findsNothing);
+    expect(card('e1-2'), findsOneWidget);
+    expect(find.text('Chapter 2 of 1'), findsNothing);
+    expect(find.text('Chapter 1 of 1'), findsOneWidget, reason: 'the first one gives nothing away');
   });
 
   pickerTest('a scene that is there is where it goes on from', (tester) async {

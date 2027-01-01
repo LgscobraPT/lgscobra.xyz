@@ -291,7 +291,7 @@
     "titleLooks": "每部作品都有自己的色彩",
     "titleLooksDescription": "電影、影集或動漫的頁面會採用該作品的色彩、字體和氛圍",
     "hideSpoilers": "隱藏未觀看單集的劇透內容",
-    "hideSpoilersDescription": "模糊未觀看單集的縮圖與描述",
+    "hideSpoilersDescription": "在影集的單集清單中模糊圖片和簡介。第一集一律顯示。",
     "playerBackend": "播放器引擎",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -846,7 +846,9 @@
     "hide": "重新模糊",
     "tapToSee": "點一下查看",
     "holdToSee": "已隱藏以免劇透。長按 OK 鍵查看。",
-    "hidden": "為避免劇透，簡介已隱藏"
+    "hidden": "為避免劇透，簡介已隱藏",
+    "turnOff": "關閉模糊",
+    "turnOn": "開啟模糊"
   },
   "rateSheet": {
     "title": "評分",

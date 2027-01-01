@@ -291,7 +291,7 @@
     "titleLooks": "Hver tittel i sine egne farger",
     "titleLooksDescription": "Siden til en film, serie eller anime får tittelens farger, skrift og stemning",
     "hideSpoilers": "Skjul spoilere for usette episoder",
-    "hideSpoilersDescription": "Slør miniatyrbilder og beskrivelser for usette episoder",
+    "hideSpoilersDescription": "Slører bilder og beskrivelser i episodelisten til en serie. Den første episoden er alltid synlig.",
     "playerBackend": "Avspillingsmotor",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -846,7 +846,9 @@
     "hide": "Gjør uskarpt igjen",
     "tapToSee": "Trykk for å se",
     "holdToSee": "Skjult så ingenting blir avslørt. Hold inne OK for å se.",
-    "hidden": "Beskrivelse skjult for å unngå spoilere"
+    "hidden": "Beskrivelse skjult for å unngå spoilere",
+    "turnOff": "Slå av sløring",
+    "turnOn": "Slå på sløring"
   },
   "rateSheet": {
     "title": "Vurder",

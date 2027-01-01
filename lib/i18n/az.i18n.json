@@ -291,7 +291,7 @@
     "titleLooks": "Hər başlıq öz rənglərində",
     "titleLooksDescription": "Film, serial və ya anime səhifəsi başlığın rənglərini, şriftini və ab-havasını alır",
     "hideSpoilers": "Baxılmamış seriyalar üçün spoylerləri gizlə",
-    "hideSpoilersDescription": "Baxılmamış seriyalar üçün miniatürləri və təsvirləri bulanıqlaşdır",
+    "hideSpoilersDescription": "Serialın seriya siyahısında şəkilləri və təsvirləri bulanıqlaşdırır. Birinci seriya həmişə görünür.",
     "playerBackend": "Oynadıcı infrastrukturu",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -846,7 +846,9 @@
     "hide": "Yenidən bulanıqlaşdır",
     "tapToSee": "Görmək üçün toxunun",
     "holdToSee": "Sürprizi pozmamaq üçün gizlədilib. Görmək üçün OK düyməsini basılı saxlayın.",
-    "hidden": "Təsvir spoylerlərə görə gizlədilib"
+    "hidden": "Təsvir spoylerlərə görə gizlədilib",
+    "turnOff": "Bulanıqlığı söndür",
+    "turnOn": "Bulanıqlığı yandır"
   },
   "rateSheet": {
     "title": "Qiymətləndir",

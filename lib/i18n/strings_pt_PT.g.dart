@@ -424,7 +424,7 @@ class _Translations$settings$pt_PT extends Translations$settings$pt {
 	@override String get titleLooks => 'Cada título com as suas cores';
 	@override String get titleLooksDescription => 'A página de um filme, série ou anime ganha as cores, as letras e o ambiente do título';
 	@override String get hideSpoilers => 'Ocultar spoilers de episódios não vistos';
-	@override String get hideSpoilersDescription => 'Desfocar miniaturas e descrições de episódios não vistos';
+	@override String get hideSpoilersDescription => 'Desfoca as imagens e descrições na lista de episódios de uma série. O primeiro episódio está sempre à vista.';
 	@override String get playerBackend => 'Motor de reprodução';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -959,6 +959,8 @@ class _Translations$spoilers$pt_PT extends Translations$spoilers$pt {
 	@override String get tapToSee => 'Toca para ver';
 	@override String get holdToSee => 'Escondido para não te estragar a surpresa. Mantém OK premido para ver.';
 	@override String get hidden => 'Descrição escondida para evitar spoilers';
+	@override String get turnOff => 'Desligar desfoque';
+	@override String get turnOn => 'Ligar desfoque';
 }
 
 // Path: rateSheet
@@ -5224,7 +5226,7 @@ extension on TranslationsPtPt {
 			'settings.titleLooks' => 'Cada título com as suas cores',
 			'settings.titleLooksDescription' => 'A página de um filme, série ou anime ganha as cores, as letras e o ambiente do título',
 			'settings.hideSpoilers' => 'Ocultar spoilers de episódios não vistos',
-			'settings.hideSpoilersDescription' => 'Desfocar miniaturas e descrições de episódios não vistos',
+			'settings.hideSpoilersDescription' => 'Desfoca as imagens e descrições na lista de episódios de uma série. O primeiro episódio está sempre à vista.',
 			'settings.playerBackend' => 'Motor de reprodução',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -5755,6 +5757,8 @@ extension on TranslationsPtPt {
 			'spoilers.tapToSee' => 'Toca para ver',
 			'spoilers.holdToSee' => 'Escondido para não te estragar a surpresa. Mantém OK premido para ver.',
 			'spoilers.hidden' => 'Descrição escondida para evitar spoilers',
+			'spoilers.turnOff' => 'Desligar desfoque',
+			'spoilers.turnOn' => 'Ligar desfoque',
 			'rateSheet.title' => 'Avaliar',
 			'rateSheet.server' => 'Servidor',
 			'rateSheet.favorite' => 'Favorito',
@@ -5983,10 +5987,10 @@ extension on TranslationsPtPt {
 			'subtitlingStyling.renderResolutionScreen' => 'Resolução do ecrã',
 			'subtitlingStyling.renderResolutionVideo' => 'Resolução do vídeo',
 			'subtitleStyles.title' => 'Estilo das legendas',
-			'subtitleStyles.own' => 'O teu',
-			'subtitleStyles.onStyled' => 'Também em legendas com estilo próprio',
 			_ => null,
 		} ?? switch (path) {
+			'subtitleStyles.own' => 'O teu',
+			'subtitleStyles.onStyled' => 'Também em legendas com estilo próprio',
 			'subtitleStyles.onStyledDescription' => 'Muitas legendas de anime trazem o seu próprio aspeto. Letreiros e canções mantêm sempre o deles.',
 			'subtitleStyles.example' => 'É assim que toda a gente vai falar\nem tudo o que vires.',
 			'subtitleStyles.names.classic' => 'Clássico',
@@ -6497,10 +6501,10 @@ extension on TranslationsPtPt {
 			'explore.stats.favorited' => ({required Object n}) => '${n} favoritos',
 			'explore.stats.dropRate' => ({required Object percent}) => '${percent} abandonaram',
 			'explore.stats.comments' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} comentário', other: '${n} comentários', ), 
-			'explore.stats.votes' => ({required Object n}) => '${n} votos',
-			'explore.stats.watching' => ({required Object n}) => '${n} a ver',
 			_ => null,
 		} ?? switch (path) {
+			'explore.stats.votes' => ({required Object n}) => '${n} votos',
+			'explore.stats.watching' => ({required Object n}) => '${n} a ver',
 			'explore.stats.completed' => ({required Object n}) => '${n} concluíram',
 			'explore.stats.onHold' => ({required Object n}) => '${n} em pausa',
 			'explore.stats.dropped' => ({required Object n}) => '${n} abandonaram',
@@ -7011,10 +7015,10 @@ extension on TranslationsPtPt {
 			'watchTogether.joinCurrentPlayback' => 'Entrar na reprodução atual',
 			'watchTogether.joinCurrentPlaybackDescription' => 'Voltar ao conteúdo que o anfitrião está a ver agora',
 			'watchTogether.stopMedia' => 'Parar o vídeo para todos',
-			'watchTogether.syncOffset' => 'Ajuste de sincronização',
-			'watchTogether.syncOffsetDescription' => 'Ajuste o seu vídeo se estiver adiantado ou atrasado em relação à sala.',
 			_ => null,
 		} ?? switch (path) {
+			'watchTogether.syncOffset' => 'Ajuste de sincronização',
+			'watchTogether.syncOffsetDescription' => 'Ajuste o seu vídeo se estiver adiantado ou atrasado em relação à sala.',
 			'watchTogether.offsetHint' => ({required Object difference}) => 'A sua cópia é ${difference} que o vídeo da sala.',
 			'watchTogether.applyDifference' => ({required Object offset}) => 'Usar ${offset}',
 			'watchTogether.offsetMinusSecond' => '-1 s',
@@ -7525,10 +7529,10 @@ extension on TranslationsPtPt {
 			'metadataEdit.quickTag' => 'Tag rápida...',
 			'matchScreen.match' => 'Associar...',
 			'matchScreen.fixMatch' => 'Corrigir correspondência...',
-			'matchScreen.unmatch' => 'Desassociar',
-			'matchScreen.unmatchConfirm' => 'Limpar esta correspondência? O Plex tratará o item como sem correspondência até voltar a ser associado.',
 			_ => null,
 		} ?? switch (path) {
+			'matchScreen.unmatch' => 'Desassociar',
+			'matchScreen.unmatchConfirm' => 'Limpar esta correspondência? O Plex tratará o item como sem correspondência até voltar a ser associado.',
 			'matchScreen.unmatchSuccess' => 'Item desassociado',
 			'matchScreen.unmatchFailed' => 'Falha ao desassociar o item',
 			'matchScreen.matchApplied' => 'Correspondência aplicada',
@@ -8039,10 +8043,10 @@ extension on TranslationsPtPt {
 			'trackHabits.waitsFor' => ({required Object setting}) => 'Espera enquanto “${setting}” estiver ligado.',
 			'trackHabits.kinds.anime' => 'Anime',
 			'trackHabits.kinds.animation' => 'Animação',
-			'trackHabits.kinds.movie' => 'Filmes',
-			'trackHabits.kinds.series' => 'Séries',
 			_ => null,
 		} ?? switch (path) {
+			'trackHabits.kinds.movie' => 'Filmes',
+			'trackHabits.kinds.series' => 'Séries',
 			'trackHabits.everyOne.anime' => 'Começar todo o anime assim',
 			'trackHabits.everyOne.animation' => 'Começar toda a animação assim',
 			'trackHabits.everyOne.movie' => 'Começar todos os filmes assim',

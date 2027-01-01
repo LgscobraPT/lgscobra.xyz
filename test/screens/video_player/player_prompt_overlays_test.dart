@@ -320,14 +320,14 @@ void main() {
     }
 
     testWidgets('renders the still behind the prompt when a client can serve the thumb', (tester) async {
-      await SettingsService.instance.write(SettingsService.hideSpoilers, false);
       final servers = testMultiServer(clients: [_StubThumbClient()]);
 
       await tester.pumpWidget(pumpablePrompt(_thumbEpisode(), servers: servers.provider));
 
       expect(find.byType(OptimizedMediaImage), findsOneWidget);
-      // Hide-spoilers is off, so the still is not blurred.
-      expect(_blurOf(tester), 0);
+      // It is the one about to play: only the list of episodes blurs them.
+      expect(SettingsService.instance.read(SettingsService.hideSpoilers), isTrue);
+      expect(find.byType(SpoilerBlur), findsNothing);
       // The text card content is unchanged on top of the backdrop.
       expect(find.text('S1 E2 · Episode 2'), findsOneWidget);
       expect(find.text('Cancel'), findsOneWidget);
@@ -349,15 +349,6 @@ void main() {
 
       expect(find.byType(OptimizedMediaImage), findsNothing);
       expect(find.text('S1 E2 · Episode 2'), findsOneWidget);
-    });
-
-    testWidgets('blurs the unwatched still unless told otherwise', (tester) async {
-      final servers = testMultiServer(clients: [_StubThumbClient()]);
-
-      await tester.pumpWidget(pumpablePrompt(_thumbEpisode(), servers: servers.provider));
-
-      expect(find.byType(OptimizedMediaImage), findsOneWidget);
-      expect(_blurOf(tester), greaterThan(0));
     });
   });
 
@@ -446,8 +437,6 @@ Widget _wrapPrompt(Widget child, {MultiServerProvider? servers}) {
   }
   return app;
 }
-
-double _blurOf(WidgetTester tester) => tester.renderObject<RenderSpoilerBlur>(find.byType(SpoilerBlur)).sigma.dx;
 
 AnimatedPositioned _promptPosition(WidgetTester tester) {
   return tester.widget<AnimatedPositioned>(find.byType(AnimatedPositioned));

@@ -388,7 +388,7 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get titleLooks => '每部作品都有自己的色彩';
 	@override String get titleLooksDescription => '电影、剧集或动漫的页面会采用该作品的色彩、字体和氛围';
 	@override String get hideSpoilers => '隐藏未看剧集的剧透内容';
-	@override String get hideSpoilersDescription => '模糊未观看剧集的缩略图和描述';
+	@override String get hideSpoilersDescription => '在剧集的分集列表中模糊图片和简介。第一集始终显示。';
 	@override String get playerBackend => '播放器引擎';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -916,6 +916,8 @@ class Translations$spoilers$zh extends Translations$spoilers$en {
 	@override String get tapToSee => '点按查看';
 	@override String get holdToSee => '已隐藏以免剧透。长按 OK 键查看。';
 	@override String get hidden => '为避免剧透，简介已隐藏';
+	@override String get turnOff => '关闭模糊';
+	@override String get turnOn => '开启模糊';
 }
 
 // Path: rateSheet
@@ -3973,7 +3975,7 @@ extension on TranslationsZh {
 			'settings.titleLooks' => '每部作品都有自己的色彩',
 			'settings.titleLooksDescription' => '电影、剧集或动漫的页面会采用该作品的色彩、字体和氛围',
 			'settings.hideSpoilers' => '隐藏未看剧集的剧透内容',
-			'settings.hideSpoilersDescription' => '模糊未观看剧集的缩略图和描述',
+			'settings.hideSpoilersDescription' => '在剧集的分集列表中模糊图片和简介。第一集始终显示。',
 			'settings.playerBackend' => '播放器引擎',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4478,6 +4480,8 @@ extension on TranslationsZh {
 			'spoilers.tapToSee' => '点按查看',
 			'spoilers.holdToSee' => '已隐藏以免剧透。长按 OK 键查看。',
 			'spoilers.hidden' => '为避免剧透，简介已隐藏',
+			'spoilers.turnOff' => '关闭模糊',
+			'spoilers.turnOn' => '开启模糊',
 			'rateSheet.title' => '评分',
 			'rateSheet.server' => '服务器',
 			'rateSheet.favorite' => '收藏',
@@ -4754,10 +4758,10 @@ extension on TranslationsZh {
 			'profiles.noConnectionsHint' => '没有连接 — 请添加连接以使用此用户资料。',
 			'profiles.noConnections' => '没有连接',
 			'profiles.plexHomeAccount' => 'Plex Home 账户',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex 账户：${account}',
-			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 账户下的 ${user}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Plex 账户：${account}',
+			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 账户下的 ${user}',
 			'profiles.connectionDefault' => '默认',
 			'profiles.connectionAs' => ({required Object displayName}) => '以 ${displayName} 身份',
 			'profiles.makeDefault' => '设为默认',
@@ -5268,10 +5272,10 @@ extension on TranslationsZh {
 			'liveTv.morning' => '上午',
 			'liveTv.daytime' => '白天',
 			'liveTv.evening' => '晚上',
-			'liveTv.lateNight' => '深夜',
-			'liveTv.whatsOn' => '正在播出',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => '深夜',
+			'liveTv.whatsOn' => '正在播出',
 			'liveTv.watchChannel' => '观看频道',
 			'liveTv.favorites' => '收藏',
 			'liveTv.reorderFavorites' => '重新排序收藏',
@@ -5782,10 +5786,10 @@ extension on TranslationsZh {
 			'videoSettings.audioOutput' => '音频输出',
 			'videoSettings.performanceOverlay' => '性能监控',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => '环绕声',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => '环绕声',
 			'videoSettings.audioOutputSpatial' => '空间音频',
 			'videoSettings.audioOutputStereo' => '立体声',
 			'videoSettings.audioNormalization' => '响度标准化',

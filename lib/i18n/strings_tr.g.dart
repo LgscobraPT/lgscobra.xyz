@@ -388,7 +388,7 @@ class _Translations$settings$tr extends Translations$settings$en {
 	@override String get titleLooks => 'Her yapım kendi renklerinde';
 	@override String get titleLooksDescription => 'Film, dizi veya anime sayfası yapımın renklerini, yazı tipini ve havasını alır';
 	@override String get hideSpoilers => 'İzlenmeyen Bölümler İçin Sürpriz Bozanları Gizle';
-	@override String get hideSpoilersDescription => 'İzlenmeyen bölümler için küçük resimleri ve açıklamaları bulanıklaştır';
+	@override String get hideSpoilersDescription => 'Bir dizinin bölüm listesindeki resimleri ve açıklamaları bulanıklaştırır. İlk bölüm her zaman görünür.';
 	@override String get playerBackend => 'Oynatıcı Altyapısı';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -919,6 +919,8 @@ class _Translations$spoilers$tr extends Translations$spoilers$en {
 	@override String get tapToSee => 'Görmek için dokun';
 	@override String get holdToSee => 'Sürprizi bozmamak için gizlendi. Görmek için OK tuşunu basılı tut.';
 	@override String get hidden => 'Açıklama spoiler vermemek için gizlendi';
+	@override String get turnOff => 'Bulanıklığı kapat';
+	@override String get turnOn => 'Bulanıklığı aç';
 }
 
 // Path: rateSheet
@@ -3990,7 +3992,7 @@ extension on TranslationsTr {
 			'settings.titleLooks' => 'Her yapım kendi renklerinde',
 			'settings.titleLooksDescription' => 'Film, dizi veya anime sayfası yapımın renklerini, yazı tipini ve havasını alır',
 			'settings.hideSpoilers' => 'İzlenmeyen Bölümler İçin Sürpriz Bozanları Gizle',
-			'settings.hideSpoilersDescription' => 'İzlenmeyen bölümler için küçük resimleri ve açıklamaları bulanıklaştır',
+			'settings.hideSpoilersDescription' => 'Bir dizinin bölüm listesindeki resimleri ve açıklamaları bulanıklaştırır. İlk bölüm her zaman görünür.',
 			'settings.playerBackend' => 'Oynatıcı Altyapısı',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4495,6 +4497,8 @@ extension on TranslationsTr {
 			'spoilers.tapToSee' => 'Görmek için dokun',
 			'spoilers.holdToSee' => 'Sürprizi bozmamak için gizlendi. Görmek için OK tuşunu basılı tut.',
 			'spoilers.hidden' => 'Açıklama spoiler vermemek için gizlendi',
+			'spoilers.turnOff' => 'Bulanıklığı kapat',
+			'spoilers.turnOn' => 'Bulanıklığı aç',
 			'rateSheet.title' => 'Oyla',
 			'rateSheet.server' => 'Sunucu',
 			'rateSheet.favorite' => 'Favori',
@@ -4771,10 +4775,10 @@ extension on TranslationsTr {
 			'profiles.noConnectionsHint' => 'Bağlantı yok — bu profili kullanmak için bir tane ekleyin.',
 			'profiles.noConnections' => 'Bağlantı yok',
 			'profiles.plexHomeAccount' => 'Plex Ev hesabı',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex hesabı: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} hesabı üzerinden ${user}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Plex hesabı: ${account}',
+			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} hesabı üzerinden ${user}',
 			'profiles.connectionDefault' => 'Varsayılan',
 			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} olarak',
 			'profiles.makeDefault' => 'Varsayılan yap',
@@ -5285,10 +5289,10 @@ extension on TranslationsTr {
 			'liveTv.morning' => 'Sabah',
 			'liveTv.daytime' => 'Gündüz',
 			'liveTv.evening' => 'Akşam',
-			'liveTv.lateNight' => 'Gece Geç Saatler',
-			'liveTv.whatsOn' => 'Şimdi Ne Var?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => 'Gece Geç Saatler',
+			'liveTv.whatsOn' => 'Şimdi Ne Var?',
 			'liveTv.watchChannel' => 'Kanalı İzle',
 			'liveTv.favorites' => 'Favoriler',
 			'liveTv.reorderFavorites' => 'Favorileri Yeniden Sırala',
@@ -5799,10 +5803,10 @@ extension on TranslationsTr {
 			'videoSettings.audioOutput' => 'Ses Çıkışı',
 			'videoSettings.performanceOverlay' => 'Performans Katmanı',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => 'Çevreleyen Ses',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => 'Çevreleyen Ses',
 			'videoSettings.audioOutputSpatial' => 'Uzamsal Ses',
 			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Ses Yüksekliğini Normalleştir',

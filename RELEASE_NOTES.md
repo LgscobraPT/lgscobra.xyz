@@ -2,6 +2,12 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.53.1
+
+- **Less blur.** Only the episode list on the page of a series is blurred now. Continue Watching, Next Up, search and everything else show their pictures and descriptions again.
+- The first episode of every season is always clear.
+- **Turn off blur** is a button right beside the list of episodes. On a TV, hold OK on an episode. It is also in Settings, Appearance, "Hide Spoilers for Unwatched Episodes".
+
 ## 2.53.0
 
 - **Anime calendar.** The day and hour each episode first airs in Japan, for the anime on your watchlist, by week or by month, with a switch to your own time. "All anime" shows everything that airs, and Follow puts one on your list. It is the Calendar tab on a computer, and a button on the Watchlist page on a phone.

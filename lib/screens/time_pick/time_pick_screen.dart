@@ -31,7 +31,6 @@ import '../../widgets/app_icon.dart';
 import '../../widgets/fitting_title_text.dart';
 import '../../widgets/home_stage.dart';
 import '../../widgets/optimized_media_image.dart';
-import '../../widgets/spoiler_veil.dart';
 import '../profile/viewer_accounts.dart';
 import 'evening_line.dart';
 import 'mood_labels.dart';
@@ -740,17 +739,11 @@ class _Answer extends StatelessWidget {
           MediaFacts(item: item, fontSize: compact ? 13 : 14),
         if (!hideSummary) ...[
           const SizedBox(height: 10),
-          SpoilerArea(
-            item: item,
-            child: SpoilerStory(
-              tapToSee: PlatformDetector.isMobile(context),
-              child: Text(
-                summary,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: tk.text.withValues(alpha: 0.78), fontSize: 15, height: 1.5),
-              ),
-            ),
+          Text(
+            summary,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: tk.text.withValues(alpha: 0.78), fontSize: 15, height: 1.5),
           ),
         ],
         const SizedBox(height: 16),

@@ -291,7 +291,7 @@
     "titleLooks": "作品ごとの色",
     "titleLooksDescription": "映画、シリーズ、アニメのページが、その作品の色、書体、雰囲気になります",
     "hideSpoilers": "未視聴エピソードのネタバレを非表示",
-    "hideSpoilersDescription": "未視聴エピソードのサムネイルと説明をぼかします",
+    "hideSpoilersDescription": "シリーズのエピソード一覧で画像とあらすじをぼかします。第1話は常に表示されます。",
     "playerBackend": "プレーヤーバックエンド",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -846,7 +846,9 @@
     "hide": "もう一度ぼかす",
     "tapToSee": "タップして表示",
     "holdToSee": "ネタバレ防止のため非表示です。OKを長押しすると表示されます。",
-    "hidden": "ネタバレ防止のためあらすじを非表示にしています"
+    "hidden": "ネタバレ防止のためあらすじを非表示にしています",
+    "turnOff": "ぼかしをオフ",
+    "turnOn": "ぼかしをオン"
   },
   "rateSheet": {
     "title": "評価",

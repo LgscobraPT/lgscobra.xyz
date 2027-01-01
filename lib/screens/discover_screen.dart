@@ -45,7 +45,6 @@ import 'year_review/year_review_invite.dart';
 import '../profiles/active_profile_provider.dart';
 import '../services/settings_service.dart';
 import '../widgets/settings_builder.dart';
-import '../widgets/spoiler_veil.dart';
 import '../widgets/fitting_title_text.dart';
 import '../widgets/tv_browse_rail.dart';
 import '../widgets/tv_spotlight_scaffold.dart';
@@ -938,7 +937,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
       prefs: const [
         SettingsService.showServerNameOnHubs,
         SettingsService.showHeroSection,
-        SettingsService.hideSpoilers,
         SettingsService.libraryDensity,
         SettingsService.episodePosterMode,
       ],
@@ -1161,7 +1159,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
 
   Widget _buildTvContent(BuildContext context) {
     final svc = SettingsService.instance;
-    final hideSpoilers = svc.read(SettingsService.hideSpoilers);
     final showServerNameOnHubs = svc.read(SettingsService.showServerNameOnHubs);
     final hubsSpanMultipleServers = _hubsSpanMultipleServers();
     final browseHubs = _tvBrowseHubs;
@@ -1171,7 +1168,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
       spotlightListenable: _spotlight,
       resolveSpotlight: () => _spotlight.resolve(browseHubs),
       resolveClient: _getMediaClientForItem,
-      hideSpoilers: hideSpoilers,
       foreground: Stack(
         fit: StackFit.expand,
         clipBehavior: Clip.none,
@@ -1504,8 +1500,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
 
     final contentTypeLabel = heroItem.isMovie ? t.discover.movie : t.discover.tvShow;
 
-    final shouldHideSpoiler = hidesSpoilersOf(heroItem);
-
     final heroLabel = isEpisode ? "${heroItem.grandparentTitle}, ${heroItem.title}" : heroItem.title;
 
     return Semantics(
@@ -1618,7 +1612,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
 
                             if (!alignLeft) ...[const SizedBox(height: 20), _buildSmartPlayButton(heroItem)],
 
-                            if (heroItem.summary != null && !shouldHideSpoiler) ...[
+                            if (heroItem.summary != null) ...[
                               const SizedBox(height: 12),
                               RichText(
                                 maxLines: isTv ? 3 : 2,
@@ -1642,22 +1636,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                                           : t.messages.noDescriptionAvailable,
                                     ),
                                   ],
-                                ),
-                              ),
-                            ] else if (shouldHideSpoiler &&
-                                isEpisode &&
-                                heroItem.parentIndex != null &&
-                                heroItem.index != null) ...[
-                              const SizedBox(height: 12),
-                              Text(
-                                'S${heroItem.parentIndex}, E${heroItem.index}: ${heroItem.title}',
-                                maxLines: 2,
-                                overflow: .ellipsis,
-                                textAlign: alignLeft ? TextAlign.left : TextAlign.center,
-                                style: TextStyle(
-                                  color: colorScheme.onSurface.withValues(alpha: 0.7),
-                                  fontSize: isTv ? 18 : 14,
-                                  height: isTv ? 1.45 : 1.4,
                                 ),
                               ),
                             ],

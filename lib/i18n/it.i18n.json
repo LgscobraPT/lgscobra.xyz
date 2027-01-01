@@ -291,7 +291,7 @@
     "titleLooks": "Ogni titolo con i suoi colori",
     "titleLooksDescription": "La pagina di un film, una serie o un anime prende i colori, i caratteri e l'atmosfera del titolo",
     "hideSpoilers": "Nascondi spoiler per episodi non visti",
-    "hideSpoilersDescription": "Sfoca miniature e descrizioni degli episodi non visti",
+    "hideSpoilersDescription": "Sfoca immagini e descrizioni nell'elenco degli episodi di una serie. Il primo episodio resta sempre visibile.",
     "playerBackend": "Motore di riproduzione",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -846,7 +846,9 @@
     "hide": "Sfoca di nuovo",
     "tapToSee": "Tocca per vedere",
     "holdToSee": "Nascosto per non rovinarti la sorpresa. Tieni premuto OK per vedere.",
-    "hidden": "Descrizione nascosta per evitare spoiler"
+    "hidden": "Descrizione nascosta per evitare spoiler",
+    "turnOff": "Disattiva sfocatura",
+    "turnOn": "Attiva sfocatura"
   },
   "rateSheet": {
     "title": "Valuta",

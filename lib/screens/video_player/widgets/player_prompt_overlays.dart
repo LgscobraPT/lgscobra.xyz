@@ -21,7 +21,6 @@ import '../../../watch_together/providers/watch_together_provider.dart';
 import '../../../watch_together/widgets/watch_together_overlay.dart';
 import '../../../widgets/app_icon.dart';
 import '../../../widgets/optimized_media_image.dart';
-import '../../../widgets/spoiler_veil.dart';
 import '../../../widgets/video_controls/player_chrome_controller.dart';
 
 class VideoPlayerMacPipPlaceholder extends StatelessWidget {
@@ -346,7 +345,6 @@ class VideoPlayerPlayNextOverlay extends StatelessWidget {
       chromeController: chromeController,
       focusNodes: [cancelFocusNode, confirmFocusNode],
       backdrop: backdrop,
-      episode: episode,
       children: [
         // Clear region that keeps the still visible above the scrimmed text.
         if (backdrop != null) const SizedBox(height: 110),
@@ -396,17 +394,13 @@ class VideoPlayerPlayNextOverlay extends StatelessWidget {
         ? null
         : DownloadArtworkService.localPathSync(DownloadStorageService.instance, serverId, thumbPath);
     if (client == null && localFilePath == null) return null;
-    // The next episode is unwatched by definition, so its still is veiled here
-    // as it is in the queue strip and on episode cards.
-    return SpoilerVeil(
-      child: OptimizedMediaImage.thumb(
-        client: client,
-        imagePath: thumbPath,
-        localFilePath: localFilePath,
-        fit: BoxFit.cover,
-        placeholder: (_, _) => const SizedBox.shrink(),
-        errorWidget: (_, _, _) => const SizedBox.shrink(),
-      ),
+    return OptimizedMediaImage.thumb(
+      client: client,
+      imagePath: thumbPath,
+      localFilePath: localFilePath,
+      fit: BoxFit.cover,
+      placeholder: (_, _) => const SizedBox.shrink(),
+      errorWidget: (_, _, _) => const SizedBox.shrink(),
     );
   }
 }
@@ -594,9 +588,6 @@ class _VideoPlayerPromptShell extends StatelessWidget {
 
   /// Full-bleed artwork painted behind [children] under a darkening scrim.
   final Widget? backdrop;
-
-  /// The episode [backdrop] is from, for as long as that is a spoiler.
-  final MediaItem? episode;
   final List<Widget> children;
 
   const _VideoPlayerPromptShell({
@@ -604,7 +595,6 @@ class _VideoPlayerPromptShell extends StatelessWidget {
     required this.chromeController,
     required this.focusNodes,
     this.backdrop,
-    this.episode,
     required this.children,
   });
 
@@ -621,12 +611,9 @@ class _VideoPlayerPromptShell extends StatelessWidget {
           child: _VideoPlayerPromptInteractionHold(
             chromeController: chromeController,
             focusNodes: focusNodes,
-            child: SpoilerArea(
-              item: episode,
-              child: _VideoPlayerPromptCard(
-                backdrop: backdrop,
-                child: Column(mainAxisSize: .min, crossAxisAlignment: .start, children: children),
-              ),
+            child: _VideoPlayerPromptCard(
+              backdrop: backdrop,
+              child: Column(mainAxisSize: .min, crossAxisAlignment: .start, children: children),
             ),
           ),
         );

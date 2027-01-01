@@ -291,7 +291,7 @@
     "titleLooks": "작품마다 고유한 색",
     "titleLooksDescription": "영화, 시리즈, 애니메이션 페이지가 그 작품의 색, 글꼴, 분위기로 바뀝니다",
     "hideSpoilers": "미시청 에피소드 스포일러 숨기기",
-    "hideSpoilersDescription": "시청하지 않은 에피소드의 썸네일과 설명을 흐리게 처리",
+    "hideSpoilersDescription": "시리즈의 에피소드 목록에서 이미지와 설명을 흐리게 처리합니다. 첫 에피소드는 항상 보입니다.",
     "playerBackend": "플레이어 백엔드",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -846,7 +846,9 @@
     "hide": "다시 흐리게",
     "tapToSee": "탭하여 보기",
     "holdToSee": "스포일러 방지를 위해 숨겼습니다. 보려면 OK를 길게 누르세요.",
-    "hidden": "스포일러 방지를 위해 설명을 숨겼습니다"
+    "hidden": "스포일러 방지를 위해 설명을 숨겼습니다",
+    "turnOff": "흐림 끄기",
+    "turnOn": "흐림 켜기"
   },
   "rateSheet": {
     "title": "평가",

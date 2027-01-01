@@ -291,7 +291,7 @@
     "titleLooks": "Chaque titre a ses couleurs",
     "titleLooksDescription": "La page d'un film, d'une série ou d'un anime prend les couleurs, le lettrage et l'ambiance du titre",
     "hideSpoilers": "Masquer les spoilers des épisodes non vus",
-    "hideSpoilersDescription": "Flouter les miniatures et descriptions des épisodes non vus",
+    "hideSpoilersDescription": "Floute les images et descriptions dans la liste des épisodes d'une série. Le premier épisode reste toujours visible.",
     "playerBackend": "Moteur de lecture",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -846,7 +846,9 @@
     "hide": "Flouter à nouveau",
     "tapToSee": "Touchez pour voir",
     "holdToSee": "Masqué pour ne rien dévoiler. Maintenez OK pour voir.",
-    "hidden": "Description masquée pour éviter les spoilers"
+    "hidden": "Description masquée pour éviter les spoilers",
+    "turnOff": "Désactiver le flou",
+    "turnOn": "Activer le flou"
   },
   "rateSheet": {
     "title": "Noter",

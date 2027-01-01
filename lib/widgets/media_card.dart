@@ -510,7 +510,7 @@ class MediaCardState extends State<MediaCard> with ContextMenuTapMixin<MediaCard
             enableDetailLinks: enableDetailLinks,
           );
 
-    cardWidget = SpoilerArea(item: item, child: cardWidget);
+    if (EpisodeList.isAround(context)) cardWidget = SpoilerArea(item: item, child: cardWidget);
     cardWidget = Semantics(
       container: preserveDetailSemantics,
       explicitChildNodes: preserveDetailSemantics,

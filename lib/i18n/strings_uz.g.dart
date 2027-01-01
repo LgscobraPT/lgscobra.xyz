@@ -388,7 +388,7 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get titleLooks => 'Har bir asar oʻz ranglarida';
 	@override String get titleLooksDescription => 'Film, serial yoki anime sahifasi asarning ranglari, shrifti va kayfiyatini oladi';
 	@override String get hideSpoilers => 'Koʻrilmagan qismlar uchun spoylerlarni yashirish';
-	@override String get hideSpoilersDescription => 'Koʻrilmagan qismlar rasmlari va tavsiflarini xiralashtirish';
+	@override String get hideSpoilersDescription => 'Serial qismlari roʻyxatidagi rasm va tavsiflarni xiralashtiradi. Birinchi qism har doim koʻrinadi.';
 	@override String get playerBackend => 'Pleyer infratuzilmasi';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -919,6 +919,8 @@ class _Translations$spoilers$uz extends Translations$spoilers$en {
 	@override String get tapToSee => 'Koʻrish uchun bosing';
 	@override String get holdToSee => 'Hech narsa oshkor boʻlmasligi uchun yashirilgan. Koʻrish uchun OK tugmasini bosib turing.';
 	@override String get hidden => 'Spoylerlardan saqlanish uchun tavsif yashirilgan';
+	@override String get turnOff => 'Xiralashtirishni oʻchirish';
+	@override String get turnOn => 'Xiralashtirishni yoqish';
 }
 
 // Path: rateSheet
@@ -3990,7 +3992,7 @@ extension on TranslationsUz {
 			'settings.titleLooks' => 'Har bir asar oʻz ranglarida',
 			'settings.titleLooksDescription' => 'Film, serial yoki anime sahifasi asarning ranglari, shrifti va kayfiyatini oladi',
 			'settings.hideSpoilers' => 'Koʻrilmagan qismlar uchun spoylerlarni yashirish',
-			'settings.hideSpoilersDescription' => 'Koʻrilmagan qismlar rasmlari va tavsiflarini xiralashtirish',
+			'settings.hideSpoilersDescription' => 'Serial qismlari roʻyxatidagi rasm va tavsiflarni xiralashtiradi. Birinchi qism har doim koʻrinadi.',
 			'settings.playerBackend' => 'Pleyer infratuzilmasi',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4495,6 +4497,8 @@ extension on TranslationsUz {
 			'spoilers.tapToSee' => 'Koʻrish uchun bosing',
 			'spoilers.holdToSee' => 'Hech narsa oshkor boʻlmasligi uchun yashirilgan. Koʻrish uchun OK tugmasini bosib turing.',
 			'spoilers.hidden' => 'Spoylerlardan saqlanish uchun tavsif yashirilgan',
+			'spoilers.turnOff' => 'Xiralashtirishni oʻchirish',
+			'spoilers.turnOn' => 'Xiralashtirishni yoqish',
 			'rateSheet.title' => 'Baho berish',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Tanlangan',
@@ -4771,10 +4775,10 @@ extension on TranslationsUz {
 			'profiles.noConnectionsHint' => 'Ulanishlar yoʻq — ushbu profildan foydalanish uchun ulanish qoʻshing.',
 			'profiles.noConnections' => 'Ulanishlar yoʻq',
 			'profiles.plexHomeAccount' => 'Plex Home hisobi',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex hisobi: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} hisobi orqali ${user}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Plex hisobi: ${account}',
+			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} hisobi orqali ${user}',
 			'profiles.connectionDefault' => 'Standart',
 			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} sifatida',
 			'profiles.makeDefault' => 'Standart qilish',
@@ -5285,10 +5289,10 @@ extension on TranslationsUz {
 			'liveTv.morning' => 'Ertalab',
 			'liveTv.daytime' => 'Kunduzi',
 			'liveTv.evening' => 'Kechqurun',
-			'liveTv.lateNight' => 'Tunda',
-			'liveTv.whatsOn' => 'Hozir nima efirda?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => 'Tunda',
+			'liveTv.whatsOn' => 'Hozir nima efirda?',
 			'liveTv.watchChannel' => 'Kanalni tomosha qilish',
 			'liveTv.favorites' => 'Tanlanganlar',
 			'liveTv.reorderFavorites' => 'Tanlanganlarni tartiblash',
@@ -5799,10 +5803,10 @@ extension on TranslationsUz {
 			'videoSettings.audioOutput' => 'Audio chiqishi',
 			'videoSettings.performanceOverlay' => 'Unumdorlik paneli',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => 'Hajmli ovoz',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => 'Hajmli ovoz',
 			'videoSettings.audioOutputSpatial' => 'Fazoviy audio',
 			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Ovoz balandligini meʼyorlashtirish',

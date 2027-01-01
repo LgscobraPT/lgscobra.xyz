@@ -388,7 +388,7 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get titleLooks => '작품마다 고유한 색';
 	@override String get titleLooksDescription => '영화, 시리즈, 애니메이션 페이지가 그 작품의 색, 글꼴, 분위기로 바뀝니다';
 	@override String get hideSpoilers => '미시청 에피소드 스포일러 숨기기';
-	@override String get hideSpoilersDescription => '시청하지 않은 에피소드의 썸네일과 설명을 흐리게 처리';
+	@override String get hideSpoilersDescription => '시리즈의 에피소드 목록에서 이미지와 설명을 흐리게 처리합니다. 첫 에피소드는 항상 보입니다.';
 	@override String get playerBackend => '플레이어 백엔드';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -916,6 +916,8 @@ class _Translations$spoilers$ko extends Translations$spoilers$en {
 	@override String get tapToSee => '탭하여 보기';
 	@override String get holdToSee => '스포일러 방지를 위해 숨겼습니다. 보려면 OK를 길게 누르세요.';
 	@override String get hidden => '스포일러 방지를 위해 설명을 숨겼습니다';
+	@override String get turnOff => '흐림 끄기';
+	@override String get turnOn => '흐림 켜기';
 }
 
 // Path: rateSheet
@@ -3973,7 +3975,7 @@ extension on TranslationsKo {
 			'settings.titleLooks' => '작품마다 고유한 색',
 			'settings.titleLooksDescription' => '영화, 시리즈, 애니메이션 페이지가 그 작품의 색, 글꼴, 분위기로 바뀝니다',
 			'settings.hideSpoilers' => '미시청 에피소드 스포일러 숨기기',
-			'settings.hideSpoilersDescription' => '시청하지 않은 에피소드의 썸네일과 설명을 흐리게 처리',
+			'settings.hideSpoilersDescription' => '시리즈의 에피소드 목록에서 이미지와 설명을 흐리게 처리합니다. 첫 에피소드는 항상 보입니다.',
 			'settings.playerBackend' => '플레이어 백엔드',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4478,6 +4480,8 @@ extension on TranslationsKo {
 			'spoilers.tapToSee' => '탭하여 보기',
 			'spoilers.holdToSee' => '스포일러 방지를 위해 숨겼습니다. 보려면 OK를 길게 누르세요.',
 			'spoilers.hidden' => '스포일러 방지를 위해 설명을 숨겼습니다',
+			'spoilers.turnOff' => '흐림 끄기',
+			'spoilers.turnOn' => '흐림 켜기',
 			'rateSheet.title' => '평가',
 			'rateSheet.server' => '서버',
 			'rateSheet.favorite' => '즐겨찾기',
@@ -4754,10 +4758,10 @@ extension on TranslationsKo {
 			'profiles.noConnectionsHint' => '연결이 없습니다 — 이 프로필을 사용하려면 하나 추가하세요.',
 			'profiles.noConnections' => '연결 없음',
 			'profiles.plexHomeAccount' => 'Plex Home 계정',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex 계정: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 계정의 ${user}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Plex 계정: ${account}',
+			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 계정의 ${user}',
 			'profiles.connectionDefault' => '기본값',
 			'profiles.connectionAs' => ({required Object displayName}) => '${displayName}(으)로',
 			'profiles.makeDefault' => '기본값으로 설정',
@@ -5268,10 +5272,10 @@ extension on TranslationsKo {
 			'liveTv.morning' => '아침',
 			'liveTv.daytime' => '낮',
 			'liveTv.evening' => '저녁',
-			'liveTv.lateNight' => '심야 방송',
-			'liveTv.whatsOn' => '지금 방송 중',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => '심야 방송',
+			'liveTv.whatsOn' => '지금 방송 중',
 			'liveTv.watchChannel' => '채널 시청',
 			'liveTv.favorites' => '즐겨찾기',
 			'liveTv.reorderFavorites' => '즐겨찾기 순서 변경',
@@ -5782,10 +5786,10 @@ extension on TranslationsKo {
 			'videoSettings.audioOutput' => '오디오 출력',
 			'videoSettings.performanceOverlay' => '성능 오버레이',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => '서라운드',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => '서라운드',
 			'videoSettings.audioOutputSpatial' => '공간 음향',
 			'videoSettings.audioOutputStereo' => '스테레오',
 			'videoSettings.audioNormalization' => '음량 정규화',

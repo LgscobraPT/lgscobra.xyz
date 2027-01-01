@@ -388,7 +388,7 @@ class _Translations$settings$es extends Translations$settings$en {
 	@override String get titleLooks => 'Cada título con sus colores';
 	@override String get titleLooksDescription => 'La página de una película, serie o anime toma los colores, las letras y el ambiente del título';
 	@override String get hideSpoilers => 'Ocultar spoilers de episodios no vistos';
-	@override String get hideSpoilersDescription => 'Desenfocar miniaturas y descripciones de episodios no vistos';
+	@override String get hideSpoilersDescription => 'Desenfoca las imágenes y descripciones en la lista de episodios de una serie. El primer episodio siempre se ve.';
 	@override String get playerBackend => 'Motor de reproducción';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -919,6 +919,8 @@ class _Translations$spoilers$es extends Translations$spoilers$en {
 	@override String get tapToSee => 'Toca para ver';
 	@override String get holdToSee => 'Oculto para no estropearte nada. Mantén pulsado OK para verlo.';
 	@override String get hidden => 'Descripción oculta para evitar spoilers';
+	@override String get turnOff => 'Quitar desenfoque';
+	@override String get turnOn => 'Activar desenfoque';
 }
 
 // Path: rateSheet
@@ -3990,7 +3992,7 @@ extension on TranslationsEs {
 			'settings.titleLooks' => 'Cada título con sus colores',
 			'settings.titleLooksDescription' => 'La página de una película, serie o anime toma los colores, las letras y el ambiente del título',
 			'settings.hideSpoilers' => 'Ocultar spoilers de episodios no vistos',
-			'settings.hideSpoilersDescription' => 'Desenfocar miniaturas y descripciones de episodios no vistos',
+			'settings.hideSpoilersDescription' => 'Desenfoca las imágenes y descripciones en la lista de episodios de una serie. El primer episodio siempre se ve.',
 			'settings.playerBackend' => 'Motor de reproducción',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4495,6 +4497,8 @@ extension on TranslationsEs {
 			'spoilers.tapToSee' => 'Toca para ver',
 			'spoilers.holdToSee' => 'Oculto para no estropearte nada. Mantén pulsado OK para verlo.',
 			'spoilers.hidden' => 'Descripción oculta para evitar spoilers',
+			'spoilers.turnOff' => 'Quitar desenfoque',
+			'spoilers.turnOn' => 'Activar desenfoque',
 			'rateSheet.title' => 'Calificar',
 			'rateSheet.server' => 'Servidor',
 			'rateSheet.favorite' => 'Favorito',
@@ -4771,10 +4775,10 @@ extension on TranslationsEs {
 			'profiles.noConnectionsHint' => 'Sin conexiones — añade una para usar este perfil.',
 			'profiles.noConnections' => 'Sin conexiones',
 			'profiles.plexHomeAccount' => 'Cuenta Plex Home',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Cuenta Plex: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} a través de ${account}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Cuenta Plex: ${account}',
+			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} a través de ${account}',
 			'profiles.connectionDefault' => 'Predeterminada',
 			'profiles.connectionAs' => ({required Object displayName}) => 'como ${displayName}',
 			'profiles.makeDefault' => 'Establecer como predeterminada',
@@ -5285,10 +5289,10 @@ extension on TranslationsEs {
 			'liveTv.morning' => 'Mañana',
 			'liveTv.daytime' => 'Día',
 			'liveTv.evening' => 'Noche',
-			'liveTv.lateNight' => 'Trasnoche',
-			'liveTv.whatsOn' => 'En emisión',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => 'Trasnoche',
+			'liveTv.whatsOn' => 'En emisión',
 			'liveTv.watchChannel' => 'Ver canal',
 			'liveTv.favorites' => 'Favoritos',
 			'liveTv.reorderFavorites' => 'Reordenar favoritos',
@@ -5799,10 +5803,10 @@ extension on TranslationsEs {
 			'videoSettings.audioOutput' => 'Salida de audio',
 			'videoSettings.performanceOverlay' => 'Indicador de rendimiento',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => 'Envolvente',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => 'Envolvente',
 			'videoSettings.audioOutputSpatial' => 'Audio espacial',
 			'videoSettings.audioOutputStereo' => 'Estéreo',
 			'videoSettings.audioNormalization' => 'Normalizar volumen',

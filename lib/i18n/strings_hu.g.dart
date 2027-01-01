@@ -388,7 +388,7 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get titleLooks => 'Minden cím a saját színeiben';
 	@override String get titleLooksDescription => 'A film, sorozat vagy anime oldala a cím színeit, betűit és hangulatát veszi fel';
 	@override String get hideSpoilers => 'Spoilerek elrejtése a nem látott epizódoknál';
-	@override String get hideSpoilersDescription => 'Bélyegképek és leírások elhomályosítása a még meg nem nézett epizódoknál';
+	@override String get hideSpoilersDescription => 'Elhomályosítja a képeket és leírásokat a sorozatok epizódlistájában. Az első epizód mindig látható.';
 	@override String get playerBackend => 'Lejátszómotor';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -919,6 +919,8 @@ class _Translations$spoilers$hu extends Translations$spoilers$en {
 	@override String get tapToSee => 'Koppints a megtekintéshez';
 	@override String get holdToSee => 'Elrejtve, hogy semmi ne derüljön ki előre. Tartsd nyomva az OK gombot a megtekintéshez.';
 	@override String get hidden => 'A leírás a spoilerek elkerülése miatt rejtve van';
+	@override String get turnOff => 'Homályosítás ki';
+	@override String get turnOn => 'Homályosítás be';
 }
 
 // Path: rateSheet
@@ -3990,7 +3992,7 @@ extension on TranslationsHu {
 			'settings.titleLooks' => 'Minden cím a saját színeiben',
 			'settings.titleLooksDescription' => 'A film, sorozat vagy anime oldala a cím színeit, betűit és hangulatát veszi fel',
 			'settings.hideSpoilers' => 'Spoilerek elrejtése a nem látott epizódoknál',
-			'settings.hideSpoilersDescription' => 'Bélyegképek és leírások elhomályosítása a még meg nem nézett epizódoknál',
+			'settings.hideSpoilersDescription' => 'Elhomályosítja a képeket és leírásokat a sorozatok epizódlistájában. Az első epizód mindig látható.',
 			'settings.playerBackend' => 'Lejátszómotor',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4495,6 +4497,8 @@ extension on TranslationsHu {
 			'spoilers.tapToSee' => 'Koppints a megtekintéshez',
 			'spoilers.holdToSee' => 'Elrejtve, hogy semmi ne derüljön ki előre. Tartsd nyomva az OK gombot a megtekintéshez.',
 			'spoilers.hidden' => 'A leírás a spoilerek elkerülése miatt rejtve van',
+			'spoilers.turnOff' => 'Homályosítás ki',
+			'spoilers.turnOn' => 'Homályosítás be',
 			'rateSheet.title' => 'Értékelés',
 			'rateSheet.server' => 'Szerver',
 			'rateSheet.favorite' => 'Kedvenc',
@@ -4771,10 +4775,10 @@ extension on TranslationsHu {
 			'profiles.noConnectionsHint' => 'Nincsenek kapcsolatok — adj hozzá egyet a profil használatához.',
 			'profiles.noConnections' => 'Nincsenek kapcsolatok',
 			'profiles.plexHomeAccount' => 'Plex Home-fiók',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-fiók: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} fiókján keresztül: ${user}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-fiók: ${account}',
+			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} fiókján keresztül: ${user}',
 			'profiles.connectionDefault' => 'Alapértelmezett',
 			'profiles.connectionAs' => ({required Object displayName}) => 'mint ${displayName}',
 			'profiles.makeDefault' => 'Beállítás alapértelmezettként',
@@ -5285,10 +5289,10 @@ extension on TranslationsHu {
 			'liveTv.morning' => 'Reggel',
 			'liveTv.daytime' => 'Napközben',
 			'liveTv.evening' => 'Este',
-			'liveTv.lateNight' => 'Éjszaka',
-			'liveTv.whatsOn' => 'Mi megy most?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => 'Éjszaka',
+			'liveTv.whatsOn' => 'Mi megy most?',
 			'liveTv.watchChannel' => 'Csatorna nézése',
 			'liveTv.favorites' => 'Kedvencek',
 			'liveTv.reorderFavorites' => 'Kedvencek rendezése',
@@ -5799,10 +5803,10 @@ extension on TranslationsHu {
 			'videoSettings.audioOutput' => 'Hangkimenet',
 			'videoSettings.performanceOverlay' => 'Teljesítményadatok',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => 'Térhatású',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => 'Térhatású',
 			'videoSettings.audioOutputSpatial' => 'Térbeli hang',
 			'videoSettings.audioOutputStereo' => 'Sztereó',
 			'videoSettings.audioNormalization' => 'Hangerő normalizálása',

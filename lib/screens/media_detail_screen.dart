@@ -120,6 +120,7 @@ import '../widgets/focusable_tab_chip.dart';
 import '../widgets/hub_section.dart';
 import '../widgets/loading_indicator_box.dart';
 import '../widgets/rasterized_gradient.dart';
+import '../widgets/spoiler_switch.dart';
 import '../widgets/spoiler_veil.dart';
 import '../widgets/tv_browse_rail.dart';
 import '../widgets/tv_spotlight_background.dart';
@@ -533,6 +534,8 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   bool _finishLineIsStale = false;
   final FocusNode _finishLineFocusNode = FocusNode(debugLabel: 'finish_line');
   final _finishLineSectionKey = GlobalKey();
+
+  final FocusNode _spoilerSwitchFocusNode = FocusNode(debugLabel: 'spoiler_switch');
 
   // Focus target for the TV hero information block (opens the details sheet)
   late final FocusNode _tvDetailInfoFocusNode;
@@ -1317,6 +1320,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     _overviewFocusNode.dispose();
     _finishLine?.dispose();
     _finishLineFocusNode.dispose();
+    _spoilerSwitchFocusNode.dispose();
     _tvDetailInfoFocusNode.dispose();
     _infoRowsFocusNode.dispose();
     _extrasSelectLongPress.dispose();
@@ -2546,8 +2550,17 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     }
   }
 
-  /// Focus the first visible section above the seasons: finish line → overview → play button.
+  /// Focus the first visible section above the seasons: blur switch → finish line → overview → play button.
   void _focusAboveEpisodes() {
+    if (_spoilerSwitchFocusNode.context != null) {
+      _spoilerSwitchFocusNode.requestFocus();
+      _scrollSectionIntoView(_seasonsSectionKey);
+      return;
+    }
+    _focusAboveEpisodesTitle();
+  }
+
+  void _focusAboveEpisodesTitle() {
     if (_finishLineFocusNode.context != null) {
       _finishLineFocusNode.requestFocus();
       _scrollSectionIntoView(_finishLineSectionKey);
@@ -3799,11 +3812,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                                 else if (_seasons.isEmpty)
                                   _sectionEmpty(context, t.messages.noSeasonsFound)
                                 else ...[
-                                  Text(
-                                    key: _seasonsSectionKey,
-                                    t.libraries.groupings.episodes,
-                                    style: sectionTitleStyle,
-                                  ),
+                                  _buildEpisodesTitle(sectionTitleStyle),
                                   const SizedBox(height: 12),
                                   _buildSeasonTabs(),
                                   const SizedBox(height: 16),
@@ -3815,21 +3824,21 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                                       () => unawaited(_fetchSeasonEpisodes(_selectedSeasonIndex)),
                                     )
                                   else if (_episodes.isNotEmpty)
-                                    _buildEpisodesList()
+                                    EpisodeList(child: _buildEpisodesList())
                                   else
                                     _sectionEmpty(context, t.messages.noEpisodesFoundGeneral),
                                 ],
                                 SizedBox(height: isTv ? 24 : 12),
                               ] else if ((isShow && _showEpisodesDirectly) || metadata.isSeason) ...[
                                 // Server says flatten — existing behavior unchanged
-                                Text(key: _seasonsSectionKey, t.libraries.groupings.episodes, style: sectionTitleStyle),
+                                _buildEpisodesTitle(sectionTitleStyle),
                                 const SizedBox(height: 12),
                                 if (_isLoadingSeasons || _isLoadingEpisodes)
                                   _sectionLoading
                                 else if (_allEpisodesPageError && _episodes.isEmpty)
                                   _sectionError(t.messages.episodesLoadFailed, () => unawaited(_fetchAllEpisodes()))
                                 else if (_episodes.isNotEmpty)
-                                  _buildEpisodesList()
+                                  EpisodeList(child: _buildEpisodesList())
                                 else
                                   _sectionEmpty(context, t.messages.noEpisodesFoundGeneral),
                                 SizedBox(height: isTv ? 24 : 12),
@@ -4044,26 +4053,28 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
             left: 0,
             right: 0,
             bottom: 0,
-            child: TvBrowseRail(
-              key: _tvDetailRailKey,
-              hubs: detailHubs,
-              focusMemory: _hubFocusMemory,
-              iconForHub: _getTvDetailHubIcon,
-              onFocusedHubItemChanged: _handleTvDetailFocusedRailItemChanged,
-              onRefresh: (source) => unawaited(_refreshItemInPlace(source)),
-              onActiveHubChanged: _handleTvDetailHubChanged,
-              onActivateItem: _handleTvDetailRailItemActivated,
-              trailingForHub: _tvDetailTrailingState,
-              leadingItemForHub: _tvDetailLeadingItemForHub,
-              onRetryHub: _retryTvDetailHub,
-              onNavigateUp: _focusTvDetailActionRow,
-              onBack: _popMediaDetailIfBackNotSuppressed,
-              tallPosterScale: _tvDetailTallPosterScale,
-              widePosterScaleForHub: _tvDetailWidePosterScaleForHub,
-              initialHubId: _tvDetailInitialHubId(metadata),
-              initialItemId: _tvDetailInitialItemId(metadata),
-              episodePosterModeForHub: _tvDetailEpisodePosterModeForHub,
-              showTitleImpliedForHub: _isTvDetailEpisodeHub,
+            child: EpisodeList(
+              child: TvBrowseRail(
+                key: _tvDetailRailKey,
+                hubs: detailHubs,
+                focusMemory: _hubFocusMemory,
+                iconForHub: _getTvDetailHubIcon,
+                onFocusedHubItemChanged: _handleTvDetailFocusedRailItemChanged,
+                onRefresh: (source) => unawaited(_refreshItemInPlace(source)),
+                onActiveHubChanged: _handleTvDetailHubChanged,
+                onActivateItem: _handleTvDetailRailItemActivated,
+                trailingForHub: _tvDetailTrailingState,
+                leadingItemForHub: _tvDetailLeadingItemForHub,
+                onRetryHub: _retryTvDetailHub,
+                onNavigateUp: _focusTvDetailActionRow,
+                onBack: _popMediaDetailIfBackNotSuppressed,
+                tallPosterScale: _tvDetailTallPosterScale,
+                widePosterScaleForHub: _tvDetailWidePosterScaleForHub,
+                initialHubId: _tvDetailInitialHubId(metadata),
+                initialItemId: _tvDetailInitialItemId(metadata),
+                episodePosterModeForHub: _tvDetailEpisodePosterModeForHub,
+                showTitleImpliedForHub: _isTvDetailEpisodeHub,
+              ),
             ),
           ),
       ],
@@ -5330,6 +5341,25 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                 ),
         );
       },
+    );
+  }
+
+  /// What the list of episodes is called, and beside it the switch for the
+  /// blur, for as long as it has an episode to blur.
+  Widget _buildEpisodesTitle(TextStyle? style) {
+    return Row(
+      key: _seasonsSectionKey,
+      children: [
+        Expanded(
+          child: Text(t.libraries.groupings.episodes, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+        ),
+        if (_episodes.any((episode) => episode.shouldHideSpoiler))
+          SpoilerSwitch(
+            focusNode: _spoilerSwitchFocusNode,
+            onNavigateUp: _focusAboveEpisodesTitle,
+            onNavigateDown: _focusBelowFinishLine,
+          ),
+      ],
     );
   }
 
