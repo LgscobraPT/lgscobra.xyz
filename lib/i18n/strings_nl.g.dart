@@ -383,6 +383,8 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Volledig';
 	@override String get visualEffectsReduced => 'Verminderd';
 	@override String get visualEffectsReducedDescription => 'Minder animaties en illustraties met lagere resolutie';
+	@override String get titleLooks => 'Elke titel in eigen kleuren';
+	@override String get titleLooksDescription => 'De pagina van een film, serie of anime krijgt de kleuren, letters en sfeer van de titel';
 	@override String get hideSpoilers => 'Spoilers voor ongekeken afleveringen verbergen';
 	@override String get hideSpoilersDescription => 'Vervaag miniaturen en beschrijvingen van ongekeken afleveringen';
 	@override String get playerBackend => 'Afspeelbackend';
@@ -3945,6 +3947,8 @@ extension on TranslationsNl {
 			'settings.visualEffectsFull' => 'Volledig',
 			'settings.visualEffectsReduced' => 'Verminderd',
 			'settings.visualEffectsReducedDescription' => 'Minder animaties en illustraties met lagere resolutie',
+			'settings.titleLooks' => 'Elke titel in eigen kleuren',
+			'settings.titleLooksDescription' => 'De pagina van een film, serie of anime krijgt de kleuren, letters en sfeer van de titel',
 			'settings.hideSpoilers' => 'Spoilers voor ongekeken afleveringen verbergen',
 			'settings.hideSpoilersDescription' => 'Vervaag miniaturen en beschrijvingen van ongekeken afleveringen',
 			'settings.playerBackend' => 'Afspeelbackend',
@@ -4215,10 +4219,10 @@ extension on TranslationsNl {
 			'themeEditor.locked' => 'Ontgrendelen met het Thema- en iconenpakket',
 			'themeEditor.savedLocked' => 'Opgeslagen — wordt ontgrendeld met het Thema- en iconenpakket',
 			'themeEditor.title' => 'Aangepast thema',
-			'themeEditor.startFrom' => 'Beginnen vanaf',
-			'themeEditor.startFromDescription' => 'Kopieer alle kleuren van een ander thema',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Beginnen vanaf',
+			'themeEditor.startFromDescription' => 'Kopieer alle kleuren van een ander thema',
 			'themeEditor.colors' => 'Kleuren',
 			'themeEditor.preview' => 'Voorbeeld',
 			'themeEditor.slots.bg' => 'Achtergrond',
@@ -4729,10 +4733,10 @@ extension on TranslationsNl {
 			'profiles.plexHomeAccount' => 'Plex Home-account',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-account: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
-			'profiles.connectionDefault' => 'Standaard',
-			'profiles.connectionAs' => ({required Object displayName}) => 'als ${displayName}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'Standaard',
+			'profiles.connectionAs' => ({required Object displayName}) => 'als ${displayName}',
 			'profiles.makeDefault' => 'Als standaard instellen',
 			'profiles.removeConnection' => 'Verwijderen',
 			'profiles.profileRenamed' => 'Profiel hernoemd.',
@@ -5243,10 +5247,10 @@ extension on TranslationsNl {
 			'liveTv.evening' => 'Avond',
 			'liveTv.lateNight' => 'Late avond',
 			'liveTv.whatsOn' => 'Nu op tv',
-			'liveTv.watchChannel' => 'Kanaal bekijken',
-			'liveTv.favorites' => 'Favorieten',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Kanaal bekijken',
+			'liveTv.favorites' => 'Favorieten',
 			'liveTv.reorderFavorites' => 'Favorieten herordenen',
 			'liveTv.noFavoriteChannels' => 'Geen favoriete zenders',
 			'liveTv.noFavoriteChannelsHint' => 'Toon alle zenders en houd daarna een zender ingedrukt om deze aan je favorieten toe te voegen.',
@@ -5757,10 +5761,10 @@ extension on TranslationsNl {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Surround',
-			'videoSettings.audioOutputSpatial' => 'Ruimtelijke audio',
-			'videoSettings.audioOutputStereo' => 'Stereo',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Ruimtelijke audio',
+			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Volume normaliseren',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Decodeert audio naar PCM; doorvoer is uit zolang dit aan staat',
 			'videoSettings.on' => 'Aan',

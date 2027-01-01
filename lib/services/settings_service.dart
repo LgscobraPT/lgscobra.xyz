@@ -929,6 +929,10 @@ class SettingsService extends BaseSharedPreferencesService {
   /// Blurs the pictures and the stories of episodes not watched yet, until
   /// someone points at them. See SpoilerVeil.
   static const hideSpoilers = BoolPref('hide_spoilers', defaultValue: true);
+
+  /// Whether the page of a title takes its colours and its mood from the title.
+  /// See TitleLookScope.
+  static const titleLooks = BoolPref('title_looks', defaultValue: true);
   static const showNavBarLabels = BoolPref('show_nav_bar_labels', defaultValue: true);
   static const globalShaderPreset = StringPref('global_shader_preset', defaultValue: 'none');
   static const requireProfileSelectionOnOpen = BoolPref('require_profile_selection_on_open', defaultValue: true);
@@ -1607,6 +1611,7 @@ class SettingsService extends BaseSharedPreferencesService {
     showEpisodeNumberOnCards,
     showSeasonPostersOnTabs,
     hideSpoilers,
+    titleLooks,
     showNavBarLabels,
     globalShaderPreset,
     requireProfileSelectionOnOpen,

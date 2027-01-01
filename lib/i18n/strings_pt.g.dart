@@ -410,6 +410,8 @@ class Translations$settings$pt extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Completos';
 	@override String get visualEffectsReduced => 'Reduzidos';
 	@override String get visualEffectsReducedDescription => 'Menos animações e imagens em menor resolução';
+	@override String get titleLooks => 'Cada título com suas cores';
+	@override String get titleLooksDescription => 'A página de um filme, série ou anime ganha as cores, as letras e o clima do título';
 	@override String get hideSpoilers => 'Ocultar spoilers de episódios não assistidos';
 	@override String get hideSpoilersDescription => 'Desfocar miniaturas e descrições de episódios não assistidos';
 	@override String get playerBackend => 'Mecanismo de reprodução';
@@ -4719,6 +4721,8 @@ extension on TranslationsPt {
 			'settings.visualEffectsFull' => 'Completos',
 			'settings.visualEffectsReduced' => 'Reduzidos',
 			'settings.visualEffectsReducedDescription' => 'Menos animações e imagens em menor resolução',
+			'settings.titleLooks' => 'Cada título com suas cores',
+			'settings.titleLooksDescription' => 'A página de um filme, série ou anime ganha as cores, as letras e o clima do título',
 			'settings.hideSpoilers' => 'Ocultar spoilers de episódios não assistidos',
 			'settings.hideSpoilersDescription' => 'Desfocar miniaturas e descrições de episódios não assistidos',
 			'settings.playerBackend' => 'Mecanismo de reprodução',
@@ -4967,10 +4971,10 @@ extension on TranslationsPt {
 			'settings.gesturePinchToZoomDescription' => 'Pince o vídeo para ampliar ou reduzir',
 			'settings.rememberBrightnessLevel' => 'Lembrar Nível de Brilho',
 			'settings.rememberBrightnessLevelDescription' => 'Iniciar a reprodução com o brilho definido pelo último deslize',
-			'settings.controls' => 'Controles',
-			'settings.rememberPlayerChanges' => 'Lembrar alterações do reprodutor',
 			_ => null,
 		} ?? switch (path) {
+			'settings.controls' => 'Controles',
+			'settings.rememberPlayerChanges' => 'Lembrar alterações do reprodutor',
 			'settings.rememberPlayerChangesDescription' => 'Onde uma alteração feita durante a reprodução é salva e reaplicada',
 			'settings.scopePlaybackSpeed' => 'Velocidade de reprodução',
 			'settings.scopeShaderPreset' => 'Predefinição de shader',
@@ -5481,10 +5485,10 @@ extension on TranslationsPt {
 			'mpvConfig.deletePreset' => 'Excluir',
 			'mpvConfig.presetSaved' => 'Predefinição salva',
 			'mpvConfig.presetLoaded' => 'Predefinição carregada',
-			'mpvConfig.presetDeleted' => 'Predefinição excluída',
-			'mpvConfig.confirmDeletePreset' => 'Tem certeza de que deseja excluir esta predefinição?',
 			_ => null,
 		} ?? switch (path) {
+			'mpvConfig.presetDeleted' => 'Predefinição excluída',
+			'mpvConfig.confirmDeletePreset' => 'Tem certeza de que deseja excluir esta predefinição?',
 			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
 			'mpvConfig.lineHint' => 'option=value',
 			'mpvConfig.addLine' => 'Adicionar linha',
@@ -5995,10 +5999,10 @@ extension on TranslationsPt {
 			'explore.relation.adaptation' => 'Adaptação',
 			'explore.relation.other' => 'Relacionado',
 			'explore.broadcast' => ({required Object day, required Object time}) => 'Vai ao ar ${day} às ${time}',
-			'explore.broadcastWithZone' => ({required Object day, required Object time, required Object timezone}) => 'Vai ao ar ${day} às ${time} ${timezone}',
-			'explore.detail.originalTitle' => 'Título original',
 			_ => null,
 		} ?? switch (path) {
+			'explore.broadcastWithZone' => ({required Object day, required Object time, required Object timezone}) => 'Vai ao ar ${day} às ${time} ${timezone}',
+			'explore.detail.originalTitle' => 'Título original',
 			'explore.detail.alsoKnownAs' => 'Também conhecido como',
 			'explore.detail.studios' => 'Estúdios',
 			'explore.detail.country' => 'País',
@@ -6509,10 +6513,10 @@ extension on TranslationsPt {
 			'downloads.includeSpecials' => 'Incluir especiais',
 			'downloads.howManyEpisodes' => 'Quantos episódios?',
 			'downloads.invalidEpisodeCount' => 'Insira uma quantidade válida de episódios.',
-			'downloads.keepSynced' => 'Manter sincronizado',
-			'downloads.downloadOnce' => 'Baixar uma vez',
 			_ => null,
 		} ?? switch (path) {
+			'downloads.keepSynced' => 'Manter sincronizado',
+			'downloads.downloadOnce' => 'Baixar uma vez',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Manter ${count} episódios não assistidos',
 			'downloads.editSyncRule' => 'Editar regra de sincronização',
 			'downloads.removeSyncRule' => 'Remover regra de sincronização',
@@ -7023,10 +7027,10 @@ extension on TranslationsPt {
 			'yearReview.allTime' => 'Desde sempre',
 			'yearReview.hoursWatched' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'hora assistida', other: 'horas assistidas', ), 
 			'yearReview.minutesWatched' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'minuto assistido', other: 'minutos assistidos', ), 
-			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} hora', other: '${n} horas', ), 
-			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} filme', other: '${n} filmes', ), 
 			_ => null,
 		} ?? switch (path) {
+			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} hora', other: '${n} horas', ), 
+			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} filme', other: '${n} filmes', ), 
 			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio', other: '${n} episódios', ), 
 			'yearReview.fullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'É ${n} dia e noite inteiro.', other: 'São ${n} dias e noites inteiros.', ), 
 			'yearReview.busiestMonth' => ({required Object month}) => 'Seu maior mês foi ${month}',

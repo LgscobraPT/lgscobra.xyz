@@ -835,6 +835,12 @@ class Translations$settings$en {
 	/// en: 'Fewer animations and lower-resolution artwork'
 	String get visualEffectsReducedDescription => 'Fewer animations and lower-resolution artwork';
 
+	/// en: 'Each title in its own colors'
+	String get titleLooks => 'Each title in its own colors';
+
+	/// en: 'The page of a movie, series or anime takes its colors, lettering and mood from the title'
+	String get titleLooksDescription => 'The page of a movie, series or anime takes its colors, lettering and mood from the title';
+
 	/// en: 'Hide Spoilers for Unwatched Episodes'
 	String get hideSpoilers => 'Hide Spoilers for Unwatched Episodes';
 
@@ -10808,6 +10814,8 @@ extension on Translations {
 			'settings.visualEffectsFull' => 'Full',
 			'settings.visualEffectsReduced' => 'Reduced',
 			'settings.visualEffectsReducedDescription' => 'Fewer animations and lower-resolution artwork',
+			'settings.titleLooks' => 'Each title in its own colors',
+			'settings.titleLooksDescription' => 'The page of a movie, series or anime takes its colors, lettering and mood from the title',
 			'settings.hideSpoilers' => 'Hide Spoilers for Unwatched Episodes',
 			'settings.hideSpoilersDescription' => 'Blur thumbnails and descriptions for unwatched episodes',
 			'settings.playerBackend' => 'Player Backend',
@@ -11056,10 +11064,10 @@ extension on Translations {
 			'settings.gesturePinchToZoomDescription' => 'Pinch on the video to zoom in or out',
 			'settings.rememberBrightnessLevel' => 'Remember Brightness Level',
 			'settings.rememberBrightnessLevelDescription' => 'Start playback at the brightness set by the last swipe',
-			'settings.controls' => 'Controls',
-			'settings.rememberPlayerChanges' => 'Remember Player Changes',
 			_ => null,
 		} ?? switch (path) {
+			'settings.controls' => 'Controls',
+			'settings.rememberPlayerChanges' => 'Remember Player Changes',
 			'settings.rememberPlayerChangesDescription' => 'Where a change made during playback is saved and reapplied from',
 			'settings.scopePlaybackSpeed' => 'Playback Speed',
 			'settings.scopeShaderPreset' => 'Shader Preset',
@@ -11570,10 +11578,10 @@ extension on Translations {
 			'mpvConfig.presetName' => 'Preset Name',
 			'mpvConfig.presetNameHint' => 'Enter a name for this preset',
 			'mpvConfig.loadPreset' => 'Load',
-			'mpvConfig.deletePreset' => 'Delete',
-			'mpvConfig.presetSaved' => 'Preset saved',
 			_ => null,
 		} ?? switch (path) {
+			'mpvConfig.deletePreset' => 'Delete',
+			'mpvConfig.presetSaved' => 'Preset saved',
 			'mpvConfig.presetLoaded' => 'Preset loaded',
 			'mpvConfig.presetDeleted' => 'Preset deleted',
 			'mpvConfig.confirmDeletePreset' => 'Are you sure you want to delete this preset?',
@@ -12084,10 +12092,10 @@ extension on Translations {
 			'explore.relation.prequel' => 'Prequel',
 			'explore.relation.sequel' => 'Sequel',
 			'explore.relation.sideStory' => 'Side story',
-			'explore.relation.spinOff' => 'Spin-off',
-			'explore.relation.alternativeVersion' => 'Alternative version',
 			_ => null,
 		} ?? switch (path) {
+			'explore.relation.spinOff' => 'Spin-off',
+			'explore.relation.alternativeVersion' => 'Alternative version',
 			'explore.relation.summary' => 'Summary',
 			'explore.relation.parentStory' => 'Parent story',
 			'explore.relation.adaptation' => 'Adaptation',
@@ -12598,10 +12606,10 @@ extension on Translations {
 			'watchTogether.errors.rateLimited' => 'Too many attempts. Wait a moment and try again.',
 			'watchTogether.errors.clientBlocked' => 'This version of lgscobra.xyz can\'t use the relay. Update the app.',
 			'watchTogether.errors.forbidden' => 'Only the host can do that.',
-			'watchTogether.errors.notInRoom' => 'You\'re not in a room.',
-			'watchTogether.errors.alreadyInRoom' => 'You\'re already in a room.',
 			_ => null,
 		} ?? switch (path) {
+			'watchTogether.errors.notInRoom' => 'You\'re not in a room.',
+			'watchTogether.errors.alreadyInRoom' => 'You\'re already in a room.',
 			'watchTogether.errors.resumeFailed' => 'Couldn\'t rejoin the room.',
 			'watchTogether.errors.unsupported' => 'The relay doesn\'t support this.',
 			'watchTogether.errors.generic' => 'Something went wrong. Try again.',
@@ -13112,10 +13120,10 @@ extension on Translations {
 			'services.deviceCode.copyCode' => 'Copy activation code',
 			'services.deviceCode.waitingForAuthorization' => 'Waiting for authorization…',
 			'services.deviceCode.codeCopied' => 'Code copied',
-			'services.oauthProxy.title' => ({required Object service}) => 'Sign in to ${service}',
-			'services.oauthProxy.body' => 'Scan this QR code or open the URL on any device.',
 			_ => null,
 		} ?? switch (path) {
+			'services.oauthProxy.title' => ({required Object service}) => 'Sign in to ${service}',
+			'services.oauthProxy.body' => 'Scan this QR code or open the URL on any device.',
 			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Open ${service} to sign in',
 			'services.pendingAuth.copyUrl' => 'Copy sign-in URL',
 			'services.pendingAuth.urlCopied' => 'URL copied',

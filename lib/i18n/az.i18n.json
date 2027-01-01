@@ -288,6 +288,8 @@
     "visualEffectsFull": "Tam",
     "visualEffectsReduced": "Azaldılmış",
     "visualEffectsReducedDescription": "Daha az animasiya və daha aşağı keyfiyyətli şəkillər",
+    "titleLooks": "Hər başlıq öz rənglərində",
+    "titleLooksDescription": "Film, serial və ya anime səhifəsi başlığın rənglərini, şriftini və ab-havasını alır",
     "hideSpoilers": "Baxılmamış seriyalar üçün spoylerləri gizlə",
     "hideSpoilersDescription": "Baxılmamış seriyalar üçün miniatürləri və təsvirləri bulanıqlaşdır",
     "playerBackend": "Oynadıcı infrastrukturu",

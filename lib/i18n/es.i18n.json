@@ -288,6 +288,8 @@
     "visualEffectsFull": "Completos",
     "visualEffectsReduced": "Reducidos",
     "visualEffectsReducedDescription": "Menos animaciones e ilustraciones de menor resolución",
+    "titleLooks": "Cada título con sus colores",
+    "titleLooksDescription": "La página de una película, serie o anime toma los colores, las letras y el ambiente del título",
     "hideSpoilers": "Ocultar spoilers de episodios no vistos",
     "hideSpoilersDescription": "Desenfocar miniaturas y descripciones de episodios no vistos",
     "playerBackend": "Motor de reproducción",

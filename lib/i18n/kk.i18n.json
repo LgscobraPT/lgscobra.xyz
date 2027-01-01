@@ -288,6 +288,8 @@
     "visualEffectsFull": "Толық",
     "visualEffectsReduced": "Азайтылған",
     "visualEffectsReducedDescription": "Аз анимация және төмен сапалы суреттер",
+    "titleLooks": "Әр туынды өз түстерінде",
+    "titleLooksDescription": "Фильм, сериал немесе аниме беті туындының түстерін, қарпін және көңіл күйін алады",
     "hideSpoilers": "Көрілмеген бөлімдер үшін спойлерлерді жасыру",
     "hideSpoilersDescription": "Көрілмеген бөлімдердің суреттері мен сипаттамаларын бұлдырату",
     "playerBackend": "Ойнатқыш инфрақұрылымы",

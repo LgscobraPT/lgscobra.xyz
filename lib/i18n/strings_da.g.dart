@@ -383,6 +383,8 @@ class _Translations$settings$da extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Fuld';
 	@override String get visualEffectsReduced => 'Reduceret';
 	@override String get visualEffectsReducedDescription => 'Færre animationer og illustrationer i lavere opløsning';
+	@override String get titleLooks => 'Hver titel i sine egne farver';
+	@override String get titleLooksDescription => 'Siden for en film, serie eller anime får titlens farver, skrift og stemning';
 	@override String get hideSpoilers => 'Skjul spoilere for usete episoder';
 	@override String get hideSpoilersDescription => 'Slør miniaturebilleder og beskrivelser for usete episoder';
 	@override String get playerBackend => 'Afspillermotor';
@@ -3945,6 +3947,8 @@ extension on TranslationsDa {
 			'settings.visualEffectsFull' => 'Fuld',
 			'settings.visualEffectsReduced' => 'Reduceret',
 			'settings.visualEffectsReducedDescription' => 'Færre animationer og illustrationer i lavere opløsning',
+			'settings.titleLooks' => 'Hver titel i sine egne farver',
+			'settings.titleLooksDescription' => 'Siden for en film, serie eller anime får titlens farver, skrift og stemning',
 			'settings.hideSpoilers' => 'Skjul spoilere for usete episoder',
 			'settings.hideSpoilersDescription' => 'Slør miniaturebilleder og beskrivelser for usete episoder',
 			'settings.playerBackend' => 'Afspillermotor',
@@ -4215,10 +4219,10 @@ extension on TranslationsDa {
 			'themeEditor.locked' => 'Lås op med Tema- og ikonpakken',
 			'themeEditor.savedLocked' => 'Gemt — låses op med Tema- og ikonpakken',
 			'themeEditor.title' => 'Brugerdefineret tema',
-			'themeEditor.startFrom' => 'Start fra',
-			'themeEditor.startFromDescription' => 'Kopiér alle farver fra et andet tema',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Start fra',
+			'themeEditor.startFromDescription' => 'Kopiér alle farver fra et andet tema',
 			'themeEditor.colors' => 'Farver',
 			'themeEditor.preview' => 'Forhåndsvisning',
 			'themeEditor.slots.bg' => 'Baggrund',
@@ -4729,10 +4733,10 @@ extension on TranslationsDa {
 			'profiles.plexHomeAccount' => 'Plex Home-konto',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-konto: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
-			'profiles.connectionDefault' => 'Standard',
-			'profiles.connectionAs' => ({required Object displayName}) => 'som ${displayName}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'Standard',
+			'profiles.connectionAs' => ({required Object displayName}) => 'som ${displayName}',
 			'profiles.makeDefault' => 'Gør til standard',
 			'profiles.removeConnection' => 'Fjern',
 			'profiles.profileRenamed' => 'Profil omdøbt.',
@@ -5243,10 +5247,10 @@ extension on TranslationsDa {
 			'liveTv.evening' => 'Aften',
 			'liveTv.lateNight' => 'Sen aften',
 			'liveTv.whatsOn' => 'Hvad vises der?',
-			'liveTv.watchChannel' => 'Se kanal',
-			'liveTv.favorites' => 'Favoritter',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Se kanal',
+			'liveTv.favorites' => 'Favoritter',
 			'liveTv.reorderFavorites' => 'Omarranger favoritter',
 			'liveTv.noFavoriteChannels' => 'Ingen favoritkanaler',
 			'liveTv.noFavoriteChannelsHint' => 'Vis alle kanaler, og tryk derefter længe på en kanal for at føje den til dine favoritter.',
@@ -5757,10 +5761,10 @@ extension on TranslationsDa {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Surround',
-			'videoSettings.audioOutputSpatial' => 'Rumlig lyd',
-			'videoSettings.audioOutputStereo' => 'Stereo',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Rumlig lyd',
+			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Normalisér lydstyrke',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Dekoder lyd til PCM; passthrough er fra, mens dette er slået til',
 			'videoSettings.on' => 'Til',

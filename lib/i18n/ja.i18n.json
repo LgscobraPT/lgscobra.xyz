@@ -288,6 +288,8 @@
     "visualEffectsFull": "フル",
     "visualEffectsReduced": "軽減",
     "visualEffectsReducedDescription": "アニメーションを減らし、低解像度のアートワークを使用します",
+    "titleLooks": "作品ごとの色",
+    "titleLooksDescription": "映画、シリーズ、アニメのページが、その作品の色、書体、雰囲気になります",
     "hideSpoilers": "未視聴エピソードのネタバレを非表示",
     "hideSpoilersDescription": "未視聴エピソードのサムネイルと説明をぼかします",
     "playerBackend": "プレーヤーバックエンド",

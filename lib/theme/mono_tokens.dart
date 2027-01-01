@@ -56,6 +56,11 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
   /// leaves [accent] for lines and small marks.
   final bool accentFills;
 
+  /// Mirror `MonoPalette.fill` and `MonoPalette.onFill`: main buttons in a
+  /// colour of their own, on the page of a title.
+  final Color? fill;
+  final Color? onFill;
+
   const MonoTokens({
     required this.radiusSm,
     required this.radiusMd,
@@ -74,6 +79,8 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
     required this.textMuted,
     required this.accent,
     this.accentFills = true,
+    this.fill,
+    this.onFill,
   });
 
   /// For screens shown under a plain Material theme, such as the start-up
@@ -116,6 +123,8 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
     Color? textMuted,
     Color? accent,
     bool? accentFills,
+    Color? fill,
+    Color? onFill,
   }) => MonoTokens(
     radiusSm: radiusSm ?? this.radiusSm,
     radiusMd: radiusMd ?? this.radiusMd,
@@ -134,12 +143,19 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
     textMuted: textMuted ?? this.textMuted,
     accent: accent ?? this.accent,
     accentFills: accentFills ?? this.accentFills,
+    fill: fill ?? this.fill,
+    onFill: onFill ?? this.onFill,
   );
 
   @override
   ThemeExtension<MonoTokens> lerp(covariant MonoTokens? other, double t) {
     if (other == null) return this;
     Color lerpC(Color a, Color b) => Color.lerp(a, b, t)!;
+    // Without a fill of its own the button has the colour the theme gives it.
+    Color own(MonoTokens tokens) => tokens.fill ?? (tokens.accentFills ? tokens.accent : tokens.text);
+    Color onOwn(MonoTokens tokens) => tokens.onFill ?? tokens.bg;
+    final filled = fill != null || other.fill != null;
+    final there = t == 1 && other.fill == null;
     Duration lerpD(Duration a, Duration b) =>
         Duration(milliseconds: lerpDouble(a.inMilliseconds.toDouble(), b.inMilliseconds.toDouble(), t)!.round());
     return MonoTokens(
@@ -160,6 +176,8 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
       textMuted: lerpC(textMuted, other.textMuted),
       accent: lerpC(accent, other.accent),
       accentFills: t < 0.5 ? accentFills : other.accentFills,
+      fill: filled && !there ? lerpC(own(this), own(other)) : null,
+      onFill: filled && !there ? lerpC(onOwn(this), onOwn(other)) : null,
     );
   }
 }

@@ -288,6 +288,8 @@
     "visualEffectsFull": "Tam",
     "visualEffectsReduced": "Azaltılmış",
     "visualEffectsReducedDescription": "Daha az animasyon ve daha düşük çözünürlüklü görseller",
+    "titleLooks": "Her yapım kendi renklerinde",
+    "titleLooksDescription": "Film, dizi veya anime sayfası yapımın renklerini, yazı tipini ve havasını alır",
     "hideSpoilers": "İzlenmeyen Bölümler İçin Sürpriz Bozanları Gizle",
     "hideSpoilersDescription": "İzlenmeyen bölümler için küçük resimleri ve açıklamaları bulanıklaştır",
     "playerBackend": "Oynatıcı Altyapısı",

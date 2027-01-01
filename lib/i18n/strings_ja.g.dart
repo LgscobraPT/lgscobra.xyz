@@ -383,6 +383,8 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get visualEffectsFull => 'フル';
 	@override String get visualEffectsReduced => '軽減';
 	@override String get visualEffectsReducedDescription => 'アニメーションを減らし、低解像度のアートワークを使用します';
+	@override String get titleLooks => '作品ごとの色';
+	@override String get titleLooksDescription => '映画、シリーズ、アニメのページが、その作品の色、書体、雰囲気になります';
 	@override String get hideSpoilers => '未視聴エピソードのネタバレを非表示';
 	@override String get hideSpoilersDescription => '未視聴エピソードのサムネイルと説明をぼかします';
 	@override String get playerBackend => 'プレーヤーバックエンド';
@@ -3928,6 +3930,8 @@ extension on TranslationsJa {
 			'settings.visualEffectsFull' => 'フル',
 			'settings.visualEffectsReduced' => '軽減',
 			'settings.visualEffectsReducedDescription' => 'アニメーションを減らし、低解像度のアートワークを使用します',
+			'settings.titleLooks' => '作品ごとの色',
+			'settings.titleLooksDescription' => '映画、シリーズ、アニメのページが、その作品の色、書体、雰囲気になります',
 			'settings.hideSpoilers' => '未視聴エピソードのネタバレを非表示',
 			'settings.hideSpoilersDescription' => '未視聴エピソードのサムネイルと説明をぼかします',
 			'settings.playerBackend' => 'プレーヤーバックエンド',
@@ -4198,10 +4202,10 @@ extension on TranslationsJa {
 			'themeEditor.locked' => 'テーマ＆アイコンパックでロック解除',
 			'themeEditor.savedLocked' => '保存済み — テーマ＆アイコンパックでロック解除',
 			'themeEditor.title' => 'カスタムテーマ',
-			'themeEditor.startFrom' => '元にするテーマ',
-			'themeEditor.startFromDescription' => '別のテーマからすべての色をコピー',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => '元にするテーマ',
+			'themeEditor.startFromDescription' => '別のテーマからすべての色をコピー',
 			'themeEditor.colors' => '色',
 			'themeEditor.preview' => 'プレビュー',
 			'themeEditor.slots.bg' => '背景',
@@ -4712,10 +4716,10 @@ extension on TranslationsJa {
 			'profiles.plexHomeAccount' => 'Plex Homeアカウント',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plexアカウント: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account}経由の${user}',
-			'profiles.connectionDefault' => 'デフォルト',
-			'profiles.connectionAs' => ({required Object displayName}) => '${displayName}として',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'デフォルト',
+			'profiles.connectionAs' => ({required Object displayName}) => '${displayName}として',
 			'profiles.makeDefault' => 'デフォルトに設定',
 			'profiles.removeConnection' => '削除',
 			'profiles.profileRenamed' => 'プロフィール名を変更しました。',
@@ -5226,10 +5230,10 @@ extension on TranslationsJa {
 			'liveTv.evening' => '夕方',
 			'liveTv.lateNight' => '夜更け',
 			'liveTv.whatsOn' => '放送中',
-			'liveTv.watchChannel' => 'チャンネルを視聴',
-			'liveTv.favorites' => 'お気に入り',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'チャンネルを視聴',
+			'liveTv.favorites' => 'お気に入り',
 			'liveTv.reorderFavorites' => 'お気に入りを並べ替え',
 			'liveTv.noFavoriteChannels' => 'お気に入りのチャンネルがありません',
 			'liveTv.noFavoriteChannelsHint' => 'すべてのチャンネルを表示し、チャンネルを長押ししてお気に入りに追加してください。',
@@ -5740,10 +5744,10 @@ extension on TranslationsJa {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'サラウンド',
-			'videoSettings.audioOutputSpatial' => '空間オーディオ',
-			'videoSettings.audioOutputStereo' => 'ステレオ',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => '空間オーディオ',
+			'videoSettings.audioOutputStereo' => 'ステレオ',
 			'videoSettings.audioNormalization' => 'ラウドネス正規化',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '音声をPCMにデコードします。オンの間はパススルーがオフになります',
 			'videoSettings.on' => 'オン',

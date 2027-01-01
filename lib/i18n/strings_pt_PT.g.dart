@@ -414,6 +414,8 @@ class _Translations$settings$pt_PT extends Translations$settings$pt {
 	@override String get visualEffectsFull => 'Completos';
 	@override String get visualEffectsReduced => 'Reduzidos';
 	@override String get visualEffectsReducedDescription => 'Menos animações e imagens em menor resolução';
+	@override String get titleLooks => 'Cada título com as suas cores';
+	@override String get titleLooksDescription => 'A página de um filme, série ou anime ganha as cores, as letras e o ambiente do título';
 	@override String get hideSpoilers => 'Ocultar spoilers de episódios não vistos';
 	@override String get hideSpoilersDescription => 'Desfocar miniaturas e descrições de episódios não vistos';
 	@override String get playerBackend => 'Motor de reprodução';
@@ -4858,6 +4860,8 @@ extension on TranslationsPtPt {
 			'settings.visualEffectsFull' => 'Completos',
 			'settings.visualEffectsReduced' => 'Reduzidos',
 			'settings.visualEffectsReducedDescription' => 'Menos animações e imagens em menor resolução',
+			'settings.titleLooks' => 'Cada título com as suas cores',
+			'settings.titleLooksDescription' => 'A página de um filme, série ou anime ganha as cores, as letras e o ambiente do título',
 			'settings.hideSpoilers' => 'Ocultar spoilers de episódios não vistos',
 			'settings.hideSpoilersDescription' => 'Desfocar miniaturas e descrições de episódios não vistos',
 			'settings.playerBackend' => 'Motor de reprodução',
@@ -5106,10 +5110,10 @@ extension on TranslationsPtPt {
 			'settings.gesturePinchToZoomDescription' => 'Junte ou afaste os dedos no vídeo para ampliar ou reduzir',
 			'settings.rememberBrightnessLevel' => 'Lembrar o nível de brilho',
 			'settings.rememberBrightnessLevelDescription' => 'Iniciar a reprodução com o brilho definido pelo último deslize',
-			'settings.controls' => 'Controlos',
-			'settings.rememberPlayerChanges' => 'Lembrar alterações do reprodutor',
 			_ => null,
 		} ?? switch (path) {
+			'settings.controls' => 'Controlos',
+			'settings.rememberPlayerChanges' => 'Lembrar alterações do reprodutor',
 			'settings.rememberPlayerChangesDescription' => 'Onde uma alteração feita durante a reprodução é guardada e reaplicada',
 			'settings.scopePlaybackSpeed' => 'Velocidade de reprodução',
 			'settings.scopeShaderPreset' => 'Predefinição de shader',
@@ -5620,10 +5624,10 @@ extension on TranslationsPtPt {
 			'mpvConfig.presetName' => 'Nome da predefinição',
 			'mpvConfig.presetNameHint' => 'Introduza um nome para esta predefinição',
 			'mpvConfig.loadPreset' => 'Carregar',
-			'mpvConfig.deletePreset' => 'Eliminar',
-			'mpvConfig.presetSaved' => 'Predefinição guardada',
 			_ => null,
 		} ?? switch (path) {
+			'mpvConfig.deletePreset' => 'Eliminar',
+			'mpvConfig.presetSaved' => 'Predefinição guardada',
 			'mpvConfig.presetLoaded' => 'Predefinição carregada',
 			'mpvConfig.presetDeleted' => 'Predefinição eliminada',
 			'mpvConfig.confirmDeletePreset' => 'Tem a certeza de que pretende eliminar esta predefinição?',
@@ -6134,10 +6138,10 @@ extension on TranslationsPtPt {
 			'explore.relation.prequel' => 'Prequela',
 			'explore.relation.sequel' => 'Sequela',
 			'explore.relation.sideStory' => 'História paralela',
-			'explore.relation.spinOff' => 'Spin-off',
-			'explore.relation.alternativeVersion' => 'Versão alternativa',
 			_ => null,
 		} ?? switch (path) {
+			'explore.relation.spinOff' => 'Spin-off',
+			'explore.relation.alternativeVersion' => 'Versão alternativa',
 			'explore.relation.summary' => 'Resumo',
 			'explore.relation.parentStory' => 'História principal',
 			'explore.relation.adaptation' => 'Adaptação',
@@ -6648,10 +6652,10 @@ extension on TranslationsPtPt {
 			'watchTogether.errors.rateLimited' => 'Demasiadas tentativas. Aguarde um momento e tente novamente.',
 			'watchTogether.errors.clientBlocked' => 'Esta versão do lgscobra.xyz não pode usar o servidor de retransmissão. Atualize a aplicação.',
 			'watchTogether.errors.forbidden' => 'Apenas o anfitrião pode fazer isto.',
-			'watchTogether.errors.notInRoom' => 'Não está numa sala.',
-			'watchTogether.errors.alreadyInRoom' => 'Já está numa sala.',
 			_ => null,
 		} ?? switch (path) {
+			'watchTogether.errors.notInRoom' => 'Não está numa sala.',
+			'watchTogether.errors.alreadyInRoom' => 'Já está numa sala.',
 			'watchTogether.errors.resumeFailed' => 'Não foi possível voltar à sala.',
 			'watchTogether.errors.unsupported' => 'O servidor de retransmissão não suporta isto.',
 			'watchTogether.errors.generic' => 'Algo correu mal. Tente novamente.',
@@ -7162,10 +7166,10 @@ extension on TranslationsPtPt {
 			'services.deviceCode.copyCode' => 'Copiar código de ativação',
 			'services.deviceCode.waitingForAuthorization' => 'A aguardar autorização…',
 			'services.deviceCode.codeCopied' => 'Código copiado',
-			'services.oauthProxy.title' => ({required Object service}) => 'Iniciar sessão no ${service}',
-			'services.oauthProxy.body' => 'Digitalize este código QR ou abra o URL em qualquer dispositivo.',
 			_ => null,
 		} ?? switch (path) {
+			'services.oauthProxy.title' => ({required Object service}) => 'Iniciar sessão no ${service}',
+			'services.oauthProxy.body' => 'Digitalize este código QR ou abra o URL em qualquer dispositivo.',
 			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Abrir ${service} para iniciar sessão',
 			'services.pendingAuth.copyUrl' => 'Copiar URL de acesso',
 			'services.pendingAuth.urlCopied' => 'URL copiado',
