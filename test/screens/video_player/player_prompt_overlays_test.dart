@@ -2,6 +2,7 @@ import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_item.dart';
@@ -357,6 +358,78 @@ void main() {
 
       expect(find.byType(OptimizedMediaImage), findsOneWidget);
       expect(_blurOf(tester), greaterThan(0));
+    });
+  });
+
+  group('late at night', () {
+    late PlayerChromeController chromeController;
+    late FocusNode cancelFocusNode;
+    late FocusNode confirmFocusNode;
+
+    Widget card({DateTime? finish, Duration? past, bool asks = false, VoidCallback? onCancel}) => _wrapPrompt(
+      MediaQuery(
+        data: const MediaQueryData(size: Size(800, 600), alwaysUse24HourFormat: true),
+        child: Stack(
+          children: [
+            VideoPlayerPlayNextOverlay(
+              visible: true,
+              nextEpisode: _episode(),
+              autoPlayCountdown: _countdown(5),
+              cancelFocusNode: cancelFocusNode,
+              confirmFocusNode: confirmFocusNode,
+              chromeController: chromeController,
+              onCancel: onCancel ?? () {},
+              onPlayNext: () {},
+              lateFinish: finish,
+              pastHour: past,
+              asksIfAwake: asks,
+            ),
+          ],
+        ),
+      ),
+    );
+
+    setUpAll(() => initializeDateFormatting('en'));
+
+    setUp(() {
+      PipService().isPipActive.value = false;
+      chromeController = PlayerChromeController();
+      cancelFocusNode = FocusNode();
+      confirmFocusNode = FocusNode();
+    });
+
+    tearDown(() {
+      chromeController.dispose();
+      cancelFocusNode.dispose();
+      confirmFocusNode.dispose();
+    });
+
+    testWidgets('the next episode tells when it would be over, and offers to sleep', (tester) async {
+      var sleeps = 0;
+      await tester.pumpWidget(card(finish: DateTime(2027, 1, 1, 1, 47), onCancel: () => sleeps++));
+      expect(find.text("You'd finish at 01:47"), findsOneWidget);
+      expect(find.text('Cancel'), findsNothing);
+      await tester.tap(find.text('Go to sleep'));
+      expect(sleeps, 1);
+    });
+
+    testWidgets('and how far that is past their hour', (tester) async {
+      await tester.pumpWidget(card(finish: DateTime(2027, 1, 1, 1, 47), past: const Duration(minutes: 17)));
+      expect(find.text("You'd finish at 01:47 · 17min past your hour"), findsOneWidget);
+    });
+
+    testWidgets('during the day it says nothing of the kind', (tester) async {
+      await tester.pumpWidget(card());
+      expect(find.textContaining('finish at'), findsNothing);
+      expect(find.text('Cancel'), findsOneWidget);
+      expect(find.text('Next Episode'), findsOneWidget);
+    });
+
+    testWidgets('asks whether anybody is there', (tester) async {
+      await tester.pumpWidget(card(asks: true));
+      expect(find.text('Still there?'), findsOneWidget);
+      expect(find.text('Next Episode'), findsNothing);
+      expect(find.textContaining('Episode 2'), findsOneWidget);
     });
   });
 }

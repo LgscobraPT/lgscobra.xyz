@@ -171,6 +171,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
     // Cache platform detection to avoid multiple calls
     final isMobile = PlatformDetector.isMobile(context);
     final hideChromeOnMouseExit = !(isMobile && !PlatformDetector.isTV());
+    final lateNext = _episode.showPlayNextDialog ? _lateFinishOfNext() : null;
 
     // Back handling (sheet-close + player exit) is owned by the OverlaySheetHost
     // that wraps this widget — see video_player_screen.dart (canPop/onSystemBack).
@@ -379,8 +380,11 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                 cancelFocusNode: _playNextCancelFocusNode,
                 confirmFocusNode: _playNextConfirmFocusNode,
                 chromeController: _chromeController,
-                onCancel: _cancelAutoPlay,
+                onCancel: lateNext == null ? _cancelAutoPlay : () => unawaited(_handleBackButton()),
                 onPlayNext: _playNext,
+                asksIfAwake: _episode.asksIfAwake,
+                lateFinish: lateNext?.finish,
+                pastHour: lateNext?.past,
               ),
               // "Still watching?" overlay (hidden in PiP mode)
               VideoPlayerStillWatchingOverlay(
@@ -391,6 +395,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                 chromeController: _chromeController,
                 onPause: _onStillWatchingPause,
                 onContinue: _onStillWatchingContinue,
+                ended: _endAsksIfAwake ? _currentMetadata : null,
               ),
               // Buffering indicator (also shows during initial load, but not when exiting)
               // Hidden in PiP mode

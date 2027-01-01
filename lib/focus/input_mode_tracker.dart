@@ -76,14 +76,24 @@ class InputModeTracker extends StatefulWidget {
   /// Calls `setState`, so never call this during build. A no-op when no tracker
   /// is mounted.
   static void reportNonPointerInput() {
+    _nonPointerInput.report();
     final state = _instance;
     if (state != null && state.mounted) state._setMode(InputMode.keyboard);
   }
+
+  /// Every [reportNonPointerInput], for whoever needs to know that somebody is
+  /// there.
+  static Listenable get nonPointerInput => _nonPointerInput;
+  static final _Reports _nonPointerInput = _Reports();
 
   static _InputModeTrackerState? _instance;
 
   @override
   State<InputModeTracker> createState() => _InputModeTrackerState();
+}
+
+class _Reports extends ChangeNotifier {
+  void report() => notifyListeners();
 }
 
 class _InputModeTrackerState extends State<InputModeTracker> {

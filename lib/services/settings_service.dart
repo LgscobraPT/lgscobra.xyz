@@ -741,6 +741,10 @@ class SettingsService extends BaseSharedPreferencesService {
   /// with what they stopped at.
   static const handoff = BoolPref('carry_on_elsewhere', defaultValue: true);
 
+  /// Stops at night when nobody has touched anything for a few episodes, and
+  /// helps to find the last scene they remember.
+  static const noticeSleep = BoolPref('notice_sleep', defaultValue: true);
+
   /// When the viewer wants to stop for the day, in minutes after midnight.
   /// Below zero there is no such hour.
   static const pauseStopAt = IntPref('pause_stop_at', defaultValue: -1);
@@ -1711,6 +1715,7 @@ class SettingsService extends BaseSharedPreferencesService {
     clickVideoTogglesPlayback,
     pauseScreen,
     handoff,
+    noticeSleep,
     pauseStopAt,
     skipIntroMode,
     skipIntroByHabit,

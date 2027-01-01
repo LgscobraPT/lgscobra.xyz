@@ -3554,5 +3554,20 @@
       "vi": "vietnamita",
       "zh": "chinês"
     }
+  },
+  "night": {
+    "stillThere": "Ainda está aí?",
+    "here": "Estou aqui",
+    "finishAt": "Você termina às ${time}",
+    "sleep": "Vou dormir",
+    "pausedAt": "Em pausa desde as ${time}",
+    "title": "Você dormiu?",
+    "hint": "Às ${time} você ainda estava aqui. Escolha a última cena de que se lembra, e tudo o que vem depois volta a ficar como não assistido.",
+    "hintOne": "Às ${time} você ainda estava aqui. Escolha a última cena de que se lembra.",
+    "around": "por volta das ${time}",
+    "fromHere": "Assistir daqui",
+    "awake": "Não dormi",
+    "setting": "Perceber quando eu dormir",
+    "settingDescription": "Se ninguém mexer em nada por alguns episódios à noite, ele pausa e ajuda você a encontrar a última cena de que se lembra."
   }
 }

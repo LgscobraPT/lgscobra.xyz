@@ -14,6 +14,7 @@ import '../../../providers/playback_state_provider.dart';
 import '../../../services/download_artwork_service.dart';
 import '../../../services/download_storage_service.dart';
 import '../../../services/pip_service.dart';
+import '../../../utils/formatters.dart';
 import '../../../utils/platform_detector.dart';
 import '../../../utils/provider_extensions.dart';
 import '../../../watch_together/providers/watch_together_provider.dart';
@@ -307,6 +308,16 @@ class VideoPlayerPlayNextOverlay extends StatelessWidget {
   final VoidCallback onCancel;
   final VoidCallback onPlayNext;
 
+  /// Nobody has touched anything for a long time.
+  final bool asksIfAwake;
+
+  /// When this episode would be over, if that is late. Cancelling then means
+  /// that it is time to sleep.
+  final DateTime? lateFinish;
+
+  /// How far that is past the hour they want to stop at.
+  final Duration? pastHour;
+
   const VideoPlayerPlayNextOverlay({
     super.key,
     required this.visible,
@@ -317,6 +328,9 @@ class VideoPlayerPlayNextOverlay extends StatelessWidget {
     required this.chromeController,
     required this.onCancel,
     required this.onPlayNext,
+    this.asksIfAwake = false,
+    this.lateFinish,
+    this.pastHour,
   });
 
   @override
@@ -336,10 +350,11 @@ class VideoPlayerPlayNextOverlay extends StatelessWidget {
       children: [
         // Clear region that keeps the still visible above the scrimmed text.
         if (backdrop != null) const SizedBox(height: 110),
-        _PlayNextEpisodeHeader(episode: episode),
+        _PlayNextEpisodeHeader(episode: episode, asksIfAwake: asksIfAwake),
+        if (lateFinish case final finish?) ...[const SizedBox(height: 8), _LateFinish(finish: finish, past: pastHour)],
         const SizedBox(height: 12),
         _VideoPlayerPromptActions(
-          cancelLabel: t.common.cancel,
+          cancelLabel: lateFinish == null ? t.common.cancel : t.night.sleep,
           cancelFocusNode: cancelFocusNode,
           onCancel: onCancel,
           confirmFocusNode: confirmFocusNode,
@@ -398,8 +413,9 @@ class VideoPlayerPlayNextOverlay extends StatelessWidget {
 
 class _PlayNextEpisodeHeader extends StatelessWidget {
   final MediaItem episode;
+  final bool asksIfAwake;
 
-  const _PlayNextEpisodeHeader({required this.episode});
+  const _PlayNextEpisodeHeader({required this.episode, required this.asksIfAwake});
 
   @override
   Widget build(BuildContext context) {
@@ -415,7 +431,7 @@ class _PlayNextEpisodeHeader extends StatelessWidget {
                   return Row(
                     children: [
                       Text(
-                        t.videoControls.nextEpisode,
+                        asksIfAwake ? t.night.stillThere : t.videoControls.nextEpisode,
                         style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 12, fontWeight: .w500),
                       ),
                       if (isShuffleActive) ...[
@@ -449,6 +465,40 @@ class _PlayNextEpisodeHeader extends StatelessWidget {
   }
 }
 
+/// When they would get to sleep.
+class _LateFinish extends StatelessWidget {
+  const _LateFinish({required this.finish, required this.past});
+
+  final DateTime finish;
+  final Duration? past;
+
+  @override
+  Widget build(BuildContext context) {
+    final time = formatClockTime(finish, is24Hour: MediaQuery.alwaysUse24HourFormatOf(context));
+    return Row(
+      crossAxisAlignment: .start,
+      children: [
+        const Padding(
+          padding: EdgeInsets.only(top: 1),
+          child: AppIcon(Symbols.bedtime_rounded, fill: 1, size: 15, color: Color(0xFFFFE9B8)),
+        ),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            toBulletedString([
+              t.night.finishAt(time: time),
+              if (past case final past?) t.pauseScreen.past(time: formatDurationTextual(past.inMilliseconds)),
+            ]),
+            maxLines: 2,
+            overflow: .ellipsis,
+            style: TextStyle(color: Colors.white.withValues(alpha: 0.86), fontSize: 13, height: 1.35),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class VideoPlayerStillWatchingOverlay extends StatelessWidget {
   final bool visible;
   final ValueListenable<int> countdown;
@@ -457,6 +507,10 @@ class VideoPlayerStillWatchingOverlay extends StatelessWidget {
   final PlayerChromeController chromeController;
   final VoidCallback onPause;
   final VoidCallback onContinue;
+
+  /// Set when it is over and nothing follows: there is nothing to pause then,
+  /// and only whether anybody is there.
+  final MediaItem? ended;
 
   const VideoPlayerStillWatchingOverlay({
     super.key,
@@ -467,10 +521,12 @@ class VideoPlayerStillWatchingOverlay extends StatelessWidget {
     required this.chromeController,
     required this.onPause,
     required this.onContinue,
+    this.ended,
   });
 
   @override
   Widget build(BuildContext context) {
+    if (ended case final item?) return _buildEnded(item);
     return _VideoPlayerPromptShell(
       visible: visible,
       chromeController: chromeController,
@@ -507,6 +563,28 @@ class VideoPlayerStillWatchingOverlay extends StatelessWidget {
       ],
     );
   }
+
+  Widget _buildEnded(MediaItem item) => _VideoPlayerPromptShell(
+    visible: visible,
+    chromeController: chromeController,
+    focusNodes: [continueFocusNode],
+    children: [
+      _PlayNextEpisodeHeader(episode: item, asksIfAwake: true),
+      const SizedBox(height: 12),
+      _VideoPlayerPromptActions(
+        confirmFocusNode: continueFocusNode,
+        onConfirm: onContinue,
+        confirmChildren: [
+          ValueListenableBuilder<int>(
+            valueListenable: countdown,
+            builder: (context, seconds, child) => Text('$seconds'),
+          ),
+          const SizedBox(width: 8),
+          Text(t.night.here),
+        ],
+      ),
+    ],
+  );
 }
 
 class _VideoPlayerPromptShell extends StatelessWidget {
@@ -558,17 +636,17 @@ class _VideoPlayerPromptShell extends StatelessWidget {
 }
 
 class _VideoPlayerPromptActions extends StatelessWidget {
-  final String cancelLabel;
-  final FocusNode cancelFocusNode;
-  final VoidCallback onCancel;
+  final String? cancelLabel;
+  final FocusNode? cancelFocusNode;
+  final VoidCallback? onCancel;
   final FocusNode confirmFocusNode;
   final VoidCallback onConfirm;
   final List<Widget> confirmChildren;
 
   const _VideoPlayerPromptActions({
-    required this.cancelLabel,
-    required this.cancelFocusNode,
-    required this.onCancel,
+    this.cancelLabel,
+    this.cancelFocusNode,
+    this.onCancel,
     required this.confirmFocusNode,
     required this.onConfirm,
     required this.confirmChildren,
@@ -578,32 +656,34 @@ class _VideoPlayerPromptActions extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(
-          child: FocusableButton(
-            focusNode: cancelFocusNode,
-            onPressed: onCancel,
-            autoScroll: false,
-            onNavigateRight: () => confirmFocusNode.requestFocus(),
-            onNavigateUp: () {},
-            onNavigateDown: () {},
-            child: OutlinedButton(
+        if (cancelLabel case final label?) ...[
+          Expanded(
+            child: FocusableButton(
+              focusNode: cancelFocusNode,
               onPressed: onCancel,
-              style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.white,
-                side: BorderSide(color: Colors.white.withValues(alpha: 0.5)),
-                padding: const EdgeInsets.symmetric(vertical: 12),
+              autoScroll: false,
+              onNavigateRight: () => confirmFocusNode.requestFocus(),
+              onNavigateUp: () {},
+              onNavigateDown: () {},
+              child: OutlinedButton(
+                onPressed: onCancel,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  side: BorderSide(color: Colors.white.withValues(alpha: 0.5)),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                ),
+                child: Text(label),
               ),
-              child: Text(cancelLabel),
             ),
           ),
-        ),
-        const SizedBox(width: 8),
+          const SizedBox(width: 8),
+        ],
         Expanded(
           child: FocusableButton(
             focusNode: confirmFocusNode,
             onPressed: onConfirm,
             autoScroll: false,
-            onNavigateLeft: () => cancelFocusNode.requestFocus(),
+            onNavigateLeft: () => cancelFocusNode?.requestFocus(),
             onNavigateUp: () {},
             onNavigateDown: () {},
             useBackgroundFocus: true,
