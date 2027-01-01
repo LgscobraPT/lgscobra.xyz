@@ -2907,8 +2907,14 @@ class _Translations$yearReview$pt_PT extends Translations$yearReview$pt {
 	@override String yours({required Object year}) => 'O teu ${year}';
 	@override String get everything => 'Tudo até agora';
 	@override String get allTime => 'Desde sempre';
-	@override String get hoursWatched => 'horas vistas';
-	@override String get minutesWatched => 'minutos vistos';
+	@override String hoursWatched({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'hora vista',
+		other: 'horas vistas',
+	);
+	@override String minutesWatched({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'minuto visto',
+		other: 'minutos vistos',
+	);
 	@override String hours({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
 		one: '${n} hora',
 		other: '${n} horas',
@@ -3094,11 +3100,20 @@ class _Translations$people$pt_PT extends Translations$people$pt {
 	@override String get notice => 'Toda a gente deste servidor pode agora ver o que vês. Podes desligar aqui.';
 	@override String get noticeShort => 'O teu perfil agora é público. Podes desligá-lo em Amigos.';
 	@override String since({required Object date}) => 'A ver desde ${date}';
-	@override String get films => 'filmes';
-	@override String get episodes => 'episódios';
+	@override String films({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'filme',
+		other: 'filmes',
+	);
+	@override String episodes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'episódio',
+		other: 'episódios',
+	);
 	@override String get series => 'Séries';
 	@override String episodesSeen({required Object seen, required Object total}) => '${seen} de ${total} episódios';
-	@override String allSeen({required Object total}) => 'Viu os ${total} episódios';
+	@override String allSeen({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'Visto',
+		other: 'Viu os ${n} episódios',
+	);
 	@override String get recent => 'Visto há pouco';
 	@override String get both => 'Os dois viram';
 	@override String get favorites => 'Favoritos';
@@ -7243,8 +7258,8 @@ extension on TranslationsPtPt {
 			'yearReview.yours' => ({required Object year}) => 'O teu ${year}',
 			'yearReview.everything' => 'Tudo até agora',
 			'yearReview.allTime' => 'Desde sempre',
-			'yearReview.hoursWatched' => 'horas vistas',
-			'yearReview.minutesWatched' => 'minutos vistos',
+			'yearReview.hoursWatched' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'hora vista', other: 'horas vistas', ), 
+			'yearReview.minutesWatched' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'minuto visto', other: 'minutos vistos', ), 
 			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} hora', other: '${n} horas', ), 
 			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} filme', other: '${n} filmes', ), 
 			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio', other: '${n} episódios', ), 
@@ -7369,11 +7384,11 @@ extension on TranslationsPtPt {
 			'people.notice' => 'Toda a gente deste servidor pode agora ver o que vês. Podes desligar aqui.',
 			'people.noticeShort' => 'O teu perfil agora é público. Podes desligá-lo em Amigos.',
 			'people.since' => ({required Object date}) => 'A ver desde ${date}',
-			'people.films' => 'filmes',
-			'people.episodes' => 'episódios',
+			'people.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'filme', other: 'filmes', ), 
+			'people.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'episódio', other: 'episódios', ), 
 			'people.series' => 'Séries',
 			'people.episodesSeen' => ({required Object seen, required Object total}) => '${seen} de ${total} episódios',
-			'people.allSeen' => ({required Object total}) => 'Viu os ${total} episódios',
+			'people.allSeen' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Visto', other: 'Viu os ${n} episódios', ), 
 			'people.recent' => 'Visto há pouco',
 			'people.both' => 'Os dois viram',
 			'people.favorites' => 'Favoritos',

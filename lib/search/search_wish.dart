@@ -273,7 +273,12 @@ class _WishReader {
     ...['com mais de', 'mais de', 'acima de', 'pelo menos'],
   ];
 
-  /// "Under 90 minutes", "menos de 2 horas", "up to 1h30".
+  static const _spelledHours = {
+    ...{'an': 1, 'one': 1, 'two': 2, 'three': 3},
+    ...{'uma': 1, 'duas': 2, 'tres': 3},
+  };
+
+  /// "Under 90 minutes", "menos de 2 horas", "up to 1h30", "under an hour".
   _Read? _readLength(int at) {
     int? lead(List<String> phrases) {
       for (final phrase in phrases) {
@@ -286,7 +291,9 @@ class _WishReader {
     final most = lead(_most);
     final least = most == null ? lead(_least) : null;
     final from = at + (most ?? least ?? 0);
-    final match = _time.firstMatch(_word(from) ?? '');
+    // Only after "under" and the like: "One Hour Photo" is a film.
+    final spelled = from == at || !_hours.contains(_word(from + 1)) ? null : _spelledHours[_word(from)];
+    final match = _time.firstMatch(spelled?.toString() ?? _word(from) ?? '');
     if (match == null) return null;
     final number = int.parse(match[1]!);
     var unit = match[2];
@@ -432,9 +439,11 @@ class _WishReader {
     KindWish(WantedKind.show): ['series', 'serie', 'shows', 'tv', 'tv show', 'tv shows', 'tv series', 'programas'],
     KindWish(WantedKind.anime): ['anime', 'animes'],
     _comedy: ['comedies', 'comedias', 'comedia', 'comic'],
-    GenreWish('drama'): ['dramas'],
-    GenreWish('thriller'): ['thrillers'],
+    GenreWish('drama'): ['drama', 'dramas'],
+    GenreWish('thriller'): ['thriller', 'thrillers'],
     GenreWish('western'): ['western', 'westerns', 'faroeste', 'cowboys'],
+    // As it was written before 2009, and still is by many.
+    GenreWish('action'): ['accao'],
     GenreWish('crime'): ['crime', 'crimes', 'policial', 'policiais', 'mafia', 'gangsters'],
     GenreWish('documentary'): ['documentaries', 'documentarios', 'docs', 'documental'],
     GenreWish('animation'): ['animated', 'cartoon', 'cartoons', 'animado', 'animados', 'desenhos animados'],
@@ -442,7 +451,7 @@ class _WishReader {
     GenreWish('mystery'): ['mysteries', 'misterios', 'whodunit'],
     GenreWish('war'): ['guerras'],
     GenreWish('music'): ['musical', 'musicals', 'musicais'],
-    _romance: ['romances', 'love story', 'love stories', 'historia de amor', 'historias de amor'],
+    _romance: ['romance', 'romances', 'love story', 'love stories', 'historia de amor', 'historias de amor'],
     GenreWish('horror'): ['terror', 'horror'],
     GenreWish('family'): ['familia'],
     MoodWish(Mood.laugh): [

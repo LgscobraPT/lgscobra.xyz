@@ -289,7 +289,7 @@ class _HoursPage extends StatelessWidget {
           _Rise(
             order: 3,
             child: Text(
-              inHours ? t.yearReview.hoursWatched : t.yearReview.minutesWatched,
+              inHours ? t.yearReview.hoursWatched(n: amount) : t.yearReview.minutesWatched(n: amount),
               style: _bodyStyle(context).copyWith(color: tk.text, fontWeight: FontWeight.w700, fontSize: 24),
             ),
           ),

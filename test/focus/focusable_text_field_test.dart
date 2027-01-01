@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/focus/focusable_text_field.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/focus/key_event_utils.dart';
+import 'package:plezy/utils/platform_detector.dart';
 
 void main() {
   testWidgets('unwired single-line fields traverse with arrow keys', (tester) async {
@@ -50,6 +51,37 @@ void main() {
     await tester.pump();
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'first');
   });
+
+  for (final onComputer in [true, false]) {
+    final what = onComputer ? 'keeps a search on a computer ready for more' : 'puts the keyboard of a phone away';
+    testWidgets('Enter $what', (tester) async {
+      PlatformDetector.debugSetIsDesktopOSOverride(onComputer);
+      addTearDown(() => PlatformDetector.debugSetIsDesktopOSOverride(null));
+      final focus = FocusNode(debugLabel: 'search');
+      addTearDown(focus.dispose);
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: FocusableTextField(
+              controller: controller,
+              focusNode: focus,
+              textInputAction: TextInputAction.search,
+              onChanged: (_) {},
+            ),
+          ),
+        ),
+      );
+      focus.requestFocus();
+      await tester.pump();
+      await tester.enterText(find.byType(TextField), 'night');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pump();
+      expect(focus.hasFocus, onComputer);
+      expect(controller.text, 'night');
+    });
+  }
 
   testWidgets('unwired multiline field keeps arrow keys for the caret', (tester) async {
     final first = FocusNode(debugLabel: 'multiline');

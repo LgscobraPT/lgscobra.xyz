@@ -2952,8 +2952,14 @@
     "yours": "",
     "everything": "",
     "allTime": "",
-    "hoursWatched": "",
-    "minutesWatched": "",
+    "hoursWatched": {
+      "one": "",
+      "other": ""
+    },
+    "minutesWatched": {
+      "one": "",
+      "other": ""
+    },
     "hours": {
       "one": "",
       "other": ""
@@ -3119,11 +3125,20 @@
     "notice": "",
     "noticeShort": "",
     "since": "",
-    "films": "",
-    "episodes": "",
+    "films": {
+      "one": "",
+      "other": ""
+    },
+    "episodes": {
+      "one": "",
+      "other": ""
+    },
     "series": "",
     "episodesSeen": "",
-    "allSeen": "",
+    "allSeen": {
+      "one": "",
+      "other": ""
+    },
     "recent": "",
     "both": "",
     "favorites": "",

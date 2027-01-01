@@ -1094,8 +1094,8 @@ class _Numbers extends StatelessWidget {
     final parts = [
       length(profile.watched, (n) => t.people.hoursWatched(n: n), (n) => t.people.minutesWatched(n: n)),
       length(profile.thisWeek, (n) => t.people.hoursThisWeek(n: n), (n) => t.people.minutesThisWeek(n: n)),
-      (profile.films, t.people.films),
-      (profile.episodes, t.people.episodes),
+      (profile.films, t.people.films(n: profile.films)),
+      (profile.episodes, t.people.episodes(n: profile.episodes)),
     ];
     return Reveal(
       duration: const Duration(milliseconds: 1900),

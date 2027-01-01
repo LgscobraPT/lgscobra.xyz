@@ -696,6 +696,11 @@ abstract class _FocusableTextInputBase extends StatelessWidget {
   VoidCallback? get _effectiveOnEditingComplete {
     if (onEditingComplete != null) return onEditingComplete;
     if (_usesNativeTvKeyboard && onSubmitted == null) return _handleTvKeyboardAction;
+    // A search that answers every letter has nothing left to do on Enter. On a
+    // computer the field would only stop listening to whoever goes on typing.
+    if (textInputAction == TextInputAction.search && onSubmitted == null && PlatformDetector.isDesktopOS()) {
+      return controller.clearComposing;
+    }
     return null;
   }
 

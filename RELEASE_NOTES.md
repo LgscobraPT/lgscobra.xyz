@@ -2,6 +2,17 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.52.0
+
+Small fixes all over the app.
+
+- Search knows "drama", "thriller" and "romance" now, and lengths in words, such as "under two hours".
+- On a computer you can press Enter in a search box and simply go on typing.
+- On a friend's page, Escape and the TV remote no longer stop working when somebody starts or stops watching.
+- On a new device, the message about your public profile no longer covers the "Carry on" button.
+- Series have their watchlist button on phones too, next to the others. Shuffle is in the ⋮ menu there.
+- "1 hours watched" is "1 hour watched", and the same goes for one film and one episode.
+
 ## 2.51.0
 
 - **No more spoilers.** Pictures and descriptions of episodes you have not watched are blurred. Point at one and it comes into focus. On a phone, tap the description or hold the episode; on a TV, hold OK. The switch is in Settings, Appearance.

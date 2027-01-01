@@ -54,6 +54,25 @@ void main() {
     reads('filmes de 2h e meia', ['movie', '<150']);
   });
 
+  test('a genre by its bare name, also where both languages have the same one', () {
+    for (final genre in ['drama', 'thriller', 'romance', 'western', 'crime', 'horror', 'comedy', 'action']) {
+      reads(genre, [genre]);
+      reads('$genre movies', [genre, 'movie']);
+    }
+    reads('filmes de drama', ['movie', 'drama']);
+    reads('um thriller dos anos 90', ['thriller', '1990-1999']);
+    reads('ação', ['action']);
+    reads('filmes de acção', ['movie', 'action']);
+  });
+
+  test('hours written out', () {
+    reads('movies under two hours', ['movie', '<120']);
+    reads('something under an hour', ['<60']);
+    reads('filmes com menos de uma hora', ['movie', '<60']);
+    reads('menos de duas horas e meia', ['<150']);
+    reads('One Hour Photo', [], 'One Hour Photo');
+  });
+
   test('a name is no wish', () {
     for (final name in ['Interstellar', 'The Office', 'Breaking Bad', 'Tom Hanks', 'O Náufrago', 'Friends', 'Up']) {
       reads(name, [], name);

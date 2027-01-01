@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
+import '../../focus/covered_route_focus_boundary.dart';
 import '../../focus/focusable_button.dart';
 import '../../focus/key_event_utils.dart';
 import '../../i18n/strings.g.dart';
@@ -102,7 +103,11 @@ class _PeopleScreenState extends State<PeopleScreen> {
       canRequestFocus: false,
       skipTraversal: true,
       onKeyEvent: (_, event) => handleBackKeyNavigation(context, event),
-      child: Scaffold(body: AuroraBackground(child: _buildBody(context, board))),
+      // Under someone's page the list goes on changing, as they start or stop
+      // watching. What is new in it must not take the focus from that page.
+      child: CoveredRouteFocusBoundary(
+        child: Scaffold(body: AuroraBackground(child: _buildBody(context, board))),
+      ),
     );
   }
 
@@ -224,6 +229,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
                   mainAxisExtent: WatchingCard.heightFor(context, width),
                 ),
                 itemCount: watching.length,
+                findChildIndexCallback: (key) => _placeOf(key, watching),
                 itemBuilder: (context, i) => WatchingCard(
                   key: ValueKey(watching[i].id),
                   person: watching[i],
@@ -248,6 +254,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
             mainAxisExtent: math.max(PersonRow.height, MediaQuery.textScalerOf(context).scale(66) + 18),
           ),
           itemCount: everyone.length,
+          findChildIndexCallback: (key) => _placeOf(key, everyone),
           itemBuilder: (context, i) => PersonRow(
             key: ValueKey(everyone[i].id),
             person: everyone[i],
@@ -286,6 +293,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
         clipBehavior: Clip.none,
         padding: EdgeInsets.symmetric(horizontal: edge),
         itemCount: watching.length,
+        findItemIndexCallback: (key) => _placeOf(key, watching),
         separatorBuilder: (_, _) => const SizedBox(width: 14),
         itemBuilder: (context, i) => WatchingCard(
           key: ValueKey(watching[i].id),
@@ -299,6 +307,13 @@ class _PeopleScreenState extends State<PeopleScreen> {
       ),
     ),
   );
+
+  /// Where someone is by now, so that whoever is on them with the keys or a
+  /// remote control stays there when the order changes.
+  static int? _placeOf(Key key, List<Person> people) {
+    final place = people.indexWhere((person) => key == ValueKey(person.id));
+    return place < 0 ? null : place;
+  }
 
   static int _byActivity(Person a, Person b) {
     int rank(Person person) => person.isPrivate && !person.isMe

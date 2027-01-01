@@ -199,6 +199,52 @@ void main() {
       expect(find.byType(PersonScreen), findsOneWidget);
     });
 
+    pageTest('someone who starts to watch does not take the keys from the page on top', (tester) async {
+      source
+        ..people = [_alex, _duarte]
+        ..profile = _profile(_duarte);
+      await show(tester, const PeopleScreen());
+      await tester.tap(find.widgetWithText(PersonRow, 'Duarte'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(PersonScreen), findsOneWidget);
+
+      // The list under the page changes: its first row is another one now, and
+      // there is a card above it.
+      source.people = [_alex, _duarte, _rita];
+      await board.refresh();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(PersonScreen), findsNothing, reason: 'Escape goes back');
+      expect(find.byType(WatchingCard), findsOneWidget);
+    });
+
+    pageTest('the row one is on stays the one when the order changes', (tester) async {
+      source.people = [_alex, _duarte, _hidden];
+      await show(tester, const PeopleScreen());
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      Element row(String name) => tester.element(find.widgetWithText(PersonRow, name));
+      Focus.of(
+        tester.element(
+          find.descendant(of: find.widgetWithText(PersonRow, 'Duarte'), matching: find.byType(PersonFace)),
+        ),
+      ).requestFocus();
+      await tester.pump();
+      final before = row('Duarte');
+      source.people = [_alex, _duarte, _hidden, _rita];
+      await board.refresh();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(row('Duarte'), same(before));
+      expect(
+        FocusManager.instance.primaryFocus?.context?.findAncestorWidgetOfExactType<PersonRow>()?.person.name,
+        'Duarte',
+      );
+    });
+
     for (final (size, text) in const [
       (Size(320, 640), 1.0),
       (Size(390, 844), 1.6),
