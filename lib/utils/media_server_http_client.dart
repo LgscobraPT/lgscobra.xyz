@@ -172,12 +172,16 @@ class MediaServerHttpClient {
   /// fails before any of the body is read, and a body that outgrows it fails
   /// as soon as it crosses the limit, so an oversized response never lands in
   /// memory. The failure is a non-transient [MediaServerHttpException].
+  ///
+  /// [firstBytes] leaves the rest of a longer body alone and closes the
+  /// connection: for what the server makes while it sends it.
   Future<Uint8List> getBytes(
     String url, {
     Map<String, String>? headers,
     Duration? timeout,
     AbortController? abort,
     int? maxBytes,
+    int? firstBytes,
   }) {
     return _perform<Uint8List>(
       'GET',
@@ -186,7 +190,11 @@ class MediaServerHttpClient {
       timeout: timeout,
       abort: abort,
       consume: (streamed, scope) async {
-        final bytes = await scope.receive(_readBody(streamed, scope.uri, maxBytes: maxBytes));
+        final bytes = await scope.receive(
+          firstBytes == null
+              ? _readBody(streamed, scope.uri, maxBytes: maxBytes)
+              : _readStart(streamed, firstBytes),
+        );
         scope.logResponse(streamed.statusCode);
         return bytes;
       },
@@ -228,6 +236,17 @@ class MediaServerHttpClient {
     }
     if (sized == null) return unsized.takeBytes();
     return length == sized.length ? sized : Uint8List.sublistView(sized, 0, length);
+  }
+
+  static Future<Uint8List> _readStart(http.StreamedResponse response, int length) async {
+    final bytes = BytesBuilder(copy: false);
+    await for (final chunk in response.stream) {
+      bytes.add(chunk);
+      // Leaving the loop cancels the body, which closes the connection.
+      if (bytes.length >= length) break;
+    }
+    final start = bytes.takeBytes();
+    return start.length <= length ? start : Uint8List.sublistView(start, 0, length);
   }
 
   static MediaServerHttpException _bodyTooLarge(int statusCode, Uri uri, int maxBytes, {int? declared}) {
