@@ -510,6 +510,8 @@ class Translations$settings$pt extends Translations$settings$en {
 	@override String get skipIntroModeOffDescription => 'Reproduzir as aberturas normalmente sem botão de pulo';
 	@override String get skipIntroModeButtonDescription => 'Mostrar um botão de pulo quando uma abertura começar';
 	@override String get skipIntroModeAutoDescription => 'Pular as aberturas automaticamente após o atraso abaixo';
+	@override String get skipIntroByHabit => 'Pular as aberturas que você sempre pula';
+	@override String get skipIntroByHabitDescription => 'Pule a abertura de uma série duas vezes seguidas e o app passa a fazer isso sozinho. Uma abertura nova sempre passa na primeira vez.';
 	@override String get skipCreditsMode => 'Pular Créditos';
 	@override String get skipCreditsModeOffDescription => 'Reproduzir os créditos normalmente sem botão de pulo';
 	@override String get skipCreditsModeButtonDescription => 'Mostrar um botão de pulo quando os créditos começarem';
@@ -1103,6 +1105,9 @@ class Translations$videoControls$pt extends Translations$videoControls$en {
 	@override String get subtitleDownloadTimedOut => 'A legenda não apareceu a tempo. O download pode ter falhado';
 	@override String get searchLanguages => 'Pesquisar idiomas...';
 	@override String get skipIntro => 'Pular abertura';
+	@override String get introSkipped => 'Abertura pulada';
+	@override String get watchIntro => 'Assistir';
+	@override String get newIntro => 'Abertura nova';
 	@override String get skipCredits => 'Pular créditos';
 	@override String get nextEpisode => 'Próximo episódio';
 	@override String subtitleTrack({required Object n}) => 'Faixa ${n}';
@@ -4819,6 +4824,8 @@ extension on TranslationsPt {
 			'settings.skipIntroModeOffDescription' => 'Reproduzir as aberturas normalmente sem botão de pulo',
 			'settings.skipIntroModeButtonDescription' => 'Mostrar um botão de pulo quando uma abertura começar',
 			'settings.skipIntroModeAutoDescription' => 'Pular as aberturas automaticamente após o atraso abaixo',
+			'settings.skipIntroByHabit' => 'Pular as aberturas que você sempre pula',
+			'settings.skipIntroByHabitDescription' => 'Pule a abertura de uma série duas vezes seguidas e o app passa a fazer isso sozinho. Uma abertura nova sempre passa na primeira vez.',
 			'settings.skipCreditsMode' => 'Pular Créditos',
 			'settings.skipCreditsModeOffDescription' => 'Reproduzir os créditos normalmente sem botão de pulo',
 			'settings.skipCreditsModeButtonDescription' => 'Mostrar um botão de pulo quando os créditos começarem',
@@ -4967,10 +4974,10 @@ extension on TranslationsPt {
 			'settings.gesturePinchToZoomDescription' => 'Pince o vídeo para ampliar ou reduzir',
 			'settings.rememberBrightnessLevel' => 'Lembrar Nível de Brilho',
 			'settings.rememberBrightnessLevelDescription' => 'Iniciar a reprodução com o brilho definido pelo último deslize',
-			'settings.controls' => 'Controles',
-			'settings.rememberPlayerChanges' => 'Lembrar alterações do reprodutor',
 			_ => null,
 		} ?? switch (path) {
+			'settings.controls' => 'Controles',
+			'settings.rememberPlayerChanges' => 'Lembrar alterações do reprodutor',
 			'settings.rememberPlayerChangesDescription' => 'Onde uma alteração feita durante a reprodução é salva e reaplicada',
 			'settings.scopePlaybackSpeed' => 'Velocidade de reprodução',
 			'settings.scopeShaderPreset' => 'Predefinição de shader',
@@ -5370,6 +5377,9 @@ extension on TranslationsPt {
 			'videoControls.subtitleDownloadTimedOut' => 'A legenda não apareceu a tempo. O download pode ter falhado',
 			'videoControls.searchLanguages' => 'Pesquisar idiomas...',
 			'videoControls.skipIntro' => 'Pular abertura',
+			'videoControls.introSkipped' => 'Abertura pulada',
+			'videoControls.watchIntro' => 'Assistir',
+			'videoControls.newIntro' => 'Abertura nova',
 			'videoControls.skipCredits' => 'Pular créditos',
 			'videoControls.nextEpisode' => 'Próximo episódio',
 			'videoControls.subtitleTrack' => ({required Object n}) => 'Faixa ${n}',
@@ -5478,13 +5488,13 @@ extension on TranslationsPt {
 			'mpvConfig.presetName' => 'Nome da Predefinição',
 			'mpvConfig.presetNameHint' => 'Insira um nome para esta predefinição',
 			'mpvConfig.loadPreset' => 'Carregar',
+			_ => null,
+		} ?? switch (path) {
 			'mpvConfig.deletePreset' => 'Excluir',
 			'mpvConfig.presetSaved' => 'Predefinição salva',
 			'mpvConfig.presetLoaded' => 'Predefinição carregada',
 			'mpvConfig.presetDeleted' => 'Predefinição excluída',
 			'mpvConfig.confirmDeletePreset' => 'Tem certeza de que deseja excluir esta predefinição?',
-			_ => null,
-		} ?? switch (path) {
 			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
 			'mpvConfig.lineHint' => 'option=value',
 			'mpvConfig.addLine' => 'Adicionar linha',
@@ -5992,13 +6002,13 @@ extension on TranslationsPt {
 			'explore.relation.alternativeVersion' => 'Versão alternativa',
 			'explore.relation.summary' => 'Resumo',
 			'explore.relation.parentStory' => 'História principal',
+			_ => null,
+		} ?? switch (path) {
 			'explore.relation.adaptation' => 'Adaptação',
 			'explore.relation.other' => 'Relacionado',
 			'explore.broadcast' => ({required Object day, required Object time}) => 'Vai ao ar ${day} às ${time}',
 			'explore.broadcastWithZone' => ({required Object day, required Object time, required Object timezone}) => 'Vai ao ar ${day} às ${time} ${timezone}',
 			'explore.detail.originalTitle' => 'Título original',
-			_ => null,
-		} ?? switch (path) {
 			'explore.detail.alsoKnownAs' => 'Também conhecido como',
 			'explore.detail.studios' => 'Estúdios',
 			'explore.detail.country' => 'País',
@@ -6506,13 +6516,13 @@ extension on TranslationsPt {
 			'downloads.unwatchedOnly' => 'Apenas não assistidos',
 			'downloads.nextNUnwatched' => ({required Object count}) => 'Próximos ${count} episódios não assistidos',
 			'downloads.customAmount' => 'Quantidade personalizada...',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.includeSpecials' => 'Incluir especiais',
 			'downloads.howManyEpisodes' => 'Quantos episódios?',
 			'downloads.invalidEpisodeCount' => 'Insira uma quantidade válida de episódios.',
 			'downloads.keepSynced' => 'Manter sincronizado',
 			'downloads.downloadOnce' => 'Baixar uma vez',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Manter ${count} episódios não assistidos',
 			'downloads.editSyncRule' => 'Editar regra de sincronização',
 			'downloads.removeSyncRule' => 'Remover regra de sincronização',
@@ -7020,13 +7030,13 @@ extension on TranslationsPt {
 			'yearReview.title' => 'Seu ano',
 			'yearReview.yours' => ({required Object year}) => 'Seu ${year}',
 			'yearReview.everything' => 'Tudo até agora',
+			_ => null,
+		} ?? switch (path) {
 			'yearReview.allTime' => 'Desde sempre',
 			'yearReview.hoursWatched' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'hora assistida', other: 'horas assistidas', ), 
 			'yearReview.minutesWatched' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'minuto assistido', other: 'minutos assistidos', ), 
 			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} hora', other: '${n} horas', ), 
 			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} filme', other: '${n} filmes', ), 
-			_ => null,
-		} ?? switch (path) {
 			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio', other: '${n} episódios', ), 
 			'yearReview.fullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'É ${n} dia e noite inteiro.', other: 'São ${n} dias e noites inteiros.', ), 
 			'yearReview.busiestMonth' => ({required Object month}) => 'Seu maior mês foi ${month}',

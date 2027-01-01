@@ -741,6 +741,10 @@ class SettingsService extends BaseSharedPreferencesService {
   static const skipIntroMode = _SkipMarkerModePref('skip_intro_mode', legacyKey: _legacyAutoSkipIntroKey);
   static const skipCreditsMode = _SkipMarkerModePref('skip_credits_mode', legacyKey: _legacyAutoSkipCreditsKey);
 
+  /// Skips the intros of a series once the viewer always does, except for a new
+  /// one (see IntroGuide). Counts while [skipIntroMode] shows the button.
+  static const skipIntroByHabit = BoolPref('skip_intro_by_habit', defaultValue: true);
+
   /// Previous format-v1 boolean representations of enum preferences, keyed by
   /// the old key. Shared by the typed migration, reset, and the portable
   /// settings codec.
@@ -1671,6 +1675,7 @@ class SettingsService extends BaseSharedPreferencesService {
     handoff,
     pauseStopAt,
     skipIntroMode,
+    skipIntroByHabit,
     skipCreditsMode,
     forceSkipMarkerFallback,
     autoSkipDelay,

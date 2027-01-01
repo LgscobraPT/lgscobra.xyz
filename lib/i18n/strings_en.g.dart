@@ -1135,6 +1135,12 @@ class Translations$settings$en {
 	/// en: 'Skip intros automatically after the delay below'
 	String get skipIntroModeAutoDescription => 'Skip intros automatically after the delay below';
 
+	/// en: 'Skip Intros You Always Skip'
+	String get skipIntroByHabit => 'Skip Intros You Always Skip';
+
+	/// en: 'Skip the intro of a series twice in a row and the app does it from then on. A new intro still plays the first time.'
+	String get skipIntroByHabitDescription => 'Skip the intro of a series twice in a row and the app does it from then on. A new intro still plays the first time.';
+
 	/// en: 'Skip Credits'
 	String get skipCreditsMode => 'Skip Credits';
 
@@ -2698,6 +2704,15 @@ class Translations$videoControls$en {
 
 	/// en: 'Skip Intro'
 	String get skipIntro => 'Skip Intro';
+
+	/// en: 'Intro skipped'
+	String get introSkipped => 'Intro skipped';
+
+	/// en: 'Watch it'
+	String get watchIntro => 'Watch it';
+
+	/// en: 'New intro'
+	String get newIntro => 'New intro';
 
 	/// en: 'Skip Credits'
 	String get skipCredits => 'Skip Credits';
@@ -10908,6 +10923,8 @@ extension on Translations {
 			'settings.skipIntroModeOffDescription' => 'Play intros normally without a skip button',
 			'settings.skipIntroModeButtonDescription' => 'Show a skip button when an intro starts',
 			'settings.skipIntroModeAutoDescription' => 'Skip intros automatically after the delay below',
+			'settings.skipIntroByHabit' => 'Skip Intros You Always Skip',
+			'settings.skipIntroByHabitDescription' => 'Skip the intro of a series twice in a row and the app does it from then on. A new intro still plays the first time.',
 			'settings.skipCreditsMode' => 'Skip Credits',
 			'settings.skipCreditsModeOffDescription' => 'Play credits normally without a skip button',
 			'settings.skipCreditsModeButtonDescription' => 'Show a skip button when credits start',
@@ -11056,10 +11073,10 @@ extension on Translations {
 			'settings.gesturePinchToZoomDescription' => 'Pinch on the video to zoom in or out',
 			'settings.rememberBrightnessLevel' => 'Remember Brightness Level',
 			'settings.rememberBrightnessLevelDescription' => 'Start playback at the brightness set by the last swipe',
-			'settings.controls' => 'Controls',
-			'settings.rememberPlayerChanges' => 'Remember Player Changes',
 			_ => null,
 		} ?? switch (path) {
+			'settings.controls' => 'Controls',
+			'settings.rememberPlayerChanges' => 'Remember Player Changes',
 			'settings.rememberPlayerChangesDescription' => 'Where a change made during playback is saved and reapplied from',
 			'settings.scopePlaybackSpeed' => 'Playback Speed',
 			'settings.scopeShaderPreset' => 'Shader Preset',
@@ -11461,6 +11478,9 @@ extension on Translations {
 			'videoControls.subtitleDownloadTimedOut' => 'The subtitle didn\'t appear in time. The download may have failed',
 			'videoControls.searchLanguages' => 'Search languages...',
 			'videoControls.skipIntro' => 'Skip Intro',
+			'videoControls.introSkipped' => 'Intro skipped',
+			'videoControls.watchIntro' => 'Watch it',
+			'videoControls.newIntro' => 'New intro',
 			'videoControls.skipCredits' => 'Skip Credits',
 			'videoControls.nextEpisode' => 'Next Episode',
 			'videoControls.subtitleTrack' => ({required Object n}) => 'Track ${n}',
@@ -11567,13 +11587,13 @@ extension on Translations {
 			'mpvConfig.presets' => 'Presets',
 			'mpvConfig.noPresets' => 'No saved presets',
 			'mpvConfig.saveAsPreset' => 'Save as Preset...',
+			_ => null,
+		} ?? switch (path) {
 			'mpvConfig.presetName' => 'Preset Name',
 			'mpvConfig.presetNameHint' => 'Enter a name for this preset',
 			'mpvConfig.loadPreset' => 'Load',
 			'mpvConfig.deletePreset' => 'Delete',
 			'mpvConfig.presetSaved' => 'Preset saved',
-			_ => null,
-		} ?? switch (path) {
 			'mpvConfig.presetLoaded' => 'Preset loaded',
 			'mpvConfig.presetDeleted' => 'Preset deleted',
 			'mpvConfig.confirmDeletePreset' => 'Are you sure you want to delete this preset?',
@@ -12081,13 +12101,13 @@ extension on Translations {
 			'explore.creditRole.producer' => 'Producer',
 			'explore.creditRole.creator' => 'Creator',
 			'explore.creditRole.composer' => 'Composer',
+			_ => null,
+		} ?? switch (path) {
 			'explore.relation.prequel' => 'Prequel',
 			'explore.relation.sequel' => 'Sequel',
 			'explore.relation.sideStory' => 'Side story',
 			'explore.relation.spinOff' => 'Spin-off',
 			'explore.relation.alternativeVersion' => 'Alternative version',
-			_ => null,
-		} ?? switch (path) {
 			'explore.relation.summary' => 'Summary',
 			'explore.relation.parentStory' => 'Parent story',
 			'explore.relation.adaptation' => 'Adaptation',
@@ -12595,13 +12615,13 @@ extension on Translations {
 			'watchTogether.errors.roomLocked' => 'The host locked that room.',
 			'watchTogether.errors.relayFull' => 'Watch Together is busy right now. Try again later.',
 			'watchTogether.errors.unreachable' => 'Couldn\'t reach the Watch Together relay. Check your connection.',
+			_ => null,
+		} ?? switch (path) {
 			'watchTogether.errors.rateLimited' => 'Too many attempts. Wait a moment and try again.',
 			'watchTogether.errors.clientBlocked' => 'This version of lgscobra.xyz can\'t use the relay. Update the app.',
 			'watchTogether.errors.forbidden' => 'Only the host can do that.',
 			'watchTogether.errors.notInRoom' => 'You\'re not in a room.',
 			'watchTogether.errors.alreadyInRoom' => 'You\'re already in a room.',
-			_ => null,
-		} ?? switch (path) {
 			'watchTogether.errors.resumeFailed' => 'Couldn\'t rejoin the room.',
 			'watchTogether.errors.unsupported' => 'The relay doesn\'t support this.',
 			'watchTogether.errors.generic' => 'Something went wrong. Try again.',
@@ -13109,13 +13129,13 @@ extension on Translations {
 			'services.deviceCode.title' => ({required Object service}) => 'Activate lgscobra.xyz on ${service}',
 			'services.deviceCode.instructions' => 'Scan the QR code, or visit the address below and enter this code:',
 			'services.deviceCode.openToActivate' => ({required Object service}) => 'Open ${service} to activate',
+			_ => null,
+		} ?? switch (path) {
 			'services.deviceCode.copyCode' => 'Copy activation code',
 			'services.deviceCode.waitingForAuthorization' => 'Waiting for authorization…',
 			'services.deviceCode.codeCopied' => 'Code copied',
 			'services.oauthProxy.title' => ({required Object service}) => 'Sign in to ${service}',
 			'services.oauthProxy.body' => 'Scan this QR code or open the URL on any device.',
-			_ => null,
-		} ?? switch (path) {
 			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Open ${service} to sign in',
 			'services.pendingAuth.copyUrl' => 'Copy sign-in URL',
 			'services.pendingAuth.urlCopied' => 'URL copied',

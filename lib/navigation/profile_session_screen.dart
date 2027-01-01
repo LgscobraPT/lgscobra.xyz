@@ -23,6 +23,7 @@ import '../profiles/active_profile_provider.dart';
 import '../profiles/plex_home_service.dart';
 import '../profiles/profile_connection_registry.dart';
 import '../profiles/profile_selection_policy.dart';
+import '../intros/intro_habits.dart';
 import '../profiles/series_paces.dart';
 import '../providers/catalog_sources_provider.dart';
 import '../providers/companion_remote_provider.dart';
@@ -260,6 +261,17 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                     store: () => _jellyfinOf(servers),
                   );
                 },
+              ),
+              Provider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  return IntroHabits(
+                    profileId: activeId ?? '',
+                    prefs: context.read<StorageService>().prefs,
+                    store: () => _jellyfinOf(servers),
+                  );
+                },
+                dispose: (_, habits) => habits.dispose(),
               ),
               ChangeNotifierProvider(
                 // Tells the server which profile is open, whatever page shows.
