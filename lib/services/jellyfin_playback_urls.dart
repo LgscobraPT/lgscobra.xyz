@@ -79,7 +79,6 @@ String buildJellyfinVoicesUrl({
   required String playSessionId,
   required Duration start,
   String? mediaSourceId,
-  int? audioStreamIndex,
 }) {
   final params = <String, String>{
     'Static': 'false',
@@ -87,7 +86,6 @@ String buildJellyfinVoicesUrl({
     'DeviceId': deviceId,
     'PlaySessionId': playSessionId,
     'MediaSourceId': ?mediaSourceId,
-    'AudioStreamIndex': ?audioStreamIndex?.toString(),
     'AudioCodec': 'adpcm_ima_wav',
     'AudioSampleRate': '$voiceSampleRate',
     'AudioChannels': '1',

@@ -32,7 +32,6 @@ mixin _JellyfinVoiceMethods on _JellyfinClientInternals, _JellyfinPlaybackMethod
     required double start,
     required double seconds,
     String? sourceId,
-    int? audioStreamIndex,
     AbortController? abort,
   }) async {
     final session = 'voices-$itemId-${DateTime.now().millisecondsSinceEpoch}-${_voiceJobs++}';
@@ -46,7 +45,6 @@ mixin _JellyfinVoiceMethods on _JellyfinClientInternals, _JellyfinPlaybackMethod
           itemId: itemId,
           playSessionId: session,
           mediaSourceId: sourceId,
-          audioStreamIndex: audioStreamIndex,
           start: Duration(milliseconds: (start * 1000).round()),
         ),
         timeout: const Duration(seconds: 60),

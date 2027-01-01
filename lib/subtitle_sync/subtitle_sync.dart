@@ -30,7 +30,6 @@ class SubtitleSyncSubject {
     required this.track,
     required this.source,
     required this.length,
-    this.audioStreamIndex,
   });
 
   final MediaItem item;
@@ -42,7 +41,6 @@ class SubtitleSyncSubject {
   /// Null without a connection to the server.
   final VoiceSource? source;
   final Duration length;
-  final int? audioStreamIndex;
 
   /// Stands for the subtitles of one file. What they are is part of it, for the
   /// numbers move when a file is added.
@@ -217,7 +215,7 @@ class SubtitleSync extends ChangeNotifier {
       await _use(player, subject, key, match.fit);
       if (!isCurrent()) return;
       _moved = Duration(milliseconds: offsets.subtitleMs - delayBefore);
-      _glimpse = SubtitleSyncGlimpse.of(cues, ear.heard.first, match.fit, moved: _moved.inMilliseconds / 1000);
+      _glimpse = _glimpseOf(cues, ear, match.fit, first.first.start, delayBefore / 1000);
       _end(SubtitleSyncPhase.done);
       await _checkTheRest(player, subject, key, ear, length, isCurrent);
     } catch (error) {
@@ -228,6 +226,18 @@ class SubtitleSync extends ChangeNotifier {
     } finally {
       if (identical(_job, job)) _job = null;
     }
+  }
+
+  /// Of the part nearest to where the film is, if that was heard.
+  static SubtitleSyncGlimpse? _glimpseOf(
+    List<SubtitleCue> cues,
+    _Ear ear,
+    SubtitleFit fit,
+    double start,
+    double delayBefore,
+  ) {
+    final near = minBy(ear.heard, (stretch) => (stretch.start - start).abs())!;
+    return SubtitleSyncGlimpse.of(cues, near, fit, moved: fit.delayAt(near.start + near.seconds / 2) - delayBefore);
   }
 
   Future<void> _checkTheRest(
@@ -362,7 +372,6 @@ class _Ear {
       start: part.start,
       seconds: part.seconds,
       sourceId: _subject.sourceId,
-      audioStreamIndex: _subject.audioStreamIndex,
       abort: _job,
     );
     final stretch = await _stretchOf(bytes, part.start);

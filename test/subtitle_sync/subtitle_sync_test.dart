@@ -205,7 +205,6 @@ class _Server implements VoiceSource {
     required double start,
     required double seconds,
     String? sourceId,
-    int? audioStreamIndex,
     AbortController? abort,
   }) async {
     if (broken) throw StateError('broken');

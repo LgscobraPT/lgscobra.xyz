@@ -26,22 +26,6 @@ extension _VideoPlayerSubtitleSyncMethods on VideoPlayerScreenState {
       track: trackId == null ? null : info?.subtitleTracks.where((track) => track.id == trackId).firstOrNull,
       source: client is VoiceSource ? client as VoiceSource : null,
       length: Duration(milliseconds: session.metadata.durationMs ?? currentPlayer.state.duration.inMilliseconds),
-      audioStreamIndex: info == null ? null : _heardAudioStream(session, info, currentPlayer),
     );
-  }
-
-  int? _heardAudioStream(PlaybackSession session, MediaSourceInfo info, Player currentPlayer) {
-    if (session.isTranscoding || info.audioTracks.any((track) => track.isExternal)) {
-      // One that is a file of its own can't be asked for like this.
-      final chosen =
-          info.audioTracks.where((track) => track.id == session.audioStreamId).firstOrNull ??
-          info.audioTracks.where((track) => track.selected).firstOrNull;
-      return chosen == null || chosen.isExternal ? null : chosen.id;
-    }
-    return playingSourceAudioTrack(
-      selectedMpvTrack: currentPlayer.state.track.audio,
-      mpvTracks: currentPlayer.state.tracks.audio,
-      sourceTracks: info.audioTracks,
-    )?.id;
   }
 }

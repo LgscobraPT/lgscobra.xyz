@@ -11,12 +11,14 @@ abstract interface class VoiceSource {
   Future<String> subtitleText(String itemId, MediaSubtitleTrack track, {String? sourceId, AbortController? abort});
 
   /// [seconds] of the sound from [start] on, as [readVoiceSound] takes it.
+  ///
+  /// The server takes the main sound track, whichever one is on: it can't be
+  /// asked for another. A dub speaks when the original does, so that will do.
   Future<Uint8List> voices(
     String itemId, {
     required double start,
     required double seconds,
     String? sourceId,
-    int? audioStreamIndex,
     AbortController? abort,
   });
 }

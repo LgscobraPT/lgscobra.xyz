@@ -52,6 +52,35 @@ void main() {
     expect(await fetch(contentLength: 0, parts: const []), isEmpty);
   });
 
+  group('firstBytes', () {
+    test('leaves the rest alone and lets go of the body', () async {
+      var cancelled = false;
+      final body = StreamController<List<int>>(onCancel: () => cancelled = true);
+      final client = clientFor(() => http.StreamedResponse(body.stream, 200));
+      addTearDown(client.close);
+      // Never closed: the server would go on for the length of a film.
+      chunks.forEach(body.add);
+      expect(await client.getBytes('/stream.wav', firstBytes: 6), [1, 2, 3, 4, 5, 6]);
+      expect(cancelled, isTrue);
+    });
+
+    test('takes what there is when it is less', () async {
+      final client = clientFor(() => http.StreamedResponse(Stream.fromIterable(chunks), 200));
+      addTearDown(client.close);
+      expect(await client.getBytes('/stream.wav', firstBytes: 50), body);
+    });
+  });
+
+  test('an error is its body, unless asked to throw', () async {
+    final client = clientFor(() => http.StreamedResponse(Stream.fromIterable(chunks), 400));
+    addTearDown(client.close);
+    expect(await client.getBytes('/stream.wav'), body);
+    await expectLater(
+      client.getBytes('/stream.wav', throwOnError: true),
+      throwsA(isA<MediaServerHttpException>().having((e) => e.statusCode, 'statusCode', 400)),
+    );
+  });
+
   // A BIF scrub preview is tens of MB; checking its size only after the whole
   // body was buffered ran 32-bit Android TV boxes out of memory.
   group('maxBytes', () {
