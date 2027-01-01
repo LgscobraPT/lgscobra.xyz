@@ -69,16 +69,22 @@ class DayPicture extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                _cover(context, size),
-                if (scene case final scene?)
-                  Opacity(
-                    opacity: open,
-                    child: OverflowBox(
-                      minWidth: openSize.width,
-                      maxWidth: openSize.width,
-                      child: _Scene(anime: anime, scene: scene, size: openSize, onLost: onLost),
-                    ),
+                // From a title with a scene to one without, the cover moves
+                // aside while the scene fades.
+                TweenAnimationBuilder<double>(
+                  tween: Tween(end: scene == null ? 1 : 0),
+                  duration: MonoMotion.shape(context),
+                  curve: MonoMotion.emphasized,
+                  builder: (context, alone, _) => _cover(context, size, open * alone),
+                ),
+                Opacity(
+                  opacity: open,
+                  child: OverflowBox(
+                    minWidth: openSize.width,
+                    maxWidth: openSize.width,
+                    child: _Scene(anime: anime, scene: scene, size: openSize, onLost: onLost),
                   ),
+                ),
                 // The words of an open day stand here.
                 if (open > 0)
                   DecoratedBox(
@@ -106,10 +112,10 @@ class DayPicture extends StatelessWidget {
   );
 
   /// In the middle while closed. Where there is no wide picture it moves to
-  /// the right, out of the way of the words, and its colours fill the rest.
-  Widget _cover(BuildContext context, Size size) {
+  /// the right, out of the way of the words, and its colours fill the rest:
+  /// [aside] is how far it has got.
+  Widget _cover(BuildContext context, Size size, double aside) {
     final cover = anime.cover;
-    final aside = scene == null ? open : 0.0;
     final width = math.max(size.height * 0.7, coverWidth);
     // Its sides never show where the day is wider than the cover.
     final soft = ((size.width - width) / 120).clamp(0.0, 1.0);
@@ -128,7 +134,7 @@ class DayPicture extends StatelessWidget {
                 child: FittedBox(
                   fit: BoxFit.cover,
                   // The same size as below, so that it is there already.
-                  child: CoverImage(cover: cover, width: width, height: size.height),
+                  child: _HeldCover(cover: cover, width: width, height: size.height),
                 ),
               ),
             ),
@@ -146,12 +152,47 @@ class DayPicture extends StatelessWidget {
                 colors: [side, Colors.black, Colors.black, aside > 0 ? Colors.black : side],
                 stops: const [0, 0.5, 0.6, 1],
               ).createShader(bounds),
-              child: CoverImage(cover: cover, width: width, height: size.height),
+              child: _HeldCover(cover: cover, width: width, height: size.height),
             ),
           ),
       ],
     );
   }
+}
+
+/// A [CoverImage] that leaves the one before it in place while it comes in, so
+/// that a day is never empty on the way from one title to the next.
+class _HeldCover extends StatefulWidget {
+  const _HeldCover({required this.cover, required this.width, required this.height});
+
+  final String cover;
+  final double width;
+  final double height;
+
+  @override
+  State<_HeldCover> createState() => _HeldCoverState();
+}
+
+class _HeldCoverState extends State<_HeldCover> {
+  String? _before;
+
+  @override
+  void didUpdateWidget(_HeldCover oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.cover != oldWidget.cover) _before = oldWidget.cover;
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: widget.width,
+    height: widget.height,
+    child: Stack(
+      children: [
+        for (final cover in [?_before, widget.cover])
+          CoverImage(key: ValueKey(cover), cover: cover, width: widget.width, height: widget.height),
+      ],
+    ),
+  );
 }
 
 /// The cover of an anime in a box, held where the faces are. It comes in from
@@ -182,7 +223,7 @@ class _Scene extends StatelessWidget {
   const _Scene({required this.anime, required this.scene, required this.size, required this.onLost});
 
   final CalendarAnime anime;
-  final AnimeScene scene;
+  final AnimeScene? scene;
   final Size size;
   final VoidCallback? onLost;
 
@@ -190,7 +231,16 @@ class _Scene extends StatelessWidget {
   Widget build(BuildContext context) => AnimatedSwitcher(
     duration: MonoMotion.shape(context),
     layoutBuilder: (current, previous) => Stack(fit: StackFit.expand, children: [...previous, ?current]),
-    child: SceneImage(key: ValueKey(anime.id), scene: scene, width: size.width, height: size.height, onLost: onLost),
+    child: switch (scene) {
+      final scene? => SceneImage(
+        key: ValueKey(anime.id),
+        scene: scene,
+        width: size.width,
+        height: size.height,
+        onLost: onLost,
+      ),
+      null => const SizedBox.expand(),
+    },
   );
 }
 
