@@ -2,6 +2,12 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.53.2
+
+- **Downloads no longer get stuck.** When the connection is lost, the app keeps trying until it is back, even when Windows wrongly says that there is no internet, as it can with a VPN.
+- The row of a download says "Connection lost, trying again" instead of showing its last speed.
+- On a computer, a download that lost its connection goes on where it stopped, and it is finished before the next one starts.
+
 ## 2.53.1
 
 - **Less blur.** Only the episode list on the page of a series is blurred now. Continue Watching, Next Up, search and everything else show their pictures and descriptions again.

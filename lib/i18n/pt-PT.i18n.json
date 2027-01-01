@@ -2425,6 +2425,7 @@
     "retryDownload": "Tentar transferência novamente",
     "downloadQueued": "Transferência na fila",
     "downloadResumed": "Transferência retomada",
+    "reconnecting": "Ligação perdida, a tentar outra vez",
     "serverErrorBitrate": "Erro do servidor: o ficheiro pode exceder o limite remoto de taxa de bits",
     "storageFull": "As transferências foram interrompidas para proteger o espaço disponível. Liberte espaço ou escolha outro local de transferência e tente novamente.",
     "storageUnavailable": "As transferências foram interrompidas porque não foi possível verificar o armazenamento disponível. Verifique o local de transferência e tente novamente.",

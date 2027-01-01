@@ -245,6 +245,27 @@ void main() {
       ]);
     });
 
+    testWidgets('a download that lost its connection says so instead of a speed', (tester) async {
+      final downloads = await pumpTree(tester, {
+        'srv:s2e1': DownloadStatus.completed,
+        'srv:s1e2': DownloadStatus.queued,
+        'srv:s1e1': DownloadStatus.downloading,
+      });
+      await tester.tap(find.text('Show'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Season 1'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Connection lost'), findsNothing);
+
+      downloads.value = {
+        for (final MapEntry(:key, :value) in downloads.value.entries)
+          key: value.status == DownloadStatus.completed ? value : value.copyWith(progress: 48, isReconnecting: true),
+      };
+      await tester.pumpAndSettle();
+      expect(find.text('48.0% - Connection lost, trying again'), findsOneWidget);
+      expect(find.text('Connection lost, trying again'), findsOneWidget);
+    });
+
     testWidgets('is offered only while an episode has failed', (tester) async {
       final downloads = await pumpTree(tester, {
         'srv:s2e1': DownloadStatus.completed,

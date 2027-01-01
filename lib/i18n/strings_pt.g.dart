@@ -2291,6 +2291,7 @@ class Translations$downloads$pt extends Translations$downloads$en {
 	@override String get retryDownload => 'Tentar download novamente';
 	@override String get downloadQueued => 'Download na fila';
 	@override String get downloadResumed => 'Download retomado';
+	@override String get reconnecting => 'Conexão perdida, tentando novamente';
 	@override String get serverErrorBitrate => 'Erro do servidor: o arquivo pode exceder o limite remoto de taxa de bits';
 	@override String get storageFull => 'Os downloads foram interrompidos para proteger o espaço disponível. Libere espaço ou escolha outro local de download e tente novamente.';
 	@override String get storageUnavailable => 'Os downloads foram interrompidos porque não foi possível verificar o armazenamento disponível. Verifique o local de download e tente novamente.';
@@ -6923,6 +6924,7 @@ extension on TranslationsPt {
 			'downloads.retryDownload' => 'Tentar download novamente',
 			'downloads.downloadQueued' => 'Download na fila',
 			'downloads.downloadResumed' => 'Download retomado',
+			'downloads.reconnecting' => 'Conexão perdida, tentando novamente',
 			'downloads.serverErrorBitrate' => 'Erro do servidor: o arquivo pode exceder o limite remoto de taxa de bits',
 			'downloads.storageFull' => 'Os downloads foram interrompidos para proteger o espaço disponível. Libere espaço ou escolha outro local de download e tente novamente.',
 			'downloads.storageUnavailable' => 'Os downloads foram interrompidos porque não foi possível verificar o armazenamento disponível. Verifique o local de download e tente novamente.',
@@ -7389,9 +7391,9 @@ extension on TranslationsPt {
 			'services.notConnected' => 'Não conectado',
 			'services.connectedAs' => ({required Object username}) => 'Conectado como @${username}',
 			'services.scrobble' => 'Registrar progresso automaticamente',
-			'services.scrobbleDescription' => 'Atualiza sua lista quando você termina um episódio ou filme.',
 			_ => null,
 		} ?? switch (path) {
+			'services.scrobbleDescription' => 'Atualiza sua lista quando você termina um episódio ou filme.',
 			'services.disconnectConfirm' => ({required Object service}) => 'Desconectar ${service}?',
 			'services.disconnectConfirmBody' => ({required Object service}) => 'O lgscobra.xyz deixará de atualizar ${service}. Reconecte quando quiser.',
 			'services.connectFailed' => ({required Object service}) => 'Não foi possível conectar ao ${service}. Tente novamente.',
@@ -7903,9 +7905,9 @@ extension on TranslationsPt {
 			'smartDownloads.nothingHint' => 'Comece uma série e os próximos episódios aparecem aqui.',
 			'smartDownloads.allOnWifi' => 'Chegam assim que houver Wi-Fi.',
 			'smartDownloads.restOnWifi' => 'O resto chega quando houver Wi-Fi.',
-			'smartDownloads.serverAway' => 'Procura de novo assim que alcançar o servidor.',
 			_ => null,
 		} ?? switch (path) {
+			'smartDownloads.serverAway' => 'Procura de novo assim que alcançar o servidor.',
 			'smartDownloads.fits' => ({required Object size}) => 'Mais do que isto não cabe em ${size}.',
 			'smartDownloads.deviceFull' => 'Este dispositivo está quase cheio, então não chega mais nada por enquanto.',
 			'smartDownloads.used' => ({required Object used, required Object limit}) => '${used} de ${limit}',

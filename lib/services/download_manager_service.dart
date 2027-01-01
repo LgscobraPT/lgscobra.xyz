@@ -5,7 +5,7 @@ import '../media/ids.dart';
 import 'dart:io';
 import 'package:background_downloader/background_downloader.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:flutter/foundation.dart' show listEquals, visibleForTesting;
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, listEquals, visibleForTesting;
 import 'package:path/path.dart' as path;
 import 'package:plezy/utils/media_server_http_client.dart';
 import '../exceptions/media_server_exceptions.dart';
@@ -122,6 +122,32 @@ bool isRelocatedRootTaskDirectory({
 }
 
 const bool _tvosBuild = bool.fromEnvironment('TVOS_BUILD');
+
+/// How the connection treats one native task.
+class _Line {
+  _Line(this.taskId);
+
+  final String taskId;
+
+  /// How much of its file is there, 0 to 1.
+  double reached = 0;
+
+  /// The same when the connection last broke off.
+  double reachedBefore = 0;
+
+  /// Between a try that broke off and the next one, where progress that comes
+  /// late would hide that.
+  bool isBroken = false;
+
+  /// Where the file stopped.
+  ResumeData? stoppedAt;
+
+  /// Tries to go on from there that failed although the server answers.
+  int refusals = 0;
+
+  DownloadProgress? shown;
+  Timer? silence;
+}
 
 class _DownloadContext {
   final MediaItem metadata;
@@ -251,6 +277,23 @@ class DownloadManagerService {
   final Map<String, Timer> _autoRetryTimers = {};
   final Duration _autoRetryDelay;
 
+  // The connection of each download that is under way. Keyed by globalKey.
+  final Map<String, _Line> _lines = {};
+
+  /// The files in which the downloader keeps where a download stopped.
+  late final PersistentStorage _resumeStorage = _resumeStorageOverride ?? LocalStorePersistentStorage();
+  final PersistentStorage? _resumeStorageOverride;
+
+  /// A running download sends progress every few seconds at the latest.
+  static const _silenceAllowed = Duration(seconds: 15);
+
+  // The next pass over the queue, where nothing else would start one.
+  Timer? _nextPass;
+
+  /// Someone who pauses or deletes several downloads does so one by one, and
+  /// the next in the queue may be among them.
+  static const _freeSlotDelay = Duration(milliseconds: 300);
+
   // Circuit breaker: consecutive instant failures in _processQueue.
   // Stops the queue when all items fail with the same error (e.g. DNS).
   int _consecutiveQueueFailures = 0;
@@ -309,6 +352,7 @@ class DownloadManagerService {
     @visibleForTesting Future<void> Function()? fileDownloaderInitializerOverride,
     @visibleForTesting Future<void> Function()? nativeRecoveryOverride,
     @visibleForTesting NativeDownloaderOps? nativeOpsOverride,
+    @visibleForTesting PersistentStorage? resumeStorageOverride,
     @visibleForTesting Future<bool> Function(RequireWiFi requirement)? requireWiFiOverride,
     @visibleForTesting Future<bool> Function(Task task)? enqueueTaskOverride,
     @visibleForTesting DownloadLocationSnapshot Function()? downloadLocationReader,
@@ -322,6 +366,7 @@ class DownloadManagerService {
        _database = database,
        _fileDownloaderInitializerOverride = fileDownloaderInitializerOverride,
        _nativeOpsOverride = nativeOpsOverride,
+       _resumeStorageOverride = resumeStorageOverride,
        _requireWiFiOverride = requireWiFiOverride,
        _enqueueTaskOverride = enqueueTaskOverride,
        _storageService = storageService,
@@ -1696,6 +1741,7 @@ class DownloadManagerService {
     _progressDebounceTimers.remove(key)?.cancel();
     _autoRetryTimers.remove(key)?.cancel();
     _storedPartBytes.remove(key);
+    _lines.remove(key)?.silence?.cancel();
   }
 
   /// Stored path of each file of [row] in playback order — the video, then any
@@ -1928,6 +1974,8 @@ class DownloadManagerService {
     }
     _isProcessingQueue = true;
     _fallbackClient = client;
+    _nextPass?.cancel();
+    _nextPass = null;
 
     try {
       await (_fileDownloaderInitializerOverride?.call() ?? _initializeFileDownloader());
@@ -1940,8 +1988,10 @@ class DownloadManagerService {
         while (!_queueBlockedByStorageFailure) {
           if (_consecutiveQueueFailures >= _maxConsecutiveFailures) {
             appLogger.w('Circuit breaker: $_consecutiveQueueFailures consecutive failures, pausing queue');
+            _goOnIn(_autoRetryDelay);
             break;
           }
+          if (_nextPass != null || await _isDownloadUnderWay()) break;
 
           final nextItem = await _database.getNextQueueItem(excludedGlobalKeys: skippedGlobalKeys);
           if (nextItem == null) break;
@@ -1968,6 +2018,54 @@ class DownloadManagerService {
     } finally {
       _isProcessingQueue = false;
       _queueRerunRequested = false;
+    }
+  }
+
+  /// On computers downloads run only while the app does, so it can hand them
+  /// to the downloader one by one. A download that broke off then goes on
+  /// before the next one starts. Phones get the whole queue at once, to work
+  /// through it with the app closed.
+  static bool get _handsOverOneByOne => switch (defaultTargetPlatform) {
+    TargetPlatform.windows || TargetPlatform.linux || TargetPlatform.macOS => true,
+    _ => false,
+  };
+
+  Future<bool> _isDownloadUnderWay() async {
+    if (!_handsOverOneByOne) return false;
+    for (final task in await _nativeOps.allTasks()) {
+      final row = await _database.getDownloadedMedia(task.metaData);
+      if (row?.status == DownloadStatus.downloading.index && row?.bgTaskId == task.taskId) return true;
+    }
+    return false;
+  }
+
+  /// Takes the next download from the queue after [delay].
+  void _goOnIn(Duration delay) {
+    _nextPass?.cancel();
+    _nextPass = _disposed
+        ? null
+        : Timer(delay, () {
+            _nextPass = null;
+            _consecutiveQueueFailures = 0;
+            if (_fallbackClient case final client?) unawaited(_processQueue(client));
+          });
+  }
+
+  /// A download stopped that others waited for.
+  void _slotIsFree() {
+    if (_handsOverOneByOne) _goOnIn(_freeSlotDelay);
+  }
+
+  /// Whether the server of [globalKey] does not answer now. One that answers
+  /// with a refusal is there.
+  Future<bool> _isServerAway(String globalKey) async {
+    final client = await _getClientForDownloadKey(globalKey);
+    if (client == null) return false;
+    try {
+      return await client.checkHealth() == HealthStatus.offline;
+    } catch (e) {
+      appLogger.d('Health check broke for $globalKey', error: e);
+      return false;
     }
   }
 
@@ -2057,19 +2155,22 @@ class DownloadManagerService {
   Future<bool> _isInactiveForEnqueue(String globalKey) async {
     if (_cancellingKeys.contains(globalKey)) return true;
     final existing = await _database.getDownloadedMedia(globalKey);
-    return existing == null ||
-        existing.status == DownloadStatus.completed.index ||
-        existing.status == DownloadStatus.cancelled.index;
+    return existing == null || existing.status == DownloadStatus.completed.index || _isStoppedByUser(existing);
   }
 
-  Future<bool> _isCancelledOrDeleted(String globalKey) async {
+  Future<bool> _isStopped(String globalKey) async {
     if (_cancellingKeys.contains(globalKey)) return true;
     final existing = await _database.getDownloadedMedia(globalKey);
-    return existing == null || existing.status == DownloadStatus.cancelled.index;
+    return existing == null || _isStoppedByUser(existing);
   }
 
+  bool _isStoppedByUser(DownloadedMediaItem row) =>
+      row.status == DownloadStatus.cancelled.index ||
+      row.status == DownloadStatus.paused.index ||
+      _pausingKeys.contains(row.globalKey);
+
   Future<bool> _cancelEnqueuedTaskIfInactive(String globalKey, String taskId) async {
-    if (!await _isCancelledOrDeleted(globalKey)) return false;
+    if (!await _isStopped(globalKey)) return false;
     if (downloadsSupported) {
       await FileDownloader().cancelTaskWithId(taskId);
     }
@@ -2169,7 +2270,7 @@ class DownloadManagerService {
         await _database.updateDownloadMediaSource(globalKey, resolution.mediaSourceId);
       }
 
-      if (await _isCancelledOrDeleted(globalKey)) {
+      if (await _isStopped(globalKey)) {
         appLogger.d('Skipping enqueue for $globalKey: cancelled during preparation');
         await _database.removeFromQueue(globalKey);
         _pendingDownloadContext.remove(globalKey);
@@ -2199,12 +2300,19 @@ class DownloadManagerService {
 
   /// Fail — or schedule an app-level retry of — a download whose next task
   /// could not be prepared. Returns true when the download had already gone
-  /// inactive, so the failure does not count against the queue.
+  /// inactive or waits for its server, so the failure does not count against
+  /// the queue.
   Future<bool> _handleEnqueueFailure(String globalKey, MediaServerClient client, Object e, StackTrace st) async {
-    if (await _isCancelledOrDeleted(globalKey)) {
+    final isServerAway = await _isServerAway(globalKey);
+    if (await _isStopped(globalKey)) {
       appLogger.d('Ignoring enqueue failure for inactive download $globalKey', error: e);
       await _database.removeFromQueue(globalKey);
       _pendingDownloadContext.remove(globalKey);
+      return true;
+    }
+    if (isServerAway) {
+      appLogger.w('Could not prepare download for $globalKey', error: e);
+      await _waitForServer(globalKey);
       return true;
     }
     appLogger.e('Failed to prepare download for $globalKey', error: e, stackTrace: st);
@@ -2230,6 +2338,22 @@ class DownloadManagerService {
     }
     _pendingDownloadContext.remove(globalKey);
     return false;
+  }
+
+  /// Leaves a download in the queue until its server is back. However long
+  /// that takes, it is nothing the download could fail for.
+  Future<void> _waitForServer(String globalKey) async {
+    appLogger.i('Server of $globalKey is out of reach, trying again in ${_autoRetryDelay.inSeconds}s');
+    _pendingDownloadContext.remove(globalKey);
+    final row = await _database.getDownloadedMedia(globalKey);
+    if (row == null || _isStoppedByUser(row)) return;
+    final progress = _storedPartsPercent(row);
+    await _transitionStatus(globalKey, DownloadStatus.queued, progress: progress);
+    if (await _queueItemFor(globalKey) == null) await _database.addToQueue(mediaGlobalKey: globalKey);
+    _emitProgress(globalKey, DownloadStatus.queued, progress, isReconnecting: true);
+    // No pass over the queue may have run since the app started.
+    _fallbackClient ??= await _getClientForDownloadKey(globalKey);
+    _goOnIn(_autoRetryDelay);
   }
 
   /// Which file of [resolution] the next task fetches (0 = the first file).
@@ -2500,6 +2624,10 @@ class DownloadManagerService {
       cancelStale: true,
     );
     if (existing == null) return;
+    final line = _lineOf(globalKey, update.task);
+    // Every try starts at 0, also one that goes on with a file.
+    if (update.progress == 0 && line.reached > 0) return;
+    line.reached = update.progress;
     // A stacked download reports the whole item: the files it already stored
     // plus the one this task fetches. Measured before the state checks below
     // so no await separates them from the emit.
@@ -2524,6 +2652,8 @@ class DownloadManagerService {
       return;
     }
 
+    if (line.isBroken) return;
+
     final speedBytesPerSec = update.hasNetworkSpeed ? update.networkSpeed * 1024 * 1024 : 0.0;
     final fileBytes = update.hasExpectedFileSize ? update.expectedFileSize : 0;
     final fileDownloadedBytes = fileBytes > 0 ? (update.progress * fileBytes).round() : 0;
@@ -2533,17 +2663,17 @@ class DownloadManagerService {
     final downloadedBytes = storedBytes + fileDownloadedBytes;
     final totalBytes = fileBytes > 0 ? storedBytes + fileBytes : 0;
 
-    _progressController.add(
-      DownloadProgress(
-        globalKey: globalKey,
-        status: DownloadStatus.downloading,
-        progress: progress,
-        downloadedBytes: downloadedBytes,
-        totalBytes: totalBytes,
-        speed: speedBytesPerSec,
-        currentFile: 'video',
-      ),
+    final shown = line.shown = DownloadProgress(
+      globalKey: globalKey,
+      status: DownloadStatus.downloading,
+      progress: progress,
+      downloadedBytes: downloadedBytes,
+      totalBytes: totalBytes,
+      speed: speedBytesPerSec,
+      currentFile: 'video',
     );
+    _progressController.add(shown);
+    _listenForSilence(existing, line);
 
     // Debounce DB writes — only the latest progress value is persisted after
     // a 2-second settle period. The stream above provides real-time UI updates;
@@ -2555,6 +2685,78 @@ class DownloadManagerService {
         appLogger.w('Failed to update download progress in DB', error: e);
       });
     });
+  }
+
+  _Line _lineOf(String globalKey, Task task) {
+    final known = _lines[globalKey];
+    if (known != null && known.taskId == task.taskId) return known;
+    known?.silence?.cancel();
+    return _lines[globalKey] = _Line(task.taskId);
+  }
+
+  /// A server that stops answering without hanging up is given a minute by
+  /// the downloader. Nobody has to look at the last speed for that long.
+  void _listenForSilence(DownloadedMediaItem row, _Line line) {
+    line.silence?.cancel();
+    if (!_handsOverOneByOne) return;
+    line.silence = Timer(_silenceAllowed, () async {
+      final now = _disposed ? null : await _database.getDownloadedMedia(row.globalKey);
+      if (now?.status == DownloadStatus.downloading.index && now?.bgTaskId == line.taskId) _showReconnecting(row, line);
+    });
+  }
+
+  void _showReconnecting(DownloadedMediaItem row, _Line line) {
+    line.silence?.cancel();
+    if (_disposed) return;
+    final shown =
+        line.shown ??
+        DownloadProgress(
+          globalKey: row.globalKey,
+          status: DownloadStatus.downloading,
+          progress: row.progress,
+          downloadedBytes: row.downloadedBytes,
+          totalBytes: row.totalBytes ?? 0,
+        );
+    _progressController.add(shown.copyWith(speed: 0, isReconnecting: true));
+  }
+
+  /// Sees to it that the next try of [task] goes on where the file stopped,
+  /// and that there is a next try for as long as the server is away.
+  ///
+  /// The downloader forgets where a file stopped as soon as it tries to go on
+  /// from there. A try that does not get through to the server would make the
+  /// one after it start the file over. It also counts its tries, whatever
+  /// became of them, and throws the file away after the last.
+  Future<void> _prepareNextTry(String globalKey, Task task, _Line line) async {
+    final stoppedAt = await _resumeStorage.retrieveResumeData(task.taskId);
+    if (stoppedAt != null) {
+      line.stoppedAt = stoppedAt;
+    } else if (line.stoppedAt case final last?) {
+      // First of all, as the next try may be only two seconds away.
+      await _resumeStorage.storeResumeData(last);
+    }
+    if (line.reached > line.reachedBefore) {
+      line.reachedBefore = line.reached;
+      line.refusals = 0;
+      task.retriesRemaining = task.retries - 1;
+      return;
+    }
+    if (await _isServerAway(globalKey)) {
+      if (task.retriesRemaining <= 0) task.retriesRemaining = 1;
+    } else if (stoppedAt == null && ++line.refusals > 1) {
+      // It is the server that does not go on from there.
+      line.stoppedAt = null;
+      await _resumeStorage.removeResumeData(task.taskId);
+    }
+  }
+
+  /// Told by the system that there is no internet, the downloader keeps a task
+  /// that broke off until the system reports some. Windows can go on denying a
+  /// connection that works, behind a VPN for one, and the task would never be
+  /// tried again. Believing in the connection makes it try by the clock.
+  void _tryByTheClock() {
+    // ignore: invalid_use_of_visible_for_testing_member
+    if (_handsOverOneByOne) FileDownloader().isConnected = true;
   }
 
   /// Size of [row]'s stored files, the base the progress of [task] — the
@@ -2590,6 +2792,8 @@ class DownloadManagerService {
   /// Callback: background_downloader status change
   void _onTaskStatusChanged(TaskStatusUpdate update) {
     if (_disposed) return;
+    // The downloader decides how to go on as soon as this returns.
+    if (update.status == TaskStatus.waitingToRetry) _tryByTheClock();
     unawaited(
       _handleTaskStatusChanged(update).catchError((Object e, StackTrace st) {
         appLogger.e('Error handling download status for ${update.task.metaData}', error: e, stackTrace: st);
@@ -2631,8 +2835,18 @@ class DownloadManagerService {
           appLogger.d('Download paused by system for $globalKey');
         case TaskStatus.waitingToRetry:
           appLogger.d('Download waiting to retry for $globalKey');
+          final line = _lineOf(globalKey, update.task);
+          _showReconnecting(existing, line);
+          if (_handsOverOneByOne) {
+            line.isBroken = true;
+            await _prepareNextTry(globalKey, update.task, line);
+          }
         case TaskStatus.enqueued:
         case TaskStatus.running:
+          if (update.status == TaskStatus.running) {
+            final line = _lineOf(globalKey, update.task)..isBroken = false;
+            _listenForSilence(existing, line);
+          }
           // If this item is being paused, the holding queue promoted it — cancel it
           if (_pausingKeys.contains(globalKey)) {
             await _cancelNativeTask(globalKey, update.task.taskId, reason: 'pause in progress');
@@ -2686,6 +2900,7 @@ class DownloadManagerService {
     appLogger.i('Download $globalKey was cancelled outside the app (task $taskId)');
     await _database.updateBgTaskId(globalKey, null);
     await _markCancelled(globalKey);
+    _slotIsFree();
   }
 
   /// Re-arms the queue for a user action (new download, resume, retry): lifts a
@@ -2763,13 +2978,17 @@ class DownloadManagerService {
     );
     await _transitionStatus(globalKey, DownloadStatus.failed, errorMessage: errorMessage);
     await _database.removeFromQueue(globalKey);
+    _autoRetryIn(_autoRetryDelay, globalKey);
+
+    if (processQueueAfterProgress || _handsOverOneByOne) unawaited(_processQueue(client));
+  }
+
+  void _autoRetryIn(Duration delay, String globalKey) {
     _autoRetryTimers.remove(globalKey)?.cancel();
-    _autoRetryTimers[globalKey] = Timer(_autoRetryDelay, () {
+    _autoRetryTimers[globalKey] = Timer(delay, () {
       _autoRetryTimers.remove(globalKey);
       unawaited(_performAutoRetry(globalKey));
     });
-
-    if (processQueueAfterProgress) unawaited(_processQueue(client));
   }
 
   bool _isStorageFullDownloadFailure(TaskException? exception) {
@@ -2816,6 +3035,15 @@ class DownloadManagerService {
     if (httpStatus == 403) {
       await _onDownloadPermanentlyFailed(globalKey, taskId, t.downloads.errorDownloadNotAllowed);
       return;
+    }
+    if (httpStatus == null || httpStatus >= 500) {
+      final isServerAway = await _isServerAway(globalKey);
+      // The download may have been stopped while the server was asked.
+      if (await _claimTerminalEvent(globalKey, taskId, event: 'failure') == null) return;
+      if (isServerAway) {
+        await _waitForServer(globalKey);
+        return;
+      }
     }
     final errorMessage = switch (exception) {
       null => t.downloads.errorDownloadFailed,
@@ -2904,14 +3132,14 @@ class DownloadManagerService {
   Future<void> _performAutoRetry(String globalKey) async {
     if (_disposed) return;
     final client = await _getClientForDownloadKey(globalKey);
-    if (client == null) {
-      appLogger.w('Cannot auto-retry $globalKey: no client available');
+    final existing = await _database.getDownloadedMedia(globalKey);
+    if (_disposed || existing == null || existing.status != DownloadStatus.failed.index) {
+      // Download was cancelled/deleted/retried by user during the delay
       return;
     }
-
-    final existing = await _database.getDownloadedMedia(globalKey);
-    if (existing == null || existing.status != DownloadStatus.failed.index) {
-      // Download was cancelled/deleted/retried by user during the delay
+    if (client == null) {
+      appLogger.w('Cannot auto-retry $globalKey yet: no client available');
+      _autoRetryIn(_autoRetryDelay, globalKey);
       return;
     }
     // Stopping for storage cancels the retry timers, not a retry already past them.
@@ -3083,6 +3311,7 @@ class DownloadManagerService {
         return;
       }
       appLogger.d('Video download completed for $globalKey');
+      _slotIsFree();
 
       // ── Phase 2 (best-effort): supplementary downloads ──
       final persistedQueueItem = await _queueItemFor(globalKey);
@@ -3468,6 +3697,7 @@ class DownloadManagerService {
     int progress, {
     String? errorMessage,
     String? currentFile,
+    bool isReconnecting = false,
   }) {
     if (_disposed) return;
     _progressController.add(
@@ -3477,6 +3707,7 @@ class DownloadManagerService {
         progress: progress,
         errorMessage: errorMessage,
         currentFile: currentFile,
+        isReconnecting: isReconnecting,
       ),
     );
   }
@@ -3547,6 +3778,7 @@ class DownloadManagerService {
       await _database.removeFromQueue(globalKey);
     } finally {
       _pausingKeys.remove(globalKey);
+      _slotIsFree();
     }
   }
 
@@ -3636,6 +3868,7 @@ class DownloadManagerService {
       await body();
     } finally {
       _cancellingKeys.remove(globalKey);
+      _slotIsFree();
     }
   }
 
@@ -4558,6 +4791,11 @@ class DownloadManagerService {
       timer.cancel();
     }
     _autoRetryTimers.clear();
+    _nextPass?.cancel();
+    for (final line in _lines.values) {
+      line.silence?.cancel();
+    }
+    _lines.clear();
     _pendingDownloadContext.clear();
     _storedPartBytes.clear();
     _completingKeys.clear();

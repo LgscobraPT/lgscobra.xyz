@@ -2425,6 +2425,7 @@
     "retryDownload": "Retry download",
     "downloadQueued": "Download queued",
     "downloadResumed": "Download resumed",
+    "reconnecting": "Connection lost, trying again",
     "serverErrorBitrate": "Server error: file may exceed the remote bitrate limit",
     "storageFull": "Downloads stopped to protect available storage. Free some space or choose another download location, then retry.",
     "storageUnavailable": "Downloads stopped because available storage could not be checked. Check the download location, then retry.",

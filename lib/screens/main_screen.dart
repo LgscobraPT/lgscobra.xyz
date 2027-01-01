@@ -1458,6 +1458,9 @@ class _MainScreenState extends State<MainScreen>
     }
     _updateTvosMenuPassthrough();
 
+    // What waits for a server has to be taken up again once it is back.
+    if (_isOffline) _resumeCoveredServerIds.clear();
+
     // Refresh sidebar focus after rebuilding navigation. Not when the content
     // held focus: it keeps it (or has it restored above), and pulling it into
     // the rail would leave _isSidebarFocused false with the rail focused.
