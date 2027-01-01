@@ -4,7 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+import 'package:plezy/models/subtitle_style.dart';
 import 'package:plezy/mpv/font_loader.dart';
+import 'package:plezy/services/subtitle_look.dart';
 
 import '../test_helpers/io_fakes.dart';
 
@@ -31,7 +33,7 @@ void main() {
     tempRoot.deleteSync(recursive: true);
   });
 
-  test('extracts the default and Hangul fonts into one directory', () async {
+  test('extracts every font into one directory', () async {
     final fontDir = await SubtitleFontLoader.loadSubtitleFont();
     expect(fontDir, isNotNull);
     expect(Directory(fontDir!).existsSync(), isTrue);
@@ -40,7 +42,7 @@ void main() {
       final fontFile = File(p.join(fontDir, font.fileName));
       expect(fontFile.existsSync(), isTrue, reason: '${font.fileName} missing');
       final bytes = fontFile.readAsBytesSync();
-      expect(bytes.length, font.length, reason: '${font.fileName} is not a full copy');
+      expect(bytes.length, SubtitleFontLoader.extractedLength(font), reason: '${font.fileName} is not a full copy');
       // TrueType magic: 0x00010000. Catches a corrupt/truncated asset.
       expect(bytes.sublist(0, 4), Uint8List.fromList([0x00, 0x01, 0x00, 0x00]));
     }
@@ -62,7 +64,7 @@ void main() {
     // that extracted the old one, and libass loads every file it finds there.
     final tempDir = await PathProviderPlatform.instance.getTemporaryPath();
     final fontDir = Directory(p.join(tempDir!, 'subtitle_fonts'))..createSync(recursive: true);
-    final companion = SubtitleFontLoader.fonts.last;
+    final companion = SubtitleFontLoader.fonts.singleWhere((font) => font.fileName == 'go-noto-kurrent-hangul.ttf');
     final stale = File(p.join(fontDir.path, companion.fileName))..writeAsBytesSync(List.filled(4096, 0xAB));
     final leftover = File(p.join(fontDir.path, 'go-noto-old-companion.ttf'))..writeAsBytesSync([1, 2, 3]);
     final partial = File(p.join(fontDir.path, '${companion.fileName}.partial'))..writeAsBytesSync([4, 5, 6]);
@@ -70,7 +72,7 @@ void main() {
     final resolved = await SubtitleFontLoader.loadSubtitleFont();
 
     expect(resolved, fontDir.path);
-    expect(stale.lengthSync(), companion.length, reason: 'stale companion was kept');
+    expect(stale.lengthSync(), SubtitleFontLoader.extractedLength(companion), reason: 'stale companion was kept');
     expect(leftover.existsSync(), isFalse, reason: 'unrelated file survived');
     expect(partial.existsSync(), isFalse, reason: 'interrupted write survived');
     expect(fontDir.listSync().map((e) => p.basename(e.path)).toSet(), {
@@ -83,19 +85,65 @@ void main() {
     expect(SubtitleFontLoader.fontName, 'Go Noto Current-Regular');
   });
 
-  test('every extracted font carries the sub-font family name', () async {
+  test('the fonts that cover every script go by the name of every typeface', () async {
     // libass only scores fonts whose Microsoft-platform family (name ID 1)
     // equals sub-font, then picks per codepoint the one that has the glyph.
     // A companion under its upstream family is never a candidate, so Korean
-    // would render from the primary's jamo instead of its syllables.
+    // would render from the primary's jamo instead of its syllables, and a
+    // style without Japanese letters of its own would show boxes.
     final fontDir = await SubtitleFontLoader.loadSubtitleFont();
     expect(fontDir, isNotNull);
+    final styles = [for (final font in SubtitleFontLoader.styleFonts) p.basenameWithoutExtension(font.asset)];
     for (final font in SubtitleFontLoader.fonts) {
       final families = _microsoftFamilyNames(File(p.join(fontDir!, font.fileName)).readAsBytesSync());
-      expect(families, isNotEmpty, reason: '${font.fileName} has no Microsoft-platform family record');
-      expect(families, everyElement(SubtitleFontLoader.fontName), reason: font.fileName);
+      expect(
+        families,
+        font.standsInForStyles
+            ? [SubtitleFontLoader.fontName, for (final style in styles) SubtitleFontLoader.familyOf(style)]
+            : [SubtitleFontLoader.familyOf(p.basenameWithoutExtension(font.asset))],
+        reason: font.fileName,
+      );
+    }
+    expect(SubtitleFontLoader.fonts.where((font) => font.standsInForStyles), hasLength(2));
+  });
+
+  test('a typeface wins against the fonts that stand in for it', () async {
+    // Both are regular ones, and libass takes the closest weight first. A
+    // stand-in of the same weight would take letters away from the style.
+    final fontDir = await SubtitleFontLoader.loadSubtitleFont();
+    int weightOf(SubtitleFont font) {
+      final bytes = File(p.join(fontDir!, font.fileName)).readAsBytesSync();
+      return ByteData.sublistView(bytes).getUint16(_tableStart(bytes, 'OS/2')! + 4);
+    }
+
+    for (final font in SubtitleFontLoader.fonts) {
+      expect(weightOf(font), font.standsInForStyles ? inInclusiveRange(390, 399) : 400, reason: font.fileName);
     }
   });
+
+  test('every style with a typeface of its own ships it', () async {
+    expect(
+      {
+        for (final font in SubtitleFontLoader.styleFonts)
+          SubtitleFontLoader.familyOf(p.basenameWithoutExtension(font.asset)),
+      },
+      {
+        for (final style in SubtitleStyle.values)
+          if (style != SubtitleStyle.classic) SubtitleLook.familyOf(style),
+      },
+    );
+    final path = await SubtitleFontLoader.pathOf('neon');
+    expect(File(path!).existsSync(), isTrue);
+  });
+}
+
+/// Where the table called [tag] starts in an sfnt.
+int? _tableStart(Uint8List bytes, String tag) {
+  final data = ByteData.sublistView(bytes);
+  for (var record = 12; record < 12 + 16 * data.getUint16(4); record += 16) {
+    if (String.fromCharCodes(bytes, record, record + 4) == tag) return data.getUint32(record + 8);
+  }
+  return null;
 }
 
 /// Name-ID-1 (family) strings of an sfnt's Microsoft-platform records, the
@@ -105,15 +153,7 @@ List<String> _microsoftFamilyNames(Uint8List bytes) {
   const platformMicrosoft = 3;
   const nameIdFamily = 1;
 
-  final numTables = data.getUint16(4);
-  int? nameTable;
-  for (var i = 0; i < numTables; i++) {
-    final record = 12 + i * 16;
-    if (String.fromCharCodes(bytes, record, record + 4) == 'name') {
-      nameTable = data.getUint32(record + 8);
-      break;
-    }
-  }
+  final nameTable = _tableStart(bytes, 'name');
   if (nameTable == null) return const [];
 
   final count = data.getUint16(nameTable + 2);

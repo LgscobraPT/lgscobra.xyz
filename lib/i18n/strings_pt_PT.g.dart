@@ -63,6 +63,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$videoControls$pt_PT videoControls = _Translations$videoControls$pt_PT._(_root);
 	@override late final _Translations$messages$pt_PT messages = _Translations$messages$pt_PT._(_root);
 	@override late final _Translations$subtitlingStyling$pt_PT subtitlingStyling = _Translations$subtitlingStyling$pt_PT._(_root);
+	@override late final _Translations$subtitleStyles$pt_PT subtitleStyles = _Translations$subtitleStyles$pt_PT._(_root);
 	@override late final _Translations$mpvConfig$pt_PT mpvConfig = _Translations$mpvConfig$pt_PT._(_root);
 	@override late final _Translations$dialog$pt_PT dialog = _Translations$dialog$pt_PT._(_root);
 	@override late final _Translations$profiles$pt_PT profiles = _Translations$profiles$pt_PT._(_root);
@@ -1231,6 +1232,22 @@ class _Translations$subtitlingStyling$pt_PT extends Translations$subtitlingStyli
 	@override String get renderResolution => 'Resolução de renderização';
 	@override String get renderResolutionScreen => 'Resolução do ecrã';
 	@override String get renderResolutionVideo => 'Resolução do vídeo';
+}
+
+// Path: subtitleStyles
+class _Translations$subtitleStyles$pt_PT extends Translations$subtitleStyles$pt {
+	_Translations$subtitleStyles$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Estilo das legendas';
+	@override String get own => 'O teu';
+	@override String get onStyled => 'Também em legendas com estilo próprio';
+	@override String get onStyledDescription => 'Muitas legendas de anime trazem o seu próprio aspeto. Letreiros e canções mantêm sempre o deles.';
+	@override String get example => 'É assim que toda a gente vai falar\nem tudo o que vires.';
+	@override late final _Translations$subtitleStyles$names$pt_PT names = _Translations$subtitleStyles$names$pt_PT._(_root);
+	@override late final _Translations$subtitleStyles$samples$pt_PT samples = _Translations$subtitleStyles$samples$pt_PT._(_root);
 }
 
 // Path: mpvConfig
@@ -3485,6 +3502,48 @@ class _Translations$videoControls$pipErrors$pt_PT extends Translations$videoCont
 	@override String unknown({required Object error}) => 'Ocorreu um erro: ${error}';
 }
 
+// Path: subtitleStyles.names
+class _Translations$subtitleStyles$names$pt_PT extends Translations$subtitleStyles$names$pt {
+	_Translations$subtitleStyles$names$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get classic => 'Clássico';
+	@override String get cinema => 'Cinema';
+	@override String get anime => 'Anime';
+	@override String get neon => 'Néon';
+	@override String get arthouse => 'De autor';
+	@override String get whisper => 'Sussurro';
+	@override String get clear => 'Fácil de ler';
+	@override String get comic => 'Banda desenhada';
+	@override String get typewriter => 'Máquina de escrever';
+	@override String get storybook => 'Conto de fadas';
+	@override String get arcade => 'Arcade';
+	@override String get karaoke => 'Karaoke';
+}
+
+// Path: subtitleStyles.samples
+class _Translations$subtitleStyles$samples$pt_PT extends Translations$subtitleStyles$samples$pt {
+	_Translations$subtitleStyles$samples$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get classic => 'Como sempre.';
+	@override String get cinema => 'Luzes, câmara…';
+	@override String get anime => 'Não vou desistir!';
+	@override String get neon => 'Aberto toda a noite';
+	@override String get arthouse => 'C\'est la vie.';
+	@override String get whisper => 'Ouviste isto?';
+	@override String get clear => 'Claro como água.';
+	@override String get comic => 'Pum! Apanhei-te.';
+	@override String get typewriter => 'Querido diário,';
+	@override String get storybook => 'Era uma vez…';
+	@override String get arcade => 'Press start';
+	@override String get karaoke => 'Todos a cantar!';
+}
+
 // Path: accountPreferences.groups
 class _Translations$accountPreferences$groups$pt_PT extends Translations$accountPreferences$groups$pt {
 	_Translations$accountPreferences$groups$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
@@ -5612,6 +5671,37 @@ extension on TranslationsPtPt {
 			'subtitlingStyling.renderResolution' => 'Resolução de renderização',
 			'subtitlingStyling.renderResolutionScreen' => 'Resolução do ecrã',
 			'subtitlingStyling.renderResolutionVideo' => 'Resolução do vídeo',
+			'subtitleStyles.title' => 'Estilo das legendas',
+			'subtitleStyles.own' => 'O teu',
+			'subtitleStyles.onStyled' => 'Também em legendas com estilo próprio',
+			'subtitleStyles.onStyledDescription' => 'Muitas legendas de anime trazem o seu próprio aspeto. Letreiros e canções mantêm sempre o deles.',
+			'subtitleStyles.example' => 'É assim que toda a gente vai falar\nem tudo o que vires.',
+			'subtitleStyles.names.classic' => 'Clássico',
+			'subtitleStyles.names.cinema' => 'Cinema',
+			'subtitleStyles.names.anime' => 'Anime',
+			'subtitleStyles.names.neon' => 'Néon',
+			'subtitleStyles.names.arthouse' => 'De autor',
+			_ => null,
+		} ?? switch (path) {
+			'subtitleStyles.names.whisper' => 'Sussurro',
+			'subtitleStyles.names.clear' => 'Fácil de ler',
+			'subtitleStyles.names.comic' => 'Banda desenhada',
+			'subtitleStyles.names.typewriter' => 'Máquina de escrever',
+			'subtitleStyles.names.storybook' => 'Conto de fadas',
+			'subtitleStyles.names.arcade' => 'Arcade',
+			'subtitleStyles.names.karaoke' => 'Karaoke',
+			'subtitleStyles.samples.classic' => 'Como sempre.',
+			'subtitleStyles.samples.cinema' => 'Luzes, câmara…',
+			'subtitleStyles.samples.anime' => 'Não vou desistir!',
+			'subtitleStyles.samples.neon' => 'Aberto toda a noite',
+			'subtitleStyles.samples.arthouse' => 'C\'est la vie.',
+			'subtitleStyles.samples.whisper' => 'Ouviste isto?',
+			'subtitleStyles.samples.clear' => 'Claro como água.',
+			'subtitleStyles.samples.comic' => 'Pum! Apanhei-te.',
+			'subtitleStyles.samples.typewriter' => 'Querido diário,',
+			'subtitleStyles.samples.storybook' => 'Era uma vez…',
+			'subtitleStyles.samples.arcade' => 'Press start',
+			'subtitleStyles.samples.karaoke' => 'Todos a cantar!',
 			'mpvConfig.title' => 'mpv.conf',
 			'mpvConfig.description' => 'Definições avançadas do reprodutor de vídeo',
 			'mpvConfig.presets' => 'Predefinições',
@@ -5622,8 +5712,6 @@ extension on TranslationsPtPt {
 			'mpvConfig.loadPreset' => 'Carregar',
 			'mpvConfig.deletePreset' => 'Eliminar',
 			'mpvConfig.presetSaved' => 'Predefinição guardada',
-			_ => null,
-		} ?? switch (path) {
 			'mpvConfig.presetLoaded' => 'Predefinição carregada',
 			'mpvConfig.presetDeleted' => 'Predefinição eliminada',
 			'mpvConfig.confirmDeletePreset' => 'Tem a certeza de que pretende eliminar esta predefinição?',
@@ -6107,6 +6195,8 @@ extension on TranslationsPtPt {
 			'explore.season.spring' => 'Primavera',
 			'explore.season.summer' => 'Verão',
 			'explore.season.fall' => 'Outono',
+			_ => null,
+		} ?? switch (path) {
 			'explore.season.withYear' => ({required Object season, required Object year}) => '${season} ${year}',
 			'explore.format.tv' => 'TV',
 			'explore.format.tvShort' => 'Curta de TV',
@@ -6136,8 +6226,6 @@ extension on TranslationsPtPt {
 			'explore.relation.sideStory' => 'História paralela',
 			'explore.relation.spinOff' => 'Spin-off',
 			'explore.relation.alternativeVersion' => 'Versão alternativa',
-			_ => null,
-		} ?? switch (path) {
 			'explore.relation.summary' => 'Resumo',
 			'explore.relation.parentStory' => 'História principal',
 			'explore.relation.adaptation' => 'Adaptação',
@@ -6621,6 +6709,8 @@ extension on TranslationsPtPt {
 			'watchTogether.notices.mediaStarted' => ({required Object title}) => 'A reproduzir agora: ${title}',
 			'watchTogether.notices.stoppedMedia' => ({required Object name}) => '${name} parou o vídeo',
 			'watchTogether.notices.mediaStopped' => 'O vídeo parou',
+			_ => null,
+		} ?? switch (path) {
 			'watchTogether.notices.waitingFor' => ({required Object name}) => 'A aguardar ${name}...',
 			'watchTogether.notices.waitingForSomeone' => 'A aguardar que alguém sincronize...',
 			'watchTogether.notices.finished' => 'Concluído',
@@ -6650,8 +6740,6 @@ extension on TranslationsPtPt {
 			'watchTogether.errors.forbidden' => 'Apenas o anfitrião pode fazer isto.',
 			'watchTogether.errors.notInRoom' => 'Não está numa sala.',
 			'watchTogether.errors.alreadyInRoom' => 'Já está numa sala.',
-			_ => null,
-		} ?? switch (path) {
 			'watchTogether.errors.resumeFailed' => 'Não foi possível voltar à sala.',
 			'watchTogether.errors.unsupported' => 'O servidor de retransmissão não suporta isto.',
 			'watchTogether.errors.generic' => 'Algo correu mal. Tente novamente.',
@@ -7135,6 +7223,8 @@ extension on TranslationsPtPt {
 			'seerr.signInRejected' => 'O início de sessão foi rejeitado',
 			'seerr.noSessionCookie' => 'O Seerr não forneceu um cookie de sessão',
 			'seerr.freshCookieRejected' => 'O Seerr rejeitou o novo cookie de sessão',
+			_ => null,
+		} ?? switch (path) {
 			'seerr.noUserInformation' => 'O Seerr não devolveu informações do utilizador',
 			'seerr.sessionRejectedAfterReauth' => 'A sessão foi rejeitada depois de voltar a iniciar sessão',
 			'seerr.permissionDenied' => 'O Seerr negou esta ação: a sua conta já não tem a permissão necessária',
@@ -7164,8 +7254,6 @@ extension on TranslationsPtPt {
 			'services.deviceCode.codeCopied' => 'Código copiado',
 			'services.oauthProxy.title' => ({required Object service}) => 'Iniciar sessão no ${service}',
 			'services.oauthProxy.body' => 'Digitalize este código QR ou abra o URL em qualquer dispositivo.',
-			_ => null,
-		} ?? switch (path) {
 			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Abrir ${service} para iniciar sessão',
 			'services.pendingAuth.copyUrl' => 'Copiar URL de acesso',
 			'services.pendingAuth.urlCopied' => 'URL copiado',

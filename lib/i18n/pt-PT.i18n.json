@@ -1090,6 +1090,41 @@
     "renderResolutionScreen": "Resolução do ecrã",
     "renderResolutionVideo": "Resolução do vídeo"
   },
+  "subtitleStyles": {
+    "title": "Estilo das legendas",
+    "own": "O teu",
+    "onStyled": "Também em legendas com estilo próprio",
+    "onStyledDescription": "Muitas legendas de anime trazem o seu próprio aspeto. Letreiros e canções mantêm sempre o deles.",
+    "example": "É assim que toda a gente vai falar\nem tudo o que vires.",
+    "names": {
+      "classic": "Clássico",
+      "cinema": "Cinema",
+      "anime": "Anime",
+      "neon": "Néon",
+      "arthouse": "De autor",
+      "whisper": "Sussurro",
+      "clear": "Fácil de ler",
+      "comic": "Banda desenhada",
+      "typewriter": "Máquina de escrever",
+      "storybook": "Conto de fadas",
+      "arcade": "Arcade",
+      "karaoke": "Karaoke"
+    },
+    "samples": {
+      "classic": "Como sempre.",
+      "cinema": "Luzes, câmara…",
+      "anime": "Não vou desistir!",
+      "neon": "Aberto toda a noite",
+      "arthouse": "C'est la vie.",
+      "whisper": "Ouviste isto?",
+      "clear": "Claro como água.",
+      "comic": "Pum! Apanhei-te.",
+      "typewriter": "Querido diário,",
+      "storybook": "Era uma vez…",
+      "arcade": "Press start",
+      "karaoke": "Todos a cantar!"
+    }
+  },
   "mpvConfig": {
     "title": "mpv.conf",
     "description": "Definições avançadas do reprodutor de vídeo",

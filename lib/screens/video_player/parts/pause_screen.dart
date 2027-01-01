@@ -45,6 +45,7 @@ extension _VideoPlayerPauseScreen on VideoPlayerScreenState {
         !_showStillWatchingPrompt &&
         !_chromeController.contentStripVisible &&
         !_chromeController.isHeld(PlayerChromeHold.card) &&
+        !_chromeController.isHeld(PlayerChromeHold.subtitleStyles) &&
         !PipService().isPipActive.value;
     // A stream that waits for data is not a pause.
     final paused = !state.playing && (!_playbackIntentShouldPlay || _followedRoom()?.room?.phase == owp.Phase.paused);

@@ -215,6 +215,7 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
     );
 
     _playerStreamSubscriptions.add(currentPlayer.streams.error.listen(_onPlayerError));
+    _playerStreamSubscriptions.add(fitSubtitleTypeface(currentPlayer, SettingsService.instance));
 
     // warn is included so we can catch ffmpeg's "HTTP error 4xx/5xx" line in
     // _onPlayerLog — the error-level log that follows omits the status code.

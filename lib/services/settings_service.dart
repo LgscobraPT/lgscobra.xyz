@@ -35,6 +35,7 @@ export 'base_shared_preferences_service.dart'
         JsonPref;
 import '../models/audio_channel_limit.dart';
 import '../models/audio_quality_preset.dart';
+import '../models/subtitle_style.dart';
 import '../models/transcode_quality_preset.dart';
 import '../navigation/navigation_tabs.dart';
 import '../opening/opening_mode.dart';
@@ -698,6 +699,20 @@ class SettingsService extends BaseSharedPreferencesService {
   );
   static const subtitleBold = BoolPref('subtitle_bold');
   static const subtitleItalic = BoolPref('subtitle_italic');
+
+  /// The style from the gallery that the look above started from. It also
+  /// decides what cannot be set by hand, such as the typeface.
+  static const subtitleStyle = EnumPref<SubtitleStyle>(
+    'subtitle_style',
+    values: SubtitleStyle.values,
+    defaultValue: SubtitleStyle.classic,
+  );
+
+  /// Whether that style also goes on subtitles that bring a look of their own.
+  static const subtitleStyleOnStyled = BoolPref('subtitle_style_on_styled', defaultValue: true);
+
+  /// The look the viewer made by hand, kept while another style is on.
+  static const subtitleOwnLook = NullableStringPref('subtitle_own_look');
 
   /// Allow MPV text subtitles to use space outside the video rectangle.
   /// Authored ASS placement remains controlled by its existing styling rules.
@@ -1565,6 +1580,9 @@ class SettingsService extends BaseSharedPreferencesService {
     subtitleBorderColor,
     subtitleBackgroundColor,
     subtitleBackgroundOpacity,
+    subtitleStyle,
+    subtitleStyleOnStyled,
+    subtitleOwnLook,
     rememberTrackSelections,
     followServerTrackSelections,
     downloadOnWifiOnly,

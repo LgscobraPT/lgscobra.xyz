@@ -10,6 +10,7 @@ import 'package:plezy/services/playback_subtitle_resolver.dart';
 import 'package:plezy/services/playback_initialization_types.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/widgets/overlay_sheet.dart';
+import 'package:plezy/widgets/subtitle_style_gallery.dart';
 import 'package:plezy/widgets/video_controls/models/track_controls_state.dart';
 import 'package:plezy/widgets/video_controls/sheets/player_card_parts.dart';
 import 'package:plezy/widgets/video_controls/sheets/track_sheet.dart';
@@ -550,18 +551,32 @@ void main() {
       expect(player.properties['sub-scale'], '1.0');
     });
 
-    testWidgets('offers neither size nor timing while subtitles are off', (tester) async {
+    testWidgets('names the style and opens the gallery of them', (tester) async {
+      await open(tester);
+      expect(find.text(t.subtitleStyles.title), findsOneWidget);
+      expect(find.text('Classic'), findsOneWidget);
+
+      await tester.tap(find.text(t.subtitleStyles.title));
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(find.byType(SubtitleLookTile), findsWidgets);
+    });
+
+    testWidgets('offers neither style, size nor timing while subtitles are off', (tester) async {
       await open(tester, selected: SubtitleTrack.off);
 
       expect(find.text('English'), findsOneWidget);
+      expect(find.text(t.subtitleStyles.title), findsNothing);
       expect(find.text(t.videoSettings.subtitleSize), findsNothing);
       expect(find.text(t.videoSettings.subtitleTiming), findsNothing);
     });
 
-    testWidgets('offers no size for subtitles that are pictures', (tester) async {
+    testWidgets('offers neither style nor size for subtitles that are pictures', (tester) async {
       const pictures = SubtitleTrack(id: 's3', language: 'eng', codec: 'hdmv_pgs_subtitle');
       await open(tester, selected: pictures, tracks: const [pictures]);
 
+      expect(find.text(t.subtitleStyles.title), findsNothing);
       expect(find.text(t.videoSettings.subtitleSize), findsNothing);
       expect(find.text(t.videoSettings.subtitleTiming), findsOneWidget);
     });

@@ -63,6 +63,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$videoControls$en videoControls = Translations$videoControls$en.internal(_root);
 	late final Translations$messages$en messages = Translations$messages$en.internal(_root);
 	late final Translations$subtitlingStyling$en subtitlingStyling = Translations$subtitlingStyling$en.internal(_root);
+	late final Translations$subtitleStyles$en subtitleStyles = Translations$subtitleStyles$en.internal(_root);
 	late final Translations$mpvConfig$en mpvConfig = Translations$mpvConfig$en.internal(_root);
 	late final Translations$dialog$en dialog = Translations$dialog$en.internal(_root);
 	late final Translations$profiles$en profiles = Translations$profiles$en.internal(_root);
@@ -3022,6 +3023,33 @@ class Translations$subtitlingStyling$en {
 
 	/// en: 'Video resolution'
 	String get renderResolutionVideo => 'Video resolution';
+}
+
+// Path: subtitleStyles
+class Translations$subtitleStyles$en {
+	Translations$subtitleStyles$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Subtitle style'
+	String get title => 'Subtitle style';
+
+	/// en: 'Yours'
+	String get own => 'Yours';
+
+	/// en: 'Also on styled subtitles'
+	String get onStyled => 'Also on styled subtitles';
+
+	/// en: 'Many anime subtitles bring a look of their own. Signs and songs keep theirs either way.'
+	String get onStyledDescription => 'Many anime subtitles bring a look of their own. Signs and songs keep theirs either way.';
+
+	/// en: 'This is how everyone will speak in whatever you watch.'
+	String get example => 'This is how everyone will speak\nin whatever you watch.';
+
+	late final Translations$subtitleStyles$names$en names = Translations$subtitleStyles$names$en.internal(_root);
+	late final Translations$subtitleStyles$samples$en samples = Translations$subtitleStyles$samples$en.internal(_root);
 }
 
 // Path: mpvConfig
@@ -8387,6 +8415,96 @@ class Translations$videoControls$pipErrors$en {
 	String unknown({required Object error}) => 'An error occurred: ${error}';
 }
 
+// Path: subtitleStyles.names
+class Translations$subtitleStyles$names$en {
+	Translations$subtitleStyles$names$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Classic'
+	String get classic => 'Classic';
+
+	/// en: 'Cinema'
+	String get cinema => 'Cinema';
+
+	/// en: 'Anime'
+	String get anime => 'Anime';
+
+	/// en: 'Neon'
+	String get neon => 'Neon';
+
+	/// en: 'Arthouse'
+	String get arthouse => 'Arthouse';
+
+	/// en: 'Whisper'
+	String get whisper => 'Whisper';
+
+	/// en: 'Easy to read'
+	String get clear => 'Easy to read';
+
+	/// en: 'Comic book'
+	String get comic => 'Comic book';
+
+	/// en: 'Typewriter'
+	String get typewriter => 'Typewriter';
+
+	/// en: 'Fairy tale'
+	String get storybook => 'Fairy tale';
+
+	/// en: 'Arcade'
+	String get arcade => 'Arcade';
+
+	/// en: 'Karaoke'
+	String get karaoke => 'Karaoke';
+}
+
+// Path: subtitleStyles.samples
+class Translations$subtitleStyles$samples$en {
+	Translations$subtitleStyles$samples$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'As always.'
+	String get classic => 'As always.';
+
+	/// en: 'Lights, camera…'
+	String get cinema => 'Lights, camera…';
+
+	/// en: 'I won't give up!'
+	String get anime => 'I won\'t give up!';
+
+	/// en: 'Open all night'
+	String get neon => 'Open all night';
+
+	/// en: 'C'est la vie.'
+	String get arthouse => 'C\'est la vie.';
+
+	/// en: 'Did you hear that?'
+	String get whisper => 'Did you hear that?';
+
+	/// en: 'Clear as day.'
+	String get clear => 'Clear as day.';
+
+	/// en: 'Bam! Got you.'
+	String get comic => 'Bam! Got you.';
+
+	/// en: 'Dear diary,'
+	String get typewriter => 'Dear diary,';
+
+	/// en: 'Once upon a time'
+	String get storybook => 'Once upon a time';
+
+	/// en: 'Press start'
+	String get arcade => 'Press start';
+
+	/// en: 'Everybody sing!'
+	String get karaoke => 'Everybody sing!';
+}
+
 // Path: accountPreferences.groups
 class Translations$accountPreferences$groups$en {
 	Translations$accountPreferences$groups$en.internal(this._root);
@@ -11562,6 +11680,37 @@ extension on Translations {
 			'subtitlingStyling.renderResolution' => 'Render Resolution',
 			'subtitlingStyling.renderResolutionScreen' => 'Screen resolution',
 			'subtitlingStyling.renderResolutionVideo' => 'Video resolution',
+			'subtitleStyles.title' => 'Subtitle style',
+			'subtitleStyles.own' => 'Yours',
+			'subtitleStyles.onStyled' => 'Also on styled subtitles',
+			'subtitleStyles.onStyledDescription' => 'Many anime subtitles bring a look of their own. Signs and songs keep theirs either way.',
+			'subtitleStyles.example' => 'This is how everyone will speak\nin whatever you watch.',
+			'subtitleStyles.names.classic' => 'Classic',
+			'subtitleStyles.names.cinema' => 'Cinema',
+			'subtitleStyles.names.anime' => 'Anime',
+			'subtitleStyles.names.neon' => 'Neon',
+			'subtitleStyles.names.arthouse' => 'Arthouse',
+			_ => null,
+		} ?? switch (path) {
+			'subtitleStyles.names.whisper' => 'Whisper',
+			'subtitleStyles.names.clear' => 'Easy to read',
+			'subtitleStyles.names.comic' => 'Comic book',
+			'subtitleStyles.names.typewriter' => 'Typewriter',
+			'subtitleStyles.names.storybook' => 'Fairy tale',
+			'subtitleStyles.names.arcade' => 'Arcade',
+			'subtitleStyles.names.karaoke' => 'Karaoke',
+			'subtitleStyles.samples.classic' => 'As always.',
+			'subtitleStyles.samples.cinema' => 'Lights, camera…',
+			'subtitleStyles.samples.anime' => 'I won\'t give up!',
+			'subtitleStyles.samples.neon' => 'Open all night',
+			'subtitleStyles.samples.arthouse' => 'C\'est la vie.',
+			'subtitleStyles.samples.whisper' => 'Did you hear that?',
+			'subtitleStyles.samples.clear' => 'Clear as day.',
+			'subtitleStyles.samples.comic' => 'Bam! Got you.',
+			'subtitleStyles.samples.typewriter' => 'Dear diary,',
+			'subtitleStyles.samples.storybook' => 'Once upon a time',
+			'subtitleStyles.samples.arcade' => 'Press start',
+			'subtitleStyles.samples.karaoke' => 'Everybody sing!',
 			'mpvConfig.title' => 'mpv.conf',
 			'mpvConfig.description' => 'Advanced video player settings',
 			'mpvConfig.presets' => 'Presets',
@@ -11572,8 +11721,6 @@ extension on Translations {
 			'mpvConfig.loadPreset' => 'Load',
 			'mpvConfig.deletePreset' => 'Delete',
 			'mpvConfig.presetSaved' => 'Preset saved',
-			_ => null,
-		} ?? switch (path) {
 			'mpvConfig.presetLoaded' => 'Preset loaded',
 			'mpvConfig.presetDeleted' => 'Preset deleted',
 			'mpvConfig.confirmDeletePreset' => 'Are you sure you want to delete this preset?',
@@ -12057,6 +12204,8 @@ extension on Translations {
 			'explore.season.spring' => 'Spring',
 			'explore.season.summer' => 'Summer',
 			'explore.season.fall' => 'Fall',
+			_ => null,
+		} ?? switch (path) {
 			'explore.season.withYear' => ({required Object season, required Object year}) => '${season} ${year}',
 			'explore.format.tv' => 'TV',
 			'explore.format.tvShort' => 'TV Short',
@@ -12086,8 +12235,6 @@ extension on Translations {
 			'explore.relation.sideStory' => 'Side story',
 			'explore.relation.spinOff' => 'Spin-off',
 			'explore.relation.alternativeVersion' => 'Alternative version',
-			_ => null,
-		} ?? switch (path) {
 			'explore.relation.summary' => 'Summary',
 			'explore.relation.parentStory' => 'Parent story',
 			'explore.relation.adaptation' => 'Adaptation',
@@ -12571,6 +12718,8 @@ extension on Translations {
 			'watchTogether.notices.mediaStarted' => ({required Object title}) => 'Now playing ${title}',
 			'watchTogether.notices.stoppedMedia' => ({required Object name}) => '${name} stopped the video',
 			'watchTogether.notices.mediaStopped' => 'The video stopped',
+			_ => null,
+		} ?? switch (path) {
 			'watchTogether.notices.waitingFor' => ({required Object name}) => 'Waiting for ${name}...',
 			'watchTogether.notices.waitingForSomeone' => 'Waiting for someone to catch up...',
 			'watchTogether.notices.finished' => 'Finished',
@@ -12600,8 +12749,6 @@ extension on Translations {
 			'watchTogether.errors.forbidden' => 'Only the host can do that.',
 			'watchTogether.errors.notInRoom' => 'You\'re not in a room.',
 			'watchTogether.errors.alreadyInRoom' => 'You\'re already in a room.',
-			_ => null,
-		} ?? switch (path) {
 			'watchTogether.errors.resumeFailed' => 'Couldn\'t rejoin the room.',
 			'watchTogether.errors.unsupported' => 'The relay doesn\'t support this.',
 			'watchTogether.errors.generic' => 'Something went wrong. Try again.',
@@ -13085,6 +13232,8 @@ extension on Translations {
 			'seerr.signInRejected' => 'Sign-in was rejected',
 			'seerr.noSessionCookie' => 'Seerr did not issue a session cookie',
 			'seerr.freshCookieRejected' => 'Seerr rejected the new session cookie',
+			_ => null,
+		} ?? switch (path) {
 			'seerr.noUserInformation' => 'Seerr did not return user information',
 			'seerr.sessionRejectedAfterReauth' => 'The session was rejected after signing in again',
 			'seerr.permissionDenied' => 'Seerr denied this action: your account no longer has the required permission',
@@ -13114,8 +13263,6 @@ extension on Translations {
 			'services.deviceCode.codeCopied' => 'Code copied',
 			'services.oauthProxy.title' => ({required Object service}) => 'Sign in to ${service}',
 			'services.oauthProxy.body' => 'Scan this QR code or open the URL on any device.',
-			_ => null,
-		} ?? switch (path) {
 			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Open ${service} to sign in',
 			'services.pendingAuth.copyUrl' => 'Copy sign-in URL',
 			'services.pendingAuth.urlCopied' => 'URL copied',

@@ -62,6 +62,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$videoControls$pt videoControls = Translations$videoControls$pt.internal(_root);
 	@override late final Translations$messages$pt messages = Translations$messages$pt.internal(_root);
 	@override late final Translations$subtitlingStyling$pt subtitlingStyling = Translations$subtitlingStyling$pt.internal(_root);
+	@override late final Translations$subtitleStyles$pt subtitleStyles = Translations$subtitleStyles$pt.internal(_root);
 	@override late final Translations$mpvConfig$pt mpvConfig = Translations$mpvConfig$pt.internal(_root);
 	@override late final Translations$dialog$pt dialog = Translations$dialog$pt.internal(_root);
 	@override late final Translations$profiles$pt profiles = Translations$profiles$pt.internal(_root);
@@ -1224,6 +1225,22 @@ class Translations$subtitlingStyling$pt extends Translations$subtitlingStyling$e
 	@override String get renderResolution => 'Resolução de renderização';
 	@override String get renderResolutionScreen => 'Resolução da tela';
 	@override String get renderResolutionVideo => 'Resolução do vídeo';
+}
+
+// Path: subtitleStyles
+class Translations$subtitleStyles$pt extends Translations$subtitleStyles$en {
+	Translations$subtitleStyles$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Estilo das legendas';
+	@override String get own => 'O seu';
+	@override String get onStyled => 'Também em legendas com estilo próprio';
+	@override String get onStyledDescription => 'Muitas legendas de anime trazem seu próprio visual. Letreiros e músicas sempre mantêm o deles.';
+	@override String get example => 'É assim que todo mundo vai falar\nem tudo o que você assistir.';
+	@override late final Translations$subtitleStyles$names$pt names = Translations$subtitleStyles$names$pt.internal(_root);
+	@override late final Translations$subtitleStyles$samples$pt samples = Translations$subtitleStyles$samples$pt.internal(_root);
 }
 
 // Path: mpvConfig
@@ -3345,6 +3362,48 @@ class Translations$videoControls$pipErrors$pt extends Translations$videoControls
 	@override String get failed => 'Falha ao iniciar picture-in-picture';
 	@override String get prepareFailed => 'Não foi possível preparar o picture-in-picture';
 	@override String unknown({required Object error}) => 'Ocorreu um erro: ${error}';
+}
+
+// Path: subtitleStyles.names
+class Translations$subtitleStyles$names$pt extends Translations$subtitleStyles$names$en {
+	Translations$subtitleStyles$names$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get classic => 'Clássico';
+	@override String get cinema => 'Cinema';
+	@override String get anime => 'Anime';
+	@override String get neon => 'Neon';
+	@override String get arthouse => 'De autor';
+	@override String get whisper => 'Sussurro';
+	@override String get clear => 'Fácil de ler';
+	@override String get comic => 'Quadrinhos';
+	@override String get typewriter => 'Máquina de escrever';
+	@override String get storybook => 'Conto de fadas';
+	@override String get arcade => 'Fliperama';
+	@override String get karaoke => 'Karaokê';
+}
+
+// Path: subtitleStyles.samples
+class Translations$subtitleStyles$samples$pt extends Translations$subtitleStyles$samples$en {
+	Translations$subtitleStyles$samples$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get classic => 'Como sempre.';
+	@override String get cinema => 'Luzes, câmera…';
+	@override String get anime => 'Não vou desistir!';
+	@override String get neon => 'Aberto toda a noite';
+	@override String get arthouse => 'C\'est la vie.';
+	@override String get whisper => 'Você ouviu isso?';
+	@override String get clear => 'Claro como água.';
+	@override String get comic => 'Pou! Te peguei.';
+	@override String get typewriter => 'Querido diário,';
+	@override String get storybook => 'Era uma vez…';
+	@override String get arcade => 'Press start';
+	@override String get karaoke => 'Todos a cantar!';
 }
 
 // Path: accountPreferences.groups
@@ -5470,6 +5529,37 @@ extension on TranslationsPt {
 			'subtitlingStyling.renderResolution' => 'Resolução de renderização',
 			'subtitlingStyling.renderResolutionScreen' => 'Resolução da tela',
 			'subtitlingStyling.renderResolutionVideo' => 'Resolução do vídeo',
+			'subtitleStyles.title' => 'Estilo das legendas',
+			'subtitleStyles.own' => 'O seu',
+			'subtitleStyles.onStyled' => 'Também em legendas com estilo próprio',
+			'subtitleStyles.onStyledDescription' => 'Muitas legendas de anime trazem seu próprio visual. Letreiros e músicas sempre mantêm o deles.',
+			'subtitleStyles.example' => 'É assim que todo mundo vai falar\nem tudo o que você assistir.',
+			'subtitleStyles.names.classic' => 'Clássico',
+			'subtitleStyles.names.cinema' => 'Cinema',
+			'subtitleStyles.names.anime' => 'Anime',
+			'subtitleStyles.names.neon' => 'Neon',
+			'subtitleStyles.names.arthouse' => 'De autor',
+			'subtitleStyles.names.whisper' => 'Sussurro',
+			'subtitleStyles.names.clear' => 'Fácil de ler',
+			'subtitleStyles.names.comic' => 'Quadrinhos',
+			_ => null,
+		} ?? switch (path) {
+			'subtitleStyles.names.typewriter' => 'Máquina de escrever',
+			'subtitleStyles.names.storybook' => 'Conto de fadas',
+			'subtitleStyles.names.arcade' => 'Fliperama',
+			'subtitleStyles.names.karaoke' => 'Karaokê',
+			'subtitleStyles.samples.classic' => 'Como sempre.',
+			'subtitleStyles.samples.cinema' => 'Luzes, câmera…',
+			'subtitleStyles.samples.anime' => 'Não vou desistir!',
+			'subtitleStyles.samples.neon' => 'Aberto toda a noite',
+			'subtitleStyles.samples.arthouse' => 'C\'est la vie.',
+			'subtitleStyles.samples.whisper' => 'Você ouviu isso?',
+			'subtitleStyles.samples.clear' => 'Claro como água.',
+			'subtitleStyles.samples.comic' => 'Pou! Te peguei.',
+			'subtitleStyles.samples.typewriter' => 'Querido diário,',
+			'subtitleStyles.samples.storybook' => 'Era uma vez…',
+			'subtitleStyles.samples.arcade' => 'Press start',
+			'subtitleStyles.samples.karaoke' => 'Todos a cantar!',
 			'mpvConfig.title' => 'mpv.conf',
 			'mpvConfig.description' => 'Configurações avançadas do reprodutor de vídeo',
 			'mpvConfig.presets' => 'Predefinições',
@@ -5483,8 +5573,6 @@ extension on TranslationsPt {
 			'mpvConfig.presetLoaded' => 'Predefinição carregada',
 			'mpvConfig.presetDeleted' => 'Predefinição excluída',
 			'mpvConfig.confirmDeletePreset' => 'Tem certeza de que deseja excluir esta predefinição?',
-			_ => null,
-		} ?? switch (path) {
 			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
 			'mpvConfig.lineHint' => 'option=value',
 			'mpvConfig.addLine' => 'Adicionar linha',
@@ -5968,6 +6056,8 @@ extension on TranslationsPt {
 			'explore.format.special' => 'Especial',
 			'explore.format.ova' => 'OVA',
 			'explore.format.ona' => 'ONA',
+			_ => null,
+		} ?? switch (path) {
 			'explore.format.music' => 'Música',
 			'explore.format.other' => 'Outro',
 			'explore.sourceMaterial.original' => 'Original',
@@ -5997,8 +6087,6 @@ extension on TranslationsPt {
 			'explore.broadcast' => ({required Object day, required Object time}) => 'Vai ao ar ${day} às ${time}',
 			'explore.broadcastWithZone' => ({required Object day, required Object time, required Object timezone}) => 'Vai ao ar ${day} às ${time} ${timezone}',
 			'explore.detail.originalTitle' => 'Título original',
-			_ => null,
-		} ?? switch (path) {
 			'explore.detail.alsoKnownAs' => 'Também conhecido como',
 			'explore.detail.studios' => 'Estúdios',
 			'explore.detail.country' => 'País',
@@ -6482,6 +6570,8 @@ extension on TranslationsPt {
 			'downloads.deleteCollectionDownloadsConfirm' => ({required Object title}) => 'Excluir todos os downloads de "${title}" deste dispositivo?',
 			'downloads.collectionDownloadsDeleted' => 'Downloads excluídos',
 			'downloads.cancelledDownloadTitle' => 'Download cancelado',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.cancelledDownloadMessage' => 'Este download foi cancelado. O que você deseja fazer?',
 			'downloads.allEpisodesAlreadyDownloaded' => 'Todos os episódios já foram baixados',
 			'downloads.resumeDownload' => 'Retomar download',
@@ -6511,8 +6601,6 @@ extension on TranslationsPt {
 			'downloads.invalidEpisodeCount' => 'Insira uma quantidade válida de episódios.',
 			'downloads.keepSynced' => 'Manter sincronizado',
 			'downloads.downloadOnce' => 'Baixar uma vez',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Manter ${count} episódios não assistidos',
 			'downloads.editSyncRule' => 'Editar regra de sincronização',
 			'downloads.removeSyncRule' => 'Remover regra de sincronização',
@@ -6996,6 +7084,8 @@ extension on TranslationsPt {
 			'addServer.quickConnectNotJson' => 'A resposta do Quick Connect não era um JSON válido',
 			'addServer.quickConnectMissingFields' => 'A resposta do Quick Connect não contém um código ou segredo',
 			'addServer.quickConnectPollRejected' => 'A consulta do Quick Connect foi rejeitada pelo servidor',
+			_ => null,
+		} ?? switch (path) {
 			'addServer.serverTimedOut' => 'O servidor não respondeu a tempo',
 			'addServer.responseNotJson' => 'A resposta do servidor não era um JSON válido',
 			'addServer.responseMissingIdentity' => ({required Object product}) => 'A resposta não contém um ID ou nome de servidor — este é um servidor ${product}?',
@@ -7025,8 +7115,6 @@ extension on TranslationsPt {
 			'yearReview.minutesWatched' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'minuto assistido', other: 'minutos assistidos', ), 
 			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} hora', other: '${n} horas', ), 
 			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} filme', other: '${n} filmes', ), 
-			_ => null,
-		} ?? switch (path) {
 			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio', other: '${n} episódios', ), 
 			'yearReview.fullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'É ${n} dia e noite inteiro.', other: 'São ${n} dias e noites inteiros.', ), 
 			'yearReview.busiestMonth' => ({required Object month}) => 'Seu maior mês foi ${month}',

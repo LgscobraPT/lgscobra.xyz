@@ -61,6 +61,10 @@ class TrackControlsState {
   /// Told when a card opens from one of the buttons, and when it is gone, so
   /// that the controls stay for as long as it stands on them.
   final ValueChanged<bool>? onCardOpenChanged;
+
+  /// Told when the gallery of subtitle styles opens, and when it is gone, so
+  /// that nothing else lies over the subtitles it is judged by.
+  final ValueChanged<bool>? onSubtitleStylesOpenChanged;
   final String? serverId;
   final ShaderService? shaderService;
   final VoidCallback? onShaderChanged;
@@ -124,6 +128,7 @@ class TrackControlsState {
     this.onSecondarySubtitleTrackChanged,
     this.onRateRequested,
     this.onCardOpenChanged,
+    this.onSubtitleStylesOpenChanged,
     this.serverId,
     this.metadata,
     this.shaderService,

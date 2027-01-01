@@ -1090,6 +1090,41 @@
     "renderResolutionScreen": "Screen resolution",
     "renderResolutionVideo": "Video resolution"
   },
+  "subtitleStyles": {
+    "title": "Subtitle style",
+    "own": "Yours",
+    "onStyled": "Also on styled subtitles",
+    "onStyledDescription": "Many anime subtitles bring a look of their own. Signs and songs keep theirs either way.",
+    "example": "This is how everyone will speak\nin whatever you watch.",
+    "names": {
+      "classic": "Classic",
+      "cinema": "Cinema",
+      "anime": "Anime",
+      "neon": "Neon",
+      "arthouse": "Arthouse",
+      "whisper": "Whisper",
+      "clear": "Easy to read",
+      "comic": "Comic book",
+      "typewriter": "Typewriter",
+      "storybook": "Fairy tale",
+      "arcade": "Arcade",
+      "karaoke": "Karaoke"
+    },
+    "samples": {
+      "classic": "As always.",
+      "cinema": "Lights, camera…",
+      "anime": "I won't give up!",
+      "neon": "Open all night",
+      "arthouse": "C'est la vie.",
+      "whisper": "Did you hear that?",
+      "clear": "Clear as day.",
+      "comic": "Bam! Got you.",
+      "typewriter": "Dear diary,",
+      "storybook": "Once upon a time",
+      "arcade": "Press start",
+      "karaoke": "Everybody sing!"
+    }
+  },
   "mpvConfig": {
     "title": "mpv.conf",
     "description": "Advanced video player settings",

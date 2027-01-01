@@ -81,6 +81,7 @@ import '../services/preferred_audio_device.dart';
 import '../services/scoped_player_prefs.dart';
 import '../services/settings_service.dart';
 import '../services/sleep_timer_service.dart';
+import '../services/subtitle_look.dart';
 import '../services/subtitle_preference.dart';
 import '../services/subtitle_scale.dart';
 import '../services/track_manager.dart';
@@ -2008,56 +2009,10 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
         }
       }
 
-      // Subtitle styling is a preference, never a reason to fail playback.
-      // mpv 0.40's OPT_COLOR parser accepts only #RRGGBB/#AARRGGBB (or
-      // r/g/b/a floats), so a stored colour that does not parse would make
-      // mpv refuse the write - and, unwrapped, that refusal aborts player
-      // initialization on every open. Values are sanitized first, and
-      // whatever is left is a logged warning with mpv keeping its own
-      // default styling.
-      try {
-        await currentPlayer.setProperty(
-          'sub-font-size',
-          settingsService.read(SettingsService.subtitleFontSize).toString(),
-        );
-        await currentPlayer.setProperty(
-          'sub-color',
-          _sanitizedSubtitleColor(
-            settingsService.read(SettingsService.subtitleTextColor),
-            SettingsService.subtitleTextColor.defaultValue,
-          ),
-        );
-        await currentPlayer.setProperty(
-          'sub-border-size',
-          settingsService.read(SettingsService.subtitleBorderSize).toString(),
-        );
-        await currentPlayer.setProperty(
-          'sub-border-color',
-          _sanitizedSubtitleColor(
-            settingsService.read(SettingsService.subtitleBorderColor),
-            SettingsService.subtitleBorderColor.defaultValue,
-          ),
-        );
-        await currentPlayer.setProperty('sub-bold', settingsService.read(SettingsService.subtitleBold) ? 'yes' : 'no');
-        await currentPlayer.setProperty(
-          'sub-italic',
-          settingsService.read(SettingsService.subtitleItalic) ? 'yes' : 'no',
-        );
-        final bgOpacity = (settingsService.read(SettingsService.subtitleBackgroundOpacity) * 255 / 100).toInt();
-        final bgColor = _sanitizedSubtitleColor(
-          settingsService.read(SettingsService.subtitleBackgroundColor),
-          SettingsService.subtitleBackgroundColor.defaultValue,
-        ).replaceFirst('#', '');
-        await currentPlayer.setProperty(
-          'sub-back-color',
-          '#${bgOpacity.toRadixString(16).padLeft(2, '0').toUpperCase()}$bgColor',
-        );
-        if (settingsService.read(SettingsService.subtitleBackgroundOpacity) > 0) {
-          await currentPlayer.setProperty('sub-border-style', 'background-box');
-        }
-      } catch (e) {
-        appLogger.w('VideoPlayerScreen: subtitle styling not applied', error: e);
-      }
+      await writeSubtitleLook(currentPlayer, [
+        ('sub-font-size', settingsService.read(SettingsService.subtitleFontSize).toString()),
+        ...SubtitleLook.read(settingsService).properties,
+      ]);
       // ASS policy and placement are preferences too. `sub-ass-video-aspect-
       // override` only exists from mpv 0.39 (libmpv 2.4): a runner linked
       // against a distro libmpv 2.2 (mpv 0.37, Ubuntu 24.04) refuses it with
@@ -3229,19 +3184,6 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       ),
     );
   }
-}
-
-/// mpv's OPT_COLOR parser accepts only #RRGGBB / #AARRGGBB (plus r/g/b/a
-/// floats). The stored subtitle colours are free-form strings, so a legacy,
-/// tampered or foreign value (named colour, 3-digit hex, ARGB-int text) makes
-/// mpv refuse the write with MPV_ERROR_PROPERTY_FORMAT. Sanitized here so a
-/// bad preference degrades to the default colour instead of failing playback.
-String _sanitizedSubtitleColor(String value, String fallback) {
-  final cleaned = value.replaceFirst('#', '').toUpperCase();
-  if (RegExp(r'^[0-9A-F]{6}([0-9A-F]{2})?$').hasMatch(cleaned)) {
-    return '#$cleaned';
-  }
-  return fallback;
 }
 
 /// Returns the appropriate hwdec value based on platform and user preference.

@@ -162,6 +162,9 @@ flutter:
     - assets/mdblist_mark.svg
     - assets/go-noto-current-regular.ttf
     - assets/go-noto-kurrent-hangul.ttf
+    # The typefaces of the subtitle styles; scripts/codegen/make_subtitle_fonts.py makes them.
+    - assets/subtitle_fonts/
+    - assets/licenses/SubtitleFonts.txt
     # Intro/credits chapter classifier; scripts/codegen/train_chapter_marker_model.py writes it.
     - assets/chapter_marker_model.bin
     - assets/shaders/nvscaler/
@@ -190,3 +193,37 @@ flutter:
     - family: Go Noto Current Hangul
       fonts:
         - asset: assets/go-noto-kurrent-hangul.ttf
+    # So that the app can show a subtitle style outside the player.
+    - family: lgscobra cinema
+      fonts:
+        - asset: assets/subtitle_fonts/cinema.ttf
+    - family: lgscobra anime
+      fonts:
+        - asset: assets/subtitle_fonts/anime.ttf
+    - family: lgscobra neon
+      fonts:
+        - asset: assets/subtitle_fonts/neon.ttf
+    - family: lgscobra arthouse
+      fonts:
+        - asset: assets/subtitle_fonts/arthouse.ttf
+    - family: lgscobra whisper
+      fonts:
+        - asset: assets/subtitle_fonts/whisper.ttf
+    - family: lgscobra clear
+      fonts:
+        - asset: assets/subtitle_fonts/clear.ttf
+    - family: lgscobra comic
+      fonts:
+        - asset: assets/subtitle_fonts/comic.ttf
+    - family: lgscobra typewriter
+      fonts:
+        - asset: assets/subtitle_fonts/typewriter.ttf
+    - family: lgscobra storybook
+      fonts:
+        - asset: assets/subtitle_fonts/storybook.ttf
+    - family: lgscobra arcade
+      fonts:
+        - asset: assets/subtitle_fonts/arcade.ttf
+    - family: lgscobra karaoke
+      fonts:
+        - asset: assets/subtitle_fonts/karaoke.ttf

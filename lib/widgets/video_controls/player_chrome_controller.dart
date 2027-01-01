@@ -8,7 +8,17 @@ import '../window_frame.dart';
 import 'widgets/scrub_preview.dart' show PreviewSpan;
 
 /// Reasons that keep the video-player chrome visible and suppress auto-hide.
-enum PlayerChromeHold { pip, contentStrip, promptInteraction, scrub, pointerPress, windowFrame, card, pauseScreen }
+enum PlayerChromeHold {
+  pip,
+  contentStrip,
+  promptInteraction,
+  scrub,
+  pointerPress,
+  windowFrame,
+  card,
+  subtitleStyles,
+  pauseScreen,
+}
 
 /// Owns video-player chrome visibility and auto-hide policy for one player route.
 class PlayerChromeController extends ChangeNotifier implements ValueListenable<bool> {
