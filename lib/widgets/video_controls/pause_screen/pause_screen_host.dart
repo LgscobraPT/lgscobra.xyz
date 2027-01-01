@@ -9,6 +9,7 @@ import '../../../media/media_server_client.dart';
 import '../../../mpv/mpv.dart';
 import '../../rasterized_gradient.dart';
 import '../player_chrome_controller.dart';
+import '../scene_flight/makes_way_for_flight.dart';
 import '../widgets/scrub_preview.dart';
 import 'pause_arriving.dart';
 import 'pause_cast_panel.dart';
@@ -422,7 +423,10 @@ class _PauseScreenHostState extends State<PauseScreenHost> with TickerProviderSt
     child: AnimatedOpacity(
       opacity: shown ? 1 : 0,
       duration: const Duration(milliseconds: 200),
-      child: _holding(Material(type: MaterialType.transparency, child: child)),
+      child: MakesWayForFlight(
+        flight: widget.chrome.flight,
+        child: _holding(Material(type: MaterialType.transparency, child: child)),
+      ),
     ),
   );
 

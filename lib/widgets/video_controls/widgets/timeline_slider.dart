@@ -1,5 +1,9 @@
-import 'package:flutter/gestures.dart' show DragStartBehavior;
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/gestures.dart' show DragStartBehavior, PointerDeviceKind;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../media/media_source_info.dart';
 import '../../../mpv/models.dart';
@@ -14,6 +18,7 @@ import '../../../utils/platform_detector.dart';
 import '../helpers/eager_horizontal_drag_recognizer.dart';
 import '../helpers/render_geometry.dart';
 import '../painters/timeline_track_painter.dart';
+import '../scene_flight/scene_flight.dart';
 import 'scrub_preview.dart';
 
 /// Timeline slider with chapter markers for video playback
@@ -38,6 +43,10 @@ class TimelineSlider extends StatefulWidget {
   /// Where the time and picture above the bar are, or null once they are gone.
   /// Called after the frame that shows them.
   final ValueChanged<PreviewSpan?>? onPreview;
+
+  /// Dragging along the bar flies through the scenes of the film where there
+  /// are pictures of it. The film itself only moves once that is over.
+  final SceneFlight? flight;
 
   /// Optional FocusNode for D-pad/keyboard navigation.
   final FocusNode? focusNode;
@@ -73,6 +82,7 @@ class TimelineSlider extends StatefulWidget {
     this.onScrubEnd,
     this.onHover,
     this.onPreview,
+    this.flight,
     this.focusNode,
     this.onKeyEvent,
     this.onFocusChange,
@@ -93,6 +103,13 @@ class _TimelineSliderState extends State<TimelineSlider> {
   final ValueNotifier<double?> _mouseX = ValueNotifier(null);
   bool _isFocused = false;
   bool _scrubbing = false;
+
+  /// Where the bar was pressed, until the drag from there has gone far enough
+  /// to be one.
+  Offset? _pressedAt;
+  Duration _pressedFrom = Duration.zero;
+  bool _steering = false;
+  final Stopwatch _sinceFelt = Stopwatch()..start();
   PreviewSpan? _span;
   bool _telling = false;
   final GlobalKey _previewKey = GlobalKey();
@@ -102,8 +119,28 @@ class _TimelineSliderState extends State<TimelineSlider> {
   /// Taller than the line it draws, so a near miss still lands on the bar.
   static const _height = 28.0;
 
+  /// What a hand can tell apart on the bar.
+  static const _fingertip = 8.0;
+
+  /// A preview that everything makes way for.
+  static const PreviewSpan _everywhere = (left: double.negativeInfinity, right: double.infinity);
+
+  bool get _isFlying => widget.flight?.isFlying ?? false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.flight?.addListener(_onFlight);
+  }
+
   @override
   void dispose() {
+    widget.flight?.removeListener(_onFlight);
+    if (_steering) {
+      // The strip cannot rebuild while the tree changes.
+      final flight = widget.flight;
+      WidgetsBinding.instance.addPostFrameCallback((_) => flight?.leave());
+    }
     if (_scrubbing) widget.onScrubEnd?.call();
     if (_span != null) {
       // What made way for the preview cannot come back while the tree changes.
@@ -117,6 +154,10 @@ class _TimelineSliderState extends State<TimelineSlider> {
   @override
   void didUpdateWidget(TimelineSlider oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.flight != widget.flight) {
+      oldWidget.flight?.removeListener(_onFlight);
+      widget.flight?.addListener(_onFlight);
+    }
     if (oldWidget.enabled && !widget.enabled && _scrubbing) {
       // The gestures map is only registered while enabled, so the swap
       // disposes the recognizer without firing onCancel; finalize after this
@@ -130,13 +171,96 @@ class _TimelineSliderState extends State<TimelineSlider> {
   void _handleScrubStart(DragStartDetails details, BuildContext sliderContext) {
     if (widget.duration.inMilliseconds <= 0) return;
     _scrubbing = true;
+    // Somebody who presses while the last scene still grows wants elsewhere.
+    widget.flight?.leave();
+    _pressedAt = details.localPosition;
+    _pressedFrom = widget.position;
     widget.onScrubStart?.call();
     _applyScrub(details.localPosition.dx, sliderContext);
   }
 
   void _handleScrubUpdate(DragUpdateDetails details, BuildContext sliderContext) {
     if (!_scrubbing) return;
+    // A mouse that holds a button no longer says where it is.
+    if (_mouseX.value != null) {
+      _mouseX.value = details.localPosition.dx.clamp(0.0, renderBoxSizeOf(sliderContext).width);
+    }
+    if (_steering) return _steer(details, sliderContext);
+    final pressedAt = _pressedAt;
+    if (pressedAt != null && (widget.flight?.mayFly(widget.duration) ?? false)) {
+      // A click that slips a little is still a click.
+      final slip = details.kind == PointerDeviceKind.mouse ? 4 : 10;
+      if ((details.localPosition - pressedAt).distance < slip) return;
+      return _takeOff(details, sliderContext);
+    }
     _applyScrub(details.localPosition.dx, sliderContext);
+  }
+
+  void _takeOff(DragUpdateDetails details, BuildContext sliderContext) {
+    final bar = sliderContext.findRenderObject();
+    if (bar is! RenderBox || !bar.hasSize) return;
+    final x = details.localPosition.dx.clamp(0.0, bar.size.width);
+    final target = _timeAt(x, bar.size.width, widget.duration.inMilliseconds);
+    final frame = widget.thumbnailDataBuilder?.call(target);
+    _steering = true;
+    _dragValue = target.inMilliseconds.toDouble();
+    widget.flight!.begin(
+      from: _pressedFrom,
+      target: target,
+      duration: widget.duration,
+      finest: _atHand(bar.size.width, 1),
+      bottom: bar.localToGlobal(Offset.zero).dy,
+      origin: MatrixUtils.transformRect(
+        bar.getTransformTo(null),
+        ScrubPreview.pictureRect(x, bar.size.width, aspectRatio: frame?.aspectRatio ?? 16 / 9),
+      ),
+    );
+  }
+
+  /// How much of the film a hand covers while it moves along the bar at
+  /// [pace].
+  Duration _atHand(double width, double pace) => widget.duration * (_fingertip / width * pace);
+
+  /// On the bar the film follows the hand. Further up it goes slower, for
+  /// whoever looks for the exact scene.
+  void _steer(DragUpdateDetails details, BuildContext sliderContext) {
+    final width = renderBoxSizeOf(sliderContext).width;
+    final durationMs = widget.duration.inMilliseconds;
+    if (durationMs <= 0 || width <= 0) return;
+    final screen = MediaQuery.sizeOf(context).height;
+    final above = math.max(0.0, -details.localPosition.dy - 40);
+    final pace = math.max(1 / 32, math.pow(0.5, above / (screen * 0.1).clamp(36.0, 90.0)).toDouble());
+    final moved = details.delta.dx;
+    var x = (_dragValue ?? 0) / durationMs * width + moved * pace;
+    if (pace == 1) {
+      // Back on the bar the knob comes back under the hand, but never by itself.
+      final astray = details.localPosition.dx - x;
+      x += astray * math.min(1, moved.abs() / 24);
+    }
+    final target = _timeAt(x, width, durationMs);
+    setState(() => _dragValue = target.inMilliseconds.toDouble());
+    final flight = widget.flight!;
+    final before = flight.scene.value;
+    flight.steer(target, finest: _atHand(width, pace));
+    final scene = flight.scene.value;
+    widget.onHover?.call(scene);
+    // A finger feels the scenes go by, unless they only would be a buzz.
+    if (scene != before && details.kind == PointerDeviceKind.touch && _sinceFelt.elapsedMilliseconds > 70) {
+      _sinceFelt.reset();
+      unawaited(HapticFeedback.selectionClick());
+    }
+  }
+
+  void _onFlight() {
+    if (!mounted) return;
+    if (_steering && !_isFlying) {
+      // Called off: back to where the film was.
+      _dragValue = _pressedFrom.inMilliseconds.toDouble();
+      _steering = false;
+      _handleScrubEnd();
+      return;
+    }
+    setState(() {});
   }
 
   void _applyScrub(double dx, BuildContext sliderContext) {
@@ -154,7 +278,12 @@ class _TimelineSliderState extends State<TimelineSlider> {
   void _handleScrubEnd() {
     if (!_scrubbing) return;
     _scrubbing = false;
-    final value = _dragValue;
+    _pressedAt = null;
+    var value = _dragValue;
+    if (_steering) {
+      _steering = false;
+      value = widget.flight!.land().inMilliseconds.toDouble();
+    }
     setState(() => _dragValue = null);
     try {
       if (value != null) widget.onSeekEnd(Duration(milliseconds: value.round()));
@@ -207,6 +336,14 @@ class _TimelineSliderState extends State<TimelineSlider> {
 
   /// The time and picture of the place somebody is looking for, if they are.
   Widget _buildPreview(double width, int durationMs, double displayValue) {
+    if (_isFlying) {
+      _tellPreview(_everywhere);
+      return const SizedBox.shrink();
+    }
+    if (widget.flight?.phase == SceneFlightPhase.landing) {
+      _tellPreview(null);
+      return const SizedBox.shrink();
+    }
     final mouseX = _mouseX.value;
     ({double x, Duration time})? place;
     if (durationMs > 0 && width > 0) {
@@ -298,6 +435,7 @@ class _TimelineSliderState extends State<TimelineSlider> {
                     // finds the knob by pointing at the bar.
                     idleKnobRadius: PlatformDetector.isMobile(context) ? 6 : 0,
                     focused: showFocus,
+                    mark: _isFlying && max > 0 ? widget.flight!.from.inMilliseconds / max : null,
                   ),
                 ),
               ),

@@ -140,7 +140,7 @@ extension _VideoPlayerSeekingMethods on VideoPlayerScreenState {
     final keyframes = _keyframes;
     final currentPlayer = player;
     if (relay == null || keyframes == null || currentPlayer == null) return;
-    final target = _aimSeek(clampSeekPosition(currentPlayer, time));
+    final target = _aimSeek(clampSeekPosition(currentPlayer, time), picture: _chromeController.flight.isFlying);
     final stretch = keyframes.index.stretchFor(target - keyframes.offset);
     if (stretch == null || stretch.offset == _warmedOffset) return;
     _warmTimer?.cancel();
@@ -155,13 +155,17 @@ extension _VideoPlayerSeekingMethods on VideoPlayerScreenState {
   }
 
   /// See [AimSeek].
-  Duration _aimSeek(Duration target, {Duration? from, bool precise = false}) {
+  Duration _aimSeek(Duration target, {Duration? from, bool precise = false, bool picture = false}) {
     final keyframes = _keyframes;
     final currentPlayer = player;
     if (keyframes == null || currentPlayer == null) return target;
     // In another file of a stacked item, these keyframes say nothing.
     if (_currentMediaInfo?.partTimeline?.covers(target) == false) return target;
     final offset = keyframes.offset;
+    if (picture) {
+      final shown = keyframes.index.before(target - offset, reach: const Duration(seconds: 10));
+      return clampSeekPosition(currentPlayer, shown + offset);
+    }
     // What the player reports and what the file says differ by a few pictures.
     const slack = Duration(milliseconds: 200);
     final aimed = keyframes.index.aim(

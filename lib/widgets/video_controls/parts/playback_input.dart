@@ -175,8 +175,8 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
     unawaited(_applyChapterSeek(resolved, forward: forward));
   }
 
-  Duration _aim(Duration target, {Duration? from, bool precise = false}) =>
-      widget.aimSeek?.call(target, from: from, precise: precise) ?? target;
+  Duration _aim(Duration target, {Duration? from, bool precise = false, bool picture = false}) =>
+      widget.aimSeek?.call(target, from: from, precise: precise, picture: picture) ?? target;
 
   Duration _aimStep(Duration target, Duration from) => _aim(target, from: from);
 
@@ -301,7 +301,8 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
       return;
     }
 
-    unawaited(_seekToPosition(_aim(clamped)));
+    final landed = widget.chromeController.flight.phase == SceneFlightPhase.landing;
+    unawaited(_seekToPosition(_aim(clamped, picture: landed)));
   }
 
   void _holdTimelineScrub() {
