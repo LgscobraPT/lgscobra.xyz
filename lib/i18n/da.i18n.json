@@ -288,6 +288,8 @@
     "visualEffectsFull": "Fuld",
     "visualEffectsReduced": "Reduceret",
     "visualEffectsReducedDescription": "Færre animationer og illustrationer i lavere opløsning",
+    "titleLooks": "Hver titel i sine egne farver",
+    "titleLooksDescription": "Siden for en film, serie eller anime får titlens farver, skrift og stemning",
     "hideSpoilers": "Skjul spoilere for usete episoder",
     "hideSpoilersDescription": "Slør miniaturebilleder og beskrivelser for usete episoder",
     "playerBackend": "Afspillermotor",

@@ -383,6 +383,8 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Fullständiga';
 	@override String get visualEffectsReduced => 'Minskade';
 	@override String get visualEffectsReducedDescription => 'Färre animationer och grafik med lägre upplösning';
+	@override String get titleLooks => 'Varje titel i egna färger';
+	@override String get titleLooksDescription => 'Sidan för en film, serie eller anime får titelns färger, typsnitt och stämning';
 	@override String get hideSpoilers => 'Dölj spoilers för osedda avsnitt';
 	@override String get hideSpoilersDescription => 'Gör miniatyrbilder och beskrivningar oskarpa för osedda avsnitt';
 	@override String get playerBackend => 'Uppspelningsmotor';
@@ -3945,6 +3947,8 @@ extension on TranslationsSv {
 			'settings.visualEffectsFull' => 'Fullständiga',
 			'settings.visualEffectsReduced' => 'Minskade',
 			'settings.visualEffectsReducedDescription' => 'Färre animationer och grafik med lägre upplösning',
+			'settings.titleLooks' => 'Varje titel i egna färger',
+			'settings.titleLooksDescription' => 'Sidan för en film, serie eller anime får titelns färger, typsnitt och stämning',
 			'settings.hideSpoilers' => 'Dölj spoilers för osedda avsnitt',
 			'settings.hideSpoilersDescription' => 'Gör miniatyrbilder och beskrivningar oskarpa för osedda avsnitt',
 			'settings.playerBackend' => 'Uppspelningsmotor',
@@ -4215,10 +4219,10 @@ extension on TranslationsSv {
 			'themeEditor.locked' => 'Lås upp med Tema- och ikonpaketet',
 			'themeEditor.savedLocked' => 'Sparat — låses upp med Tema- och ikonpaketet',
 			'themeEditor.title' => 'Anpassat tema',
-			'themeEditor.startFrom' => 'Utgå från',
-			'themeEditor.startFromDescription' => 'Kopiera alla färger från ett annat tema',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Utgå från',
+			'themeEditor.startFromDescription' => 'Kopiera alla färger från ett annat tema',
 			'themeEditor.colors' => 'Färger',
 			'themeEditor.preview' => 'Förhandsgranskning',
 			'themeEditor.slots.bg' => 'Bakgrund',
@@ -4729,10 +4733,10 @@ extension on TranslationsSv {
 			'profiles.plexHomeAccount' => 'Plex Home-konto',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-konto: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
-			'profiles.connectionDefault' => 'Standard',
-			'profiles.connectionAs' => ({required Object displayName}) => 'som ${displayName}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'Standard',
+			'profiles.connectionAs' => ({required Object displayName}) => 'som ${displayName}',
 			'profiles.makeDefault' => 'Gör till standard',
 			'profiles.removeConnection' => 'Ta bort',
 			'profiles.profileRenamed' => 'Profilen har bytt namn.',
@@ -5243,10 +5247,10 @@ extension on TranslationsSv {
 			'liveTv.evening' => 'Kväll',
 			'liveTv.lateNight' => 'Sen kväll',
 			'liveTv.whatsOn' => 'På TV nu',
-			'liveTv.watchChannel' => 'Titta på kanal',
-			'liveTv.favorites' => 'Favoriter',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Titta på kanal',
+			'liveTv.favorites' => 'Favoriter',
 			'liveTv.reorderFavorites' => 'Ordna om favoriter',
 			'liveTv.noFavoriteChannels' => 'Inga favoritkanaler',
 			'liveTv.noFavoriteChannelsHint' => 'Visa alla kanaler och tryck sedan länge på en kanal för att lägga till den som favorit.',
@@ -5757,10 +5761,10 @@ extension on TranslationsSv {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Surround',
-			'videoSettings.audioOutputSpatial' => 'Rumsligt ljud',
-			'videoSettings.audioOutputStereo' => 'Stereo',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Rumsligt ljud',
+			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Normalisera ljudstyrka',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Avkodar ljudet till PCM; genomströmning är av medan detta är på',
 			'videoSettings.on' => 'På',

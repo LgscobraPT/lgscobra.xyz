@@ -1240,6 +1240,7 @@ FutureOr<SentryEvent?> _beforeSend(SentryEvent event, Hint _) {
 void _registerAppLicenses() {
   _registerShaderLicenses();
   _registerAvatarLicense();
+  _registerLookFontLicenses();
   // iOS covers iPhone, iPad, and Apple TV; mpv-build links SpatialAudioBridge
   // into libmpv there and not on macOS.
   if (Platform.isIOS) _registerSpatialAudioLicenses();
@@ -1250,6 +1251,14 @@ void _registerAvatarLicense() {
   LicenseRegistry.addLicense(() async* {
     final notice = await rootBundle.loadString('assets/licenses/FluentEmoji.txt');
     yield LicenseEntryWithLineBreaks(const ['Fluent Emoji'], notice);
+  });
+}
+
+/// The lettering of title pages in assets/look/fonts.
+void _registerLookFontLicenses() {
+  LicenseRegistry.addLicense(() async* {
+    final notice = await rootBundle.loadString('assets/licenses/LookFonts.txt');
+    yield LicenseEntryWithLineBreaks(const ['Title page fonts'], notice);
   });
 }
 

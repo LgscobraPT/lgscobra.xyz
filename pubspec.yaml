@@ -148,6 +148,7 @@ flutter:
   assets:
     - assets/licenses/SpatialAudioBridge.txt
     - assets/licenses/FluentEmoji.txt
+    - assets/licenses/LookFonts.txt
     - assets/lgscobra.png
     - assets/lgscobra.svg
     - assets/plezy_adaptive_foreground.svg
@@ -190,3 +191,41 @@ flutter:
     - family: Go Noto Current Hangul
       fonts:
         - asset: assets/go-noto-kurrent-hangul.ttf
+    # Headings on the page of a title, one for each mood (lib/look/title_mood.dart).
+    # Made small by scripts/codegen/build_look_fonts.py.
+    - family: Look Space
+      fonts:
+        - asset: assets/look/fonts/space.ttf
+          weight: 700
+    - family: Look Fire
+      fonts:
+        - asset: assets/look/fonts/fire.ttf
+          weight: 700
+    - family: Look Night
+      fonts:
+        - asset: assets/look/fonts/night.ttf
+          weight: 700
+    - family: Look Dread
+      fonts:
+        - asset: assets/look/fonts/dread.ttf
+          weight: 700
+    - family: Look Tender
+      fonts:
+        - asset: assets/look/fonts/tender.ttf
+          weight: 700
+    - family: Look Playful
+      fonts:
+        - asset: assets/look/fonts/playful.ttf
+          weight: 700
+    - family: Look Wonder
+      fonts:
+        - asset: assets/look/fonts/wonder.ttf
+          weight: 700
+    - family: Look Anime
+      fonts:
+        - asset: assets/look/fonts/anime.ttf
+          weight: 700
+    - family: Look Real
+      fonts:
+        - asset: assets/look/fonts/real.ttf
+          weight: 700

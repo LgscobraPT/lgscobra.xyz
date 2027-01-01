@@ -288,6 +288,8 @@
     "visualEffectsFull": "Full",
     "visualEffectsReduced": "Reduced",
     "visualEffectsReducedDescription": "Fewer animations and lower-resolution artwork",
+    "titleLooks": "Each title in its own colors",
+    "titleLooksDescription": "The page of a movie, series or anime takes its colors, lettering and mood from the title",
     "hideSpoilers": "Hide Spoilers for Unwatched Episodes",
     "hideSpoilersDescription": "Blur thumbnails and descriptions for unwatched episodes",
     "playerBackend": "Player Backend",

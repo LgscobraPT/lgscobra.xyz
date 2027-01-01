@@ -383,6 +383,8 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Толық';
 	@override String get visualEffectsReduced => 'Азайтылған';
 	@override String get visualEffectsReducedDescription => 'Аз анимация және төмен сапалы суреттер';
+	@override String get titleLooks => 'Әр туынды өз түстерінде';
+	@override String get titleLooksDescription => 'Фильм, сериал немесе аниме беті туындының түстерін, қарпін және көңіл күйін алады';
 	@override String get hideSpoilers => 'Көрілмеген бөлімдер үшін спойлерлерді жасыру';
 	@override String get hideSpoilersDescription => 'Көрілмеген бөлімдердің суреттері мен сипаттамаларын бұлдырату';
 	@override String get playerBackend => 'Ойнатқыш инфрақұрылымы';
@@ -3945,6 +3947,8 @@ extension on TranslationsKk {
 			'settings.visualEffectsFull' => 'Толық',
 			'settings.visualEffectsReduced' => 'Азайтылған',
 			'settings.visualEffectsReducedDescription' => 'Аз анимация және төмен сапалы суреттер',
+			'settings.titleLooks' => 'Әр туынды өз түстерінде',
+			'settings.titleLooksDescription' => 'Фильм, сериал немесе аниме беті туындының түстерін, қарпін және көңіл күйін алады',
 			'settings.hideSpoilers' => 'Көрілмеген бөлімдер үшін спойлерлерді жасыру',
 			'settings.hideSpoilersDescription' => 'Көрілмеген бөлімдердің суреттері мен сипаттамаларын бұлдырату',
 			'settings.playerBackend' => 'Ойнатқыш инфрақұрылымы',
@@ -4215,10 +4219,10 @@ extension on TranslationsKk {
 			'themeEditor.locked' => 'Тақырыптар мен белгішелер жинағы арқылы ашу',
 			'themeEditor.savedLocked' => 'Сақталды — Тақырыптар мен белгішелер жинағы арқылы ашылады',
 			'themeEditor.title' => 'Жеке тақырып',
-			'themeEditor.startFrom' => 'Негізге алу',
-			'themeEditor.startFromDescription' => 'Барлық түстерді басқа тақырыптан көшіру',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Негізге алу',
+			'themeEditor.startFromDescription' => 'Барлық түстерді басқа тақырыптан көшіру',
 			'themeEditor.colors' => 'Түстер',
 			'themeEditor.preview' => 'Алдын ала қарау',
 			'themeEditor.slots.bg' => 'Фон',
@@ -4729,10 +4733,10 @@ extension on TranslationsKk {
 			'profiles.plexHomeAccount' => 'Plex Home тіркелгісі',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex тіркелгісі: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} арқылы ${user}',
-			'profiles.connectionDefault' => 'Әдепкі',
-			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} ретінде',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'Әдепкі',
+			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} ретінде',
 			'profiles.makeDefault' => 'Әдепкі ету',
 			'profiles.removeConnection' => 'Өшіру',
 			'profiles.profileRenamed' => 'Профиль атауы өзгертілді.',
@@ -5243,10 +5247,10 @@ extension on TranslationsKk {
 			'liveTv.evening' => 'Кешке',
 			'liveTv.lateNight' => 'Түнде',
 			'liveTv.whatsOn' => 'Қазір не болып жатыр?',
-			'liveTv.watchChannel' => 'Арнаны көру',
-			'liveTv.favorites' => 'Таңдаулылар',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Арнаны көру',
+			'liveTv.favorites' => 'Таңдаулылар',
 			'liveTv.reorderFavorites' => 'Таңдаулыларды қайта реттеу',
 			'liveTv.noFavoriteChannels' => 'Таңдаулы арналар жоқ',
 			'liveTv.noFavoriteChannelsHint' => 'Барлық арнаны көрсетіп, таңдаулыларға қосу үшін арнаны ұзақ басып тұрыңыз.',
@@ -5757,10 +5761,10 @@ extension on TranslationsKk {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Көлемді дыбыс',
-			'videoSettings.audioOutputSpatial' => 'Кеңістіктік дыбыс',
-			'videoSettings.audioOutputStereo' => 'Стерео',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Кеңістіктік дыбыс',
+			'videoSettings.audioOutputStereo' => 'Стерео',
 			'videoSettings.audioNormalization' => 'Дыбыс деңгейін нормалау',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Дыбысты PCM-ге декодтайды; бұл қосулы кезде тікелей өткізу өшірулі',
 			'videoSettings.on' => 'Қосулы',

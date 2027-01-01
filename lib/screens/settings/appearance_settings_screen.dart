@@ -72,6 +72,12 @@ class AppearanceSettingsScreen extends StatelessWidget {
                 subtitle: t.settings.showSeasonPostersOnTabsDescription,
               ),
             SettingSwitchTile(
+              pref: SettingsService.titleLooks,
+              icon: Symbols.palette_rounded,
+              title: t.settings.titleLooks,
+              subtitle: t.settings.titleLooksDescription,
+            ),
+            SettingSwitchTile(
               pref: SettingsService.hideSpoilers,
               icon: Symbols.visibility_off_rounded,
               title: t.settings.hideSpoilers,

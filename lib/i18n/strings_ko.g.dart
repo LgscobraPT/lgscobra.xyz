@@ -383,6 +383,8 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get visualEffectsFull => '전체';
 	@override String get visualEffectsReduced => '축소';
 	@override String get visualEffectsReducedDescription => '애니메이션을 줄이고 아트워크 해상도를 낮춥니다';
+	@override String get titleLooks => '작품마다 고유한 색';
+	@override String get titleLooksDescription => '영화, 시리즈, 애니메이션 페이지가 그 작품의 색, 글꼴, 분위기로 바뀝니다';
 	@override String get hideSpoilers => '미시청 에피소드 스포일러 숨기기';
 	@override String get hideSpoilersDescription => '시청하지 않은 에피소드의 썸네일과 설명을 흐리게 처리';
 	@override String get playerBackend => '플레이어 백엔드';
@@ -3928,6 +3930,8 @@ extension on TranslationsKo {
 			'settings.visualEffectsFull' => '전체',
 			'settings.visualEffectsReduced' => '축소',
 			'settings.visualEffectsReducedDescription' => '애니메이션을 줄이고 아트워크 해상도를 낮춥니다',
+			'settings.titleLooks' => '작품마다 고유한 색',
+			'settings.titleLooksDescription' => '영화, 시리즈, 애니메이션 페이지가 그 작품의 색, 글꼴, 분위기로 바뀝니다',
 			'settings.hideSpoilers' => '미시청 에피소드 스포일러 숨기기',
 			'settings.hideSpoilersDescription' => '시청하지 않은 에피소드의 썸네일과 설명을 흐리게 처리',
 			'settings.playerBackend' => '플레이어 백엔드',
@@ -4198,10 +4202,10 @@ extension on TranslationsKo {
 			'themeEditor.locked' => '테마 & 아이콘 팩으로 잠금 해제',
 			'themeEditor.savedLocked' => '저장됨 — 테마 & 아이콘 팩으로 잠금 해제',
 			'themeEditor.title' => '사용자 지정 테마',
-			'themeEditor.startFrom' => '기반 테마',
-			'themeEditor.startFromDescription' => '다른 테마의 모든 색상을 복사합니다',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => '기반 테마',
+			'themeEditor.startFromDescription' => '다른 테마의 모든 색상을 복사합니다',
 			'themeEditor.colors' => '색상',
 			'themeEditor.preview' => '미리보기',
 			'themeEditor.slots.bg' => '배경',
@@ -4712,10 +4716,10 @@ extension on TranslationsKo {
 			'profiles.plexHomeAccount' => 'Plex Home 계정',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex 계정: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 계정의 ${user}',
-			'profiles.connectionDefault' => '기본값',
-			'profiles.connectionAs' => ({required Object displayName}) => '${displayName}(으)로',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => '기본값',
+			'profiles.connectionAs' => ({required Object displayName}) => '${displayName}(으)로',
 			'profiles.makeDefault' => '기본값으로 설정',
 			'profiles.removeConnection' => '제거',
 			'profiles.profileRenamed' => '프로필 이름이 변경되었습니다.',
@@ -5226,10 +5230,10 @@ extension on TranslationsKo {
 			'liveTv.evening' => '저녁',
 			'liveTv.lateNight' => '심야 방송',
 			'liveTv.whatsOn' => '지금 방송 중',
-			'liveTv.watchChannel' => '채널 시청',
-			'liveTv.favorites' => '즐겨찾기',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => '채널 시청',
+			'liveTv.favorites' => '즐겨찾기',
 			'liveTv.reorderFavorites' => '즐겨찾기 순서 변경',
 			'liveTv.noFavoriteChannels' => '즐겨찾기 채널 없음',
 			'liveTv.noFavoriteChannelsHint' => '모든 채널을 표시한 다음 채널을 길게 눌러 즐겨찾기에 추가하세요.',
@@ -5740,10 +5744,10 @@ extension on TranslationsKo {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => '서라운드',
-			'videoSettings.audioOutputSpatial' => '공간 음향',
-			'videoSettings.audioOutputStereo' => '스테레오',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => '공간 음향',
+			'videoSettings.audioOutputStereo' => '스테레오',
 			'videoSettings.audioNormalization' => '음량 정규화',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '오디오를 PCM으로 디코딩합니다. 켜져 있는 동안 패스스루가 꺼집니다',
 			'videoSettings.on' => '켜짐',

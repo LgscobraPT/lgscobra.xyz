@@ -288,6 +288,8 @@
     "visualEffectsFull": "Всички",
     "visualEffectsReduced": "Намалени",
     "visualEffectsReducedDescription": "По-малко анимации и изображения с по-ниска резолюция",
+    "titleLooks": "Всяко заглавие в своите цветове",
+    "titleLooksDescription": "Страницата на филм, сериал или аниме взема цветовете, шрифта и настроението на заглавието",
     "hideSpoilers": "Скривай спойлери за негледани епизоди",
     "hideSpoilersDescription": "Замазвай миниатюри и описания за негледани епизоди",
     "playerBackend": "Система за възпроизвеждане",

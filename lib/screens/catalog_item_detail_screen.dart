@@ -18,6 +18,9 @@ import '../focus/locked_hub_controller.dart';
 import '../i18n/app_locale_utils.dart';
 import '../i18n/server_names.dart';
 import '../i18n/strings.g.dart';
+import '../look/title_air.dart';
+import '../look/title_light.dart';
+import '../look/title_look_scope.dart';
 import '../media/ids.dart';
 import '../media/media_hub.dart';
 import '../media/media_item.dart';
@@ -219,6 +222,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
     super.initState();
     _syncDetailCollections(widget.item);
     unawaited(_resolveMatches(widget.item));
+    _describeLook();
     unawaited(_loadDetail());
     if (isTvosRunner) unawaited(_checkYouTubeApp());
     final sources = context.read<CatalogSourcesProvider>();
@@ -255,6 +259,24 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
     _trailer.dispose();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  /// Tells the page whose colours and mood it takes, again when this [isAll]
+  /// there is to know.
+  void _describeLook({bool isAll = false}) {
+    final item = _item;
+    final still = item.backdropFor(300), poster = item.posterFor(150);
+    ImageProvider? picture(String? url) => url == null || url.isEmpty
+        ? null
+        : MediaImageHelper.serverArtworkProvider(imageUrl: url, memWidth: 300, memHeight: 300);
+    TitleLookScope.maybeOf(context)?.describe(
+      key: '$still $poster',
+      still: picture(still),
+      poster: picture(poster),
+      kind: item.genres == null && !isAll
+          ? null
+          : (genres: item.genres ?? const [], isAnime: WatchlistEntry.fromCatalogItem(item).anime),
+    );
   }
 
   void _onWatchlistChanged() {
@@ -448,6 +470,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
       }
     }
     if (!mounted) return;
+    _describeLook(isAll: true);
     _offerTrailer();
     _communityRatingsSubscription = context.read<CatalogSourcesProvider>().communityRatingsForCatalogItem(_item).listen(
       (ratings) {
@@ -1515,6 +1538,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                   // areas are baked into the content padding instead of a
                   // SafeArea around the scroll view).
                   child: Stack(
+                    clipBehavior: Clip.none,
                     children: [
                       if (backdropUrl != null)
                         Positioned(
@@ -1538,6 +1562,28 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                             ),
                           ),
                         ),
+                      if (TitleLookScope.maybeOf(context) case final scope? when backdropUrl != null) ...[
+                        Positioned(
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          height: backdropHeight + TitleLight.reachOn(MediaQuery.sizeOf(context).height),
+                          child: TitleLight(scope: scope, pictureHeight: backdropHeight),
+                        ),
+                        if (TitleAir.isWelcome(context))
+                          Positioned(
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            height: backdropHeight,
+                            child: TitleAir(
+                              scope: scope,
+                              pictureHeight: backdropHeight,
+                              scrollController: _scrollController,
+                              givesWay: _trailer.isPlaying,
+                            ),
+                          ),
+                      ],
                       // Horizontal-only SafeArea: the backdrop above stays
                       // full-bleed; only the foreground content clears the
                       // landscape notch. Vertical insets are baked into the

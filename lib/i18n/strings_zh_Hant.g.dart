@@ -384,6 +384,8 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get visualEffectsFull => '完整效果';
 	@override String get visualEffectsReduced => '簡化效果';
 	@override String get visualEffectsReducedDescription => '減少動畫並使用較低解析度的封面圖片';
+	@override String get titleLooks => '每部作品都有自己的色彩';
+	@override String get titleLooksDescription => '電影、影集或動漫的頁面會採用該作品的色彩、字體和氛圍';
 	@override String get hideSpoilers => '隱藏未觀看單集的劇透內容';
 	@override String get hideSpoilersDescription => '模糊未觀看單集的縮圖與描述';
 	@override String get playerBackend => '播放器引擎';
@@ -3929,6 +3931,8 @@ extension on TranslationsZhHant {
 			'settings.visualEffectsFull' => '完整效果',
 			'settings.visualEffectsReduced' => '簡化效果',
 			'settings.visualEffectsReducedDescription' => '減少動畫並使用較低解析度的封面圖片',
+			'settings.titleLooks' => '每部作品都有自己的色彩',
+			'settings.titleLooksDescription' => '電影、影集或動漫的頁面會採用該作品的色彩、字體和氛圍',
 			'settings.hideSpoilers' => '隱藏未觀看單集的劇透內容',
 			'settings.hideSpoilersDescription' => '模糊未觀看單集的縮圖與描述',
 			'settings.playerBackend' => '播放器引擎',
@@ -4199,10 +4203,10 @@ extension on TranslationsZhHant {
 			'themeEditor.locked' => '透過主題與圖示包解鎖',
 			'themeEditor.savedLocked' => '已儲存 — 透過主題與圖示包解鎖',
 			'themeEditor.title' => '自訂主題',
-			'themeEditor.startFrom' => '從現有主題開始',
-			'themeEditor.startFromDescription' => '從其他主題複製所有顏色',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => '從現有主題開始',
+			'themeEditor.startFromDescription' => '從其他主題複製所有顏色',
 			'themeEditor.colors' => '顏色',
 			'themeEditor.preview' => '預覽',
 			'themeEditor.slots.bg' => '背景',
@@ -4713,10 +4717,10 @@ extension on TranslationsZhHant {
 			'profiles.plexHomeAccount' => 'Plex Home 帳戶',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex 帳戶：${account}',
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 帳戶下的 ${user}',
-			'profiles.connectionDefault' => '預設',
-			'profiles.connectionAs' => ({required Object displayName}) => '以 ${displayName} 身分',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => '預設',
+			'profiles.connectionAs' => ({required Object displayName}) => '以 ${displayName} 身分',
 			'profiles.makeDefault' => '設為預設值',
 			'profiles.removeConnection' => '移除',
 			'profiles.profileRenamed' => '使用者設定檔已重新命名。',
@@ -5227,10 +5231,10 @@ extension on TranslationsZhHant {
 			'liveTv.evening' => '晚上',
 			'liveTv.lateNight' => '深夜',
 			'liveTv.whatsOn' => '正在播出',
-			'liveTv.watchChannel' => '觀看頻道',
-			'liveTv.favorites' => '最愛',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => '觀看頻道',
+			'liveTv.favorites' => '最愛',
 			'liveTv.reorderFavorites' => '重新排序最愛頻道',
 			'liveTv.noFavoriteChannels' => '沒有最愛頻道',
 			'liveTv.noFavoriteChannelsHint' => '顯示所有頻道，然後長按頻道即可將其加入最愛。',
@@ -5741,10 +5745,10 @@ extension on TranslationsZhHant {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => '環繞聲',
-			'videoSettings.audioOutputSpatial' => '空間音訊',
-			'videoSettings.audioOutputStereo' => '立體聲',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => '空間音訊',
+			'videoSettings.audioOutputStereo' => '立體聲',
 			'videoSettings.audioNormalization' => '音量標準化',
 			'videoSettings.audioNormalizationDisablesPassthrough' => '將音訊解碼為 PCM；開啟時直通關閉',
 			'videoSettings.on' => '開',

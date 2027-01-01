@@ -383,6 +383,8 @@ class _Translations$settings$de extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Vollständig';
 	@override String get visualEffectsReduced => 'Reduziert';
 	@override String get visualEffectsReducedDescription => 'Weniger Animationen und Grafiken mit niedrigerer Auflösung';
+	@override String get titleLooks => 'Jeder Titel in eigenen Farben';
+	@override String get titleLooksDescription => 'Die Seite eines Films, einer Serie oder eines Animes übernimmt Farben, Schrift und Stimmung des Titels';
 	@override String get hideSpoilers => 'Spoiler für nicht gesehene Episoden verbergen';
 	@override String get hideSpoilersDescription => 'Vorschaubilder und Beschreibungen ungesehener Episoden verwischen';
 	@override String get playerBackend => 'Wiedergabe-Engine';
@@ -3945,6 +3947,8 @@ extension on TranslationsDe {
 			'settings.visualEffectsFull' => 'Vollständig',
 			'settings.visualEffectsReduced' => 'Reduziert',
 			'settings.visualEffectsReducedDescription' => 'Weniger Animationen und Grafiken mit niedrigerer Auflösung',
+			'settings.titleLooks' => 'Jeder Titel in eigenen Farben',
+			'settings.titleLooksDescription' => 'Die Seite eines Films, einer Serie oder eines Animes übernimmt Farben, Schrift und Stimmung des Titels',
 			'settings.hideSpoilers' => 'Spoiler für nicht gesehene Episoden verbergen',
 			'settings.hideSpoilersDescription' => 'Vorschaubilder und Beschreibungen ungesehener Episoden verwischen',
 			'settings.playerBackend' => 'Wiedergabe-Engine',
@@ -4215,10 +4219,10 @@ extension on TranslationsDe {
 			'themeEditor.locked' => 'Mit dem Design- und Symbolpaket freischalten',
 			'themeEditor.savedLocked' => 'Gespeichert – wird mit dem Design- und Symbolpaket freigeschaltet',
 			'themeEditor.title' => 'Eigenes Design',
-			'themeEditor.startFrom' => 'Basierend auf',
-			'themeEditor.startFromDescription' => 'Alle Farben aus einem anderen Design übernehmen',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Basierend auf',
+			'themeEditor.startFromDescription' => 'Alle Farben aus einem anderen Design übernehmen',
 			'themeEditor.colors' => 'Farben',
 			'themeEditor.preview' => 'Vorschau',
 			'themeEditor.slots.bg' => 'Hintergrund',
@@ -4729,10 +4733,10 @@ extension on TranslationsDe {
 			'profiles.plexHomeAccount' => 'Plex Home-Konto',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-Konto: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} über ${account}',
-			'profiles.connectionDefault' => 'Standard',
-			'profiles.connectionAs' => ({required Object displayName}) => 'als ${displayName}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'Standard',
+			'profiles.connectionAs' => ({required Object displayName}) => 'als ${displayName}',
 			'profiles.makeDefault' => 'Als Standard festlegen',
 			'profiles.removeConnection' => 'Entfernen',
 			'profiles.profileRenamed' => 'Profil umbenannt.',
@@ -5243,10 +5247,10 @@ extension on TranslationsDe {
 			'liveTv.evening' => 'Abend',
 			'liveTv.lateNight' => 'Spätnacht',
 			'liveTv.whatsOn' => 'Jetzt im TV',
-			'liveTv.watchChannel' => 'Kanal ansehen',
-			'liveTv.favorites' => 'Favoriten',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Kanal ansehen',
+			'liveTv.favorites' => 'Favoriten',
 			'liveTv.reorderFavorites' => 'Favoriten sortieren',
 			'liveTv.noFavoriteChannels' => 'Keine Lieblingssender',
 			'liveTv.noFavoriteChannelsHint' => 'Zeige alle Sender an und halte dann einen Sender gedrückt, um ihn zu deinen Favoriten hinzuzufügen.',
@@ -5757,10 +5761,10 @@ extension on TranslationsDe {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Surround',
-			'videoSettings.audioOutputSpatial' => 'Räumliches Audio',
-			'videoSettings.audioOutputStereo' => 'Stereo',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Räumliches Audio',
+			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Lautstärke normalisieren',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Dekodiert Audio zu PCM; Durchleitung ist aus, solange dies aktiv ist',
 			'videoSettings.on' => 'Ein',

@@ -288,6 +288,8 @@
     "visualEffectsFull": "Fullständiga",
     "visualEffectsReduced": "Minskade",
     "visualEffectsReducedDescription": "Färre animationer och grafik med lägre upplösning",
+    "titleLooks": "Varje titel i egna färger",
+    "titleLooksDescription": "Sidan för en film, serie eller anime får titelns färger, typsnitt och stämning",
     "hideSpoilers": "Dölj spoilers för osedda avsnitt",
     "hideSpoilersDescription": "Gör miniatyrbilder och beskrivningar oskarpa för osedda avsnitt",
     "playerBackend": "Uppspelningsmotor",

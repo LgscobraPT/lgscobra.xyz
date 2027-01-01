@@ -383,6 +383,8 @@ class _Translations$settings$tr extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Tam';
 	@override String get visualEffectsReduced => 'Azaltılmış';
 	@override String get visualEffectsReducedDescription => 'Daha az animasyon ve daha düşük çözünürlüklü görseller';
+	@override String get titleLooks => 'Her yapım kendi renklerinde';
+	@override String get titleLooksDescription => 'Film, dizi veya anime sayfası yapımın renklerini, yazı tipini ve havasını alır';
 	@override String get hideSpoilers => 'İzlenmeyen Bölümler İçin Sürpriz Bozanları Gizle';
 	@override String get hideSpoilersDescription => 'İzlenmeyen bölümler için küçük resimleri ve açıklamaları bulanıklaştır';
 	@override String get playerBackend => 'Oynatıcı Altyapısı';
@@ -3945,6 +3947,8 @@ extension on TranslationsTr {
 			'settings.visualEffectsFull' => 'Tam',
 			'settings.visualEffectsReduced' => 'Azaltılmış',
 			'settings.visualEffectsReducedDescription' => 'Daha az animasyon ve daha düşük çözünürlüklü görseller',
+			'settings.titleLooks' => 'Her yapım kendi renklerinde',
+			'settings.titleLooksDescription' => 'Film, dizi veya anime sayfası yapımın renklerini, yazı tipini ve havasını alır',
 			'settings.hideSpoilers' => 'İzlenmeyen Bölümler İçin Sürpriz Bozanları Gizle',
 			'settings.hideSpoilersDescription' => 'İzlenmeyen bölümler için küçük resimleri ve açıklamaları bulanıklaştır',
 			'settings.playerBackend' => 'Oynatıcı Altyapısı',
@@ -4215,10 +4219,10 @@ extension on TranslationsTr {
 			'themeEditor.locked' => 'Tema ve Simge Paketi ile kilidi açın',
 			'themeEditor.savedLocked' => 'Kaydedildi — Tema ve Simge Paketi ile kilidi açılır',
 			'themeEditor.title' => 'Özel Tema',
-			'themeEditor.startFrom' => 'Başlangıç teması',
-			'themeEditor.startFromDescription' => 'Tüm renkleri başka bir temadan kopyalayın',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Başlangıç teması',
+			'themeEditor.startFromDescription' => 'Tüm renkleri başka bir temadan kopyalayın',
 			'themeEditor.colors' => 'Renkler',
 			'themeEditor.preview' => 'Önizleme',
 			'themeEditor.slots.bg' => 'Arka plan',
@@ -4729,10 +4733,10 @@ extension on TranslationsTr {
 			'profiles.plexHomeAccount' => 'Plex Ev hesabı',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex hesabı: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} hesabı üzerinden ${user}',
-			'profiles.connectionDefault' => 'Varsayılan',
-			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} olarak',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'Varsayılan',
+			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} olarak',
 			'profiles.makeDefault' => 'Varsayılan yap',
 			'profiles.removeConnection' => 'Kaldır',
 			'profiles.profileRenamed' => 'Profil yeniden adlandırıldı.',
@@ -5243,10 +5247,10 @@ extension on TranslationsTr {
 			'liveTv.evening' => 'Akşam',
 			'liveTv.lateNight' => 'Gece Geç Saatler',
 			'liveTv.whatsOn' => 'Şimdi Ne Var?',
-			'liveTv.watchChannel' => 'Kanalı İzle',
-			'liveTv.favorites' => 'Favoriler',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Kanalı İzle',
+			'liveTv.favorites' => 'Favoriler',
 			'liveTv.reorderFavorites' => 'Favorileri Yeniden Sırala',
 			'liveTv.noFavoriteChannels' => 'Favori kanal yok',
 			'liveTv.noFavoriteChannelsHint' => 'Tüm kanalları gösterin, ardından favorilerinize eklemek için bir kanalı basılı tutun.',
@@ -5757,10 +5761,10 @@ extension on TranslationsTr {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Çevreleyen Ses',
-			'videoSettings.audioOutputSpatial' => 'Uzamsal Ses',
-			'videoSettings.audioOutputStereo' => 'Stereo',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Uzamsal Ses',
+			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Ses Yüksekliğini Normalleştir',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Sesi PCM\'e çözer; bu açıkken doğrudan geçiş kapalıdır',
 			'videoSettings.on' => 'Açık',

@@ -52,7 +52,22 @@ class MonoPalette {
     required this.textMuted,
     required this.accent,
     this.accentFills = true,
+    this.fill,
+    this.onFill,
   });
+
+  /// The palette [tokens] were made from.
+  factory MonoPalette.of(MonoTokens tokens) => MonoPalette(
+    bg: tokens.bg,
+    surface: tokens.surface,
+    outline: tokens.outline,
+    text: tokens.text,
+    textMuted: tokens.textMuted,
+    accent: tokens.accent,
+    accentFills: tokens.accentFills,
+    fill: tokens.fill,
+    onFill: tokens.onFill,
+  );
 
   final Color bg;
   final Color surface;
@@ -68,6 +83,11 @@ class MonoPalette {
   /// buttons take [text], and the accent is left for lines and small marks.
   /// Not a colour of its own, so it follows the palette an edit started from.
   final bool accentFills;
+
+  /// Main buttons in a colour of their own, and the label on them: for the page
+  /// of a title, never for a theme someone picks, so neither is saved.
+  final Color? fill;
+  final Color? onFill;
 
   // Neutral greys tuned for crisp contrast.
   static const light = MonoPalette(
@@ -175,8 +195,8 @@ class MonoPalette {
   }
 
   /// Main buttons, and the label on them.
-  Color get action => accentFills ? accent : text;
-  Color get onAction => accentFills ? onAccent : bg;
+  Color get action => fill ?? (accentFills ? accent : text);
+  Color get onAction => onFill ?? (accentFills ? onAccent : bg);
 
   static double _contrastRatio(double a, double b) => (math.max(a, b) + 0.05) / (math.min(a, b) + 0.05);
 
@@ -202,6 +222,8 @@ class MonoPalette {
     textMuted: slot == MonoPaletteSlot.textMuted ? color : textMuted,
     accent: slot == MonoPaletteSlot.accent ? color : accent,
     accentFills: accentFills,
+    fill: fill,
+    onFill: onFill,
   );
 
   /// `{"bg": "#AARRGGBB", …}`, keyed by [MonoPaletteSlot.id], and `fills`
@@ -243,10 +265,12 @@ class MonoPalette {
       other.text == text &&
       other.textMuted == textMuted &&
       other.accent == accent &&
-      other.accentFills == accentFills;
+      other.accentFills == accentFills &&
+      other.fill == fill &&
+      other.onFill == onFill;
 
   @override
-  int get hashCode => Object.hash(bg, surface, outline, text, textMuted, accent, accentFills);
+  int get hashCode => Object.hash(bg, surface, outline, text, textMuted, accent, accentFills, fill, onFill);
 }
 
 final Map<({MonoPalette palette, TargetPlatform platform}), ThemeData> _monoThemeCache = {};
@@ -459,6 +483,8 @@ ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
         textMuted: c.textMuted,
         accent: c.accent,
         accentFills: c.accentFills,
+        fill: c.fill,
+        onFill: c.onFill,
       ),
     ],
   );

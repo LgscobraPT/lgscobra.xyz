@@ -383,6 +383,8 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Toʻliq';
 	@override String get visualEffectsReduced => 'Kamaytirilgan';
 	@override String get visualEffectsReducedDescription => 'Kamroq animatsiya va pastroq sifatli rasmlar';
+	@override String get titleLooks => 'Har bir asar oʻz ranglarida';
+	@override String get titleLooksDescription => 'Film, serial yoki anime sahifasi asarning ranglari, shrifti va kayfiyatini oladi';
 	@override String get hideSpoilers => 'Koʻrilmagan qismlar uchun spoylerlarni yashirish';
 	@override String get hideSpoilersDescription => 'Koʻrilmagan qismlar rasmlari va tavsiflarini xiralashtirish';
 	@override String get playerBackend => 'Pleyer infratuzilmasi';
@@ -3945,6 +3947,8 @@ extension on TranslationsUz {
 			'settings.visualEffectsFull' => 'Toʻliq',
 			'settings.visualEffectsReduced' => 'Kamaytirilgan',
 			'settings.visualEffectsReducedDescription' => 'Kamroq animatsiya va pastroq sifatli rasmlar',
+			'settings.titleLooks' => 'Har bir asar oʻz ranglarida',
+			'settings.titleLooksDescription' => 'Film, serial yoki anime sahifasi asarning ranglari, shrifti va kayfiyatini oladi',
 			'settings.hideSpoilers' => 'Koʻrilmagan qismlar uchun spoylerlarni yashirish',
 			'settings.hideSpoilersDescription' => 'Koʻrilmagan qismlar rasmlari va tavsiflarini xiralashtirish',
 			'settings.playerBackend' => 'Pleyer infratuzilmasi',
@@ -4215,10 +4219,10 @@ extension on TranslationsUz {
 			'themeEditor.locked' => 'Mavzu va belgilar toʻplami bilan ochiladi',
 			'themeEditor.savedLocked' => 'Saqlangan — Mavzu va belgilar toʻplami bilan ochiladi',
 			'themeEditor.title' => 'Shaxsiy mavzu',
-			'themeEditor.startFrom' => 'Asos qilib olish',
-			'themeEditor.startFromDescription' => 'Boshqa mavzudan barcha ranglarni nusxalash',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Asos qilib olish',
+			'themeEditor.startFromDescription' => 'Boshqa mavzudan barcha ranglarni nusxalash',
 			'themeEditor.colors' => 'Ranglar',
 			'themeEditor.preview' => 'Oldindan koʻrish',
 			'themeEditor.slots.bg' => 'Fon',
@@ -4729,10 +4733,10 @@ extension on TranslationsUz {
 			'profiles.plexHomeAccount' => 'Plex Home hisobi',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex hisobi: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} hisobi orqali ${user}',
-			'profiles.connectionDefault' => 'Standart',
-			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} sifatida',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'Standart',
+			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} sifatida',
 			'profiles.makeDefault' => 'Standart qilish',
 			'profiles.removeConnection' => 'Oʻchirish',
 			'profiles.profileRenamed' => 'Profil nomi oʻzgartirildi.',
@@ -5243,10 +5247,10 @@ extension on TranslationsUz {
 			'liveTv.evening' => 'Kechqurun',
 			'liveTv.lateNight' => 'Tunda',
 			'liveTv.whatsOn' => 'Hozir nima efirda?',
-			'liveTv.watchChannel' => 'Kanalni tomosha qilish',
-			'liveTv.favorites' => 'Tanlanganlar',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Kanalni tomosha qilish',
+			'liveTv.favorites' => 'Tanlanganlar',
 			'liveTv.reorderFavorites' => 'Tanlanganlarni tartiblash',
 			'liveTv.noFavoriteChannels' => 'Sevimli kanallar yoʻq',
 			'liveTv.noFavoriteChannelsHint' => 'Barcha kanallarni koʻrsating, soʻng kanalni sevimlilarga qoʻshish uchun uni bosib turing.',
@@ -5757,10 +5761,10 @@ extension on TranslationsUz {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Hajmli ovoz',
-			'videoSettings.audioOutputSpatial' => 'Fazoviy audio',
-			'videoSettings.audioOutputStereo' => 'Stereo',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Fazoviy audio',
+			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Ovoz balandligini meʼyorlashtirish',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Ovozni PCM-ga dekodlaydi; bu yoqilganda toʻgʻridan-toʻgʻri oʻtkazish oʻchiriladi',
 			'videoSettings.on' => 'Yoqilgan',

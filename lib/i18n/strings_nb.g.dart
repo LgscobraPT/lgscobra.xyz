@@ -383,6 +383,8 @@ class _Translations$settings$nb extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Full';
 	@override String get visualEffectsReduced => 'Redusert';
 	@override String get visualEffectsReducedDescription => 'Færre animasjoner og grafikk med lavere oppløsning';
+	@override String get titleLooks => 'Hver tittel i sine egne farger';
+	@override String get titleLooksDescription => 'Siden til en film, serie eller anime får tittelens farger, skrift og stemning';
 	@override String get hideSpoilers => 'Skjul spoilere for usette episoder';
 	@override String get hideSpoilersDescription => 'Slør miniatyrbilder og beskrivelser for usette episoder';
 	@override String get playerBackend => 'Avspillingsmotor';
@@ -3945,6 +3947,8 @@ extension on TranslationsNb {
 			'settings.visualEffectsFull' => 'Full',
 			'settings.visualEffectsReduced' => 'Redusert',
 			'settings.visualEffectsReducedDescription' => 'Færre animasjoner og grafikk med lavere oppløsning',
+			'settings.titleLooks' => 'Hver tittel i sine egne farger',
+			'settings.titleLooksDescription' => 'Siden til en film, serie eller anime får tittelens farger, skrift og stemning',
 			'settings.hideSpoilers' => 'Skjul spoilere for usette episoder',
 			'settings.hideSpoilersDescription' => 'Slør miniatyrbilder og beskrivelser for usette episoder',
 			'settings.playerBackend' => 'Avspillingsmotor',
@@ -4215,10 +4219,10 @@ extension on TranslationsNb {
 			'themeEditor.locked' => 'Lås opp med Tema- og ikonpakken',
 			'themeEditor.savedLocked' => 'Lagret – låses opp med Tema- og ikonpakken',
 			'themeEditor.title' => 'Egendefinert tema',
-			'themeEditor.startFrom' => 'Start fra',
-			'themeEditor.startFromDescription' => 'Kopier alle fargene fra et annet tema',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Start fra',
+			'themeEditor.startFromDescription' => 'Kopier alle fargene fra et annet tema',
 			'themeEditor.colors' => 'Farger',
 			'themeEditor.preview' => 'Forhåndsvisning',
 			'themeEditor.slots.bg' => 'Bakgrunn',
@@ -4729,10 +4733,10 @@ extension on TranslationsNb {
 			'profiles.plexHomeAccount' => 'Plex Home-konto',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-konto: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
-			'profiles.connectionDefault' => 'Standard',
-			'profiles.connectionAs' => ({required Object displayName}) => 'som ${displayName}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'Standard',
+			'profiles.connectionAs' => ({required Object displayName}) => 'som ${displayName}',
 			'profiles.makeDefault' => 'Gjør til standard',
 			'profiles.removeConnection' => 'Fjern',
 			'profiles.profileRenamed' => 'Profilen er omdøpt.',
@@ -5243,10 +5247,10 @@ extension on TranslationsNb {
 			'liveTv.evening' => 'Kveld',
 			'liveTv.lateNight' => 'Sen kveld',
 			'liveTv.whatsOn' => 'På TV nå',
-			'liveTv.watchChannel' => 'Se kanal',
-			'liveTv.favorites' => 'Favoritter',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Se kanal',
+			'liveTv.favorites' => 'Favoritter',
 			'liveTv.reorderFavorites' => 'Endre rekkefølge på favoritter',
 			'liveTv.noFavoriteChannels' => 'Ingen favorittkanaler',
 			'liveTv.noFavoriteChannelsHint' => 'Vis alle kanaler, og trykk deretter lenge på en kanal for å legge den til i favorittene dine.',
@@ -5757,10 +5761,10 @@ extension on TranslationsNb {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Surround',
-			'videoSettings.audioOutputSpatial' => 'Romlig lyd',
-			'videoSettings.audioOutputStereo' => 'Stereo',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Romlig lyd',
+			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Normaliser lydstyrke',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Dekoder lyd til PCM; direkte lydutgang er av mens dette er på',
 			'videoSettings.on' => 'På',

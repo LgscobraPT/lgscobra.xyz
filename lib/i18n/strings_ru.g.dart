@@ -383,6 +383,8 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Полные';
 	@override String get visualEffectsReduced => 'Уменьшенные';
 	@override String get visualEffectsReducedDescription => 'Меньше анимаций и графика с более низким разрешением';
+	@override String get titleLooks => 'У каждого названия свои цвета';
+	@override String get titleLooksDescription => 'Страница фильма, сериала или аниме берёт цвета, шрифт и настроение у самого произведения';
 	@override String get hideSpoilers => 'Скрыть спойлеры непросмотренных эпизодов';
 	@override String get hideSpoilersDescription => 'Размывать миниатюры и описания непросмотренных серий';
 	@override String get playerBackend => 'Бэкенд плеера';
@@ -3979,6 +3981,8 @@ extension on TranslationsRu {
 			'settings.visualEffectsFull' => 'Полные',
 			'settings.visualEffectsReduced' => 'Уменьшенные',
 			'settings.visualEffectsReducedDescription' => 'Меньше анимаций и графика с более низким разрешением',
+			'settings.titleLooks' => 'У каждого названия свои цвета',
+			'settings.titleLooksDescription' => 'Страница фильма, сериала или аниме берёт цвета, шрифт и настроение у самого произведения',
 			'settings.hideSpoilers' => 'Скрыть спойлеры непросмотренных эпизодов',
 			'settings.hideSpoilersDescription' => 'Размывать миниатюры и описания непросмотренных серий',
 			'settings.playerBackend' => 'Бэкенд плеера',
@@ -4249,10 +4253,10 @@ extension on TranslationsRu {
 			'themeEditor.locked' => 'Доступно с набором тем и значков',
 			'themeEditor.savedLocked' => 'Сохранено — станет доступно с набором тем и значков',
 			'themeEditor.title' => 'Своя тема',
-			'themeEditor.startFrom' => 'Взять за основу',
-			'themeEditor.startFromDescription' => 'Скопировать все цвета из другой темы',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Взять за основу',
+			'themeEditor.startFromDescription' => 'Скопировать все цвета из другой темы',
 			'themeEditor.colors' => 'Цвета',
 			'themeEditor.preview' => 'Предпросмотр',
 			'themeEditor.slots.bg' => 'Фон',
@@ -4763,10 +4767,10 @@ extension on TranslationsRu {
 			'profiles.plexHomeAccount' => 'Аккаунт Plex Home',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Аккаунт Plex: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} через ${account}',
-			'profiles.connectionDefault' => 'По умолчанию',
-			'profiles.connectionAs' => ({required Object displayName}) => 'как ${displayName}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'По умолчанию',
+			'profiles.connectionAs' => ({required Object displayName}) => 'как ${displayName}',
 			'profiles.makeDefault' => 'Сделать по умолчанию',
 			'profiles.removeConnection' => 'Удалить',
 			'profiles.profileRenamed' => 'Профиль переименован.',
@@ -5277,10 +5281,10 @@ extension on TranslationsRu {
 			'liveTv.evening' => 'Вечер',
 			'liveTv.lateNight' => 'Поздний вечер',
 			'liveTv.whatsOn' => 'Что идёт',
-			'liveTv.watchChannel' => 'Смотреть канал',
-			'liveTv.favorites' => 'Избранное',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Смотреть канал',
+			'liveTv.favorites' => 'Избранное',
 			'liveTv.reorderFavorites' => 'Изменить порядок избранного',
 			'liveTv.noFavoriteChannels' => 'Нет избранных каналов',
 			'liveTv.noFavoriteChannelsHint' => 'Покажите все каналы, затем нажмите и удерживайте канал, чтобы добавить его в избранное.',
@@ -5791,10 +5795,10 @@ extension on TranslationsRu {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Объёмный звук',
-			'videoSettings.audioOutputSpatial' => 'Пространственное аудио',
-			'videoSettings.audioOutputStereo' => 'Стерео',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Пространственное аудио',
+			'videoSettings.audioOutputStereo' => 'Стерео',
 			'videoSettings.audioNormalization' => 'Нормализация громкости',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Декодирует аудио в PCM; сквозной вывод отключён, пока эта опция включена',
 			'videoSettings.on' => 'Вкл.',

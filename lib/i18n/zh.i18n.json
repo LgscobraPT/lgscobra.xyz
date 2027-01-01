@@ -288,6 +288,8 @@
     "visualEffectsFull": "完整效果",
     "visualEffectsReduced": "简化",
     "visualEffectsReducedDescription": "减少动画并使用较低分辨率的封面图片",
+    "titleLooks": "每部作品都有自己的色彩",
+    "titleLooksDescription": "电影、剧集或动漫的页面会采用该作品的色彩、字体和氛围",
     "hideSpoilers": "隐藏未看剧集的剧透内容",
     "hideSpoilersDescription": "模糊未观看剧集的缩略图和描述",
     "playerBackend": "播放器引擎",

@@ -383,6 +383,8 @@ class _Translations$settings$bg extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Всички';
 	@override String get visualEffectsReduced => 'Намалени';
 	@override String get visualEffectsReducedDescription => 'По-малко анимации и изображения с по-ниска резолюция';
+	@override String get titleLooks => 'Всяко заглавие в своите цветове';
+	@override String get titleLooksDescription => 'Страницата на филм, сериал или аниме взема цветовете, шрифта и настроението на заглавието';
 	@override String get hideSpoilers => 'Скривай спойлери за негледани епизоди';
 	@override String get hideSpoilersDescription => 'Замазвай миниатюри и описания за негледани епизоди';
 	@override String get playerBackend => 'Система за възпроизвеждане';
@@ -3945,6 +3947,8 @@ extension on TranslationsBg {
 			'settings.visualEffectsFull' => 'Всички',
 			'settings.visualEffectsReduced' => 'Намалени',
 			'settings.visualEffectsReducedDescription' => 'По-малко анимации и изображения с по-ниска резолюция',
+			'settings.titleLooks' => 'Всяко заглавие в своите цветове',
+			'settings.titleLooksDescription' => 'Страницата на филм, сериал или аниме взема цветовете, шрифта и настроението на заглавието',
 			'settings.hideSpoilers' => 'Скривай спойлери за негледани епизоди',
 			'settings.hideSpoilersDescription' => 'Замазвай миниатюри и описания за негледани епизоди',
 			'settings.playerBackend' => 'Система за възпроизвеждане',
@@ -4215,10 +4219,10 @@ extension on TranslationsBg {
 			'themeEditor.locked' => 'Отключва се с пакета с теми и икони',
 			'themeEditor.savedLocked' => 'Запазена — отключва се с пакета с теми и икони',
 			'themeEditor.title' => 'Персонализирана тема',
-			'themeEditor.startFrom' => 'Започни от',
-			'themeEditor.startFromDescription' => 'Копирай всички цветове от друга тема',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Започни от',
+			'themeEditor.startFromDescription' => 'Копирай всички цветове от друга тема',
 			'themeEditor.colors' => 'Цветове',
 			'themeEditor.preview' => 'Визуализация',
 			'themeEditor.slots.bg' => 'Фон',
@@ -4729,10 +4733,10 @@ extension on TranslationsBg {
 			'profiles.plexHomeAccount' => 'Plex Home акаунт',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex акаунт: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} през ${account}',
-			'profiles.connectionDefault' => 'По подразбиране',
-			'profiles.connectionAs' => ({required Object displayName}) => 'като ${displayName}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'По подразбиране',
+			'profiles.connectionAs' => ({required Object displayName}) => 'като ${displayName}',
 			'profiles.makeDefault' => 'Направи по подразбиране',
 			'profiles.removeConnection' => 'Премахни',
 			'profiles.profileRenamed' => 'Профилът е преименуван.',
@@ -5243,10 +5247,10 @@ extension on TranslationsBg {
 			'liveTv.evening' => 'Вечер',
 			'liveTv.lateNight' => 'Късно вечер',
 			'liveTv.whatsOn' => 'Какво дават',
-			'liveTv.watchChannel' => 'Гледай канал',
-			'liveTv.favorites' => 'Любими',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Гледай канал',
+			'liveTv.favorites' => 'Любими',
 			'liveTv.reorderFavorites' => 'Пренареди любимите',
 			'liveTv.noFavoriteChannels' => 'Няма любими канали',
 			'liveTv.noFavoriteChannelsHint' => 'Покажете всички канали, след което натиснете и задръжте канал, за да го добавите към любимите си.',
@@ -5757,10 +5761,10 @@ extension on TranslationsBg {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Съраунд',
-			'videoSettings.audioOutputSpatial' => 'Пространствено аудио',
-			'videoSettings.audioOutputStereo' => 'Стерео',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Пространствено аудио',
+			'videoSettings.audioOutputStereo' => 'Стерео',
 			'videoSettings.audioNormalization' => 'Нормализиране на силата на звука',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'Декодира аудиото до PCM; директното предаване е изключено, докато това е включено',
 			'videoSettings.on' => 'Вкл.',

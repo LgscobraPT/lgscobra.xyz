@@ -58,8 +58,11 @@ extension Aurora on MonoTokens {
       : _shade(0.32).withValues(alpha: 0.36);
 
   /// Fill of the main button on a page, and its label.
-  LinearGradient get action => accentFills || _isMonochrome ? aurora : LinearGradient(colors: [text, text]);
-  Color get onAction => accentFills || _isMonochrome ? onAurora : bg;
+  LinearGradient get action => switch (fill) {
+    final fill? => LinearGradient(colors: [fill, fill]),
+    null => accentFills || _isMonochrome ? aurora : LinearGradient(colors: [text, text]),
+  };
+  Color get onAction => onFill ?? (accentFills || _isMonochrome ? onAurora : bg);
 }
 
 /// The theme colour falling from the top of the page into the background.

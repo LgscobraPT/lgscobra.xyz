@@ -383,6 +383,8 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get visualEffectsFull => 'Teljes';
 	@override String get visualEffectsReduced => 'Csökkentett';
 	@override String get visualEffectsReducedDescription => 'Kevesebb animáció és alacsonyabb felbontású képek';
+	@override String get titleLooks => 'Minden cím a saját színeiben';
+	@override String get titleLooksDescription => 'A film, sorozat vagy anime oldala a cím színeit, betűit és hangulatát veszi fel';
 	@override String get hideSpoilers => 'Spoilerek elrejtése a nem látott epizódoknál';
 	@override String get hideSpoilersDescription => 'Bélyegképek és leírások elhomályosítása a még meg nem nézett epizódoknál';
 	@override String get playerBackend => 'Lejátszómotor';
@@ -3945,6 +3947,8 @@ extension on TranslationsHu {
 			'settings.visualEffectsFull' => 'Teljes',
 			'settings.visualEffectsReduced' => 'Csökkentett',
 			'settings.visualEffectsReducedDescription' => 'Kevesebb animáció és alacsonyabb felbontású képek',
+			'settings.titleLooks' => 'Minden cím a saját színeiben',
+			'settings.titleLooksDescription' => 'A film, sorozat vagy anime oldala a cím színeit, betűit és hangulatát veszi fel',
 			'settings.hideSpoilers' => 'Spoilerek elrejtése a nem látott epizódoknál',
 			'settings.hideSpoilersDescription' => 'Bélyegképek és leírások elhomályosítása a még meg nem nézett epizódoknál',
 			'settings.playerBackend' => 'Lejátszómotor',
@@ -4215,10 +4219,10 @@ extension on TranslationsHu {
 			'themeEditor.locked' => 'A Téma- és ikoncsomaggal oldható fel',
 			'themeEditor.savedLocked' => 'Mentve — a Téma- és ikoncsomaggal oldható fel',
 			'themeEditor.title' => 'Egyéni téma',
-			'themeEditor.startFrom' => 'Kiindulási téma',
-			'themeEditor.startFromDescription' => 'Az összes szín átmásolása egy másik témából',
 			_ => null,
 		} ?? switch (path) {
+			'themeEditor.startFrom' => 'Kiindulási téma',
+			'themeEditor.startFromDescription' => 'Az összes szín átmásolása egy másik témából',
 			'themeEditor.colors' => 'Színek',
 			'themeEditor.preview' => 'Előnézet',
 			'themeEditor.slots.bg' => 'Háttér',
@@ -4729,10 +4733,10 @@ extension on TranslationsHu {
 			'profiles.plexHomeAccount' => 'Plex Home-fiók',
 			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-fiók: ${account}',
 			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} fiókján keresztül: ${user}',
-			'profiles.connectionDefault' => 'Alapértelmezett',
-			'profiles.connectionAs' => ({required Object displayName}) => 'mint ${displayName}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.connectionDefault' => 'Alapértelmezett',
+			'profiles.connectionAs' => ({required Object displayName}) => 'mint ${displayName}',
 			'profiles.makeDefault' => 'Beállítás alapértelmezettként',
 			'profiles.removeConnection' => 'Eltávolítás',
 			'profiles.profileRenamed' => 'Profil átnevezve.',
@@ -5243,10 +5247,10 @@ extension on TranslationsHu {
 			'liveTv.evening' => 'Este',
 			'liveTv.lateNight' => 'Éjszaka',
 			'liveTv.whatsOn' => 'Mi megy most?',
-			'liveTv.watchChannel' => 'Csatorna nézése',
-			'liveTv.favorites' => 'Kedvencek',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.watchChannel' => 'Csatorna nézése',
+			'liveTv.favorites' => 'Kedvencek',
 			'liveTv.reorderFavorites' => 'Kedvencek rendezése',
 			'liveTv.noFavoriteChannels' => 'Nincsenek kedvenc csatornák',
 			'liveTv.noFavoriteChannelsHint' => 'Jelenítsd meg az összes csatornát, majd hosszan nyomj meg egy csatornát, hogy hozzáadd a kedvenceidhez.',
@@ -5757,10 +5761,10 @@ extension on TranslationsHu {
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
 			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
 			'videoSettings.audioOutputSurround' => 'Térhatású',
-			'videoSettings.audioOutputSpatial' => 'Térbeli hang',
-			'videoSettings.audioOutputStereo' => 'Sztereó',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputSpatial' => 'Térbeli hang',
+			'videoSettings.audioOutputStereo' => 'Sztereó',
 			'videoSettings.audioNormalization' => 'Hangerő normalizálása',
 			'videoSettings.audioNormalizationDisablesPassthrough' => 'PCM-mé dekódolja a hangot; a passthrough ki van kapcsolva, amíg ez be van kapcsolva',
 			'videoSettings.on' => 'Be',
