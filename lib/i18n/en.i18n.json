@@ -3419,6 +3419,15 @@
       "how": "Watch something on Christmas Day."
     }
   },
+  "screensaver": {
+    "title": "Screensaver",
+    "off": "Off",
+    "after": "After ${minutes} min without a touch",
+    "start": "Start it now",
+    "startHint": "Scenes from your library and the time. The screen stays on until you touch something.",
+    "youSaw": "You were just looking at",
+    "pressOk": "Press OK to see this title"
+  },
   "opening": {
     "title": "Opening",
     "withSound": "With sound",

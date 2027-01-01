@@ -5,6 +5,23 @@ import 'package:plezy/screens/video_player/wakelock_controller.dart';
 
 void main() {
   group('WakelockController', () {
+    test('knows whether something else keeps the screen on', () async {
+      final film = WakelockController(platformToggle: (_) async {});
+      final own = WakelockController(platformToggle: (_) async {});
+      expect(WakelockController.isHeld(), isFalse);
+
+      await own.setEnabled(true);
+      expect(WakelockController.isHeld(), isTrue);
+      expect(WakelockController.isHeld(except: own), isFalse);
+
+      await film.setEnabled(true);
+      expect(WakelockController.isHeld(except: own), isTrue);
+
+      await film.setEnabled(false);
+      await own.setEnabled(false);
+      expect(WakelockController.isHeld(), isFalse);
+    });
+
     test('drains enable then disable without overlapping platform work', () async {
       final platform = _ControlledPlatformToggle();
       final controller = WakelockController(platformToggle: platform.call);

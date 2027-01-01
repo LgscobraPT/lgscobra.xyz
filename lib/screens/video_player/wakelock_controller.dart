@@ -11,6 +11,12 @@ class WakelockController {
 
   final WakelockPlatformToggle _platformToggle;
 
+  static final Set<WakelockController> _holding = {};
+
+  /// Whether something keeps the screen on: a film or a clip that plays.
+  /// [except] does not count.
+  static bool isHeld({WakelockController? except}) => _holding.any((controller) => controller != except);
+
   Future<void> _tail = Future<void>.value();
   bool? _effectiveEnabled;
   bool _desiredEnabled = false;
@@ -22,6 +28,7 @@ class WakelockController {
   /// the same value can therefore be retried by a later explicit request.
   Future<void> setEnabled(bool enabled) {
     _desiredEnabled = enabled;
+    enabled ? _holding.add(this) : _holding.remove(this);
     final operation = _tail.then((_) => _reconcile());
     _tail = operation;
     return operation;

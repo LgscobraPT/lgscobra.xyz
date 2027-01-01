@@ -3366,6 +3366,15 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Pauseskærm",
+    "off": "Fra",
+    "after": "Efter ${minutes} min. uden berøring",
+    "start": "Start nu",
+    "startHint": "Scener fra dit bibliotek og klokken. Skærmen er tændt, indtil du rører ved noget.",
+    "youSaw": "Du så lige",
+    "pressOk": "Tryk på OK for at se titlen"
+  },
   "opening": {
     "title": "Åbning",
     "withSound": "Med lyd",

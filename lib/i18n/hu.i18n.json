@@ -3366,6 +3366,15 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Képernyővédő",
+    "off": "Ki",
+    "after": "${minutes} perc érintés nélkül",
+    "start": "Indítás most",
+    "startHint": "Jelenetek a könyvtáradból és az idő. A képernyő bekapcsolva marad, amíg hozzá nem érsz valamihez.",
+    "youSaw": "Az előbb ezt láttad",
+    "pressOk": "Nyomd meg az OK gombot a cím megnyitásához"
+  },
   "opening": {
     "title": "Nyitóanimáció",
     "withSound": "Hanggal",

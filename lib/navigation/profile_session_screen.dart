@@ -38,6 +38,7 @@ import '../providers/trackers_provider.dart';
 import '../providers/watch_state_store.dart';
 import '../database/app_database.dart';
 import '../screens/main_screen.dart';
+import '../screensaver/screensaver.dart';
 import '../screens/video_player_screen.dart';
 import '../search/recent_searches.dart';
 import '../services/jellyfin_client.dart';
@@ -573,7 +574,7 @@ class _ProfileSessionNavigatorState extends State<_ProfileSessionNavigator> {
         PopScope(
           canPop: false,
           onPopInvokedWithResult: (didPop, _) {
-            if (didPop) return;
+            if (didPop || Screensaver.wake()) return;
             unawaited(_navigatorKey.currentState?.maybePop());
           },
           child: MultiProvider(
@@ -588,22 +589,25 @@ class _ProfileSessionNavigatorState extends State<_ProfileSessionNavigator> {
             child: SettingsShortcut(
               navigatorKey: _navigatorKey,
               settingsRoutes: _settingsRouteTracker,
-              child: Stack(
-                children: [
-                  Navigator(
-                    key: _navigatorKey,
-                    observers: [
-                      _routeObserver,
-                      _musicRouteObserver,
-                      _settingsRouteTracker,
-                      BackKeySuppressorObserver(),
-                    ],
-                    onGenerateRoute: _onGenerateRoute,
-                  ),
-                  const Positioned.fill(child: MusicMiniPlayerOverlay()),
-                  Positioned.fill(child: HandoffNotice(navigator: _navigatorKey)),
-                  Positioned.fill(child: BadgeNotice(navigator: _navigatorKey)),
-                ],
+              child: Screensaver(
+                navigator: _navigatorKey,
+                child: Stack(
+                  children: [
+                    Navigator(
+                      key: _navigatorKey,
+                      observers: [
+                        _routeObserver,
+                        _musicRouteObserver,
+                        _settingsRouteTracker,
+                        BackKeySuppressorObserver(),
+                      ],
+                      onGenerateRoute: _onGenerateRoute,
+                    ),
+                    const Positioned.fill(child: MusicMiniPlayerOverlay()),
+                    Positioned.fill(child: HandoffNotice(navigator: _navigatorKey)),
+                    Positioned.fill(child: BadgeNotice(navigator: _navigatorKey)),
+                  ],
+                ),
               ),
             ),
           ),

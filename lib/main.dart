@@ -36,6 +36,7 @@ import 'mixins/mounted_set_state_mixin.dart';
 import 'theme/mono_theme.dart';
 import 'profiles/plex_home_service.dart';
 import 'screens/auth_screen.dart';
+import 'screensaver/screensaver.dart';
 import 'screens/profile/pin_screen.dart';
 import 'screens/profile/profile_switch_screen.dart';
 import 'services/storage_service.dart';
@@ -2016,6 +2017,7 @@ class _AppShell extends StatelessWidget {
               return Listener(
                 onPointerDown: (event) {
                   if ((event.buttons & kBackMouseButton) != 0) {
+                    if (Screensaver.wake()) return;
                     unawaited(() async {
                       final rootNavigator = rootNavigatorKey.currentState;
                       if (rootNavigator?.canPop() ?? false) {

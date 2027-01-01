@@ -3366,6 +3366,15 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Ekran qoruyucusu",
+    "off": "Söndürülüb",
+    "after": "${minutes} dəq toxunulmadıqda",
+    "start": "İndi başlat",
+    "startHint": "Kitabxanandan səhnələr və saat. Nəyəsə toxunana qədər ekran açıq qalır.",
+    "youSaw": "Bayaq gördüyün",
+    "pressOk": "Bu başlığı görmək üçün OK düyməsini bas"
+  },
   "opening": {
     "title": "Açılış",
     "withSound": "Səsli",

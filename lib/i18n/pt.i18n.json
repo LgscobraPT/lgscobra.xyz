@@ -3419,6 +3419,15 @@
       "how": "Assistir a algo no dia de Natal."
     }
   },
+  "screensaver": {
+    "title": "Protetor de tela",
+    "off": "Desligado",
+    "after": "Após ${minutes} min sem mexer",
+    "start": "Começar agora",
+    "startHint": "Cenas da sua biblioteca e as horas. A tela fica ligada até você mexer em algo.",
+    "youSaw": "Acabou de passar na tela",
+    "pressOk": "Aperte OK para ver este título"
+  },
   "opening": {
     "title": "Abertura",
     "withSound": "Com som",

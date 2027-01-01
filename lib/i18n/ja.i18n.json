@@ -3366,6 +3366,15 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "スクリーンセーバー",
+    "off": "オフ",
+    "after": "${minutes}分間操作がないとき",
+    "start": "今すぐ開始",
+    "startHint": "ライブラリのシーンと時刻を表示します。何か操作するまで画面は消えません。",
+    "youSaw": "さっき映っていた作品",
+    "pressOk": "OKを押すとこの作品を表示"
+  },
   "opening": {
     "title": "オープニング",
     "withSound": "音声あり",

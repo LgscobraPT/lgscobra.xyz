@@ -3366,6 +3366,15 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Salvaschermo",
+    "off": "Disattivato",
+    "after": "Dopo ${minutes} min senza toccare nulla",
+    "start": "Avvia ora",
+    "startHint": "Scene dalla tua libreria e l'ora. Lo schermo resta acceso finché non tocchi qualcosa.",
+    "youSaw": "Appena passato sullo schermo",
+    "pressOk": "Premi OK per vedere questo titolo"
+  },
   "opening": {
     "title": "Apertura",
     "withSound": "Con audio",

@@ -70,6 +70,7 @@ import '../utils/log_redaction_manager.dart';
 import '../utils/external_ids.dart';
 import '../utils/media_server_http_client.dart';
 import '../utils/resolution_label.dart';
+import '../screensaver/scene_pool.dart';
 import '../utils/search_relevance.dart';
 import '../utils/track_label_builder.dart';
 import '../exceptions/media_server_exceptions.dart';
@@ -122,6 +123,7 @@ part 'jellyfin_client/parts/intro_sound.dart';
 part 'jellyfin_client/parts/shelves.dart';
 part 'jellyfin_client/parts/series_progress.dart';
 part 'jellyfin_client/parts/time_pick.dart';
+part 'jellyfin_client/parts/random_titles.dart';
 part 'jellyfin_client/parts/search_titles.dart';
 part 'jellyfin_client/parts/year_review.dart';
 part 'jellyfin_client/parts/account_preferences.dart';
@@ -317,6 +319,7 @@ class JellyfinClient
         _JellyfinShelfMethods,
         _JellyfinYearReviewMethods,
         _JellyfinTimePickMethods,
+        _JellyfinRandomTitlesMethods,
         _JellyfinSearchMethods,
         _JellyfinSeriesProgressMethods,
         _JellyfinAccountPreferencesMethods,
