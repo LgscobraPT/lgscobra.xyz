@@ -102,6 +102,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$da swipe = _Translations$swipe$da._(_root);
 	@override late final _Translations$finishLine$da finishLine = _Translations$finishLine$da._(_root);
 	@override late final _Translations$people$da people = _Translations$people$da._(_root);
+	@override late final _Translations$screensaver$da screensaver = _Translations$screensaver$da._(_root);
 	@override late final _Translations$opening$da opening = _Translations$opening$da._(_root);
 }
 
@@ -2692,6 +2693,22 @@ class _Translations$people$da extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$da banner = _Translations$people$banner$da._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$da extends Translations$screensaver$en {
+	_Translations$screensaver$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pauseskærm';
+	@override String get off => 'Fra';
+	@override String after({required Object minutes}) => 'Efter ${minutes} min. uden berøring';
+	@override String get start => 'Start nu';
+	@override String get startHint => 'Scener fra dit bibliotek og klokken. Skærmen er tændt, indtil du rører ved noget.';
+	@override String get youSaw => 'Du så lige';
+	@override String get pressOk => 'Tryk på OK for at se titlen';
 }
 
 // Path: opening
@@ -6173,6 +6190,13 @@ extension on TranslationsDa {
 			'people.banner.noScenes' => 'Der kan ikke laves scener af denne titel.',
 			'people.banner.other' => 'Vælg en anden titel',
 			'people.banner.from' => ({required Object title}) => 'Scene fra ${title}',
+			'screensaver.title' => 'Pauseskærm',
+			'screensaver.off' => 'Fra',
+			'screensaver.after' => ({required Object minutes}) => 'Efter ${minutes} min. uden berøring',
+			'screensaver.start' => 'Start nu',
+			'screensaver.startHint' => 'Scener fra dit bibliotek og klokken. Skærmen er tændt, indtil du rører ved noget.',
+			'screensaver.youSaw' => 'Du så lige',
+			'screensaver.pressOk' => 'Tryk på OK for at se titlen',
 			'opening.title' => 'Åbning',
 			'opening.withSound' => 'Med lyd',
 			'opening.silent' => 'Uden lyd',

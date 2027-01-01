@@ -102,6 +102,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$tr swipe = _Translations$swipe$tr._(_root);
 	@override late final _Translations$finishLine$tr finishLine = _Translations$finishLine$tr._(_root);
 	@override late final _Translations$people$tr people = _Translations$people$tr._(_root);
+	@override late final _Translations$screensaver$tr screensaver = _Translations$screensaver$tr._(_root);
 	@override late final _Translations$opening$tr opening = _Translations$opening$tr._(_root);
 }
 
@@ -2692,6 +2693,22 @@ class _Translations$people$tr extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$tr banner = _Translations$people$banner$tr._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$tr extends Translations$screensaver$en {
+	_Translations$screensaver$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ekran koruyucu';
+	@override String get off => 'Kapalı';
+	@override String after({required Object minutes}) => '${minutes} dk dokunulmazsa';
+	@override String get start => 'Şimdi başlat';
+	@override String get startHint => 'Kitaplığından sahneler ve saat. Bir şeye dokunana kadar ekran açık kalır.';
+	@override String get youSaw => 'Az önce gördüğün';
+	@override String get pressOk => 'Bu yapımı görmek için OK\'a bas';
 }
 
 // Path: opening
@@ -6173,6 +6190,13 @@ extension on TranslationsTr {
 			'people.banner.noScenes' => 'Bu yapımdan sahne oluşturulamıyor.',
 			'people.banner.other' => 'Başka bir yapım seç',
 			'people.banner.from' => ({required Object title}) => 'Sahne: ${title}',
+			'screensaver.title' => 'Ekran koruyucu',
+			'screensaver.off' => 'Kapalı',
+			'screensaver.after' => ({required Object minutes}) => '${minutes} dk dokunulmazsa',
+			'screensaver.start' => 'Şimdi başlat',
+			'screensaver.startHint' => 'Kitaplığından sahneler ve saat. Bir şeye dokunana kadar ekran açık kalır.',
+			'screensaver.youSaw' => 'Az önce gördüğün',
+			'screensaver.pressOk' => 'Bu yapımı görmek için OK\'a bas',
 			'opening.title' => 'Açılış',
 			'opening.withSound' => 'Sesli',
 			'opening.silent' => 'Sessiz',

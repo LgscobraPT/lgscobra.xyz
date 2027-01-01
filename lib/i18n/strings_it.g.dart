@@ -102,6 +102,7 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$it swipe = _Translations$swipe$it._(_root);
 	@override late final _Translations$finishLine$it finishLine = _Translations$finishLine$it._(_root);
 	@override late final _Translations$people$it people = _Translations$people$it._(_root);
+	@override late final _Translations$screensaver$it screensaver = _Translations$screensaver$it._(_root);
 	@override late final _Translations$opening$it opening = _Translations$opening$it._(_root);
 }
 
@@ -2692,6 +2693,22 @@ class _Translations$people$it extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$it banner = _Translations$people$banner$it._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$it extends Translations$screensaver$en {
+	_Translations$screensaver$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Salvaschermo';
+	@override String get off => 'Disattivato';
+	@override String after({required Object minutes}) => 'Dopo ${minutes} min senza toccare nulla';
+	@override String get start => 'Avvia ora';
+	@override String get startHint => 'Scene dalla tua libreria e l\'ora. Lo schermo resta acceso finché non tocchi qualcosa.';
+	@override String get youSaw => 'Appena passato sullo schermo';
+	@override String get pressOk => 'Premi OK per vedere questo titolo';
 }
 
 // Path: opening
@@ -6173,6 +6190,13 @@ extension on TranslationsIt {
 			'people.banner.noScenes' => 'Non è possibile creare scene da questo titolo.',
 			'people.banner.other' => 'Scegli un altro titolo',
 			'people.banner.from' => ({required Object title}) => 'Scena da ${title}',
+			'screensaver.title' => 'Salvaschermo',
+			'screensaver.off' => 'Disattivato',
+			'screensaver.after' => ({required Object minutes}) => 'Dopo ${minutes} min senza toccare nulla',
+			'screensaver.start' => 'Avvia ora',
+			'screensaver.startHint' => 'Scene dalla tua libreria e l\'ora. Lo schermo resta acceso finché non tocchi qualcosa.',
+			'screensaver.youSaw' => 'Appena passato sullo schermo',
+			'screensaver.pressOk' => 'Premi OK per vedere questo titolo',
 			'opening.title' => 'Apertura',
 			'opening.withSound' => 'Con audio',
 			'opening.silent' => 'Senza audio',

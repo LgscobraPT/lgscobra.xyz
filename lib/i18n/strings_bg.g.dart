@@ -102,6 +102,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$bg swipe = _Translations$swipe$bg._(_root);
 	@override late final _Translations$finishLine$bg finishLine = _Translations$finishLine$bg._(_root);
 	@override late final _Translations$people$bg people = _Translations$people$bg._(_root);
+	@override late final _Translations$screensaver$bg screensaver = _Translations$screensaver$bg._(_root);
 	@override late final _Translations$opening$bg opening = _Translations$opening$bg._(_root);
 }
 
@@ -2692,6 +2693,22 @@ class _Translations$people$bg extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$bg banner = _Translations$people$banner$bg._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$bg extends Translations$screensaver$en {
+	_Translations$screensaver$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Скрийнсейвър';
+	@override String get off => 'Изключен';
+	@override String after({required Object minutes}) => 'След ${minutes} мин без докосване';
+	@override String get start => 'Стартирай сега';
+	@override String get startHint => 'Сцени от твоята библиотека и часът. Екранът остава включен, докато не докоснеш нещо.';
+	@override String get youSaw => 'Току-що гледаше';
+	@override String get pressOk => 'Натисни OK, за да видиш заглавието';
 }
 
 // Path: opening
@@ -6173,6 +6190,13 @@ extension on TranslationsBg {
 			'people.banner.noScenes' => 'От това заглавие не могат да се направят сцени.',
 			'people.banner.other' => 'Избери друго заглавие',
 			'people.banner.from' => ({required Object title}) => 'Сцена от ${title}',
+			'screensaver.title' => 'Скрийнсейвър',
+			'screensaver.off' => 'Изключен',
+			'screensaver.after' => ({required Object minutes}) => 'След ${minutes} мин без докосване',
+			'screensaver.start' => 'Стартирай сега',
+			'screensaver.startHint' => 'Сцени от твоята библиотека и часът. Екранът остава включен, докато не докоснеш нещо.',
+			'screensaver.youSaw' => 'Току-що гледаше',
+			'screensaver.pressOk' => 'Натисни OK, за да видиш заглавието',
 			'opening.title' => 'Начална анимация',
 			'opening.withSound' => 'Със звук',
 			'opening.silent' => 'Без звук',

@@ -3364,6 +3364,15 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "화면 보호기",
+    "off": "끔",
+    "after": "${minutes}분 동안 조작이 없을 때",
+    "start": "지금 시작",
+    "startHint": "라이브러리의 장면과 시간을 보여줍니다. 무언가를 누를 때까지 화면이 켜져 있습니다.",
+    "youSaw": "방금 보던 작품",
+    "pressOk": "OK를 눌러 이 작품 보기"
+  },
   "opening": {
     "title": "오프닝",
     "withSound": "소리 켬",

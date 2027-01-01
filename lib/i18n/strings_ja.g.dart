@@ -102,6 +102,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$ja swipe = _Translations$swipe$ja._(_root);
 	@override late final _Translations$finishLine$ja finishLine = _Translations$finishLine$ja._(_root);
 	@override late final _Translations$people$ja people = _Translations$people$ja._(_root);
+	@override late final _Translations$screensaver$ja screensaver = _Translations$screensaver$ja._(_root);
 	@override late final _Translations$opening$ja opening = _Translations$opening$ja._(_root);
 }
 
@@ -2677,6 +2678,22 @@ class _Translations$people$ja extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$ja banner = _Translations$people$banner$ja._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$ja extends Translations$screensaver$en {
+	_Translations$screensaver$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'スクリーンセーバー';
+	@override String get off => 'オフ';
+	@override String after({required Object minutes}) => '${minutes}分間操作がないとき';
+	@override String get start => '今すぐ開始';
+	@override String get startHint => 'ライブラリのシーンと時刻を表示します。何か操作するまで画面は消えません。';
+	@override String get youSaw => 'さっき映っていた作品';
+	@override String get pressOk => 'OKを押すとこの作品を表示';
 }
 
 // Path: opening
@@ -6156,6 +6173,13 @@ extension on TranslationsJa {
 			'people.banner.noScenes' => 'この作品からはシーンを作れません。',
 			'people.banner.other' => '別の作品を選ぶ',
 			'people.banner.from' => ({required Object title}) => '「${title}」のシーン',
+			'screensaver.title' => 'スクリーンセーバー',
+			'screensaver.off' => 'オフ',
+			'screensaver.after' => ({required Object minutes}) => '${minutes}分間操作がないとき',
+			'screensaver.start' => '今すぐ開始',
+			'screensaver.startHint' => 'ライブラリのシーンと時刻を表示します。何か操作するまで画面は消えません。',
+			'screensaver.youSaw' => 'さっき映っていた作品',
+			'screensaver.pressOk' => 'OKを押すとこの作品を表示',
 			'opening.title' => 'オープニング',
 			'opening.withSound' => '音声あり',
 			'opening.silent' => '音声なし',

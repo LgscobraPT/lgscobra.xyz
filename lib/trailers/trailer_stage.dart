@@ -81,6 +81,9 @@ class TrailerController extends ChangeNotifier {
   /// Whether a moving picture is on screen.
   bool get isPlaying => _playing || _clipPlaying;
 
+  /// The same for any page.
+  static bool get isAnyPlaying => _current?.isPlaying ?? false;
+
   /// Whether that is the trailer, rather than a piece of the title.
   bool get isTrailerPlaying => _playing;
 

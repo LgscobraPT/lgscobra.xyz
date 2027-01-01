@@ -102,6 +102,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$kk swipe = _Translations$swipe$kk._(_root);
 	@override late final _Translations$finishLine$kk finishLine = _Translations$finishLine$kk._(_root);
 	@override late final _Translations$people$kk people = _Translations$people$kk._(_root);
+	@override late final _Translations$screensaver$kk screensaver = _Translations$screensaver$kk._(_root);
 	@override late final _Translations$opening$kk opening = _Translations$opening$kk._(_root);
 }
 
@@ -2692,6 +2693,22 @@ class _Translations$people$kk extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$kk banner = _Translations$people$banner$kk._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$kk extends Translations$screensaver$en {
+	_Translations$screensaver$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Экран сақтағышы';
+	@override String get off => 'Өшірулі';
+	@override String after({required Object minutes}) => '${minutes} мин әрекетсіз болса';
+	@override String get start => 'Қазір бастау';
+	@override String get startHint => 'Кітапханаңыздан көріністер және уақыт. Бір нәрсеге тигенше экран сөнбейді.';
+	@override String get youSaw => 'Жаңа ғана көргеніңіз';
+	@override String get pressOk => 'Осы атауды көру үшін OK басыңыз';
 }
 
 // Path: opening
@@ -6173,6 +6190,13 @@ extension on TranslationsKk {
 			'people.banner.noScenes' => 'Бұдан көріністер жасау мүмкін емес.',
 			'people.banner.other' => 'Басқасын таңдау',
 			'people.banner.from' => ({required Object title}) => 'Көрініс: ${title}',
+			'screensaver.title' => 'Экран сақтағышы',
+			'screensaver.off' => 'Өшірулі',
+			'screensaver.after' => ({required Object minutes}) => '${minutes} мин әрекетсіз болса',
+			'screensaver.start' => 'Қазір бастау',
+			'screensaver.startHint' => 'Кітапханаңыздан көріністер және уақыт. Бір нәрсеге тигенше экран сөнбейді.',
+			'screensaver.youSaw' => 'Жаңа ғана көргеніңіз',
+			'screensaver.pressOk' => 'Осы атауды көру үшін OK басыңыз',
 			'opening.title' => 'Кіріспе',
 			'opening.withSound' => 'Дыбыспен',
 			'opening.silent' => 'Дыбыссыз',

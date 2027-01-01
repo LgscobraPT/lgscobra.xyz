@@ -3364,6 +3364,15 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "螢幕保護",
+    "off": "關閉",
+    "after": "${minutes} 分鐘無操作後",
+    "start": "立即開始",
+    "startHint": "顯示媒體庫中的畫面和時間。在您觸碰之前螢幕會保持開啟。",
+    "youSaw": "剛才看到的是",
+    "pressOk": "按 OK 查看此影片"
+  },
   "opening": {
     "title": "開場動畫",
     "withSound": "有聲",

@@ -3364,6 +3364,15 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Bildschirmschoner",
+    "off": "Aus",
+    "after": "Nach ${minutes} Min. ohne Eingabe",
+    "start": "Jetzt starten",
+    "startHint": "Szenen aus deiner Mediathek und die Uhrzeit. Der Bildschirm bleibt an, bis du etwas berührst.",
+    "youSaw": "Gerade zu sehen war",
+    "pressOk": "OK drücken, um diesen Titel zu öffnen"
+  },
   "opening": {
     "title": "Vorspann",
     "withSound": "Mit Ton",

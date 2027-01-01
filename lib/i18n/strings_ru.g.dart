@@ -102,6 +102,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$ru swipe = _Translations$swipe$ru._(_root);
 	@override late final _Translations$finishLine$ru finishLine = _Translations$finishLine$ru._(_root);
 	@override late final _Translations$people$ru people = _Translations$people$ru._(_root);
+	@override late final _Translations$screensaver$ru screensaver = _Translations$screensaver$ru._(_root);
 	@override late final _Translations$opening$ru opening = _Translations$opening$ru._(_root);
 }
 
@@ -2722,6 +2723,22 @@ class _Translations$people$ru extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$ru banner = _Translations$people$banner$ru._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$ru extends Translations$screensaver$en {
+	_Translations$screensaver$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Заставка';
+	@override String get off => 'Выключена';
+	@override String after({required Object minutes}) => 'Через ${minutes} мин без действий';
+	@override String get start => 'Запустить сейчас';
+	@override String get startHint => 'Кадры из вашей медиатеки и время. Экран не гаснет, пока вы чего-нибудь не коснётесь.';
+	@override String get youSaw => 'Вы только что видели';
+	@override String get pressOk => 'Нажмите OK, чтобы открыть';
 }
 
 // Path: opening
@@ -6207,6 +6224,13 @@ extension on TranslationsRu {
 			'people.banner.noScenes' => 'Из этого видео нельзя сделать сцену.',
 			'people.banner.other' => 'Выбрать другое',
 			'people.banner.from' => ({required Object title}) => 'Сцена из «${title}»',
+			'screensaver.title' => 'Заставка',
+			'screensaver.off' => 'Выключена',
+			'screensaver.after' => ({required Object minutes}) => 'Через ${minutes} мин без действий',
+			'screensaver.start' => 'Запустить сейчас',
+			'screensaver.startHint' => 'Кадры из вашей медиатеки и время. Экран не гаснет, пока вы чего-нибудь не коснётесь.',
+			'screensaver.youSaw' => 'Вы только что видели',
+			'screensaver.pressOk' => 'Нажмите OK, чтобы открыть',
 			'opening.title' => 'Заставка',
 			'opening.withSound' => 'Со звуком',
 			'opening.silent' => 'Без звука',

@@ -110,6 +110,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$finishLine$en finishLine = Translations$finishLine$en.internal(_root);
 	late final Translations$people$en people = Translations$people$en.internal(_root);
 	late final Translations$badges$en badges = Translations$badges$en.internal(_root);
+	late final Translations$screensaver$en screensaver = Translations$screensaver$en.internal(_root);
 	late final Translations$opening$en opening = Translations$opening$en.internal(_root);
 	late final Translations$handoff$en handoff = Translations$handoff$en.internal(_root);
 }
@@ -7875,6 +7876,36 @@ class Translations$badges$en {
 	late final Translations$badges$hidingFromTheFamily$en hidingFromTheFamily = Translations$badges$hidingFromTheFamily$en.internal(_root);
 }
 
+// Path: screensaver
+class Translations$screensaver$en {
+	Translations$screensaver$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Screensaver'
+	String get title => 'Screensaver';
+
+	/// en: 'Off'
+	String get off => 'Off';
+
+	/// en: 'After ${minutes} min without a touch'
+	String after({required Object minutes}) => 'After ${minutes} min without a touch';
+
+	/// en: 'Start it now'
+	String get start => 'Start it now';
+
+	/// en: 'Scenes from your library and the time. The screen stays on until you touch something.'
+	String get startHint => 'Scenes from your library and the time. The screen stays on until you touch something.';
+
+	/// en: 'You were just looking at'
+	String get youSaw => 'You were just looking at';
+
+	/// en: 'Press OK to see this title'
+	String get pressOk => 'Press OK to see this title';
+}
+
 // Path: opening
 class Translations$opening$en {
 	Translations$opening$en.internal(this._root);
@@ -13491,6 +13522,13 @@ extension on Translations {
 			'badges.theUsual.how' => 'Press play on the same title ten times.',
 			'badges.hidingFromTheFamily.name' => 'Hiding from the family',
 			'badges.hidingFromTheFamily.how' => 'Watch something on Christmas Day.',
+			'screensaver.title' => 'Screensaver',
+			'screensaver.off' => 'Off',
+			'screensaver.after' => ({required Object minutes}) => 'After ${minutes} min without a touch',
+			'screensaver.start' => 'Start it now',
+			'screensaver.startHint' => 'Scenes from your library and the time. The screen stays on until you touch something.',
+			'screensaver.youSaw' => 'You were just looking at',
+			'screensaver.pressOk' => 'Press OK to see this title',
 			'opening.title' => 'Opening',
 			'opening.withSound' => 'With sound',
 			'opening.silent' => 'Without sound',

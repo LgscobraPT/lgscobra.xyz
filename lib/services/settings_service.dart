@@ -38,6 +38,7 @@ import '../models/audio_quality_preset.dart';
 import '../models/transcode_quality_preset.dart';
 import '../navigation/navigation_tabs.dart';
 import '../opening/opening_mode.dart';
+import '../screensaver/screensaver_wait.dart';
 import '../utils/platform_detector.dart';
 import 'trackers/tracker_constants.dart';
 import '../profiles/profile.dart';
@@ -909,6 +910,13 @@ class SettingsService extends BaseSharedPreferencesService {
     defaultValue: OpeningMode.withSound,
   );
 
+  /// Pictures of the library when nobody touches the app, see lib/screensaver/.
+  static const screensaver = EnumPref<ScreensaverWait>(
+    'screensaver',
+    values: ScreensaverWait.values,
+    defaultValue: ScreensaverWait.three,
+  );
+
   /// Whether the Explore tab (Plex Discover / tracker catalog rows) is shown
   /// at all. UI-only: catalog sources stay connected so watchlist surfaces
   /// keep working while the tab is hidden.
@@ -1599,6 +1607,7 @@ class SettingsService extends BaseSharedPreferencesService {
     useExoPlayer,
     startupSection,
     openingMode,
+    screensaver,
     showExploreTab,
     alwaysKeepSidebarOpen,
     librariesSectionExpanded,

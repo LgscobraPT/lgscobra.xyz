@@ -102,6 +102,7 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$fr swipe = _Translations$swipe$fr._(_root);
 	@override late final _Translations$finishLine$fr finishLine = _Translations$finishLine$fr._(_root);
 	@override late final _Translations$people$fr people = _Translations$people$fr._(_root);
+	@override late final _Translations$screensaver$fr screensaver = _Translations$screensaver$fr._(_root);
 	@override late final _Translations$opening$fr opening = _Translations$opening$fr._(_root);
 }
 
@@ -2692,6 +2693,22 @@ class _Translations$people$fr extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$fr banner = _Translations$people$banner$fr._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$fr extends Translations$screensaver$en {
+	_Translations$screensaver$fr._(TranslationsFr root) : this._root = root, super.internal(root);
+
+	final TranslationsFr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Économiseur d\'écran';
+	@override String get off => 'Désactivé';
+	@override String after({required Object minutes}) => 'Après ${minutes} min sans toucher à rien';
+	@override String get start => 'Lancer maintenant';
+	@override String get startHint => 'Des scènes de votre bibliothèque et l\'heure. L\'écran reste allumé jusqu\'à ce que vous touchiez quelque chose.';
+	@override String get youSaw => 'À l\'écran à l\'instant';
+	@override String get pressOk => 'Appuyez sur OK pour voir ce titre';
 }
 
 // Path: opening
@@ -6173,6 +6190,13 @@ extension on TranslationsFr {
 			'people.banner.noScenes' => 'Impossible de créer des scènes à partir de ce titre.',
 			'people.banner.other' => 'Choisir un autre titre',
 			'people.banner.from' => ({required Object title}) => 'Scène de ${title}',
+			'screensaver.title' => 'Économiseur d\'écran',
+			'screensaver.off' => 'Désactivé',
+			'screensaver.after' => ({required Object minutes}) => 'Après ${minutes} min sans toucher à rien',
+			'screensaver.start' => 'Lancer maintenant',
+			'screensaver.startHint' => 'Des scènes de votre bibliothèque et l\'heure. L\'écran reste allumé jusqu\'à ce que vous touchiez quelque chose.',
+			'screensaver.youSaw' => 'À l\'écran à l\'instant',
+			'screensaver.pressOk' => 'Appuyez sur OK pour voir ce titre',
 			'opening.title' => 'Ouverture',
 			'opening.withSound' => 'Avec le son',
 			'opening.silent' => 'Sans le son',

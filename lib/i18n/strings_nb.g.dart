@@ -102,6 +102,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$nb swipe = _Translations$swipe$nb._(_root);
 	@override late final _Translations$finishLine$nb finishLine = _Translations$finishLine$nb._(_root);
 	@override late final _Translations$people$nb people = _Translations$people$nb._(_root);
+	@override late final _Translations$screensaver$nb screensaver = _Translations$screensaver$nb._(_root);
 	@override late final _Translations$opening$nb opening = _Translations$opening$nb._(_root);
 }
 
@@ -2692,6 +2693,22 @@ class _Translations$people$nb extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$nb banner = _Translations$people$banner$nb._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$nb extends Translations$screensaver$en {
+	_Translations$screensaver$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Skjermsparer';
+	@override String get off => 'Av';
+	@override String after({required Object minutes}) => 'Etter ${minutes} min uten berøring';
+	@override String get start => 'Start nå';
+	@override String get startHint => 'Scener fra biblioteket ditt og klokken. Skjermen er på til du rører noe.';
+	@override String get youSaw => 'Du så nettopp';
+	@override String get pressOk => 'Trykk OK for å se denne tittelen';
 }
 
 // Path: opening
@@ -6173,6 +6190,13 @@ extension on TranslationsNb {
 			'people.banner.noScenes' => 'Det kan ikke lages scener av denne tittelen.',
 			'people.banner.other' => 'Velg en annen tittel',
 			'people.banner.from' => ({required Object title}) => 'Scene fra ${title}',
+			'screensaver.title' => 'Skjermsparer',
+			'screensaver.off' => 'Av',
+			'screensaver.after' => ({required Object minutes}) => 'Etter ${minutes} min uten berøring',
+			'screensaver.start' => 'Start nå',
+			'screensaver.startHint' => 'Scener fra biblioteket ditt og klokken. Skjermen er på til du rører noe.',
+			'screensaver.youSaw' => 'Du så nettopp',
+			'screensaver.pressOk' => 'Trykk OK for å se denne tittelen',
 			'opening.title' => 'Åpning',
 			'opening.withSound' => 'Med lyd',
 			'opening.silent' => 'Uten lyd',

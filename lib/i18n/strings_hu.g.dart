@@ -102,6 +102,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$hu swipe = _Translations$swipe$hu._(_root);
 	@override late final _Translations$finishLine$hu finishLine = _Translations$finishLine$hu._(_root);
 	@override late final _Translations$people$hu people = _Translations$people$hu._(_root);
+	@override late final _Translations$screensaver$hu screensaver = _Translations$screensaver$hu._(_root);
 	@override late final _Translations$opening$hu opening = _Translations$opening$hu._(_root);
 }
 
@@ -2692,6 +2693,22 @@ class _Translations$people$hu extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$hu banner = _Translations$people$banner$hu._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$hu extends Translations$screensaver$en {
+	_Translations$screensaver$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Képernyővédő';
+	@override String get off => 'Ki';
+	@override String after({required Object minutes}) => '${minutes} perc érintés nélkül';
+	@override String get start => 'Indítás most';
+	@override String get startHint => 'Jelenetek a könyvtáradból és az idő. A képernyő bekapcsolva marad, amíg hozzá nem érsz valamihez.';
+	@override String get youSaw => 'Az előbb ezt láttad';
+	@override String get pressOk => 'Nyomd meg az OK gombot a cím megnyitásához';
 }
 
 // Path: opening
@@ -6173,6 +6190,13 @@ extension on TranslationsHu {
 			'people.banner.noScenes' => 'Ebből a címből nem készíthető jelenet.',
 			'people.banner.other' => 'Másik cím választása',
 			'people.banner.from' => ({required Object title}) => 'Jelenet innen: ${title}',
+			'screensaver.title' => 'Képernyővédő',
+			'screensaver.off' => 'Ki',
+			'screensaver.after' => ({required Object minutes}) => '${minutes} perc érintés nélkül',
+			'screensaver.start' => 'Indítás most',
+			'screensaver.startHint' => 'Jelenetek a könyvtáradból és az idő. A képernyő bekapcsolva marad, amíg hozzá nem érsz valamihez.',
+			'screensaver.youSaw' => 'Az előbb ezt láttad',
+			'screensaver.pressOk' => 'Nyomd meg az OK gombot a cím megnyitásához',
 			'opening.title' => 'Nyitóanimáció',
 			'opening.withSound' => 'Hanggal',
 			'opening.silent' => 'Hang nélkül',

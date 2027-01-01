@@ -3364,6 +3364,15 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Ekran lavhasi",
+    "off": "Oʻchirilgan",
+    "after": "${minutes} daqiqa tegilmasa",
+    "start": "Hozir boshlash",
+    "startHint": "Kutubxonangizdan sahnalar va soat. Biror narsaga tegmaguningizcha ekran yoniq turadi.",
+    "youSaw": "Hozirgina koʻrganingiz",
+    "pressOk": "Bu nomni koʻrish uchun OK tugmasini bosing"
+  },
   "opening": {
     "title": "Kirish animatsiyasi",
     "withSound": "Ovoz bilan",

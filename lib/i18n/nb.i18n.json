@@ -3364,6 +3364,15 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Skjermsparer",
+    "off": "Av",
+    "after": "Etter ${minutes} min uten berøring",
+    "start": "Start nå",
+    "startHint": "Scener fra biblioteket ditt og klokken. Skjermen er på til du rører noe.",
+    "youSaw": "Du så nettopp",
+    "pressOk": "Trykk OK for å se denne tittelen"
+  },
   "opening": {
     "title": "Åpning",
     "withSound": "Med lyd",

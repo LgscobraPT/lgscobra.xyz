@@ -102,6 +102,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$nl swipe = _Translations$swipe$nl._(_root);
 	@override late final _Translations$finishLine$nl finishLine = _Translations$finishLine$nl._(_root);
 	@override late final _Translations$people$nl people = _Translations$people$nl._(_root);
+	@override late final _Translations$screensaver$nl screensaver = _Translations$screensaver$nl._(_root);
 	@override late final _Translations$opening$nl opening = _Translations$opening$nl._(_root);
 }
 
@@ -2692,6 +2693,22 @@ class _Translations$people$nl extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$nl banner = _Translations$people$banner$nl._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$nl extends Translations$screensaver$en {
+	_Translations$screensaver$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Schermbeveiliging';
+	@override String get off => 'Uit';
+	@override String after({required Object minutes}) => 'Na ${minutes} min zonder aanraking';
+	@override String get start => 'Nu starten';
+	@override String get startHint => 'Scènes uit je bibliotheek en de tijd. Het scherm blijft aan tot je iets aanraakt.';
+	@override String get youSaw => 'Je zag net';
+	@override String get pressOk => 'Druk op OK om deze titel te bekijken';
 }
 
 // Path: opening
@@ -6173,6 +6190,13 @@ extension on TranslationsNl {
 			'people.banner.noScenes' => 'Van deze titel kunnen geen scènes worden gemaakt.',
 			'people.banner.other' => 'Andere titel kiezen',
 			'people.banner.from' => ({required Object title}) => 'Scène uit ${title}',
+			'screensaver.title' => 'Schermbeveiliging',
+			'screensaver.off' => 'Uit',
+			'screensaver.after' => ({required Object minutes}) => 'Na ${minutes} min zonder aanraking',
+			'screensaver.start' => 'Nu starten',
+			'screensaver.startHint' => 'Scènes uit je bibliotheek en de tijd. Het scherm blijft aan tot je iets aanraakt.',
+			'screensaver.youSaw' => 'Je zag net',
+			'screensaver.pressOk' => 'Druk op OK om deze titel te bekijken',
 			'opening.title' => 'Opening',
 			'opening.withSound' => 'Met geluid',
 			'opening.silent' => 'Zonder geluid',

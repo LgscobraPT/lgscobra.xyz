@@ -102,6 +102,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$swipe$zh swipe = Translations$swipe$zh.internal(_root);
 	@override late final Translations$finishLine$zh finishLine = Translations$finishLine$zh.internal(_root);
 	@override late final Translations$people$zh people = Translations$people$zh.internal(_root);
+	@override late final Translations$screensaver$zh screensaver = Translations$screensaver$zh.internal(_root);
 	@override late final Translations$opening$zh opening = Translations$opening$zh.internal(_root);
 }
 
@@ -2677,6 +2678,22 @@ class Translations$people$zh extends Translations$people$en {
 
 	// Translations
 	@override late final Translations$people$banner$zh banner = Translations$people$banner$zh.internal(_root);
+}
+
+// Path: screensaver
+class Translations$screensaver$zh extends Translations$screensaver$en {
+	Translations$screensaver$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '屏幕保护';
+	@override String get off => '关闭';
+	@override String after({required Object minutes}) => '${minutes} 分钟无操作后';
+	@override String get start => '立即开始';
+	@override String get startHint => '显示媒体库中的画面和时间。在您触碰之前屏幕保持常亮。';
+	@override String get youSaw => '刚才看到的是';
+	@override String get pressOk => '按 OK 查看此影片';
 }
 
 // Path: opening
@@ -6156,6 +6173,13 @@ extension on TranslationsZh {
 			'people.banner.noScenes' => '无法用这部作品制作片段。',
 			'people.banner.other' => '选择其他作品',
 			'people.banner.from' => ({required Object title}) => '片段来自《${title}》',
+			'screensaver.title' => '屏幕保护',
+			'screensaver.off' => '关闭',
+			'screensaver.after' => ({required Object minutes}) => '${minutes} 分钟无操作后',
+			'screensaver.start' => '立即开始',
+			'screensaver.startHint' => '显示媒体库中的画面和时间。在您触碰之前屏幕保持常亮。',
+			'screensaver.youSaw' => '刚才看到的是',
+			'screensaver.pressOk' => '按 OK 查看此影片',
 			'opening.title' => '开场动画',
 			'opening.withSound' => '有声',
 			'opening.silent' => '静音',

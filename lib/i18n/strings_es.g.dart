@@ -102,6 +102,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$es swipe = _Translations$swipe$es._(_root);
 	@override late final _Translations$finishLine$es finishLine = _Translations$finishLine$es._(_root);
 	@override late final _Translations$people$es people = _Translations$people$es._(_root);
+	@override late final _Translations$screensaver$es screensaver = _Translations$screensaver$es._(_root);
 	@override late final _Translations$opening$es opening = _Translations$opening$es._(_root);
 }
 
@@ -2692,6 +2693,22 @@ class _Translations$people$es extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$es banner = _Translations$people$banner$es._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$es extends Translations$screensaver$en {
+	_Translations$screensaver$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Salvapantallas';
+	@override String get off => 'Desactivado';
+	@override String after({required Object minutes}) => 'Tras ${minutes} min sin tocar nada';
+	@override String get start => 'Iniciar ahora';
+	@override String get startHint => 'Escenas de tu biblioteca y la hora. La pantalla sigue encendida hasta que toques algo.';
+	@override String get youSaw => 'Acaba de salir en pantalla';
+	@override String get pressOk => 'Pulsa OK para ver este título';
 }
 
 // Path: opening
@@ -6173,6 +6190,13 @@ extension on TranslationsEs {
 			'people.banner.noScenes' => 'No se pueden crear escenas de este título.',
 			'people.banner.other' => 'Elegir otro título',
 			'people.banner.from' => ({required Object title}) => 'Escena de ${title}',
+			'screensaver.title' => 'Salvapantallas',
+			'screensaver.off' => 'Desactivado',
+			'screensaver.after' => ({required Object minutes}) => 'Tras ${minutes} min sin tocar nada',
+			'screensaver.start' => 'Iniciar ahora',
+			'screensaver.startHint' => 'Escenas de tu biblioteca y la hora. La pantalla sigue encendida hasta que toques algo.',
+			'screensaver.youSaw' => 'Acaba de salir en pantalla',
+			'screensaver.pressOk' => 'Pulsa OK para ver este título',
 			'opening.title' => 'Intro',
 			'opening.withSound' => 'Con sonido',
 			'opening.silent' => 'Sin sonido',

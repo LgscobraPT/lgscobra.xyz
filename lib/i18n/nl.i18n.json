@@ -3364,6 +3364,15 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Schermbeveiliging",
+    "off": "Uit",
+    "after": "Na ${minutes} min zonder aanraking",
+    "start": "Nu starten",
+    "startHint": "Scènes uit je bibliotheek en de tijd. Het scherm blijft aan tot je iets aanraakt.",
+    "youSaw": "Je zag net",
+    "pressOk": "Druk op OK om deze titel te bekijken"
+  },
   "opening": {
     "title": "Opening",
     "withSound": "Met geluid",

@@ -106,6 +106,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$finishLine$pt finishLine = Translations$finishLine$pt.internal(_root);
 	@override late final Translations$people$pt people = Translations$people$pt.internal(_root);
 	@override late final Translations$badges$pt badges = Translations$badges$pt.internal(_root);
+	@override late final Translations$screensaver$pt screensaver = Translations$screensaver$pt.internal(_root);
 	@override late final Translations$opening$pt opening = Translations$opening$pt.internal(_root);
 	@override late final Translations$handoff$pt handoff = Translations$handoff$pt.internal(_root);
 }
@@ -3108,6 +3109,22 @@ class Translations$badges$pt extends Translations$badges$en {
 	@override late final Translations$badges$finishItTomorrow$pt finishItTomorrow = Translations$badges$finishItTomorrow$pt.internal(_root);
 	@override late final Translations$badges$theUsual$pt theUsual = Translations$badges$theUsual$pt.internal(_root);
 	@override late final Translations$badges$hidingFromTheFamily$pt hidingFromTheFamily = Translations$badges$hidingFromTheFamily$pt.internal(_root);
+}
+
+// Path: screensaver
+class Translations$screensaver$pt extends Translations$screensaver$en {
+	Translations$screensaver$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Protetor de tela';
+	@override String get off => 'Desligado';
+	@override String after({required Object minutes}) => 'Após ${minutes} min sem mexer';
+	@override String get start => 'Começar agora';
+	@override String get startHint => 'Cenas da sua biblioteca e as horas. A tela fica ligada até você mexer em algo.';
+	@override String get youSaw => 'Acabou de passar na tela';
+	@override String get pressOk => 'Aperte OK para ver este título';
 }
 
 // Path: opening
@@ -7306,6 +7323,13 @@ extension on TranslationsPt {
 			'badges.theUsual.how' => 'Dar play no mesmo título dez vezes.',
 			'badges.hidingFromTheFamily.name' => 'Fugindo da família',
 			'badges.hidingFromTheFamily.how' => 'Assistir a algo no dia de Natal.',
+			'screensaver.title' => 'Protetor de tela',
+			'screensaver.off' => 'Desligado',
+			'screensaver.after' => ({required Object minutes}) => 'Após ${minutes} min sem mexer',
+			'screensaver.start' => 'Começar agora',
+			'screensaver.startHint' => 'Cenas da sua biblioteca e as horas. A tela fica ligada até você mexer em algo.',
+			'screensaver.youSaw' => 'Acabou de passar na tela',
+			'screensaver.pressOk' => 'Aperte OK para ver este título',
 			'opening.title' => 'Abertura',
 			'opening.withSound' => 'Com som',
 			'opening.silent' => 'Sem som',

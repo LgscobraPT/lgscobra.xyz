@@ -102,6 +102,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$az swipe = _Translations$swipe$az._(_root);
 	@override late final _Translations$finishLine$az finishLine = _Translations$finishLine$az._(_root);
 	@override late final _Translations$people$az people = _Translations$people$az._(_root);
+	@override late final _Translations$screensaver$az screensaver = _Translations$screensaver$az._(_root);
 	@override late final _Translations$opening$az opening = _Translations$opening$az._(_root);
 }
 
@@ -2692,6 +2693,22 @@ class _Translations$people$az extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$az banner = _Translations$people$banner$az._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$az extends Translations$screensaver$en {
+	_Translations$screensaver$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ekran qoruyucusu';
+	@override String get off => 'Söndürülüb';
+	@override String after({required Object minutes}) => '${minutes} dəq toxunulmadıqda';
+	@override String get start => 'İndi başlat';
+	@override String get startHint => 'Kitabxanandan səhnələr və saat. Nəyəsə toxunana qədər ekran açıq qalır.';
+	@override String get youSaw => 'Bayaq gördüyün';
+	@override String get pressOk => 'Bu başlığı görmək üçün OK düyməsini bas';
 }
 
 // Path: opening
@@ -6173,6 +6190,13 @@ extension on TranslationsAz {
 			'people.banner.noScenes' => 'Buradan səhnə hazırlamaq mümkün deyil.',
 			'people.banner.other' => 'Başqasını seç',
 			'people.banner.from' => ({required Object title}) => 'Səhnə: ${title}',
+			'screensaver.title' => 'Ekran qoruyucusu',
+			'screensaver.off' => 'Söndürülüb',
+			'screensaver.after' => ({required Object minutes}) => '${minutes} dəq toxunulmadıqda',
+			'screensaver.start' => 'İndi başlat',
+			'screensaver.startHint' => 'Kitabxanandan səhnələr və saat. Nəyəsə toxunana qədər ekran açıq qalır.',
+			'screensaver.youSaw' => 'Bayaq gördüyün',
+			'screensaver.pressOk' => 'Bu başlığı görmək üçün OK düyməsini bas',
 			'opening.title' => 'Açılış',
 			'opening.withSound' => 'Səsli',
 			'opening.silent' => 'Səssiz',

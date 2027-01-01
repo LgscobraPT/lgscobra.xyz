@@ -3364,6 +3364,15 @@
       "how": "Ver alguma coisa no dia de Natal."
     }
   },
+  "screensaver": {
+    "title": "Protetor de ecrã",
+    "off": "Desligado",
+    "after": "Ao fim de ${minutes} min sem mexer",
+    "start": "Começar agora",
+    "startHint": "Cenas da tua biblioteca e as horas. O ecrã fica ligado até mexeres em alguma coisa.",
+    "youSaw": "Passou agora no ecrã",
+    "pressOk": "Carrega em OK para ver este título"
+  },
   "opening": {
     "title": "Abertura",
     "withSound": "Com som",

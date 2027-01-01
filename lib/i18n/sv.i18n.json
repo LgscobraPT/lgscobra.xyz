@@ -3364,6 +3364,15 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Skärmsläckare",
+    "off": "Av",
+    "after": "Efter ${minutes} min utan beröring",
+    "start": "Starta nu",
+    "startHint": "Scener från ditt bibliotek och klockan. Skärmen är på tills du rör något.",
+    "youSaw": "Du såg nyss",
+    "pressOk": "Tryck på OK för att se titeln"
+  },
   "opening": {
     "title": "Öppning",
     "withSound": "Med ljud",

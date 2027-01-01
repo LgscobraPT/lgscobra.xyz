@@ -102,6 +102,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$de swipe = _Translations$swipe$de._(_root);
 	@override late final _Translations$finishLine$de finishLine = _Translations$finishLine$de._(_root);
 	@override late final _Translations$people$de people = _Translations$people$de._(_root);
+	@override late final _Translations$screensaver$de screensaver = _Translations$screensaver$de._(_root);
 	@override late final _Translations$opening$de opening = _Translations$opening$de._(_root);
 }
 
@@ -2692,6 +2693,22 @@ class _Translations$people$de extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$de banner = _Translations$people$banner$de._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$de extends Translations$screensaver$en {
+	_Translations$screensaver$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bildschirmschoner';
+	@override String get off => 'Aus';
+	@override String after({required Object minutes}) => 'Nach ${minutes} Min. ohne Eingabe';
+	@override String get start => 'Jetzt starten';
+	@override String get startHint => 'Szenen aus deiner Mediathek und die Uhrzeit. Der Bildschirm bleibt an, bis du etwas berührst.';
+	@override String get youSaw => 'Gerade zu sehen war';
+	@override String get pressOk => 'OK drücken, um diesen Titel zu öffnen';
 }
 
 // Path: opening
@@ -6173,6 +6190,13 @@ extension on TranslationsDe {
 			'people.banner.noScenes' => 'Aus diesem Titel lassen sich keine Szenen erstellen.',
 			'people.banner.other' => 'Anderen Titel wählen',
 			'people.banner.from' => ({required Object title}) => 'Szene aus ${title}',
+			'screensaver.title' => 'Bildschirmschoner',
+			'screensaver.off' => 'Aus',
+			'screensaver.after' => ({required Object minutes}) => 'Nach ${minutes} Min. ohne Eingabe',
+			'screensaver.start' => 'Jetzt starten',
+			'screensaver.startHint' => 'Szenen aus deiner Mediathek und die Uhrzeit. Der Bildschirm bleibt an, bis du etwas berührst.',
+			'screensaver.youSaw' => 'Gerade zu sehen war',
+			'screensaver.pressOk' => 'OK drücken, um diesen Titel zu öffnen',
 			'opening.title' => 'Vorspann',
 			'opening.withSound' => 'Mit Ton',
 			'opening.silent' => 'Ohne Ton',

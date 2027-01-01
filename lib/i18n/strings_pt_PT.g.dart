@@ -110,6 +110,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$finishLine$pt_PT finishLine = _Translations$finishLine$pt_PT._(_root);
 	@override late final _Translations$people$pt_PT people = _Translations$people$pt_PT._(_root);
 	@override late final _Translations$badges$pt_PT badges = _Translations$badges$pt_PT._(_root);
+	@override late final _Translations$screensaver$pt_PT screensaver = _Translations$screensaver$pt_PT._(_root);
 	@override late final _Translations$opening$pt_PT opening = _Translations$opening$pt_PT._(_root);
 	@override late final _Translations$handoff$pt_PT handoff = _Translations$handoff$pt_PT._(_root);
 }
@@ -3246,6 +3247,22 @@ class _Translations$badges$pt_PT extends Translations$badges$pt {
 	@override late final _Translations$badges$finishItTomorrow$pt_PT finishItTomorrow = _Translations$badges$finishItTomorrow$pt_PT._(_root);
 	@override late final _Translations$badges$theUsual$pt_PT theUsual = _Translations$badges$theUsual$pt_PT._(_root);
 	@override late final _Translations$badges$hidingFromTheFamily$pt_PT hidingFromTheFamily = _Translations$badges$hidingFromTheFamily$pt_PT._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$pt_PT extends Translations$screensaver$pt {
+	_Translations$screensaver$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Protetor de ecrã';
+	@override String get off => 'Desligado';
+	@override String after({required Object minutes}) => 'Ao fim de ${minutes} min sem mexer';
+	@override String get start => 'Começar agora';
+	@override String get startHint => 'Cenas da tua biblioteca e as horas. O ecrã fica ligado até mexeres em alguma coisa.';
+	@override String get youSaw => 'Passou agora no ecrã';
+	@override String get pressOk => 'Carrega em OK para ver este título';
 }
 
 // Path: opening
@@ -7541,6 +7558,13 @@ extension on TranslationsPtPt {
 			'badges.theUsual.how' => 'Carregar no play do mesmo título dez vezes.',
 			'badges.hidingFromTheFamily.name' => 'A fugir da família',
 			'badges.hidingFromTheFamily.how' => 'Ver alguma coisa no dia de Natal.',
+			'screensaver.title' => 'Protetor de ecrã',
+			'screensaver.off' => 'Desligado',
+			'screensaver.after' => ({required Object minutes}) => 'Ao fim de ${minutes} min sem mexer',
+			'screensaver.start' => 'Começar agora',
+			'screensaver.startHint' => 'Cenas da tua biblioteca e as horas. O ecrã fica ligado até mexeres em alguma coisa.',
+			'screensaver.youSaw' => 'Passou agora no ecrã',
+			'screensaver.pressOk' => 'Carrega em OK para ver este título',
 			'opening.title' => 'Abertura',
 			'opening.withSound' => 'Com som',
 			'opening.silent' => 'Sem som',

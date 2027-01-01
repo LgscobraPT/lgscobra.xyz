@@ -3462,6 +3462,15 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Wygaszacz ekranu",
+    "off": "Wyłączony",
+    "after": "Po ${minutes} min bez dotyku",
+    "start": "Uruchom teraz",
+    "startHint": "Sceny z twojej biblioteki i godzina. Ekran pozostaje włączony, dopóki czegoś nie dotkniesz.",
+    "youSaw": "Przed chwilą widać było",
+    "pressOk": "Naciśnij OK, aby zobaczyć ten tytuł"
+  },
   "opening": {
     "title": "Czołówka",
     "withSound": "Z dźwiękiem",

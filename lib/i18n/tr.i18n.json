@@ -3364,6 +3364,15 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Ekran koruyucu",
+    "off": "Kapalı",
+    "after": "${minutes} dk dokunulmazsa",
+    "start": "Şimdi başlat",
+    "startHint": "Kitaplığından sahneler ve saat. Bir şeye dokunana kadar ekran açık kalır.",
+    "youSaw": "Az önce gördüğün",
+    "pressOk": "Bu yapımı görmek için OK'a bas"
+  },
   "opening": {
     "title": "Açılış",
     "withSound": "Sesli",

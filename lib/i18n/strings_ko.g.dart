@@ -102,6 +102,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$ko swipe = _Translations$swipe$ko._(_root);
 	@override late final _Translations$finishLine$ko finishLine = _Translations$finishLine$ko._(_root);
 	@override late final _Translations$people$ko people = _Translations$people$ko._(_root);
+	@override late final _Translations$screensaver$ko screensaver = _Translations$screensaver$ko._(_root);
 	@override late final _Translations$opening$ko opening = _Translations$opening$ko._(_root);
 }
 
@@ -2677,6 +2678,22 @@ class _Translations$people$ko extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$ko banner = _Translations$people$banner$ko._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$ko extends Translations$screensaver$en {
+	_Translations$screensaver$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '화면 보호기';
+	@override String get off => '끔';
+	@override String after({required Object minutes}) => '${minutes}분 동안 조작이 없을 때';
+	@override String get start => '지금 시작';
+	@override String get startHint => '라이브러리의 장면과 시간을 보여줍니다. 무언가를 누를 때까지 화면이 켜져 있습니다.';
+	@override String get youSaw => '방금 보던 작품';
+	@override String get pressOk => 'OK를 눌러 이 작품 보기';
 }
 
 // Path: opening
@@ -6156,6 +6173,13 @@ extension on TranslationsKo {
 			'people.banner.noScenes' => '이 작품으로는 장면을 만들 수 없어요.',
 			'people.banner.other' => '다른 작품 선택',
 			'people.banner.from' => ({required Object title}) => '${title}의 한 장면',
+			'screensaver.title' => '화면 보호기',
+			'screensaver.off' => '끔',
+			'screensaver.after' => ({required Object minutes}) => '${minutes}분 동안 조작이 없을 때',
+			'screensaver.start' => '지금 시작',
+			'screensaver.startHint' => '라이브러리의 장면과 시간을 보여줍니다. 무언가를 누를 때까지 화면이 켜져 있습니다.',
+			'screensaver.youSaw' => '방금 보던 작품',
+			'screensaver.pressOk' => 'OK를 눌러 이 작품 보기',
 			'opening.title' => '오프닝',
 			'opening.withSound' => '소리 켬',
 			'opening.silent' => '소리 끔',

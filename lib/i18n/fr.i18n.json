@@ -3364,6 +3364,15 @@
       "how": ""
     }
   },
+  "screensaver": {
+    "title": "Économiseur d'écran",
+    "off": "Désactivé",
+    "after": "Après ${minutes} min sans toucher à rien",
+    "start": "Lancer maintenant",
+    "startHint": "Des scènes de votre bibliothèque et l'heure. L'écran reste allumé jusqu'à ce que vous touchiez quelque chose.",
+    "youSaw": "À l'écran à l'instant",
+    "pressOk": "Appuyez sur OK pour voir ce titre"
+  },
   "opening": {
     "title": "Ouverture",
     "withSound": "Avec le son",

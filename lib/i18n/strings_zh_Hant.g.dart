@@ -103,6 +103,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$swipe$zh_Hant swipe = _Translations$swipe$zh_Hant._(_root);
 	@override late final _Translations$finishLine$zh_Hant finishLine = _Translations$finishLine$zh_Hant._(_root);
 	@override late final _Translations$people$zh_Hant people = _Translations$people$zh_Hant._(_root);
+	@override late final _Translations$screensaver$zh_Hant screensaver = _Translations$screensaver$zh_Hant._(_root);
 	@override late final _Translations$opening$zh_Hant opening = _Translations$opening$zh_Hant._(_root);
 }
 
@@ -2678,6 +2679,22 @@ class _Translations$people$zh_Hant extends Translations$people$zh {
 
 	// Translations
 	@override late final _Translations$people$banner$zh_Hant banner = _Translations$people$banner$zh_Hant._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$zh_Hant extends Translations$screensaver$zh {
+	_Translations$screensaver$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '螢幕保護';
+	@override String get off => '關閉';
+	@override String after({required Object minutes}) => '${minutes} 分鐘無操作後';
+	@override String get start => '立即開始';
+	@override String get startHint => '顯示媒體庫中的畫面和時間。在您觸碰之前螢幕會保持開啟。';
+	@override String get youSaw => '剛才看到的是';
+	@override String get pressOk => '按 OK 查看此影片';
 }
 
 // Path: opening
@@ -6157,6 +6174,13 @@ extension on TranslationsZhHant {
 			'people.banner.noScenes' => '無法用這部作品製作片段。',
 			'people.banner.other' => '選擇其他作品',
 			'people.banner.from' => ({required Object title}) => '片段來自《${title}》',
+			'screensaver.title' => '螢幕保護',
+			'screensaver.off' => '關閉',
+			'screensaver.after' => ({required Object minutes}) => '${minutes} 分鐘無操作後',
+			'screensaver.start' => '立即開始',
+			'screensaver.startHint' => '顯示媒體庫中的畫面和時間。在您觸碰之前螢幕會保持開啟。',
+			'screensaver.youSaw' => '剛才看到的是',
+			'screensaver.pressOk' => '按 OK 查看此影片',
 			'opening.title' => '開場動畫',
 			'opening.withSound' => '有聲',
 			'opening.silent' => '靜音',
