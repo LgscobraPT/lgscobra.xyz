@@ -423,6 +423,10 @@ extension _VideoPlayerPlaybackPromptMethods on VideoPlayerScreenState {
   }
 
   void _onStillWatchingContinue() {
+    if (_endAsksIfAwake) {
+      _onSignOfLife();
+      return;
+    }
     _stillWatchingTimer?.cancel();
     _unfocusStillWatchingPrompt();
     SleepTimerService().restartTimer();

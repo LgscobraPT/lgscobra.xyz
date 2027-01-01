@@ -3396,6 +3396,7 @@
   },
   "night": {
     "stillThere": "Ainda está aí?",
+    "here": "Estou aqui",
     "finishAt": "Você termina às ${time}",
     "sleep": "Vou dormir",
     "pausedAt": "Em pausa desde as ${time}",

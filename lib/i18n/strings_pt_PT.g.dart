@@ -3290,6 +3290,7 @@ class _Translations$night$pt_PT extends Translations$night$pt {
 
 	// Translations
 	@override String get stillThere => 'Ainda estás aí?';
+	@override String get here => 'Estou aqui';
 	@override String finishAt({required Object time}) => 'Acabas às ${time}';
 	@override String get sleep => 'Vou dormir';
 	@override String pausedAt({required Object time}) => 'Em pausa desde as ${time}';
@@ -7588,6 +7589,7 @@ extension on TranslationsPtPt {
 			'handoff.where.otherPc' => 'no outro PC',
 			'handoff.where.otherMac' => 'no outro Mac',
 			'night.stillThere' => 'Ainda estás aí?',
+			'night.here' => 'Estou aqui',
 			'night.finishAt' => ({required Object time}) => 'Acabas às ${time}',
 			'night.sleep' => 'Vou dormir',
 			'night.pausedAt' => ({required Object time}) => 'Em pausa desde as ${time}',

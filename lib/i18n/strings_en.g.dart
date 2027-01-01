@@ -7949,6 +7949,9 @@ class Translations$night$en {
 	/// en: 'Still there?'
 	String get stillThere => 'Still there?';
 
+	/// en: 'I'm here'
+	String get here => 'I\'m here';
+
 	/// en: 'You'd finish at ${time}'
 	String finishAt({required Object time}) => 'You\'d finish at ${time}';
 
@@ -13562,6 +13565,7 @@ extension on Translations {
 			'handoff.where.otherPc' => 'on your other PC',
 			'handoff.where.otherMac' => 'on your other Mac',
 			'night.stillThere' => 'Still there?',
+			'night.here' => 'I\'m here',
 			'night.finishAt' => ({required Object time}) => 'You\'d finish at ${time}',
 			'night.sleep' => 'Go to sleep',
 			'night.pausedAt' => ({required Object time}) => 'Paused at ${time}',

@@ -393,6 +393,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                 chromeController: _chromeController,
                 onPause: _onStillWatchingPause,
                 onContinue: _onStillWatchingContinue,
+                ended: _endAsksIfAwake ? _currentMetadata : null,
               ),
               // Buffering indicator (also shows during initial load, but not when exiting)
               // Hidden in PiP mode

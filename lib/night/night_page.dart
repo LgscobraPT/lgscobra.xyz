@@ -578,8 +578,16 @@ class _NightPageState extends State<NightPage> with TickerProviderStateMixin, Wi
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  ClipRect(
-                    child: _buildScenes(width: scenes, picture: picture, ratio: ratio),
+                  // They come out from behind the words.
+                  ShaderMask(
+                    blendMode: BlendMode.dstIn,
+                    shaderCallback: (bounds) => LinearGradient(
+                      colors: const [Colors.transparent, Colors.white],
+                      stops: [0, math.min(1, 56 / bounds.width)],
+                    ).createShader(bounds),
+                    child: ClipRect(
+                      child: _buildScenes(width: scenes, picture: picture, ratio: ratio),
+                    ),
                   ),
                   const SizedBox(height: 12),
                   _buildCaption(context),

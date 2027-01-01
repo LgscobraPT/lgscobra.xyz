@@ -508,6 +508,10 @@ class VideoPlayerStillWatchingOverlay extends StatelessWidget {
   final VoidCallback onPause;
   final VoidCallback onContinue;
 
+  /// Set when it is over and nothing follows: there is nothing to pause then,
+  /// and only whether anybody is there.
+  final MediaItem? ended;
+
   const VideoPlayerStillWatchingOverlay({
     super.key,
     required this.visible,
@@ -517,10 +521,12 @@ class VideoPlayerStillWatchingOverlay extends StatelessWidget {
     required this.chromeController,
     required this.onPause,
     required this.onContinue,
+    this.ended,
   });
 
   @override
   Widget build(BuildContext context) {
+    if (ended case final item?) return _buildEnded(item);
     return _VideoPlayerPromptShell(
       visible: visible,
       chromeController: chromeController,
@@ -557,6 +563,28 @@ class VideoPlayerStillWatchingOverlay extends StatelessWidget {
       ],
     );
   }
+
+  Widget _buildEnded(MediaItem item) => _VideoPlayerPromptShell(
+    visible: visible,
+    chromeController: chromeController,
+    focusNodes: [continueFocusNode],
+    children: [
+      _PlayNextEpisodeHeader(episode: item, asksIfAwake: true),
+      const SizedBox(height: 12),
+      _VideoPlayerPromptActions(
+        confirmFocusNode: continueFocusNode,
+        onConfirm: onContinue,
+        confirmChildren: [
+          ValueListenableBuilder<int>(
+            valueListenable: countdown,
+            builder: (context, seconds, child) => Text('$seconds'),
+          ),
+          const SizedBox(width: 8),
+          Text(t.night.here),
+        ],
+      ),
+    ],
+  );
 }
 
 class _VideoPlayerPromptShell extends StatelessWidget {
@@ -608,17 +636,17 @@ class _VideoPlayerPromptShell extends StatelessWidget {
 }
 
 class _VideoPlayerPromptActions extends StatelessWidget {
-  final String cancelLabel;
-  final FocusNode cancelFocusNode;
-  final VoidCallback onCancel;
+  final String? cancelLabel;
+  final FocusNode? cancelFocusNode;
+  final VoidCallback? onCancel;
   final FocusNode confirmFocusNode;
   final VoidCallback onConfirm;
   final List<Widget> confirmChildren;
 
   const _VideoPlayerPromptActions({
-    required this.cancelLabel,
-    required this.cancelFocusNode,
-    required this.onCancel,
+    this.cancelLabel,
+    this.cancelFocusNode,
+    this.onCancel,
     required this.confirmFocusNode,
     required this.onConfirm,
     required this.confirmChildren,
@@ -628,32 +656,34 @@ class _VideoPlayerPromptActions extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(
-          child: FocusableButton(
-            focusNode: cancelFocusNode,
-            onPressed: onCancel,
-            autoScroll: false,
-            onNavigateRight: () => confirmFocusNode.requestFocus(),
-            onNavigateUp: () {},
-            onNavigateDown: () {},
-            child: OutlinedButton(
+        if (cancelLabel case final label?) ...[
+          Expanded(
+            child: FocusableButton(
+              focusNode: cancelFocusNode,
               onPressed: onCancel,
-              style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.white,
-                side: BorderSide(color: Colors.white.withValues(alpha: 0.5)),
-                padding: const EdgeInsets.symmetric(vertical: 12),
+              autoScroll: false,
+              onNavigateRight: () => confirmFocusNode.requestFocus(),
+              onNavigateUp: () {},
+              onNavigateDown: () {},
+              child: OutlinedButton(
+                onPressed: onCancel,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  side: BorderSide(color: Colors.white.withValues(alpha: 0.5)),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                ),
+                child: Text(label),
               ),
-              child: Text(cancelLabel),
             ),
           ),
-        ),
-        const SizedBox(width: 8),
+          const SizedBox(width: 8),
+        ],
         Expanded(
           child: FocusableButton(
             focusNode: confirmFocusNode,
             onPressed: onConfirm,
             autoScroll: false,
-            onNavigateLeft: () => cancelFocusNode.requestFocus(),
+            onNavigateLeft: () => cancelFocusNode?.requestFocus(),
             onNavigateUp: () {},
             onNavigateDown: () {},
             useBackgroundFocus: true,
