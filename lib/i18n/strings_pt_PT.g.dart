@@ -2402,6 +2402,7 @@ class _Translations$downloads$pt_PT extends Translations$downloads$pt {
 	@override String get retryDownload => 'Tentar transferência novamente';
 	@override String get downloadQueued => 'Transferência na fila';
 	@override String get downloadResumed => 'Transferência retomada';
+	@override String get reconnecting => 'Ligação perdida, a tentar outra vez';
 	@override String get serverErrorBitrate => 'Erro do servidor: o ficheiro pode exceder o limite remoto de taxa de bits';
 	@override String get storageFull => 'As transferências foram interrompidas para proteger o espaço disponível. Liberte espaço ou escolha outro local de transferência e tente novamente.';
 	@override String get storageUnavailable => 'As transferências foram interrompidas porque não foi possível verificar o armazenamento disponível. Verifique o local de transferência e tente novamente.';
@@ -7140,6 +7141,7 @@ extension on TranslationsPtPt {
 			'downloads.retryDownload' => 'Tentar transferência novamente',
 			'downloads.downloadQueued' => 'Transferência na fila',
 			'downloads.downloadResumed' => 'Transferência retomada',
+			'downloads.reconnecting' => 'Ligação perdida, a tentar outra vez',
 			'downloads.serverErrorBitrate' => 'Erro do servidor: o ficheiro pode exceder o limite remoto de taxa de bits',
 			'downloads.storageFull' => 'As transferências foram interrompidas para proteger o espaço disponível. Liberte espaço ou escolha outro local de transferência e tente novamente.',
 			'downloads.storageUnavailable' => 'As transferências foram interrompidas porque não foi possível verificar o armazenamento disponível. Verifique o local de transferência e tente novamente.',
@@ -7528,9 +7530,9 @@ extension on TranslationsPtPt {
 			'metadataEdit.label' => 'Etiqueta',
 			'metadataEdit.quickTag' => 'Tag rápida...',
 			'matchScreen.match' => 'Associar...',
-			'matchScreen.fixMatch' => 'Corrigir correspondência...',
 			_ => null,
 		} ?? switch (path) {
+			'matchScreen.fixMatch' => 'Corrigir correspondência...',
 			'matchScreen.unmatch' => 'Desassociar',
 			'matchScreen.unmatchConfirm' => 'Limpar esta correspondência? O Plex tratará o item como sem correspondência até voltar a ser associado.',
 			'matchScreen.unmatchSuccess' => 'Item desassociado',
@@ -8042,9 +8044,9 @@ extension on TranslationsPtPt {
 			'trackHabits.needs' => ({required Object setting}) => 'Espera enquanto “${setting}” estiver desligado.',
 			'trackHabits.waitsFor' => ({required Object setting}) => 'Espera enquanto “${setting}” estiver ligado.',
 			'trackHabits.kinds.anime' => 'Anime',
-			'trackHabits.kinds.animation' => 'Animação',
 			_ => null,
 		} ?? switch (path) {
+			'trackHabits.kinds.animation' => 'Animação',
 			'trackHabits.kinds.movie' => 'Filmes',
 			'trackHabits.kinds.series' => 'Séries',
 			'trackHabits.everyOne.anime' => 'Começar todo o anime assim',

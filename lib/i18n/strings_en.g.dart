@@ -5866,6 +5866,9 @@ class Translations$downloads$en {
 	/// en: 'Download resumed'
 	String get downloadResumed => 'Download resumed';
 
+	/// en: 'Connection lost, trying again'
+	String get reconnecting => 'Connection lost, trying again';
+
 	/// en: 'Server error: file may exceed the remote bitrate limit'
 	String get serverErrorBitrate => 'Server error: file may exceed the remote bitrate limit';
 
@@ -13552,6 +13555,7 @@ extension on Translations {
 			'downloads.retryDownload' => 'Retry download',
 			'downloads.downloadQueued' => 'Download queued',
 			'downloads.downloadResumed' => 'Download resumed',
+			'downloads.reconnecting' => 'Connection lost, trying again',
 			'downloads.serverErrorBitrate' => 'Server error: file may exceed the remote bitrate limit',
 			'downloads.storageFull' => 'Downloads stopped to protect available storage. Free some space or choose another download location, then retry.',
 			'downloads.storageUnavailable' => 'Downloads stopped because available storage could not be checked. Check the download location, then retry.',
@@ -13940,9 +13944,9 @@ extension on Translations {
 			'metadataEdit.label' => 'Label',
 			'metadataEdit.quickTag' => 'Quick Tag...',
 			'matchScreen.match' => 'Match...',
-			'matchScreen.fixMatch' => 'Fix Match...',
 			_ => null,
 		} ?? switch (path) {
+			'matchScreen.fixMatch' => 'Fix Match...',
 			'matchScreen.unmatch' => 'Unmatch',
 			'matchScreen.unmatchConfirm' => 'Clear this match? Plex treats it as unmatched until rematched.',
 			'matchScreen.unmatchSuccess' => 'Item unmatched',
@@ -14454,9 +14458,9 @@ extension on Translations {
 			'trackHabits.needs' => ({required Object setting}) => 'Waits while “${setting}” is off.',
 			'trackHabits.waitsFor' => ({required Object setting}) => 'Waits while “${setting}” is on.',
 			'trackHabits.kinds.anime' => 'Anime',
-			'trackHabits.kinds.animation' => 'Animation',
 			_ => null,
 		} ?? switch (path) {
+			'trackHabits.kinds.animation' => 'Animation',
 			'trackHabits.kinds.movie' => 'Movies',
 			'trackHabits.kinds.series' => 'Series',
 			'trackHabits.everyOne.anime' => 'Start all anime like this',

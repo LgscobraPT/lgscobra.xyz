@@ -2425,6 +2425,7 @@
     "retryDownload": "Tentar download novamente",
     "downloadQueued": "Download na fila",
     "downloadResumed": "Download retomado",
+    "reconnecting": "Conexão perdida, tentando novamente",
     "serverErrorBitrate": "Erro do servidor: o arquivo pode exceder o limite remoto de taxa de bits",
     "storageFull": "Os downloads foram interrompidos para proteger o espaço disponível. Libere espaço ou escolha outro local de download e tente novamente.",
     "storageUnavailable": "Os downloads foram interrompidos porque não foi possível verificar o armazenamento disponível. Verifique o local de download e tente novamente.",

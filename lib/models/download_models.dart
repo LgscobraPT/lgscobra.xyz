@@ -27,6 +27,9 @@ sealed class DownloadProgress with _$DownloadProgress {
     @Default(0) int totalBytes,
     @Default(0.0) double speed,
     String? errorMessage,
+
+    /// The connection was lost and the app tries again by itself.
+    @Default(false) bool isReconnecting,
     String? currentFile,
     String? thumbPath,
 

@@ -586,6 +586,8 @@ class _DownloadTreeItemState extends State<_DownloadTreeItem> {
     return widget.node.status;
   }
 
+  bool get _isReconnecting => widget.node.downloadProgress?.isReconnecting ?? false;
+
   FocusNode? _ownedRowFocusNode;
   final List<FocusNode> _buttonFocusNodes = [];
 
@@ -731,7 +733,7 @@ class _DownloadTreeItemState extends State<_DownloadTreeItem> {
                 if (widget.node.downloadProgress != null) ...[
                   const SizedBox(height: 4),
                   Text(
-                    '${(widget.node.progress * 100).toStringAsFixed(1)}% - ${widget.node.downloadProgress!.speedFormatted}',
+                    '${(widget.node.progress * 100).toStringAsFixed(1)}% - ${_isReconnecting ? t.downloads.reconnecting : widget.node.downloadProgress!.speedFormatted}',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                     ),
@@ -743,7 +745,7 @@ class _DownloadTreeItemState extends State<_DownloadTreeItem> {
               if (_effectiveStatus == DownloadStatus.queued) ...[
                 const SizedBox(height: 4),
                 Text(
-                  t.downloads.downloadQueued,
+                  _isReconnecting ? t.downloads.reconnecting : t.downloads.downloadQueued,
                   style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurface.withValues(alpha: 0.5)),
                 ),
               ],

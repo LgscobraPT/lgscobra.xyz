@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:background_downloader/background_downloader.dart';
 import 'package:drift/drift.dart' show ApplyInterceptor, QueryExecutor, QueryInterceptor, Value;
 import 'package:drift/native.dart';
+import 'package:flutter/foundation.dart' show TargetPlatform, debugDefaultTargetPlatformOverride;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:http/http.dart' as http;
@@ -1801,6 +1802,168 @@ void main() {
       } while (queueRows.isNotEmpty);
 
       expect((await fixture.db.getDownloadedMedia('srv:missing-4'))?.status, DownloadStatus.failed.index);
+    });
+  });
+
+  group('lost connection', () {
+    DownloadManagerService managerOf(
+      _SupplementaryFixture fixture,
+      MediaServerClient client, {
+      List<Task> enqueued = const [],
+    }) {
+      final manager = DownloadManagerService(
+        database: fixture.db,
+        storageService: fixture.storage,
+        clientResolver: (serverId, {clientScopeId}) => client,
+        downloadsSupportedOverride: true,
+        fileDownloaderInitializerOverride: () async {},
+        nativeOpsOverride: _idleNativeOps,
+        resumeStorageOverride: _NoResumeData(),
+        enqueueTaskOverride: (task) async {
+          enqueued.add(task);
+          return true;
+        },
+        autoRetryDelay: const Duration(milliseconds: 50),
+      );
+      addTearDown(manager.dispose);
+      return manager;
+    }
+
+    Future<void> until(FutureOr<bool> Function() isSo) async {
+      final clock = Stopwatch()..start();
+      while (!await isSo()) {
+        if (clock.elapsed > const Duration(seconds: 5)) fail('Waited in vain');
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+    }
+
+    test('a download that could not be prepared waits for its server, however long', () async {
+      final fixture = await _createSupplementaryFixture();
+      final globalKey = fixture.metadata.globalKey;
+      await fixture.db.insertDownload(
+        serverId: ServerId('srv'),
+        ratingKey: fixture.metadata.id,
+        globalKey: globalKey,
+        type: 'movie',
+        status: DownloadStatus.queued.index,
+      );
+      await fixture.db.addToQueue(mediaGlobalKey: globalKey, downloadSubtitles: false);
+      var attempts = 0;
+      late final _SupplementaryClient client;
+      client = _SupplementaryClient(
+        metadata: fixture.metadata,
+        health: HealthStatus.offline,
+        resolution: () {
+          attempts++;
+          if (client.health == HealthStatus.online) {
+            return const DownloadResolution(videoUrl: 'https://example.test/video');
+          }
+          throw MediaServerHttpException(type: MediaServerHttpErrorType.connectionError, message: 'no route');
+        },
+      );
+      final enqueued = <Task>[];
+      final manager = managerOf(fixture, client, enqueued: enqueued);
+      final shown = <DownloadProgress>[];
+      manager.progressStream.listen(shown.add);
+
+      manager.resumeQueuedDownloads(client);
+      // More often than a download may fail.
+      await until(() => attempts > 5);
+
+      expect(shown.any((p) => p.status == DownloadStatus.failed), isFalse);
+      expect(shown.any((p) => p.status == DownloadStatus.queued && p.isReconnecting), isTrue);
+      expect((await fixture.db.select(fixture.db.downloadQueue).get()).single.downloadSubtitles, isFalse);
+
+      client.health = HealthStatus.online;
+      await until(() => enqueued.isNotEmpty);
+      expect((await fixture.db.getDownloadedMedia(globalKey))?.status, DownloadStatus.downloading.index);
+    });
+
+    test('a download the downloader gave up on starts again once its server is back', () async {
+      final fixture = await _createSupplementaryFixture();
+      final globalKey = fixture.metadata.globalKey;
+      await _seedCompletingDownload(fixture, downloadSubtitles: false);
+      await fixture.db.removeFromQueue(globalKey);
+      late final _SupplementaryClient client;
+      client = _SupplementaryClient(
+        metadata: fixture.metadata,
+        health: HealthStatus.offline,
+        resolution: () => client.health == HealthStatus.online
+            ? const DownloadResolution(videoUrl: 'https://example.test/video')
+            : throw MediaServerHttpException(type: MediaServerHttpErrorType.connectionError, message: 'no route'),
+      );
+      final enqueued = <Task>[];
+      final manager = managerOf(fixture, client, enqueued: enqueued);
+
+      await manager.debugHandleTaskStatus(
+        TaskStatusUpdate(
+          _downloadTask('current-task', globalKey),
+          TaskStatus.failed,
+          TaskConnectionException('SocketException: Connection refused'),
+        ),
+      );
+      expect((await fixture.db.getDownloadedMedia(globalKey))?.status, DownloadStatus.queued.index);
+
+      // The old task is known to the real downloader only.
+      await fixture.db.updateBgTaskId(globalKey, null);
+      client.health = HealthStatus.online;
+      await until(() => enqueued.isNotEmpty);
+    });
+
+    test('the last native retry is kept while the server is away', () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      final fixture = await _createSupplementaryFixture();
+      await _seedCompletingDownload(fixture, downloadSubtitles: false);
+      final client = _SupplementaryClient(
+        metadata: fixture.metadata,
+        resolution: () => const DownloadResolution(videoUrl: 'https://example.test/video'),
+      );
+      final manager = managerOf(fixture, client);
+      final task = DownloadTask(
+        taskId: 'current-task',
+        url: 'https://example.test/video.mp4',
+        metaData: fixture.metadata.globalKey,
+        retries: 5,
+      );
+
+      Future<int> afterBreakingOffWith(int retriesRemaining) async {
+        task.retriesRemaining = retriesRemaining;
+        await manager.debugHandleTaskStatus(TaskStatusUpdate(task, TaskStatus.waitingToRetry));
+        return task.retriesRemaining;
+      }
+
+      expect(await afterBreakingOffWith(0), 0, reason: 'the server is there, so the fault is elsewhere');
+      client.health = HealthStatus.offline;
+      expect(await afterBreakingOffWith(0), 1);
+
+      client.health = HealthStatus.online;
+      await manager.debugHandleTaskStatus(TaskStatusUpdate(task, TaskStatus.running));
+      await manager.debugHandleTaskProgress(TaskProgressUpdate(task, 0.4));
+      expect(await afterBreakingOffWith(0), 4, reason: 'a try that got further starts the count again');
+      expect(await afterBreakingOffWith(0), 0);
+    });
+
+    test('the queue goes on by itself after the circuit breaker trips', () async {
+      final fixture = await _createSupplementaryFixture();
+      for (var i = 1; i <= 4; i++) {
+        await fixture.db.insertDownload(
+          serverId: ServerId('srv'),
+          ratingKey: 'missing-$i',
+          globalKey: 'srv:missing-$i',
+          type: 'movie',
+          status: DownloadStatus.queued.index,
+        );
+        await fixture.db.addToQueue(mediaGlobalKey: 'srv:missing-$i', priority: 10 - i);
+      }
+      final client = _SupplementaryClient(
+        metadata: fixture.metadata,
+        resolution: () => const DownloadResolution(videoUrl: 'https://example.test/video'),
+      );
+      final manager = managerOf(fixture, client);
+
+      manager.resumeQueuedDownloads(client);
+      await until(() async => (await fixture.db.select(fixture.db.downloadQueue).get()).isEmpty);
     });
   });
 
@@ -3857,9 +4020,10 @@ class _SupplementaryFixture {
 }
 
 class _SupplementaryClient implements MediaServerClient {
-  _SupplementaryClient({required this.metadata, required this.resolution});
+  _SupplementaryClient({required this.metadata, required this.resolution, this.health = HealthStatus.online});
 
   final MediaItem metadata;
+  HealthStatus health;
   final FutureOr<DownloadResolution> Function() resolution;
   String? lastMediaSourceId;
 
@@ -3874,6 +4038,9 @@ class _SupplementaryClient implements MediaServerClient {
 
   @override
   Future<MediaItem?> fetchItem(String id) async => id == metadata.id ? metadata : null;
+
+  @override
+  Future<HealthStatus> checkHealth() async => health;
 
   @override
   Future<DownloadResolution> resolveDownload(MediaItem item, {int mediaIndex = 0, String? mediaSourceId}) async {
@@ -4731,6 +4898,17 @@ final NativeDownloaderOps _idleNativeOps = (
   cleanUpOrphanedTempFiles: () async => 0,
   rescheduleKilledTasks: () async => (<Task>[], <Task>[]),
 );
+
+class _NoResumeData implements PersistentStorage {
+  @override
+  Future<ResumeData?> retrieveResumeData(String taskId) async => null;
+
+  @override
+  Future<void> removeResumeData(String? taskId) async {}
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
 
 /// Holds the first read of a download row after [arm] until [release].
 class _RowReadGate extends QueryInterceptor {
