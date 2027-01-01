@@ -388,7 +388,7 @@ class _Translations$settings$pl extends Translations$settings$en {
 	@override String get titleLooks => 'Każdy tytuł we własnych kolorach';
 	@override String get titleLooksDescription => 'Strona filmu, serialu lub anime przejmuje kolory, krój pisma i nastrój tytułu';
 	@override String get hideSpoilers => 'Ukryj spoilery nieobejrzanych odcinków';
-	@override String get hideSpoilersDescription => 'Rozmywaj miniatury i opisy nieobejrzanych odcinków';
+	@override String get hideSpoilersDescription => 'Rozmywa obrazy i opisy na liście odcinków serialu. Pierwszy odcinek jest zawsze widoczny.';
 	@override String get playerBackend => 'Mechanizm odtwarzania';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -925,6 +925,8 @@ class _Translations$spoilers$pl extends Translations$spoilers$en {
 	@override String get tapToSee => 'Dotknij, aby zobaczyć';
 	@override String get holdToSee => 'Ukryte, żeby niczego nie zdradzić. Przytrzymaj OK, aby zobaczyć.';
 	@override String get hidden => 'Opis ukryty, aby uniknąć spoilerów';
+	@override String get turnOff => 'Wyłącz rozmycie';
+	@override String get turnOn => 'Włącz rozmycie';
 }
 
 // Path: rateSheet
@@ -4024,7 +4026,7 @@ extension on TranslationsPl {
 			'settings.titleLooks' => 'Każdy tytuł we własnych kolorach',
 			'settings.titleLooksDescription' => 'Strona filmu, serialu lub anime przejmuje kolory, krój pisma i nastrój tytułu',
 			'settings.hideSpoilers' => 'Ukryj spoilery nieobejrzanych odcinków',
-			'settings.hideSpoilersDescription' => 'Rozmywaj miniatury i opisy nieobejrzanych odcinków',
+			'settings.hideSpoilersDescription' => 'Rozmywa obrazy i opisy na liście odcinków serialu. Pierwszy odcinek jest zawsze widoczny.',
 			'settings.playerBackend' => 'Mechanizm odtwarzania',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4529,6 +4531,8 @@ extension on TranslationsPl {
 			'spoilers.tapToSee' => 'Dotknij, aby zobaczyć',
 			'spoilers.holdToSee' => 'Ukryte, żeby niczego nie zdradzić. Przytrzymaj OK, aby zobaczyć.',
 			'spoilers.hidden' => 'Opis ukryty, aby uniknąć spoilerów',
+			'spoilers.turnOff' => 'Wyłącz rozmycie',
+			'spoilers.turnOn' => 'Włącz rozmycie',
 			'rateSheet.title' => 'Oceń',
 			'rateSheet.server' => 'Serwer',
 			'rateSheet.favorite' => 'Dodaj do ulubionych',
@@ -4805,10 +4809,10 @@ extension on TranslationsPl {
 			'profiles.noConnectionsHint' => 'Brak połączeń — dodaj jedno, aby używać tego profilu.',
 			'profiles.noConnections' => 'Brak połączeń',
 			'profiles.plexHomeAccount' => 'Konto Plex Home',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Konto Plex: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} przez ${account}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Konto Plex: ${account}',
+			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} przez ${account}',
 			'profiles.connectionDefault' => 'Domyślne',
 			'profiles.connectionAs' => ({required Object displayName}) => 'jako ${displayName}',
 			'profiles.makeDefault' => 'Ustaw jako domyślne',
@@ -5319,10 +5323,10 @@ extension on TranslationsPl {
 			'liveTv.morning' => 'Rano',
 			'liveTv.daytime' => 'W ciągu dnia',
 			'liveTv.evening' => 'Wieczorem',
-			'liveTv.lateNight' => 'Późna noc',
-			'liveTv.whatsOn' => 'Co leci',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => 'Późna noc',
+			'liveTv.whatsOn' => 'Co leci',
 			'liveTv.watchChannel' => 'Oglądaj kanał',
 			'liveTv.favorites' => 'Ulubione',
 			'liveTv.reorderFavorites' => 'Zmień kolejność ulubionych',
@@ -5833,10 +5837,10 @@ extension on TranslationsPl {
 			'videoSettings.audioOutput' => 'Wyjście audio',
 			'videoSettings.performanceOverlay' => 'Nakładka wydajności',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => 'Przestrzenny',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => 'Przestrzenny',
 			'videoSettings.audioOutputSpatial' => 'Dźwięk przestrzenny',
 			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Normalizacja głośności',

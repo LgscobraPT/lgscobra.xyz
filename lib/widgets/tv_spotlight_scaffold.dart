@@ -12,7 +12,6 @@ import '../services/settings_service.dart';
 import '../utils/debouncer.dart';
 import '../utils/layout_constants.dart';
 import '../utils/formatters.dart';
-import 'spoiler_veil.dart';
 import 'tv_browse_rail.dart';
 import 'tv_spotlight_background.dart';
 
@@ -70,7 +69,6 @@ class TvSpotlightScaffold extends StatelessWidget {
     required this.resolveSpotlight,
     required this.resolveClient,
     required this.foreground,
-    this.hideSpoilers,
   });
 
   final List<MediaHub> hubs;
@@ -78,7 +76,6 @@ class TvSpotlightScaffold extends StatelessWidget {
   final MediaItem? Function() resolveSpotlight;
   final TvSpotlightClientResolver resolveClient;
   final Widget foreground;
-  final bool? hideSpoilers;
 
   @override
   Widget build(BuildContext context) {
@@ -122,13 +119,12 @@ class TvSpotlightScaffold extends StatelessWidget {
                 return SideNavigationBleedBuilder(
                   targetBleed: foregroundLeft,
                   child: ListenableBuilder(
-                    listenable: Listenable.merge([spotlightListenable, SpoilerPeeks.instance]),
+                    listenable: spotlightListenable,
                     builder: (context, _) {
                       final spotlight = resolveSpotlight();
                       return _CatalogSpotlightBackground(
                         item: spotlight,
                         client: resolveClient(spotlight),
-                        hideSpoilers: hideSpoilers ?? settings.read(SettingsService.hideSpoilers),
                         contentTop: spotlightTop,
                         contentBottom: spotlightBottom,
                         contentLeft: spotlightLeft + foregroundLeft,
@@ -153,7 +149,6 @@ class _CatalogSpotlightBackground extends StatefulWidget {
   const _CatalogSpotlightBackground({
     required this.item,
     required this.client,
-    required this.hideSpoilers,
     required this.contentTop,
     required this.contentBottom,
     required this.contentLeft,
@@ -162,7 +157,6 @@ class _CatalogSpotlightBackground extends StatefulWidget {
 
   final MediaItem? item;
   final MediaServerClient? client;
-  final bool hideSpoilers;
   final double contentTop;
   final double contentBottom;
   final double contentLeft;
@@ -255,7 +249,6 @@ class _CatalogSpotlightBackgroundState extends State<_CatalogSpotlightBackground
     final background = TvSpotlightBackground(
       item: _renderItem,
       client: widget.client,
-      hideSpoilers: widget.hideSpoilers,
       contentTop: widget.contentTop,
       contentBottom: widget.contentBottom,
       contentLeft: widget.contentLeft,

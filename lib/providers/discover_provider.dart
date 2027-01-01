@@ -1178,7 +1178,6 @@ class DiscoverProvider extends ChangeNotifier with DisposableChangeNotifierMixin
             owner,
             syncableOnDeck,
             _clientForShelfItem,
-            hideSpoilers: settings.read(SettingsService.hideSpoilers),
             episodePosterMode: settings.read(SettingsService.episodePosterMode),
           );
         } catch (e) {

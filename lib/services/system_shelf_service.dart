@@ -7,7 +7,6 @@ import 'package:flutter/foundation.dart';
 import '../i18n/strings.g.dart';
 import '../media/ids.dart';
 import '../media/media_item.dart';
-import '../media/media_item_types.dart';
 import '../media/media_kind.dart';
 import '../media/media_server_client.dart';
 import '../utils/app_logger.dart';
@@ -244,7 +243,6 @@ class SystemShelfService {
     String profileId,
     List<MediaItem> continueWatchingItems,
     MediaServerClient Function(ServerId serverId) getClientForServerId, {
-    bool hideSpoilers = false,
     EpisodePosterMode episodePosterMode = EpisodePosterMode.seriesPoster,
   }) async {
     final channel = _channel;
@@ -253,12 +251,7 @@ class SystemShelfService {
 
     final items = continueWatchingItems
         .map((item) {
-          return _convertToShelfItem(
-            item,
-            getClientForServerId,
-            hideSpoilers: hideSpoilers,
-            episodePosterMode: episodePosterMode,
-          );
+          return _convertToShelfItem(item, getClientForServerId, episodePosterMode: episodePosterMode);
         })
         .toList(growable: false);
     if (!_owns(profileId, generation)) return false;
@@ -388,7 +381,6 @@ class SystemShelfService {
   Map<String, dynamic> _convertToShelfItem(
     MediaItem item,
     MediaServerClient Function(ServerId serverId) getClientForServerId, {
-    required bool hideSpoilers,
     required EpisodePosterMode episodePosterMode,
   }) {
     final contentId = _buildContentId(serverIdOrNull(item.serverId), item.id);
@@ -407,10 +399,7 @@ class SystemShelfService {
             posterSourceUri = client.thumbnailUrl(thumbPath, width: 600, height: 900);
           }
         } else {
-          if (hideSpoilers && item.shouldHideSpoiler) {
-            thumbPath = item.spoilerSafeArt;
-          }
-          thumbPath ??= item.posterThumb(mode: EpisodePosterMode.episodeThumbnail, mixedHubContext: true);
+          thumbPath = item.posterThumb(mode: EpisodePosterMode.episodeThumbnail, mixedHubContext: true);
           if (thumbPath != null) {
             posterSourceUri = client.thumbnailUrl(thumbPath, width: 640, height: 360);
           }

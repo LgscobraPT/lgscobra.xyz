@@ -389,7 +389,7 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get titleLooks => '每部作品都有自己的色彩';
 	@override String get titleLooksDescription => '電影、影集或動漫的頁面會採用該作品的色彩、字體和氛圍';
 	@override String get hideSpoilers => '隱藏未觀看單集的劇透內容';
-	@override String get hideSpoilersDescription => '模糊未觀看單集的縮圖與描述';
+	@override String get hideSpoilersDescription => '在影集的單集清單中模糊圖片和簡介。第一集一律顯示。';
 	@override String get playerBackend => '播放器引擎';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -917,6 +917,8 @@ class _Translations$spoilers$zh_Hant extends Translations$spoilers$zh {
 	@override String get tapToSee => '點一下查看';
 	@override String get holdToSee => '已隱藏以免劇透。長按 OK 鍵查看。';
 	@override String get hidden => '為避免劇透，簡介已隱藏';
+	@override String get turnOff => '關閉模糊';
+	@override String get turnOn => '開啟模糊';
 }
 
 // Path: rateSheet
@@ -3974,7 +3976,7 @@ extension on TranslationsZhHant {
 			'settings.titleLooks' => '每部作品都有自己的色彩',
 			'settings.titleLooksDescription' => '電影、影集或動漫的頁面會採用該作品的色彩、字體和氛圍',
 			'settings.hideSpoilers' => '隱藏未觀看單集的劇透內容',
-			'settings.hideSpoilersDescription' => '模糊未觀看單集的縮圖與描述',
+			'settings.hideSpoilersDescription' => '在影集的單集清單中模糊圖片和簡介。第一集一律顯示。',
 			'settings.playerBackend' => '播放器引擎',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4479,6 +4481,8 @@ extension on TranslationsZhHant {
 			'spoilers.tapToSee' => '點一下查看',
 			'spoilers.holdToSee' => '已隱藏以免劇透。長按 OK 鍵查看。',
 			'spoilers.hidden' => '為避免劇透，簡介已隱藏',
+			'spoilers.turnOff' => '關閉模糊',
+			'spoilers.turnOn' => '開啟模糊',
 			'rateSheet.title' => '評分',
 			'rateSheet.server' => '伺服器',
 			'rateSheet.favorite' => '最愛',
@@ -4755,10 +4759,10 @@ extension on TranslationsZhHant {
 			'profiles.noConnectionsHint' => '無連線 — 請新增一個連線以啟用此設定檔。',
 			'profiles.noConnections' => '無連線資訊',
 			'profiles.plexHomeAccount' => 'Plex Home 帳戶',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex 帳戶：${account}',
-			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 帳戶下的 ${user}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Plex 帳戶：${account}',
+			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} 帳戶下的 ${user}',
 			'profiles.connectionDefault' => '預設',
 			'profiles.connectionAs' => ({required Object displayName}) => '以 ${displayName} 身分',
 			'profiles.makeDefault' => '設為預設值',
@@ -5269,10 +5273,10 @@ extension on TranslationsZhHant {
 			'liveTv.morning' => '上午',
 			'liveTv.daytime' => '白天',
 			'liveTv.evening' => '晚上',
-			'liveTv.lateNight' => '深夜',
-			'liveTv.whatsOn' => '正在播出',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => '深夜',
+			'liveTv.whatsOn' => '正在播出',
 			'liveTv.watchChannel' => '觀看頻道',
 			'liveTv.favorites' => '最愛',
 			'liveTv.reorderFavorites' => '重新排序最愛頻道',
@@ -5783,10 +5787,10 @@ extension on TranslationsZhHant {
 			'videoSettings.audioOutput' => '音訊輸出',
 			'videoSettings.performanceOverlay' => '效能監控',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => '環繞聲',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => '環繞聲',
 			'videoSettings.audioOutputSpatial' => '空間音訊',
 			'videoSettings.audioOutputStereo' => '立體聲',
 			'videoSettings.audioNormalization' => '音量標準化',

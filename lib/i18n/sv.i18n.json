@@ -291,7 +291,7 @@
     "titleLooks": "Varje titel i egna färger",
     "titleLooksDescription": "Sidan för en film, serie eller anime får titelns färger, typsnitt och stämning",
     "hideSpoilers": "Dölj spoilers för osedda avsnitt",
-    "hideSpoilersDescription": "Gör miniatyrbilder och beskrivningar oskarpa för osedda avsnitt",
+    "hideSpoilersDescription": "Gör bilder och beskrivningar oskarpa i seriens avsnittslista. Det första avsnittet syns alltid.",
     "playerBackend": "Uppspelningsmotor",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -846,7 +846,9 @@
     "hide": "Gör suddigt igen",
     "tapToSee": "Tryck för att se",
     "holdToSee": "Dolt så att inget avslöjas. Håll ned OK för att se.",
-    "hidden": "Beskrivningen är dold för att undvika spoilers"
+    "hidden": "Beskrivningen är dold för att undvika spoilers",
+    "turnOff": "Stäng av oskärpa",
+    "turnOn": "Slå på oskärpa"
   },
   "rateSheet": {
     "title": "Betygsätt",

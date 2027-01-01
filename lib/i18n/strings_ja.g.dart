@@ -388,7 +388,7 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get titleLooks => '作品ごとの色';
 	@override String get titleLooksDescription => '映画、シリーズ、アニメのページが、その作品の色、書体、雰囲気になります';
 	@override String get hideSpoilers => '未視聴エピソードのネタバレを非表示';
-	@override String get hideSpoilersDescription => '未視聴エピソードのサムネイルと説明をぼかします';
+	@override String get hideSpoilersDescription => 'シリーズのエピソード一覧で画像とあらすじをぼかします。第1話は常に表示されます。';
 	@override String get playerBackend => 'プレーヤーバックエンド';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -916,6 +916,8 @@ class _Translations$spoilers$ja extends Translations$spoilers$en {
 	@override String get tapToSee => 'タップして表示';
 	@override String get holdToSee => 'ネタバレ防止のため非表示です。OKを長押しすると表示されます。';
 	@override String get hidden => 'ネタバレ防止のためあらすじを非表示にしています';
+	@override String get turnOff => 'ぼかしをオフ';
+	@override String get turnOn => 'ぼかしをオン';
 }
 
 // Path: rateSheet
@@ -3973,7 +3975,7 @@ extension on TranslationsJa {
 			'settings.titleLooks' => '作品ごとの色',
 			'settings.titleLooksDescription' => '映画、シリーズ、アニメのページが、その作品の色、書体、雰囲気になります',
 			'settings.hideSpoilers' => '未視聴エピソードのネタバレを非表示',
-			'settings.hideSpoilersDescription' => '未視聴エピソードのサムネイルと説明をぼかします',
+			'settings.hideSpoilersDescription' => 'シリーズのエピソード一覧で画像とあらすじをぼかします。第1話は常に表示されます。',
 			'settings.playerBackend' => 'プレーヤーバックエンド',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4478,6 +4480,8 @@ extension on TranslationsJa {
 			'spoilers.tapToSee' => 'タップして表示',
 			'spoilers.holdToSee' => 'ネタバレ防止のため非表示です。OKを長押しすると表示されます。',
 			'spoilers.hidden' => 'ネタバレ防止のためあらすじを非表示にしています',
+			'spoilers.turnOff' => 'ぼかしをオフ',
+			'spoilers.turnOn' => 'ぼかしをオン',
 			'rateSheet.title' => '評価',
 			'rateSheet.server' => 'サーバー',
 			'rateSheet.favorite' => 'お気に入り',
@@ -4754,10 +4758,10 @@ extension on TranslationsJa {
 			'profiles.noConnectionsHint' => '接続がありません — このプロフィールを使うには接続を追加してください。',
 			'profiles.noConnections' => '接続がありません',
 			'profiles.plexHomeAccount' => 'Plex Homeアカウント',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plexアカウント: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account}経由の${user}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Plexアカウント: ${account}',
+			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account}経由の${user}',
 			'profiles.connectionDefault' => 'デフォルト',
 			'profiles.connectionAs' => ({required Object displayName}) => '${displayName}として',
 			'profiles.makeDefault' => 'デフォルトに設定',
@@ -5268,10 +5272,10 @@ extension on TranslationsJa {
 			'liveTv.morning' => '朝',
 			'liveTv.daytime' => '日中',
 			'liveTv.evening' => '夕方',
-			'liveTv.lateNight' => '夜更け',
-			'liveTv.whatsOn' => '放送中',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => '夜更け',
+			'liveTv.whatsOn' => '放送中',
 			'liveTv.watchChannel' => 'チャンネルを視聴',
 			'liveTv.favorites' => 'お気に入り',
 			'liveTv.reorderFavorites' => 'お気に入りを並べ替え',
@@ -5782,10 +5786,10 @@ extension on TranslationsJa {
 			'videoSettings.audioOutput' => '音声出力',
 			'videoSettings.performanceOverlay' => 'パフォーマンスオーバーレイ',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => 'サラウンド',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => 'サラウンド',
 			'videoSettings.audioOutputSpatial' => '空間オーディオ',
 			'videoSettings.audioOutputStereo' => 'ステレオ',
 			'videoSettings.audioNormalization' => 'ラウドネス正規化',

@@ -1095,6 +1095,7 @@ void main() {
       backend: MediaBackend.jellyfin,
       kind: MediaKind.episode,
       title: 'The One After',
+      summary: 'The second summary.',
       index: 2,
       durationMs: 1500000,
       parentId: season.id,
@@ -1140,12 +1141,7 @@ void main() {
     // The hero line is the readable copy of the title (#2217).
     expect(heroTitle, findsOneWidget);
     expect(tester.widget<Text>(heroTitle).data, 'The One Where the Title Matters');
-    // Nobody watched it yet, so its story waits until someone asks for it.
-    expect(find.text('The episode summary.'), findsNothing);
-    expect(find.text(t.spoilers.holdToSee), findsOneWidget);
-    SpoilerPeeks.instance.show(episode);
-    addTearDown(SpoilerPeeks.instance.clear);
-    await tester.pump();
+    // Nobody watched it yet, but the first one gives nothing away.
     expect(find.text('The episode summary.'), findsOneWidget);
     expect(find.text(t.spoilers.holdToSee), findsNothing);
     // The title sits above the episode's metadata line, inside the block that
@@ -2538,6 +2534,52 @@ void main() {
       expect(FocusManager.instance.primaryFocus?.debugLabel, 'overview');
     });
 
+    testWidgets('the first episode is clear, the next ones are not, and the switch above them ends that', (
+      tester,
+    ) async {
+      final show = buildShow(summary: 'A short overview.');
+      final season = buildSeason(show, 1);
+      final client = _FakeMediaServerClient(
+        show: show,
+        childrenByParent: {
+          show.id: [season],
+          season.id: [for (var i = 1; i <= 3; i++) buildEpisode(show, season, i)],
+        },
+      );
+      await pumpPhoneDetail(tester, client, show);
+      List<bool> blurred() => [
+        for (final card in tester.elementList(find.byType(EpisodeCard)))
+          tester
+              .renderObjectList<RenderSpoilerBlur>(
+                find.descendant(of: find.byWidget(card.widget), matching: find.byType(SpoilerBlur)),
+              )
+              .any((blur) => blur.sigma.dx > 0),
+      ];
+      expect(blurred(), [false, true, true]);
+
+      // By its keys: up from the first episode, and OK.
+      overviewFocusNode(tester).requestFocus();
+      await tester.pump();
+      for (final key in [LogicalKeyboardKey.arrowDown, LogicalKeyboardKey.arrowUp]) {
+        await tester.sendKeyEvent(key);
+        await tester.pump();
+      }
+      expect(FocusManager.instance.primaryFocus?.debugLabel, 'spoiler_switch');
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      await tester.pump();
+      expect(FocusManager.instance.primaryFocus?.debugLabel, 'overview');
+
+      await tester.ensureVisible(find.text(t.spoilers.turnOff));
+      await tester.tap(find.text(t.spoilers.turnOff));
+      await tester.pumpAndSettle();
+      expect(SettingsService.instance.read(SettingsService.hideSpoilers), isFalse);
+      expect(blurred(), [false, false, false]);
+
+      await tester.tap(find.text(t.spoilers.turnOn));
+      await tester.pumpAndSettle();
+      expect(blurred(), [false, true, true]);
+    });
+
     testWidgets('says when the series ends between the overview and the episodes', (tester) async {
       final show = buildShow(summary: 'A short overview.');
       final season = buildSeason(show, 1);
@@ -2560,7 +2602,7 @@ void main() {
         await tester.pump();
         expect(FocusManager.instance.primaryFocus?.debugLabel, next);
       }
-      for (final next in ['finish_line', 'overview']) {
+      for (final next in ['spoiler_switch', 'finish_line', 'overview']) {
         await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
         await tester.pump();
         expect(FocusManager.instance.primaryFocus?.debugLabel, next);

@@ -15,12 +15,7 @@ extension MediaItemTypes on MediaItem {
 
   /// Whether this episode should have spoiler protection applied.
   /// True for any episode that has not yet been marked watched, regardless of
-  /// in-progress playback position (#1397).
-  bool get shouldHideSpoiler {
-    if (!isEpisode) return false;
-    return !isWatched;
-  }
-
-  /// Non-spoiler art path for episodes (show/season background).
-  String? get spoilerSafeArt => grandparentArtPath ?? artPath;
+  /// in-progress playback position (#1397). The first episode of a season is
+  /// where one starts, so there is nothing before it to give away.
+  bool get shouldHideSpoiler => isEpisode && !isWatched && index != 1;
 }

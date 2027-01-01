@@ -388,7 +388,7 @@ class _Translations$settings$de extends Translations$settings$en {
 	@override String get titleLooks => 'Jeder Titel in eigenen Farben';
 	@override String get titleLooksDescription => 'Die Seite eines Films, einer Serie oder eines Animes übernimmt Farben, Schrift und Stimmung des Titels';
 	@override String get hideSpoilers => 'Spoiler für nicht gesehene Episoden verbergen';
-	@override String get hideSpoilersDescription => 'Vorschaubilder und Beschreibungen ungesehener Episoden verwischen';
+	@override String get hideSpoilersDescription => 'Macht Bilder und Beschreibungen in der Episodenliste einer Serie unscharf. Die erste Episode bleibt immer sichtbar.';
 	@override String get playerBackend => 'Wiedergabe-Engine';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -919,6 +919,8 @@ class _Translations$spoilers$de extends Translations$spoilers$en {
 	@override String get tapToSee => 'Zum Ansehen tippen';
 	@override String get holdToSee => 'Ausgeblendet, damit nichts verraten wird. OK gedrückt halten, um es zu sehen.';
 	@override String get hidden => 'Beschreibung ausgeblendet, um Spoiler zu vermeiden';
+	@override String get turnOff => 'Unschärfe ausschalten';
+	@override String get turnOn => 'Unschärfe einschalten';
 }
 
 // Path: rateSheet
@@ -3990,7 +3992,7 @@ extension on TranslationsDe {
 			'settings.titleLooks' => 'Jeder Titel in eigenen Farben',
 			'settings.titleLooksDescription' => 'Die Seite eines Films, einer Serie oder eines Animes übernimmt Farben, Schrift und Stimmung des Titels',
 			'settings.hideSpoilers' => 'Spoiler für nicht gesehene Episoden verbergen',
-			'settings.hideSpoilersDescription' => 'Vorschaubilder und Beschreibungen ungesehener Episoden verwischen',
+			'settings.hideSpoilersDescription' => 'Macht Bilder und Beschreibungen in der Episodenliste einer Serie unscharf. Die erste Episode bleibt immer sichtbar.',
 			'settings.playerBackend' => 'Wiedergabe-Engine',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4495,6 +4497,8 @@ extension on TranslationsDe {
 			'spoilers.tapToSee' => 'Zum Ansehen tippen',
 			'spoilers.holdToSee' => 'Ausgeblendet, damit nichts verraten wird. OK gedrückt halten, um es zu sehen.',
 			'spoilers.hidden' => 'Beschreibung ausgeblendet, um Spoiler zu vermeiden',
+			'spoilers.turnOff' => 'Unschärfe ausschalten',
+			'spoilers.turnOn' => 'Unschärfe einschalten',
 			'rateSheet.title' => 'Bewerten',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Favorit',
@@ -4771,10 +4775,10 @@ extension on TranslationsDe {
 			'profiles.noConnectionsHint' => 'Keine Verbindungen — füge eine hinzu, um dieses Profil zu nutzen.',
 			'profiles.noConnections' => 'Keine Verbindungen',
 			'profiles.plexHomeAccount' => 'Plex Home-Konto',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-Konto: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} über ${account}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-Konto: ${account}',
+			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} über ${account}',
 			'profiles.connectionDefault' => 'Standard',
 			'profiles.connectionAs' => ({required Object displayName}) => 'als ${displayName}',
 			'profiles.makeDefault' => 'Als Standard festlegen',
@@ -5285,10 +5289,10 @@ extension on TranslationsDe {
 			'liveTv.morning' => 'Morgen',
 			'liveTv.daytime' => 'Tagsüber',
 			'liveTv.evening' => 'Abend',
-			'liveTv.lateNight' => 'Spätnacht',
-			'liveTv.whatsOn' => 'Jetzt im TV',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => 'Spätnacht',
+			'liveTv.whatsOn' => 'Jetzt im TV',
 			'liveTv.watchChannel' => 'Kanal ansehen',
 			'liveTv.favorites' => 'Favoriten',
 			'liveTv.reorderFavorites' => 'Favoriten sortieren',
@@ -5799,10 +5803,10 @@ extension on TranslationsDe {
 			'videoSettings.audioOutput' => 'Audioausgabe',
 			'videoSettings.performanceOverlay' => 'Leistungsanzeige',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => 'Surround',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => 'Surround',
 			'videoSettings.audioOutputSpatial' => 'Räumliches Audio',
 			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Lautstärke normalisieren',

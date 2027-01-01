@@ -291,7 +291,7 @@
     "titleLooks": "Elke titel in eigen kleuren",
     "titleLooksDescription": "De pagina van een film, serie of anime krijgt de kleuren, letters en sfeer van de titel",
     "hideSpoilers": "Spoilers voor ongekeken afleveringen verbergen",
-    "hideSpoilersDescription": "Vervaag miniaturen en beschrijvingen van ongekeken afleveringen",
+    "hideSpoilersDescription": "Vervaagt afbeeldingen en beschrijvingen in de afleveringenlijst van een serie. De eerste aflevering is altijd zichtbaar.",
     "playerBackend": "Afspeelbackend",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -846,7 +846,9 @@
     "hide": "Weer vervagen",
     "tapToSee": "Tik om te bekijken",
     "holdToSee": "Verborgen zodat er niets wordt verklapt. Houd OK ingedrukt om het te zien.",
-    "hidden": "Beschrijving verborgen om spoilers te voorkomen"
+    "hidden": "Beschrijving verborgen om spoilers te voorkomen",
+    "turnOff": "Vervaging uitzetten",
+    "turnOn": "Vervaging aanzetten"
   },
   "rateSheet": {
     "title": "Beoordelen",

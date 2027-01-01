@@ -388,7 +388,7 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get titleLooks => 'Hər başlıq öz rənglərində';
 	@override String get titleLooksDescription => 'Film, serial və ya anime səhifəsi başlığın rənglərini, şriftini və ab-havasını alır';
 	@override String get hideSpoilers => 'Baxılmamış seriyalar üçün spoylerləri gizlə';
-	@override String get hideSpoilersDescription => 'Baxılmamış seriyalar üçün miniatürləri və təsvirləri bulanıqlaşdır';
+	@override String get hideSpoilersDescription => 'Serialın seriya siyahısında şəkilləri və təsvirləri bulanıqlaşdırır. Birinci seriya həmişə görünür.';
 	@override String get playerBackend => 'Oynadıcı infrastrukturu';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -919,6 +919,8 @@ class _Translations$spoilers$az extends Translations$spoilers$en {
 	@override String get tapToSee => 'Görmək üçün toxunun';
 	@override String get holdToSee => 'Sürprizi pozmamaq üçün gizlədilib. Görmək üçün OK düyməsini basılı saxlayın.';
 	@override String get hidden => 'Təsvir spoylerlərə görə gizlədilib';
+	@override String get turnOff => 'Bulanıqlığı söndür';
+	@override String get turnOn => 'Bulanıqlığı yandır';
 }
 
 // Path: rateSheet
@@ -3990,7 +3992,7 @@ extension on TranslationsAz {
 			'settings.titleLooks' => 'Hər başlıq öz rənglərində',
 			'settings.titleLooksDescription' => 'Film, serial və ya anime səhifəsi başlığın rənglərini, şriftini və ab-havasını alır',
 			'settings.hideSpoilers' => 'Baxılmamış seriyalar üçün spoylerləri gizlə',
-			'settings.hideSpoilersDescription' => 'Baxılmamış seriyalar üçün miniatürləri və təsvirləri bulanıqlaşdır',
+			'settings.hideSpoilersDescription' => 'Serialın seriya siyahısında şəkilləri və təsvirləri bulanıqlaşdırır. Birinci seriya həmişə görünür.',
 			'settings.playerBackend' => 'Oynadıcı infrastrukturu',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4495,6 +4497,8 @@ extension on TranslationsAz {
 			'spoilers.tapToSee' => 'Görmək üçün toxunun',
 			'spoilers.holdToSee' => 'Sürprizi pozmamaq üçün gizlədilib. Görmək üçün OK düyməsini basılı saxlayın.',
 			'spoilers.hidden' => 'Təsvir spoylerlərə görə gizlədilib',
+			'spoilers.turnOff' => 'Bulanıqlığı söndür',
+			'spoilers.turnOn' => 'Bulanıqlığı yandır',
 			'rateSheet.title' => 'Qiymətləndir',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Sevimli',
@@ -4771,10 +4775,10 @@ extension on TranslationsAz {
 			'profiles.noConnectionsHint' => 'Qoşulma yoxdur — bu profili istifadə etmək üçün birini əlavə edin.',
 			'profiles.noConnections' => 'Qoşulma yoxdur',
 			'profiles.plexHomeAccount' => 'Plex Ev hesabı',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex hesabı: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} hesabı vasitəsilə ${user}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Plex hesabı: ${account}',
+			'profiles.plexAccountUserChip' => ({required Object account, required Object user}) => '${account} hesabı vasitəsilə ${user}',
 			'profiles.connectionDefault' => 'Defolt',
 			'profiles.connectionAs' => ({required Object displayName}) => '${displayName} olaraq',
 			'profiles.makeDefault' => 'Defolt et',
@@ -5285,10 +5289,10 @@ extension on TranslationsAz {
 			'liveTv.morning' => 'Səhər',
 			'liveTv.daytime' => 'Gündüz',
 			'liveTv.evening' => 'Axşam',
-			'liveTv.lateNight' => 'Gecə vaxtı',
-			'liveTv.whatsOn' => 'İndi nə var?',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => 'Gecə vaxtı',
+			'liveTv.whatsOn' => 'İndi nə var?',
 			'liveTv.watchChannel' => 'Kanala bax',
 			'liveTv.favorites' => 'Sevimlilər',
 			'liveTv.reorderFavorites' => 'Sevimliləri yenidən sırala',
@@ -5799,10 +5803,10 @@ extension on TranslationsAz {
 			'videoSettings.audioOutput' => 'Səs çıxışı',
 			'videoSettings.performanceOverlay' => 'Məhsuldarlıq paneli',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => 'Əhatəli səs',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => 'Əhatəli səs',
 			'videoSettings.audioOutputSpatial' => 'Məkan səsi',
 			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Səsin gurluğunu normallaşdır',

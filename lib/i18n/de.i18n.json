@@ -291,7 +291,7 @@
     "titleLooks": "Jeder Titel in eigenen Farben",
     "titleLooksDescription": "Die Seite eines Films, einer Serie oder eines Animes übernimmt Farben, Schrift und Stimmung des Titels",
     "hideSpoilers": "Spoiler für nicht gesehene Episoden verbergen",
-    "hideSpoilersDescription": "Vorschaubilder und Beschreibungen ungesehener Episoden verwischen",
+    "hideSpoilersDescription": "Macht Bilder und Beschreibungen in der Episodenliste einer Serie unscharf. Die erste Episode bleibt immer sichtbar.",
     "playerBackend": "Wiedergabe-Engine",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -846,7 +846,9 @@
     "hide": "Wieder unscharf machen",
     "tapToSee": "Zum Ansehen tippen",
     "holdToSee": "Ausgeblendet, damit nichts verraten wird. OK gedrückt halten, um es zu sehen.",
-    "hidden": "Beschreibung ausgeblendet, um Spoiler zu vermeiden"
+    "hidden": "Beschreibung ausgeblendet, um Spoiler zu vermeiden",
+    "turnOff": "Unschärfe ausschalten",
+    "turnOn": "Unschärfe einschalten"
   },
   "rateSheet": {
     "title": "Bewerten",

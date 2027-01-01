@@ -291,7 +291,7 @@
     "titleLooks": "Hver titel i sine egne farver",
     "titleLooksDescription": "Siden for en film, serie eller anime får titlens farver, skrift og stemning",
     "hideSpoilers": "Skjul spoilere for usete episoder",
-    "hideSpoilersDescription": "Slør miniaturebilleder og beskrivelser for usete episoder",
+    "hideSpoilersDescription": "Slører billeder og beskrivelser i seriens afsnitsliste. Det første afsnit kan altid ses.",
     "playerBackend": "Afspillermotor",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -846,7 +846,9 @@
     "hide": "Slør igen",
     "tapToSee": "Tryk for at se",
     "holdToSee": "Skjult, så intet bliver afsløret. Hold OK nede for at se det.",
-    "hidden": "Beskrivelse skjult for at undgå spoilere"
+    "hidden": "Beskrivelse skjult for at undgå spoilere",
+    "turnOff": "Slå sløring fra",
+    "turnOn": "Slå sløring til"
   },
   "rateSheet": {
     "title": "Bedøm",

@@ -388,7 +388,7 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get titleLooks => 'Elke titel in eigen kleuren';
 	@override String get titleLooksDescription => 'De pagina van een film, serie of anime krijgt de kleuren, letters en sfeer van de titel';
 	@override String get hideSpoilers => 'Spoilers voor ongekeken afleveringen verbergen';
-	@override String get hideSpoilersDescription => 'Vervaag miniaturen en beschrijvingen van ongekeken afleveringen';
+	@override String get hideSpoilersDescription => 'Vervaagt afbeeldingen en beschrijvingen in de afleveringenlijst van een serie. De eerste aflevering is altijd zichtbaar.';
 	@override String get playerBackend => 'Afspeelbackend';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -919,6 +919,8 @@ class _Translations$spoilers$nl extends Translations$spoilers$en {
 	@override String get tapToSee => 'Tik om te bekijken';
 	@override String get holdToSee => 'Verborgen zodat er niets wordt verklapt. Houd OK ingedrukt om het te zien.';
 	@override String get hidden => 'Beschrijving verborgen om spoilers te voorkomen';
+	@override String get turnOff => 'Vervaging uitzetten';
+	@override String get turnOn => 'Vervaging aanzetten';
 }
 
 // Path: rateSheet
@@ -3990,7 +3992,7 @@ extension on TranslationsNl {
 			'settings.titleLooks' => 'Elke titel in eigen kleuren',
 			'settings.titleLooksDescription' => 'De pagina van een film, serie of anime krijgt de kleuren, letters en sfeer van de titel',
 			'settings.hideSpoilers' => 'Spoilers voor ongekeken afleveringen verbergen',
-			'settings.hideSpoilersDescription' => 'Vervaag miniaturen en beschrijvingen van ongekeken afleveringen',
+			'settings.hideSpoilersDescription' => 'Vervaagt afbeeldingen en beschrijvingen in de afleveringenlijst van een serie. De eerste aflevering is altijd zichtbaar.',
 			'settings.playerBackend' => 'Afspeelbackend',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4495,6 +4497,8 @@ extension on TranslationsNl {
 			'spoilers.tapToSee' => 'Tik om te bekijken',
 			'spoilers.holdToSee' => 'Verborgen zodat er niets wordt verklapt. Houd OK ingedrukt om het te zien.',
 			'spoilers.hidden' => 'Beschrijving verborgen om spoilers te voorkomen',
+			'spoilers.turnOff' => 'Vervaging uitzetten',
+			'spoilers.turnOn' => 'Vervaging aanzetten',
 			'rateSheet.title' => 'Beoordelen',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Favoriet',
@@ -4771,10 +4775,10 @@ extension on TranslationsNl {
 			'profiles.noConnectionsHint' => 'Geen verbindingen — voeg er één toe om dit profiel te gebruiken.',
 			'profiles.noConnections' => 'Geen verbindingen',
 			'profiles.plexHomeAccount' => 'Plex Home-account',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-account: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-account: ${account}',
+			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
 			'profiles.connectionDefault' => 'Standaard',
 			'profiles.connectionAs' => ({required Object displayName}) => 'als ${displayName}',
 			'profiles.makeDefault' => 'Als standaard instellen',
@@ -5285,10 +5289,10 @@ extension on TranslationsNl {
 			'liveTv.morning' => 'Ochtend',
 			'liveTv.daytime' => 'Overdag',
 			'liveTv.evening' => 'Avond',
-			'liveTv.lateNight' => 'Late avond',
-			'liveTv.whatsOn' => 'Nu op tv',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => 'Late avond',
+			'liveTv.whatsOn' => 'Nu op tv',
 			'liveTv.watchChannel' => 'Kanaal bekijken',
 			'liveTv.favorites' => 'Favorieten',
 			'liveTv.reorderFavorites' => 'Favorieten herordenen',
@@ -5799,10 +5803,10 @@ extension on TranslationsNl {
 			'videoSettings.audioOutput' => 'Audio-uitvoer',
 			'videoSettings.performanceOverlay' => 'Prestatie-overlay',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => 'Surround',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => 'Surround',
 			'videoSettings.audioOutputSpatial' => 'Ruimtelijke audio',
 			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Volume normaliseren',

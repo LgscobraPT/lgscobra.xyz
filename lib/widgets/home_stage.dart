@@ -23,7 +23,6 @@ import 'cycling_media_backdrop.dart';
 import 'fitting_title_text.dart';
 import 'gliding_bar.dart';
 import 'optimized_media_image.dart';
-import 'spoiler_veil.dart';
 import '../utils/platform_detector.dart';
 
 /// Left edge shared by the stage and the rows under it.
@@ -411,17 +410,11 @@ class StageDetails extends StatelessWidget {
         ],
         if (!centered && summary != null && summary.isNotEmpty) ...[
           const SizedBox(height: 10),
-          SpoilerArea(
-            item: fresh,
-            child: SpoilerStory(
-              tapToSee: PlatformDetector.isMobile(context),
-              child: Text(
-                summary,
-                maxLines: summaryLines,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: tk.text.withValues(alpha: 0.78), fontSize: 15.5, height: 1.5),
-              ),
-            ),
+          Text(
+            summary,
+            maxLines: summaryLines,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: tk.text.withValues(alpha: 0.78), fontSize: 15.5, height: 1.5),
           ),
         ],
         SizedBox(height: centered ? 16 : 24),

@@ -291,7 +291,7 @@
     "titleLooks": "Każdy tytuł we własnych kolorach",
     "titleLooksDescription": "Strona filmu, serialu lub anime przejmuje kolory, krój pisma i nastrój tytułu",
     "hideSpoilers": "Ukryj spoilery nieobejrzanych odcinków",
-    "hideSpoilersDescription": "Rozmywaj miniatury i opisy nieobejrzanych odcinków",
+    "hideSpoilersDescription": "Rozmywa obrazy i opisy na liście odcinków serialu. Pierwszy odcinek jest zawsze widoczny.",
     "playerBackend": "Mechanizm odtwarzania",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -852,7 +852,9 @@
     "hide": "Rozmyj ponownie",
     "tapToSee": "Dotknij, aby zobaczyć",
     "holdToSee": "Ukryte, żeby niczego nie zdradzić. Przytrzymaj OK, aby zobaczyć.",
-    "hidden": "Opis ukryty, aby uniknąć spoilerów"
+    "hidden": "Opis ukryty, aby uniknąć spoilerów",
+    "turnOff": "Wyłącz rozmycie",
+    "turnOn": "Włącz rozmycie"
   },
   "rateSheet": {
     "title": "Oceń",

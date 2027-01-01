@@ -291,7 +291,7 @@
     "titleLooks": "Har bir asar oʻz ranglarida",
     "titleLooksDescription": "Film, serial yoki anime sahifasi asarning ranglari, shrifti va kayfiyatini oladi",
     "hideSpoilers": "Koʻrilmagan qismlar uchun spoylerlarni yashirish",
-    "hideSpoilersDescription": "Koʻrilmagan qismlar rasmlari va tavsiflarini xiralashtirish",
+    "hideSpoilersDescription": "Serial qismlari roʻyxatidagi rasm va tavsiflarni xiralashtiradi. Birinchi qism har doim koʻrinadi.",
     "playerBackend": "Pleyer infratuzilmasi",
     "exoPlayer": "ExoPlayer",
     "mpv": "mpv",
@@ -846,7 +846,9 @@
     "hide": "Yana xiralashtirish",
     "tapToSee": "Koʻrish uchun bosing",
     "holdToSee": "Hech narsa oshkor boʻlmasligi uchun yashirilgan. Koʻrish uchun OK tugmasini bosib turing.",
-    "hidden": "Spoylerlardan saqlanish uchun tavsif yashirilgan"
+    "hidden": "Spoylerlardan saqlanish uchun tavsif yashirilgan",
+    "turnOff": "Xiralashtirishni oʻchirish",
+    "turnOn": "Xiralashtirishni yoqish"
   },
   "rateSheet": {
     "title": "Baho berish",

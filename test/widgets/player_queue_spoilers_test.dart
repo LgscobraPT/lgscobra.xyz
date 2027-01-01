@@ -318,7 +318,7 @@ MediaItem _episode(String id, {required String title, int? viewCount}) {
     title: title,
     grandparentTitle: 'Show',
     parentIndex: 1,
-    index: 1,
+    index: 2,
     viewCount: viewCount,
     thumbPath: 'https://example.invalid/$id.jpg',
   );

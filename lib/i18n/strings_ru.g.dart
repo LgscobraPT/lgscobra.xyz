@@ -388,7 +388,7 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get titleLooks => 'У каждого названия свои цвета';
 	@override String get titleLooksDescription => 'Страница фильма, сериала или аниме берёт цвета, шрифт и настроение у самого произведения';
 	@override String get hideSpoilers => 'Скрыть спойлеры непросмотренных эпизодов';
-	@override String get hideSpoilersDescription => 'Размывать миниатюры и описания непросмотренных серий';
+	@override String get hideSpoilersDescription => 'Размывает кадры и описания в списке серий сериала. Первая серия всегда видна.';
 	@override String get playerBackend => 'Бэкенд плеера';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -925,6 +925,8 @@ class _Translations$spoilers$ru extends Translations$spoilers$en {
 	@override String get tapToSee => 'Нажмите, чтобы посмотреть';
 	@override String get holdToSee => 'Скрыто, чтобы ничего не раскрыть. Удерживайте OK, чтобы посмотреть.';
 	@override String get hidden => 'Описание скрыто, чтобы избежать спойлеров';
+	@override String get turnOff => 'Отключить размытие';
+	@override String get turnOn => 'Включить размытие';
 }
 
 // Path: rateSheet
@@ -4024,7 +4026,7 @@ extension on TranslationsRu {
 			'settings.titleLooks' => 'У каждого названия свои цвета',
 			'settings.titleLooksDescription' => 'Страница фильма, сериала или аниме берёт цвета, шрифт и настроение у самого произведения',
 			'settings.hideSpoilers' => 'Скрыть спойлеры непросмотренных эпизодов',
-			'settings.hideSpoilersDescription' => 'Размывать миниатюры и описания непросмотренных серий',
+			'settings.hideSpoilersDescription' => 'Размывает кадры и описания в списке серий сериала. Первая серия всегда видна.',
 			'settings.playerBackend' => 'Бэкенд плеера',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4529,6 +4531,8 @@ extension on TranslationsRu {
 			'spoilers.tapToSee' => 'Нажмите, чтобы посмотреть',
 			'spoilers.holdToSee' => 'Скрыто, чтобы ничего не раскрыть. Удерживайте OK, чтобы посмотреть.',
 			'spoilers.hidden' => 'Описание скрыто, чтобы избежать спойлеров',
+			'spoilers.turnOff' => 'Отключить размытие',
+			'spoilers.turnOn' => 'Включить размытие',
 			'rateSheet.title' => 'Оценить',
 			'rateSheet.server' => 'Сервер',
 			'rateSheet.favorite' => 'Добавить в избранное',
@@ -4805,10 +4809,10 @@ extension on TranslationsRu {
 			'profiles.noConnectionsHint' => 'Нет соединений — добавьте одно, чтобы использовать этот профиль.',
 			'profiles.noConnections' => 'Нет соединений',
 			'profiles.plexHomeAccount' => 'Аккаунт Plex Home',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Аккаунт Plex: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} через ${account}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Аккаунт Plex: ${account}',
+			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} через ${account}',
 			'profiles.connectionDefault' => 'По умолчанию',
 			'profiles.connectionAs' => ({required Object displayName}) => 'как ${displayName}',
 			'profiles.makeDefault' => 'Сделать по умолчанию',
@@ -5319,10 +5323,10 @@ extension on TranslationsRu {
 			'liveTv.morning' => 'Утро',
 			'liveTv.daytime' => 'День',
 			'liveTv.evening' => 'Вечер',
-			'liveTv.lateNight' => 'Поздний вечер',
-			'liveTv.whatsOn' => 'Что идёт',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => 'Поздний вечер',
+			'liveTv.whatsOn' => 'Что идёт',
 			'liveTv.watchChannel' => 'Смотреть канал',
 			'liveTv.favorites' => 'Избранное',
 			'liveTv.reorderFavorites' => 'Изменить порядок избранного',
@@ -5833,10 +5837,10 @@ extension on TranslationsRu {
 			'videoSettings.audioOutput' => 'Аудиовыход',
 			'videoSettings.performanceOverlay' => 'Оверлей производительности',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => 'Объёмный звук',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => 'Объёмный звук',
 			'videoSettings.audioOutputSpatial' => 'Пространственное аудио',
 			'videoSettings.audioOutputStereo' => 'Стерео',
 			'videoSettings.audioNormalization' => 'Нормализация громкости',

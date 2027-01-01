@@ -21,6 +21,7 @@ import '../services/music/music_playback_service.dart';
 import '../services/offline_watch_sync_service.dart';
 import '../services/playlist_items_loader.dart';
 import '../services/recent_tags_service.dart';
+import '../services/settings_service.dart';
 import '../services/watch_actions.dart';
 import '../services/deep_links/item_links.dart';
 import '../services/catalog/library_watchlist_candidates.dart';
@@ -647,10 +648,15 @@ class MediaContextMenuState extends State<MediaContextMenu> {
       if (widget.onPlayTrailer != null)
         _MenuAction(value: 'play_trailer', icon: Symbols.theaters_rounded, label: t.tooltips.playTrailer),
       // The mouse shows an episode by pointing at it. This is for the rest.
-      if (canPeekAt(mediaItem))
+      if (EpisodeList.isAround(context) && canPeekAt(mediaItem))
         SpoilerPeeks.instance.contains(mediaItem)
             ? _MenuAction(value: 'end_peek', icon: Symbols.visibility_off_rounded, label: t.spoilers.hide)
             : _MenuAction(value: 'peek', icon: Symbols.visibility_rounded, label: t.spoilers.show),
+      // Elsewhere this stands beside the list, where a TV has no room for it.
+      if (PlatformDetector.isTV() && EpisodeList.isAround(context) && mediaItem.shouldHideSpoiler)
+        SettingsService.instance.read(SettingsService.hideSpoilers)
+            ? _MenuAction(value: 'blur_off', icon: Symbols.blur_off_rounded, label: t.spoilers.turnOff)
+            : _MenuAction(value: 'blur_on', icon: Symbols.blur_on_rounded, label: t.spoilers.turnOn),
       if (!mediaItem.isWatched || isPartiallyWatched || hasActiveProgress)
         _MenuAction(value: 'watch', icon: Symbols.check_circle_outline_rounded, label: t.mediaMenu.markAsWatched),
       if (mediaItem.isWatched || isPartiallyWatched || hasActiveProgress)
@@ -913,6 +919,9 @@ class MediaContextMenuState extends State<MediaContextMenu> {
         break;
       case 'end_peek':
         SpoilerPeeks.instance.hide(mediaItem);
+        break;
+      case 'blur_off' || 'blur_on':
+        await SettingsService.instance.write(SettingsService.hideSpoilers, selected == 'blur_on');
         break;
       case 'watch' || 'unwatch':
         await _handleSetWatched(context, mediaItem, watched: selected == 'watch');

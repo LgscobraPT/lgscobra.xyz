@@ -388,7 +388,7 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get titleLooks => 'Varje titel i egna färger';
 	@override String get titleLooksDescription => 'Sidan för en film, serie eller anime får titelns färger, typsnitt och stämning';
 	@override String get hideSpoilers => 'Dölj spoilers för osedda avsnitt';
-	@override String get hideSpoilersDescription => 'Gör miniatyrbilder och beskrivningar oskarpa för osedda avsnitt';
+	@override String get hideSpoilersDescription => 'Gör bilder och beskrivningar oskarpa i seriens avsnittslista. Det första avsnittet syns alltid.';
 	@override String get playerBackend => 'Uppspelningsmotor';
 	@override String get exoPlayer => 'ExoPlayer';
 	@override String get mpv => 'mpv';
@@ -919,6 +919,8 @@ class _Translations$spoilers$sv extends Translations$spoilers$en {
 	@override String get tapToSee => 'Tryck för att se';
 	@override String get holdToSee => 'Dolt så att inget avslöjas. Håll ned OK för att se.';
 	@override String get hidden => 'Beskrivningen är dold för att undvika spoilers';
+	@override String get turnOff => 'Stäng av oskärpa';
+	@override String get turnOn => 'Slå på oskärpa';
 }
 
 // Path: rateSheet
@@ -3990,7 +3992,7 @@ extension on TranslationsSv {
 			'settings.titleLooks' => 'Varje titel i egna färger',
 			'settings.titleLooksDescription' => 'Sidan för en film, serie eller anime får titelns färger, typsnitt och stämning',
 			'settings.hideSpoilers' => 'Dölj spoilers för osedda avsnitt',
-			'settings.hideSpoilersDescription' => 'Gör miniatyrbilder och beskrivningar oskarpa för osedda avsnitt',
+			'settings.hideSpoilersDescription' => 'Gör bilder och beskrivningar oskarpa i seriens avsnittslista. Det första avsnittet syns alltid.',
 			'settings.playerBackend' => 'Uppspelningsmotor',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -4495,6 +4497,8 @@ extension on TranslationsSv {
 			'spoilers.tapToSee' => 'Tryck för att se',
 			'spoilers.holdToSee' => 'Dolt så att inget avslöjas. Håll ned OK för att se.',
 			'spoilers.hidden' => 'Beskrivningen är dold för att undvika spoilers',
+			'spoilers.turnOff' => 'Stäng av oskärpa',
+			'spoilers.turnOn' => 'Slå på oskärpa',
 			'rateSheet.title' => 'Betygsätt',
 			'rateSheet.server' => 'Server',
 			'rateSheet.favorite' => 'Favorit',
@@ -4771,10 +4775,10 @@ extension on TranslationsSv {
 			'profiles.noConnectionsHint' => 'Inga anslutningar — lägg till en för att använda den här profilen.',
 			'profiles.noConnections' => 'Inga anslutningar',
 			'profiles.plexHomeAccount' => 'Plex Home-konto',
-			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-konto: ${account}',
-			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.plexAccountChip' => ({required Object account}) => 'Plex-konto: ${account}',
+			'profiles.plexAccountUserChip' => ({required Object user, required Object account}) => '${user} via ${account}',
 			'profiles.connectionDefault' => 'Standard',
 			'profiles.connectionAs' => ({required Object displayName}) => 'som ${displayName}',
 			'profiles.makeDefault' => 'Gör till standard',
@@ -5285,10 +5289,10 @@ extension on TranslationsSv {
 			'liveTv.morning' => 'Morgon',
 			'liveTv.daytime' => 'Dagtid',
 			'liveTv.evening' => 'Kväll',
-			'liveTv.lateNight' => 'Sen kväll',
-			'liveTv.whatsOn' => 'På TV nu',
 			_ => null,
 		} ?? switch (path) {
+			'liveTv.lateNight' => 'Sen kväll',
+			'liveTv.whatsOn' => 'På TV nu',
 			'liveTv.watchChannel' => 'Titta på kanal',
 			'liveTv.favorites' => 'Favoriter',
 			'liveTv.reorderFavorites' => 'Ordna om favoriter',
@@ -5799,10 +5803,10 @@ extension on TranslationsSv {
 			'videoSettings.audioOutput' => 'Ljudutgång',
 			'videoSettings.performanceOverlay' => 'Prestandaöverlägg',
 			'videoSettings.audioOutputDolbyAtmos' => 'Dolby Atmos',
-			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
-			'videoSettings.audioOutputSurround' => 'Surround',
 			_ => null,
 		} ?? switch (path) {
+			'videoSettings.audioOutputDolbyAudio' => 'Dolby Audio',
+			'videoSettings.audioOutputSurround' => 'Surround',
 			'videoSettings.audioOutputSpatial' => 'Rumsligt ljud',
 			'videoSettings.audioOutputStereo' => 'Stereo',
 			'videoSettings.audioNormalization' => 'Normalisera ljudstyrka',
