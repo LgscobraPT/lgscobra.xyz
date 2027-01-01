@@ -2581,6 +2581,21 @@
     "subtitleSize": "Subtitle size",
     "subtitleTiming": "Subtitle timing"
   },
+  "subtitleVoices": {
+    "title": "Line up with the voices",
+    "hint": "Out of sync? Press once",
+    "working": "Listening to the voices",
+    "stop": "Press to stop",
+    "done": "Subtitles lined up",
+    "later": "${time} later. Press to undo",
+    "earlier": "${time} earlier. Press to undo",
+    "right": "They were already right",
+    "failed": "No clear match with the voices",
+    "failedHint": "Move them by hand instead",
+    "again": "Done before. Press to do it again",
+    "pictures": "Only for text subtitles",
+    "offline": "Needs the server"
+  },
   "performanceOverlay": {
     "color": "Color",
     "performance": "Performance",

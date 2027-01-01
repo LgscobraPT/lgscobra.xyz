@@ -163,6 +163,7 @@ class PlayerCardTile extends StatelessWidget {
     this.changed = false,
     this.opensPage = false,
     this.turn = 0,
+    this.below,
   });
 
   final IconData icon;
@@ -178,11 +179,15 @@ class PlayerCardTile extends StatelessWidget {
   final double turn;
   final VoidCallback? onTap;
 
+  /// Under the name and the value, as wide as the tile.
+  final Widget? below;
+
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
     final chosen = on ?? false;
     final value = this.value;
+    final below = this.below;
     return CardPressable(
       label: label,
       value: value,
@@ -191,52 +196,53 @@ class PlayerCardTile extends StatelessWidget {
       onTap: onTap,
       builder: (context, lit) {
         final ink = chosen ? tk.onAurora : tk.text;
+        final row = ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 40),
+          child: Row(
+            children: [
+              LivelyIcon(icon, lit: lit, turn: turn, size: 22, color: chosen || changed ? tk.accent : ink),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 14, height: 1.2, fontWeight: FontWeight.w600, color: ink),
+                    ),
+                    if (value != null) ...[
+                      const SizedBox(height: 3),
+                      Text(
+                        value,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          height: 1.2,
+                          color: chosen
+                              ? tk.onAurora.withValues(alpha: 0.7)
+                              : changed
+                              ? tk.text
+                              : tk.textMuted,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              if (opensPage) AppIcon(Symbols.chevron_right_rounded, size: 20, color: lit ? tk.text : tk.textMuted),
+            ],
+          ),
+        );
         return _Surface(
           chosen: chosen,
           lit: lit,
           radius: _tileRadius,
           padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 40),
-            child: Row(
-              children: [
-                LivelyIcon(icon, lit: lit, turn: turn, size: 22, color: chosen || changed ? tk.accent : ink),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        label,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 14, height: 1.2, fontWeight: FontWeight.w600, color: ink),
-                      ),
-                      if (value != null) ...[
-                        const SizedBox(height: 3),
-                        Text(
-                          value,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            height: 1.2,
-                            color: chosen
-                                ? tk.onAurora.withValues(alpha: 0.7)
-                                : changed
-                                ? tk.text
-                                : tk.textMuted,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                if (opensPage) AppIcon(Symbols.chevron_right_rounded, size: 20, color: lit ? tk.text : tk.textMuted),
-              ],
-            ),
-          ),
+          child: below == null ? row : Column(mainAxisSize: MainAxisSize.min, children: [row, below]),
         );
       },
     );

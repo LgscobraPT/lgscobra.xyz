@@ -2581,6 +2581,21 @@
     "subtitleSize": "字幕のサイズ",
     "subtitleTiming": "字幕のタイミング"
   },
+  "subtitleVoices": {
+    "title": "声に合わせる",
+    "hint": "ずれていますか？1回押すだけ",
+    "working": "声を聞いています",
+    "stop": "押すと中止",
+    "done": "字幕を合わせました",
+    "later": "${time}遅くしました。押すと元に戻ります",
+    "earlier": "${time}早くしました。押すと元に戻ります",
+    "right": "もともと合っていました",
+    "failed": "声とはっきり一致しませんでした",
+    "failedHint": "手動で動かしてください",
+    "again": "調整済み。押すとやり直します",
+    "pictures": "テキスト字幕のみ",
+    "offline": "サーバーが必要です"
+  },
   "performanceOverlay": {
     "color": "色",
     "performance": "パフォーマンス",

@@ -2581,6 +2581,21 @@
     "subtitleSize": "Altyazı boyutu",
     "subtitleTiming": "Altyazı zamanlaması"
   },
+  "subtitleVoices": {
+    "title": "Seslere göre hizala",
+    "hint": "Uyumsuz mu? Bir kez bas",
+    "working": "Sesler dinleniyor",
+    "stop": "Durdurmak için bas",
+    "done": "Altyazılar hizalandı",
+    "later": "${time} sonra. Geri almak için bas",
+    "earlier": "${time} önce. Geri almak için bas",
+    "right": "Zaten doğruydu",
+    "failed": "Seslerle net bir eşleşme yok",
+    "failedHint": "Elle kaydır",
+    "again": "Daha önce yapıldı. Tekrarlamak için bas",
+    "pictures": "Yalnızca metin altyazılar için",
+    "offline": "Sunucu gerekiyor"
+  },
   "performanceOverlay": {
     "color": "Renk",
     "performance": "Performans",

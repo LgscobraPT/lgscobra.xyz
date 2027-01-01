@@ -171,6 +171,7 @@ extension _PlexVideoControlsTrackMethods on _PlexVideoControlsState {
       videoZoomScale: widget.videoZoomScale,
       audioSyncOffset: _audioSyncOffset,
       subtitleSyncOffset: _subtitleSyncOffset,
+      subtitleSync: widget.subtitleSync,
       isRotationLocked: _isRotationLocked,
       isFullscreen: FullscreenStateManager().isFullscreen,
       isAlwaysOnTop: _isAlwaysOnTop,

@@ -88,6 +88,7 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$it shaders = _Translations$shaders$it._(_root);
 	@override late final _Translations$companionRemote$it companionRemote = _Translations$companionRemote$it._(_root);
 	@override late final _Translations$videoSettings$it videoSettings = _Translations$videoSettings$it._(_root);
+	@override late final _Translations$subtitleVoices$it subtitleVoices = _Translations$subtitleVoices$it._(_root);
 	@override late final _Translations$performanceOverlay$it performanceOverlay = _Translations$performanceOverlay$it._(_root);
 	@override late final _Translations$externalPlayer$it externalPlayer = _Translations$externalPlayer$it._(_root);
 	@override late final _Translations$metadataEdit$it metadataEdit = _Translations$metadataEdit$it._(_root);
@@ -2203,6 +2204,28 @@ class _Translations$videoSettings$it extends Translations$videoSettings$en {
 	@override String get fill => 'Riempi';
 	@override String get subtitleSize => 'Dimensione sottotitoli';
 	@override String get subtitleTiming => 'Tempi dei sottotitoli';
+}
+
+// Path: subtitleVoices
+class _Translations$subtitleVoices$it extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Allinea alle voci';
+	@override String get hint => 'Fuori tempo? Premi una volta';
+	@override String get working => 'Ascolto delle voci';
+	@override String get stop => 'Premi per fermare';
+	@override String get done => 'Sottotitoli allineati';
+	@override String later({required Object time}) => '${time} più tardi. Premi per annullare';
+	@override String earlier({required Object time}) => '${time} prima. Premi per annullare';
+	@override String get right => 'Erano già giusti';
+	@override String get failed => 'Nessuna corrispondenza con le voci';
+	@override String get failedHint => 'Spostali a mano';
+	@override String get again => 'Già fatto. Premi per rifarlo';
+	@override String get pictures => 'Solo per sottotitoli di testo';
+	@override String get offline => 'Serve il server';
 }
 
 // Path: performanceOverlay
@@ -5773,6 +5796,19 @@ extension on TranslationsIt {
 			'videoSettings.fill' => 'Riempi',
 			'videoSettings.subtitleSize' => 'Dimensione sottotitoli',
 			'videoSettings.subtitleTiming' => 'Tempi dei sottotitoli',
+			'subtitleVoices.title' => 'Allinea alle voci',
+			'subtitleVoices.hint' => 'Fuori tempo? Premi una volta',
+			'subtitleVoices.working' => 'Ascolto delle voci',
+			'subtitleVoices.stop' => 'Premi per fermare',
+			'subtitleVoices.done' => 'Sottotitoli allineati',
+			'subtitleVoices.later' => ({required Object time}) => '${time} più tardi. Premi per annullare',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} prima. Premi per annullare',
+			'subtitleVoices.right' => 'Erano già giusti',
+			'subtitleVoices.failed' => 'Nessuna corrispondenza con le voci',
+			'subtitleVoices.failedHint' => 'Spostali a mano',
+			'subtitleVoices.again' => 'Già fatto. Premi per rifarlo',
+			'subtitleVoices.pictures' => 'Solo per sottotitoli di testo',
+			'subtitleVoices.offline' => 'Serve il server',
 			'performanceOverlay.color' => 'Colore',
 			'performanceOverlay.performance' => 'Prestazioni',
 			'performanceOverlay.buffer' => 'Buffer',

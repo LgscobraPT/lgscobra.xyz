@@ -2581,6 +2581,21 @@
     "subtitleSize": "Undertextstorlek",
     "subtitleTiming": "Undertexttiming"
   },
+  "subtitleVoices": {
+    "title": "Passa in mot rösterna",
+    "hint": "Ur synk? Tryck en gång",
+    "working": "Lyssnar på rösterna",
+    "stop": "Tryck för att stoppa",
+    "done": "Undertexterna är inpassade",
+    "later": "${time} senare. Tryck för att ångra",
+    "earlier": "${time} tidigare. Tryck för att ångra",
+    "right": "De låg redan rätt",
+    "failed": "Ingen tydlig träff mot rösterna",
+    "failedHint": "Flytta dem för hand",
+    "again": "Redan gjort. Tryck för att göra om",
+    "pictures": "Bara för textundertexter",
+    "offline": "Behöver servern"
+  },
   "performanceOverlay": {
     "color": "Färg",
     "performance": "Prestanda",

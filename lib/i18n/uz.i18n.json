@@ -2581,6 +2581,21 @@
     "subtitleSize": "Subtitr hajmi",
     "subtitleTiming": "Subtitr vaqti"
   },
+  "subtitleVoices": {
+    "title": "Ovozlarga moslash",
+    "hint": "Mos emasmi? Bir marta bosing",
+    "working": "Ovozlar tinglanmoqda",
+    "stop": "To‘xtatish uchun bosing",
+    "done": "Subtitrlar moslandi",
+    "later": "${time} kechroq. Bekor qilish uchun bosing",
+    "earlier": "${time} ertaroq. Bekor qilish uchun bosing",
+    "right": "Ular shundoq ham to‘g‘ri edi",
+    "failed": "Ovozlar bilan aniq moslik yo‘q",
+    "failedHint": "Qo‘lda suring",
+    "again": "Avval qilingan. Takrorlash uchun bosing",
+    "pictures": "Faqat matnli subtitrlar uchun",
+    "offline": "Server kerak"
+  },
   "performanceOverlay": {
     "color": "Rang",
     "performance": "Unumdorlik",

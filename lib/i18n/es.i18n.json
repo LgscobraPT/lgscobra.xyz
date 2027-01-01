@@ -2581,6 +2581,21 @@
     "subtitleSize": "Tamaño de los subtítulos",
     "subtitleTiming": "Tiempo de los subtítulos"
   },
+  "subtitleVoices": {
+    "title": "Ajustar a las voces",
+    "hint": "¿Desfasados? Pulsa una vez",
+    "working": "Escuchando las voces",
+    "stop": "Pulsa para parar",
+    "done": "Subtítulos ajustados",
+    "later": "${time} más tarde. Pulsa para deshacer",
+    "earlier": "${time} antes. Pulsa para deshacer",
+    "right": "Ya estaban bien",
+    "failed": "No coinciden con las voces",
+    "failedHint": "Muévelos a mano",
+    "again": "Ya hecho. Pulsa para repetir",
+    "pictures": "Solo para subtítulos de texto",
+    "offline": "Necesita el servidor"
+  },
   "performanceOverlay": {
     "color": "Color",
     "performance": "Rendimiento",

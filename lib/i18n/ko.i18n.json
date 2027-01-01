@@ -2581,6 +2581,21 @@
     "subtitleSize": "자막 크기",
     "subtitleTiming": "자막 타이밍"
   },
+  "subtitleVoices": {
+    "title": "목소리에 맞추기",
+    "hint": "안 맞나요? 한 번만 누르세요",
+    "working": "목소리를 듣는 중",
+    "stop": "눌러서 중지",
+    "done": "자막을 맞췄습니다",
+    "later": "${time} 늦춤. 누르면 되돌리기",
+    "earlier": "${time} 앞당김. 누르면 되돌리기",
+    "right": "이미 맞아 있었습니다",
+    "failed": "목소리와 뚜렷이 맞지 않습니다",
+    "failedHint": "직접 옮겨 보세요",
+    "again": "이미 맞춤. 누르면 다시",
+    "pictures": "텍스트 자막만 가능",
+    "offline": "서버가 필요합니다"
+  },
   "performanceOverlay": {
     "color": "색상",
     "performance": "성능",

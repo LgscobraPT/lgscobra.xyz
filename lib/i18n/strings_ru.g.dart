@@ -88,6 +88,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$ru shaders = _Translations$shaders$ru._(_root);
 	@override late final _Translations$companionRemote$ru companionRemote = _Translations$companionRemote$ru._(_root);
 	@override late final _Translations$videoSettings$ru videoSettings = _Translations$videoSettings$ru._(_root);
+	@override late final _Translations$subtitleVoices$ru subtitleVoices = _Translations$subtitleVoices$ru._(_root);
 	@override late final _Translations$performanceOverlay$ru performanceOverlay = _Translations$performanceOverlay$ru._(_root);
 	@override late final _Translations$externalPlayer$ru externalPlayer = _Translations$externalPlayer$ru._(_root);
 	@override late final _Translations$metadataEdit$ru metadataEdit = _Translations$metadataEdit$ru._(_root);
@@ -2223,6 +2224,28 @@ class _Translations$videoSettings$ru extends Translations$videoSettings$en {
 	@override String get fill => 'Заполнить';
 	@override String get subtitleSize => 'Размер субтитров';
 	@override String get subtitleTiming => 'Время субтитров';
+}
+
+// Path: subtitleVoices
+class _Translations$subtitleVoices$ru extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Подогнать под голоса';
+	@override String get hint => 'Не совпадают? Нажмите один раз';
+	@override String get working => 'Слушаю голоса';
+	@override String get stop => 'Нажмите, чтобы остановить';
+	@override String get done => 'Субтитры подогнаны';
+	@override String later({required Object time}) => 'На ${time} позже. Нажмите для отмены';
+	@override String earlier({required Object time}) => 'На ${time} раньше. Нажмите для отмены';
+	@override String get right => 'Они уже совпадали';
+	@override String get failed => 'Нет ясного совпадения с голосами';
+	@override String get failedHint => 'Сдвиньте их вручную';
+	@override String get again => 'Уже сделано. Нажмите для повтора';
+	@override String get pictures => 'Только для текстовых субтитров';
+	@override String get offline => 'Нужен сервер';
 }
 
 // Path: performanceOverlay
@@ -5807,6 +5830,19 @@ extension on TranslationsRu {
 			'videoSettings.fill' => 'Заполнить',
 			'videoSettings.subtitleSize' => 'Размер субтитров',
 			'videoSettings.subtitleTiming' => 'Время субтитров',
+			'subtitleVoices.title' => 'Подогнать под голоса',
+			'subtitleVoices.hint' => 'Не совпадают? Нажмите один раз',
+			'subtitleVoices.working' => 'Слушаю голоса',
+			'subtitleVoices.stop' => 'Нажмите, чтобы остановить',
+			'subtitleVoices.done' => 'Субтитры подогнаны',
+			'subtitleVoices.later' => ({required Object time}) => 'На ${time} позже. Нажмите для отмены',
+			'subtitleVoices.earlier' => ({required Object time}) => 'На ${time} раньше. Нажмите для отмены',
+			'subtitleVoices.right' => 'Они уже совпадали',
+			'subtitleVoices.failed' => 'Нет ясного совпадения с голосами',
+			'subtitleVoices.failedHint' => 'Сдвиньте их вручную',
+			'subtitleVoices.again' => 'Уже сделано. Нажмите для повтора',
+			'subtitleVoices.pictures' => 'Только для текстовых субтитров',
+			'subtitleVoices.offline' => 'Нужен сервер',
 			'performanceOverlay.color' => 'Цвет',
 			'performanceOverlay.performance' => 'Производительность',
 			'performanceOverlay.buffer' => 'Буфер',

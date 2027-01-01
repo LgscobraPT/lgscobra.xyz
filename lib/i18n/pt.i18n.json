@@ -2581,6 +2581,21 @@
     "subtitleSize": "Tamanho das legendas",
     "subtitleTiming": "Tempo das legendas"
   },
+  "subtitleVoices": {
+    "title": "Acertar com as vozes",
+    "hint": "Fora de sincronia? Toque uma vez",
+    "working": "Ouvindo as vozes",
+    "stop": "Toque para parar",
+    "done": "Legendas acertadas",
+    "later": "${time} mais tarde. Toque para desfazer",
+    "earlier": "${time} mais cedo. Toque para desfazer",
+    "right": "Já estavam certas",
+    "failed": "Não deu para acertar com as vozes",
+    "failedHint": "Acerte manualmente",
+    "again": "Já feito. Toque para repetir",
+    "pictures": "Só para legendas em texto",
+    "offline": "Precisa do servidor"
+  },
   "performanceOverlay": {
     "color": "Cor",
     "performance": "Desempenho",

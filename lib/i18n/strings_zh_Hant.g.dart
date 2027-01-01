@@ -89,6 +89,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$shaders$zh_Hant shaders = _Translations$shaders$zh_Hant._(_root);
 	@override late final _Translations$companionRemote$zh_Hant companionRemote = _Translations$companionRemote$zh_Hant._(_root);
 	@override late final _Translations$videoSettings$zh_Hant videoSettings = _Translations$videoSettings$zh_Hant._(_root);
+	@override late final _Translations$subtitleVoices$zh_Hant subtitleVoices = _Translations$subtitleVoices$zh_Hant._(_root);
 	@override late final _Translations$performanceOverlay$zh_Hant performanceOverlay = _Translations$performanceOverlay$zh_Hant._(_root);
 	@override late final _Translations$externalPlayer$zh_Hant externalPlayer = _Translations$externalPlayer$zh_Hant._(_root);
 	@override late final _Translations$metadataEdit$zh_Hant metadataEdit = _Translations$metadataEdit$zh_Hant._(_root);
@@ -2194,6 +2195,28 @@ class _Translations$videoSettings$zh_Hant extends Translations$videoSettings$zh 
 	@override String get fill => '填滿';
 	@override String get subtitleSize => '字幕大小';
 	@override String get subtitleTiming => '字幕時間';
+}
+
+// Path: subtitleVoices
+class _Translations$subtitleVoices$zh_Hant extends Translations$subtitleVoices$zh {
+	_Translations$subtitleVoices$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '對齊人聲';
+	@override String get hint => '不同步？按一下就好';
+	@override String get working => '正在聽人聲';
+	@override String get stop => '按下即可停止';
+	@override String get done => '字幕已對齊';
+	@override String later({required Object time}) => '延後 ${time}，按下可復原';
+	@override String earlier({required Object time}) => '提前 ${time}，按下可復原';
+	@override String get right => '本來就是對的';
+	@override String get failed => '與人聲沒有明確相符';
+	@override String get failedHint => '請手動調整';
+	@override String get again => '之前已對齊，按下可重做';
+	@override String get pictures => '僅適用於文字字幕';
+	@override String get offline => '需要連線伺服器';
 }
 
 // Path: performanceOverlay
@@ -5757,6 +5780,19 @@ extension on TranslationsZhHant {
 			'videoSettings.fill' => '填滿',
 			'videoSettings.subtitleSize' => '字幕大小',
 			'videoSettings.subtitleTiming' => '字幕時間',
+			'subtitleVoices.title' => '對齊人聲',
+			'subtitleVoices.hint' => '不同步？按一下就好',
+			'subtitleVoices.working' => '正在聽人聲',
+			'subtitleVoices.stop' => '按下即可停止',
+			'subtitleVoices.done' => '字幕已對齊',
+			'subtitleVoices.later' => ({required Object time}) => '延後 ${time}，按下可復原',
+			'subtitleVoices.earlier' => ({required Object time}) => '提前 ${time}，按下可復原',
+			'subtitleVoices.right' => '本來就是對的',
+			'subtitleVoices.failed' => '與人聲沒有明確相符',
+			'subtitleVoices.failedHint' => '請手動調整',
+			'subtitleVoices.again' => '之前已對齊，按下可重做',
+			'subtitleVoices.pictures' => '僅適用於文字字幕',
+			'subtitleVoices.offline' => '需要連線伺服器',
 			'performanceOverlay.color' => '色彩',
 			'performanceOverlay.performance' => '效能',
 			'performanceOverlay.buffer' => '緩衝',

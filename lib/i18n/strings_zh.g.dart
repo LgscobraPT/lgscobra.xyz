@@ -88,6 +88,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$shaders$zh shaders = Translations$shaders$zh.internal(_root);
 	@override late final Translations$companionRemote$zh companionRemote = Translations$companionRemote$zh.internal(_root);
 	@override late final Translations$videoSettings$zh videoSettings = Translations$videoSettings$zh.internal(_root);
+	@override late final Translations$subtitleVoices$zh subtitleVoices = Translations$subtitleVoices$zh.internal(_root);
 	@override late final Translations$performanceOverlay$zh performanceOverlay = Translations$performanceOverlay$zh.internal(_root);
 	@override late final Translations$externalPlayer$zh externalPlayer = Translations$externalPlayer$zh.internal(_root);
 	@override late final Translations$metadataEdit$zh metadataEdit = Translations$metadataEdit$zh.internal(_root);
@@ -2193,6 +2194,28 @@ class Translations$videoSettings$zh extends Translations$videoSettings$en {
 	@override String get fill => '填充';
 	@override String get subtitleSize => '字幕大小';
 	@override String get subtitleTiming => '字幕时间';
+}
+
+// Path: subtitleVoices
+class Translations$subtitleVoices$zh extends Translations$subtitleVoices$en {
+	Translations$subtitleVoices$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '对齐人声';
+	@override String get hint => '不同步？按一下就好';
+	@override String get working => '正在听人声';
+	@override String get stop => '按下即可停止';
+	@override String get done => '字幕已对齐';
+	@override String later({required Object time}) => '延后 ${time}，按下可撤销';
+	@override String earlier({required Object time}) => '提前 ${time}，按下可撤销';
+	@override String get right => '本来就是对的';
+	@override String get failed => '与人声没有明确匹配';
+	@override String get failedHint => '请手动调整';
+	@override String get again => '之前已对齐，按下可重做';
+	@override String get pictures => '仅适用于文本字幕';
+	@override String get offline => '需要连接服务器';
 }
 
 // Path: performanceOverlay
@@ -5756,6 +5779,19 @@ extension on TranslationsZh {
 			'videoSettings.fill' => '填充',
 			'videoSettings.subtitleSize' => '字幕大小',
 			'videoSettings.subtitleTiming' => '字幕时间',
+			'subtitleVoices.title' => '对齐人声',
+			'subtitleVoices.hint' => '不同步？按一下就好',
+			'subtitleVoices.working' => '正在听人声',
+			'subtitleVoices.stop' => '按下即可停止',
+			'subtitleVoices.done' => '字幕已对齐',
+			'subtitleVoices.later' => ({required Object time}) => '延后 ${time}，按下可撤销',
+			'subtitleVoices.earlier' => ({required Object time}) => '提前 ${time}，按下可撤销',
+			'subtitleVoices.right' => '本来就是对的',
+			'subtitleVoices.failed' => '与人声没有明确匹配',
+			'subtitleVoices.failedHint' => '请手动调整',
+			'subtitleVoices.again' => '之前已对齐，按下可重做',
+			'subtitleVoices.pictures' => '仅适用于文本字幕',
+			'subtitleVoices.offline' => '需要连接服务器',
 			'performanceOverlay.color' => '颜色',
 			'performanceOverlay.performance' => '性能',
 			'performanceOverlay.buffer' => '缓冲',

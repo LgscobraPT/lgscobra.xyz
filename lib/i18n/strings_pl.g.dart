@@ -88,6 +88,7 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$pl shaders = _Translations$shaders$pl._(_root);
 	@override late final _Translations$companionRemote$pl companionRemote = _Translations$companionRemote$pl._(_root);
 	@override late final _Translations$videoSettings$pl videoSettings = _Translations$videoSettings$pl._(_root);
+	@override late final _Translations$subtitleVoices$pl subtitleVoices = _Translations$subtitleVoices$pl._(_root);
 	@override late final _Translations$performanceOverlay$pl performanceOverlay = _Translations$performanceOverlay$pl._(_root);
 	@override late final _Translations$externalPlayer$pl externalPlayer = _Translations$externalPlayer$pl._(_root);
 	@override late final _Translations$metadataEdit$pl metadataEdit = _Translations$metadataEdit$pl._(_root);
@@ -2223,6 +2224,28 @@ class _Translations$videoSettings$pl extends Translations$videoSettings$en {
 	@override String get fill => 'Wypełnij';
 	@override String get subtitleSize => 'Rozmiar napisów';
 	@override String get subtitleTiming => 'Czas napisów';
+}
+
+// Path: subtitleVoices
+class _Translations$subtitleVoices$pl extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Dopasuj do głosów';
+	@override String get hint => 'Rozjechane? Naciśnij raz';
+	@override String get working => 'Słucham głosów';
+	@override String get stop => 'Naciśnij, aby zatrzymać';
+	@override String get done => 'Napisy dopasowane';
+	@override String later({required Object time}) => '${time} później. Naciśnij, aby cofnąć';
+	@override String earlier({required Object time}) => '${time} wcześniej. Naciśnij, aby cofnąć';
+	@override String get right => 'Już były dobrze';
+	@override String get failed => 'Brak wyraźnej zgodności z głosami';
+	@override String get failedHint => 'Przesuń je ręcznie';
+	@override String get again => 'Już zrobione. Naciśnij, aby powtórzyć';
+	@override String get pictures => 'Tylko dla napisów tekstowych';
+	@override String get offline => 'Wymaga serwera';
 }
 
 // Path: performanceOverlay
@@ -5807,6 +5830,19 @@ extension on TranslationsPl {
 			'videoSettings.fill' => 'Wypełnij',
 			'videoSettings.subtitleSize' => 'Rozmiar napisów',
 			'videoSettings.subtitleTiming' => 'Czas napisów',
+			'subtitleVoices.title' => 'Dopasuj do głosów',
+			'subtitleVoices.hint' => 'Rozjechane? Naciśnij raz',
+			'subtitleVoices.working' => 'Słucham głosów',
+			'subtitleVoices.stop' => 'Naciśnij, aby zatrzymać',
+			'subtitleVoices.done' => 'Napisy dopasowane',
+			'subtitleVoices.later' => ({required Object time}) => '${time} później. Naciśnij, aby cofnąć',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} wcześniej. Naciśnij, aby cofnąć',
+			'subtitleVoices.right' => 'Już były dobrze',
+			'subtitleVoices.failed' => 'Brak wyraźnej zgodności z głosami',
+			'subtitleVoices.failedHint' => 'Przesuń je ręcznie',
+			'subtitleVoices.again' => 'Już zrobione. Naciśnij, aby powtórzyć',
+			'subtitleVoices.pictures' => 'Tylko dla napisów tekstowych',
+			'subtitleVoices.offline' => 'Wymaga serwera',
 			'performanceOverlay.color' => 'Kolor',
 			'performanceOverlay.performance' => 'Wydajność',
 			'performanceOverlay.buffer' => 'Bufor',

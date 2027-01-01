@@ -1,6 +1,17 @@
 part of '../../video_player_screen.dart';
 
 extension _VideoPlayerSubtitleSyncMethods on VideoPlayerScreenState {
+  /// Says how it went to who closed the menu meanwhile.
+  void _tellSubtitleSyncEnded() {
+    if (!mounted) return;
+    final done = _subtitleSync.phase == SubtitleSyncPhase.done;
+    _toastController.show(
+      done ? Symbols.check_rounded : Symbols.voice_selection_off_rounded,
+      done ? t.subtitleVoices.done : t.subtitleVoices.failed,
+      duration: const Duration(milliseconds: 2500),
+    );
+  }
+
   /// What [SubtitleSync] works on: the subtitles on show and where their film
   /// comes from.
   SubtitleSyncSubject? _subtitleSyncSubject() {

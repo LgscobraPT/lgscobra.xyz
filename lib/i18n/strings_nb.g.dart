@@ -88,6 +88,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$nb shaders = _Translations$shaders$nb._(_root);
 	@override late final _Translations$companionRemote$nb companionRemote = _Translations$companionRemote$nb._(_root);
 	@override late final _Translations$videoSettings$nb videoSettings = _Translations$videoSettings$nb._(_root);
+	@override late final _Translations$subtitleVoices$nb subtitleVoices = _Translations$subtitleVoices$nb._(_root);
 	@override late final _Translations$performanceOverlay$nb performanceOverlay = _Translations$performanceOverlay$nb._(_root);
 	@override late final _Translations$externalPlayer$nb externalPlayer = _Translations$externalPlayer$nb._(_root);
 	@override late final _Translations$metadataEdit$nb metadataEdit = _Translations$metadataEdit$nb._(_root);
@@ -2203,6 +2204,28 @@ class _Translations$videoSettings$nb extends Translations$videoSettings$en {
 	@override String get fill => 'Fyll';
 	@override String get subtitleSize => 'Undertekststørrelse';
 	@override String get subtitleTiming => 'Timing for undertekster';
+}
+
+// Path: subtitleVoices
+class _Translations$subtitleVoices$nb extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tilpass til stemmene';
+	@override String get hint => 'Ute av takt? Trykk én gang';
+	@override String get working => 'Lytter til stemmene';
+	@override String get stop => 'Trykk for å stoppe';
+	@override String get done => 'Undertekstene er tilpasset';
+	@override String later({required Object time}) => '${time} senere. Trykk for å angre';
+	@override String earlier({required Object time}) => '${time} tidligere. Trykk for å angre';
+	@override String get right => 'De var allerede riktige';
+	@override String get failed => 'Ingen klar match med stemmene';
+	@override String get failedHint => 'Flytt dem for hånd';
+	@override String get again => 'Allerede gjort. Trykk for å gjenta';
+	@override String get pictures => 'Bare for tekstbaserte undertekster';
+	@override String get offline => 'Trenger serveren';
 }
 
 // Path: performanceOverlay
@@ -5773,6 +5796,19 @@ extension on TranslationsNb {
 			'videoSettings.fill' => 'Fyll',
 			'videoSettings.subtitleSize' => 'Undertekststørrelse',
 			'videoSettings.subtitleTiming' => 'Timing for undertekster',
+			'subtitleVoices.title' => 'Tilpass til stemmene',
+			'subtitleVoices.hint' => 'Ute av takt? Trykk én gang',
+			'subtitleVoices.working' => 'Lytter til stemmene',
+			'subtitleVoices.stop' => 'Trykk for å stoppe',
+			'subtitleVoices.done' => 'Undertekstene er tilpasset',
+			'subtitleVoices.later' => ({required Object time}) => '${time} senere. Trykk for å angre',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} tidligere. Trykk for å angre',
+			'subtitleVoices.right' => 'De var allerede riktige',
+			'subtitleVoices.failed' => 'Ingen klar match med stemmene',
+			'subtitleVoices.failedHint' => 'Flytt dem for hånd',
+			'subtitleVoices.again' => 'Allerede gjort. Trykk for å gjenta',
+			'subtitleVoices.pictures' => 'Bare for tekstbaserte undertekster',
+			'subtitleVoices.offline' => 'Trenger serveren',
 			'performanceOverlay.color' => 'Farge',
 			'performanceOverlay.performance' => 'Ytelse',
 			'performanceOverlay.buffer' => 'Buffer',

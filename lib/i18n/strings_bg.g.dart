@@ -88,6 +88,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$bg shaders = _Translations$shaders$bg._(_root);
 	@override late final _Translations$companionRemote$bg companionRemote = _Translations$companionRemote$bg._(_root);
 	@override late final _Translations$videoSettings$bg videoSettings = _Translations$videoSettings$bg._(_root);
+	@override late final _Translations$subtitleVoices$bg subtitleVoices = _Translations$subtitleVoices$bg._(_root);
 	@override late final _Translations$performanceOverlay$bg performanceOverlay = _Translations$performanceOverlay$bg._(_root);
 	@override late final _Translations$externalPlayer$bg externalPlayer = _Translations$externalPlayer$bg._(_root);
 	@override late final _Translations$metadataEdit$bg metadataEdit = _Translations$metadataEdit$bg._(_root);
@@ -2203,6 +2204,28 @@ class _Translations$videoSettings$bg extends Translations$videoSettings$en {
 	@override String get fill => 'Запълване';
 	@override String get subtitleSize => 'Размер на субтитрите';
 	@override String get subtitleTiming => 'Време на субтитрите';
+}
+
+// Path: subtitleVoices
+class _Translations$subtitleVoices$bg extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+
+	final TranslationsBg _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Нагласи по гласовете';
+	@override String get hint => 'Разминават се? Натисни веднъж';
+	@override String get working => 'Слушам гласовете';
+	@override String get stop => 'Натисни за спиране';
+	@override String get done => 'Субтитрите са нагласени';
+	@override String later({required Object time}) => '${time} по-късно. Натисни за отмяна';
+	@override String earlier({required Object time}) => '${time} по-рано. Натисни за отмяна';
+	@override String get right => 'Вече бяха наред';
+	@override String get failed => 'Няма ясно съвпадение с гласовете';
+	@override String get failedHint => 'Премести ги на ръка';
+	@override String get again => 'Вече направено. Натисни за повторение';
+	@override String get pictures => 'Само за текстови субтитри';
+	@override String get offline => 'Нужен е сървърът';
 }
 
 // Path: performanceOverlay
@@ -5773,6 +5796,19 @@ extension on TranslationsBg {
 			'videoSettings.fill' => 'Запълване',
 			'videoSettings.subtitleSize' => 'Размер на субтитрите',
 			'videoSettings.subtitleTiming' => 'Време на субтитрите',
+			'subtitleVoices.title' => 'Нагласи по гласовете',
+			'subtitleVoices.hint' => 'Разминават се? Натисни веднъж',
+			'subtitleVoices.working' => 'Слушам гласовете',
+			'subtitleVoices.stop' => 'Натисни за спиране',
+			'subtitleVoices.done' => 'Субтитрите са нагласени',
+			'subtitleVoices.later' => ({required Object time}) => '${time} по-късно. Натисни за отмяна',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} по-рано. Натисни за отмяна',
+			'subtitleVoices.right' => 'Вече бяха наред',
+			'subtitleVoices.failed' => 'Няма ясно съвпадение с гласовете',
+			'subtitleVoices.failedHint' => 'Премести ги на ръка',
+			'subtitleVoices.again' => 'Вече направено. Натисни за повторение',
+			'subtitleVoices.pictures' => 'Само за текстови субтитри',
+			'subtitleVoices.offline' => 'Нужен е сървърът',
 			'performanceOverlay.color' => 'Цвят',
 			'performanceOverlay.performance' => 'Производителност',
 			'performanceOverlay.buffer' => 'Буфер',

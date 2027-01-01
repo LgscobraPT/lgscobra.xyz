@@ -997,7 +997,11 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     requestRebuild: () => _setPlayerState(() {}),
     toast: _toastController,
   );
-  late final SubtitleSync _subtitleSync = SubtitleSync(player: () => player, subject: _subtitleSyncSubject);
+  late final SubtitleSync _subtitleSync = SubtitleSync(
+    player: () => player,
+    subject: _subtitleSyncSubject,
+    onEnded: _tellSubtitleSyncEnded,
+  );
   bool _reclaimingFocus = false;
 
   // App lifecycle state tracking

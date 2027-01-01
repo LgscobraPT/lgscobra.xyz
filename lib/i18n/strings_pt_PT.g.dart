@@ -92,6 +92,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$shaders$pt_PT shaders = _Translations$shaders$pt_PT._(_root);
 	@override late final _Translations$companionRemote$pt_PT companionRemote = _Translations$companionRemote$pt_PT._(_root);
 	@override late final _Translations$videoSettings$pt_PT videoSettings = _Translations$videoSettings$pt_PT._(_root);
+	@override late final _Translations$subtitleVoices$pt_PT subtitleVoices = _Translations$subtitleVoices$pt_PT._(_root);
 	@override late final _Translations$performanceOverlay$pt_PT performanceOverlay = _Translations$performanceOverlay$pt_PT._(_root);
 	@override late final _Translations$externalPlayer$pt_PT externalPlayer = _Translations$externalPlayer$pt_PT._(_root);
 	@override late final _Translations$metadataEdit$pt_PT metadataEdit = _Translations$metadataEdit$pt_PT._(_root);
@@ -2487,6 +2488,28 @@ class _Translations$videoSettings$pt_PT extends Translations$videoSettings$pt {
 	@override String get fill => 'Preencher';
 	@override String get subtitleSize => 'Tamanho das legendas';
 	@override String get subtitleTiming => 'Tempo das legendas';
+}
+
+// Path: subtitleVoices
+class _Translations$subtitleVoices$pt_PT extends Translations$subtitleVoices$pt {
+	_Translations$subtitleVoices$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Acertar com as vozes';
+	@override String get hint => 'Fora de tempo? Carrega uma vez';
+	@override String get working => 'A ouvir as vozes';
+	@override String get stop => 'Carrega para parar';
+	@override String get done => 'Legendas acertadas';
+	@override String later({required Object time}) => '${time} mais tarde. Carrega para desfazer';
+	@override String earlier({required Object time}) => '${time} mais cedo. Carrega para desfazer';
+	@override String get right => 'Já estavam certas';
+	@override String get failed => 'Não deu para acertar com as vozes';
+	@override String get failedHint => 'Acerta-as à mão';
+	@override String get again => 'Já feito. Carrega para repetir';
+	@override String get pictures => 'Só para legendas em texto';
+	@override String get offline => 'Precisa do servidor';
 }
 
 // Path: performanceOverlay
@@ -6920,6 +6943,19 @@ extension on TranslationsPtPt {
 			'videoSettings.fill' => 'Preencher',
 			'videoSettings.subtitleSize' => 'Tamanho das legendas',
 			'videoSettings.subtitleTiming' => 'Tempo das legendas',
+			'subtitleVoices.title' => 'Acertar com as vozes',
+			'subtitleVoices.hint' => 'Fora de tempo? Carrega uma vez',
+			'subtitleVoices.working' => 'A ouvir as vozes',
+			'subtitleVoices.stop' => 'Carrega para parar',
+			'subtitleVoices.done' => 'Legendas acertadas',
+			'subtitleVoices.later' => ({required Object time}) => '${time} mais tarde. Carrega para desfazer',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} mais cedo. Carrega para desfazer',
+			'subtitleVoices.right' => 'Já estavam certas',
+			'subtitleVoices.failed' => 'Não deu para acertar com as vozes',
+			'subtitleVoices.failedHint' => 'Acerta-as à mão',
+			'subtitleVoices.again' => 'Já feito. Carrega para repetir',
+			'subtitleVoices.pictures' => 'Só para legendas em texto',
+			'subtitleVoices.offline' => 'Precisa do servidor',
 			'performanceOverlay.color' => 'Cor',
 			'performanceOverlay.performance' => 'Desempenho',
 			'performanceOverlay.buffer' => 'Buffer',
@@ -7151,6 +7187,8 @@ extension on TranslationsPtPt {
 			'services.connectFailed' => ({required Object service}) => 'Não foi possível ligar ao ${service}. Tente novamente.',
 			'services.names.mal' => 'MyAnimeList',
 			'services.names.anilist' => 'AniList',
+			_ => null,
+		} ?? switch (path) {
 			'services.names.simkl' => 'Simkl',
 			'services.names.seerr' => 'Seerr',
 			'services.names.mdblist' => 'MDBList',
@@ -7164,8 +7202,6 @@ extension on TranslationsPtPt {
 			'services.deviceCode.codeCopied' => 'Código copiado',
 			'services.oauthProxy.title' => ({required Object service}) => 'Iniciar sessão no ${service}',
 			'services.oauthProxy.body' => 'Digitalize este código QR ou abra o URL em qualquer dispositivo.',
-			_ => null,
-		} ?? switch (path) {
 			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Abrir ${service} para iniciar sessão',
 			'services.pendingAuth.copyUrl' => 'Copiar URL de acesso',
 			'services.pendingAuth.urlCopied' => 'URL copiado',

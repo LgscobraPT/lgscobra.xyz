@@ -88,6 +88,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$ko shaders = _Translations$shaders$ko._(_root);
 	@override late final _Translations$companionRemote$ko companionRemote = _Translations$companionRemote$ko._(_root);
 	@override late final _Translations$videoSettings$ko videoSettings = _Translations$videoSettings$ko._(_root);
+	@override late final _Translations$subtitleVoices$ko subtitleVoices = _Translations$subtitleVoices$ko._(_root);
 	@override late final _Translations$performanceOverlay$ko performanceOverlay = _Translations$performanceOverlay$ko._(_root);
 	@override late final _Translations$externalPlayer$ko externalPlayer = _Translations$externalPlayer$ko._(_root);
 	@override late final _Translations$metadataEdit$ko metadataEdit = _Translations$metadataEdit$ko._(_root);
@@ -2193,6 +2194,28 @@ class _Translations$videoSettings$ko extends Translations$videoSettings$en {
 	@override String get fill => '채우기';
 	@override String get subtitleSize => '자막 크기';
 	@override String get subtitleTiming => '자막 타이밍';
+}
+
+// Path: subtitleVoices
+class _Translations$subtitleVoices$ko extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '목소리에 맞추기';
+	@override String get hint => '안 맞나요? 한 번만 누르세요';
+	@override String get working => '목소리를 듣는 중';
+	@override String get stop => '눌러서 중지';
+	@override String get done => '자막을 맞췄습니다';
+	@override String later({required Object time}) => '${time} 늦춤. 누르면 되돌리기';
+	@override String earlier({required Object time}) => '${time} 앞당김. 누르면 되돌리기';
+	@override String get right => '이미 맞아 있었습니다';
+	@override String get failed => '목소리와 뚜렷이 맞지 않습니다';
+	@override String get failedHint => '직접 옮겨 보세요';
+	@override String get again => '이미 맞춤. 누르면 다시';
+	@override String get pictures => '텍스트 자막만 가능';
+	@override String get offline => '서버가 필요합니다';
 }
 
 // Path: performanceOverlay
@@ -5756,6 +5779,19 @@ extension on TranslationsKo {
 			'videoSettings.fill' => '채우기',
 			'videoSettings.subtitleSize' => '자막 크기',
 			'videoSettings.subtitleTiming' => '자막 타이밍',
+			'subtitleVoices.title' => '목소리에 맞추기',
+			'subtitleVoices.hint' => '안 맞나요? 한 번만 누르세요',
+			'subtitleVoices.working' => '목소리를 듣는 중',
+			'subtitleVoices.stop' => '눌러서 중지',
+			'subtitleVoices.done' => '자막을 맞췄습니다',
+			'subtitleVoices.later' => ({required Object time}) => '${time} 늦춤. 누르면 되돌리기',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} 앞당김. 누르면 되돌리기',
+			'subtitleVoices.right' => '이미 맞아 있었습니다',
+			'subtitleVoices.failed' => '목소리와 뚜렷이 맞지 않습니다',
+			'subtitleVoices.failedHint' => '직접 옮겨 보세요',
+			'subtitleVoices.again' => '이미 맞춤. 누르면 다시',
+			'subtitleVoices.pictures' => '텍스트 자막만 가능',
+			'subtitleVoices.offline' => '서버가 필요합니다',
 			'performanceOverlay.color' => '색상',
 			'performanceOverlay.performance' => '성능',
 			'performanceOverlay.buffer' => '버퍼',

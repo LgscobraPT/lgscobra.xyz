@@ -89,6 +89,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$shaders$pt shaders = Translations$shaders$pt.internal(_root);
 	@override late final Translations$companionRemote$pt companionRemote = Translations$companionRemote$pt.internal(_root);
 	@override late final Translations$videoSettings$pt videoSettings = Translations$videoSettings$pt.internal(_root);
+	@override late final Translations$subtitleVoices$pt subtitleVoices = Translations$subtitleVoices$pt.internal(_root);
 	@override late final Translations$performanceOverlay$pt performanceOverlay = Translations$performanceOverlay$pt.internal(_root);
 	@override late final Translations$externalPlayer$pt externalPlayer = Translations$externalPlayer$pt.internal(_root);
 	@override late final Translations$metadataEdit$pt metadataEdit = Translations$metadataEdit$pt.internal(_root);
@@ -2376,6 +2377,28 @@ class Translations$videoSettings$pt extends Translations$videoSettings$en {
 	@override String get fill => 'Preencher';
 	@override String get subtitleSize => 'Tamanho das legendas';
 	@override String get subtitleTiming => 'Tempo das legendas';
+}
+
+// Path: subtitleVoices
+class Translations$subtitleVoices$pt extends Translations$subtitleVoices$en {
+	Translations$subtitleVoices$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Acertar com as vozes';
+	@override String get hint => 'Fora de sincronia? Toque uma vez';
+	@override String get working => 'Ouvindo as vozes';
+	@override String get stop => 'Toque para parar';
+	@override String get done => 'Legendas acertadas';
+	@override String later({required Object time}) => '${time} mais tarde. Toque para desfazer';
+	@override String earlier({required Object time}) => '${time} mais cedo. Toque para desfazer';
+	@override String get right => 'Já estavam certas';
+	@override String get failed => 'Não deu para acertar com as vozes';
+	@override String get failedHint => 'Acerte manualmente';
+	@override String get again => 'Já feito. Toque para repetir';
+	@override String get pictures => 'Só para legendas em texto';
+	@override String get offline => 'Precisa do servidor';
 }
 
 // Path: performanceOverlay
@@ -6703,6 +6726,19 @@ extension on TranslationsPt {
 			'videoSettings.fill' => 'Preencher',
 			'videoSettings.subtitleSize' => 'Tamanho das legendas',
 			'videoSettings.subtitleTiming' => 'Tempo das legendas',
+			'subtitleVoices.title' => 'Acertar com as vozes',
+			'subtitleVoices.hint' => 'Fora de sincronia? Toque uma vez',
+			'subtitleVoices.working' => 'Ouvindo as vozes',
+			'subtitleVoices.stop' => 'Toque para parar',
+			'subtitleVoices.done' => 'Legendas acertadas',
+			'subtitleVoices.later' => ({required Object time}) => '${time} mais tarde. Toque para desfazer',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} mais cedo. Toque para desfazer',
+			'subtitleVoices.right' => 'Já estavam certas',
+			'subtitleVoices.failed' => 'Não deu para acertar com as vozes',
+			'subtitleVoices.failedHint' => 'Acerte manualmente',
+			'subtitleVoices.again' => 'Já feito. Toque para repetir',
+			'subtitleVoices.pictures' => 'Só para legendas em texto',
+			'subtitleVoices.offline' => 'Precisa do servidor',
 			'performanceOverlay.color' => 'Cor',
 			'performanceOverlay.performance' => 'Desempenho',
 			'performanceOverlay.buffer' => 'Buffer',
@@ -7012,6 +7048,8 @@ extension on TranslationsPt {
 			'discord.inRoom' => 'Ver juntos',
 			'discord.waitingForFriends' => 'À espera que os amigos entrem',
 			'discord.pausedAt' => ({required Object time}) => 'Em pausa em ${time}',
+			_ => null,
+		} ?? switch (path) {
 			'discord.endsAt' => ({required Object time}) => 'Termina às ${time}',
 			'discord.join' => 'Entrar e ver juntos',
 			'discord.offerTitle' => 'Mostrar no Discord o que está a ver?',
@@ -7025,8 +7063,6 @@ extension on TranslationsPt {
 			'yearReview.minutesWatched' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'minuto assistido', other: 'minutos assistidos', ), 
 			'yearReview.hours' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} hora', other: '${n} horas', ), 
 			'yearReview.films' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} filme', other: '${n} filmes', ), 
-			_ => null,
-		} ?? switch (path) {
 			'yearReview.episodes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio', other: '${n} episódios', ), 
 			'yearReview.fullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'É ${n} dia e noite inteiro.', other: 'São ${n} dias e noites inteiros.', ), 
 			'yearReview.busiestMonth' => ({required Object month}) => 'Seu maior mês foi ${month}',

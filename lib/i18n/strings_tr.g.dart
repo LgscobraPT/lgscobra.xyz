@@ -88,6 +88,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$tr shaders = _Translations$shaders$tr._(_root);
 	@override late final _Translations$companionRemote$tr companionRemote = _Translations$companionRemote$tr._(_root);
 	@override late final _Translations$videoSettings$tr videoSettings = _Translations$videoSettings$tr._(_root);
+	@override late final _Translations$subtitleVoices$tr subtitleVoices = _Translations$subtitleVoices$tr._(_root);
 	@override late final _Translations$performanceOverlay$tr performanceOverlay = _Translations$performanceOverlay$tr._(_root);
 	@override late final _Translations$externalPlayer$tr externalPlayer = _Translations$externalPlayer$tr._(_root);
 	@override late final _Translations$metadataEdit$tr metadataEdit = _Translations$metadataEdit$tr._(_root);
@@ -2203,6 +2204,28 @@ class _Translations$videoSettings$tr extends Translations$videoSettings$en {
 	@override String get fill => 'Doldur';
 	@override String get subtitleSize => 'Altyazı boyutu';
 	@override String get subtitleTiming => 'Altyazı zamanlaması';
+}
+
+// Path: subtitleVoices
+class _Translations$subtitleVoices$tr extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Seslere göre hizala';
+	@override String get hint => 'Uyumsuz mu? Bir kez bas';
+	@override String get working => 'Sesler dinleniyor';
+	@override String get stop => 'Durdurmak için bas';
+	@override String get done => 'Altyazılar hizalandı';
+	@override String later({required Object time}) => '${time} sonra. Geri almak için bas';
+	@override String earlier({required Object time}) => '${time} önce. Geri almak için bas';
+	@override String get right => 'Zaten doğruydu';
+	@override String get failed => 'Seslerle net bir eşleşme yok';
+	@override String get failedHint => 'Elle kaydır';
+	@override String get again => 'Daha önce yapıldı. Tekrarlamak için bas';
+	@override String get pictures => 'Yalnızca metin altyazılar için';
+	@override String get offline => 'Sunucu gerekiyor';
 }
 
 // Path: performanceOverlay
@@ -5773,6 +5796,19 @@ extension on TranslationsTr {
 			'videoSettings.fill' => 'Doldur',
 			'videoSettings.subtitleSize' => 'Altyazı boyutu',
 			'videoSettings.subtitleTiming' => 'Altyazı zamanlaması',
+			'subtitleVoices.title' => 'Seslere göre hizala',
+			'subtitleVoices.hint' => 'Uyumsuz mu? Bir kez bas',
+			'subtitleVoices.working' => 'Sesler dinleniyor',
+			'subtitleVoices.stop' => 'Durdurmak için bas',
+			'subtitleVoices.done' => 'Altyazılar hizalandı',
+			'subtitleVoices.later' => ({required Object time}) => '${time} sonra. Geri almak için bas',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} önce. Geri almak için bas',
+			'subtitleVoices.right' => 'Zaten doğruydu',
+			'subtitleVoices.failed' => 'Seslerle net bir eşleşme yok',
+			'subtitleVoices.failedHint' => 'Elle kaydır',
+			'subtitleVoices.again' => 'Daha önce yapıldı. Tekrarlamak için bas',
+			'subtitleVoices.pictures' => 'Yalnızca metin altyazılar için',
+			'subtitleVoices.offline' => 'Sunucu gerekiyor',
 			'performanceOverlay.color' => 'Renk',
 			'performanceOverlay.performance' => 'Performans',
 			'performanceOverlay.buffer' => 'Arabellek',

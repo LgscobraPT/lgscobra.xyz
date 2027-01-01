@@ -88,6 +88,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$es shaders = _Translations$shaders$es._(_root);
 	@override late final _Translations$companionRemote$es companionRemote = _Translations$companionRemote$es._(_root);
 	@override late final _Translations$videoSettings$es videoSettings = _Translations$videoSettings$es._(_root);
+	@override late final _Translations$subtitleVoices$es subtitleVoices = _Translations$subtitleVoices$es._(_root);
 	@override late final _Translations$performanceOverlay$es performanceOverlay = _Translations$performanceOverlay$es._(_root);
 	@override late final _Translations$externalPlayer$es externalPlayer = _Translations$externalPlayer$es._(_root);
 	@override late final _Translations$metadataEdit$es metadataEdit = _Translations$metadataEdit$es._(_root);
@@ -2203,6 +2204,28 @@ class _Translations$videoSettings$es extends Translations$videoSettings$en {
 	@override String get fill => 'Rellenar';
 	@override String get subtitleSize => 'Tamaño de los subtítulos';
 	@override String get subtitleTiming => 'Tiempo de los subtítulos';
+}
+
+// Path: subtitleVoices
+class _Translations$subtitleVoices$es extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ajustar a las voces';
+	@override String get hint => '¿Desfasados? Pulsa una vez';
+	@override String get working => 'Escuchando las voces';
+	@override String get stop => 'Pulsa para parar';
+	@override String get done => 'Subtítulos ajustados';
+	@override String later({required Object time}) => '${time} más tarde. Pulsa para deshacer';
+	@override String earlier({required Object time}) => '${time} antes. Pulsa para deshacer';
+	@override String get right => 'Ya estaban bien';
+	@override String get failed => 'No coinciden con las voces';
+	@override String get failedHint => 'Muévelos a mano';
+	@override String get again => 'Ya hecho. Pulsa para repetir';
+	@override String get pictures => 'Solo para subtítulos de texto';
+	@override String get offline => 'Necesita el servidor';
 }
 
 // Path: performanceOverlay
@@ -5773,6 +5796,19 @@ extension on TranslationsEs {
 			'videoSettings.fill' => 'Rellenar',
 			'videoSettings.subtitleSize' => 'Tamaño de los subtítulos',
 			'videoSettings.subtitleTiming' => 'Tiempo de los subtítulos',
+			'subtitleVoices.title' => 'Ajustar a las voces',
+			'subtitleVoices.hint' => '¿Desfasados? Pulsa una vez',
+			'subtitleVoices.working' => 'Escuchando las voces',
+			'subtitleVoices.stop' => 'Pulsa para parar',
+			'subtitleVoices.done' => 'Subtítulos ajustados',
+			'subtitleVoices.later' => ({required Object time}) => '${time} más tarde. Pulsa para deshacer',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} antes. Pulsa para deshacer',
+			'subtitleVoices.right' => 'Ya estaban bien',
+			'subtitleVoices.failed' => 'No coinciden con las voces',
+			'subtitleVoices.failedHint' => 'Muévelos a mano',
+			'subtitleVoices.again' => 'Ya hecho. Pulsa para repetir',
+			'subtitleVoices.pictures' => 'Solo para subtítulos de texto',
+			'subtitleVoices.offline' => 'Necesita el servidor',
 			'performanceOverlay.color' => 'Color',
 			'performanceOverlay.performance' => 'Rendimiento',
 			'performanceOverlay.buffer' => 'Búfer',

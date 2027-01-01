@@ -92,6 +92,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$shaders$en shaders = Translations$shaders$en.internal(_root);
 	late final Translations$companionRemote$en companionRemote = Translations$companionRemote$en.internal(_root);
 	late final Translations$videoSettings$en videoSettings = Translations$videoSettings$en.internal(_root);
+	late final Translations$subtitleVoices$en subtitleVoices = Translations$subtitleVoices$en.internal(_root);
 	late final Translations$performanceOverlay$en performanceOverlay = Translations$performanceOverlay$en.internal(_root);
 	late final Translations$externalPlayer$en externalPlayer = Translations$externalPlayer$en.internal(_root);
 	late final Translations$metadataEdit$en metadataEdit = Translations$metadataEdit$en.internal(_root);
@@ -6110,6 +6111,54 @@ class Translations$videoSettings$en {
 
 	/// en: 'Subtitle timing'
 	String get subtitleTiming => 'Subtitle timing';
+}
+
+// Path: subtitleVoices
+class Translations$subtitleVoices$en {
+	Translations$subtitleVoices$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Line up with the voices'
+	String get title => 'Line up with the voices';
+
+	/// en: 'Out of sync? Press once'
+	String get hint => 'Out of sync? Press once';
+
+	/// en: 'Listening to the voices'
+	String get working => 'Listening to the voices';
+
+	/// en: 'Press to stop'
+	String get stop => 'Press to stop';
+
+	/// en: 'Subtitles lined up'
+	String get done => 'Subtitles lined up';
+
+	/// en: '${time} later. Press to undo'
+	String later({required Object time}) => '${time} later. Press to undo';
+
+	/// en: '${time} earlier. Press to undo'
+	String earlier({required Object time}) => '${time} earlier. Press to undo';
+
+	/// en: 'They were already right'
+	String get right => 'They were already right';
+
+	/// en: 'No clear match with the voices'
+	String get failed => 'No clear match with the voices';
+
+	/// en: 'Move them by hand instead'
+	String get failedHint => 'Move them by hand instead';
+
+	/// en: 'Done before. Press to do it again'
+	String get again => 'Done before. Press to do it again';
+
+	/// en: 'Only for text subtitles'
+	String get pictures => 'Only for text subtitles';
+
+	/// en: 'Needs the server'
+	String get offline => 'Needs the server';
 }
 
 // Path: performanceOverlay
@@ -12870,6 +12919,19 @@ extension on Translations {
 			'videoSettings.fill' => 'Fill',
 			'videoSettings.subtitleSize' => 'Subtitle size',
 			'videoSettings.subtitleTiming' => 'Subtitle timing',
+			'subtitleVoices.title' => 'Line up with the voices',
+			'subtitleVoices.hint' => 'Out of sync? Press once',
+			'subtitleVoices.working' => 'Listening to the voices',
+			'subtitleVoices.stop' => 'Press to stop',
+			'subtitleVoices.done' => 'Subtitles lined up',
+			'subtitleVoices.later' => ({required Object time}) => '${time} later. Press to undo',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} earlier. Press to undo',
+			'subtitleVoices.right' => 'They were already right',
+			'subtitleVoices.failed' => 'No clear match with the voices',
+			'subtitleVoices.failedHint' => 'Move them by hand instead',
+			'subtitleVoices.again' => 'Done before. Press to do it again',
+			'subtitleVoices.pictures' => 'Only for text subtitles',
+			'subtitleVoices.offline' => 'Needs the server',
 			'performanceOverlay.color' => 'Color',
 			'performanceOverlay.performance' => 'Performance',
 			'performanceOverlay.buffer' => 'Buffer',
@@ -13101,6 +13163,8 @@ extension on Translations {
 			'services.connectFailed' => ({required Object service}) => 'Couldn\'t connect to ${service}. Try again.',
 			'services.names.mal' => 'MyAnimeList',
 			'services.names.anilist' => 'AniList',
+			_ => null,
+		} ?? switch (path) {
 			'services.names.simkl' => 'Simkl',
 			'services.names.seerr' => 'Seerr',
 			'services.names.mdblist' => 'MDBList',
@@ -13114,8 +13178,6 @@ extension on Translations {
 			'services.deviceCode.codeCopied' => 'Code copied',
 			'services.oauthProxy.title' => ({required Object service}) => 'Sign in to ${service}',
 			'services.oauthProxy.body' => 'Scan this QR code or open the URL on any device.',
-			_ => null,
-		} ?? switch (path) {
 			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Open ${service} to sign in',
 			'services.pendingAuth.copyUrl' => 'Copy sign-in URL',
 			'services.pendingAuth.urlCopied' => 'URL copied',

@@ -15,6 +15,7 @@ import 'subtitle_cues.dart';
 import 'subtitle_fit.dart';
 import 'subtitle_fit_store.dart';
 import 'subtitle_matcher.dart';
+import 'subtitle_sync_glimpse.dart';
 import 'voice_sound.dart';
 import 'voice_source.dart';
 import 'voice_stretch.dart';
@@ -68,11 +69,18 @@ enum SubtitleSyncPhase { idle, working, done, failed }
 /// subtitles are in place it goes through the rest unhurried, in case they
 /// belong to a version with other scenes and go off again later.
 class SubtitleSync extends ChangeNotifier {
-  SubtitleSync({required this._player, required this._subject});
+  SubtitleSync({required this._player, required this._subject, this.onEnded});
 
   /// Null before the first film and after the last one.
   final Player? Function() _player;
   final SubtitleSyncSubject? Function() _subject;
+
+  /// Told when [start] is [SubtitleSyncPhase.done] or has failed while nobody
+  /// looks at it, see [watchers].
+  final VoidCallback? onEnded;
+
+  /// How many places on the screen show how it goes.
+  int watchers = 0;
 
   /// A pause between the pieces of the unhurried part, so that the film always
   /// comes first.
@@ -89,6 +97,10 @@ class SubtitleSync extends ChangeNotifier {
   /// How far the lines moved, later when above zero, while [phase] is done.
   Duration get moved => _moved;
   Duration _moved = Duration.zero;
+
+  /// A piece of the film to show what was done, while [phase] is done.
+  SubtitleSyncGlimpse? get glimpse => _glimpse;
+  SubtitleSyncGlimpse? _glimpse;
 
   ({String key, SubtitleFit? fit})? _before;
   String? _key;
@@ -109,7 +121,11 @@ class SubtitleSync extends ChangeNotifier {
   }
 
   /// Whether the subtitles on show were lined up, now or some other day.
-  bool get isLinedUp => _remembered(_subject()) != null;
+  bool get isLinedUp => switch (_remembered(_subject())) {
+    null => false,
+    // Put back to nothing by hand.
+    final fit => fit != SubtitleFit.shift(0),
+  };
 
   /// For [PlayerSyncOffsets.subtitleFitFor].
   SubtitleFit? fitFor(MediaItem item) {
@@ -196,19 +212,20 @@ class SubtitleSync extends ChangeNotifier {
       );
       if (match == null || !match.isSure) {
         _job = null;
-        _set(SubtitleSyncPhase.failed);
+        _end(SubtitleSyncPhase.failed);
         return;
       }
       await _use(player, subject, key, match.fit);
       if (!isCurrent()) return;
       _moved = Duration(milliseconds: offsets.subtitleMs - delayBefore);
-      _set(SubtitleSyncPhase.done);
+      _glimpse = SubtitleSyncGlimpse.of(cues, ear.heard.first, match.fit, moved: _moved.inMilliseconds / 1000);
+      _end(SubtitleSyncPhase.done);
       await _checkTheRest(player, subject, key, ear, length, isCurrent);
     } catch (error) {
       if (!isCurrent()) return;
       // The type only: a message can hold the address, and with it the token.
       appLogger.w('Could not line up the subtitles (${error.runtimeType})');
-      if (_phase == SubtitleSyncPhase.working) _set(SubtitleSyncPhase.failed);
+      if (_phase == SubtitleSyncPhase.working) _end(SubtitleSyncPhase.failed);
     } finally {
       if (identical(_job, job)) _job = null;
     }
@@ -307,6 +324,11 @@ class SubtitleSync extends ChangeNotifier {
     if (_phase == phase && phase != SubtitleSyncPhase.working) return;
     _phase = phase;
     _tell();
+  }
+
+  void _end(SubtitleSyncPhase phase) {
+    _set(phase);
+    if (watchers == 0) onEnded?.call();
   }
 
   void _tell() {

@@ -64,6 +64,7 @@ import '../../utils/orientation_helper.dart';
 import '../../utils/interactive_hit_test.dart';
 import '../../utils/platform_detector.dart';
 import '../../utils/player_utils.dart';
+import '../../subtitle_sync/subtitle_sync.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/provider_extensions.dart';
 import '../../utils/snackbar_helper.dart';
@@ -717,6 +718,9 @@ class PlexVideoControls extends StatefulWidget {
   /// What stands beside the picture while it is paused.
   final PauseScreenController? pauseScreen;
 
+  /// Lines the subtitles up with the voices, from the menu of the subtitles.
+  final SubtitleSync? subtitleSync;
+
   /// Seeds the chapter list so widget tests can exercise chapter-dependent
   /// behaviour without a media-server client. Production always loads through
   /// [VideoControlsPlaybackExtrasLoader].
@@ -794,6 +798,7 @@ class PlexVideoControls extends StatefulWidget {
     this.isAmbientLightingEnabled = false,
     this.onToggleAmbientLighting,
     this.pauseScreen,
+    this.subtitleSync,
   });
 
   @override

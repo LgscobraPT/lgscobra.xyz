@@ -40,13 +40,17 @@ void showSyncBar(
             icon: isSubtitle ? Symbols.subtitles_rounded : Symbols.sync_rounded,
             player: player,
             propertyName: isSubtitle ? PlayerSyncOffsets.subtitleProperty : PlayerSyncOffsets.audioProperty,
-            initialOffset: isSubtitle ? state.subtitleSyncOffset : state.audioSyncOffset,
+            // Not from [state]: the subtitles can have moved since the card opened.
+            initialOffset: isSubtitle ? PlayerSyncOffsets.of(player).subtitleMs : state.audioSyncOffset,
             sliderFocusNode: sliderFocusNode,
-            onOffsetChanged: (offset) => ScopedPlayerPrefs.write(
-              isSubtitle ? ScopedPlayerPrefs.subtitleSyncOffset : ScopedPlayerPrefs.audioSyncOffset,
-              state.metadata,
-              offset,
-            ),
+            onOffsetChanged: (offset) async {
+              if (isSubtitle && (await state.subtitleSync?.setByHand(offset) ?? false)) return;
+              await ScopedPlayerPrefs.write(
+                isSubtitle ? ScopedPlayerPrefs.subtitleSyncOffset : ScopedPlayerPrefs.audioSyncOffset,
+                state.metadata,
+                offset,
+              );
+            },
           ),
         )
         .whenComplete(sliderFocusNode.dispose),

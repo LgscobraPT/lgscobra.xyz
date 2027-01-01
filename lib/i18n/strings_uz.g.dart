@@ -88,6 +88,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$uz shaders = _Translations$shaders$uz._(_root);
 	@override late final _Translations$companionRemote$uz companionRemote = _Translations$companionRemote$uz._(_root);
 	@override late final _Translations$videoSettings$uz videoSettings = _Translations$videoSettings$uz._(_root);
+	@override late final _Translations$subtitleVoices$uz subtitleVoices = _Translations$subtitleVoices$uz._(_root);
 	@override late final _Translations$performanceOverlay$uz performanceOverlay = _Translations$performanceOverlay$uz._(_root);
 	@override late final _Translations$externalPlayer$uz externalPlayer = _Translations$externalPlayer$uz._(_root);
 	@override late final _Translations$metadataEdit$uz metadataEdit = _Translations$metadataEdit$uz._(_root);
@@ -2203,6 +2204,28 @@ class _Translations$videoSettings$uz extends Translations$videoSettings$en {
 	@override String get fill => 'To‘ldirish';
 	@override String get subtitleSize => 'Subtitr hajmi';
 	@override String get subtitleTiming => 'Subtitr vaqti';
+}
+
+// Path: subtitleVoices
+class _Translations$subtitleVoices$uz extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+
+	final TranslationsUz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ovozlarga moslash';
+	@override String get hint => 'Mos emasmi? Bir marta bosing';
+	@override String get working => 'Ovozlar tinglanmoqda';
+	@override String get stop => 'To‘xtatish uchun bosing';
+	@override String get done => 'Subtitrlar moslandi';
+	@override String later({required Object time}) => '${time} kechroq. Bekor qilish uchun bosing';
+	@override String earlier({required Object time}) => '${time} ertaroq. Bekor qilish uchun bosing';
+	@override String get right => 'Ular shundoq ham to‘g‘ri edi';
+	@override String get failed => 'Ovozlar bilan aniq moslik yo‘q';
+	@override String get failedHint => 'Qo‘lda suring';
+	@override String get again => 'Avval qilingan. Takrorlash uchun bosing';
+	@override String get pictures => 'Faqat matnli subtitrlar uchun';
+	@override String get offline => 'Server kerak';
 }
 
 // Path: performanceOverlay
@@ -5773,6 +5796,19 @@ extension on TranslationsUz {
 			'videoSettings.fill' => 'To‘ldirish',
 			'videoSettings.subtitleSize' => 'Subtitr hajmi',
 			'videoSettings.subtitleTiming' => 'Subtitr vaqti',
+			'subtitleVoices.title' => 'Ovozlarga moslash',
+			'subtitleVoices.hint' => 'Mos emasmi? Bir marta bosing',
+			'subtitleVoices.working' => 'Ovozlar tinglanmoqda',
+			'subtitleVoices.stop' => 'To‘xtatish uchun bosing',
+			'subtitleVoices.done' => 'Subtitrlar moslandi',
+			'subtitleVoices.later' => ({required Object time}) => '${time} kechroq. Bekor qilish uchun bosing',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} ertaroq. Bekor qilish uchun bosing',
+			'subtitleVoices.right' => 'Ular shundoq ham to‘g‘ri edi',
+			'subtitleVoices.failed' => 'Ovozlar bilan aniq moslik yo‘q',
+			'subtitleVoices.failedHint' => 'Qo‘lda suring',
+			'subtitleVoices.again' => 'Avval qilingan. Takrorlash uchun bosing',
+			'subtitleVoices.pictures' => 'Faqat matnli subtitrlar uchun',
+			'subtitleVoices.offline' => 'Server kerak',
 			'performanceOverlay.color' => 'Rang',
 			'performanceOverlay.performance' => 'Unumdorlik',
 			'performanceOverlay.buffer' => 'Bufer',

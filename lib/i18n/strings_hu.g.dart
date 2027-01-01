@@ -88,6 +88,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$hu shaders = _Translations$shaders$hu._(_root);
 	@override late final _Translations$companionRemote$hu companionRemote = _Translations$companionRemote$hu._(_root);
 	@override late final _Translations$videoSettings$hu videoSettings = _Translations$videoSettings$hu._(_root);
+	@override late final _Translations$subtitleVoices$hu subtitleVoices = _Translations$subtitleVoices$hu._(_root);
 	@override late final _Translations$performanceOverlay$hu performanceOverlay = _Translations$performanceOverlay$hu._(_root);
 	@override late final _Translations$externalPlayer$hu externalPlayer = _Translations$externalPlayer$hu._(_root);
 	@override late final _Translations$metadataEdit$hu metadataEdit = _Translations$metadataEdit$hu._(_root);
@@ -2203,6 +2204,28 @@ class _Translations$videoSettings$hu extends Translations$videoSettings$en {
 	@override String get fill => 'Kitöltés';
 	@override String get subtitleSize => 'Felirat mérete';
 	@override String get subtitleTiming => 'Felirat időzítése';
+}
+
+// Path: subtitleVoices
+class _Translations$subtitleVoices$hu extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Igazítás a hangokhoz';
+	@override String get hint => 'Elcsúszott? Nyomd meg egyszer';
+	@override String get working => 'Hangok figyelése';
+	@override String get stop => 'Nyomd meg a leállításhoz';
+	@override String get done => 'A felirat a helyén van';
+	@override String later({required Object time}) => '${time} később. Nyomd meg a visszavonáshoz';
+	@override String earlier({required Object time}) => '${time} korábban. Nyomd meg a visszavonáshoz';
+	@override String get right => 'Már jó helyen volt';
+	@override String get failed => 'Nincs egyértelmű egyezés a hangokkal';
+	@override String get failedHint => 'Mozgasd kézzel';
+	@override String get again => 'Már kész. Nyomd meg az ismétléshez';
+	@override String get pictures => 'Csak szöveges feliratokhoz';
+	@override String get offline => 'A szerver kell hozzá';
 }
 
 // Path: performanceOverlay
@@ -5773,6 +5796,19 @@ extension on TranslationsHu {
 			'videoSettings.fill' => 'Kitöltés',
 			'videoSettings.subtitleSize' => 'Felirat mérete',
 			'videoSettings.subtitleTiming' => 'Felirat időzítése',
+			'subtitleVoices.title' => 'Igazítás a hangokhoz',
+			'subtitleVoices.hint' => 'Elcsúszott? Nyomd meg egyszer',
+			'subtitleVoices.working' => 'Hangok figyelése',
+			'subtitleVoices.stop' => 'Nyomd meg a leállításhoz',
+			'subtitleVoices.done' => 'A felirat a helyén van',
+			'subtitleVoices.later' => ({required Object time}) => '${time} később. Nyomd meg a visszavonáshoz',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} korábban. Nyomd meg a visszavonáshoz',
+			'subtitleVoices.right' => 'Már jó helyen volt',
+			'subtitleVoices.failed' => 'Nincs egyértelmű egyezés a hangokkal',
+			'subtitleVoices.failedHint' => 'Mozgasd kézzel',
+			'subtitleVoices.again' => 'Már kész. Nyomd meg az ismétléshez',
+			'subtitleVoices.pictures' => 'Csak szöveges feliratokhoz',
+			'subtitleVoices.offline' => 'A szerver kell hozzá',
 			'performanceOverlay.color' => 'Szín',
 			'performanceOverlay.performance' => 'Teljesítmény',
 			'performanceOverlay.buffer' => 'Puffer',
