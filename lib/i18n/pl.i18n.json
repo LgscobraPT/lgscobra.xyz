@@ -2633,6 +2633,21 @@
     "subtitleSize": "Rozmiar napisów",
     "subtitleTiming": "Czas napisów"
   },
+  "subtitleVoices": {
+    "title": "Dopasuj do głosów",
+    "hint": "Rozjechane? Naciśnij raz",
+    "working": "Słucham głosów",
+    "stop": "Naciśnij, aby zatrzymać",
+    "done": "Napisy dopasowane",
+    "later": "${time} później. Naciśnij, aby cofnąć",
+    "earlier": "${time} wcześniej. Naciśnij, aby cofnąć",
+    "right": "Już były dobrze",
+    "failed": "Brak wyraźnej zgodności z głosami",
+    "failedHint": "Przesuń je ręcznie",
+    "again": "Już zrobione. Naciśnij, aby powtórzyć",
+    "pictures": "Tylko dla napisów tekstowych",
+    "offline": "Wymaga serwera"
+  },
   "performanceOverlay": {
     "color": "Kolor",
     "performance": "Wydajność",

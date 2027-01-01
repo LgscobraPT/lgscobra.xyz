@@ -2583,6 +2583,21 @@
     "subtitleSize": "Altyazı ölçüsü",
     "subtitleTiming": "Altyazı vaxtı"
   },
+  "subtitleVoices": {
+    "title": "Səslərə uyğunlaşdır",
+    "hint": "Uyğun deyil? Bir dəfə bas",
+    "working": "Səslər dinlənilir",
+    "stop": "Dayandırmaq üçün bas",
+    "done": "Altyazılar uyğunlaşdırıldı",
+    "later": "${time} gec. Geri qaytarmaq üçün bas",
+    "earlier": "${time} tez. Geri qaytarmaq üçün bas",
+    "right": "Onsuz da düz idi",
+    "failed": "Səslərlə aydın uyğunluq yoxdur",
+    "failedHint": "Əl ilə sürüşdür",
+    "again": "Artıq edilib. Təkrarlamaq üçün bas",
+    "pictures": "Yalnız mətn altyazıları üçün",
+    "offline": "Server lazımdır"
+  },
   "performanceOverlay": {
     "color": "Rəng",
     "performance": "Məhsuldarlıq",

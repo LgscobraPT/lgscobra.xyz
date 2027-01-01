@@ -2583,6 +2583,21 @@
     "subtitleSize": "Felirat mérete",
     "subtitleTiming": "Felirat időzítése"
   },
+  "subtitleVoices": {
+    "title": "Igazítás a hangokhoz",
+    "hint": "Elcsúszott? Nyomd meg egyszer",
+    "working": "Hangok figyelése",
+    "stop": "Nyomd meg a leállításhoz",
+    "done": "A felirat a helyén van",
+    "later": "${time} később. Nyomd meg a visszavonáshoz",
+    "earlier": "${time} korábban. Nyomd meg a visszavonáshoz",
+    "right": "Már jó helyen volt",
+    "failed": "Nincs egyértelmű egyezés a hangokkal",
+    "failedHint": "Mozgasd kézzel",
+    "again": "Már kész. Nyomd meg az ismétléshez",
+    "pictures": "Csak szöveges feliratokhoz",
+    "offline": "A szerver kell hozzá"
+  },
   "performanceOverlay": {
     "color": "Szín",
     "performance": "Teljesítmény",

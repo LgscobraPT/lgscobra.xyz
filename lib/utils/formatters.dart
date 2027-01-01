@@ -138,6 +138,10 @@ String formatDurationTimestamp(Duration duration) {
   return isNegative ? '-$result' : result;
 }
 
+/// Seconds with one decimal and their short unit, such as "2.4s".
+String formatShortSeconds(Duration duration) =>
+    '${(duration.inMilliseconds / 1000).toStringAsFixed(1)}${_getDurationLocale().second(1, true)}';
+
 /// Formats a sync offset in milliseconds with sign indicator (e.g., "+150ms", "-15.1s").
 /// Shows milliseconds for values < 10s, decimal seconds for larger values.
 ///

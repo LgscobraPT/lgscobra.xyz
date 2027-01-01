@@ -2583,6 +2583,21 @@
     "subtitleSize": "字幕大小",
     "subtitleTiming": "字幕时间"
   },
+  "subtitleVoices": {
+    "title": "对齐人声",
+    "hint": "不同步？按一下就好",
+    "working": "正在听人声",
+    "stop": "按下即可停止",
+    "done": "字幕已对齐",
+    "later": "延后 ${time}，按下可撤销",
+    "earlier": "提前 ${time}，按下可撤销",
+    "right": "本来就是对的",
+    "failed": "与人声没有明确匹配",
+    "failedHint": "请手动调整",
+    "again": "之前已对齐，按下可重做",
+    "pictures": "仅适用于文本字幕",
+    "offline": "需要连接服务器"
+  },
   "performanceOverlay": {
     "color": "颜色",
     "performance": "性能",

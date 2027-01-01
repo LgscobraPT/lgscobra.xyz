@@ -6,6 +6,7 @@ import 'package:plezy/mpv/mpv.dart';
 import 'package:plezy/services/player_sync_offsets.dart';
 import 'package:plezy/services/scoped_player_prefs.dart';
 import 'package:plezy/services/settings_service.dart';
+import 'package:plezy/subtitle_sync/subtitle_fit.dart';
 
 import '../test_helpers/media_items.dart';
 import '../test_helpers/prefs.dart';
@@ -57,10 +58,24 @@ void main() {
     expect(player.writes.last, ('sub-delay', '0.0'));
     expect(offsets.subtitleMs, 0);
   });
+
+  test('subtitles that were lined up go before the offset set for everything', () async {
+    await ScopedPlayerPrefs.write(ScopedPlayerPrefs.subtitleSyncOffset, episode('ep-1'), -400);
+    offsets.subtitleFitFor = (item) => item.id == 'ep-1' ? SubtitleFit.shift(2.5) : null;
+
+    await offsets.applyFor(episode('ep-1'));
+    expect(player.writes, [('sub-delay', '2.5')]);
+
+    await offsets.applyFor(episode('ep-2'));
+    expect(offsets.subtitleMs, -400);
+  });
 }
 
 class _RecordingPlayer implements Player {
   final List<(String, String)> writes = [];
+
+  @override
+  PlayerState get state => const PlayerState();
 
   @override
   Future<void> setProperty(String name, String value) async => writes.add((name, value));

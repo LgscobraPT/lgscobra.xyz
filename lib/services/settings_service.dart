@@ -1149,6 +1149,15 @@ class SettingsService extends BaseSharedPreferencesService {
     decode: (raw) => Map<String, dynamic>.from(raw as Map),
   );
 
+  /// How the subtitles of each file were lined up with the voices, managed by
+  /// [SubtitleFitStore].
+  static final subtitleFits = JsonPref<Map<String, dynamic>>(
+    'subtitle_fits',
+    defaultValue: const {},
+    encode: json.encode,
+    decode: (raw) => Map<String, dynamic>.from(raw as Map),
+  );
+
   /// Local record of when items were last played on this device
   /// (item/show globalKey → epoch ms). Written by LocalPlaybackHistory; used
   /// to pick the last-played sibling in the Continue Watching dedup (#1492).
@@ -1666,6 +1675,7 @@ class SettingsService extends BaseSharedPreferencesService {
     videoZoomScope,
     syncOffsetScope,
     scopedPlayerPrefValues,
+    subtitleFits,
     themeMode,
     customThemePalette,
     videoPlayerNavigationEnabled,
@@ -1755,6 +1765,7 @@ class SettingsService extends BaseSharedPreferencesService {
     for (final pref in [..._resetAndPortablePrefs, ..._portableOnlyPrefs])
       if (pref != backgroundDownloadWarningAcknowledged &&
           pref != scopedPlayerPrefValues &&
+          pref != subtitleFits &&
           pref != keyboardHotkeys &&
           pref != globalShaderPreset)
         pref,

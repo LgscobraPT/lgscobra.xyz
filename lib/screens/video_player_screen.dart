@@ -95,6 +95,8 @@ import '../services/pip_service.dart';
 import '../services/shader_service.dart';
 import '../providers/shader_provider.dart';
 import '../providers/account_preferences_controller.dart';
+import '../subtitle_sync/subtitle_sync.dart';
+import '../subtitle_sync/voice_source.dart';
 import '../utils/app_logger.dart';
 import '../utils/dialogs.dart';
 import '../utils/iphone_duo.dart';
@@ -179,6 +181,7 @@ part 'video_player/parts/playback_services.dart';
 part 'video_player/parts/playback_start.dart';
 part 'video_player/parts/seeking.dart';
 part 'video_player/parts/track_habits.dart';
+part 'video_player/parts/subtitle_sync.dart';
 part 'video_player/parts/build.dart';
 part 'video_player/parts/watch_together.dart';
 
@@ -998,6 +1001,11 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     requestRebuild: () => _setPlayerState(() {}),
     toast: _toastController,
   );
+  late final SubtitleSync _subtitleSync = SubtitleSync(
+    player: () => player,
+    subject: _subtitleSyncSubject,
+    onEnded: _tellSubtitleSyncEnded,
+  );
   bool _reclaimingFocus = false;
 
   // App lifecycle state tracking
@@ -1188,6 +1196,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _requestedMediaSourceId = session.mediaSourceId;
     _selectedQualityPreset = session.qualityPreset;
     _selectedAudioStreamId = session.audioStreamId;
+    _subtitleSync.showingChanged();
     // Any freshly opened stream ends a dead-stream park (#1520).
     _eofRecovery.clearPark();
     // Every successful open passes through here (never live TV), making it
@@ -1204,6 +1213,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   ) {
     final updated = session.withSubtitleSelection(selection);
     _playbackSession = updated;
+    _subtitleSync.showingChanged();
     return updated;
   }
 
@@ -2210,7 +2220,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
         }
       }
 
-      await PlayerSyncOffsets.of(currentPlayer).applyFor(_currentMetadata);
+      final syncOffsets = PlayerSyncOffsets.of(currentPlayer)..subtitleFitFor = _subtitleSync.fitFor;
+      await syncOffsets.applyFor(_currentMetadata);
 
       if (settingsService.read(SettingsService.audioNormalization)) {
         await currentPlayer.setAudioNormalization(true);
@@ -2581,6 +2592,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     _pauseScreen.dispose();
     _chromeController.dispose();
     _toastController.dispose();
+    _subtitleSync.dispose();
 
     // The release sequence below mirrors _tearDownFailedPlayerAttempt but is
     // deliberately separate: dispose() cannot await, and it destroys the

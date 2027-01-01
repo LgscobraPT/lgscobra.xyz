@@ -105,6 +105,7 @@ import '../intros/opening_print.dart';
 import '../people/people.dart';
 import '../people/people_source.dart';
 import '../people/scenes.dart';
+import '../subtitle_sync/voice_source.dart';
 import '../search/search_catalog.dart';
 import '../search/title_index.dart';
 import '../profiles/avatar_gallery.dart';
@@ -120,6 +121,7 @@ part 'jellyfin_client/parts/vote_board.dart';
 part 'jellyfin_client/parts/people.dart';
 part 'jellyfin_client/parts/scenes.dart';
 part 'jellyfin_client/parts/intro_sound.dart';
+part 'jellyfin_client/parts/voices.dart';
 part 'jellyfin_client/parts/shelves.dart';
 part 'jellyfin_client/parts/series_progress.dart';
 part 'jellyfin_client/parts/time_pick.dart';
@@ -333,7 +335,8 @@ class JellyfinClient
         _JellyfinLiveTvMethods,
         _JellyfinImageDownloadMethods,
         _JellyfinMetadataEditMethods,
-        _JellyfinIntroSoundMethods
+        _JellyfinIntroSoundMethods,
+        _JellyfinVoiceMethods
     implements
         MediaServerClient,
         SeasonEpisodePagingClient,

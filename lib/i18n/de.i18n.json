@@ -2583,6 +2583,21 @@
     "subtitleSize": "Untertitelgröße",
     "subtitleTiming": "Untertitel-Timing"
   },
+  "subtitleVoices": {
+    "title": "An die Stimmen anpassen",
+    "hint": "Nicht synchron? Einmal drücken",
+    "working": "Stimmen werden angehört",
+    "stop": "Zum Stoppen drücken",
+    "done": "Untertitel angepasst",
+    "later": "${time} später. Drücken zum Zurücknehmen",
+    "earlier": "${time} früher. Drücken zum Zurücknehmen",
+    "right": "Sie stimmten schon",
+    "failed": "Passt nicht eindeutig zu den Stimmen",
+    "failedHint": "Von Hand verschieben",
+    "again": "Schon gemacht. Drücken zum Wiederholen",
+    "pictures": "Nur für Text-Untertitel",
+    "offline": "Braucht den Server"
+  },
   "performanceOverlay": {
     "color": "Farbe",
     "performance": "Leistung",

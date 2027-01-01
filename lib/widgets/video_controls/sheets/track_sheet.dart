@@ -8,6 +8,7 @@ import '../../../media/media_item.dart';
 import '../../../media/media_source_info.dart';
 import '../../../mpv/mpv.dart';
 import '../../../services/playback_subtitle_resolver.dart';
+import '../../../services/player_sync_offsets.dart';
 import '../../../services/track_selection_service.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../services/settings_service.dart';
@@ -22,6 +23,7 @@ import 'player_card_page.dart';
 import 'player_card_parts.dart';
 import 'sheet_selection_column.dart';
 import 'subtitle_search_sheet.dart';
+import 'subtitle_sync_tile.dart';
 import 'sync_bar.dart';
 import '../models/track_controls_state.dart';
 import '../helpers/track_filter_helper.dart';
@@ -547,15 +549,26 @@ List<Widget> _buildSubtitleFooter({
           padding: const EdgeInsets.only(top: 8),
           child: _SubtitleSize(player: player),
         ),
+      if (state.subtitleSync case final sync? when sync.isOffered)
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: SubtitleSyncTile(sync: sync),
+        ),
       Padding(
         padding: const EdgeInsets.only(top: 8),
-        child: PlayerCardTile(
-          icon: Symbols.sync_rounded,
-          label: t.videoSettings.subtitleTiming,
-          value: formatSyncOffset(state.subtitleSyncOffset.toDouble()),
-          changed: state.subtitleSyncOffset != 0,
-          turn: 0.5,
-          onTap: () => showSyncBar(context, player: player, state: state, isSubtitle: true),
+        child: ListenableBuilder(
+          listenable: PlayerSyncOffsets.of(player),
+          builder: (context, _) {
+            final offset = PlayerSyncOffsets.of(player).subtitleMs;
+            return PlayerCardTile(
+              icon: Symbols.sync_rounded,
+              label: t.videoSettings.subtitleTiming,
+              value: formatSyncOffset(offset.toDouble()),
+              changed: offset != 0,
+              turn: 0.5,
+              onTap: () => showSyncBar(context, player: player, state: state, isSubtitle: true),
+            );
+          },
         ),
       ),
     ],

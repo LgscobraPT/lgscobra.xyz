@@ -2636,6 +2636,21 @@
     "subtitleSize": "Tamanho das legendas",
     "subtitleTiming": "Tempo das legendas"
   },
+  "subtitleVoices": {
+    "title": "Acertar com as vozes",
+    "hint": "Fora de tempo? Carrega uma vez",
+    "working": "A ouvir as vozes",
+    "stop": "Carrega para parar",
+    "done": "Legendas acertadas",
+    "later": "${time} mais tarde. Carrega para desfazer",
+    "earlier": "${time} mais cedo. Carrega para desfazer",
+    "right": "Já estavam certas",
+    "failed": "Não deu para acertar com as vozes",
+    "failedHint": "Acerta-as à mão",
+    "again": "Já feito. Carrega para repetir",
+    "pictures": "Só para legendas em texto",
+    "offline": "Precisa do servidor"
+  },
   "performanceOverlay": {
     "color": "Cor",
     "performance": "Desempenho",

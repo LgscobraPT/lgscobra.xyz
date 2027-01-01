@@ -2583,6 +2583,21 @@
     "subtitleSize": "Dimensione sottotitoli",
     "subtitleTiming": "Tempi dei sottotitoli"
   },
+  "subtitleVoices": {
+    "title": "Allinea alle voci",
+    "hint": "Fuori tempo? Premi una volta",
+    "working": "Ascolto delle voci",
+    "stop": "Premi per fermare",
+    "done": "Sottotitoli allineati",
+    "later": "${time} più tardi. Premi per annullare",
+    "earlier": "${time} prima. Premi per annullare",
+    "right": "Erano già giusti",
+    "failed": "Nessuna corrispondenza con le voci",
+    "failedHint": "Spostali a mano",
+    "again": "Già fatto. Premi per rifarlo",
+    "pictures": "Solo per sottotitoli di testo",
+    "offline": "Serve il server"
+  },
   "performanceOverlay": {
     "color": "Colore",
     "performance": "Prestazioni",

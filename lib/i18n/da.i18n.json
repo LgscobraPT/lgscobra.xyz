@@ -2583,6 +2583,21 @@
     "subtitleSize": "Undertekststørrelse",
     "subtitleTiming": "Undertekst-timing"
   },
+  "subtitleVoices": {
+    "title": "Tilpas til stemmerne",
+    "hint": "Ude af takt? Tryk én gang",
+    "working": "Lytter til stemmerne",
+    "stop": "Tryk for at stoppe",
+    "done": "Underteksterne er tilpasset",
+    "later": "${time} senere. Tryk for at fortryde",
+    "earlier": "${time} tidligere. Tryk for at fortryde",
+    "right": "De passede allerede",
+    "failed": "Intet klart match med stemmerne",
+    "failedHint": "Flyt dem i hånden",
+    "again": "Allerede gjort. Tryk for at gentage",
+    "pictures": "Kun til tekstundertekster",
+    "offline": "Kræver serveren"
+  },
   "performanceOverlay": {
     "color": "Farve",
     "performance": "Ydeevne",

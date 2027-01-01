@@ -363,6 +363,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                                 : null,
                             toastController: _toastController,
                             pauseScreen: _pauseScreen,
+                            subtitleSync: _subtitleSync,
                           ),
                         ],
                       ),

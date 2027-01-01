@@ -2583,6 +2583,21 @@
     "subtitleSize": "Ondertitelgrootte",
     "subtitleTiming": "Timing ondertitels"
   },
+  "subtitleVoices": {
+    "title": "Gelijkzetten met de stemmen",
+    "hint": "Loopt het niet gelijk? Druk één keer",
+    "working": "Luistert naar de stemmen",
+    "stop": "Druk om te stoppen",
+    "done": "Ondertitels gelijkgezet",
+    "later": "${time} later. Druk voor ongedaan maken",
+    "earlier": "${time} eerder. Druk voor ongedaan maken",
+    "right": "Ze liepen al gelijk",
+    "failed": "Geen duidelijke match met de stemmen",
+    "failedHint": "Verschuif ze met de hand",
+    "again": "Al gedaan. Druk om te herhalen",
+    "pictures": "Alleen voor tekstondertitels",
+    "offline": "Heeft de server nodig"
+  },
   "performanceOverlay": {
     "color": "Kleur",
     "performance": "Prestaties",

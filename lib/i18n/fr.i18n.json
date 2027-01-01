@@ -2583,6 +2583,21 @@
     "subtitleSize": "Taille des sous-titres",
     "subtitleTiming": "Décalage des sous-titres"
   },
+  "subtitleVoices": {
+    "title": "Caler sur les voix",
+    "hint": "Décalés ? Un appui suffit",
+    "working": "Écoute des voix",
+    "stop": "Appuyer pour arrêter",
+    "done": "Sous-titres calés",
+    "later": "${time} plus tard. Appuyer pour annuler",
+    "earlier": "${time} plus tôt. Appuyer pour annuler",
+    "right": "Ils étaient déjà bien calés",
+    "failed": "Pas de correspondance avec les voix",
+    "failedHint": "Réglez-les à la main",
+    "again": "Déjà fait. Appuyer pour refaire",
+    "pictures": "Sous-titres en texte seulement",
+    "offline": "Nécessite le serveur"
+  },
   "performanceOverlay": {
     "color": "Couleur",
     "performance": "Performances",
