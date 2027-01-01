@@ -42,6 +42,17 @@ import '../utils/storage_failure.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 typedef MediaClientResolver = MediaServerClient? Function(ServerId serverId, {String? clientScopeId});
+
+/// The downloads the app began by itself. They stand behind those someone
+/// asked for and say little about themselves.
+abstract interface class AutomaticDownloads {
+  bool contains(String globalKey);
+
+  /// Whether they wait for Wi-Fi even where other downloads may use mobile
+  /// data.
+  bool get waitForWifi;
+}
+
 typedef _NativeTaskForId = Future<Task?> Function(String taskId);
 typedef _NativeResumeTask = Future<bool> Function(DownloadTask task);
 typedef _EpisodeStorageDeletion = ({String? seasonDirUri, String? showDirUri});
@@ -163,6 +174,7 @@ class DownloadManagerService {
   final Future<void> Function()? _fileDownloaderInitializerOverride;
   final NativeDownloaderOps? _nativeOpsOverride;
   final Future<bool> Function(RequireWiFi requirement)? _requireWiFiOverride;
+  final AutomaticDownloads? _automatic;
   final Future<bool> Function(Task task)? _enqueueTaskOverride;
 
   final DownloadLocationSnapshot Function()? _downloadLocationReader;
@@ -198,6 +210,10 @@ class DownloadManagerService {
   static const _downloadGroup = 'video_downloads';
   static const _maxAppRetries = 3;
   static const _nativeRetries = 5;
+
+  /// 0 goes first, 10 last. Below 5 Android treats a download as urgent.
+  static const _defaultPriority = 5;
+  static const _automaticPriority = 8;
   static const _defaultAutoRetryDelay = Duration(seconds: 30);
   static const _progressDebounceDelay = Duration(seconds: 2);
   static const _videoExtensions = {'.mp4', '.ogv', '.mkv', '.m4v', '.avi'};
@@ -285,6 +301,7 @@ class DownloadManagerService {
     required AppDatabase database,
     required DownloadStorageService storageService,
     required MediaClientResolver clientResolver,
+    this._automatic,
     MediaServerHttpClient? http,
     @visibleForTesting SafStorageOperations? safStorage,
     @visibleForTesting this._downloadsSupportedOverride,
@@ -950,6 +967,11 @@ class DownloadManagerService {
     // may have been changed, e.g. by a settings import, while not running).
     await applyDownloadOnWifiOnly((await SettingsService.getInstance()).read(SettingsService.downloadOnWifiOnly));
 
+    // The downloader forgets what it was told about single tasks when the app
+    // closes, and recovery hands those it lost to it again.
+    for (final TaskRecord(:task, :status) in await FileDownloader().database.allRecords(group: _downloadGroup)) {
+      if (status.isNotFinalState && (_automatic?.contains(task.metaData) ?? false)) _sayLittleAbout(task);
+    }
     await FileDownloader().trackTasks();
     // Deliver status updates from iOS background-to-foreground transitions
     await FileDownloader().resumeFromBackground();
@@ -957,15 +979,30 @@ class DownloadManagerService {
     _fileDownloaderInitialized = true;
   }
 
+  /// Nobody waits for a download the app began by itself, so nothing is said
+  /// once it is there.
+  void _sayLittleAbout(Task task) => FileDownloader().configureNotificationForTask(
+    task,
+    running: TaskNotification('{displayName}', t.smartDownloads.notification),
+    progressBar: true,
+  );
+
   /// Apply the "download on Wi-Fi only" preference to every download the
   /// native downloader holds. Each task's own flag is fixed at enqueue, so a
   /// toggle would otherwise leave queued and running downloads on the old
   /// policy — still waiting for Wi-Fi after it was turned off, or still on
   /// cellular after it was turned on. The downloader's global policy overrides
   /// the per-task flag and reschedules the tasks whose requirement changed.
+  ///
+  /// With the preference off, only the downloads of [AutomaticDownloads] may
+  /// still have to wait, and those alone carry the flag.
   Future<void> applyDownloadOnWifiOnly(bool wifiOnly) async {
     if (!downloadsSupported) return;
-    final requirement = wifiOnly ? RequireWiFi.forAllTasks : RequireWiFi.forNoTasks;
+    final requirement = wifiOnly
+        ? RequireWiFi.forAllTasks
+        : (_automatic?.waitForWifi ?? false)
+        ? RequireWiFi.asSetByTask
+        : RequireWiFi.forNoTasks;
     try {
       await (_requireWiFiOverride ?? FileDownloader().requireWiFi)(requirement);
     } catch (e, st) {
@@ -2268,14 +2305,15 @@ class DownloadManagerService {
     // tracks with the artist — same "container - leaf" pattern.
     final trackArtist = metadata.trackArtistTitle;
     final displayName = metadata.isEpisode
-        ? '${metadata.grandparentTitle ?? metadata.displayTitle} - ${metadata.displayTitle}'
+        ? [metadata.grandparentTitle, metadata.title].nonNulls.join(' - ')
         : metadata.kind == MediaKind.track && trackArtist != null && trackArtist.isNotEmpty
         ? '$trackArtist - ${metadata.displayTitle}'
         : metadata.displayTitle;
 
-    // Get WiFi-only setting for native enforcement
-    final settings = await SettingsService.getInstance();
-    final requiresWiFi = settings.read(SettingsService.downloadOnWifiOnly);
+    // The preference itself is enforced for all tasks at once, see
+    // [applyDownloadOnWifiOnly].
+    final automatic = _automatic?.contains(globalKey) ?? false;
+    final priority = automatic ? _automaticPriority : _defaultPriority;
 
     await _serializeSafOwnership(() async {
       if (_queueBlockedByStorageFailure) return true;
@@ -2311,7 +2349,8 @@ class DownloadManagerService {
           directoryUri: Uri.parse(safDirUri),
           group: _downloadGroup,
           updates: Updates.statusAndProgress,
-          requiresWiFi: requiresWiFi,
+          requiresWiFi: automatic,
+          priority: priority,
           retries: _nativeRetries,
           allowPause: true,
           metaData: globalKey,
@@ -2356,7 +2395,8 @@ class DownloadManagerService {
           baseDirectory: taskLocation.baseDirectory,
           group: _downloadGroup,
           updates: Updates.statusAndProgress,
-          requiresWiFi: requiresWiFi,
+          requiresWiFi: automatic,
+          priority: priority,
           retries: _nativeRetries,
           allowPause: true,
           metaData: globalKey,
@@ -2366,6 +2406,9 @@ class DownloadManagerService {
         safRootUri = null;
       }
 
+      if (automatic && _enqueueTaskOverride == null) {
+        _sayLittleAbout(task);
+      }
       _pendingDownloadContext[globalKey] = _DownloadContext(
         metadata: metadata,
         queueItem: queueItem,

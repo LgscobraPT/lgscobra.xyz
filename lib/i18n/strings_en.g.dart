@@ -112,6 +112,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$badges$en badges = Translations$badges$en.internal(_root);
 	late final Translations$opening$en opening = Translations$opening$en.internal(_root);
 	late final Translations$handoff$en handoff = Translations$handoff$en.internal(_root);
+	late final Translations$smartDownloads$en smartDownloads = Translations$smartDownloads$en.internal(_root);
 }
 
 // Path: cinema
@@ -7937,6 +7938,141 @@ class Translations$handoff$en {
 	late final Translations$handoff$where$en where = Translations$handoff$where$en.internal(_root);
 }
 
+// Path: smartDownloads
+class Translations$smartDownloads$en {
+	Translations$smartDownloads$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Smart downloads'
+	String get title => 'Smart downloads';
+
+	/// en: 'Your next episodes, with you'
+	String get invite => 'Your next episodes, with you';
+
+	/// en: 'On Wi-Fi the next episodes of what you watch come by themselves, and the ones you have seen go.'
+	String get hint => 'On Wi-Fi the next episodes of what you watch come by themselves, and the ones you have seen go.';
+
+	/// en: 'Turn on'
+	String get turnOn => 'Turn on';
+
+	/// en: 'Not now'
+	String get notNow => 'Not now';
+
+	/// en: 'They come on Wi-Fi'
+	String get pointArrive => 'They come on Wi-Fi';
+
+	/// en: 'The next episodes of every series you are watching, without asking.'
+	String get pointArriveHint => 'The next episodes of every series you are watching, without asking.';
+
+	/// en: 'Seen ones make room'
+	String get pointLeave => 'Seen ones make room';
+
+	/// en: 'An episode you finish goes, and the next one takes its place.'
+	String get pointLeaveHint => 'An episode you finish goes, and the next one takes its place.';
+
+	/// en: 'Yours stay yours'
+	String get pointYours => 'Yours stay yours';
+
+	/// en: 'What you download yourself is never deleted.'
+	String get pointYoursHint => 'What you download yourself is never deleted.';
+
+	/// en: '(one) {${n} episode ready} (other) {${n} episodes ready}'
+	String ready({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} episode ready',
+		other: '${n} episodes ready',
+	);
+
+	/// en: '${time} without internet'
+	String time({required Object time}) => '${time} without internet';
+
+	/// en: 'Looking for your next episodes'
+	String get looking => 'Looking for your next episodes';
+
+	/// en: 'Your next episodes are on their way'
+	String get coming => 'Your next episodes are on their way';
+
+	/// en: 'Nothing to bring yet'
+	String get nothing => 'Nothing to bring yet';
+
+	/// en: 'Start a series and its next episodes come here.'
+	String get nothingHint => 'Start a series and its next episodes come here.';
+
+	/// en: 'They come as soon as there is Wi-Fi.'
+	String get allOnWifi => 'They come as soon as there is Wi-Fi.';
+
+	/// en: 'The rest comes on Wi-Fi.'
+	String get restOnWifi => 'The rest comes on Wi-Fi.';
+
+	/// en: 'Looks again when the server answers.'
+	String get serverAway => 'Looks again when the server answers.';
+
+	/// en: 'More does not fit in ${size}.'
+	String fits({required Object size}) => 'More does not fit in ${size}.';
+
+	/// en: 'This device is almost full, so nothing more comes for now.'
+	String get deviceFull => 'This device is almost full, so nothing more comes for now.';
+
+	/// en: '${used} of ${limit}'
+	String used({required Object used, required Object limit}) => '${used} of ${limit}';
+
+	/// en: 'Next in line'
+	String get next => 'Next in line';
+
+	/// en: 'Waits for Wi-Fi'
+	String get waiting => 'Waits for Wi-Fi';
+
+	/// en: 'Paused'
+	String get paused => 'Paused';
+
+	/// en: 'Did not arrive. Tries again later.'
+	String get failed => 'Did not arrive. Tries again later.';
+
+	/// en: 'Keep it'
+	String get keep => 'Keep it';
+
+	/// en: 'Stays here until you delete it'
+	String get kept => 'Stays here until you delete it';
+
+	/// en: 'Leave this series out'
+	String get leaveOut => 'Leave this series out';
+
+	/// en: 'Left out'
+	String get leftOut => 'Left out';
+
+	/// en: 'Bring it back'
+	String get takeIn => 'Bring it back';
+
+	/// en: 'Episodes per series'
+	String get perSeries => 'Episodes per series';
+
+	/// en: 'Space they may use'
+	String get space => 'Space they may use';
+
+	/// en: 'No limit'
+	String get noLimit => 'No limit';
+
+	/// en: 'Also on mobile data'
+	String get mobileData => 'Also on mobile data';
+
+	/// en: 'An episode can take more than 1 GB.'
+	String get mobileDataHint => 'An episode can take more than 1 GB.';
+
+	/// en: '(one) {${n} episode is still here (${size})} (other) {${n} episodes are still here (${size})}'
+	String stillHere({required num n, required Object size}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} episode is still here (${size})',
+		other: '${n} episodes are still here (${size})',
+	);
+
+	/// en: 'Delete them'
+	String get deleteAll => 'Delete them';
+
+	/// en: 'Getting your next episodes'
+	String get notification => 'Getting your next episodes';
+}
+
 // Path: appIcon.names
 class Translations$appIcon$names$en {
 	Translations$appIcon$names$en.internal(this._root);
@@ -13515,6 +13651,46 @@ extension on Translations {
 			'handoff.where.otherTv' => 'on the other TV',
 			'handoff.where.otherPc' => 'on your other PC',
 			'handoff.where.otherMac' => 'on your other Mac',
+			'smartDownloads.title' => 'Smart downloads',
+			'smartDownloads.invite' => 'Your next episodes, with you',
+			'smartDownloads.hint' => 'On Wi-Fi the next episodes of what you watch come by themselves, and the ones you have seen go.',
+			'smartDownloads.turnOn' => 'Turn on',
+			'smartDownloads.notNow' => 'Not now',
+			'smartDownloads.pointArrive' => 'They come on Wi-Fi',
+			'smartDownloads.pointArriveHint' => 'The next episodes of every series you are watching, without asking.',
+			'smartDownloads.pointLeave' => 'Seen ones make room',
+			'smartDownloads.pointLeaveHint' => 'An episode you finish goes, and the next one takes its place.',
+			'smartDownloads.pointYours' => 'Yours stay yours',
+			'smartDownloads.pointYoursHint' => 'What you download yourself is never deleted.',
+			'smartDownloads.ready' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} episode ready', other: '${n} episodes ready', ), 
+			'smartDownloads.time' => ({required Object time}) => '${time} without internet',
+			'smartDownloads.looking' => 'Looking for your next episodes',
+			'smartDownloads.coming' => 'Your next episodes are on their way',
+			'smartDownloads.nothing' => 'Nothing to bring yet',
+			'smartDownloads.nothingHint' => 'Start a series and its next episodes come here.',
+			'smartDownloads.allOnWifi' => 'They come as soon as there is Wi-Fi.',
+			'smartDownloads.restOnWifi' => 'The rest comes on Wi-Fi.',
+			'smartDownloads.serverAway' => 'Looks again when the server answers.',
+			'smartDownloads.fits' => ({required Object size}) => 'More does not fit in ${size}.',
+			'smartDownloads.deviceFull' => 'This device is almost full, so nothing more comes for now.',
+			'smartDownloads.used' => ({required Object used, required Object limit}) => '${used} of ${limit}',
+			'smartDownloads.next' => 'Next in line',
+			'smartDownloads.waiting' => 'Waits for Wi-Fi',
+			'smartDownloads.paused' => 'Paused',
+			'smartDownloads.failed' => 'Did not arrive. Tries again later.',
+			'smartDownloads.keep' => 'Keep it',
+			'smartDownloads.kept' => 'Stays here until you delete it',
+			'smartDownloads.leaveOut' => 'Leave this series out',
+			'smartDownloads.leftOut' => 'Left out',
+			'smartDownloads.takeIn' => 'Bring it back',
+			'smartDownloads.perSeries' => 'Episodes per series',
+			'smartDownloads.space' => 'Space they may use',
+			'smartDownloads.noLimit' => 'No limit',
+			'smartDownloads.mobileData' => 'Also on mobile data',
+			'smartDownloads.mobileDataHint' => 'An episode can take more than 1 GB.',
+			'smartDownloads.stillHere' => ({required num n, required Object size}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} episode is still here (${size})', other: '${n} episodes are still here (${size})', ), 
+			'smartDownloads.deleteAll' => 'Delete them',
+			'smartDownloads.notification' => 'Getting your next episodes',
 			_ => null,
 		};
 	}

@@ -11,6 +11,7 @@ import '../media/chapter_marker_classifier.dart';
 import '../media/account_preferences.dart';
 import '../media/artist_discography.dart';
 import '../media/episode_collection.dart';
+import '../media/episodes_ahead.dart';
 import '../media/library_filter_result.dart';
 import '../media/library_genre.dart';
 import '../media/library_query.dart';
@@ -122,6 +123,7 @@ part 'jellyfin_client/parts/search_titles.dart';
 part 'jellyfin_client/parts/year_review.dart';
 part 'jellyfin_client/parts/account_preferences.dart';
 part 'jellyfin_client/parts/browse.dart';
+part 'jellyfin_client/parts/episodes_ahead.dart';
 part 'jellyfin_client/parts/music.dart';
 part 'jellyfin_client/parts/playback.dart';
 part 'jellyfin_client/parts/watch_state.dart';
@@ -317,6 +319,7 @@ class JellyfinClient
         _JellyfinSeriesProgressMethods,
         _JellyfinAccountPreferencesMethods,
         _JellyfinBrowseMethods,
+        _JellyfinEpisodesAheadMethods,
         _JellyfinMusicMethods,
         _JellyfinPlaybackMethods,
         _JellyfinWatchStateMethods,

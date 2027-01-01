@@ -62,8 +62,12 @@ class DownloadTreeView extends StatefulWidget {
   final VoidCallback? onBack;
   final bool suppressAutoFocus;
 
+  /// Stands above the downloads and scrolls with them.
+  final Widget? header;
+
   const DownloadTreeView({
     super.key,
+    this.header,
     required this.downloads,
     required this.metadata,
     this.onPause,
@@ -95,17 +99,20 @@ class _DownloadTreeViewState extends State<DownloadTreeView> with UnsuppressFocu
     final tree = _buildTree();
     final flattenedNodes = _flattenTree(tree);
 
-    if (flattenedNodes.isEmpty) {
-      return Center(child: Text(t.downloads.noDownloadsTree));
-    }
-
-    return ListView.builder(
-      padding: .zero,
-      itemCount: flattenedNodes.length,
-      itemBuilder: (context, index) {
-        final item = flattenedNodes[index];
-        return _buildTreeItem(item.node, item.depth, isFirst: index == 0);
-      },
+    return CustomScrollView(
+      slivers: [
+        if (widget.header case final header?) SliverToBoxAdapter(child: header),
+        if (flattenedNodes.isEmpty)
+          SliverFillRemaining(hasScrollBody: false, child: Center(child: Text(t.downloads.noDownloadsTree)))
+        else
+          SliverList.builder(
+            itemCount: flattenedNodes.length,
+            itemBuilder: (context, index) {
+              final item = flattenedNodes[index];
+              return _buildTreeItem(item.node, item.depth, isFirst: index == 0);
+            },
+          ),
+      ],
     );
   }
 

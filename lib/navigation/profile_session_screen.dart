@@ -27,10 +27,12 @@ import '../profiles/series_paces.dart';
 import '../providers/catalog_sources_provider.dart';
 import '../providers/companion_remote_provider.dart';
 import '../providers/discover_provider.dart';
+import '../providers/download_provider.dart';
 import '../providers/explore_provider.dart';
 import '../providers/hidden_libraries_provider.dart';
 import '../providers/libraries_provider.dart';
 import '../providers/multi_server_provider.dart';
+import '../providers/offline_mode_provider.dart';
 import '../providers/playback_state_provider.dart';
 import '../providers/seerr_account_provider.dart';
 import '../providers/trackers_provider.dart';
@@ -39,6 +41,9 @@ import '../database/app_database.dart';
 import '../screens/main_screen.dart';
 import '../screens/video_player_screen.dart';
 import '../search/recent_searches.dart';
+import '../smart_downloads/download_shelf.dart';
+import '../smart_downloads/smart_downloads.dart';
+import '../smart_downloads/smart_downloads_keeper.dart';
 import '../services/jellyfin_client.dart';
 import '../services/api_cache.dart';
 import '../services/agent_control_service.dart';
@@ -301,6 +306,28 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                     EpisodeAlerts(profileId: activeId ?? '', prefs: context.read<StorageService>().prefs),
               ),
               ChangeNotifierProvider(
+                create: (context) {
+                  final servers = context.read<MultiServerProvider>();
+                  final network = context.read<OfflineModeProvider>();
+                  return SmartDownloads(
+                    profileId: activeId ?? '',
+                    prefs: context.read<StorageService>().prefs,
+                    shelf: DownloadShelf(
+                      profileId: activeId ?? '',
+                      downloads: context.read<DownloadProvider>(),
+                      client: () => _jellyfinOf(servers),
+                    ),
+                    source: () => _jellyfinOf(servers),
+                    line: () => switch (network) {
+                      OfflineModeProvider(hasNetworkConnection: false) => SmartLine.none,
+                      OfflineModeProvider(isCellularOnly: true) => SmartLine.mobile,
+                      _ => SmartLine.wifi,
+                    },
+                    isWatching: () => VideoPlayerScreenState.activeGlobalKey != null,
+                  );
+                },
+              ),
+              ChangeNotifierProvider(
                 create: (context) =>
                     RecentSearches(profileId: activeId ?? '', prefs: context.read<StorageService>().prefs),
               ),
@@ -452,11 +479,13 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
               child: EpisodeWatcher(
                 child: PublicProfileTeller(
                   child: BadgeWatcher(
-                    child: CoveredRouteFocusBoundary(
-                      child: _ProfileSessionNavigator(
-                        isOfflineMode: widget.isOfflineMode,
-                        initialPromptHandled: initialPromptHandled,
-                        profileShellBuilder: widget.profileShellBuilder,
+                    child: SmartDownloadsKeeper(
+                      child: CoveredRouteFocusBoundary(
+                        child: _ProfileSessionNavigator(
+                          isOfflineMode: widget.isOfflineMode,
+                          initialPromptHandled: initialPromptHandled,
+                          profileShellBuilder: widget.profileShellBuilder,
+                        ),
                       ),
                     ),
                   ),

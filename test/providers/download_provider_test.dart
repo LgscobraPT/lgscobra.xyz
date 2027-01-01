@@ -4544,6 +4544,54 @@ void main() {
       });
     }
 
+    test('an automatic download neither lifts a storage stop nor passes for one someone asked for', () async {
+      const backend = MediaBackend.plex;
+      final first = episode(backend, 1);
+      final second = episode(backend, 2);
+      final client = _StorageStopClient(backend, [first, second]);
+      final (:provider, servers: _) = await setUpRule(client);
+      final askedFor = <String>[];
+      final subscription = provider.askedFor.listen(askedFor.add);
+      addTearDown(subscription.cancel);
+
+      expect(await provider.queueAutomaticDownload(first, client), isTrue);
+      expect(provider.downloads[first.globalKey]?.status, DownloadStatus.queued);
+      expect(await provider.queueAutomaticDownload(first, client), isFalse, reason: 'it is there already');
+      expect(askedFor, isEmpty);
+
+      await seedDownloading(provider, second, client);
+      await refuseForStorage(second);
+      expect(provider.downloadsStoppedForSpace, isTrue);
+      expect(await provider.queueAutomaticDownload(episode(backend, 3), client), isFalse);
+      expect(provider.downloadsStoppedForSpace, isTrue);
+      expect(provider.downloads, isNot(contains(episode(backend, 3).globalKey)));
+    });
+
+    test('asking for a download that is here already is told', () async {
+      const backend = MediaBackend.plex;
+      final first = episode(backend, 1);
+      final client = _StorageStopClient(backend, [first]);
+      final (:provider, servers: _) = await setUpRule(client);
+      final askedFor = <String>[];
+      final subscription = provider.askedFor.listen(askedFor.add);
+      addTearDown(subscription.cancel);
+      await provider.queueAutomaticDownload(first, client);
+
+      await provider.queueDownload(first, client);
+      await Future<void>.delayed(Duration.zero);
+      expect(askedFor, [first.globalKey]);
+    });
+
+    test('knows whose downloads it shows', () async {
+      const backend = MediaBackend.plex;
+      final (:provider, servers: _) = await setUpRule(_StorageStopClient(backend, const []));
+      expect(await provider.whenLoadedFor('test-profile'), isTrue);
+      expect(await provider.whenLoadedFor('someone-else'), isFalse);
+      provider.setActiveProfileId('someone-else');
+      expect(provider.isLoadedFor('test-profile'), isFalse);
+      expect(await provider.whenLoadedFor('someone-else'), isTrue);
+    });
+
     test('a storage stop during a sync pass holds the rest of the pass', () async {
       final episodes = [for (var index = 1; index <= 3; index++) episode(MediaBackend.plex, index)];
       final movie = testMediaItem(

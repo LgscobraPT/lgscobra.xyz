@@ -46,6 +46,7 @@ import 'services/macos_window_service.dart';
 import 'services/native_window_service.dart';
 import 'services/fullscreen_state_manager.dart';
 import 'services/settings_service.dart';
+import 'smart_downloads/smart_downloads.dart';
 import 'services/agent_control_service.dart';
 import 'widgets/agent_control_scope.dart';
 import 'widgets/language_reveal.dart';
@@ -1448,6 +1449,7 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
       database: _appDatabase,
       storageService: DownloadStorageService.instance,
       clientResolver: _serverManager.resolveDownloadClient,
+      automatic: SmartDownloadsOfAll(() => SettingsService.instanceOrNull?.prefs),
     );
     // Keep the awaitable assigned synchronously, but do not let recovery's
     // Drift/native work compete with SetupScreen's first frame.

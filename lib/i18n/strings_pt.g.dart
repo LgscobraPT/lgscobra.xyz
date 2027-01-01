@@ -108,6 +108,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$badges$pt badges = Translations$badges$pt.internal(_root);
 	@override late final Translations$opening$pt opening = Translations$opening$pt.internal(_root);
 	@override late final Translations$handoff$pt handoff = Translations$handoff$pt.internal(_root);
+	@override late final Translations$smartDownloads$pt smartDownloads = Translations$smartDownloads$pt.internal(_root);
 }
 
 // Path: cinema
@@ -3141,6 +3142,61 @@ class Translations$handoff$pt extends Translations$handoff$en {
 	@override String get setting => 'Continuar de outro aparelho';
 	@override String get settingDescription => 'Pare em um aparelho, e o próximo que você abrir oferece continuar no mesmo segundo.';
 	@override late final Translations$handoff$where$pt where = Translations$handoff$where$pt.internal(_root);
+}
+
+// Path: smartDownloads
+class Translations$smartDownloads$pt extends Translations$smartDownloads$en {
+	Translations$smartDownloads$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Downloads inteligentes';
+	@override String get invite => 'Os próximos episódios, sempre com você';
+	@override String get hint => 'No Wi-Fi, os próximos episódios do que você assiste chegam sozinhos, e os que já viu saem.';
+	@override String get turnOn => 'Ligar';
+	@override String get notNow => 'Agora não';
+	@override String get pointArrive => 'Chegam pelo Wi-Fi';
+	@override String get pointArriveHint => 'Os próximos episódios de cada série que você está vendo, sem precisar pedir.';
+	@override String get pointLeave => 'Os vistos dão lugar';
+	@override String get pointLeaveHint => 'O episódio que você termina sai, e o seguinte fica no lugar dele.';
+	@override String get pointYours => 'O que é seu fica';
+	@override String get pointYoursHint => 'O que você baixa por conta própria nunca é apagado.';
+	@override String ready({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} episódio pronto',
+		other: '${n} episódios prontos',
+	);
+	@override String time({required Object time}) => '${time} sem internet';
+	@override String get looking => 'Procurando seus próximos episódios';
+	@override String get coming => 'Seus próximos episódios estão a caminho';
+	@override String get nothing => 'Ainda não há nada para trazer';
+	@override String get nothingHint => 'Comece uma série e os próximos episódios aparecem aqui.';
+	@override String get allOnWifi => 'Chegam assim que houver Wi-Fi.';
+	@override String get restOnWifi => 'O resto chega quando houver Wi-Fi.';
+	@override String get serverAway => 'Procura de novo quando o servidor responder.';
+	@override String fits({required Object size}) => 'Mais do que isto não cabe em ${size}.';
+	@override String get deviceFull => 'Este dispositivo está quase cheio, então não chega mais nada por enquanto.';
+	@override String used({required Object used, required Object limit}) => '${used} de ${limit}';
+	@override String get next => 'A seguir na fila';
+	@override String get waiting => 'Esperando Wi-Fi';
+	@override String get paused => 'Em pausa';
+	@override String get failed => 'Não chegou. Tenta de novo mais tarde.';
+	@override String get keep => 'Manter';
+	@override String get kept => 'Fica aqui até você apagar';
+	@override String get leaveOut => 'Deixar esta série de fora';
+	@override String get leftOut => 'De fora';
+	@override String get takeIn => 'Trazer de volta';
+	@override String get perSeries => 'Episódios por série';
+	@override String get space => 'Espaço que podem ocupar';
+	@override String get noLimit => 'Sem limite';
+	@override String get mobileData => 'Também com dados móveis';
+	@override String get mobileDataHint => 'Um episódio pode gastar mais de 1 GB.';
+	@override String stillHere({required num n, required Object size}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'Ainda está aqui ${n} episódio (${size})',
+		other: 'Ainda estão aqui ${n} episódios (${size})',
+	);
+	@override String get deleteAll => 'Apagar';
+	@override String get notification => 'Trazendo os próximos episódios';
 }
 
 // Path: appIcon.names
@@ -7330,6 +7386,46 @@ extension on TranslationsPt {
 			'handoff.where.otherTv' => 'na outra TV',
 			'handoff.where.otherPc' => 'no outro PC',
 			'handoff.where.otherMac' => 'no outro Mac',
+			'smartDownloads.title' => 'Downloads inteligentes',
+			'smartDownloads.invite' => 'Os próximos episódios, sempre com você',
+			'smartDownloads.hint' => 'No Wi-Fi, os próximos episódios do que você assiste chegam sozinhos, e os que já viu saem.',
+			'smartDownloads.turnOn' => 'Ligar',
+			'smartDownloads.notNow' => 'Agora não',
+			'smartDownloads.pointArrive' => 'Chegam pelo Wi-Fi',
+			'smartDownloads.pointArriveHint' => 'Os próximos episódios de cada série que você está vendo, sem precisar pedir.',
+			'smartDownloads.pointLeave' => 'Os vistos dão lugar',
+			'smartDownloads.pointLeaveHint' => 'O episódio que você termina sai, e o seguinte fica no lugar dele.',
+			'smartDownloads.pointYours' => 'O que é seu fica',
+			'smartDownloads.pointYoursHint' => 'O que você baixa por conta própria nunca é apagado.',
+			'smartDownloads.ready' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio pronto', other: '${n} episódios prontos', ), 
+			'smartDownloads.time' => ({required Object time}) => '${time} sem internet',
+			'smartDownloads.looking' => 'Procurando seus próximos episódios',
+			'smartDownloads.coming' => 'Seus próximos episódios estão a caminho',
+			'smartDownloads.nothing' => 'Ainda não há nada para trazer',
+			'smartDownloads.nothingHint' => 'Comece uma série e os próximos episódios aparecem aqui.',
+			'smartDownloads.allOnWifi' => 'Chegam assim que houver Wi-Fi.',
+			'smartDownloads.restOnWifi' => 'O resto chega quando houver Wi-Fi.',
+			'smartDownloads.serverAway' => 'Procura de novo quando o servidor responder.',
+			'smartDownloads.fits' => ({required Object size}) => 'Mais do que isto não cabe em ${size}.',
+			'smartDownloads.deviceFull' => 'Este dispositivo está quase cheio, então não chega mais nada por enquanto.',
+			'smartDownloads.used' => ({required Object used, required Object limit}) => '${used} de ${limit}',
+			'smartDownloads.next' => 'A seguir na fila',
+			'smartDownloads.waiting' => 'Esperando Wi-Fi',
+			'smartDownloads.paused' => 'Em pausa',
+			'smartDownloads.failed' => 'Não chegou. Tenta de novo mais tarde.',
+			'smartDownloads.keep' => 'Manter',
+			'smartDownloads.kept' => 'Fica aqui até você apagar',
+			'smartDownloads.leaveOut' => 'Deixar esta série de fora',
+			'smartDownloads.leftOut' => 'De fora',
+			'smartDownloads.takeIn' => 'Trazer de volta',
+			'smartDownloads.perSeries' => 'Episódios por série',
+			'smartDownloads.space' => 'Espaço que podem ocupar',
+			'smartDownloads.noLimit' => 'Sem limite',
+			'smartDownloads.mobileData' => 'Também com dados móveis',
+			'smartDownloads.mobileDataHint' => 'Um episódio pode gastar mais de 1 GB.',
+			'smartDownloads.stillHere' => ({required num n, required Object size}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Ainda está aqui ${n} episódio (${size})', other: 'Ainda estão aqui ${n} episódios (${size})', ), 
+			'smartDownloads.deleteAll' => 'Apagar',
+			'smartDownloads.notification' => 'Trazendo os próximos episódios',
 			_ => null,
 		};
 	}

@@ -40,6 +40,17 @@ import '../test_helpers/io_fakes.dart';
 import '../test_helpers/prefs.dart';
 import '../test_helpers/media_items.dart';
 
+class _AutomaticDownloads implements AutomaticDownloads {
+  _AutomaticDownloads(this.keys);
+
+  final Set<String> keys;
+  @override
+  bool waitForWifi = true;
+
+  @override
+  bool contains(String globalKey) => keys.contains(globalKey);
+}
+
 void main() {
   group('downloadExtensionFromUrl', () {
     test('uses path extension when present', () {
@@ -2823,7 +2834,11 @@ void main() {
   });
 
   group('Wi-Fi only policy', () {
-    Future<List<RequireWiFi>> applyAll(List<bool> values, {required bool supported}) async {
+    Future<List<RequireWiFi>> applyAll(
+      List<bool> values, {
+      required bool supported,
+      AutomaticDownloads? automatic,
+    }) async {
       final db = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(db.close);
       final requirements = <RequireWiFi>[];
@@ -2831,6 +2846,7 @@ void main() {
         database: db,
         storageService: DownloadStorageService.instance,
         clientResolver: (serverId, {clientScopeId}) => null,
+        automatic: automatic,
         downloadsSupportedOverride: supported,
         requireWiFiOverride: (requirement) async {
           requirements.add(requirement);
@@ -2848,6 +2864,17 @@ void main() {
       // asSetByTask would leave tasks enqueued with requiresWiFi waiting for
       // Wi-Fi after the setting is turned off.
       expect(await applyAll([true, false], supported: true), [RequireWiFi.forAllTasks, RequireWiFi.forNoTasks]);
+    });
+
+    test('lets only automatic downloads wait while others may use mobile data', () async {
+      final automatic = _AutomaticDownloads({});
+      expect(await applyAll([false, true], supported: true, automatic: automatic), [
+        RequireWiFi.asSetByTask,
+        RequireWiFi.forAllTasks,
+      ]);
+      expect(await applyAll([false], supported: true, automatic: automatic..waitForWifi = false), [
+        RequireWiFi.forNoTasks,
+      ]);
     });
 
     test('is a no-op where downloads are unsupported', () async {
@@ -3301,6 +3328,7 @@ void main() {
     ({DownloadManagerService manager, StreamIterator<Task> tasks}) startManager(
       _SupplementaryFixture fixture,
       MediaServerClient client, {
+      AutomaticDownloads? automatic,
       http.BaseClient? httpClient,
       SafStorageOperations? safStorage,
     }) {
@@ -3310,6 +3338,7 @@ void main() {
         storageService: fixture.storage,
         safStorage: safStorage,
         clientResolver: (serverId, {clientScopeId}) => client,
+        automatic: automatic,
         http: httpClient == null ? null : MediaServerHttpClient(client: httpClient),
         downloadsSupportedOverride: true,
         fileDownloaderInitializerOverride: () async {},
@@ -3350,6 +3379,22 @@ void main() {
       await file.writeAsString(content);
       await manager.debugHandleTaskStatus(TaskStatusUpdate(reported ?? task, TaskStatus.complete));
       return file.path;
+    }
+
+    for (final isAutomatic in [false, true]) {
+      test(isAutomatic ? 'an automatic download stands back' : 'a download someone asked for goes first', () async {
+        final fixture = await _createSupplementaryFixture();
+        final client = _SupplementaryClient(metadata: fixture.metadata, resolution: stackedResolution);
+        final (:manager, :tasks) = startManager(
+          fixture,
+          client,
+          automatic: _AutomaticDownloads({if (isAutomatic) fixture.metadata.globalKey}),
+        );
+        await manager.queueDownload(metadata: fixture.metadata, client: client);
+        final task = await nextTask(tasks);
+        expect(task.requiresWiFi, isAutomatic);
+        expect(task.priority, isAutomatic ? greaterThan(5) : 5);
+      });
     }
 
     test('fetches every file in order, then plays and deletes them all', () async {

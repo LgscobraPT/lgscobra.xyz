@@ -757,6 +757,9 @@ class SettingsService extends BaseSharedPreferencesService {
   static const creditsPattern = StringPref('credits_pattern', defaultValue: defaultCreditsPattern);
   static const customDownloadPathType = NullableStringPref('custom_download_path_type');
   static const downloadOnWifiOnly = BoolPref('download_on_wifi_only');
+
+  /// Whether Downloads still offers the smart downloads while they are off.
+  static const smartDownloadsOffer = BoolPref('smart_downloads_offer', defaultValue: true);
   static const autoRemoveWatchedDownloads = BoolPref('auto_remove_watched_downloads');
 
   /// Set once the user has seen the pre-flight "background downloads are

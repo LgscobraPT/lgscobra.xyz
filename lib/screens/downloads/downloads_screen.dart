@@ -34,7 +34,9 @@ import '../libraries/library_browse_grouping.dart';
 import '../main_screen.dart';
 import '../libraries/state_messages.dart';
 import '../libraries/content_state_builder.dart';
+import '../../smart_downloads/smart_downloads_keeper.dart' show isDeviceToTakeAlong;
 import 'downloads_options.dart';
+import 'smart/smart_downloads_card.dart';
 import '../../i18n/strings.g.dart';
 import 'sync_rules_screen.dart';
 
@@ -266,6 +268,7 @@ class DownloadsScreenState extends State<DownloadsScreen>
                         Consumer<DownloadProvider>(
                           builder: (context, downloadProvider, _) {
                             return DownloadTreeView(
+                              header: isDeviceToTakeAlong ? const SmartDownloadsCard() : null,
                               downloads: downloadProvider.downloads,
                               metadata: downloadProvider.metadata,
                               onPause: downloadProvider.pauseDownload,
