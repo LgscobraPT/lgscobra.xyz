@@ -88,6 +88,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$az shaders = _Translations$shaders$az._(_root);
 	@override late final _Translations$companionRemote$az companionRemote = _Translations$companionRemote$az._(_root);
 	@override late final _Translations$videoSettings$az videoSettings = _Translations$videoSettings$az._(_root);
+	@override late final _Translations$subtitleVoices$az subtitleVoices = _Translations$subtitleVoices$az._(_root);
 	@override late final _Translations$performanceOverlay$az performanceOverlay = _Translations$performanceOverlay$az._(_root);
 	@override late final _Translations$externalPlayer$az externalPlayer = _Translations$externalPlayer$az._(_root);
 	@override late final _Translations$metadataEdit$az metadataEdit = _Translations$metadataEdit$az._(_root);
@@ -102,6 +103,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$az swipe = _Translations$swipe$az._(_root);
 	@override late final _Translations$finishLine$az finishLine = _Translations$finishLine$az._(_root);
 	@override late final _Translations$people$az people = _Translations$people$az._(_root);
+	@override late final _Translations$screensaver$az screensaver = _Translations$screensaver$az._(_root);
 	@override late final _Translations$opening$az opening = _Translations$opening$az._(_root);
 }
 
@@ -2207,6 +2209,28 @@ class _Translations$videoSettings$az extends Translations$videoSettings$en {
 	@override String get subtitleTiming => 'Altyazı vaxtı';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$az extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Səslərə uyğunlaşdır';
+	@override String get hint => 'Uyğun deyil? Bir dəfə bas';
+	@override String get working => 'Səslər dinlənilir';
+	@override String get stop => 'Dayandırmaq üçün bas';
+	@override String get done => 'Altyazılar uyğunlaşdırıldı';
+	@override String later({required Object time}) => '${time} gec. Geri qaytarmaq üçün bas';
+	@override String earlier({required Object time}) => '${time} tez. Geri qaytarmaq üçün bas';
+	@override String get right => 'Onsuz da düz idi';
+	@override String get failed => 'Səslərlə aydın uyğunluq yoxdur';
+	@override String get failedHint => 'Əl ilə sürüşdür';
+	@override String get again => 'Artıq edilib. Təkrarlamaq üçün bas';
+	@override String get pictures => 'Yalnız mətn altyazıları üçün';
+	@override String get offline => 'Server lazımdır';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$az extends Translations$performanceOverlay$en {
 	_Translations$performanceOverlay$az._(TranslationsAz root) : this._root = root, super.internal(root);
@@ -2694,6 +2718,22 @@ class _Translations$people$az extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$az banner = _Translations$people$banner$az._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$az extends Translations$screensaver$en {
+	_Translations$screensaver$az._(TranslationsAz root) : this._root = root, super.internal(root);
+
+	final TranslationsAz _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ekran qoruyucusu';
+	@override String get off => 'Söndürülüb';
+	@override String after({required Object minutes}) => '${minutes} dəq toxunulmadıqda';
+	@override String get start => 'İndi başlat';
+	@override String get startHint => 'Kitabxanandan səhnələr və saat. Nəyəsə toxunana qədər ekran açıq qalır.';
+	@override String get youSaw => 'Bayaq gördüyün';
+	@override String get pressOk => 'Bu başlığı görmək üçün OK düyməsini bas';
 }
 
 // Path: opening
@@ -5777,6 +5817,19 @@ extension on TranslationsAz {
 			'videoSettings.fill' => 'Doldur',
 			'videoSettings.subtitleSize' => 'Altyazı ölçüsü',
 			'videoSettings.subtitleTiming' => 'Altyazı vaxtı',
+			'subtitleVoices.title' => 'Səslərə uyğunlaşdır',
+			'subtitleVoices.hint' => 'Uyğun deyil? Bir dəfə bas',
+			'subtitleVoices.working' => 'Səslər dinlənilir',
+			'subtitleVoices.stop' => 'Dayandırmaq üçün bas',
+			'subtitleVoices.done' => 'Altyazılar uyğunlaşdırıldı',
+			'subtitleVoices.later' => ({required Object time}) => '${time} gec. Geri qaytarmaq üçün bas',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} tez. Geri qaytarmaq üçün bas',
+			'subtitleVoices.right' => 'Onsuz da düz idi',
+			'subtitleVoices.failed' => 'Səslərlə aydın uyğunluq yoxdur',
+			'subtitleVoices.failedHint' => 'Əl ilə sürüşdür',
+			'subtitleVoices.again' => 'Artıq edilib. Təkrarlamaq üçün bas',
+			'subtitleVoices.pictures' => 'Yalnız mətn altyazıları üçün',
+			'subtitleVoices.offline' => 'Server lazımdır',
 			'performanceOverlay.color' => 'Rəng',
 			'performanceOverlay.performance' => 'Məhsuldarlıq',
 			'performanceOverlay.buffer' => 'Bufer',
@@ -6177,6 +6230,13 @@ extension on TranslationsAz {
 			'people.banner.noScenes' => 'Buradan səhnə hazırlamaq mümkün deyil.',
 			'people.banner.other' => 'Başqasını seç',
 			'people.banner.from' => ({required Object title}) => 'Səhnə: ${title}',
+			'screensaver.title' => 'Ekran qoruyucusu',
+			'screensaver.off' => 'Söndürülüb',
+			'screensaver.after' => ({required Object minutes}) => '${minutes} dəq toxunulmadıqda',
+			'screensaver.start' => 'İndi başlat',
+			'screensaver.startHint' => 'Kitabxanandan səhnələr və saat. Nəyəsə toxunana qədər ekran açıq qalır.',
+			'screensaver.youSaw' => 'Bayaq gördüyün',
+			'screensaver.pressOk' => 'Bu başlığı görmək üçün OK düyməsini bas',
 			'opening.title' => 'Açılış',
 			'opening.withSound' => 'Səsli',
 			'opening.silent' => 'Səssiz',

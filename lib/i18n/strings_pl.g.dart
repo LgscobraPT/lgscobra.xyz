@@ -88,6 +88,7 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$pl shaders = _Translations$shaders$pl._(_root);
 	@override late final _Translations$companionRemote$pl companionRemote = _Translations$companionRemote$pl._(_root);
 	@override late final _Translations$videoSettings$pl videoSettings = _Translations$videoSettings$pl._(_root);
+	@override late final _Translations$subtitleVoices$pl subtitleVoices = _Translations$subtitleVoices$pl._(_root);
 	@override late final _Translations$performanceOverlay$pl performanceOverlay = _Translations$performanceOverlay$pl._(_root);
 	@override late final _Translations$externalPlayer$pl externalPlayer = _Translations$externalPlayer$pl._(_root);
 	@override late final _Translations$metadataEdit$pl metadataEdit = _Translations$metadataEdit$pl._(_root);
@@ -102,6 +103,7 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$pl swipe = _Translations$swipe$pl._(_root);
 	@override late final _Translations$finishLine$pl finishLine = _Translations$finishLine$pl._(_root);
 	@override late final _Translations$people$pl people = _Translations$people$pl._(_root);
+	@override late final _Translations$screensaver$pl screensaver = _Translations$screensaver$pl._(_root);
 	@override late final _Translations$opening$pl opening = _Translations$opening$pl._(_root);
 }
 
@@ -2227,6 +2229,28 @@ class _Translations$videoSettings$pl extends Translations$videoSettings$en {
 	@override String get subtitleTiming => 'Czas napisów';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$pl extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Dopasuj do głosów';
+	@override String get hint => 'Rozjechane? Naciśnij raz';
+	@override String get working => 'Słucham głosów';
+	@override String get stop => 'Naciśnij, aby zatrzymać';
+	@override String get done => 'Napisy dopasowane';
+	@override String later({required Object time}) => '${time} później. Naciśnij, aby cofnąć';
+	@override String earlier({required Object time}) => '${time} wcześniej. Naciśnij, aby cofnąć';
+	@override String get right => 'Już były dobrze';
+	@override String get failed => 'Brak wyraźnej zgodności z głosami';
+	@override String get failedHint => 'Przesuń je ręcznie';
+	@override String get again => 'Już zrobione. Naciśnij, aby powtórzyć';
+	@override String get pictures => 'Tylko dla napisów tekstowych';
+	@override String get offline => 'Wymaga serwera';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$pl extends Translations$performanceOverlay$en {
 	_Translations$performanceOverlay$pl._(TranslationsPl root) : this._root = root, super.internal(root);
@@ -2724,6 +2748,22 @@ class _Translations$people$pl extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$pl banner = _Translations$people$banner$pl._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$pl extends Translations$screensaver$en {
+	_Translations$screensaver$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Wygaszacz ekranu';
+	@override String get off => 'Wyłączony';
+	@override String after({required Object minutes}) => 'Po ${minutes} min bez dotyku';
+	@override String get start => 'Uruchom teraz';
+	@override String get startHint => 'Sceny z twojej biblioteki i godzina. Ekran pozostaje włączony, dopóki czegoś nie dotkniesz.';
+	@override String get youSaw => 'Przed chwilą widać było';
+	@override String get pressOk => 'Naciśnij OK, aby zobaczyć ten tytuł';
 }
 
 // Path: opening
@@ -5811,6 +5851,19 @@ extension on TranslationsPl {
 			'videoSettings.fill' => 'Wypełnij',
 			'videoSettings.subtitleSize' => 'Rozmiar napisów',
 			'videoSettings.subtitleTiming' => 'Czas napisów',
+			'subtitleVoices.title' => 'Dopasuj do głosów',
+			'subtitleVoices.hint' => 'Rozjechane? Naciśnij raz',
+			'subtitleVoices.working' => 'Słucham głosów',
+			'subtitleVoices.stop' => 'Naciśnij, aby zatrzymać',
+			'subtitleVoices.done' => 'Napisy dopasowane',
+			'subtitleVoices.later' => ({required Object time}) => '${time} później. Naciśnij, aby cofnąć',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} wcześniej. Naciśnij, aby cofnąć',
+			'subtitleVoices.right' => 'Już były dobrze',
+			'subtitleVoices.failed' => 'Brak wyraźnej zgodności z głosami',
+			'subtitleVoices.failedHint' => 'Przesuń je ręcznie',
+			'subtitleVoices.again' => 'Już zrobione. Naciśnij, aby powtórzyć',
+			'subtitleVoices.pictures' => 'Tylko dla napisów tekstowych',
+			'subtitleVoices.offline' => 'Wymaga serwera',
 			'performanceOverlay.color' => 'Kolor',
 			'performanceOverlay.performance' => 'Wydajność',
 			'performanceOverlay.buffer' => 'Bufor',
@@ -6211,6 +6264,13 @@ extension on TranslationsPl {
 			'people.banner.noScenes' => 'Z tego tytułu nie da się zrobić scen.',
 			'people.banner.other' => 'Wybierz inny tytuł',
 			'people.banner.from' => ({required Object title}) => 'Scena z: ${title}',
+			'screensaver.title' => 'Wygaszacz ekranu',
+			'screensaver.off' => 'Wyłączony',
+			'screensaver.after' => ({required Object minutes}) => 'Po ${minutes} min bez dotyku',
+			'screensaver.start' => 'Uruchom teraz',
+			'screensaver.startHint' => 'Sceny z twojej biblioteki i godzina. Ekran pozostaje włączony, dopóki czegoś nie dotkniesz.',
+			'screensaver.youSaw' => 'Przed chwilą widać było',
+			'screensaver.pressOk' => 'Naciśnij OK, aby zobaczyć ten tytuł',
 			'opening.title' => 'Czołówka',
 			'opening.withSound' => 'Z dźwiękiem',
 			'opening.silent' => 'Bez dźwięku',

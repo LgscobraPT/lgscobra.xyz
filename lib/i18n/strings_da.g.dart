@@ -88,6 +88,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$da shaders = _Translations$shaders$da._(_root);
 	@override late final _Translations$companionRemote$da companionRemote = _Translations$companionRemote$da._(_root);
 	@override late final _Translations$videoSettings$da videoSettings = _Translations$videoSettings$da._(_root);
+	@override late final _Translations$subtitleVoices$da subtitleVoices = _Translations$subtitleVoices$da._(_root);
 	@override late final _Translations$performanceOverlay$da performanceOverlay = _Translations$performanceOverlay$da._(_root);
 	@override late final _Translations$externalPlayer$da externalPlayer = _Translations$externalPlayer$da._(_root);
 	@override late final _Translations$metadataEdit$da metadataEdit = _Translations$metadataEdit$da._(_root);
@@ -102,6 +103,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$da swipe = _Translations$swipe$da._(_root);
 	@override late final _Translations$finishLine$da finishLine = _Translations$finishLine$da._(_root);
 	@override late final _Translations$people$da people = _Translations$people$da._(_root);
+	@override late final _Translations$screensaver$da screensaver = _Translations$screensaver$da._(_root);
 	@override late final _Translations$opening$da opening = _Translations$opening$da._(_root);
 }
 
@@ -2207,6 +2209,28 @@ class _Translations$videoSettings$da extends Translations$videoSettings$en {
 	@override String get subtitleTiming => 'Undertekst-timing';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$da extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tilpas til stemmerne';
+	@override String get hint => 'Ude af takt? Tryk én gang';
+	@override String get working => 'Lytter til stemmerne';
+	@override String get stop => 'Tryk for at stoppe';
+	@override String get done => 'Underteksterne er tilpasset';
+	@override String later({required Object time}) => '${time} senere. Tryk for at fortryde';
+	@override String earlier({required Object time}) => '${time} tidligere. Tryk for at fortryde';
+	@override String get right => 'De passede allerede';
+	@override String get failed => 'Intet klart match med stemmerne';
+	@override String get failedHint => 'Flyt dem i hånden';
+	@override String get again => 'Allerede gjort. Tryk for at gentage';
+	@override String get pictures => 'Kun til tekstundertekster';
+	@override String get offline => 'Kræver serveren';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$da extends Translations$performanceOverlay$en {
 	_Translations$performanceOverlay$da._(TranslationsDa root) : this._root = root, super.internal(root);
@@ -2694,6 +2718,22 @@ class _Translations$people$da extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$da banner = _Translations$people$banner$da._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$da extends Translations$screensaver$en {
+	_Translations$screensaver$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pauseskærm';
+	@override String get off => 'Fra';
+	@override String after({required Object minutes}) => 'Efter ${minutes} min. uden berøring';
+	@override String get start => 'Start nu';
+	@override String get startHint => 'Scener fra dit bibliotek og klokken. Skærmen er tændt, indtil du rører ved noget.';
+	@override String get youSaw => 'Du så lige';
+	@override String get pressOk => 'Tryk på OK for at se titlen';
 }
 
 // Path: opening
@@ -5777,6 +5817,19 @@ extension on TranslationsDa {
 			'videoSettings.fill' => 'Udfyld',
 			'videoSettings.subtitleSize' => 'Undertekststørrelse',
 			'videoSettings.subtitleTiming' => 'Undertekst-timing',
+			'subtitleVoices.title' => 'Tilpas til stemmerne',
+			'subtitleVoices.hint' => 'Ude af takt? Tryk én gang',
+			'subtitleVoices.working' => 'Lytter til stemmerne',
+			'subtitleVoices.stop' => 'Tryk for at stoppe',
+			'subtitleVoices.done' => 'Underteksterne er tilpasset',
+			'subtitleVoices.later' => ({required Object time}) => '${time} senere. Tryk for at fortryde',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} tidligere. Tryk for at fortryde',
+			'subtitleVoices.right' => 'De passede allerede',
+			'subtitleVoices.failed' => 'Intet klart match med stemmerne',
+			'subtitleVoices.failedHint' => 'Flyt dem i hånden',
+			'subtitleVoices.again' => 'Allerede gjort. Tryk for at gentage',
+			'subtitleVoices.pictures' => 'Kun til tekstundertekster',
+			'subtitleVoices.offline' => 'Kræver serveren',
 			'performanceOverlay.color' => 'Farve',
 			'performanceOverlay.performance' => 'Ydeevne',
 			'performanceOverlay.buffer' => 'Buffer',
@@ -6177,6 +6230,13 @@ extension on TranslationsDa {
 			'people.banner.noScenes' => 'Der kan ikke laves scener af denne titel.',
 			'people.banner.other' => 'Vælg en anden titel',
 			'people.banner.from' => ({required Object title}) => 'Scene fra ${title}',
+			'screensaver.title' => 'Pauseskærm',
+			'screensaver.off' => 'Fra',
+			'screensaver.after' => ({required Object minutes}) => 'Efter ${minutes} min. uden berøring',
+			'screensaver.start' => 'Start nu',
+			'screensaver.startHint' => 'Scener fra dit bibliotek og klokken. Skærmen er tændt, indtil du rører ved noget.',
+			'screensaver.youSaw' => 'Du så lige',
+			'screensaver.pressOk' => 'Tryk på OK for at se titlen',
 			'opening.title' => 'Åbning',
 			'opening.withSound' => 'Med lyd',
 			'opening.silent' => 'Uden lyd',

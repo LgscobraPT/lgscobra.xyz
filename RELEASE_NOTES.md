@@ -2,6 +2,20 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.53.0
+
+- **Anime calendar.** The day and hour each episode first airs in Japan, for the anime on your watchlist, by week or by month, with a switch to your own time. "All anime" shows everything that airs, and Follow puts one on your list. It is the Calendar tab on a computer, and a button on the Watchlist page on a phone.
+- **Every title has its own look.** The page of a film, series or anime takes its colours, its lettering and its mood from the title: stars, rain, embers, fog. The switch is in Settings, Appearance, "Each title in its own colors".
+- **Intros you always skip skip themselves.** Skip the intro of a series twice in a row and the app does it from then on, on all your devices. "Watch it" takes you back. A new opening still plays the first time, and in Watch Together nothing is skipped by itself. The switch is in Settings, Video Playback, "Skip Intros You Always Skip".
+- **Dub or sub, remembered.** Pick Japanese with Portuguese subtitles in one anime, and the next anime starts that way, while your movies stay in English. The app tells you when it learns something, and "Only this one" keeps it to that title. See and change it in Settings, Dub or sub.
+- **Fly through the film.** Drag along the bar and the whole screen becomes a strip of scenes. Drag fast to go far, slowly or further up for the exact scene, and let go to watch from there. It needs the small pictures over the bar, so it is not there for titles whose pictures the server has not made yet.
+- **Living screensaver.** Leave the app alone for three minutes and it drifts through scenes from your library, with the time. Move the mouse and you are back where you were. It never comes over something that plays. In Settings, Appearance: how long it waits, off, or "Start it now".
+- **Subtitles in step with the voices.** Subtitles too early or too late? In the subtitles menu, press "Line up with the voices". The app listens to the film and moves the lines under what is said, usually in about two seconds. When it is not sure, it moves nothing and says so.
+- **Did you fall asleep?** When nobody touches anything for a few episodes at night, it pauses, and when you are back it shows you the last scenes, so that you can go on from the one you remember. The episodes that ran on by themselves go back to unwatched. The switch is in Settings, Video Playback, "Notice when I fall asleep".
+- **One more or sleep?** Late at night, the next episode card tells you what time you would finish.
+- **Subtitles in your style.** Twelve styles, such as Cinema, Anime, Neon and Typewriter, tried on the film while it plays. Open the subtitles menu and press "Subtitle style", or find them in Settings, Video Playback, Subtitle Styling.
+- **Smart downloads**, on phones and tablets. The next episodes of what you are watching are ready without internet, and the ones you have seen make room for new ones. It is off until you turn it on, on top of Downloads. What you download yourself is never deleted.
+
 ## 2.52.0
 
 Small fixes all over the app.

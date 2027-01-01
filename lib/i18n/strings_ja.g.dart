@@ -88,6 +88,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$ja shaders = _Translations$shaders$ja._(_root);
 	@override late final _Translations$companionRemote$ja companionRemote = _Translations$companionRemote$ja._(_root);
 	@override late final _Translations$videoSettings$ja videoSettings = _Translations$videoSettings$ja._(_root);
+	@override late final _Translations$subtitleVoices$ja subtitleVoices = _Translations$subtitleVoices$ja._(_root);
 	@override late final _Translations$performanceOverlay$ja performanceOverlay = _Translations$performanceOverlay$ja._(_root);
 	@override late final _Translations$externalPlayer$ja externalPlayer = _Translations$externalPlayer$ja._(_root);
 	@override late final _Translations$metadataEdit$ja metadataEdit = _Translations$metadataEdit$ja._(_root);
@@ -102,6 +103,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$ja swipe = _Translations$swipe$ja._(_root);
 	@override late final _Translations$finishLine$ja finishLine = _Translations$finishLine$ja._(_root);
 	@override late final _Translations$people$ja people = _Translations$people$ja._(_root);
+	@override late final _Translations$screensaver$ja screensaver = _Translations$screensaver$ja._(_root);
 	@override late final _Translations$opening$ja opening = _Translations$opening$ja._(_root);
 }
 
@@ -2197,6 +2199,28 @@ class _Translations$videoSettings$ja extends Translations$videoSettings$en {
 	@override String get subtitleTiming => '字幕のタイミング';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$ja extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '声に合わせる';
+	@override String get hint => 'ずれていますか？1回押すだけ';
+	@override String get working => '声を聞いています';
+	@override String get stop => '押すと中止';
+	@override String get done => '字幕を合わせました';
+	@override String later({required Object time}) => '${time}遅くしました。押すと元に戻ります';
+	@override String earlier({required Object time}) => '${time}早くしました。押すと元に戻ります';
+	@override String get right => 'もともと合っていました';
+	@override String get failed => '声とはっきり一致しませんでした';
+	@override String get failedHint => '手動で動かしてください';
+	@override String get again => '調整済み。押すとやり直します';
+	@override String get pictures => 'テキスト字幕のみ';
+	@override String get offline => 'サーバーが必要です';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$ja extends Translations$performanceOverlay$en {
 	_Translations$performanceOverlay$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -2679,6 +2703,22 @@ class _Translations$people$ja extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$ja banner = _Translations$people$banner$ja._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$ja extends Translations$screensaver$en {
+	_Translations$screensaver$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'スクリーンセーバー';
+	@override String get off => 'オフ';
+	@override String after({required Object minutes}) => '${minutes}分間操作がないとき';
+	@override String get start => '今すぐ開始';
+	@override String get startHint => 'ライブラリのシーンと時刻を表示します。何か操作するまで画面は消えません。';
+	@override String get youSaw => 'さっき映っていた作品';
+	@override String get pressOk => 'OKを押すとこの作品を表示';
 }
 
 // Path: opening
@@ -5760,6 +5800,19 @@ extension on TranslationsJa {
 			'videoSettings.fill' => 'フィル',
 			'videoSettings.subtitleSize' => '字幕のサイズ',
 			'videoSettings.subtitleTiming' => '字幕のタイミング',
+			'subtitleVoices.title' => '声に合わせる',
+			'subtitleVoices.hint' => 'ずれていますか？1回押すだけ',
+			'subtitleVoices.working' => '声を聞いています',
+			'subtitleVoices.stop' => '押すと中止',
+			'subtitleVoices.done' => '字幕を合わせました',
+			'subtitleVoices.later' => ({required Object time}) => '${time}遅くしました。押すと元に戻ります',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time}早くしました。押すと元に戻ります',
+			'subtitleVoices.right' => 'もともと合っていました',
+			'subtitleVoices.failed' => '声とはっきり一致しませんでした',
+			'subtitleVoices.failedHint' => '手動で動かしてください',
+			'subtitleVoices.again' => '調整済み。押すとやり直します',
+			'subtitleVoices.pictures' => 'テキスト字幕のみ',
+			'subtitleVoices.offline' => 'サーバーが必要です',
 			'performanceOverlay.color' => '色',
 			'performanceOverlay.performance' => 'パフォーマンス',
 			'performanceOverlay.buffer' => 'バッファ',
@@ -6160,6 +6213,13 @@ extension on TranslationsJa {
 			'people.banner.noScenes' => 'この作品からはシーンを作れません。',
 			'people.banner.other' => '別の作品を選ぶ',
 			'people.banner.from' => ({required Object title}) => '「${title}」のシーン',
+			'screensaver.title' => 'スクリーンセーバー',
+			'screensaver.off' => 'オフ',
+			'screensaver.after' => ({required Object minutes}) => '${minutes}分間操作がないとき',
+			'screensaver.start' => '今すぐ開始',
+			'screensaver.startHint' => 'ライブラリのシーンと時刻を表示します。何か操作するまで画面は消えません。',
+			'screensaver.youSaw' => 'さっき映っていた作品',
+			'screensaver.pressOk' => 'OKを押すとこの作品を表示',
 			'opening.title' => 'オープニング',
 			'opening.withSound' => '音声あり',
 			'opening.silent' => '音声なし',

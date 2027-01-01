@@ -63,6 +63,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$videoControls$pt_PT videoControls = _Translations$videoControls$pt_PT._(_root);
 	@override late final _Translations$messages$pt_PT messages = _Translations$messages$pt_PT._(_root);
 	@override late final _Translations$subtitlingStyling$pt_PT subtitlingStyling = _Translations$subtitlingStyling$pt_PT._(_root);
+	@override late final _Translations$subtitleStyles$pt_PT subtitleStyles = _Translations$subtitleStyles$pt_PT._(_root);
 	@override late final _Translations$mpvConfig$pt_PT mpvConfig = _Translations$mpvConfig$pt_PT._(_root);
 	@override late final _Translations$dialog$pt_PT dialog = _Translations$dialog$pt_PT._(_root);
 	@override late final _Translations$profiles$pt_PT profiles = _Translations$profiles$pt_PT._(_root);
@@ -93,6 +94,7 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$shaders$pt_PT shaders = _Translations$shaders$pt_PT._(_root);
 	@override late final _Translations$companionRemote$pt_PT companionRemote = _Translations$companionRemote$pt_PT._(_root);
 	@override late final _Translations$videoSettings$pt_PT videoSettings = _Translations$videoSettings$pt_PT._(_root);
+	@override late final _Translations$subtitleVoices$pt_PT subtitleVoices = _Translations$subtitleVoices$pt_PT._(_root);
 	@override late final _Translations$performanceOverlay$pt_PT performanceOverlay = _Translations$performanceOverlay$pt_PT._(_root);
 	@override late final _Translations$externalPlayer$pt_PT externalPlayer = _Translations$externalPlayer$pt_PT._(_root);
 	@override late final _Translations$metadataEdit$pt_PT metadataEdit = _Translations$metadataEdit$pt_PT._(_root);
@@ -111,8 +113,12 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$finishLine$pt_PT finishLine = _Translations$finishLine$pt_PT._(_root);
 	@override late final _Translations$people$pt_PT people = _Translations$people$pt_PT._(_root);
 	@override late final _Translations$badges$pt_PT badges = _Translations$badges$pt_PT._(_root);
+	@override late final _Translations$screensaver$pt_PT screensaver = _Translations$screensaver$pt_PT._(_root);
 	@override late final _Translations$opening$pt_PT opening = _Translations$opening$pt_PT._(_root);
 	@override late final _Translations$handoff$pt_PT handoff = _Translations$handoff$pt_PT._(_root);
+	@override late final _Translations$trackHabits$pt_PT trackHabits = _Translations$trackHabits$pt_PT._(_root);
+	@override late final _Translations$night$pt_PT night = _Translations$night$pt_PT._(_root);
+	@override late final _Translations$smartDownloads$pt_PT smartDownloads = _Translations$smartDownloads$pt_PT._(_root);
 }
 
 // Path: cinema
@@ -415,6 +421,8 @@ class _Translations$settings$pt_PT extends Translations$settings$pt {
 	@override String get visualEffectsFull => 'Completos';
 	@override String get visualEffectsReduced => 'Reduzidos';
 	@override String get visualEffectsReducedDescription => 'Menos animações e imagens em menor resolução';
+	@override String get titleLooks => 'Cada título com as suas cores';
+	@override String get titleLooksDescription => 'A página de um filme, série ou anime ganha as cores, as letras e o ambiente do título';
 	@override String get hideSpoilers => 'Ocultar spoilers de episódios não vistos';
 	@override String get hideSpoilersDescription => 'Desfocar miniaturas e descrições de episódios não vistos';
 	@override String get playerBackend => 'Motor de reprodução';
@@ -515,6 +523,8 @@ class _Translations$settings$pt_PT extends Translations$settings$pt {
 	@override String get skipIntroModeOffDescription => 'Reproduzir as introduções normalmente sem botão para saltar';
 	@override String get skipIntroModeButtonDescription => 'Mostrar um botão para saltar quando uma introdução começar';
 	@override String get skipIntroModeAutoDescription => 'Saltar as introduções automaticamente após o atraso abaixo';
+	@override String get skipIntroByHabit => 'Saltar as introduções que saltas sempre';
+	@override String get skipIntroByHabitDescription => 'Salta a introdução de uma série duas vezes seguidas e a app passa a fazê-lo sozinha. Uma introdução nova passa sempre da primeira vez.';
 	@override String get skipCreditsMode => 'Saltar créditos';
 	@override String get skipCreditsModeOffDescription => 'Reproduzir os créditos normalmente sem botão para saltar';
 	@override String get skipCreditsModeButtonDescription => 'Mostrar um botão para saltar quando os créditos começarem';
@@ -1110,6 +1120,9 @@ class _Translations$videoControls$pt_PT extends Translations$videoControls$pt {
 	@override String get subtitleDownloadTimedOut => 'A legenda não apareceu a tempo. A transferência pode ter falhado';
 	@override String get searchLanguages => 'Pesquisar idiomas...';
 	@override String get skipIntro => 'Saltar introdução';
+	@override String get introSkipped => 'Introdução saltada';
+	@override String get watchIntro => 'Ver';
+	@override String get newIntro => 'Introdução nova';
 	@override String get skipCredits => 'Saltar créditos';
 	@override String get nextEpisode => 'Próximo episódio';
 	@override String subtitleTrack({required Object n}) => 'Faixa ${n}';
@@ -1232,6 +1245,22 @@ class _Translations$subtitlingStyling$pt_PT extends Translations$subtitlingStyli
 	@override String get renderResolution => 'Resolução de renderização';
 	@override String get renderResolutionScreen => 'Resolução do ecrã';
 	@override String get renderResolutionVideo => 'Resolução do vídeo';
+}
+
+// Path: subtitleStyles
+class _Translations$subtitleStyles$pt_PT extends Translations$subtitleStyles$pt {
+	_Translations$subtitleStyles$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Estilo das legendas';
+	@override String get own => 'O teu';
+	@override String get onStyled => 'Também em legendas com estilo próprio';
+	@override String get onStyledDescription => 'Muitas legendas de anime trazem o seu próprio aspeto. Letreiros e canções mantêm sempre o deles.';
+	@override String get example => 'É assim que toda a gente vai falar\nem tudo o que vires.';
+	@override late final _Translations$subtitleStyles$names$pt_PT names = _Translations$subtitleStyles$names$pt_PT._(_root);
+	@override late final _Translations$subtitleStyles$samples$pt_PT samples = _Translations$subtitleStyles$samples$pt_PT._(_root);
 }
 
 // Path: mpvConfig
@@ -2545,6 +2574,28 @@ class _Translations$videoSettings$pt_PT extends Translations$videoSettings$pt {
 	@override String get subtitleTiming => 'Tempo das legendas';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$pt_PT extends Translations$subtitleVoices$pt {
+	_Translations$subtitleVoices$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Acertar com as vozes';
+	@override String get hint => 'Fora de tempo? Carrega uma vez';
+	@override String get working => 'A ouvir as vozes';
+	@override String get stop => 'Carrega para parar';
+	@override String get done => 'Legendas acertadas';
+	@override String later({required Object time}) => '${time} mais tarde. Carrega para desfazer';
+	@override String earlier({required Object time}) => '${time} mais cedo. Carrega para desfazer';
+	@override String get right => 'Já estavam certas';
+	@override String get failed => 'Não deu para acertar com as vozes';
+	@override String get failedHint => 'Acerta-as à mão';
+	@override String get again => 'Já feito. Carrega para repetir';
+	@override String get pictures => 'Só para legendas em texto';
+	@override String get offline => 'Precisa do servidor';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$pt_PT extends Translations$performanceOverlay$pt {
 	_Translations$performanceOverlay$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
@@ -3304,6 +3355,22 @@ class _Translations$badges$pt_PT extends Translations$badges$pt {
 	@override late final _Translations$badges$hidingFromTheFamily$pt_PT hidingFromTheFamily = _Translations$badges$hidingFromTheFamily$pt_PT._(_root);
 }
 
+// Path: screensaver
+class _Translations$screensaver$pt_PT extends Translations$screensaver$pt {
+	_Translations$screensaver$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Protetor de ecrã';
+	@override String get off => 'Desligado';
+	@override String after({required Object minutes}) => 'Ao fim de ${minutes} min sem mexer';
+	@override String get start => 'Começar agora';
+	@override String get startHint => 'Cenas da tua biblioteca e as horas. O ecrã fica ligado até mexeres em alguma coisa.';
+	@override String get youSaw => 'Passou agora no ecrã';
+	@override String get pressOk => 'Carrega em OK para ver este título';
+}
+
 // Path: opening
 class _Translations$opening$pt_PT extends Translations$opening$pt {
 	_Translations$opening$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
@@ -3335,6 +3402,122 @@ class _Translations$handoff$pt_PT extends Translations$handoff$pt {
 	@override String get setting => 'Continuar de outro aparelho';
 	@override String get settingDescription => 'Paras num aparelho, e o próximo que abrires oferece-se para continuar no mesmo segundo.';
 	@override late final _Translations$handoff$where$pt_PT where = _Translations$handoff$where$pt_PT._(_root);
+}
+
+// Path: trackHabits
+class _Translations$trackHabits$pt_PT extends Translations$trackHabits$pt {
+	_Translations$trackHabits$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Dobrado ou legendado';
+	@override String get settingDescription => 'As línguas em que o anime, os filmes e as séries começam.';
+	@override String get intro => 'Escolhe uma língua enquanto vês, e o próximo título do mesmo tipo começa da mesma maneira.';
+	@override String get learn => 'Lembrar para cada tipo de título';
+	@override String get learnDescription => 'Só contam o som e as legendas que tu escolhes.';
+	@override String needs({required Object setting}) => 'Espera enquanto “${setting}” estiver desligado.';
+	@override String waitsFor({required Object setting}) => 'Espera enquanto “${setting}” estiver ligado.';
+	@override late final _Translations$trackHabits$kinds$pt_PT kinds = _Translations$trackHabits$kinds$pt_PT._(_root);
+	@override late final _Translations$trackHabits$everyOne$pt_PT everyOne = _Translations$trackHabits$everyOne$pt_PT._(_root);
+	@override String get fromNowOn => 'A partir de agora';
+	@override String get onlyThis => 'Só neste';
+	@override String heardIn({required Object kind, required Object language}) => '${kind} em ${language}';
+	@override String heardOriginal({required Object kind}) => '${kind} na língua original';
+	@override String readIn({required Object language}) => 'com legendas em ${language}';
+	@override String get readSigns => 'com legendas só para letreiros e canções';
+	@override String get readNone => 'sem legendas';
+	@override String get original => 'Língua original';
+	@override String get asPicked => 'Como eu escolho';
+	@override String get nothing => 'Ainda nada';
+	@override String get nothingHint => 'Começa como vem no ficheiro, até escolheres uma língua num deles.';
+	@override String get nothingAnimation => 'Começa como os teus filmes e séries, até escolheres uma língua num deles.';
+	@override String subtitles({required Object language}) => 'Legendas em ${language}';
+	@override String get subtitlesNone => 'Sem legendas';
+	@override String get subtitlesSigns => 'Legendas só para letreiros e canções';
+	@override String get subtitlesUnknown => 'Legendas como vêm no ficheiro';
+	@override String get audioUnknown => 'Som como vem no ficheiro';
+	@override String get settled => 'Escolhido por ti';
+	@override late final _Translations$trackHabits$learnedFrom$pt_PT learnedFrom = _Translations$trackHabits$learnedFrom$pt_PT._(_root);
+	@override String get forget => 'Esquecer o que aprendeu';
+	@override late final _Translations$trackHabits$languages$pt_PT languages = _Translations$trackHabits$languages$pt_PT._(_root);
+}
+
+// Path: night
+class _Translations$night$pt_PT extends Translations$night$pt {
+	_Translations$night$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get stillThere => 'Ainda estás aí?';
+	@override String get here => 'Estou aqui';
+	@override String finishAt({required Object time}) => 'Acabas às ${time}';
+	@override String get sleep => 'Vou dormir';
+	@override String pausedAt({required Object time}) => 'Em pausa desde as ${time}';
+	@override String get title => 'Adormeceste?';
+	@override String hint({required Object time}) => 'Às ${time} ainda cá estavas. Escolhe a última cena de que te lembras, e tudo o que vem depois volta a ficar por ver.';
+	@override String hintOne({required Object time}) => 'Às ${time} ainda cá estavas. Escolhe a última cena de que te lembras.';
+	@override String around({required Object time}) => 'por volta das ${time}';
+	@override String get fromHere => 'Ver a partir daqui';
+	@override String get awake => 'Não adormeci';
+	@override String get setting => 'Notar quando adormeço';
+	@override String get settingDescription => 'Se ninguém mexer em nada durante alguns episódios à noite, para e ajuda-te a encontrar a última cena de que te lembras.';
+}
+
+// Path: smartDownloads
+class _Translations$smartDownloads$pt_PT extends Translations$smartDownloads$pt {
+	_Translations$smartDownloads$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Transferências inteligentes';
+	@override String get invite => 'Os próximos episódios, sempre contigo';
+	@override String get hint => 'Com Wi-Fi, os próximos episódios do que vês chegam sozinhos, e os que já viste saem.';
+	@override String get turnOn => 'Ligar';
+	@override String get notNow => 'Agora não';
+	@override String get pointArrive => 'Chegam por Wi-Fi';
+	@override String get pointArriveHint => 'Os próximos episódios de cada série que estás a ver, sem pedires nada.';
+	@override String get pointLeave => 'Os vistos dão lugar';
+	@override String get pointLeaveHint => 'O episódio que acabas sai, e o seguinte ocupa o lugar dele.';
+	@override String get pointYours => 'O que é teu fica';
+	@override String get pointYoursHint => 'O que transferires por tua mão nunca é apagado.';
+	@override String ready({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} episódio pronto',
+		other: '${n} episódios prontos',
+	);
+	@override String time({required Object time}) => '${time} sem internet';
+	@override String get looking => 'A procurar os teus próximos episódios';
+	@override String get coming => 'Os próximos episódios vêm aí';
+	@override String get nothing => 'Ainda não há nada para trazer';
+	@override String get nothingHint => 'Começa uma série e os próximos episódios aparecem aqui.';
+	@override String get allOnWifi => 'Chegam assim que houver Wi-Fi.';
+	@override String get restOnWifi => 'O resto chega quando houver Wi-Fi.';
+	@override String get serverAway => 'Volta a procurar assim que chegar ao servidor.';
+	@override String fits({required Object size}) => 'Mais do que isto não cabe em ${size}.';
+	@override String get deviceFull => 'Este dispositivo está quase cheio, por isso não chega mais nada para já.';
+	@override String used({required Object used, required Object limit}) => '${used} de ${limit}';
+	@override String get next => 'A seguir na fila';
+	@override String get waiting => 'À espera de Wi-Fi';
+	@override String get paused => 'Em pausa';
+	@override String get failed => 'Não chegou. Tenta outra vez mais tarde.';
+	@override String get keep => 'Guardar';
+	@override String get kept => 'Fica aqui até o apagares';
+	@override String get leaveOut => 'Deixar esta série de fora';
+	@override String get leftOut => 'De fora';
+	@override String get takeIn => 'Trazer de volta';
+	@override String get perSeries => 'Episódios por série';
+	@override String get space => 'Espaço que podem ocupar';
+	@override String get noLimit => 'Sem limite';
+	@override String get mobileData => 'Também com dados móveis';
+	@override String get mobileDataHint => 'Um episódio pode gastar mais de 1 GB.';
+	@override String stillHere({required num n, required Object size}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: 'Ainda está aqui ${n} episódio (${size})',
+		other: 'Ainda estão aqui ${n} episódios (${size})',
+	);
+	@override String get deleteAll => 'Apagar';
+	@override String get notification => 'A trazer os próximos episódios';
 }
 
 // Path: appIcon.names
@@ -3539,6 +3722,48 @@ class _Translations$videoControls$pipErrors$pt_PT extends Translations$videoCont
 	@override String get failed => 'Falha ao iniciar picture-in-picture';
 	@override String get prepareFailed => 'Não foi possível preparar o picture-in-picture';
 	@override String unknown({required Object error}) => 'Ocorreu um erro: ${error}';
+}
+
+// Path: subtitleStyles.names
+class _Translations$subtitleStyles$names$pt_PT extends Translations$subtitleStyles$names$pt {
+	_Translations$subtitleStyles$names$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get classic => 'Clássico';
+	@override String get cinema => 'Cinema';
+	@override String get anime => 'Anime';
+	@override String get neon => 'Néon';
+	@override String get arthouse => 'De autor';
+	@override String get whisper => 'Sussurro';
+	@override String get clear => 'Fácil de ler';
+	@override String get comic => 'Banda desenhada';
+	@override String get typewriter => 'Máquina de escrever';
+	@override String get storybook => 'Conto de fadas';
+	@override String get arcade => 'Arcade';
+	@override String get karaoke => 'Karaoke';
+}
+
+// Path: subtitleStyles.samples
+class _Translations$subtitleStyles$samples$pt_PT extends Translations$subtitleStyles$samples$pt {
+	_Translations$subtitleStyles$samples$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get classic => 'Como sempre.';
+	@override String get cinema => 'Luzes, câmara…';
+	@override String get anime => 'Não vou desistir!';
+	@override String get neon => 'Aberto toda a noite';
+	@override String get arthouse => 'C\'est la vie.';
+	@override String get whisper => 'Ouviste isto?';
+	@override String get clear => 'Claro como água.';
+	@override String get comic => 'Pum! Apanhei-te.';
+	@override String get typewriter => 'Querido diário,';
+	@override String get storybook => 'Era uma vez…';
+	@override String get arcade => 'Press start';
+	@override String get karaoke => 'Todos a cantar!';
 }
 
 // Path: accountPreferences.groups
@@ -4644,6 +4869,88 @@ class _Translations$handoff$where$pt_PT extends Translations$handoff$where$pt {
 	@override String get otherMac => 'no outro Mac';
 }
 
+// Path: trackHabits.kinds
+class _Translations$trackHabits$kinds$pt_PT extends Translations$trackHabits$kinds$pt {
+	_Translations$trackHabits$kinds$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get anime => 'Anime';
+	@override String get animation => 'Animação';
+	@override String get movie => 'Filmes';
+	@override String get series => 'Séries';
+}
+
+// Path: trackHabits.everyOne
+class _Translations$trackHabits$everyOne$pt_PT extends Translations$trackHabits$everyOne$pt {
+	_Translations$trackHabits$everyOne$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get anime => 'Começar todo o anime assim';
+	@override String get animation => 'Começar toda a animação assim';
+	@override String get movie => 'Começar todos os filmes assim';
+	@override String get series => 'Começar todas as séries assim';
+}
+
+// Path: trackHabits.learnedFrom
+class _Translations$trackHabits$learnedFrom$pt_PT extends Translations$trackHabits$learnedFrom$pt {
+	_Translations$trackHabits$learnedFrom$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String one({required Object first}) => 'Aprendeu com ${first}';
+	@override String two({required Object first, required Object second}) => 'Aprendeu com ${first} e ${second}';
+	@override String more({required Object first, required Object second, required Object n}) => 'Aprendeu com ${first}, ${second} e mais ${n}';
+}
+
+// Path: trackHabits.languages
+class _Translations$trackHabits$languages$pt_PT extends Translations$trackHabits$languages$pt {
+	_Translations$trackHabits$languages$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPtPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get ar => 'árabe';
+	@override String get bg => 'búlgaro';
+	@override String get ca => 'catalão';
+	@override String get cs => 'checo';
+	@override String get da => 'dinamarquês';
+	@override String get de => 'alemão';
+	@override String get el => 'grego';
+	@override String get en => 'inglês';
+	@override String get es => 'espanhol';
+	@override String get es419 => 'espanhol da América Latina';
+	@override String get esES => 'espanhol de Espanha';
+	@override String get fi => 'finlandês';
+	@override String get fr => 'francês';
+	@override String get he => 'hebraico';
+	@override String get hi => 'hindi';
+	@override String get hr => 'croata';
+	@override String get hu => 'húngaro';
+	@override String get id => 'indonésio';
+	@override String get it => 'italiano';
+	@override String get ja => 'japonês';
+	@override String get ko => 'coreano';
+	@override String get nl => 'neerlandês';
+	@override String get no => 'norueguês';
+	@override String get pl => 'polaco';
+	@override String get pt => 'português';
+	@override String get ptBR => 'português do Brasil';
+	@override String get ptPT => 'português de Portugal';
+	@override String get ro => 'romeno';
+	@override String get ru => 'russo';
+	@override String get sv => 'sueco';
+	@override String get th => 'tailandês';
+	@override String get tr => 'turco';
+	@override String get uk => 'ucraniano';
+	@override String get vi => 'vietnamita';
+	@override String get zh => 'chinês';
+}
+
 /// The flat map containing all translations for locale <pt-PT>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -4914,6 +5221,8 @@ extension on TranslationsPtPt {
 			'settings.visualEffectsFull' => 'Completos',
 			'settings.visualEffectsReduced' => 'Reduzidos',
 			'settings.visualEffectsReducedDescription' => 'Menos animações e imagens em menor resolução',
+			'settings.titleLooks' => 'Cada título com as suas cores',
+			'settings.titleLooksDescription' => 'A página de um filme, série ou anime ganha as cores, as letras e o ambiente do título',
 			'settings.hideSpoilers' => 'Ocultar spoilers de episódios não vistos',
 			'settings.hideSpoilersDescription' => 'Desfocar miniaturas e descrições de episódios não vistos',
 			'settings.playerBackend' => 'Motor de reprodução',
@@ -5014,6 +5323,8 @@ extension on TranslationsPtPt {
 			'settings.skipIntroModeOffDescription' => 'Reproduzir as introduções normalmente sem botão para saltar',
 			'settings.skipIntroModeButtonDescription' => 'Mostrar um botão para saltar quando uma introdução começar',
 			'settings.skipIntroModeAutoDescription' => 'Saltar as introduções automaticamente após o atraso abaixo',
+			'settings.skipIntroByHabit' => 'Saltar as introduções que saltas sempre',
+			'settings.skipIntroByHabitDescription' => 'Salta a introdução de uma série duas vezes seguidas e a app passa a fazê-lo sozinha. Uma introdução nova passa sempre da primeira vez.',
 			'settings.skipCreditsMode' => 'Saltar créditos',
 			'settings.skipCreditsModeOffDescription' => 'Reproduzir os créditos normalmente sem botão para saltar',
 			'settings.skipCreditsModeButtonDescription' => 'Mostrar um botão para saltar quando os créditos começarem',
@@ -5160,12 +5471,12 @@ extension on TranslationsPtPt {
 			'settings.gestureVolumeSwipeDescription' => 'Deslize para cima ou para baixo na margem direita para ajustar o volume',
 			'settings.gesturePinchToZoom' => 'Beliscar para ampliar',
 			'settings.gesturePinchToZoomDescription' => 'Junte ou afaste os dedos no vídeo para ampliar ou reduzir',
+			_ => null,
+		} ?? switch (path) {
 			'settings.rememberBrightnessLevel' => 'Lembrar o nível de brilho',
 			'settings.rememberBrightnessLevelDescription' => 'Iniciar a reprodução com o brilho definido pelo último deslize',
 			'settings.controls' => 'Controlos',
 			'settings.rememberPlayerChanges' => 'Lembrar alterações do reprodutor',
-			_ => null,
-		} ?? switch (path) {
 			'settings.rememberPlayerChangesDescription' => 'Onde uma alteração feita durante a reprodução é guardada e reaplicada',
 			'settings.scopePlaybackSpeed' => 'Velocidade de reprodução',
 			'settings.scopeShaderPreset' => 'Predefinição de shader',
@@ -5567,6 +5878,9 @@ extension on TranslationsPtPt {
 			'videoControls.subtitleDownloadTimedOut' => 'A legenda não apareceu a tempo. A transferência pode ter falhado',
 			'videoControls.searchLanguages' => 'Pesquisar idiomas...',
 			'videoControls.skipIntro' => 'Saltar introdução',
+			'videoControls.introSkipped' => 'Introdução saltada',
+			'videoControls.watchIntro' => 'Ver',
+			'videoControls.newIntro' => 'Introdução nova',
 			'videoControls.skipCredits' => 'Saltar créditos',
 			'videoControls.nextEpisode' => 'Próximo episódio',
 			'videoControls.subtitleTrack' => ({required Object n}) => 'Faixa ${n}',
@@ -5668,6 +5982,37 @@ extension on TranslationsPtPt {
 			'subtitlingStyling.renderResolution' => 'Resolução de renderização',
 			'subtitlingStyling.renderResolutionScreen' => 'Resolução do ecrã',
 			'subtitlingStyling.renderResolutionVideo' => 'Resolução do vídeo',
+			'subtitleStyles.title' => 'Estilo das legendas',
+			'subtitleStyles.own' => 'O teu',
+			'subtitleStyles.onStyled' => 'Também em legendas com estilo próprio',
+			_ => null,
+		} ?? switch (path) {
+			'subtitleStyles.onStyledDescription' => 'Muitas legendas de anime trazem o seu próprio aspeto. Letreiros e canções mantêm sempre o deles.',
+			'subtitleStyles.example' => 'É assim que toda a gente vai falar\nem tudo o que vires.',
+			'subtitleStyles.names.classic' => 'Clássico',
+			'subtitleStyles.names.cinema' => 'Cinema',
+			'subtitleStyles.names.anime' => 'Anime',
+			'subtitleStyles.names.neon' => 'Néon',
+			'subtitleStyles.names.arthouse' => 'De autor',
+			'subtitleStyles.names.whisper' => 'Sussurro',
+			'subtitleStyles.names.clear' => 'Fácil de ler',
+			'subtitleStyles.names.comic' => 'Banda desenhada',
+			'subtitleStyles.names.typewriter' => 'Máquina de escrever',
+			'subtitleStyles.names.storybook' => 'Conto de fadas',
+			'subtitleStyles.names.arcade' => 'Arcade',
+			'subtitleStyles.names.karaoke' => 'Karaoke',
+			'subtitleStyles.samples.classic' => 'Como sempre.',
+			'subtitleStyles.samples.cinema' => 'Luzes, câmara…',
+			'subtitleStyles.samples.anime' => 'Não vou desistir!',
+			'subtitleStyles.samples.neon' => 'Aberto toda a noite',
+			'subtitleStyles.samples.arthouse' => 'C\'est la vie.',
+			'subtitleStyles.samples.whisper' => 'Ouviste isto?',
+			'subtitleStyles.samples.clear' => 'Claro como água.',
+			'subtitleStyles.samples.comic' => 'Pum! Apanhei-te.',
+			'subtitleStyles.samples.typewriter' => 'Querido diário,',
+			'subtitleStyles.samples.storybook' => 'Era uma vez…',
+			'subtitleStyles.samples.arcade' => 'Press start',
+			'subtitleStyles.samples.karaoke' => 'Todos a cantar!',
 			'mpvConfig.title' => 'mpv.conf',
 			'mpvConfig.description' => 'Definições avançadas do reprodutor de vídeo',
 			'mpvConfig.presets' => 'Predefinições',
@@ -5678,8 +6023,6 @@ extension on TranslationsPtPt {
 			'mpvConfig.loadPreset' => 'Carregar',
 			'mpvConfig.deletePreset' => 'Eliminar',
 			'mpvConfig.presetSaved' => 'Predefinição guardada',
-			_ => null,
-		} ?? switch (path) {
 			'mpvConfig.presetLoaded' => 'Predefinição carregada',
 			'mpvConfig.presetDeleted' => 'Predefinição eliminada',
 			'mpvConfig.confirmDeletePreset' => 'Tem a certeza de que pretende eliminar esta predefinição?',
@@ -6156,6 +6499,8 @@ extension on TranslationsPtPt {
 			'explore.stats.comments' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} comentário', other: '${n} comentários', ), 
 			'explore.stats.votes' => ({required Object n}) => '${n} votos',
 			'explore.stats.watching' => ({required Object n}) => '${n} a ver',
+			_ => null,
+		} ?? switch (path) {
 			'explore.stats.completed' => ({required Object n}) => '${n} concluíram',
 			'explore.stats.onHold' => ({required Object n}) => '${n} em pausa',
 			'explore.stats.dropped' => ({required Object n}) => '${n} abandonaram',
@@ -6192,8 +6537,6 @@ extension on TranslationsPtPt {
 			'explore.relation.sideStory' => 'História paralela',
 			'explore.relation.spinOff' => 'Spin-off',
 			'explore.relation.alternativeVersion' => 'Versão alternativa',
-			_ => null,
-		} ?? switch (path) {
 			'explore.relation.summary' => 'Resumo',
 			'explore.relation.parentStory' => 'História principal',
 			'explore.relation.adaptation' => 'Adaptação',
@@ -6670,6 +7013,8 @@ extension on TranslationsPtPt {
 			'watchTogether.stopMedia' => 'Parar o vídeo para todos',
 			'watchTogether.syncOffset' => 'Ajuste de sincronização',
 			'watchTogether.syncOffsetDescription' => 'Ajuste o seu vídeo se estiver adiantado ou atrasado em relação à sala.',
+			_ => null,
+		} ?? switch (path) {
 			'watchTogether.offsetHint' => ({required Object difference}) => 'A sua cópia é ${difference} que o vídeo da sala.',
 			'watchTogether.applyDifference' => ({required Object offset}) => 'Usar ${offset}',
 			'watchTogether.offsetMinusSecond' => '-1 s',
@@ -6706,8 +7051,6 @@ extension on TranslationsPtPt {
 			'watchTogether.leaveRoomConfirm' => 'Pode voltar a entrar com o código da sala.',
 			'watchTogether.leave' => 'Sair',
 			'watchTogether.endRoom' => 'Encerrar sala',
-			_ => null,
-		} ?? switch (path) {
 			'watchTogether.endRoomQuestion' => 'Encerrar sala?',
 			'watchTogether.endRoomConfirm' => 'Isto encerra a sala para todos.',
 			'watchTogether.end' => 'Encerrar',
@@ -7022,6 +7365,19 @@ extension on TranslationsPtPt {
 			'videoSettings.fill' => 'Preencher',
 			'videoSettings.subtitleSize' => 'Tamanho das legendas',
 			'videoSettings.subtitleTiming' => 'Tempo das legendas',
+			'subtitleVoices.title' => 'Acertar com as vozes',
+			'subtitleVoices.hint' => 'Fora de tempo? Carrega uma vez',
+			'subtitleVoices.working' => 'A ouvir as vozes',
+			'subtitleVoices.stop' => 'Carrega para parar',
+			'subtitleVoices.done' => 'Legendas acertadas',
+			'subtitleVoices.later' => ({required Object time}) => '${time} mais tarde. Carrega para desfazer',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} mais cedo. Carrega para desfazer',
+			'subtitleVoices.right' => 'Já estavam certas',
+			'subtitleVoices.failed' => 'Não deu para acertar com as vozes',
+			'subtitleVoices.failedHint' => 'Acerta-as à mão',
+			'subtitleVoices.again' => 'Já feito. Carrega para repetir',
+			'subtitleVoices.pictures' => 'Só para legendas em texto',
+			'subtitleVoices.offline' => 'Precisa do servidor',
 			'performanceOverlay.color' => 'Cor',
 			'performanceOverlay.performance' => 'Desempenho',
 			'performanceOverlay.buffer' => 'Buffer',
@@ -7171,6 +7527,8 @@ extension on TranslationsPtPt {
 			'matchScreen.fixMatch' => 'Corrigir correspondência...',
 			'matchScreen.unmatch' => 'Desassociar',
 			'matchScreen.unmatchConfirm' => 'Limpar esta correspondência? O Plex tratará o item como sem correspondência até voltar a ser associado.',
+			_ => null,
+		} ?? switch (path) {
 			'matchScreen.unmatchSuccess' => 'Item desassociado',
 			'matchScreen.unmatchFailed' => 'Falha ao desassociar o item',
 			'matchScreen.matchApplied' => 'Correspondência aplicada',
@@ -7220,8 +7578,6 @@ extension on TranslationsPtPt {
 			'seerr.requestSubmitted' => 'Pedido enviado',
 			'seerr.requestFailed' => ({required Object error}) => 'Falha no pedido: ${error}',
 			'seerr.requestsLoadFailed' => 'Não foi possível carregar as opções de pedido',
-			_ => null,
-		} ?? switch (path) {
 			'seerr.nothingToRequest' => 'Tudo já está disponível ou foi pedido.',
 			'seerr.statusAvailable' => 'Disponível',
 			'seerr.statusPartiallyAvailable' => 'Parcialmente disponível',
@@ -7643,6 +7999,13 @@ extension on TranslationsPtPt {
 			'badges.theUsual.how' => 'Carregar no play do mesmo título dez vezes.',
 			'badges.hidingFromTheFamily.name' => 'A fugir da família',
 			'badges.hidingFromTheFamily.how' => 'Ver alguma coisa no dia de Natal.',
+			'screensaver.title' => 'Protetor de ecrã',
+			'screensaver.off' => 'Desligado',
+			'screensaver.after' => ({required Object minutes}) => 'Ao fim de ${minutes} min sem mexer',
+			'screensaver.start' => 'Começar agora',
+			'screensaver.startHint' => 'Cenas da tua biblioteca e as horas. O ecrã fica ligado até mexeres em alguma coisa.',
+			'screensaver.youSaw' => 'Passou agora no ecrã',
+			'screensaver.pressOk' => 'Carrega em OK para ver este título',
 			'opening.title' => 'Abertura',
 			'opening.withSound' => 'Com som',
 			'opening.silent' => 'Sem som',
@@ -7667,6 +8030,133 @@ extension on TranslationsPtPt {
 			'handoff.where.otherTv' => 'na outra TV',
 			'handoff.where.otherPc' => 'no outro PC',
 			'handoff.where.otherMac' => 'no outro Mac',
+			'trackHabits.title' => 'Dobrado ou legendado',
+			'trackHabits.settingDescription' => 'As línguas em que o anime, os filmes e as séries começam.',
+			'trackHabits.intro' => 'Escolhe uma língua enquanto vês, e o próximo título do mesmo tipo começa da mesma maneira.',
+			'trackHabits.learn' => 'Lembrar para cada tipo de título',
+			'trackHabits.learnDescription' => 'Só contam o som e as legendas que tu escolhes.',
+			'trackHabits.needs' => ({required Object setting}) => 'Espera enquanto “${setting}” estiver desligado.',
+			'trackHabits.waitsFor' => ({required Object setting}) => 'Espera enquanto “${setting}” estiver ligado.',
+			'trackHabits.kinds.anime' => 'Anime',
+			'trackHabits.kinds.animation' => 'Animação',
+			'trackHabits.kinds.movie' => 'Filmes',
+			'trackHabits.kinds.series' => 'Séries',
+			_ => null,
+		} ?? switch (path) {
+			'trackHabits.everyOne.anime' => 'Começar todo o anime assim',
+			'trackHabits.everyOne.animation' => 'Começar toda a animação assim',
+			'trackHabits.everyOne.movie' => 'Começar todos os filmes assim',
+			'trackHabits.everyOne.series' => 'Começar todas as séries assim',
+			'trackHabits.fromNowOn' => 'A partir de agora',
+			'trackHabits.onlyThis' => 'Só neste',
+			'trackHabits.heardIn' => ({required Object kind, required Object language}) => '${kind} em ${language}',
+			'trackHabits.heardOriginal' => ({required Object kind}) => '${kind} na língua original',
+			'trackHabits.readIn' => ({required Object language}) => 'com legendas em ${language}',
+			'trackHabits.readSigns' => 'com legendas só para letreiros e canções',
+			'trackHabits.readNone' => 'sem legendas',
+			'trackHabits.original' => 'Língua original',
+			'trackHabits.asPicked' => 'Como eu escolho',
+			'trackHabits.nothing' => 'Ainda nada',
+			'trackHabits.nothingHint' => 'Começa como vem no ficheiro, até escolheres uma língua num deles.',
+			'trackHabits.nothingAnimation' => 'Começa como os teus filmes e séries, até escolheres uma língua num deles.',
+			'trackHabits.subtitles' => ({required Object language}) => 'Legendas em ${language}',
+			'trackHabits.subtitlesNone' => 'Sem legendas',
+			'trackHabits.subtitlesSigns' => 'Legendas só para letreiros e canções',
+			'trackHabits.subtitlesUnknown' => 'Legendas como vêm no ficheiro',
+			'trackHabits.audioUnknown' => 'Som como vem no ficheiro',
+			'trackHabits.settled' => 'Escolhido por ti',
+			'trackHabits.learnedFrom.one' => ({required Object first}) => 'Aprendeu com ${first}',
+			'trackHabits.learnedFrom.two' => ({required Object first, required Object second}) => 'Aprendeu com ${first} e ${second}',
+			'trackHabits.learnedFrom.more' => ({required Object first, required Object second, required Object n}) => 'Aprendeu com ${first}, ${second} e mais ${n}',
+			'trackHabits.forget' => 'Esquecer o que aprendeu',
+			'trackHabits.languages.ar' => 'árabe',
+			'trackHabits.languages.bg' => 'búlgaro',
+			'trackHabits.languages.ca' => 'catalão',
+			'trackHabits.languages.cs' => 'checo',
+			'trackHabits.languages.da' => 'dinamarquês',
+			'trackHabits.languages.de' => 'alemão',
+			'trackHabits.languages.el' => 'grego',
+			'trackHabits.languages.en' => 'inglês',
+			'trackHabits.languages.es' => 'espanhol',
+			'trackHabits.languages.es419' => 'espanhol da América Latina',
+			'trackHabits.languages.esES' => 'espanhol de Espanha',
+			'trackHabits.languages.fi' => 'finlandês',
+			'trackHabits.languages.fr' => 'francês',
+			'trackHabits.languages.he' => 'hebraico',
+			'trackHabits.languages.hi' => 'hindi',
+			'trackHabits.languages.hr' => 'croata',
+			'trackHabits.languages.hu' => 'húngaro',
+			'trackHabits.languages.id' => 'indonésio',
+			'trackHabits.languages.it' => 'italiano',
+			'trackHabits.languages.ja' => 'japonês',
+			'trackHabits.languages.ko' => 'coreano',
+			'trackHabits.languages.nl' => 'neerlandês',
+			'trackHabits.languages.no' => 'norueguês',
+			'trackHabits.languages.pl' => 'polaco',
+			'trackHabits.languages.pt' => 'português',
+			'trackHabits.languages.ptBR' => 'português do Brasil',
+			'trackHabits.languages.ptPT' => 'português de Portugal',
+			'trackHabits.languages.ro' => 'romeno',
+			'trackHabits.languages.ru' => 'russo',
+			'trackHabits.languages.sv' => 'sueco',
+			'trackHabits.languages.th' => 'tailandês',
+			'trackHabits.languages.tr' => 'turco',
+			'trackHabits.languages.uk' => 'ucraniano',
+			'trackHabits.languages.vi' => 'vietnamita',
+			'trackHabits.languages.zh' => 'chinês',
+			'night.stillThere' => 'Ainda estás aí?',
+			'night.here' => 'Estou aqui',
+			'night.finishAt' => ({required Object time}) => 'Acabas às ${time}',
+			'night.sleep' => 'Vou dormir',
+			'night.pausedAt' => ({required Object time}) => 'Em pausa desde as ${time}',
+			'night.title' => 'Adormeceste?',
+			'night.hint' => ({required Object time}) => 'Às ${time} ainda cá estavas. Escolhe a última cena de que te lembras, e tudo o que vem depois volta a ficar por ver.',
+			'night.hintOne' => ({required Object time}) => 'Às ${time} ainda cá estavas. Escolhe a última cena de que te lembras.',
+			'night.around' => ({required Object time}) => 'por volta das ${time}',
+			'night.fromHere' => 'Ver a partir daqui',
+			'night.awake' => 'Não adormeci',
+			'night.setting' => 'Notar quando adormeço',
+			'night.settingDescription' => 'Se ninguém mexer em nada durante alguns episódios à noite, para e ajuda-te a encontrar a última cena de que te lembras.',
+			'smartDownloads.title' => 'Transferências inteligentes',
+			'smartDownloads.invite' => 'Os próximos episódios, sempre contigo',
+			'smartDownloads.hint' => 'Com Wi-Fi, os próximos episódios do que vês chegam sozinhos, e os que já viste saem.',
+			'smartDownloads.turnOn' => 'Ligar',
+			'smartDownloads.notNow' => 'Agora não',
+			'smartDownloads.pointArrive' => 'Chegam por Wi-Fi',
+			'smartDownloads.pointArriveHint' => 'Os próximos episódios de cada série que estás a ver, sem pedires nada.',
+			'smartDownloads.pointLeave' => 'Os vistos dão lugar',
+			'smartDownloads.pointLeaveHint' => 'O episódio que acabas sai, e o seguinte ocupa o lugar dele.',
+			'smartDownloads.pointYours' => 'O que é teu fica',
+			'smartDownloads.pointYoursHint' => 'O que transferires por tua mão nunca é apagado.',
+			'smartDownloads.ready' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} episódio pronto', other: '${n} episódios prontos', ), 
+			'smartDownloads.time' => ({required Object time}) => '${time} sem internet',
+			'smartDownloads.looking' => 'A procurar os teus próximos episódios',
+			'smartDownloads.coming' => 'Os próximos episódios vêm aí',
+			'smartDownloads.nothing' => 'Ainda não há nada para trazer',
+			'smartDownloads.nothingHint' => 'Começa uma série e os próximos episódios aparecem aqui.',
+			'smartDownloads.allOnWifi' => 'Chegam assim que houver Wi-Fi.',
+			'smartDownloads.restOnWifi' => 'O resto chega quando houver Wi-Fi.',
+			'smartDownloads.serverAway' => 'Volta a procurar assim que chegar ao servidor.',
+			'smartDownloads.fits' => ({required Object size}) => 'Mais do que isto não cabe em ${size}.',
+			'smartDownloads.deviceFull' => 'Este dispositivo está quase cheio, por isso não chega mais nada para já.',
+			'smartDownloads.used' => ({required Object used, required Object limit}) => '${used} de ${limit}',
+			'smartDownloads.next' => 'A seguir na fila',
+			'smartDownloads.waiting' => 'À espera de Wi-Fi',
+			'smartDownloads.paused' => 'Em pausa',
+			'smartDownloads.failed' => 'Não chegou. Tenta outra vez mais tarde.',
+			'smartDownloads.keep' => 'Guardar',
+			'smartDownloads.kept' => 'Fica aqui até o apagares',
+			'smartDownloads.leaveOut' => 'Deixar esta série de fora',
+			'smartDownloads.leftOut' => 'De fora',
+			'smartDownloads.takeIn' => 'Trazer de volta',
+			'smartDownloads.perSeries' => 'Episódios por série',
+			'smartDownloads.space' => 'Espaço que podem ocupar',
+			'smartDownloads.noLimit' => 'Sem limite',
+			'smartDownloads.mobileData' => 'Também com dados móveis',
+			'smartDownloads.mobileDataHint' => 'Um episódio pode gastar mais de 1 GB.',
+			'smartDownloads.stillHere' => ({required num n, required Object size}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Ainda está aqui ${n} episódio (${size})', other: 'Ainda estão aqui ${n} episódios (${size})', ), 
+			'smartDownloads.deleteAll' => 'Apagar',
+			'smartDownloads.notification' => 'A trazer os próximos episódios',
 			_ => null,
 		};
 	}

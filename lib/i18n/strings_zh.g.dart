@@ -88,6 +88,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$shaders$zh shaders = Translations$shaders$zh.internal(_root);
 	@override late final Translations$companionRemote$zh companionRemote = Translations$companionRemote$zh.internal(_root);
 	@override late final Translations$videoSettings$zh videoSettings = Translations$videoSettings$zh.internal(_root);
+	@override late final Translations$subtitleVoices$zh subtitleVoices = Translations$subtitleVoices$zh.internal(_root);
 	@override late final Translations$performanceOverlay$zh performanceOverlay = Translations$performanceOverlay$zh.internal(_root);
 	@override late final Translations$externalPlayer$zh externalPlayer = Translations$externalPlayer$zh.internal(_root);
 	@override late final Translations$metadataEdit$zh metadataEdit = Translations$metadataEdit$zh.internal(_root);
@@ -102,6 +103,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$swipe$zh swipe = Translations$swipe$zh.internal(_root);
 	@override late final Translations$finishLine$zh finishLine = Translations$finishLine$zh.internal(_root);
 	@override late final Translations$people$zh people = Translations$people$zh.internal(_root);
+	@override late final Translations$screensaver$zh screensaver = Translations$screensaver$zh.internal(_root);
 	@override late final Translations$opening$zh opening = Translations$opening$zh.internal(_root);
 }
 
@@ -2197,6 +2199,28 @@ class Translations$videoSettings$zh extends Translations$videoSettings$en {
 	@override String get subtitleTiming => '字幕时间';
 }
 
+// Path: subtitleVoices
+class Translations$subtitleVoices$zh extends Translations$subtitleVoices$en {
+	Translations$subtitleVoices$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '对齐人声';
+	@override String get hint => '不同步？按一下就好';
+	@override String get working => '正在听人声';
+	@override String get stop => '按下即可停止';
+	@override String get done => '字幕已对齐';
+	@override String later({required Object time}) => '延后 ${time}，按下可撤销';
+	@override String earlier({required Object time}) => '提前 ${time}，按下可撤销';
+	@override String get right => '本来就是对的';
+	@override String get failed => '与人声没有明确匹配';
+	@override String get failedHint => '请手动调整';
+	@override String get again => '之前已对齐，按下可重做';
+	@override String get pictures => '仅适用于文本字幕';
+	@override String get offline => '需要连接服务器';
+}
+
 // Path: performanceOverlay
 class Translations$performanceOverlay$zh extends Translations$performanceOverlay$en {
 	Translations$performanceOverlay$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -2679,6 +2703,22 @@ class Translations$people$zh extends Translations$people$en {
 
 	// Translations
 	@override late final Translations$people$banner$zh banner = Translations$people$banner$zh.internal(_root);
+}
+
+// Path: screensaver
+class Translations$screensaver$zh extends Translations$screensaver$en {
+	Translations$screensaver$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '屏幕保护';
+	@override String get off => '关闭';
+	@override String after({required Object minutes}) => '${minutes} 分钟无操作后';
+	@override String get start => '立即开始';
+	@override String get startHint => '显示媒体库中的画面和时间。在您触碰之前屏幕保持常亮。';
+	@override String get youSaw => '刚才看到的是';
+	@override String get pressOk => '按 OK 查看此影片';
 }
 
 // Path: opening
@@ -5760,6 +5800,19 @@ extension on TranslationsZh {
 			'videoSettings.fill' => '填充',
 			'videoSettings.subtitleSize' => '字幕大小',
 			'videoSettings.subtitleTiming' => '字幕时间',
+			'subtitleVoices.title' => '对齐人声',
+			'subtitleVoices.hint' => '不同步？按一下就好',
+			'subtitleVoices.working' => '正在听人声',
+			'subtitleVoices.stop' => '按下即可停止',
+			'subtitleVoices.done' => '字幕已对齐',
+			'subtitleVoices.later' => ({required Object time}) => '延后 ${time}，按下可撤销',
+			'subtitleVoices.earlier' => ({required Object time}) => '提前 ${time}，按下可撤销',
+			'subtitleVoices.right' => '本来就是对的',
+			'subtitleVoices.failed' => '与人声没有明确匹配',
+			'subtitleVoices.failedHint' => '请手动调整',
+			'subtitleVoices.again' => '之前已对齐，按下可重做',
+			'subtitleVoices.pictures' => '仅适用于文本字幕',
+			'subtitleVoices.offline' => '需要连接服务器',
 			'performanceOverlay.color' => '颜色',
 			'performanceOverlay.performance' => '性能',
 			'performanceOverlay.buffer' => '缓冲',
@@ -6160,6 +6213,13 @@ extension on TranslationsZh {
 			'people.banner.noScenes' => '无法用这部作品制作片段。',
 			'people.banner.other' => '选择其他作品',
 			'people.banner.from' => ({required Object title}) => '片段来自《${title}》',
+			'screensaver.title' => '屏幕保护',
+			'screensaver.off' => '关闭',
+			'screensaver.after' => ({required Object minutes}) => '${minutes} 分钟无操作后',
+			'screensaver.start' => '立即开始',
+			'screensaver.startHint' => '显示媒体库中的画面和时间。在您触碰之前屏幕保持常亮。',
+			'screensaver.youSaw' => '刚才看到的是',
+			'screensaver.pressOk' => '按 OK 查看此影片',
 			'opening.title' => '开场动画',
 			'opening.withSound' => '有声',
 			'opening.silent' => '静音',

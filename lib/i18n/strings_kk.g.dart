@@ -88,6 +88,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$kk shaders = _Translations$shaders$kk._(_root);
 	@override late final _Translations$companionRemote$kk companionRemote = _Translations$companionRemote$kk._(_root);
 	@override late final _Translations$videoSettings$kk videoSettings = _Translations$videoSettings$kk._(_root);
+	@override late final _Translations$subtitleVoices$kk subtitleVoices = _Translations$subtitleVoices$kk._(_root);
 	@override late final _Translations$performanceOverlay$kk performanceOverlay = _Translations$performanceOverlay$kk._(_root);
 	@override late final _Translations$externalPlayer$kk externalPlayer = _Translations$externalPlayer$kk._(_root);
 	@override late final _Translations$metadataEdit$kk metadataEdit = _Translations$metadataEdit$kk._(_root);
@@ -102,6 +103,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$kk swipe = _Translations$swipe$kk._(_root);
 	@override late final _Translations$finishLine$kk finishLine = _Translations$finishLine$kk._(_root);
 	@override late final _Translations$people$kk people = _Translations$people$kk._(_root);
+	@override late final _Translations$screensaver$kk screensaver = _Translations$screensaver$kk._(_root);
 	@override late final _Translations$opening$kk opening = _Translations$opening$kk._(_root);
 }
 
@@ -2207,6 +2209,28 @@ class _Translations$videoSettings$kk extends Translations$videoSettings$en {
 	@override String get subtitleTiming => 'Субтитр уақыты';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$kk extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Дауыстарға сәйкестендіру';
+	@override String get hint => 'Сәйкес емес пе? Бір рет бас';
+	@override String get working => 'Дауыстар тыңдалуда';
+	@override String get stop => 'Тоқтату үшін бас';
+	@override String get done => 'Субтитрлер сәйкестендірілді';
+	@override String later({required Object time}) => '${time} кешірек. Қайтару үшін бас';
+	@override String earlier({required Object time}) => '${time} ертерек. Қайтару үшін бас';
+	@override String get right => 'Олар онсыз да дұрыс болған';
+	@override String get failed => 'Дауыстармен анық сәйкестік жоқ';
+	@override String get failedHint => 'Қолмен жылжыт';
+	@override String get again => 'Бұрын жасалған. Қайталау үшін бас';
+	@override String get pictures => 'Тек мәтіндік субтитрлерге';
+	@override String get offline => 'Сервер қажет';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$kk extends Translations$performanceOverlay$en {
 	_Translations$performanceOverlay$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -2694,6 +2718,22 @@ class _Translations$people$kk extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$kk banner = _Translations$people$banner$kk._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$kk extends Translations$screensaver$en {
+	_Translations$screensaver$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+
+	final TranslationsKk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Экран сақтағышы';
+	@override String get off => 'Өшірулі';
+	@override String after({required Object minutes}) => '${minutes} мин әрекетсіз болса';
+	@override String get start => 'Қазір бастау';
+	@override String get startHint => 'Кітапханаңыздан көріністер және уақыт. Бір нәрсеге тигенше экран сөнбейді.';
+	@override String get youSaw => 'Жаңа ғана көргеніңіз';
+	@override String get pressOk => 'Осы атауды көру үшін OK басыңыз';
 }
 
 // Path: opening
@@ -5777,6 +5817,19 @@ extension on TranslationsKk {
 			'videoSettings.fill' => 'Толтыру',
 			'videoSettings.subtitleSize' => 'Субтитр өлшемі',
 			'videoSettings.subtitleTiming' => 'Субтитр уақыты',
+			'subtitleVoices.title' => 'Дауыстарға сәйкестендіру',
+			'subtitleVoices.hint' => 'Сәйкес емес пе? Бір рет бас',
+			'subtitleVoices.working' => 'Дауыстар тыңдалуда',
+			'subtitleVoices.stop' => 'Тоқтату үшін бас',
+			'subtitleVoices.done' => 'Субтитрлер сәйкестендірілді',
+			'subtitleVoices.later' => ({required Object time}) => '${time} кешірек. Қайтару үшін бас',
+			'subtitleVoices.earlier' => ({required Object time}) => '${time} ертерек. Қайтару үшін бас',
+			'subtitleVoices.right' => 'Олар онсыз да дұрыс болған',
+			'subtitleVoices.failed' => 'Дауыстармен анық сәйкестік жоқ',
+			'subtitleVoices.failedHint' => 'Қолмен жылжыт',
+			'subtitleVoices.again' => 'Бұрын жасалған. Қайталау үшін бас',
+			'subtitleVoices.pictures' => 'Тек мәтіндік субтитрлерге',
+			'subtitleVoices.offline' => 'Сервер қажет',
 			'performanceOverlay.color' => 'Түс',
 			'performanceOverlay.performance' => 'Өнімділік',
 			'performanceOverlay.buffer' => 'Буфер',
@@ -6177,6 +6230,13 @@ extension on TranslationsKk {
 			'people.banner.noScenes' => 'Бұдан көріністер жасау мүмкін емес.',
 			'people.banner.other' => 'Басқасын таңдау',
 			'people.banner.from' => ({required Object title}) => 'Көрініс: ${title}',
+			'screensaver.title' => 'Экран сақтағышы',
+			'screensaver.off' => 'Өшірулі',
+			'screensaver.after' => ({required Object minutes}) => '${minutes} мин әрекетсіз болса',
+			'screensaver.start' => 'Қазір бастау',
+			'screensaver.startHint' => 'Кітапханаңыздан көріністер және уақыт. Бір нәрсеге тигенше экран сөнбейді.',
+			'screensaver.youSaw' => 'Жаңа ғана көргеніңіз',
+			'screensaver.pressOk' => 'Осы атауды көру үшін OK басыңыз',
 			'opening.title' => 'Кіріспе',
 			'opening.withSound' => 'Дыбыспен',
 			'opening.silent' => 'Дыбыссыз',

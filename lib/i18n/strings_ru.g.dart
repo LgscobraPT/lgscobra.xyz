@@ -88,6 +88,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$shaders$ru shaders = _Translations$shaders$ru._(_root);
 	@override late final _Translations$companionRemote$ru companionRemote = _Translations$companionRemote$ru._(_root);
 	@override late final _Translations$videoSettings$ru videoSettings = _Translations$videoSettings$ru._(_root);
+	@override late final _Translations$subtitleVoices$ru subtitleVoices = _Translations$subtitleVoices$ru._(_root);
 	@override late final _Translations$performanceOverlay$ru performanceOverlay = _Translations$performanceOverlay$ru._(_root);
 	@override late final _Translations$externalPlayer$ru externalPlayer = _Translations$externalPlayer$ru._(_root);
 	@override late final _Translations$metadataEdit$ru metadataEdit = _Translations$metadataEdit$ru._(_root);
@@ -102,6 +103,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$swipe$ru swipe = _Translations$swipe$ru._(_root);
 	@override late final _Translations$finishLine$ru finishLine = _Translations$finishLine$ru._(_root);
 	@override late final _Translations$people$ru people = _Translations$people$ru._(_root);
+	@override late final _Translations$screensaver$ru screensaver = _Translations$screensaver$ru._(_root);
 	@override late final _Translations$opening$ru opening = _Translations$opening$ru._(_root);
 }
 
@@ -2227,6 +2229,28 @@ class _Translations$videoSettings$ru extends Translations$videoSettings$en {
 	@override String get subtitleTiming => 'Время субтитров';
 }
 
+// Path: subtitleVoices
+class _Translations$subtitleVoices$ru extends Translations$subtitleVoices$en {
+	_Translations$subtitleVoices$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Подогнать под голоса';
+	@override String get hint => 'Не совпадают? Нажмите один раз';
+	@override String get working => 'Слушаю голоса';
+	@override String get stop => 'Нажмите, чтобы остановить';
+	@override String get done => 'Субтитры подогнаны';
+	@override String later({required Object time}) => 'На ${time} позже. Нажмите для отмены';
+	@override String earlier({required Object time}) => 'На ${time} раньше. Нажмите для отмены';
+	@override String get right => 'Они уже совпадали';
+	@override String get failed => 'Нет ясного совпадения с голосами';
+	@override String get failedHint => 'Сдвиньте их вручную';
+	@override String get again => 'Уже сделано. Нажмите для повтора';
+	@override String get pictures => 'Только для текстовых субтитров';
+	@override String get offline => 'Нужен сервер';
+}
+
 // Path: performanceOverlay
 class _Translations$performanceOverlay$ru extends Translations$performanceOverlay$en {
 	_Translations$performanceOverlay$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -2724,6 +2748,22 @@ class _Translations$people$ru extends Translations$people$en {
 
 	// Translations
 	@override late final _Translations$people$banner$ru banner = _Translations$people$banner$ru._(_root);
+}
+
+// Path: screensaver
+class _Translations$screensaver$ru extends Translations$screensaver$en {
+	_Translations$screensaver$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Заставка';
+	@override String get off => 'Выключена';
+	@override String after({required Object minutes}) => 'Через ${minutes} мин без действий';
+	@override String get start => 'Запустить сейчас';
+	@override String get startHint => 'Кадры из вашей медиатеки и время. Экран не гаснет, пока вы чего-нибудь не коснётесь.';
+	@override String get youSaw => 'Вы только что видели';
+	@override String get pressOk => 'Нажмите OK, чтобы открыть';
 }
 
 // Path: opening
@@ -5811,6 +5851,19 @@ extension on TranslationsRu {
 			'videoSettings.fill' => 'Заполнить',
 			'videoSettings.subtitleSize' => 'Размер субтитров',
 			'videoSettings.subtitleTiming' => 'Время субтитров',
+			'subtitleVoices.title' => 'Подогнать под голоса',
+			'subtitleVoices.hint' => 'Не совпадают? Нажмите один раз',
+			'subtitleVoices.working' => 'Слушаю голоса',
+			'subtitleVoices.stop' => 'Нажмите, чтобы остановить',
+			'subtitleVoices.done' => 'Субтитры подогнаны',
+			'subtitleVoices.later' => ({required Object time}) => 'На ${time} позже. Нажмите для отмены',
+			'subtitleVoices.earlier' => ({required Object time}) => 'На ${time} раньше. Нажмите для отмены',
+			'subtitleVoices.right' => 'Они уже совпадали',
+			'subtitleVoices.failed' => 'Нет ясного совпадения с голосами',
+			'subtitleVoices.failedHint' => 'Сдвиньте их вручную',
+			'subtitleVoices.again' => 'Уже сделано. Нажмите для повтора',
+			'subtitleVoices.pictures' => 'Только для текстовых субтитров',
+			'subtitleVoices.offline' => 'Нужен сервер',
 			'performanceOverlay.color' => 'Цвет',
 			'performanceOverlay.performance' => 'Производительность',
 			'performanceOverlay.buffer' => 'Буфер',
@@ -6211,6 +6264,13 @@ extension on TranslationsRu {
 			'people.banner.noScenes' => 'Из этого видео нельзя сделать сцену.',
 			'people.banner.other' => 'Выбрать другое',
 			'people.banner.from' => ({required Object title}) => 'Сцена из «${title}»',
+			'screensaver.title' => 'Заставка',
+			'screensaver.off' => 'Выключена',
+			'screensaver.after' => ({required Object minutes}) => 'Через ${minutes} мин без действий',
+			'screensaver.start' => 'Запустить сейчас',
+			'screensaver.startHint' => 'Кадры из вашей медиатеки и время. Экран не гаснет, пока вы чего-нибудь не коснётесь.',
+			'screensaver.youSaw' => 'Вы только что видели',
+			'screensaver.pressOk' => 'Нажмите OK, чтобы открыть',
 			'opening.title' => 'Заставка',
 			'opening.withSound' => 'Со звуком',
 			'opening.silent' => 'Без звука',
