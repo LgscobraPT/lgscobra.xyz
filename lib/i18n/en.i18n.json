@@ -3604,5 +3604,53 @@
     "awake": "I was awake",
     "setting": "Notice when I fall asleep",
     "settingDescription": "When nobody touches anything for a few episodes at night, it pauses and helps you find the last scene you remember."
+  },
+  "smartDownloads": {
+    "title": "Smart downloads",
+    "invite": "Your next episodes, with you",
+    "hint": "On Wi-Fi the next episodes of what you watch come by themselves, and the ones you have seen go.",
+    "turnOn": "Turn on",
+    "notNow": "Not now",
+    "pointArrive": "They come on Wi-Fi",
+    "pointArriveHint": "The next episodes of every series you are watching, without asking.",
+    "pointLeave": "Seen ones make room",
+    "pointLeaveHint": "An episode you finish goes, and the next one takes its place.",
+    "pointYours": "Yours stay yours",
+    "pointYoursHint": "What you download yourself is never deleted.",
+    "ready": {
+      "one": "${n} episode ready",
+      "other": "${n} episodes ready"
+    },
+    "time": "${time} without internet",
+    "looking": "Looking for your next episodes",
+    "coming": "Your next episodes are coming",
+    "nothing": "Nothing to bring yet",
+    "nothingHint": "Start a series and its next episodes come here.",
+    "allOnWifi": "They come as soon as there is Wi-Fi.",
+    "restOnWifi": "The rest comes on Wi-Fi.",
+    "serverAway": "Looks again once the server can be reached.",
+    "fits": "More does not fit in ${size}.",
+    "deviceFull": "This device is almost full, so nothing more comes for now.",
+    "used": "${used} of ${limit}",
+    "next": "Next in line",
+    "waiting": "Waits for Wi-Fi",
+    "paused": "Paused",
+    "failed": "Did not arrive. Tries again later.",
+    "keep": "Keep it",
+    "kept": "Stays here until you delete it",
+    "leaveOut": "Leave this series out",
+    "leftOut": "Left out",
+    "takeIn": "Bring it back",
+    "perSeries": "Episodes per series",
+    "space": "Space they may use",
+    "noLimit": "No limit",
+    "mobileData": "Also on mobile data",
+    "mobileDataHint": "An episode can take more than 1 GB.",
+    "stillHere": {
+      "one": "${n} episode is still here (${size})",
+      "other": "${n} episodes are still here (${size})"
+    },
+    "deleteAll": "Delete them",
+    "notification": "Getting your next episodes"
   }
 }

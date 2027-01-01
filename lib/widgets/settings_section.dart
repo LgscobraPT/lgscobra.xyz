@@ -121,7 +121,7 @@ class SegmentedSetting<T> extends StatelessWidget {
             children: [
               AppIcon(icon, fill: 1),
               const SizedBox(width: 16),
-              Text(title, style: settingsOptionTitleStyle(context)),
+              Expanded(child: Text(title, style: settingsOptionTitleStyle(context))),
             ],
           ),
           const SizedBox(height: 12),

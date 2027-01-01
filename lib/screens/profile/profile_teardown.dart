@@ -39,6 +39,7 @@ import '../../alerts/background_check.dart';
 import '../../alerts/episode_alerts.dart';
 import '../../badges/badge_case.dart';
 import '../../calendar/release_calendar.dart';
+import '../../smart_downloads/smart_downloads.dart';
 import '../../watchlist/missing_seasons.dart';
 import '../../watchlist/watchlist.dart';
 import '../../utils/dialogs.dart';
@@ -232,6 +233,7 @@ Future<void> deleteProfile(BuildContext context, Profile profile) async {
     await HandoffDesk.forget(scope.storage.prefs, profile.id);
     await BadgeCase.forget(scope.storage.prefs, profile.id);
     await EpisodeAlerts.forget(scope.storage.prefs, profile.id);
+    await SmartDownloads.forget(scope.storage.prefs, profile.id);
     await BackgroundCheck.forget(scope.storage.prefs, profile.id);
     if (account != null) await _forgetViewerOnServer(scope, profile, account);
 
@@ -445,6 +447,7 @@ Future<void> logoutAllProfiles(BuildContext context) async {
   await HandoffDesk.forgetAll(scope.storage.prefs);
   await BadgeCase.forgetAll(scope.storage.prefs);
   await EpisodeAlerts.forgetAll(scope.storage.prefs);
+  await SmartDownloads.forgetAll(scope.storage.prefs);
   await BackgroundCheck.stop(scope.storage.prefs);
   await ViewerProfiles.forgetAll(scope.storage.prefs);
   // Queued watch actions, sync rules and downloads' collection membership are

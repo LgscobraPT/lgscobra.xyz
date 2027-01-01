@@ -107,6 +107,8 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
   // (profileId|serverId:ratingKey). Downloads remain public/shared.
   final Map<String, SyncRuleItem> _syncRules = {};
   final Set<String> _removingSyncRuleKeys = {};
+  final StreamController<String> _askedFor = StreamController.broadcast();
+  bool _loaded = false;
   bool _syncRuleCleanupInProgress = false;
 
   /// Collections holding the active profile's downloaded movies and shows,
@@ -161,6 +163,7 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
     _progressSubscription = _downloadManager.progressStream.listen(_onProgressUpdate);
     _deletionProgressSubscription = _downloadManager.deletionProgressStream.listen(_onDeletionProgressUpdate);
     _initFuture = _loadProfileScopedState();
+    _loaded = true;
   }
 
   /// Inject the offline-mode source so queueing paths can short-circuit when
@@ -178,6 +181,17 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
 
   /// Ensures persisted downloads have been loaded from disk.
   Future<void> ensureInitialized() => _initFuture;
+
+  /// Whether [downloads] shows all that [profileId] has on the device. It
+  /// does not while it is read again, or when that failed.
+  bool isLoadedFor(String profileId) => _loaded && !isDisposed && _activeProfileId == profileId;
+
+  /// Waits for what is being read, then answers like [isLoadedFor].
+  Future<bool> whenLoadedFor(String profileId) async {
+    await _initFuture;
+    await _profileScopedReloadFuture;
+    return isLoadedFor(profileId);
+  }
 
   Future<void> setDownloadLocation({required String path, required String pathType, void Function()? checkCurrent}) {
     return _downloadManager.setDownloadLocation(path: path, pathType: pathType, checkCurrent: checkCurrent);
@@ -412,6 +426,7 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
 
   /// Load all persisted downloads and metadata from the database/cache
   Future<void> _loadPersistedDownloads() async {
+    _loaded = false;
     try {
       // Wait for recovery to finish before loading state so that
       // interrupted "downloading" rows have been transitioned to "queued"
@@ -469,6 +484,7 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
         'Loaded ${_downloads.length} downloads, ${_metadata.length} metadata entries, '
         'and ${_syncRules.length} sync rules',
       );
+      _loaded = true;
       safeNotifyListeners();
     } catch (e) {
       appLogger.e('Failed to load persisted downloads', error: e);
@@ -637,6 +653,7 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
     _offlineSource?.removeListener(_onOfflineSourceChanged);
     _progressSubscription?.cancel();
     _deletionProgressSubscription?.cancel();
+    _askedFor.close();
     _metadataStore
       ..removeListener(_onMetadataStoreChanged)
       ..dispose();
@@ -1706,6 +1723,7 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
         if (!_isQueueOwnershipCurrent(ownership)) return false;
         final claimed = await _claimDownloadForProfile(globalKey, ownership, client);
         if (!_isQueueOwnershipCurrent(ownership)) return false;
+        if (!automatic && !_askedFor.isClosed) _askedFor.add(globalKey);
         if (claimed) {
           await _hydrateClaimedDownload(metadataToStore, client, ownership: ownership, relatedContext: relatedContext);
           if (!_isQueueOwnershipCurrent(ownership)) return false;
@@ -2053,6 +2071,10 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
       _retryingKeys.remove(globalKey);
     }
   }
+
+  /// Begins a paused download again from nothing, with the settings of now.
+  Future<void> startOverDownload(String globalKey, MediaServerClient client) =>
+      _whenOwnedIn(globalKey, const {DownloadStatus.paused}, () => _downloadManager.retryDownload(globalKey, client));
 
   /// Retry the failed downloads among [globalKeys] one at a time, so the
   /// queue downloads them in the given order. [clientFor] resolves each key's
@@ -2462,7 +2484,28 @@ class DownloadProvider extends ChangeNotifier with DisposableChangeNotifierMixin
     final currentRule = _syncRules[rule.globalKey];
     if (currentRule == null) return;
     await _database.associateSyncRuleDownload(currentRule, downloadGlobalKey);
+    if (!_askedFor.isClosed) _askedFor.add(downloadGlobalKey);
   }
+
+  /// Downloads [item] because the app thinks it will be wanted, not because
+  /// someone asked. Like sync rules it never lifts a storage stop.
+  Future<bool> queueAutomaticDownload(MediaItem item, MediaServerClient client, {int mediaIndex = 0}) async {
+    if (downloadsStoppedForSpace) return false;
+    return _queueSingleDownload(
+      item,
+      client,
+      ownership: _captureQueueOwnership(),
+      mediaIndex: mediaIndex,
+      automatic: true,
+    );
+  }
+
+  /// A full device stopped all downloads, until someone starts one by hand.
+  bool get downloadsStoppedForSpace => _downloadManager.queueBlockedByStorageFailure;
+
+  /// Downloads that were there already when someone asked for them, or when a
+  /// sync rule took them in.
+  Stream<String> get askedFor => _askedFor.stream;
 
   /// Sync rules never lift a storage stop: a failed row counts as missing, so
   /// re-queueing it would refuse the same file and stop every download on

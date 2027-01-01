@@ -3604,5 +3604,53 @@
     "awake": "Não dormi",
     "setting": "Perceber quando eu dormir",
     "settingDescription": "Se ninguém mexer em nada por alguns episódios à noite, ele pausa e ajuda você a encontrar a última cena de que se lembra."
+  },
+  "smartDownloads": {
+    "title": "Downloads inteligentes",
+    "invite": "Os próximos episódios, sempre com você",
+    "hint": "No Wi-Fi, os próximos episódios do que você assiste chegam sozinhos, e os que já viu saem.",
+    "turnOn": "Ligar",
+    "notNow": "Agora não",
+    "pointArrive": "Chegam pelo Wi-Fi",
+    "pointArriveHint": "Os próximos episódios de cada série que você está vendo, sem precisar pedir.",
+    "pointLeave": "Os vistos dão lugar",
+    "pointLeaveHint": "O episódio que você termina sai, e o seguinte fica no lugar dele.",
+    "pointYours": "O que é seu fica",
+    "pointYoursHint": "O que você baixa por conta própria nunca é apagado.",
+    "ready": {
+      "one": "${n} episódio pronto",
+      "other": "${n} episódios prontos"
+    },
+    "time": "${time} sem internet",
+    "looking": "Procurando seus próximos episódios",
+    "coming": "Os próximos episódios vêm aí",
+    "nothing": "Ainda não há nada para trazer",
+    "nothingHint": "Comece uma série e os próximos episódios aparecem aqui.",
+    "allOnWifi": "Chegam assim que houver Wi-Fi.",
+    "restOnWifi": "O resto chega quando houver Wi-Fi.",
+    "serverAway": "Procura de novo assim que alcançar o servidor.",
+    "fits": "Mais do que isto não cabe em ${size}.",
+    "deviceFull": "Este dispositivo está quase cheio, então não chega mais nada por enquanto.",
+    "used": "${used} de ${limit}",
+    "next": "A seguir na fila",
+    "waiting": "Esperando Wi-Fi",
+    "paused": "Em pausa",
+    "failed": "Não chegou. Tenta de novo mais tarde.",
+    "keep": "Manter",
+    "kept": "Fica aqui até você apagar",
+    "leaveOut": "Deixar esta série de fora",
+    "leftOut": "De fora",
+    "takeIn": "Trazer de volta",
+    "perSeries": "Episódios por série",
+    "space": "Espaço que podem ocupar",
+    "noLimit": "Sem limite",
+    "mobileData": "Também com dados móveis",
+    "mobileDataHint": "Um episódio pode gastar mais de 1 GB.",
+    "stillHere": {
+      "one": "Ainda está aqui ${n} episódio (${size})",
+      "other": "Ainda estão aqui ${n} episódios (${size})"
+    },
+    "deleteAll": "Apagar",
+    "notification": "Trazendo os próximos episódios"
   }
 }

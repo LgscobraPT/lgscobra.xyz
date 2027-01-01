@@ -60,6 +60,8 @@ import 'general_settings_screen.dart';
 import 'keyboard_shortcuts_screen.dart';
 import 'logs_screen.dart';
 import 'playback_settings_screen.dart';
+import '../../smart_downloads/smart_downloads_keeper.dart' show isDeviceToTakeAlong;
+import '../downloads/smart/smart_downloads_screen.dart';
 import '../profile/profile_switch_screen.dart';
 import '../year_review/year_review_screen.dart';
 import 'services_settings_screen.dart';
@@ -452,6 +454,13 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
                 onTap: () => _showDownloadLocationDialog(),
               );
             },
+          ),
+        if (isDeviceToTakeAlong)
+          SettingNavigationTile(
+            icon: Symbols.download_for_offline_rounded,
+            title: t.smartDownloads.title,
+            subtitle: t.smartDownloads.hint,
+            destinationBuilder: (_) => const SmartDownloadsScreen(),
           ),
         SettingSwitchTile(
           focusNode: _focusTracker.get(_kDownloadOnWifiOnly),
