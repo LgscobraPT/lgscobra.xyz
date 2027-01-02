@@ -84,9 +84,10 @@ void main() {
   });
 
   group('A film', () {
-    /// Lets what is really decoded come through.
+    /// Lets what is really decoded come through. The film itself waits for more
+    /// than a second before it asks for the small one.
     Future<void> wait(bool Function() isDone) async {
-      for (var i = 0; i < 200 && !isDone(); i++) {
+      for (var i = 0; i < 1000 && !isDone(); i++) {
         await Future<void>.delayed(const Duration(milliseconds: 5));
       }
     }
