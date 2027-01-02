@@ -243,14 +243,6 @@ void main() {
       expect(_aim(index, 19, reach: reach), onTwenty);
     });
 
-    test('a picture shows the keyframe before it', () {
-      const reach = Duration(seconds: 10);
-      expect(index.before(_s * 19, reach: reach), onTen);
-      expect(index.before(_s * 20, reach: reach), onTwenty);
-      expect(index.before(_s * 45, reach: reach), _s * 45, reason: 'there is no keyframe near');
-      expect(KeyframeIndex([5000]).before(_s * 2, reach: reach), _s * 2);
-    });
-
     test('keeps a target without a keyframe near', () {
       expect(_aim(index, 47), _s * 47);
       expect(KeyframeIndex([5000]).aim(_s * 2, isLoaded: (_, _) => false), _s * 2);

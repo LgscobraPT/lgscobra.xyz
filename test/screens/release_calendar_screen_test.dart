@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,17 +12,17 @@ import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/media_kind.dart';
 import 'package:plezy/models/catalog/catalog_item.dart';
 import 'package:plezy/screens/calendar/airing_cards.dart';
-import 'package:plezy/screens/calendar/month_grid.dart';
-import 'package:plezy/screens/calendar/next_release.dart';
+import 'package:plezy/screens/calendar/day_schedule.dart';
+import 'package:plezy/screens/calendar/day_stack.dart';
+import 'package:plezy/screens/calendar/month_mosaic.dart';
 import 'package:plezy/screens/calendar/release_calendar_screen.dart';
-import 'package:plezy/screens/calendar/week_board.dart';
+import 'package:plezy/screens/calendar/week_wall.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/services/storage_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/watchlist/library_titles.dart';
 import 'package:plezy/watchlist/watchlist.dart';
 import 'package:plezy/watchlist/watchlist_entry.dart';
-import 'package:plezy/widgets/focusable_tab_chip.dart';
 import 'package:provider/provider.dart';
 
 import '../calendar/calendar_fakes.dart';
@@ -118,20 +119,27 @@ void main() {
     await settle(tester);
   }
 
-  testWidgets('a wide window has a column for each day, with what is next on top', (tester) async {
+  Finder onWall(String text) => find.descendant(of: find.byType(WeekWall), matching: find.text(text));
+  Finder large(String text) => find.descendant(of: find.byType(DaySchedule), matching: find.text(text));
+
+  Future<TestGesture> mouse(WidgetTester tester) async {
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: Offset.zero);
+    addTearDown(mouse.removePointer);
+    return mouse;
+  }
+
+  testWidgets('a wide window has the days side by side, with today open', (tester) async {
     follow([1, 2, 3, 4]);
     await open(tester, const Size(1280, 1600));
 
-    expect(find.byType(WeekBoard), findsOneWidget);
-    expect(find.descendant(of: find.byType(NextRelease), matching: find.text('Tonight')), findsOneWidget);
+    expect(large('Tonight'), findsWidgets);
+    expect(large('Wednesday show'), findsNothing);
     expect(find.textContaining('in 6h'), findsWidgets);
-    double columnOf(String title) =>
-        tester.getTopLeft(find.descendant(of: find.byType(WeekBoard), matching: find.text(title))).dx;
-    expect(columnOf('Wednesday show'), lessThan(columnOf('Tonight')));
+    double placeOf(String title) => tester.getTopLeft(onWall(title).first).dx;
+    expect(placeOf('Wednesday show'), lessThan(placeOf('Tonight')));
     // Half past midnight on Saturday in Japan is Saturday, whatever it is here.
-    expect(columnOf('Night owls'), greaterThan(columnOf('Tonight')));
-    expect(columnOf('Night owls'), tester.getTopLeft(find.textContaining('Sat', findRichText: true).first).dx - 2);
-    expect(find.text(t.calendar.onServer), findsOneWidget);
+    expect(placeOf('Night owls'), greaterThan(placeOf('Tonight')));
     expect(find.text('April 2027'), findsOneWidget);
     expect(find.text('Not followed'), findsNothing);
 
@@ -142,26 +150,60 @@ void main() {
     await tester.tap(follows);
     await settle(tester);
     expect(list.entries.map((entry) => entry.title), contains('Here already'));
-    expect(find.descendant(of: find.byType(WeekBoard), matching: find.text('Here already')), findsOneWidget);
+    expect(onWall('Here already'), findsOneWidget);
 
     await tester.ensureVisible(find.byTooltip(t.calendar.later));
     await tester.pump();
     await tester.tap(find.byTooltip(t.calendar.later));
     await settle(tester);
-    expect(find.byType(NextRelease), findsNothing);
-    expect(find.descendant(of: find.byType(WeekBoard), matching: find.text('Night owls')), findsOneWidget);
-    expect(find.descendant(of: find.byType(WeekBoard), matching: find.text('Tonight')), findsNothing);
+    expect(large('Night owls'), findsWidgets);
+    expect(onWall('Tonight'), findsNothing);
+    await close(tester);
+  });
+
+  testWidgets('the day under the mouse opens, and the title under it gets large', (tester) async {
+    follow([1, 2, 5]);
+    await open(tester, const Size(1280, 1000));
+    final pointer = await mouse(tester);
+
+    // Only passing by opens nothing.
+    await pointer.moveTo(tester.getCenter(onWall('Wednesday show')));
+    await tester.pump(const Duration(milliseconds: 20));
+    await pointer.moveTo(Offset.zero);
+    await settle(tester);
+    expect(large('Wednesday show'), findsNothing);
+
+    final wednesday = tester.getCenter(onWall('Wednesday show'));
+    await pointer.moveTo(wednesday);
+    await settle(tester);
+    expect(large('Wednesday show'), findsWidgets);
+    expect(large('Tonight'), findsNothing);
+    expect(large(t.calendar.onServer), findsOneWidget);
+
+    // It is still the one under the mouse, and so is every other that opens.
+    await pointer.moveTo(tester.getCenter(onWall('Tonight')));
+    await settle(tester);
+    expect(tester.widget<DaySchedule>(find.byType(DaySchedule)).picked, 0);
+    await pointer.moveTo(tester.getCenter(large('Not followed').first));
+    await settle(tester);
+    expect(tester.widget<DaySchedule>(find.byType(DaySchedule)).picked, 1);
     await close(tester);
   });
 
   testWidgets('a phone starts at today, and the days gone by come last', (tester) async {
     follow([1, 2, 3]);
     await open(tester, const Size(390, 2400));
-    double heightOf(String title) =>
-        tester.getTopLeft(find.descendant(of: find.byType(WeekList), matching: find.text(title))).dy;
+    Finder inStack(String text) => find.descendant(of: find.byType(DayStack), matching: find.text(text));
+    double heightOf(String title) => tester.getTopLeft(inStack(title).last).dy;
     expect(heightOf('Tonight'), lessThan(heightOf('Night owls')));
     expect(heightOf('Night owls'), lessThan(heightOf(t.calendar.earlierThisWeek)));
     expect(heightOf(t.calendar.earlierThisWeek), lessThan(heightOf('Wednesday show')));
+    expect(large('Tonight'), findsWidgets);
+
+    await tester.tap(inStack('Night owls'));
+    await settle(tester);
+    expect(large('Night owls'), findsWidgets);
+    expect(large('Tonight'), findsNothing);
     expect(tester.takeException(), isNull);
     await close(tester);
   });
@@ -172,13 +214,13 @@ void main() {
       await open(tester, size);
       await tester.tap(find.text(t.calendar.month));
       await settle(tester);
-      expect(find.byType(MonthGrid), findsOneWidget);
+      expect(find.byType(MonthMosaic), findsOneWidget);
       expect(find.text('January 2027'), findsOneWidget);
       expect(SettingsService.instance.read(SettingsService.calendarByMonth), isTrue);
 
-      await tester.tap(find.descendant(of: find.byType(MonthGrid), matching: find.text('9')));
+      await tester.tap(find.descendant(of: find.byType(MonthMosaic), matching: find.text('9')));
       await settle(tester);
-      expect(find.byType(MonthGrid), findsNothing);
+      expect(find.byType(MonthMosaic), findsNothing);
       expect(find.text('Jan 4 – Jan 10'), findsOneWidget);
       expect(find.text('Night owls'), findsWidgets);
       expect(tester.takeException(), isNull);
@@ -192,13 +234,16 @@ void main() {
     await tester.tap(find.text(t.calendar.pick));
     await settle(tester);
 
-    // Only the day that is chosen.
-    expect(find.text('Tonight'), findsOneWidget);
-    expect(find.text('Not followed'), findsOneWidget);
-    expect(find.text('Night owls'), findsNothing);
-    await tester.tap(find.byWidgetPredicate((widget) => widget is FocusableTabChip && widget.label == 'Sat 2'));
+    // The best known stands for the day, and all of them are below it.
+    Finder card(String text) => find.descendant(of: find.byType(FollowCard), matching: find.text(text));
+    expect(large('Tonight'), findsWidgets);
+    expect(onWall('Not followed'), findsNothing);
+    expect(card('Tonight'), findsOneWidget);
+    expect(card('Not followed'), findsOneWidget);
+    expect(card('Night owls'), findsNothing);
+    await tester.tap(onWall('Night owls'));
     await settle(tester);
-    expect(find.text('Night owls'), findsOneWidget);
+    expect(card('Night owls'), findsOneWidget);
 
     await tester.tap(find.text(t.calendar.follow));
     await settle(tester);
@@ -216,19 +261,28 @@ void main() {
     await open(tester, const Size(1280, 1600));
     Focus.of(tester.element(find.text(t.calendar.mine))).requestFocus();
     await tester.pump();
-    final seen = <String>{};
-    // Nothing is on Monday, which is where the keys come down, and go up again.
-    for (var press = 0; press < 16; press++) {
-      if (press == 8) expect(seen, {'next', 'week', 'suggestions'});
-      if (press == 8) seen.clear();
-      await tester.sendKeyEvent(press < 8 ? LogicalKeyboardKey.arrowDown : LogicalKeyboardKey.arrowUp);
-      await tester.pump(const Duration(milliseconds: 300));
-      final at = FocusManager.instance.primaryFocus!.context!;
-      if (at.findAncestorWidgetOfExactType<NextRelease>() != null) seen.add('next');
-      if (at.findAncestorWidgetOfExactType<WeekBoard>() != null) seen.add('week');
-      if (at.findAncestorWidgetOfExactType<FollowCard>() != null) seen.add('suggestions');
+    bool isIn<T extends Widget>() =>
+        FocusManager.instance.primaryFocus!.context!.findAncestorWidgetOfExactType<T>() != null;
+    Future<void> press(LogicalKeyboardKey key) async {
+      await tester.sendKeyEvent(key);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 700));
     }
-    expect(seen, {'next', 'week', 'suggestions'});
+
+    await press(LogicalKeyboardKey.arrowDown);
+    expect(isIn<WeekWall>(), isTrue);
+    await press(LogicalKeyboardKey.arrowRight);
+    expect(large('Night owls'), findsWidgets);
+    await press(LogicalKeyboardKey.arrowLeft);
+    // Nothing is on Thursday.
+    await press(LogicalKeyboardKey.arrowLeft);
+    expect(large('Wednesday show'), findsWidgets);
+    await press(LogicalKeyboardKey.arrowDown);
+    expect(isIn<FollowCard>(), isTrue);
+    await press(LogicalKeyboardKey.arrowUp);
+    expect(isIn<WeekWall>(), isTrue);
+    await press(LogicalKeyboardKey.arrowUp);
+    expect(isIn<WeekWall>(), isFalse);
     await close(tester);
   });
 

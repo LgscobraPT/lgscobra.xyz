@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../app_icon.dart';
-import '../scene_flight/makes_way_for_flight.dart';
-import '../scene_flight/scene_flight.dart';
 
 /// Gradient scrim that hosts the content strip once it is on screen.
 ///
@@ -44,20 +42,11 @@ class ContentStripPanel extends StatelessWidget {
 /// strip can be pulled into view. Must be placed directly in a [Stack].
 class ContentStripHint extends StatelessWidget {
   final IconData chevron;
-  final SceneFlight? flight;
 
-  const ContentStripHint(this.chevron, {super.key, this.flight});
+  const ContentStripHint(this.chevron, {super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Positioned(
-      left: 0,
-      right: 0,
-      bottom: 12,
-      child: MakesWayForFlight(
-        flight: flight,
-        child: AppIcon(chevron, color: Colors.white24, size: 24),
-      ),
-    );
+    return Positioned(left: 0, right: 0, bottom: 12, child: AppIcon(chevron, color: Colors.white24, size: 24));
   }
 }

@@ -61,62 +61,17 @@ void main() {
     expect(asked.take(2), ['two 0:00:10.000000', 'two 0:00:10.000000']);
     expect(asked.where((ask) => ask.startsWith('one')), ['one 0:00:00.000000', 'one 0:00:00.000000']);
   });
-
-  group('the pictures of a stacked film side by side', () {
-    const parts = [MediaPart(id: '1', durationMs: 60000), MediaPart(id: '2', durationMs: 60000)];
-    const ten = Duration(seconds: 10);
-    StackedScrubPreviewSource film(List<String> asked, {Duration? first = ten, Duration? second = ten}) =>
-        StackedScrubPreviewSource(
-          timeline: MediaPartTimeline.fromParts(parts)!,
-          sources: [
-            _Pictures('one', 0, asked, step: first),
-            _Pictures('two', 0, asked, step: second),
-          ],
-        );
-
-    test('need every file to have them, and as close together', () {
-      expect(film([]).step, ten);
-      expect(film([], second: null).step, isNull);
-      expect(film([], second: const Duration(seconds: 5)).step, isNull);
-    });
-
-    test('come from the file they are in, at the time in that file', () {
-      final asked = <String>[];
-      final source = film(asked);
-      source.frameAt(ten * 7);
-      source.frameAt(ten * 5);
-      expect(asked, ['two shows 0:00:10.000000', 'one shows 0:00:50.000000']);
-      asked.clear();
-      source.bring([ten * 7, ten * 5, ten * 8]);
-      expect(asked, ['one brings (0:00:50.000000)', 'two brings (0:00:10.000000, 0:00:20.000000)']);
-      asked.clear();
-      source.bring(const []);
-      expect(asked, ['one brings ()', 'two brings ()']);
-    });
-  });
 }
 
 class _Pictures implements ScrubPreviewSource {
-  _Pictures(this.name, this.left, this.asked, {this.step});
+  _Pictures(this.name, this.left, this.asked);
 
   final String name;
   int left;
   final List<String> asked;
 
   @override
-  final Duration? step;
-
-  @override
   bool get isAvailable => true;
-
-  @override
-  ScrubFrame? frameAt(Duration time) {
-    asked.add('$name shows $time');
-    return null;
-  }
-
-  @override
-  void bring(List<Duration> times) => asked.add('$name brings (${times.join(', ')})');
 
   @override
   ScrubFrame? getFrame(Duration time, {bool lineIsFree = true}) => null;

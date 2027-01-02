@@ -73,9 +73,6 @@ extension CalendarClockWords on CalendarClock {
     CalendarClock.own => t.calendar.myTime,
   };
 
-  /// The same where there is little room.
-  String get shortLabel => this == CalendarClock.japan ? t.calendar.japan : label;
-
   CalendarClock get other => this == CalendarClock.japan ? CalendarClock.own : CalendarClock.japan;
 
   /// The hour this clock shows at [moment].

@@ -2,6 +2,12 @@
 
 A push to `main` with a new version in `pubspec.yaml` publishes the section of that version as a GitHub release. The app offers that release to everyone who has an older one.
 
+## 2.54.0
+
+- **The anime calendar has a new look.** The week is one picture from side to side, and the day you point at opens up with its titles. The month shows a picture on every day, and "All anime" opens with the best known title of each day. On a phone, tap a day to open it.
+- The calendar uses wide scenes from your server or from the requests site. Anime without one shows its cover with its own colors around it.
+- **Dragging the film's bar moves the film right away again.** The full-screen strip of scenes is gone, because it needed pictures that take space on the server.
+
 ## 2.53.2
 
 - **Downloads no longer get stuck.** When the connection is lost, the app keeps trying until it is back, even when Windows wrongly says that there is no internet, as it can with a VPN.

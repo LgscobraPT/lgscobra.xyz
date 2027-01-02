@@ -103,17 +103,6 @@ class BifThumbnailService implements ScrubPreviewSource {
     return BytesScrubFrame(bytes, aspectRatio: _aspectRatio ?? 16 / 9);
   }
 
-  /// Every picture is one of its own: too much to open so many at once.
-  @override
-  Duration? get step => null;
-
-  @override
-  ScrubFrame? frameAt(Duration time) => getFrame(time);
-
-  @override
-  // ignore: no-empty-block - all of them are here
-  void bring(List<Duration> times) {}
-
   /// Return the JPEG bytes for the thumbnail nearest to [time].
   /// Uses binary search for O(log n) lookup.
   Uint8List? getThumbnail(Duration time) {

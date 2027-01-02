@@ -12,15 +12,19 @@ import '../../i18n/strings.g.dart';
 import '../../media/media_item.dart';
 import '../../mixins/refreshable.dart';
 import '../../mixins/tab_visibility_aware.dart';
+import '../../models/catalog/catalog_item.dart';
 import '../../navigation/main_screen_scope.dart';
 import '../../services/settings_service.dart';
 import '../../theme/aurora.dart';
+import '../../theme/mono_motion.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/media_navigation_helper.dart';
 import '../../utils/platform_detector.dart';
+import '../../utils/provider_extensions.dart';
 import '../../utils/snackbar_helper.dart';
 import '../../watchlist/library_titles.dart';
+import '../../watchlist/request_desk.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/expressive_button_group.dart';
 import '../../widgets/focusable_tab_chip.dart';
@@ -31,10 +35,11 @@ import '../watchlist/request_flow.dart';
 import '../watchlist/request_shelves.dart';
 import '../watchlist/wanted_title.dart';
 import 'airing_cards.dart';
+import 'anime_scenes.dart';
 import 'calendar_words.dart';
-import 'month_grid.dart';
-import 'next_release.dart';
-import 'week_board.dart';
+import 'day_stack.dart';
+import 'month_mosaic.dart';
+import 'week_wall.dart';
 
 /// When the anime a person follows are released in Japan, by week or by month,
 /// and everything else that airs there, to choose from.
@@ -55,6 +60,12 @@ class _ReleaseCalendarScreenState extends State<ReleaseCalendarScreen>
   final _scopeFocus = {
     for (final scope in CalendarScope.values) scope: FocusNode(debugLabel: 'Calendar:${scope.name}'),
   };
+  late final AnimeScenes _scenes = AnimeScenes(
+    idOnServer: (anime) => _calendar.titleOnServer(anime)?.id,
+    itemsOnServer: (ids) => context.read<ServerTitles>().items(ids),
+    clientFor: (item) => mounted ? context.getMediaClientForItemOrNull(item) : null,
+    lookUp: _lookUp,
+  );
   final _backFocus = FocusNode(debugLabel: 'Calendar:Back');
   final _weekFocus = FocusNode(debugLabel: 'Calendar:Week');
   final _scroll = ScrollController();
@@ -74,6 +85,7 @@ class _ReleaseCalendarScreenState extends State<ReleaseCalendarScreen>
   void initState() {
     super.initState();
     _calendar.addListener(_changed);
+    _scenes.addListener(_changed);
     // The time that is left is part of the page.
     _minute = Timer.periodic(const Duration(seconds: 30), (_) => _changed());
     WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_load()));
@@ -82,6 +94,7 @@ class _ReleaseCalendarScreenState extends State<ReleaseCalendarScreen>
   @override
   void dispose() {
     _calendar.removeListener(_changed);
+    _scenes.dispose();
     _minute?.cancel();
     for (final node in _scopeFocus.values) {
       node.dispose();
@@ -106,7 +119,7 @@ class _ReleaseCalendarScreenState extends State<ReleaseCalendarScreen>
   bool get _isMonth => _scope == CalendarScope.mine && _byMonth;
 
   ({DateTime from, DateTime to}) get _days {
-    if (_isMonth) return MonthGrid.daysOf(monthOf(_day));
+    if (_isMonth) return MonthMosaic.daysOf(monthOf(_day));
     final monday = weekOf(_day);
     return (from: monday, to: DateTime.utc(monday.year, monday.month, monday.day + 7));
   }
@@ -150,7 +163,13 @@ class _ReleaseCalendarScreenState extends State<ReleaseCalendarScreen>
   }
 
   void _setByMonth(bool byMonth) {
-    setState(() => _byMonth = byMonth);
+    final today = _today;
+    // Today stays on the page where it was on it.
+    final isNow = _byMonth ? monthOf(_day) == monthOf(today) : weekOf(_day) == weekOf(today);
+    setState(() {
+      _byMonth = byMonth;
+      if (isNow) _day = today;
+    });
     unawaited(SettingsService.instance.write(SettingsService.calendarByMonth, byMonth));
     unawaited(_load());
   }
@@ -246,12 +265,18 @@ class _ReleaseCalendarScreenState extends State<ReleaseCalendarScreen>
 
   VoidCallback? get _toSidebar => widget.onItsOwn ? null : () => MainScreenFocusScope.focusSidebarOf(context);
 
-  /// Steps into the columns of the week where they are on the page, also from
-  /// above or below an empty one.
+  void _toHeader() => _scopeFocus[_scope]!.requestFocus();
+
+  /// Steps into the days, also from above or below an empty one.
   VoidCallback _intoWeek(TraversalDirection direction) =>
       () => _weekFocus.context != null
       ? _weekFocus.requestFocus()
       : FocusManager.instance.primaryFocus?.focusInDirection(direction);
+
+  Future<CatalogItem?> _lookUp(CalendarAnime anime) async {
+    final desk = mounted ? context.read<RequestDesk?>() : null;
+    return desk != null && await desk.connect() ? desk.lookUp(_calendar.entryOf(anime)) : null;
+  }
 
   // ---------- The page ----------
 
@@ -298,51 +323,112 @@ class _ReleaseCalendarScreenState extends State<ReleaseCalendarScreen>
     );
   }
 
-  Widget _header(BuildContext context) {
-    final tk = tokens(context);
-    void add() => unawaited(openAddTitles(context));
-    final title = Column(
-      crossAxisAlignment: .start,
-      children: [
-        Text(
-          t.calendar.title,
-          style: TextStyle(
-            color: tk.text,
-            fontSize: 32,
-            height: 1.15,
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.6,
+  Widget _header(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final narrow = constraints.maxWidth < 900;
+      final below = Padding(
+        padding: EdgeInsets.only(top: narrow ? 10 : 6),
+        child: _subtitle(context),
+      );
+      if (narrow) {
+        return Column(
+          crossAxisAlignment: .start,
+          children: [
+            Row(
+              children: [
+                if (widget.onItsOwn) _back(),
+                Expanded(child: _pages(context, size: 24)),
+              ],
+            ),
+            below,
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(child: _scopes()),
+                const SizedBox(width: 10),
+                _add(context),
+              ],
+            ),
+            const SizedBox(height: 10),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(spacing: 10, children: _ways()),
+            ),
+          ],
+        );
+      }
+      return Row(
+        crossAxisAlignment: .start,
+        children: [
+          if (widget.onItsOwn) _back(),
+          Expanded(
+            child: Column(crossAxisAlignment: .start, children: [_pages(context, size: 34), below]),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: 4),
-          child: Text(t.calendar.intro, style: TextStyle(color: tk.textMuted, fontSize: 14, height: 1.35)),
-        ),
-      ],
-    );
-    final scopes = TabChipStrip(
-      children: [
-        for (final (index, scope) in CalendarScope.values.indexed) ...[
-          if (index > 0) const SizedBox(width: 8),
-          FocusableTabChip(
-            label: scope == CalendarScope.mine ? t.calendar.mine : t.calendar.everything,
-            isSelected: _scope == scope,
-            focusNode: _scopeFocus[scope],
-            onSelect: () => _setScope(scope),
-            onNavigateLeft: index == 0 ? _toSidebar : _scopeFocus[CalendarScope.values[index - 1]]!.requestFocus,
-            onNavigateRight: index + 1 < CalendarScope.values.length
-                ? _scopeFocus[CalendarScope.values[index + 1]]!.requestFocus
-                : () => _scopeFocus[scope]!.focusInDirection(TraversalDirection.right),
-            onNavigateUp: widget.onItsOwn
-                ? _backFocus.requestFocus
-                : () => _scopeFocus[scope]!.focusInDirection(TraversalDirection.up),
-            onNavigateDown: () => _scopeFocus[scope]!.focusInDirection(TraversalDirection.down),
-            onBack: _leave,
-          ),
+          const SizedBox(width: 24),
+          Row(mainAxisSize: .min, spacing: 14, children: [_scopes(), ..._ways(), _add(context)]),
         ],
-      ],
+      );
+    },
+  );
+
+  Widget _back() => Padding(
+    padding: const EdgeInsets.only(right: 12),
+    child: FocusableButton(
+      focusNode: _backFocus,
+      onPressed: _leave,
+      child: GlassButton(
+        onPressed: _leave,
+        round: true,
+        size: 40,
+        tooltip: t.common.back,
+        child: const AppIcon(Symbols.arrow_back_rounded),
+      ),
+    ),
+  );
+
+  Widget _add(BuildContext context) {
+    void add() => unawaited(openAddTitles(context));
+    return FocusableButton(
+      onPressed: add,
+      onNavigateDown: _intoWeek(TraversalDirection.down),
+      onBack: _leave,
+      child: GlassButton(
+        onPressed: add,
+        size: 40,
+        round: true,
+        tooltip: t.watchlist.add,
+        child: const AppIcon(Symbols.add_rounded),
+      ),
     );
-    List<Widget> ways({required bool narrow}) => [
+  }
+
+  Widget _scopes() => TabChipStrip(
+    children: [
+      for (final (index, scope) in CalendarScope.values.indexed) ...[
+        if (index > 0) const SizedBox(width: 6),
+        FocusableTabChip(
+          label: scope == CalendarScope.mine ? t.calendar.mine : t.calendar.everything,
+          isSelected: _scope == scope,
+          focusNode: _scopeFocus[scope],
+          onSelect: () => _setScope(scope),
+          onNavigateLeft: index == 0
+              ? () => _scopeFocus[scope]!.focusInDirection(TraversalDirection.left)
+              : _scopeFocus[CalendarScope.values[index - 1]]!.requestFocus,
+          onNavigateRight: index + 1 < CalendarScope.values.length
+              ? _scopeFocus[CalendarScope.values[index + 1]]!.requestFocus
+              : () => _scopeFocus[scope]!.focusInDirection(TraversalDirection.right),
+          onNavigateUp: () => _scopeFocus[scope]!.focusInDirection(TraversalDirection.up),
+          onNavigateDown: _intoWeek(TraversalDirection.down),
+          onBack: _leave,
+        ),
+      ],
+    ],
+  );
+
+  /// Week or month, and whose clock.
+  List<Widget> _ways() {
+    void turn() => _setClock(_clock.other);
+    return [
       if (_scope == CalendarScope.mine)
         ExpressiveButtonGroup<bool>(
           expandSegments: false,
@@ -353,88 +439,31 @@ class _ReleaseCalendarScreenState extends State<ReleaseCalendarScreen>
           selected: _byMonth,
           onChanged: _setByMonth,
         ),
-      ExpressiveButtonGroup<CalendarClock>(
-        expandSegments: false,
-        segments: [
-          for (final clock in CalendarClock.values)
-            ButtonSegment(value: clock, label: Text(narrow ? clock.shortLabel : clock.label)),
-        ],
-        selected: _clock,
-        onChanged: _setClock,
+      FocusableButton(
+        onPressed: turn,
+        onNavigateDown: _intoWeek(TraversalDirection.down),
+        onBack: _leave,
+        child: Tooltip(
+          message: _clock.other.label,
+          child: GlassButton(
+            onPressed: turn,
+            size: 40,
+            child: Row(
+              mainAxisSize: .min,
+              children: [
+                const AppIcon(Symbols.swap_horiz_rounded, size: 19),
+                const SizedBox(width: 8),
+                Text(_clock.label, style: const TextStyle(fontSize: 14)),
+              ],
+            ),
+          ),
+        ),
       ),
     ];
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final narrow = constraints.maxWidth < 760;
-        final top = Row(
-          crossAxisAlignment: .start,
-          children: [
-            if (widget.onItsOwn)
-              Padding(
-                padding: const EdgeInsets.only(right: 12),
-                child: FocusableButton(
-                  focusNode: _backFocus,
-                  onPressed: _leave,
-                  child: GlassButton(
-                    onPressed: _leave,
-                    round: true,
-                    size: 40,
-                    tooltip: t.common.back,
-                    child: const AppIcon(Symbols.arrow_back_rounded),
-                  ),
-                ),
-              ),
-            Expanded(child: title),
-            const SizedBox(width: 12),
-            FocusableButton(
-              onPressed: add,
-              onBack: _leave,
-              child: GlassButton(
-                onPressed: add,
-                size: narrow ? 40 : 44,
-                round: narrow,
-                tooltip: narrow ? t.watchlist.add : null,
-                child: narrow
-                    ? const AppIcon(Symbols.add_rounded)
-                    : Row(
-                        mainAxisSize: .min,
-                        children: [
-                          const AppIcon(Symbols.add_rounded, size: 20),
-                          const SizedBox(width: 8),
-                          Text(t.watchlist.add),
-                        ],
-                      ),
-              ),
-            ),
-          ],
-        );
-        return Column(
-          crossAxisAlignment: .start,
-          children: [
-            top,
-            const SizedBox(height: 20),
-            if (narrow) ...[
-              scopes,
-              const SizedBox(height: 12),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(spacing: 14, children: ways(narrow: true)),
-              ),
-            ] else
-              Row(
-                children: [
-                  Expanded(child: scopes),
-                  Row(mainAxisSize: .min, spacing: 20, children: ways(narrow: false)),
-                ],
-              ),
-          ],
-        );
-      },
-    );
   }
 
-  /// Steps through the weeks or the months.
-  Widget _pages(BuildContext context) {
+  /// The days that are shown, and the way to the ones before and after.
+  Widget _pages(BuildContext context, {required double size}) {
     final tk = tokens(context);
     final isNow = _isMonth ? monthOf(_day) == monthOf(_today) : weekOf(_day) == weekOf(_today);
     Widget arrow(IconData icon, String tooltip, int by, {VoidCallback? onNavigateLeft}) => FocusableButton(
@@ -442,25 +471,41 @@ class _ReleaseCalendarScreenState extends State<ReleaseCalendarScreen>
       onNavigateLeft: onNavigateLeft,
       onNavigateDown: _intoWeek(TraversalDirection.down),
       onBack: _leave,
-      child: GlassButton(onPressed: () => _step(by), round: true, size: 38, tooltip: tooltip, child: AppIcon(icon)),
+      child: GlassButton(onPressed: () => _step(by), round: true, size: 36, tooltip: tooltip, child: AppIcon(icon)),
     );
     void now() => _show(_today);
+    final name = _isMonth ? monthName(_day) : weekName(weekOf(_day));
     return Row(
       children: [
-        arrow(Symbols.chevron_left_rounded, t.calendar.earlier, -1, onNavigateLeft: _toSidebar),
-        const SizedBox(width: 8),
-        arrow(Symbols.chevron_right_rounded, t.calendar.later, 1),
-        const SizedBox(width: 16),
         Flexible(
-          child: Text(
-            _isMonth ? monthName(_day) : weekName(weekOf(_day)),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: tk.text, fontSize: 19, fontWeight: FontWeight.w700),
+          child: AnimatedSwitcher(
+            duration: MonoMotion.shape(context),
+            layoutBuilder: (current, previous) =>
+                Stack(alignment: Alignment.centerLeft, children: [...previous, ?current]),
+            child: FittedBox(
+              key: ValueKey(name),
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                name,
+                maxLines: 1,
+                style: TextStyle(
+                  color: tk.text,
+                  fontSize: size,
+                  height: 1.2,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -size * 0.022,
+                ),
+              ),
+            ),
           ),
         ),
+        const SizedBox(width: 18),
+        arrow(Symbols.chevron_left_rounded, t.calendar.earlier, -1, onNavigateLeft: _toSidebar),
+        const SizedBox(width: 6),
+        arrow(Symbols.chevron_right_rounded, t.calendar.later, 1),
         if (!isNow) ...[
-          const SizedBox(width: 16),
+          const SizedBox(width: 12),
           FocusableButton(
             onPressed: now,
             onNavigateDown: _intoWeek(TraversalDirection.down),
@@ -468,9 +513,41 @@ class _ReleaseCalendarScreenState extends State<ReleaseCalendarScreen>
             child: TitlePill(icon: Symbols.today_rounded, label: t.calendar.today, onTap: now),
           ),
         ],
-        const SizedBox(width: 16),
-        if (_calendar.isBusy) LoadingIndicatorBox(size: 18),
+        if (_calendar.isBusy) ...[const SizedBox(width: 14), LoadingIndicatorBox(size: 18)],
       ],
+    );
+  }
+
+  /// What comes next of all, and on a click the day it is on.
+  Widget _subtitle(BuildContext context) {
+    final tk = tokens(context);
+    final soft = TextStyle(color: tk.textMuted, fontSize: 15, height: 1.35);
+    if (_scope == CalendarScope.everything) return Text(t.calendar.followHint, style: soft);
+    final next = _calendar.next(_clock);
+    if (next == null) return Text(t.calendar.intro, style: soft);
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _openDay(next.day),
+        child: Text.rich(
+          TextSpan(
+            children: [
+              TextSpan(
+                text: [
+                  next.anime.isMovie ? t.calendar.nextFilm : t.calendar.next,
+                  if (next.hasHour) untilThen(next.at, widget.now()),
+                ].join(' '),
+                style: TextStyle(color: tk.text, fontWeight: FontWeight.w600),
+              ),
+              TextSpan(text: '   ${next.anime.title}'),
+            ],
+          ),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: soft,
+        ),
+      ),
     );
   }
 
@@ -531,8 +608,7 @@ class _ReleaseCalendarScreenState extends State<ReleaseCalendarScreen>
     }
 
     final airings = [for (final airing in _calendar.between(CalendarScope.mine, from, to, _clock)) _view(airing)];
-    final next = _calendar.next(_clock);
-    final isThisWeek = !_isMonth && weekOf(_day) == weekOf(today);
+    _wantScenes([for (final view in airings) view.airing.anime]);
     final hasDays = _calendar.hasDays(CalendarScope.mine, from, to);
     // What the days above already show is not said again below them, and days
     // gone by have nothing to come.
@@ -544,64 +620,103 @@ class _ReleaseCalendarScreenState extends State<ReleaseCalendarScreen>
           ]
         : const <CalendarAnime>[];
     return [
-      if (next != null && isThisWeek)
-        padded(NextRelease(view: _view(next), onNavigateLeft: _toSidebar, onBack: _leave), top: 24),
-      padded(_pages(context), top: 26),
-      if (trouble != null) padded(trouble, top: 14),
-      padded(
-        top: 14,
-        LayoutBuilder(
-          builder: (context, constraints) {
-            if (_isMonth) {
-              return MonthGrid(
-                month: monthOf(_day),
-                today: today,
-                airings: airings,
-                onDay: _openDay,
-                onNavigateLeft: _toSidebar,
-                onBack: _leave,
-              );
-            }
-            final quiet = airings.isEmpty && hasDays
-                ? Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 18),
-                    child: Text(t.calendar.quietWeek, style: TextStyle(color: tokens(context).textMuted, fontSize: 15)),
-                  )
-                : null;
-            final monday = weekOf(_day);
-            return Column(
-              crossAxisAlignment: .stretch,
-              children: [
-                if (constraints.maxWidth >= WeekBoard.minWidth)
-                  WeekBoard(
-                    monday: monday,
-                    today: today,
-                    airings: airings,
-                    entryFocus: _weekFocus,
-                    onNavigateLeft: _toSidebar,
-                    onBack: _leave,
-                  )
-                else if (quiet == null)
-                  WeekList(
-                    monday: monday,
-                    today: today,
-                    airings: airings,
-                    keyOf: (day) => _dayKeys[day] ??= GlobalKey(),
-                    onNavigateLeft: _toSidebar,
-                    onBack: _leave,
-                  ),
-                ?quiet,
-              ],
-            );
-          },
+      if (trouble != null) padded(trouble, top: 18),
+      if (airings.isEmpty && hasDays && !_isMonth)
+        padded(Text(t.calendar.quietWeek, style: TextStyle(color: tokens(context).textMuted, fontSize: 16)), top: 34)
+      else
+        padded(
+          top: 22,
+          _isMonth
+              ? MonthMosaic(
+                  month: monthOf(_day),
+                  today: today,
+                  airings: airings,
+                  scenes: _scenes,
+                  entryFocus: _weekFocus,
+                  onDay: _openDay,
+                  onNavigateLeft: _toSidebar,
+                  onNavigateUp: _toHeader,
+                  onBack: _leave,
+                )
+              : _week(context, [
+                  for (final day in _daysFrom(from))
+                    (
+                      day: day,
+                      airings: [
+                        for (final view in airings)
+                          if (view.airing.day == day) view,
+                      ],
+                      note: null,
+                    ),
+                ]),
         ),
-      ),
       if (coming.isNotEmpty) _coming(context, coming),
       ?_suggestions(context, belowWeek: coming.isEmpty),
     ];
   }
 
-  double _cardWidth(BuildContext context) => MediaQuery.sizeOf(context).width < 720 ? 128 : 156;
+  static List<DateTime> _daysFrom(DateTime monday) => [
+    for (var index = 0; index < 7; index++) DateTime.utc(monday.year, monday.month, monday.day + index),
+  ];
+
+  void _wantScenes(List<CalendarAnime> anime) => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted && anime.isNotEmpty) unawaited(_scenes.want(anime));
+  });
+
+  /// The day that is open: the chosen one, or else the nearest that has
+  /// anything, rather one to come.
+  DateTime _openOf(List<WeekDay> days) {
+    final full = [
+      for (final day in days)
+        if (day.airings.isNotEmpty) day.day,
+    ];
+    return full.where((day) => !day.isBefore(_day)).firstOrNull ?? full.lastOrNull ?? _day;
+  }
+
+  Widget _week(BuildContext context, List<WeekDay> days, {bool everything = false}) => LayoutBuilder(
+    builder: (context, constraints) {
+      final open = _openOf(days);
+      void choose(DateTime day) => setState(() => _day = day);
+      final monday = days.first.day;
+      if (constraints.maxWidth < WeekWall.minWidth) {
+        return DayStack(
+          key: ValueKey(monday),
+          days: days,
+          today: _today,
+          open: open,
+          onOpen: choose,
+          scenes: _scenes,
+          entryFocus: _weekFocus,
+          keyOf: (day) => _dayKeys[day] ??= GlobalKey(),
+          onNavigateLeft: _toSidebar,
+          onBack: _leave,
+        );
+      }
+      final screen = MediaQuery.sizeOf(context).height;
+      final time = _clock.read(widget.now());
+      return WeekWall(
+        key: ValueKey((monday, everything)),
+        days: days,
+        today: _today,
+        passed: (time.hour * 60 + time.minute) / (24 * 60),
+        open: open,
+        onOpen: choose,
+        scenes: _scenes,
+        height: everything ? (screen * 0.36).clamp(250.0, 500.0) : (screen * 0.56).clamp(340.0, 780.0),
+        opensOnHover: !everything,
+        focusNode: _weekFocus,
+        onNavigateLeft: _toSidebar,
+        onNavigateUp: _toHeader,
+        onBack: _leave,
+      );
+    },
+  );
+
+  double _cardWidth(BuildContext context) => switch (MediaQuery.sizeOf(context).width) {
+    < 720 => 128,
+    < 1800 => 156,
+    _ => 190,
+  };
 
   Widget _coming(BuildContext context, List<CalendarAnime> coming) {
     final width = _cardWidth(context);
@@ -698,32 +813,36 @@ class _ReleaseCalendarScreenState extends State<ReleaseCalendarScreen>
   List<Widget> _everything(BuildContext context, double gutter, Widget Function(Widget child, {double top}) padded) {
     final monday = weekOf(_day);
     final to = DateTime.utc(monday.year, monday.month, monday.day + 7);
-    final day = _day;
     final trouble = _trouble();
     final week = _calendar.between(CalendarScope.everything, monday, to, _clock);
+    final days = [for (final day in _daysFrom(monday)) _bestOf(day, week)];
+    final day = _openOf(days);
     final airings = [
       for (final airing in week)
         if (airing.day == day) airing,
     ];
     final hasDays = _calendar.hasDays(CalendarScope.everything, monday, to);
+    _wantScenes([
+      for (final day in days)
+        for (final view in day.airings) view.airing.anime,
+    ]);
     return [
-      padded(
-        Text(t.calendar.followHint, style: TextStyle(color: tokens(context).textMuted, fontSize: 14, height: 1.35)),
-        top: 18,
-      ),
-      padded(_pages(context), top: 18),
-      padded(
-        _DayStrip(
-          monday: monday,
-          chosen: day,
-          today: _today,
-          onDay: (day) => setState(() => _day = day),
-          onNavigateLeft: _toSidebar,
-          onBack: _leave,
+      if (trouble != null) padded(trouble, top: 18),
+      if (week.isNotEmpty) ...[
+        padded(
+          MediaQuery.sizeOf(context).width - 2 * gutter < WeekWall.minWidth
+              ? _DayStrip(
+                  monday: monday,
+                  chosen: day,
+                  today: _today,
+                  onDay: (day) => setState(() => _day = day),
+                  onNavigateLeft: _toSidebar,
+                  onBack: _leave,
+                )
+              : _week(context, days, everything: true),
+          top: 22,
         ),
-        top: 16,
-      ),
-      if (trouble != null) padded(trouble, top: 20),
+      ],
       if (airings.isEmpty && !hasDays && trouble == null)
         LoadingIndicatorBox.sliver
       else if (airings.isEmpty && hasDays)
@@ -752,6 +871,18 @@ class _ReleaseCalendarScreenState extends State<ReleaseCalendarScreen>
           ),
         ),
     ];
+  }
+
+  /// The best known of a day stands for all of it.
+  WeekDay _bestOf(DateTime day, List<Airing> week) {
+    Airing? best;
+    var count = 0;
+    for (final airing in week) {
+      if (airing.day != day) continue;
+      count++;
+      if (best == null || airing.anime.popularity > best.anime.popularity) best = airing;
+    }
+    return (day: day, airings: [if (best != null) _view(best)], note: count > 1 ? t.calendar.more(n: count - 1) : null);
   }
 }
 
@@ -817,7 +948,7 @@ class _DayStripState extends State<_DayStrip> {
             padding: EdgeInsets.only(left: index == 0 ? 0 : 8),
             child: Builder(
               builder: (context) => FocusableTabChip(
-                label: '${day == widget.today ? t.calendar.today : shortWeekday(day)} ${day.day}',
+                label: '${day == widget.today ? t.calendar.today : capital(shortWeekday(day))} ${day.day}',
                 isSelected: day == widget.chosen,
                 onSelect: () => widget.onDay(day),
                 onNavigateLeft: index == 0

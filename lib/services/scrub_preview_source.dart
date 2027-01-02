@@ -79,18 +79,6 @@ abstract class ScrubPreviewSource {
   /// for itself, and nothing large may be downloaded now.
   ScrubFrame? getFrame(Duration time, {bool lineIsFree = true});
 
-  /// The time from one picture to the next. Null where they can't be looked at
-  /// side by side.
-  Duration? get step;
-
-  /// The picture of [time] for somebody who looks at many at once. Unlike
-  /// [getFrame] it doesn't bring anything: [bring] does.
-  ScrubFrame? frameAt(Duration time);
-
-  /// The pictures of [times] are looked at together, the first one the most:
-  /// brings what is missing of them in that order. None ends it.
-  void bring(List<Duration> times);
-
   /// Brings some more of the pictures closest to [near] to this device, for
   /// when somebody looks at them, with [lineIsFree] as above. False once there
   /// is nothing left to bring.
@@ -129,31 +117,6 @@ class StackedScrubPreviewSource implements ScrubPreviewSource {
   ScrubFrame? getFrame(Duration time, {bool lineIsFree = true}) {
     final index = timeline.indexAt(time);
     return _sources[index]?.getFrame(time - timeline.parts[index].start, lineIsFree: lineIsFree);
-  }
-
-  /// Every file has to have its pictures, and as close together as the others.
-  @override
-  Duration? get step {
-    final steps = {for (final source in _sources) source?.step};
-    return steps.length == 1 ? steps.single : null;
-  }
-
-  @override
-  ScrubFrame? frameAt(Duration time) {
-    final index = timeline.indexAt(time);
-    return _sources[index]?.frameAt(time - timeline.parts[index].start);
-  }
-
-  @override
-  void bring(List<Duration> times) {
-    final ofParts = <int, List<Duration>>{};
-    for (final time in times) {
-      final index = timeline.indexAt(time);
-      (ofParts[index] ??= []).add(time - timeline.parts[index].start);
-    }
-    for (final (index, source) in _sources.indexed) {
-      source?.bring(ofParts[index] ?? const []);
-    }
   }
 
   /// The file at [near] first, then the ones after it, then the ones before.

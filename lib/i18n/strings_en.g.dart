@@ -4776,9 +4776,6 @@ class Translations$calendar$en {
 	/// en: 'Japan time'
 	String get japanTime => 'Japan time';
 
-	/// en: 'Japan'
-	String get japan => 'Japan';
-
 	/// en: 'My time'
 	String get myTime => 'My time';
 
@@ -13136,7 +13133,6 @@ extension on Translations {
 			'calendar.week' => 'Week',
 			'calendar.month' => 'Month',
 			'calendar.japanTime' => 'Japan time',
-			'calendar.japan' => 'Japan',
 			'calendar.myTime' => 'My time',
 			'calendar.today' => 'Today',
 			'calendar.earlier' => 'Earlier',
@@ -13430,9 +13426,9 @@ extension on Translations {
 			'watchTogether.joinCurrentPlayback' => 'Join Current Playback',
 			'watchTogether.joinCurrentPlaybackDescription' => 'Jump back into what the host is currently watching',
 			'watchTogether.stopMedia' => 'Stop Video for Everyone',
+			'watchTogether.syncOffset' => 'Sync Offset',
 			_ => null,
 		} ?? switch (path) {
-			'watchTogether.syncOffset' => 'Sync Offset',
 			'watchTogether.syncOffsetDescription' => 'Shift your video if it runs ahead of or behind the room.',
 			'watchTogether.offsetHint' => ({required Object difference}) => 'Your copy is ${difference} than the room\'s video.',
 			'watchTogether.applyDifference' => ({required Object offset}) => 'Use ${offset}',
@@ -13944,9 +13940,9 @@ extension on Translations {
 			'metadataEdit.label' => 'Label',
 			'metadataEdit.quickTag' => 'Quick Tag...',
 			'matchScreen.match' => 'Match...',
+			'matchScreen.fixMatch' => 'Fix Match...',
 			_ => null,
 		} ?? switch (path) {
-			'matchScreen.fixMatch' => 'Fix Match...',
 			'matchScreen.unmatch' => 'Unmatch',
 			'matchScreen.unmatchConfirm' => 'Clear this match? Plex treats it as unmatched until rematched.',
 			'matchScreen.unmatchSuccess' => 'Item unmatched',
@@ -14458,9 +14454,9 @@ extension on Translations {
 			'trackHabits.needs' => ({required Object setting}) => 'Waits while “${setting}” is off.',
 			'trackHabits.waitsFor' => ({required Object setting}) => 'Waits while “${setting}” is on.',
 			'trackHabits.kinds.anime' => 'Anime',
+			'trackHabits.kinds.animation' => 'Animation',
 			_ => null,
 		} ?? switch (path) {
-			'trackHabits.kinds.animation' => 'Animation',
 			'trackHabits.kinds.movie' => 'Movies',
 			'trackHabits.kinds.series' => 'Series',
 			'trackHabits.everyOne.anime' => 'Start all anime like this',
